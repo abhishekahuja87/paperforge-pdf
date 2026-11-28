@@ -18,6 +18,13 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-11-29',
+    path: '/bulk-certificate-maker',
+    tool: 'Bulk Certificate Maker',
+    title: 'Smaller names, an optional date, and seven new looks',
+    summary: 'Names are drawn at a more comfortable size and still shrink to fit very long ones. The date is now a switch you can leave off. New Elegant, Royal and Corporate designs, plus a lettering choice for the title and the name: handwritten, classic serif, bold serif, clean modern or strong and wide.',
+  },
+  {
     date: '2026-11-28',
     path: '/organize-pdf',
     tool: 'Organize PDF',

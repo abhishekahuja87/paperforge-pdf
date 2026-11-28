@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { card, heading } from '../../common/PanelKit';
+import { Toggle, card, heading } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
@@ -12,7 +12,7 @@ import { useResultFile } from '../../../lib/useResultFile';
 import ui from '../../../locales/packs/bulkcertificates.ui.en.json';
 import starters from '../../../locales/packs/bulkcertificates.examples.en.json';
 import '../shops/posterFonts.css';
-import { drawWhole, parsePeople, type AccentId, type CertificateLook, type CertificateWords, type DesignId, type PaperId } from '../../../lib/certificates/draw';
+import { drawWhole, FONT_LOADS, parsePeople, type AccentId, type FontId, type CertificateLook, type CertificateWords, type DesignId, type PaperId } from '../../../lib/certificates/draw';
 import { makeOnePdf, makeZip } from '../../../lib/certificates/make';
 import { buttonClass, inputClass } from '../../common/styles';
 
@@ -21,18 +21,22 @@ const MAX_PDF = 500, MAX_ZIP = 200;
 type StarterId = 'participation' | 'achievement' | 'appreciation' | 'completion';
 const STARTER_IDS: StarterId[] = ['participation', 'achievement', 'appreciation', 'completion'];
 type OutputId = 'pdf' | 'zip';
-interface Saved extends CertificateWords, CertificateLook { output: OutputId }
+interface Saved extends CertificateWords, CertificateLook { output: OutputId; font: FontId; showDate: boolean }
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const longDate = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return y && m && d ? new Date(y, m - 1, d).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : ''; };
 const fromStarter = (id: StarterId): Partial<Saved> => { const s = starters[id]; return { design: s.design as DesignId, accent: s.accent as AccentId, title: s.title, preface: s.preface, reason: s.reason, signOneRole: s.signOneRole, signTwoRole: s.signTwoRole, organisation: s.organisation }; };
-const DEFAULTS: Saved = { design: 'classic', accent: 'gold', paper: 'a4', output: 'pdf', title: '', preface: '', reason: '', organisation: '', date: today(), signOneName: '', signOneRole: '', signTwoName: '', signTwoRole: '', ...fromStarter('participation') } as Saved;
+const DEFAULTS: Saved = { design: 'classic', accent: 'gold', paper: 'a4', output: 'pdf', font: 'auto', showDate: false, title: '', preface: '', reason: '', organisation: '', date: today(), signOneName: '', signOneRole: '', signTwoName: '', signTwoRole: '', ...fromStarter('participation') } as Saved;
 const names = <T extends Record<string, string>>(map: T) => (Object.keys(map) as (keyof T & string)[]).map((value) => ({ value, label: map[value]! }));
 
 function load(): Saved {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Partial<Saved> | null;
-    if (raw && typeof raw.title === 'string') return { ...DEFAULTS, ...raw };
+    if (raw && typeof raw.title === 'string') {
+      // Settings saved before the date switch existed showed the date whenever one was filled in.
+      const merged = { ...DEFAULTS, ...raw };
+      return typeof raw.showDate === 'boolean' ? merged : { ...merged, showDate: Boolean(raw.date) };
+    }
   } catch { /* nothing saved or storage blocked */ }
   return DEFAULTS;
 }
@@ -52,10 +56,10 @@ export const BulkCertificateMaker: React.FC = () => {
 
   useEffect(() => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch { /* storage blocked */ } }, [saved]);
   useEffect(() => () => { cancelled.current = true; }, []);
-  useEffect(() => { let live = true; void Promise.all(['600 30px Poppins', '700 30px Poppins'].map((font) => document.fonts.load(font, 'AaBb'))).catch(() => undefined).then(() => { if (live) setFontTick((tick) => tick + 1); }); return () => { live = false; }; }, []);
+  useEffect(() => { let live = true; void Promise.all(FONT_LOADS.map((font) => document.fonts.load(font, 'AaBb'))).catch(() => undefined).then(() => { if (live) setFontTick((tick) => tick + 1); }); return () => { live = false; }; }, []);
 
-  const words: CertificateWords = useMemo(() => ({ title: saved.title, preface: saved.preface, reason: saved.reason, organisation: saved.organisation, date: saved.date ? longDate(saved.date) : '', signOneName: saved.signOneName, signOneRole: saved.signOneRole, signTwoName: saved.signTwoName, signTwoRole: saved.signTwoRole }), [saved]);
-  const look: CertificateLook = useMemo(() => ({ design: saved.design, accent: saved.accent, paper: saved.paper }), [saved.design, saved.accent, saved.paper]);
+  const words: CertificateWords = useMemo(() => ({ title: saved.title, preface: saved.preface, reason: saved.reason, organisation: saved.organisation, date: saved.showDate && saved.date ? longDate(saved.date) : '', signOneName: saved.signOneName, signOneRole: saved.signOneRole, signTwoName: saved.signTwoName, signTwoRole: saved.signTwoRole }), [saved]);
+  const look: CertificateLook = useMemo(() => ({ design: saved.design, accent: saved.accent, paper: saved.paper, font: saved.font }), [saved.design, saved.accent, saved.paper, saved.font]);
   const people = useMemo(() => parsePeople(list, saved.reason), [list, saved.reason]);
   const limit = saved.output === 'zip' ? MAX_ZIP : MAX_PDF;
   const shown = Math.min(index, Math.max(0, people.length - 1));
@@ -130,11 +134,12 @@ export const BulkCertificateMaker: React.FC = () => {
           <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.more}</summary>
           <div className="mt-3 space-y-3">
             {field(ui.preface, 'preface', '', 'text', 80)}
-            {field(ui.date, 'date', '', 'date', 12)}
-            <p className="-mt-2 text-[11px] text-slate-500">{ui.dateHint}</p>
+            <Toggle label={ui.showDate} hint={saved.showDate ? undefined : ui.dateHint} checked={saved.showDate} onChange={(value) => change({ showDate: value, date: value && !saved.date ? today() : saved.date })} />
+            {saved.showDate && field(ui.date, 'date', '', 'date', 12)}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{field(ui.signOneName, 'signOneName', '', 'text', 40)}{field(ui.signOneRole, 'signOneRole', '', 'text', 40)}{field(ui.signTwoName, 'signTwoName', '', 'text', 40)}{field(ui.signTwoRole, 'signTwoRole', '', 'text', 40)}</div>
             <p className="-mt-2 text-[11px] text-slate-500">{ui.signHint}</p>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.design}</p><ChoiceButtons label={ui.design} value={saved.design} onChange={(value) => change({ design: value as DesignId })} options={names(ui.designs)} /></div>
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.font}</p><ChoiceButtons label={ui.font} value={saved.font} onChange={(value) => change({ font: value as FontId })} options={names(ui.fonts)} /><p className="mt-1 text-[11px] text-slate-500">{ui.fontHint}</p></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.accent}</p><ChoiceButtons label={ui.accent} value={saved.accent} onChange={(value) => change({ accent: value as AccentId })} options={names(ui.accents)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.paper}</p><ChoiceButtons label={ui.paper} value={saved.paper} onChange={(value) => change({ paper: value as PaperId })} options={names(ui.papers)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(value) => change({ output: value as OutputId })} options={names(ui.outputs)} /><p className="mt-1 text-[11px] text-slate-500">{ui.outputHint}</p></div>

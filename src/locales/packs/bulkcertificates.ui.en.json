@@ -25,7 +25,8 @@
   "more": "More options",
   "preface": "Line above the name",
   "date": "Date",
-  "dateHint": "Leave empty for no date.",
+  "showDate": "Show a date on the certificate",
+  "dateHint": "Pick the date to print. Switch the date off to leave it out.",
   "signOneName": "First signature, name",
   "signOneRole": "First signature, title",
   "signTwoName": "Second signature, name",
@@ -34,10 +35,23 @@
   "design": "Design",
   "designs": {
     "classic": "Classic border",
+    "elegant": "Elegant frame",
+    "royal": "Royal, dark blue",
+    "corporate": "Corporate bars",
     "modern": "Modern band",
     "simple": "Simple",
     "bright": "Bright and playful"
   },
+  "font": "Lettering",
+  "fonts": {
+    "auto": "Best for the design",
+    "script": "Handwritten name",
+    "serif": "Classic serif",
+    "display": "Bold serif",
+    "modern": "Clean modern",
+    "strong": "Strong and wide"
+  },
+  "fontHint": "Changes the title and the name. The preview shows it straight away.",
   "accent": "Colour",
   "accents": {
     "gold": "Gold",
