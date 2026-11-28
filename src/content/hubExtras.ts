@@ -299,8 +299,8 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
   "/audio-and-video-tools": {
     tasks: [
       { task: "Blur a face or number plate in a video", tool: "blur-faces-or-plates-in-video", name: "Blur Faces or Number Plates in a Video", note: "Put a box over it, tick that it moves, and save a new video. No watermark. Nothing is uploaded." },
-      { task: "Cut a part out of a recording", tool: "audio-cutter-and-joiner", name: "Audio Cutter and Joiner", note: "Choose the start and end on the sound wave." },
-      { task: "Join voice notes or songs into one file", tool: "audio-cutter-and-joiner", name: "Audio Cutter and Joiner", note: "Put the files in the order you want." },
+      { task: "Cut a part out of a recording", tool: "audio-cutter-and-joiner", name: "Audio Cutter and Joiner", note: "Drag the handles on the sound wave, or cut a part out of the middle." },
+      { task: "Join voice notes or songs into one file", tool: "audio-cutter-and-joiner", name: "Audio Cutter and Joiner", note: "Put the files in the order you want, with a crossfade or a gap." },
       { task: "Add a fade in and fade out", tool: "audio-cutter-and-joiner", name: "Audio Cutter and Joiner", note: "Listen before you save." },
       { task: "Make a video of a trip from one place to another", tool: "globe-video-maker", name: "Globe Video Maker", note: "Pick A and B, or one origin and many places. Choose a look, save a Reel, YouTube or square video." },
       { task: "Make a video of text being written by hand", tool: "handwriting-video-maker", name: "Handwriting Video Maker", note: "Type up to six lines, pick a font and a whiteboard, chalkboard or green-screen look, and save a write-on clip." },

@@ -246,11 +246,11 @@
     },
     "audioCutterAndJoinerGuide": {
       "title": "Audio Cutter and Joiner Online: Trim and Merge Audio, Free and Private",
-      "subtitle": "Trim an audio file, join several into one, add fades and save as WAV. Free, no sign-up, no limits. Your audio is not uploaded.",
+      "subtitle": "Trim an audio file, cut a part out, join several into one with a crossfade, trim silence and save as WAV. Free, no sign-up, no limits. Your audio is not uploaded.",
       "faq": [
         [
           "What can I do with it?",
-          "Cut a part out of a recording, join several recordings into one, and add a fade in and fade out. For example, trim a voice note or make a ringtone."
+          "Keep one part of a recording, or cut a part out and keep the rest. Join several recordings into one, with a straight join, a crossfade or a silent gap. Trim silence from the start and end, add a fade in and out, and make it louder. For example, trim a voice note or make a ringtone."
         ],
         [
           "Which files can I open?",
@@ -258,7 +258,15 @@
         ],
         [
           "Why is the result a WAV file?",
-          "WAV plays everywhere and keeps full quality, but it is larger than MP3: about 10 MB for each minute. It is saved in your browser, which cannot make MP3 files without extra software."
+          "WAV plays everywhere and keeps full quality, but it is larger than MP3: about 10 MB for each minute in Best quality. Choose Smaller file (mono, 22 kHz) for about a quarter of the size, which suits speech and voice notes. This browser tool cannot make MP3 files without extra software."
+        ],
+        [
+          "How do I set the start and end exactly?",
+          "Drag the two handles on the wave, tap the wave to put a marker and press Start here or End here, use the sliders, or type a time such as 1:02.5. On a computer, the arrow keys move a selected handle by a tenth of a second."
+        ],
+        [
+          "How do I cut a part out of the middle?",
+          "Choose Cut the part out, select the part you do not want and save. The rest is joined together. Use Apply and keep editing to make several cuts one after another, and Undo last apply if you change your mind."
         ],
         [
           "Can I use the result as a phone ringtone?",
@@ -270,7 +278,7 @@
         ],
         [
           "Is there a way to listen before I save?",
-          "Yes. Tap Play the part you keep to hear it, including the fades, before you make the file."
+          "Yes. Tap Play the part you keep to hear it, including the fades, with a moving line on the wave. Stop where you want and the marker is placed there, so you can tap Start here or End here."
         ],
         [
           "Is my file uploaded anywhere?",
@@ -399,15 +407,15 @@
         {
           "heading": "What the audio cutter does",
           "paragraphs": [
-            "Audio Cutter and Joiner lets you trim a recording to the part you want and join several recordings one after another. A picture of the sound wave shows what you are keeping.",
-            "Add a fade in and fade out so the start and end do not sound abrupt, or raise the volume as far as it can go without distortion."
+            "Audio Cutter and Joiner lets you keep the part of a recording you want, or cut a part out of it, and join several recordings one after another. A picture of the sound wave shows what you are keeping, with handles you drag and dashed lines where each file starts.",
+            "Join with a crossfade so one file blends into the next, or leave a silent gap between them. Trim silence at the start and end with one button, add a fade in and fade out, or raise the volume as far as it can go without distortion."
           ]
         },
         {
           "heading": "Listen, then save",
           "paragraphs": [
-            "Play the part you keep, with the fades, before saving. Change the start and end with the sliders or by typing exact times such as 1:02.5.",
-            "The result is saved as a WAV file, which keeps full quality and plays on every device."
+            "Play the part, with the fades, before saving. A moving line follows the sound, and when you stop, a marker stays there so you can set the start or the end at that exact spot. You can also type exact times such as 1:02.5.",
+            "Choose Apply and keep editing to make several changes in a row, with one Undo. Save as Best quality (stereo, 44.1 kHz) or Smaller file (mono, 22 kHz, about a quarter of the size, good for voice notes). The result is a WAV file, which plays on every device."
           ]
         },
         {
