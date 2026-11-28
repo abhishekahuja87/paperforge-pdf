@@ -1468,3 +1468,11 @@ Checked in the app with a generated two-page form: Find fields automatically fou
 - [ ] Try a real government or bank form made on a computer: most blanks are found; remove extras and draw what was missed.
 - [ ] Draw a text box by hand on any PDF and save: it now saves (it used to fail with "Could not add the fields").
 - [ ] A scanned form: the tool says nothing was found and suggests drawing by hand.
+
+## Audio Cutter and Joiner rebuild (2026-11-28)
+Checked in a browser harness with ffmpeg tones (440, 880 and 220 Hz, mixed 44.1 k mono, 48 k stereo and 22 k MP3): join order and frequencies unchanged, fade, cut-out mode (9.0 s minus 1.5 s gave 7.5 s), gap adds exactly 2 s, crossfade overlaps by the shorter half, Smaller file gives mono 22050 Hz with the 440 Hz tone intact, Trim silence found 1.9 s to 5.2 s in a file padded with 2 s of silence each side, handle drag, tap marker, Start here / End here, Apply and Undo, arrow-key nudge, typing 0:01.5, and the playhead appearing and clearing. 33 unit checks on the new `lib/more/audio.ts` functions pass.
+- [ ] On a real phone, drag both handles with a finger; the page must still scroll up and down when you swipe on the wave.
+- [ ] Play, stop, tap Start here: the start moves to where you stopped.
+- [ ] Join two voice notes with Crossfade 1 s and listen: no click at the join.
+- [ ] Save Smaller file and play it on the phone and in WhatsApp.
+- [ ] Safari on iPhone: files decode, play and save.

@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-28',
+    path: '/audio-cutter-and-joiner',
+    tool: 'Audio Cutter and Joiner',
+    title: 'Drag handles, cut a part out, crossfade and smaller files',
+    summary: 'Drag the two handles on the sound wave, cut a part out of the middle, join files with a crossfade or a silent gap, trim silence in one tap, make several edits with Undo, and save a smaller mono file for voice notes. A moving line shows the playing spot.',
+  },
+  {
+    date: '2026-11-28',
     path: '/make-pdf-fillable',
     tool: 'Make PDF Fillable',
     title: 'Find form fields automatically, and text boxes save again',

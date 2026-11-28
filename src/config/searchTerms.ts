@@ -52,7 +52,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'pdf-booklet-maker': ['booklet printing', 'fold and staple', 'two pages per sheet', 'booklet maker', 'make a booklet online', 'pdf booklet', 'booklet printing one sided', 'signature booklet'],
   'grayscale-pdf': ['pdf black and white', 'remove colour from pdf', 'save ink', 'convert to black and white pdf'],
   'extract-images-from-pdf': ['save pictures from pdf', 'pdf photos', 'get images out of pdf'],
-  'audio-cutter-and-joiner': ['trim mp3', 'join audio', 'voice note cutter', 'ringtone'],
+  'audio-cutter-and-joiner': ['trim mp3', 'join audio', 'voice note cutter', 'ringtone', 'cut audio online', 'merge mp3', 'crossfade audio', 'remove silence from audio'],
   'speak-to-captions-video-maker': ['auto captions', 'speech to text', 'voice to subtitles', 'srt', 'hindi captions', 'subtitles', 'talk to captions', 'reel captions'],
   'video-compressor-and-trimmer': ['compress video', 'video compressor', 'reduce video size', 'trim video', 'cut video', 'whatsapp video size', 'make video smaller', 'video trimmer'],
   'burn-subtitles-into-video': ['add subtitles to video', 'burn subtitles', 'srt to video', 'hardcode subtitles', 'captions on video', 'hardsub', 'vtt', 'subtitle burner'],
