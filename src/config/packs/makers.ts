@@ -152,6 +152,10 @@ export const MAKERS_TOOLS: PackTool[] = [
     keywords: ['maintenance collection register', 'society maintenance register printable', 'flat wise maintenance sheet', 'rwa collection register', 'apartment dues register', 'maintenance receipt record', 'society accounts register', 'monthly maintenance tracker', 'flat dues tracker', 'housing society collection sheet'],
   }, makers.toolCatalog),
   definePackTool({
+    id: 'society-maintenance-receipt-book-printable', kind: 'mkSocietyMaintenanceReceiptBook', guideKey: 'societyMaintenanceReceiptBookGuide', category: 'business', icon: 'receipt', tier: 'more',
+    keywords: ['society maintenance receipt book', 'maintenance receipt format', 'rwa receipt book', 'apartment maintenance receipt', 'housing society receipt printable', 'receipt book with counterfoil', 'numbered receipt book', 'maintenance receipt printable'],
+  }, makers.toolCatalog),
+  definePackTool({
     id: 'parking-slot-allotment-register-printable', kind: 'mkParkingSlotAllotmentRegister', guideKey: 'parkingSlotAllotmentRegisterGuide', category: 'business', icon: 'hash', tier: 'more',
     keywords: ['parking slot register', 'society parking register', 'vehicle register printable', 'parking allotment sheet', 'apartment parking record', 'vehicle sticker register', 'parking slot chart', 'rwa vehicle record', 'office parking register', 'two wheeler four wheeler register'],
   }, makers.toolCatalog),

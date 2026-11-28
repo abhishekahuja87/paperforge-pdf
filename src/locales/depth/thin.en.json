@@ -832,6 +832,16 @@
         }
       ]
     },
+    "society-maintenance-receipt-book-printable": {
+      "sections": [
+        {
+          "heading": "Choosing how many receipts to print",
+          "paragraphs": [
+            "Count the flats and add a few spares. A society of 60 flats paying quarterly needs 240 receipts a year, which is 60 pages. Printing a book for each quarter, with its own prefix, keeps the stubs easy to file and to find."
+          ]
+        }
+      ]
+    },
     "photo-collage-maker": {
       "sections": [
         {

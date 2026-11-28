@@ -1476,3 +1476,12 @@ Checked in a browser harness with ffmpeg tones (440, 880 and 220 Hz, mixed 44.1 
 - [ ] Join two voice notes with Crossfade 1 s and listen: no click at the join.
 - [ ] Save Smaller file and play it on the phone and in WhatsApp.
 - [ ] Safari on iPhone: files decode, play and save.
+
+## Tools upgrade round 2 (2026-11-28)
+Checked in a browser harness: Image resizer outputs for 10, 20, 50, 100 and 300 KB targets all landed under the limit, with a 40 to 50 KB range and a 10 to 20 KB flat image reached by padding; Booklet page order for 8 pages and a 6-page file (4 sides, 2 sheets) pass 7 checks; Convert to black and white preview turns colour pixels grey, the cut-off options change the black pixel count in the right direction and the saved PDF is one A4 page; Fill PDF taps place text at the tapped spot (x 150.0, centred on the line), a drag does not add anything, a form field and a checkbox fill and flatten; Organize PDF delete, keep, move, undo, reset, an out-of-range error and adding three pages from a second PDF produced the order A2 A3 A4 B1 B2 B3 A1; Rent receipt for this financial year gave 12 receipts and, with a rise from October, a total of 1,89,000 with the right amount on each receipt; Freelance rate gave 1,604.17 an hour for the sample numbers and the GST note appeared only above 20 lakh; the notices, certificate and receipt book were rendered to PDF and looked at.
+- [ ] On a phone, Fill PDF: tap a small box (use Zoom), swipe to scroll the page, drag a placed item.
+- [ ] Organize PDF: type 2-4 and tap Delete these; add pages from a second PDF and download the result.
+- [ ] Convert to black and white: change the cut-off and watch the preview; convert a scanned page.
+- [ ] Rent receipt: tap This financial year, add a rent rise and a UPI reference, print to PDF and check the amounts.
+- [ ] Society meeting notice and maintenance reminder: fill the boxes, switch on the extra sheet, print.
+- [ ] Society maintenance receipt book: print one page at 100% and check the counterfoil lines up when cut.

@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { PdfFileBar } from '../common/PdfFileBar';
 import { FileDropZone } from '../common/FileDropZone';
 import { generatePdfFilename } from '../../lib/pdf/naming';
 import { RotateCw, Trash2, AlertCircle, Loader2, MoveLeft, MoveRight, GripVertical, Copy, FilePlus2, Undo2, ArrowDownUp, RefreshCw } from 'lucide-react';
-import { loadPdfThumbnails, exportOrganizedPdf } from '../../lib/pdf/organize';
+import { loadPdfThumbnails, exportOrganizedPdf, actOnPages, type PageAction } from '../../lib/pdf/organize';
+import { parsePageRange } from '../../lib/documentStudio/helpers';
 import type { PageThumbnailItem } from '../../lib/pdf/organize';
 import { useProtectedPdf } from '../common/ProtectedPdfGate';
 import { SaveResult, StartOverButton } from '../common/SaveResult';
@@ -30,6 +31,11 @@ export const OrganizePdf: React.FC = () => {
   // Page being dragged by its grip, the page it is over, and the last move so it can be undone right where the person is looking.
   const [drag, setDrag] = useState<{ from: number; over: number } | null>(null);
   const [lastMove, setLastMove] = useState('');
+  // PDFs added with "Add pages from another PDF"; a page's `source` 1 is the first of these.
+  const [extras, setExtras] = useState<{ name: string; buffer: ArrayBuffer }[]>([]);
+  const [rangeText, setRangeText] = useState('');
+  const more = useRef<HTMLInputElement>(null);
+  const [adding, setAdding] = useState(false);
 
   const resetState = () => {
     setFile(null);
@@ -43,6 +49,8 @@ export const OrganizePdf: React.FC = () => {
     setMoveDraft({});
     setDrag(null);
     setLastMove('');
+    setExtras([]);
+    setRangeText('');
     if (downloadUrl) {
       URL.revokeObjectURL(downloadUrl);
       setDownloadUrl(null);
@@ -153,6 +161,35 @@ export const OrganizePdf: React.FC = () => {
     if (Number.isInteger(wanted) && wanted >= 1 && wanted <= pages.length) moveTo(index, wanted - 1);
   };
 
+  /** Delete, keep, rotate or move the pages named by number, such as 2-4, 9. */
+  const runOnNumbers = (action: PageAction) => {
+    const parsed = parsePageRange(rangeText, pages.length);
+    if (!parsed.pageNumbers) { setError(parsed.error ?? 'Enter page numbers.'); return; }
+    const result = actOnPages(pages, parsed.pageNumbers, action);
+    if (!result.pages) { setError(result.error ?? 'Could not do that.'); return; }
+    update(result.pages);
+    const count = parsed.pageNumbers.length;
+    setLastMove(`${action === 'delete' ? 'Deleted' : action === 'keep' ? 'Kept only' : action === 'rotate' ? 'Rotated' : 'Moved'} ${count} ${count === 1 ? 'page' : 'pages'}.`);
+  };
+
+  const addFromAnother = async (chosen: File | undefined) => {
+    if (!chosen) return;
+    if (chosen.type !== 'application/pdf' && !chosen.name.toLowerCase().endsWith('.pdf')) { setError('Please select a valid PDF file.'); return; }
+    setAdding(true); setError(null);
+    try {
+      const prepared = await prepare(chosen);
+      if (!prepared) return;
+      const buffer = await prepared.arrayBuffer();
+      const loaded = await loadPdfThumbnails(buffer);
+      const source = extras.length + 1;
+      setExtras((list) => [...list, { name: prepared.name, buffer }]);
+      update([...pages, ...loaded.map((item) => ({ ...item, source }))]);
+      setLastMove(`Added ${loaded.length} ${loaded.length === 1 ? 'page' : 'pages'} from ${prepared.name} at the end.`);
+    } catch {
+      setError('Could not read that PDF. It may be damaged or protected.');
+    } finally { setAdding(false); }
+  };
+
   const handleExport = async () => {
     if (!fileBuffer || pages.length === 0) return;
 
@@ -160,7 +197,7 @@ export const OrganizePdf: React.FC = () => {
     setError(null);
 
     try {
-      const bytes = await exportOrganizedPdf(fileBuffer, pages);
+      const bytes = await exportOrganizedPdf(fileBuffer, pages, extras.map((item) => item.buffer));
       const blob = pdfBlob(bytes);
       const url = URL.createObjectURL(blob);
       setDownloadUrl(url);
@@ -203,6 +240,25 @@ export const OrganizePdf: React.FC = () => {
               <button type="button" onClick={rotateAll} className={toolButton}><RotateCw className="h-4 w-4" aria-hidden="true" />Rotate all</button>
               <button type="button" onClick={reverseAll} disabled={pages.length < 2} className={toolButton}><ArrowDownUp className="h-4 w-4" aria-hidden="true" />Reverse order</button>
               <button type="button" onClick={() => update(original)} disabled={history.length === 0} className={toolButton}><RefreshCw className="h-4 w-4" aria-hidden="true" />Start from the original</button>
+              <input ref={more} type="file" accept=".pdf,application/pdf" className="hidden" onChange={(event) => { const chosen = event.target.files?.[0]; event.target.value = ''; void addFromAnother(chosen); }} />
+              <button type="button" onClick={() => more.current?.click()} disabled={adding} className={toolButton}><FilePlus2 className="h-4 w-4" aria-hidden="true" />{adding ? 'Reading…' : 'Add pages from another PDF'}</button>
+              <div className="w-full space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <label className="block text-xs font-semibold text-slate-700">Pages by number
+                  <input value={rangeText} onChange={(event) => setRangeText(event.target.value)} inputMode="text" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="for example 1-3, 8" className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => runOnNumbers('delete')} className={toolButton}>Delete these</button>
+                  <button type="button" onClick={() => runOnNumbers('keep')} className={toolButton}>Keep only these</button>
+                  <button type="button" onClick={() => runOnNumbers('rotate')} className={toolButton}>Rotate these</button>
+                  <button type="button" onClick={() => runOnNumbers('front')} className={toolButton}>Move to the start</button>
+                  <button type="button" onClick={() => runOnNumbers('end')} className={toolButton}>Move to the end</button>
+                </div>
+                <div className="flex flex-wrap gap-2 text-[11px]">
+                  <button type="button" onClick={() => setRangeText(Array.from({ length: Math.ceil(pages.length / 2) }, (_, i) => i * 2 + 1).join(', '))} className="rounded-lg border border-slate-300 bg-white px-2 py-1 font-semibold text-slate-700">Fill in odd pages</button>
+                  <button type="button" onClick={() => setRangeText(Array.from({ length: Math.floor(pages.length / 2) }, (_, i) => i * 2 + 2).join(', '))} className="rounded-lg border border-slate-300 bg-white px-2 py-1 font-semibold text-slate-700">Fill in even pages</button>
+                </div>
+                <p className="text-[11px] text-slate-500">Page numbers are the numbers shown on the pages now, so after a change use the new numbers. Every change can be undone.</p>
+              </div>
               <p className="w-full text-[11px] text-slate-500">Drag the grip at the top of a page to move it, or type a number in its box to move it straight there. The plus page button adds a blank page after that page, and the copy button repeats a page.</p>
             </div>
           )}
@@ -243,6 +299,7 @@ export const OrganizePdf: React.FC = () => {
                     <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-slate-900/70 text-white rounded text-[10px] font-semibold">
                       {idx + 1}
                     </span>
+                    {(p.source ?? 0) > 0 && <span className="absolute right-1.5 top-1.5 max-w-[70%] truncate rounded bg-indigo-600 px-1.5 py-0.5 text-[9px] font-semibold text-white">{extras[(p.source ?? 1) - 1]?.name ?? 'Another PDF'}</span>}
                   </div>
 
                   {/* Ordering & Rotation Toolbar */}

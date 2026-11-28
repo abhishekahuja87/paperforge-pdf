@@ -107,6 +107,7 @@ export const RECORDS_COMPONENTS: Record<string, LazyExoticComponent<ComponentTyp
   mkOfficeCircularTemplate: screen('MkOfficeCircularTemplatePage'),
   mkGatePass: screen('MkGatePassPage'),
   mkSocietyMaintenanceCollectionRegister: screen('MkSocietyMaintenanceCollectionRegisterPage'),
+  mkSocietyMaintenanceReceiptBook: screen('MkSocietyMaintenanceReceiptBookPage'),
   mkParkingSlotAllotmentRegister: screen('MkParkingSlotAllotmentRegisterPage'),
   mkSocietyComplaintRegister: screen('MkSocietyComplaintRegisterPage'),
   mkKeyRegister: screen('MkKeyRegisterPage'),

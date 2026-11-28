@@ -3,12 +3,18 @@ import { CalcFooter, InputGrid, Note, NumberField, ResultActions, SelectField, S
 import { CURRENCIES, formatMoney } from '../../../lib/freelancers/currency';
 import { computeRate, incomeAtRate, projectPrice, type RateInput } from '../../../lib/freelancers/rate';
 
+/** Someone in India starts with rupees and rupee-sized sample numbers, so the first result already means something to them. */
+const inIndia = (): boolean => { try { return /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch { return false; } };
+/** Yearly GST registration limit for services, in rupees. The limit is lower in some states, so the note says to check. */
+const GST_SERVICES_LIMIT = 2_000_000;
+
 export const FreelanceRateCalculator: React.FC = () => {
-  const [currency, setCurrency] = useState('USD');
-  const [income, setIncome] = useState('60000');
-  const [overhead, setOverhead] = useState('6000');
-  const [benefits, setBenefits] = useState('4000');
-  const [tax, setTax] = useState('25');
+  const india = useMemo(inIndia, []);
+  const [currency, setCurrency] = useState(india ? 'INR' : 'USD');
+  const [income, setIncome] = useState(india ? '1200000' : '60000');
+  const [overhead, setOverhead] = useState(india ? '60000' : '6000');
+  const [benefits, setBenefits] = useState(india ? '50000' : '4000');
+  const [tax, setTax] = useState(india ? '20' : '25');
   const [weeksOff, setWeeksOff] = useState('6');
   const [daysPerWeek, setDaysPerWeek] = useState('5');
   const [hoursPerWeek, setHoursPerWeek] = useState('40');
@@ -26,6 +32,8 @@ export const FreelanceRateCalculator: React.FC = () => {
   const money = (value: number, digits = 0) => formatMoney(value, currency, digits);
   const current = myRate.trim() === '' ? null : incomeAtRate(Number(myRate), input);
   const project = result ? projectPrice(Number(projectHours), result.hourly, Number(cushion)) : null;
+  /** The hourly rate if you could bill a different share of your working hours: the number that moves the rate most. */
+  const sensitivity = useMemo(() => [40, 50, 60, 70, 80].map((share) => ({ share, result: computeRate({ ...input, billablePercent: share }) })), [input]);
   const summary = result ? `To take home ${money(Number(income))} a year you need ${money(result.hourly, 2)} per hour, ${money(result.daily)} per day, or ${money(result.monthly)} per month (${Math.round(result.billableHours)} billable hours a year).` : '';
 
   return (
@@ -64,6 +72,11 @@ export const FreelanceRateCalculator: React.FC = () => {
             ['Revenue to bring in', money(result.revenueNeeded)],
           ]} />
           <ResultActions summary={summary} />
+          <SimpleTable caption="If you could bill more or fewer of your hours" head={['Billable share', 'Hourly rate', 'Billable hours a year']} rows={sensitivity.map(({ share, result: row }) => [`${share}%${share === Number(billable) ? ' (yours)' : ''}`, row ? money(row.hourly, 2) : '-', row ? String(Math.round(row.billableHours)) : '-'])} />
+          <p className="mt-2 text-[11px] text-slate-500">Most freelancers bill fewer hours than they work. Each extra 10% you can bill lowers the rate you need, so raising your billable share is often easier than raising your price.</p>
+          {currency === 'INR' && result.revenueNeeded > GST_SERVICES_LIMIT && (
+            <p role="status" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">You need to bring in about {money(result.revenueNeeded)} a year, which is above the usual {money(GST_SERVICES_LIMIT)} limit for GST registration on services (lower in some states). If you register, you add GST to your invoices on top of these rates. Check the current limit and rate with an accountant.</p>
+          )}
 
           <div className="mt-6 rounded-xl border border-slate-200 bg-white p-4">
             <h3 className="text-sm font-semibold text-slate-900">Check the rate you charge today</h3>

@@ -164,7 +164,7 @@ export const HUBS: Hub[] = [
     sections: [
       { heading: "What you can do here", paragraphs: [
         "Build a resume, write a job description, check a file before an online application, work out a notice period, price your freelance work and work out margin and markup. Make a quotation, a GST invoice or a rent receipt, and write one letter that is filled in for every row of a list, such as fee reminders or society dues notices.",
-        "For a shop or business, design price tags, offer posters, visiting cards, ID cards, stamps and a UPI payment stand, and make a counter sign with QR codes for your Google review, Instagram, Facebook, Zomato or WhatsApp. Print registers and checklists for staff attendance, tuition fees, customer orders, office cleaning and society notices. The Excel workbook makers for invoices, attendance, delivery bills and Gantt charts have their own section, Excel templates and makers.",
+        "For a shop or business, design price tags, offer posters, visiting cards, ID cards, stamps and a UPI payment stand, and make a counter sign with QR codes for your Google review, Instagram, Facebook, Zomato or WhatsApp. Print registers and checklists for staff attendance, tuition fees, customer orders, office cleaning, society notices and maintenance receipts. The Excel workbook makers for invoices, attendance, delivery bills and Gantt charts have their own section, Excel templates and makers.",
       ] },
       { heading: "Check before you send", paragraphs: [
         "Invoices, receipts and quotations made here are documents you fill in yourself. Check amounts, tax details and names before you send them, and follow the rules that apply to your business.",

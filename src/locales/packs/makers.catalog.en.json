@@ -148,6 +148,10 @@
       "Society Maintenance Collection Register Printable: Flat-wise Dues Sheet",
       "Printable maintenance collection register with flat number, resident, month, amount due, paid on, mode, receipt number and balance."
     ],
+    "society-maintenance-receipt-book-printable": [
+      "Society Maintenance Receipt Book Printable: Numbered Receipts",
+      "Printable maintenance receipt book for a housing society: numbered receipts, a tear-off counterfoil, amount, period, payment mode and treasurer signature."
+    ],
     "parking-slot-allotment-register-printable": [
       "Parking Slot Allotment Register Printable: Society Parking and Vehicle Record",
       "Printable parking register with slot number, flat, resident, vehicle number, vehicle type, sticker number and remarks."

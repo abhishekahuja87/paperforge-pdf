@@ -1,3 +1,4 @@
+import { societyMaintenanceReceiptBook } from './receipts';
 import { tableSheet } from './simple';
 import type { Family, SheetDef } from './types';
 
@@ -518,5 +519,5 @@ export const OPS_FAMILY: Family = {
   headingLabel: "Society, office or business",
   headingPlaceholder: "Sunrise Heights  or  Sharma Traders",
   note: "These sheets help you keep your own records. Follow your society's bye-laws, your contracts and the rules that apply to you; the sheets set none of them.",
-  sheets: [societyMaintenanceCollectionRegister, parkingSlotAllotmentRegister, societyComplaintRegister, keyRegister, meetingAgendaTemplate, contentCalendar, socialMediaPostPlanner, invoiceTracker, freelanceProjectTracker, clientContactList],
+  sheets: [societyMaintenanceCollectionRegister, societyMaintenanceReceiptBook, parkingSlotAllotmentRegister, societyComplaintRegister, keyRegister, meetingAgendaTemplate, contentCalendar, socialMediaPostPlanner, invoiceTracker, freelanceProjectTracker, clientContactList],
 };

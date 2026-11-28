@@ -246,6 +246,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
       { task: "Keep a tuition fee register", tool: "tuition-fee-register-printable", name: "Tuition Fee Register", note: "A printable register to track fees month by month." },
       { task: "Print an office cleaning checklist", tool: "office-cleaning-checklist-printable", name: "Office Cleaning Checklist", note: "A printable checklist to tick off." },
       { task: "Put a notice up for a housing society", tool: "society-notice-template-printable", name: "Society Notice Template", note: "A notice with wording you can edit." },
+      { task: "Print a maintenance receipt book for a society", tool: "society-maintenance-receipt-book-printable", name: "Society Maintenance Receipt Book", note: "Numbered receipts with a tear-off counterfoil." },
     ],
     situations: [
       { who: "Looking for work", text: "Build a resume, check your files with the Upload File Checker, and plan your last working day." },

@@ -659,6 +659,17 @@
           ]
         }
       ]
+    },
+    "society-maintenance-receipt-book-printable": {
+      "sections": [
+        {
+          "heading": "Receipts that match the register",
+          "paragraphs": [
+            "Issue a numbered receipt for every payment and write the same number in the collection register against the flat. When the committee or auditor asks about a payment, the number takes you straight from the register to the stub in the book.",
+            "Treasurers often change at the annual meeting. A book kept in number order, with cancelled receipts left in place, is easy to hand over because nothing needs explaining."
+          ]
+        }
+      ]
     }
   },
   "pageGuides": {
@@ -1139,6 +1150,14 @@
         [
           "How detailed should the minutes be?",
           "Record decisions, the main reasons and the actions with a person and a date. You do not need to write every word that was said."
+        ]
+      ]
+    },
+    "societyMaintenanceReceiptBookGuide": {
+      "faq": [
+        [
+          "Why keep cancelled receipts in the book?",
+          "So every number is accounted for. A gap in the numbers invites questions, while a receipt marked cancelled and left in the book shows that nothing went missing."
         ]
       ]
     }

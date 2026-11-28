@@ -1,3 +1,5 @@
+import { bytesToBlob } from '../pdf/toBlob';
+
 export type ResizeFit = 'crop' | 'stretch' | 'contain';
 
 export interface ResizeToTargetOptions {
@@ -151,7 +153,7 @@ async function meetMinimum(canvas: HTMLCanvasElement, blob: Blob, quality: numbe
   if (current.blob.size >= minBytes) return { ...current, padded: false };
   const target = Math.min(maxBytes, minBytes + 512);
   const bytes = padJpeg(new Uint8Array(await current.blob.arrayBuffer()), target);
-  current = { blob: new Blob([bytes as BlobPart], { type: 'image/jpeg' }), quality: current.quality };
+  current = { blob: bytesToBlob(bytes, 'image/jpeg'), quality: current.quality };
   return { ...current, padded: true };
 }
 

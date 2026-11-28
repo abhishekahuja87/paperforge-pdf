@@ -10,6 +10,25 @@ export interface PageThumbnailItem {
   originalPageIndex: number; // 0-based index
   rotation: number; // 0, 90, 180, 270 degrees
   thumbnailUrl: string;
+  /** Which file the page comes from: 0 or missing is the main file, 1 and up are PDFs added with "Add pages from another PDF". */
+  source?: number;
+}
+
+export type PageAction = 'delete' | 'keep' | 'rotate' | 'front' | 'end';
+
+/** Applies one action to the pages with the given numbers (1-based, as shown on screen). Returns an error when no page would be left. */
+export function actOnPages(pages: PageThumbnailItem[], numbers: number[], action: PageAction): { pages?: PageThumbnailItem[]; error?: string } {
+  const chosen = new Set(numbers);
+  const picked = pages.filter((_, index) => chosen.has(index + 1));
+  const others = pages.filter((_, index) => !chosen.has(index + 1));
+  if (picked.length === 0) return { error: 'None of those pages exist.' };
+  switch (action) {
+    case 'delete': return others.length === 0 ? { error: 'A document must have at least one page.' } : { pages: others };
+    case 'keep': return { pages: picked };
+    case 'rotate': return { pages: pages.map((item, index) => (chosen.has(index + 1) ? { ...item, rotation: (item.rotation + 90) % 360 } : item)) };
+    case 'front': return { pages: [...picked, ...others] };
+    case 'end': return { pages: [...others, ...picked] };
+  }
 }
 
 /**
@@ -60,23 +79,30 @@ export async function loadPdfThumbnails(fileBuffer: ArrayBuffer): Promise<PageTh
  */
 export async function exportOrganizedPdf(
   originalBuffer: ArrayBuffer,
-  pages: PageThumbnailItem[]
+  pages: PageThumbnailItem[],
+  /** The PDFs added later, in the order they were added: page.source 1 is the first of these. */
+  extraBuffers: ArrayBuffer[] = [],
 ): Promise<Uint8Array> {
   if (pages.length === 0) {
     throw new Error('At least one page must remain to generate a PDF.');
   }
 
-  const sourcePdf = await PDFDocument.load(originalBuffer, { ignoreEncryption: true });
-  if (sourcePdf.isEncrypted) {
-    throw new Error('This PDF is password-protected. Remove the password with the Unlock PDF tool first.');
-  }
+  const buffers = [originalBuffer, ...extraBuffers];
   const targetPdf = await PDFDocument.create();
 
   // Copy pages in the exact order present in the thumbnail list. A page index of -1 is an added blank page, the size of
   // the page before it (or A4 when it comes first). The same index can appear twice when a page was duplicated.
-  const real = pages.filter((p) => p.originalPageIndex >= 0).map((p) => p.originalPageIndex);
-  const copiedPages = real.length > 0 ? await targetPdf.copyPages(sourcePdf, real) : [];
-  let copiedAt = 0;
+  const copied = new Map<PageThumbnailItem, Awaited<ReturnType<typeof targetPdf.copyPages>>[number]>();
+  for (let sourceIndex = 0; sourceIndex < buffers.length; sourceIndex += 1) {
+    const items = pages.filter((p) => p.originalPageIndex >= 0 && (p.source ?? 0) === sourceIndex);
+    if (items.length === 0) continue;
+    const sourcePdf = await PDFDocument.load(buffers[sourceIndex]!, { ignoreEncryption: true });
+    if (sourcePdf.isEncrypted) {
+      throw new Error('This PDF is password-protected. Remove the password with the Unlock PDF tool first.');
+    }
+    const made = await targetPdf.copyPages(sourcePdf, items.map((item) => item.originalPageIndex));
+    items.forEach((item, position) => copied.set(item, made[position]!));
+  }
   let lastSize: [number, number] = [595.28, 841.89];
 
   pages.forEach((item) => {
@@ -85,7 +111,7 @@ export async function exportOrganizedPdf(
       if (item.rotation % 360) blank.setRotation(degrees(item.rotation % 360));
       return;
     }
-    const page = copiedPages[copiedAt++]!;
+    const page = copied.get(item)!;
     const additionalRotation = item.rotation % 360;
     if (additionalRotation !== 0) {
       const currentRotation = page.getRotation().angle;

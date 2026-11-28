@@ -1,4 +1,5 @@
 import { INK, clamp, drawLogo, fillRect, fitText, line, lines, makePages, num, str, text, type Ctx } from './draw';
+import { niceDate } from './notice';
 import type { Family, Field, SheetDef } from './types';
 
 const GOLD = '#8a6d1f';
@@ -49,7 +50,8 @@ export function certSheet(s: CertSpec): SheetDef {
   const fields: Field[] = [
     { type: 'list', key: 'names', label: 'Names (optional)', hint: 'One per line, up to 30. Each gets a certificate. Leave empty for blank lines to write on.', max: 30 },
     { type: 'text', key: 'reason', label: 'Wording under the name', placeholder: s.reason, max: 160 },
-    { type: 'text', key: 'date', label: 'Date (optional)', placeholder: '20 November 2026', max: 24 },
+    { type: 'text', key: 'event', label: 'Event or programme (optional)', placeholder: 'Annual Sports Day 2026', max: 70 },
+    { type: 'date', key: 'date', label: 'Date (optional)' },
     { type: 'text', key: 'sign1', label: 'First signature label', placeholder: s.signers[0], max: 30 },
     { type: 'text', key: 'sign2', label: 'Second signature label', placeholder: s.signers[1], max: 30 },
     { type: 'select', key: 'border', label: 'Border', options: [{ value: 'double', label: 'Double line' }, { value: 'corners', label: 'Gold corners' }, { value: 'dotted', label: 'Dotted frame' }, { value: 'simple', label: 'Simple bold line' }, { value: 'band', label: 'Colour bands top and bottom' }, { value: 'sidebar', label: 'Colour side bar' }, { value: 'tinted', label: 'Tinted page with frame' }, { value: 'ribbon', label: 'Ribbon tabs' }] },
@@ -57,7 +59,7 @@ export function certSheet(s: CertSpec): SheetDef {
   ];
   return {
     id: s.id, label: s.label, hint: s.hint, path: `/${s.id}`, landscape: true, fields,
-    defaults: { names: '', reason: s.reason, date: '', sign1: s.signers[0], sign2: s.signers[1], border: 'double', blanks: 1 },
+    defaults: { names: '', reason: s.reason, event: '', date: '', sign1: s.signers[0], sign2: s.signers[1], border: 'double', blanks: 1 },
     build: (v, common) => {
       const names = lines(v, 'names', 30);
       const count = names.length > 0 ? names.length : clamp(num(v, 'blanks', 1), 1, 12);
@@ -76,8 +78,10 @@ export function certSheet(s: CertSpec): SheetDef {
         line(c, c.x + 35, c.y + 90, c.x + c.w - 35, c.y + 90, c.weight * 1.2);
         const reason = str(v, 'reason') || s.reason;
         fitText(c, c.x + 28, c.y + 108, c.w - 56, 34, reason, 13, false, 'middle');
+        const eventName = str(v, 'event');
+        if (eventName) fitText(c, c.x + 28, c.y + 134, c.w - 56, 14, eventName, 16, true, 'middle', c.accent);
         const base = c.y + c.h - 24;
-        const dateText = str(v, 'date');
+        const dateText = niceDate(str(v, 'date'));
         if (dateText) text(c, c.x + 40 + 30, base - 2, 11, dateText, false, 'middle', INK);
         line(c, c.x + 40, base, c.x + 100, base, c.weight * 1.2);
         text(c, c.x + 70, base + 5, 8.5, 'Date', false, 'middle', '#555555');
