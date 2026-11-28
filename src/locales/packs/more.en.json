@@ -171,6 +171,10 @@
           "When blank pages are needed, they normally go at the end, which pushes your real last page inside the booklet. If your last page is a back cover or a contact page, turn this on and the blanks go just before it, so it stays on the outside back."
         ],
         [
+          "What if my page count does not fill the last sheet?",
+          "The booklet uses pages in fours, so the tool adds blank pages. It tells you how many, and shows how many pages to add or remove so that no page is left blank."
+        ],
+        [
           "Is my file uploaded anywhere?",
           "No. The booklet maker runs in your browser on your own device, so your file is not sent to {{siteName}} or anyone else."
         ]
@@ -203,6 +207,10 @@
         [
           "Does it work on scanned PDFs?",
           "Yes. A scan is already a picture, so it simply loses its colour."
+        ],
+        [
+          "Can I see the result before converting?",
+          "Yes. A picture of page 1 shows the colour choice as it will look, and for black and white you can choose a cleaner cut-off that drops light grey or one that keeps faint pencil marks. After converting, the file size before and after is shown."
         ],
         [
           "Is my file uploaded anywhere?",
@@ -326,7 +334,8 @@
           "heading": "What the booklet maker does",
           "paragraphs": [
             "A booklet is made by folding sheets in half, so pages cannot be printed in their normal order. The first and last pages share a sheet, then the second and second-to-last, and so on.",
-            "This tool works that order out for you and lays two pages on each landscape sheet."
+            "This tool works that order out for you and lays two pages on each landscape sheet.",
+            "The booklet maker now tells you how many pages to add or remove so that no page is left blank on the last sheet."
           ]
         },
         {
@@ -358,7 +367,8 @@
           "heading": "What Grayscale PDF does",
           "paragraphs": [
             "Grayscale PDF converts a colour document to shades of grey, or to pure black and white. It is useful before printing, so you do not use colour ink for pages that do not need it.",
-            "You choose the quality, and every page is processed one by one on your device."
+            "You choose the quality, and every page is processed one by one on your device.",
+            "A picture of page 1 shows the result before you convert. Black and white has a cut-off choice, from clean (drops light grey) to keeping faint marks, and the size before and after is shown."
           ]
         },
         {

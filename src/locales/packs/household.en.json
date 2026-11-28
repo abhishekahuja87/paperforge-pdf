@@ -53,6 +53,14 @@
           "Yes. You can pick another currency. The amount in words is written for Indian rupees only; for other currencies the figure is shown without words."
         ],
         [
+          "How do I make receipts for a whole financial year?",
+          "Tap This financial year or Last financial year to fill in April to March. If the rent went up part-way, enter the month it changed and the new rent, and each receipt shows the right amount. The page also shows the total rent paid for your HRA declaration."
+        ],
+        [
+          "Can I add a payment reference?",
+          "Yes. Type a UPI reference, cheque number or transaction ID and it is printed on every receipt, so each one matches a line in your bank statement."
+        ],
+        [
           "Is my information saved?",
           "Only if you tick the remember box, in which case the names, PAN and address stay in your own browser storage. Do not tick it on a shared computer."
         ]
@@ -66,7 +74,8 @@
           "heading": "What a rent receipt is for",
           "paragraphs": [
             "A rent receipt is a short written acknowledgement from the landlord that rent for a period has been received. Tenants who get house rent allowance (HRA) are often asked for these receipts when they declare their investments and rent to their employer, and they are also useful as a plain record of what you paid and when.",
-            "This tool produces the receipts from a form. You enter who paid whom, how much and for which months, and it lays out one receipt per month in a clean format that you can print or save as a PDF."
+            "This tool produces the receipts from a form. You enter who paid whom, how much and for which months, and it lays out one receipt per month in a clean format that you can print or save as a PDF.",
+            "Pick this or last financial year in one tap, add a payment reference that is printed on every receipt, and enter a new rent from the month it changed, so each receipt shows what was actually paid. The page also totals the rent paid across the receipts."
           ]
         },
         {

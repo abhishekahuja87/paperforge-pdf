@@ -191,6 +191,10 @@
           "No. It places plain text and marks. To add a picture of your signature, use the Sign PDF tool on the file afterwards. It is not a certified digital signature."
         ],
         [
+          "How do I place text exactly on a small box?",
+          "Use Zoom to make the page larger, then tap the box. The text is centred on the spot you tap, and you can drag it to adjust. You can swipe to scroll the page without adding anything by mistake."
+        ],
+        [
           "Is my PDF uploaded or stored?",
           "Everything is done in your browser on your own device, and nothing you add is sent to {{siteName}} or saved on this site. The page still loads advertising and other resources from the network."
         ]
@@ -397,7 +401,8 @@
           "heading": "What Fill PDF is",
           "paragraphs": [
             "Fill PDF fills in the form fields of a PDF when it has them, and also lets you put text and marks directly on any page. You type, tap where it should go, and the file is saved with your additions.",
-            "The page is shown in your browser, and the new PDF is made on your device with the original pages unchanged underneath."
+            "The page is shown in your browser, and the new PDF is made on your device with the original pages unchanged underneath.",
+            "Zoom the page for small boxes, tap to place text centred on the spot, and swipe to scroll without adding anything by mistake."
           ]
         },
         {

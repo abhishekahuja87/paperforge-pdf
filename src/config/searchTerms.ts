@@ -267,6 +267,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'rangoli-dot-grid-printable': ['rangoli dots', 'rangoli grid', 'kolam dots', 'dot pattern sheet'],
   'vehicle-service-log-printable': ['car service record', 'bike service log', 'vehicle maintenance log', 'service history sheet'],
   'customer-order-register-printable': ['order book for tailor', 'bakery order register', 'customer order log', 'order notebook'],
+  'society-maintenance-receipt-book-printable': ['maintenance receipt book', 'society receipt book', 'rwa receipt book format', 'maintenance receipt format', 'apartment maintenance receipt'],
   'society-notice-template-printable': ['society notice', 'rwa notice', 'apartment notice template', 'notice for residents'],
   'content-calendar-printable': ['social media planner', 'instagram content plan', 'posting schedule', 'monthly content plan'],
   'door-sign-printable': ['open closed sign', 'door sign', 'do not disturb sign', 'shop door sign'],

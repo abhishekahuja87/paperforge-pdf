@@ -89,6 +89,10 @@
           "Treat it as your floor. Market rates, your experience, the value you bring to the client and your demand all matter. If the result is higher than what others in your field charge, look at your costs, your billable share or the kind of work you take."
         ],
         [
+          "What if I can bill more hours?",
+          "A table shows your hourly rate at 40, 50, 60, 70 and 80 percent billable hours. Each extra 10 percent you can bill lowers the rate you need, so raising your billable share can matter as much as raising your price."
+        ],
+        [
           "Is my information uploaded or stored?",
           "No. The calculation runs in your browser and nothing you enter is sent to {{siteName}}. The page still loads advertising and other resources from the network. A shared link contains only the numbers on the page."
         ]
@@ -178,7 +182,8 @@
           "heading": "What the Freelance Rate Calculator does",
           "paragraphs": [
             "It answers the question every freelancer, consultant and contractor asks sooner or later: how much should I charge? Instead of guessing or copying a number from someone else, you start with the income you need and work backwards to a rate. The result is an hourly rate, a day rate, a weekly and monthly revenue target and the total revenue you need in a year.",
-            "It works in twelve currencies and for any kind of independent work, from design and writing to development, tutoring and consulting."
+            "It works in twelve currencies and for any kind of independent work, from design and writing to development, tutoring and consulting.",
+            "A table shows how your hourly rate changes with the share of hours you can bill, from 40 to 80 percent. For rupees, the tool starts with rupee-sized numbers and notes when the yearly income you need passes the usual limit for GST registration on services."
           ]
         },
         {

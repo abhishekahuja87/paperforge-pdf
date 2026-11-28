@@ -109,6 +109,7 @@ export const MkFestivalCelebrationNoticePage = page('notice', 'festival-celebrat
 export const MkOfficeCircularTemplatePage = page('notice', 'office-circular-template-printable');
 export const MkGatePassPage = page('notice', 'gate-pass-printable');
 export const MkSocietyMaintenanceCollectionRegisterPage = page('ops', 'society-maintenance-collection-register-printable');
+export const MkSocietyMaintenanceReceiptBookPage = page('ops', 'society-maintenance-receipt-book-printable');
 export const MkParkingSlotAllotmentRegisterPage = page('ops', 'parking-slot-allotment-register-printable');
 export const MkSocietyComplaintRegisterPage = page('ops', 'society-complaint-register-printable');
 export const MkKeyRegisterPage = page('ops', 'key-register-printable');

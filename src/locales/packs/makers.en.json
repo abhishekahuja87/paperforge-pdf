@@ -666,6 +666,24 @@
         "List the flats, write the amount due, and record the date, mode and receipt number when each is paid."
       ]
     ],
+    "society-maintenance-receipt-book-printable": [
+      [
+        "Add the society name",
+        "Type your society's name so it prints at the top of every receipt, and add a logo if you have one."
+      ],
+      [
+        "Set the numbering",
+        "Choose a prefix such as MR/26-27/, the first receipt number and how many pages you need. Each page holds four receipts, numbered one after another."
+      ],
+      [
+        "Print what stays the same",
+        "Optionally print the period and the usual amount on every receipt, switch the counterfoil on or off, and keep or drop the tick boxes for cash, cheque and UPI."
+      ],
+      [
+        "Print, cut and bind",
+        "Print at actual size. Cut the pages and staple or bind them into a book, then fill the counterfoil and the receipt together and tear the receipt off."
+      ]
+    ],
     "parking-slot-allotment-register-printable": [
       [
         "Add a heading",
@@ -1231,6 +1249,10 @@
         [
           "Can I add the school name?",
           "Yes. Type it in the heading box and it prints at the top of every certificate."
+        ],
+        [
+          "Can I print the name of the event on the certificate?",
+          "Yes. Type the event or programme in its box and it is printed under the wording in bold. You can pick the date with a calendar, and type one name per line for a separate certificate for each person."
         ],
         [
           "Is my information uploaded or stored?",
@@ -1879,6 +1901,10 @@
           "Yes. Write it in the notice, or print the meeting agenda template separately."
         ],
         [
+          "Can I fill in the date, time and place without editing the text?",
+          "Yes. Pick the meeting date and type the time and place in the boxes. They are placed into the notice, and a blank line is printed for any box you leave empty. You can also add a second sheet for members to sign that they received the notice."
+        ],
+        [
           "Is my information uploaded or stored?",
           "No. The sheet is drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}} or saved on this device. The page still loads advertising and other resources from the network."
         ]
@@ -1911,6 +1937,10 @@
         [
           "Should I name defaulters?",
           "Consider your society's rules and privacy before naming anyone."
+        ],
+        [
+          "Can I fill in the month, amount and last date?",
+          "Yes. Type the month and amount, pick the last date, and add a late fee and how to pay if you wish. Lines for boxes you leave empty are left out. You can also add a sheet listing members who owe dues, with the flat numbers printed."
         ],
         [
           "Is my information uploaded or stored?",
@@ -2085,6 +2115,40 @@
         [
           "Is my information uploaded or stored?",
           "No. The sheet is drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}} or saved on this device. The page still loads advertising and other resources from the network."
+        ]
+      ]
+    },
+    "societyMaintenanceReceiptBookGuide": {
+      "title": "Society Maintenance Receipt Book Printable: Numbered Receipts with Counterfoil",
+      "subtitle": "Print a maintenance receipt book for your housing society: four numbered receipts on a page, each with a counterfoil to keep. Free, private and made in your browser.",
+      "faq": [
+        [
+          "What is on each receipt?",
+          "Each receipt has a printed number, a date line, the name of the person it was received from, the flat number, the period it is for, the amount in words and figures, tick boxes for cash, cheque and UPI or bank transfer, and a space for the treasurer or secretary to sign and stamp."
+        ],
+        [
+          "What is the counterfoil?",
+          "It is a narrow stub on the left with the same number, a date, the flat, the amount, the mode and the month. You fill it in with the receipt, tear the receipt off and keep the stub in the book as your record. You can switch it off if you only want plain receipts."
+        ],
+        [
+          "How are the receipts numbered?",
+          "You choose a first number and an optional prefix, such as MR/26-27/. The tool counts up from there, four receipts to a page, so page two of a book that starts at 1 begins at 005. Numbers have at least three digits."
+        ],
+        [
+          "Can I print the amount and month in advance?",
+          "Yes. If every flat pays the same amount for the same period, type them once and they print on every receipt and counterfoil. Leave them empty to write them by hand."
+        ],
+        [
+          "How many receipts can I print at once?",
+          "Up to 25 pages, which is 100 receipts. For a longer book, print again with the first number set to carry on from the last one."
+        ],
+        [
+          "Is this a legal receipt book?",
+          "It is a clear, numbered format for your own use. Your society's bye-laws and accounting rules decide what a valid receipt must show, so check them with your committee or auditor."
+        ],
+        [
+          "Is my information uploaded or stored?",
+          "No. The pages are drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}} or saved on this device unless you tick Remember. The page still loads advertising and other resources from the network."
         ]
       ]
     },
@@ -2655,7 +2719,8 @@
           "heading": "What the participation certificate is",
           "paragraphs": [
             "It is a landscape participation certificate with a name line, wording you can change, a date and two signatures.",
-            "It is drawn in your browser, and nothing you type is uploaded."
+            "It is drawn in your browser, and nothing you type is uploaded.",
+            "Type the event or programme name to print it under the wording, choose the date from a calendar, and enter one name per line to print a separate certificate for each person."
           ]
         },
         {
@@ -3092,7 +3157,8 @@
           "heading": "What the meeting notice is",
           "paragraphs": [
             "It is a notice of a general body meeting with a date, time, place, an agenda and a signature.",
-            "It is drawn in your browser, and nothing you type is uploaded."
+            "It is drawn in your browser, and nothing you type is uploaded.",
+            "Pick the meeting date and type the time and place in boxes instead of editing the text, and switch on a second sheet where each member signs that the notice was received."
           ]
         },
         {
@@ -3115,7 +3181,8 @@
           "heading": "What the maintenance reminder is",
           "paragraphs": [
             "It is a polite reminder notice about maintenance charges for a month, with a line on how to pay.",
-            "It is drawn in your browser, and nothing you type is uploaded."
+            "It is drawn in your browser, and nothing you type is uploaded.",
+            "Fill in the month, amount per flat and last date, with an optional late fee and way to pay. Optional lines disappear when left empty. A second sheet lists members with dues by flat."
           ]
         },
         {
@@ -3243,6 +3310,31 @@
           "heading": "Using it well",
           "paragraphs": [
             "Print a sheet for each month, fill it as payments arrive and file it with the receipt book."
+          ]
+        }
+      ]
+    },
+    "society-maintenance-receipt-book-printable": {
+      "sections": [
+        {
+          "heading": "What the receipt book contains",
+          "paragraphs": [
+            "Each A4 page holds four receipts, one under the other. A receipt has its number printed at the top, a society name taken from the heading box, a date line, a line for the member's name, the flat number, the period the money is for, the sum in words, an amount box in figures and a place for the treasurer or secretary to sign and stamp.",
+            "Three tick boxes show how it was paid: cash, cheque with a number, or UPI or bank transfer with a reference. Writing the reference on the receipt makes it easy to match a payment with the bank statement when the accounts are checked."
+          ]
+        },
+        {
+          "heading": "Numbering and the counterfoil",
+          "paragraphs": [
+            "Numbers run in order from the first number you choose. Add a prefix such as MR/26-27/ to show the year, and the book will print MR/26-27/001, MR/26-27/002 and so on. When a book ends, start the next one at the following number so no two receipts ever share a number.",
+            "The counterfoil on the left repeats the number and asks for the date, flat, amount, mode and month. Write both parts at once, tear along the dashed line and keep the stub. If a receipt is spoilt, write cancelled across it and keep it in the book, so every number is accounted for."
+          ]
+        },
+        {
+          "heading": "Printing and binding",
+          "paragraphs": [
+            "Print at 100 percent, not scaled to fit, so the dashed edge and the boxes stay the right size. For a book, print on single sheets, cut or keep them whole, and staple or bind them along the top. Carbon paper or a sheet of carbonless paper under the receipt gives you a copy without writing twice.",
+            "Print the amount and period once if the whole society pays the same maintenance for the same quarter. For different amounts, leave them empty and write each one by hand. Keep the collection register next to the book and write the receipt number in it."
           ]
         }
       ]

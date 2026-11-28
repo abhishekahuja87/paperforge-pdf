@@ -1779,6 +1779,10 @@
           "Choose Passport photo 35 × 45 mm under quick presets. It sets the size at 300 DPI and a 100 KB limit, which you can change. The tool resizes your picture; it does not replace a photo taken to the official rules."
         ],
         [
+          "Can I share the resized picture straight from my phone?",
+          "Yes. Where your phone allows it, a Share button next to Download sends the picture to WhatsApp, email or another app without saving it first."
+        ],
+        [
           "Can I resize an image to 20 KB, 30 KB, 50 KB, 100 KB or 200 KB?",
           "Yes. Tap one of the KB buttons under Maximum file size, or type any limit from 5 KB up. Very small limits on large, detailed pictures may not be reachable, and the tool tells you when that happens."
         ]
@@ -1901,6 +1905,14 @@
         [
           "Is there a limit on how many pages I can organize?",
           "There is no fixed page limit in the interface, but rendering and reorganizing large PDFs may take longer or exceed available browser memory."
+        ],
+        [
+          "Can I delete or move several pages at once?",
+          "Yes. Type page numbers such as 1-3, 8 in the Pages by number box and choose Delete, Keep only, Rotate, Move to the start or Move to the end. Fill in odd or even pages in one tap, and undo any change."
+        ],
+        [
+          "Can I add pages from another PDF?",
+          "Yes. Use Add pages from another PDF. Its pages are added at the end with the file name shown on each, and you can then move, rotate or delete them like any other page."
         ],
         [
           "How do I put pages in a different order and turn one sideways?",
@@ -3502,7 +3514,8 @@
         {
           "heading": "What Organize PDF does",
           "paragraphs": [
-            "Organize PDF shows thumbnails of every page in a PDF so you can reorder, rotate and delete pages visually, then saves a new file. The pages in the output are copies of the original pages, so text and graphics stay vector and the pages are not converted to images; only the thumbnails you see are small JPEG previews."
+            "Organize PDF shows thumbnails of every page in a PDF so you can reorder, rotate and delete pages visually, then saves a new file. The pages in the output are copies of the original pages, so text and graphics stay vector and the pages are not converted to images; only the thumbnails you see are small JPEG previews.",
+            "Type page numbers to delete, keep, rotate or move several pages at once, and add pages from another PDF at the end."
           ]
         },
         {
@@ -3950,7 +3963,8 @@
         {
           "heading": "What Image Resizer does",
           "paragraphs": [
-            "Image Resizer reduces a picture to a maximum file size in KB and can also set an exact width and height. This tool re-encodes your picture as a JPG and searches for the highest quality that still fits under the size you choose, so the picture keeps as much detail as the limit allows."
+            "Image Resizer reduces a picture to a maximum file size in KB and can also set an exact width and height. This tool re-encodes your picture as a JPG and searches for the highest quality that still fits under the size you choose, so the picture keeps as much detail as the limit allows.",
+            "Where your phone supports it, a Share button sends the resized picture straight to WhatsApp, email or another app."
           ]
         },
         {
