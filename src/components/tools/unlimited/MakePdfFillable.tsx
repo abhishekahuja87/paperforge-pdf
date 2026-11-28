@@ -5,7 +5,7 @@ import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult, StartOverButton } from '../../common/SaveResult';
 import { useProtectedPdf } from '../../common/ProtectedPdfGate';
 import { useResultFile } from '../../../lib/useResultFile';
-import {Trash2 } from 'lucide-react';
+import { Trash2, Wand2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
@@ -15,6 +15,7 @@ import { Toggle, card, heading } from '../../common/PanelKit';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { displayRectToPage, displaySize, normRotation } from '../../../lib/unlimited/geometry';
 import { PDFJS_ASSETS } from '../../../lib/pdf/pdfjsAssets';
+import { detectFields } from '../../../lib/unlimited/detectFields';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -39,6 +40,7 @@ export const MakePdfFillable: React.FC = () => {
   const [draft, setDraft] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [finding, setFinding] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const nextId = useRef(1);
 
@@ -99,6 +101,41 @@ export const MakePdfFillable: React.FC = () => {
     setFields((list) => [...list, { id, page, kind, name: `${kind === 'text' ? 'Text' : kind === 'check' ? 'Check' : 'Choice'}${count}`, options: 'Yes, No', multiline: false, x, y, w, h }]);
   };
 
+  /** Looks for blank lines, boxes and tick boxes on every page and adds a field for each one that is not already covered. */
+  const findFields = async () => {
+    if (!bytes) return;
+    setFinding(true); setMessage('');
+    const task = pdfjsLib.getDocument({ ...PDFJS_ASSETS, data: new Uint8Array(bytes.slice(0)) });
+    try {
+      const doc = await task.promise;
+      const added: FieldSpec[] = [];
+      const taken = new Set(fields.map((field) => field.name.trim().toLowerCase()));
+      const covered = (spec: { page: number; x: number; y: number; w: number; h: number }) => [...fields, ...added].some((field) => field.page === spec.page
+        && Math.min(field.x + field.w, spec.x + spec.w) - Math.max(field.x, spec.x) > Math.min(field.w, spec.w) * 0.5
+        && Math.min(field.y + field.h, spec.y + spec.h) - Math.max(field.y, spec.y) > Math.min(field.h, spec.h) * 0.5);
+      for (let number = 1; number <= doc.numPages; number += 1) {
+        const pdfPage = await doc.getPage(number);
+        const guesses = await detectFields(pdfPage, pdfjsLib.OPS);
+        for (const guess of guesses) {
+          if (covered({ page: number, ...guess })) continue;
+          let fieldName = doc.numPages > 1 && taken.has(guess.name.toLowerCase()) ? `${guess.name} p${number}` : guess.name;
+          for (let n = 2; taken.has(fieldName.toLowerCase()); n += 1) fieldName = `${guess.name} ${n}`;
+          taken.add(fieldName.toLowerCase());
+          const id = nextId.current; nextId.current += 1;
+          added.push({ id, page: number, kind: guess.kind, name: fieldName, options: 'Yes, No', multiline: guess.multiline, x: guess.x, y: guess.y, w: guess.w, h: guess.h });
+        }
+        pdfPage.cleanup();
+      }
+      setFields((list) => [...list, ...added]);
+      const pagesWith = new Set(added.map((field) => field.page)).size;
+      setMessage(added.length
+        ? `Found ${added.length} ${added.length === 1 ? 'field' : 'fields'} on ${pagesWith} ${pagesWith === 1 ? 'page' : 'pages'}. Check each page: remove any you do not need, rename them, and draw any that were missed.`
+        : 'No blank lines, boxes or tick boxes were found. A scanned form is a picture, so draw the fields by hand, or run it through Scan to Searchable PDF first.');
+    } catch {
+      setMessage('Could not read the page layout. Draw the fields by hand instead.');
+    } finally { setFinding(false); void task.destroy(); }
+  };
+
   const patch = (id: number, change: Partial<FieldSpec>) => setFields((list) => list.map((field) => (field.id === id ? { ...field, ...change } : field)));
 
   const save = async () => {
@@ -123,8 +160,10 @@ export const MakePdfFillable: React.FC = () => {
         if (spec.kind === 'text') {
           const field = form.createTextField(fieldName);
           if (spec.multiline) field.enableMultiline();
-          field.setFontSize(spec.multiline ? 11 : Math.max(6, Math.min(12, rect.height * 0.7)));
+          // The field must be on the page before its font size is set: a new field has no default appearance until then,
+          // and pdf-lib refuses to set the size, which used to make every PDF with a text box fail to save.
           field.addToPage(target, { ...look, font });
+          field.setFontSize(spec.multiline ? 11 : Math.max(6, Math.min(12, rect.height * 0.7)));
         } else if (spec.kind === 'check') {
           form.createCheckBox(fieldName).addToPage(target, look);
         } else {
@@ -135,7 +174,8 @@ export const MakePdfFillable: React.FC = () => {
       }
       saved.set(new Blob([(await doc.save()) as BlobPart], { type: 'application/pdf' }), generateFileName(`${name || 'document'}-fillable`, 'pdf'), { key: settingsKey });
       setMessage('Open the saved file in a PDF viewer to type in the boxes, or use the Fill PDF tool.');
-    } catch {
+    } catch (error) {
+      console.error('Make PDF Fillable: could not add the fields', error);
       setMessage('Could not add the fields. If the PDF is protected, unlock it first. Field names should be plain letters and digits, and a drop-down needs at least one option.');
     } finally { setBusy(false); }
   };
@@ -157,6 +197,10 @@ export const MakePdfFillable: React.FC = () => {
       {bytes && (
         <div className={`${card} space-y-3`}>
           <h2 className={heading}>Draw the fields</h2>
+          <button type="button" onClick={() => void findFields()} disabled={finding} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-orange-300 bg-orange-50 px-4 text-sm font-bold text-orange-900 transition hover:bg-orange-100 disabled:opacity-60">
+            <Wand2 className="h-4 w-4" aria-hidden="true" />{finding ? 'Looking at every page...' : 'Find fields automatically'}
+          </button>
+          <p className="text-[11px] text-slate-500">Finds blank lines such as Name: ______, dotted lines, empty boxes and small squares for ticks, and names each field from the label beside it. You can then remove, rename or add fields.</p>
           <ChoiceButtons label="Add a" value={kind} onChange={(value) => setKind(value as Kind)} options={(['text', 'check', 'choice'] as Kind[]).map((value) => ({ value, label: KIND_LABEL[value] }))} />
           <p className="text-xs text-slate-600">{kind === 'check' ? 'Tap the page where the tick box should go.' : 'Drag across the page to draw the box.'}</p>
           <label className="text-xs font-semibold text-slate-700">Page

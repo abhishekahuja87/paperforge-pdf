@@ -601,3 +601,86 @@ export const GUIDE_DEPTH: Record<string, GuideSection[]> = {
     ] },
   ],
 };
+
+/**
+ * A second round: "Questions people ask" for the shortest guides, added after their first extra sections. Same rules
+ * as above. Merged into GUIDE_DEPTH below so guides.ts needs no change.
+ */
+const QUESTIONS: Record<string, GuideSection[]> = {
+  'old-vs-new-tax-regime-fy-2026-27': [{ heading: 'Questions people ask', paragraphs: [
+    'Can I choose a different regime each year? Salaried people without business income can generally pick the regime each year when they file their return. People with business income have stricter rules on switching back. Check the current rules on incometax.gov.in before you decide.',
+    'I told my employer one regime. Can I file under the other? Your employer deducts tax during the year based on what you declared, but the choice that counts is the one made in your return, within the rules for your type of income. If the regimes differ, the tax due or refund is settled when you file.',
+    'Which deductions still count in the new regime? The standard deduction applies in both. Most others, such as 80C investments, 80D health insurance, HRA and home loan interest on a self-occupied house, are old-regime items. Before switching, add up the deductions you would actually claim, not the maximum limits, and compare with the Income Tax Calculator.',
+  ] }],
+  'how-to-make-fair-random-teams-and-draws': [{ heading: 'Questions people ask', paragraphs: [
+    'What if the number of people does not divide evenly? The team maker keeps team sizes within one of each other, so 11 players in two teams become 6 and 5. If equal teams matter, add a substitute or let the smaller team pick who sits out each round.',
+    'How do I show the draw was not fixed? Share the full list first, pick on a screen everyone can see, and post the result straight away in the group. Each draw uses the browser’s secure random numbers, so pressing the button again gives a fresh, independent result.',
+    'Can I draw prizes in order? Yes. Pick one winner at a time with Do not pick the same name twice turned on, starting from the smallest prize, so nobody wins twice and the last winner gets the main prize.',
+  ] }],
+  'how-to-password-protect-a-pdf': [{ heading: 'Questions people ask', paragraphs: [
+    'What if I forget the password? It cannot be recovered or reset, by us or anyone else, because the file is locked with it. Keep a copy of the original unprotected file in a safe place, and store the password in a password manager.',
+    'Why is the protected file larger? Each page is redrawn as a picture before it is locked, and pictures take more space than text. If the size matters, compress or split the original first, then protect it.',
+    'How do I remove the password later? Open the file in Unlock PDF and type the password you set. You need the password; the tool does not break into files you cannot open.',
+  ] }],
+  'how-to-run-a-secret-santa-draw-on-one-phone': [{ heading: 'Questions people ask', paragraphs: [
+    'Does it work with an odd number of people? Yes. Every person gives one gift and receives one, in a chain, so any number of three or more works.',
+    'What if someone cannot be there? Let them open their own name later on the same phone, or the organiser can read it out to them privately. Each name can be opened only once, so keep the phone safe until everyone has seen theirs.',
+    'Can we do it again if something goes wrong? Yes. Start a new draw and pass the phone round again. It is fairest to agree before the first draw what would count as a reason to redo it.',
+  ] }],
+  'how-to-merge-pdf-files': [{ heading: 'Questions people ask', paragraphs: [
+    'Is there a limit on how many files I can merge? MyDailyUtils sets no limit; the only limit is your device’s memory. On a phone, very many large scans can be slow, so merge in two steps if needed.',
+    'What happens to pages of different sizes? Each page keeps its own size, so an A4 page and a Letter page stay as they were. If the result must be one size, run it through Resize PDF Page Size afterwards.',
+    'Can I merge on my phone? Yes. Choose the files from your phone’s storage or a cloud app, arrange them and save; the merged file goes to your downloads.',
+  ] }],
+  'how-to-split-a-pdf': [{ heading: 'Questions people ask', paragraphs: [
+    'Does splitting lower the quality? No. The chosen pages are copied as they are, with their text and pictures unchanged.',
+    'How do I split a file into many parts at once? Use Smart Split PDF, which can cut a file every few pages, at blank pages, at bookmarks or by file size, and gives all the parts together.',
+    'Can I keep only the odd or even pages? Type them in the page list, such as 1, 3, 5, 7. For long documents it is quicker to delete the pages you do not want with Delete PDF Pages.',
+  ] }],
+  'how-to-calculate-in-hand-salary-from-ctc': [{ heading: 'Questions people ask', paragraphs: [
+    'Why is my first salary different from later months? Joining partway through a month, one-time deductions and the tax deducted on your declarations can all change the first payslip. Compare a full month’s payslip with the estimate.',
+    'Does the tax regime change my in-hand pay? Yes. Tax is the largest deduction for many people, and the two regimes can give quite different figures. The Salary Calculator lets you choose the regime; try both.',
+    'Is gratuity part of my in-hand pay? No. When an employer includes gratuity in CTC, it is money set aside for when you leave after the qualifying period, not paid monthly.',
+  ] }],
+  'how-to-make-a-pdf-smaller': [{ heading: 'Questions people ask', paragraphs: [
+    'Why did Compress PDF hardly change my scan? A scan is made of pictures, and Compress PDF cleans up the file structure without shrinking the pictures inside. Shrink the page images first and rebuild the PDF, as this guide explains.',
+    'How small can a page be and still be readable? A page image about 1,200 pixels wide in JPG at medium quality usually keeps printed text readable on screen. Zoom in on the smallest text before you send the file.',
+    'The form wants one file under the limit, but mine is bigger. What can I do? Reduce the images, remove pages the form did not ask for, or ask whether the portal accepts several files, in which case split the PDF into parts.',
+  ] }],
+  'how-to-write-an-amount-in-words-on-a-cheque': [{ heading: 'Questions people ask', paragraphs: [
+    'What if I make a mistake on the cheque? Do not correct it. Write "Cancelled" across it, keep it for your records, and write a new one. Banks often refuse cheques with corrections in the amount.',
+    'Should I write "Rupees" at the start or the end? Both styles are common, for example "Rupees Twelve Thousand Only" or "Twelve Thousand Rupees Only". Use one style consistently and leave no space before the words.',
+    'How do I write an amount with paise? Add the paise after the rupees, for example "Five Hundred Rupees and Fifty Paise Only", and write the figure as 500.50.',
+  ] }],
+  'understanding-bmi-what-it-is-and-its-limits': [{ heading: 'Questions people ask', paragraphs: [
+    'Can I use BMI for my child? Not the adult categories. Children are compared with others of the same age and sex using growth charts, so ask a paediatrician.',
+    'I lift weights and my BMI says overweight. Is that wrong? It may be. BMI cannot tell muscle from fat, so very muscular people can read as overweight. Waist size and how you feel and perform give a fuller picture.',
+    'How often should I check it? For most adults, now and then is enough, such as once a month at the same time of day, and watch the trend rather than single readings.',
+  ] }],
+  'what-is-cagr-and-how-to-use-it': [{ heading: 'Questions people ask', paragraphs: [
+    'Can CAGR be negative? Yes. If the end value is below the start, the CAGR is negative, showing the average yearly loss.',
+    'Should I use CAGR for my SIP? Not on its own. A SIP adds money every month, so a single start and end value overstates or understates the return. XIRR, which counts the date of each instalment, is the right measure for regular investments.',
+    'Can I work out CAGR for less than a year? You can, but it turns a short-term change into a yearly rate, which can look extreme. For periods under a year, the simple percentage change is easier to read.',
+  ] }],
+  'how-to-create-a-strong-password': [{ heading: 'Questions people ask', paragraphs: [
+    'Is a password manager safe? A reputable password manager encrypts your passwords with your master password, so they are much safer than reused passwords or notes. Turn on two-step verification for the manager itself.',
+    'How often should I change passwords? Change one when there is a reason, such as a breach or sharing it, rather than on a fixed schedule. A long, unique password does not get weaker with time.',
+    'Can I use the same strong password for a few sites? It is better not to. If one site leaks it, every site using it is at risk. A password manager makes a different one for each site easy.',
+  ] }],
+  'how-to-make-a-gif-from-photos-with-no-watermark': [{ heading: 'Questions people ask', paragraphs: [
+    'Why is my GIF bigger than the photos? A GIF stores every picture in full, with a limited set of colours. A smaller width, fewer pictures or a short video can be smaller for the same moment.',
+    'Will it play in WhatsApp and on social media? Most apps play GIFs; some convert them to a short video when you send them. Check how it looks after posting.',
+    'How many pictures should I use? Enough to tell the story. Five to ten pictures make a clear slideshow; more is only worth it for smooth motion.',
+  ] }],
+  'how-to-make-a-upi-scan-and-pay-stand-for-your-shop': [{ heading: 'Questions people ask', paragraphs: [
+    'Does the stand show my bank account number? No. The code holds your UPI ID, the name you typed and, if you set one, a fixed amount. The customer’s app shows the name registered with your bank when they scan.',
+    'Can I make stands for two UPI IDs? Yes. Make one stand for each ID, and label them clearly, for example by counter, so payments go where you expect.',
+    'What if a customer’s payment fails? Ask them to check their app for a confirmed payment, and check your own alert. Hand over goods only when the money shows on your side.',
+  ] }],
+  'how-to-calculate-percentages-and-discounts': [{ heading: 'Questions people ask', paragraphs: [
+    'What percent of 250 is 40? Divide the part by the whole and multiply by 100: 40 ÷ 250 × 100 = 16%.',
+    'If a price rises 10% and then falls 10%, is it back where it started? No. 100 becomes 110, then 110 less 10% is 99, so it ends 1% lower.',
+    'How do I find the price before a discount when I only know the sale price? Divide by what is left after the discount. A sale price of 840 after 30% off was 840 ÷ 0.70 = 1,200.',
+  ] }],
+};
+for (const [slug, sections] of Object.entries(QUESTIONS)) GUIDE_DEPTH[slug] = [...(GUIDE_DEPTH[slug] ?? []), ...sections];
