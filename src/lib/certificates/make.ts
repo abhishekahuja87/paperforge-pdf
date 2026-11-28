@@ -1,4 +1,5 @@
 /** Putting the certificates into a PDF, or into a zip with one PDF for each person. The fixed part is stored once in each PDF, so the files stay small. */
+import { pdfBlob } from '../pdf/toBlob';
 import { drawPersonal, drawTemplate, personalBox, SIZE, type CertificateLook, type CertificateWords, type Person } from './draw';
 
 const pause = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
@@ -33,7 +34,7 @@ export async function makeOnePdf(people: Person[], look: CertificateLook, words:
   const doc = await PDFDocument.create(); doc.setTitle(words.title || 'Certificates'); doc.setCreator('MyDailyUtils');
   const template = await doc.embedJpg(await templateBytes(look, words));
   for (let n = 0; n < people.length; n += 1) { if (cancelled()) return null; await addPage(doc, template, look, people[n]!); onProgress(n + 1); await pause(); }
-  return new Blob([(await doc.save()) as BlobPart], { type: 'application/pdf' });
+  return pdfBlob(await doc.save());
 }
 
 const safeName = (name: string) => name.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'certificate';
