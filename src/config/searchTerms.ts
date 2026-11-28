@@ -42,7 +42,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'image-converter': ['jpg to png', 'png to jpg', 'webp to jpg', 'heic to jpg', 'convert photo format'],
   'image-resizer': ['resize photo', 'passport photo size', 'signature size', 'exam photo size', 'photo to 20kb', 'resize image in kb', 'change image dimensions', 'resize in pixels', 'signature resizer', '20kb image converter', 'resize signature', 'increase image size in kb', 'image between 10kb and 20kb'],
   'qr-code-scanner': ['scan qr', 'qr reader', 'read qr from image', 'upi qr scan', 'wifi qr'],
-  'make-pdf-fillable': ['create fillable form', 'add text box to pdf', 'fillable pdf', 'fillable pdf creator', 'create fillable pdf'],
+  'make-pdf-fillable': ['create fillable form', 'add text box to pdf', 'fillable pdf', 'fillable pdf creator', 'create fillable pdf', 'detect form fields automatically', 'auto fillable pdf', 'add fields to pdf form'],
   'smart-split-pdf': ['split scanned batch', 'split at blank pages', 'split by size'],
   'bulk-image-tools': ['resize many photos', 'batch image', 'bulk watermark'],
   'pdf-bates-numbering': ['bates stamp', 'stamp pages', 'header footer pdf'],

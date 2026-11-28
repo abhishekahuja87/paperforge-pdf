@@ -1462,3 +1462,9 @@ Checked in the app with generated PDFs and images: booklet with back cover and o
 - [ ] On the live site, open DevTools > Network on /pdf-to-images, convert a PDF, and check there are no requests to cdn.jsdelivr.net.
 - [ ] EMI Calculator FAQ "Does this include prepayment or rate changes?" describes Extra payments.
 - [ ] Open a tournament schedule page with nothing saved, then check Application > Local storage: no mdu-fixtures key until you change something.
+
+## Make PDF Fillable: automatic fields (2026-11-28)
+Checked in the app with a generated two-page form: Find fields automatically found Name (underscores), Date of birth (dots), Phone and Signature (drawn lines), Married and Single (squares) and Address (an empty box, several lines) on each page, skipped the page border and a box with text inside, named page 2 fields "… p2", and saved 8 working fields; Fill PDF lists them and fills them.
+- [ ] Try a real government or bank form made on a computer: most blanks are found; remove extras and draw what was missed.
+- [ ] Draw a text box by hand on any PDF and save: it now saves (it used to fail with "Could not add the fields").
+- [ ] A scanned form: the tool says nothing was found and suggests drawing by hand.

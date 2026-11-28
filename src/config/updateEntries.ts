@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-28',
+    path: '/make-pdf-fillable',
+    tool: 'Make PDF Fillable',
+    title: 'Find form fields automatically, and text boxes save again',
+    summary: 'Press Find fields automatically to place text boxes and tick boxes on the blank lines, empty boxes and squares of a form, named from their labels. Also fixed: a PDF with a text box could fail to save.',
+  },
+  {
+    date: '2026-11-28',
     path: '/pdf-tools',
     tool: 'PDF tools',
     title: 'Scanned PDFs draw correctly and pages show much faster',

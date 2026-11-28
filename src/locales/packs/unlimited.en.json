@@ -6,8 +6,8 @@
         "Open any PDF: a typed document, a form or a scan."
       ],
       [
-        "Draw the fields",
-        "Pick Text box, Tick box or Drop-down list, then drag on the page (or tap, for a tick box) where the field should go."
+        "Find or draw the fields",
+        "Press Find fields automatically to place fields on the blank lines, boxes and tick boxes, or pick Text box, Tick box or Drop-down list and drag on the page (tap, for a tick box)."
       ],
       [
         "Name them",
@@ -116,11 +116,11 @@
       "faq": [
         [
           "What does Make PDF Fillable do?",
-          "It adds real form fields to a PDF: text boxes, tick boxes and drop-down lists. The person who gets the file can click or tap them and type their answers, without printing."
+          "It adds real form fields to a PDF: text boxes, tick boxes and drop-down lists. Press Find fields automatically and it places them on the blank lines, empty boxes and small squares it finds, named from the labels beside them; you can also draw fields by hand. The person who gets the file can click or tap them and type their answers."
         ],
         [
           "Does it work on a scanned form?",
-          "Yes. A scan is a picture of a page, and the fields are placed on top of it where you draw them."
+          "Yes, by hand. A scan is a picture of a page, so Find fields automatically has no lines or text to read on it; draw the fields where they belong instead."
         ],
         [
           "Can I use it on a phone?",
@@ -137,6 +137,10 @@
         [
           "Can I add more fields later?",
           "Yes. Open the fillable PDF here again and add new fields, giving each a new name. This tool adds fields; to type your answers, use Fill PDF."
+        ],
+        [
+          "How does Find fields automatically work?",
+          "It reads the page for blank lines typed as underscores or dots (Name: ________), lines drawn to write on, empty boxes of a typing height and small squares for ticks. Each becomes a text box or a tick box named from the label to its left (or to its right, for a tick box). Page borders, tables and boxes that already hold text are skipped. Always check each page: remove any field you do not need, rename fields and draw any that were missed."
         ],
         [
           "Is my file uploaded or stored?",
@@ -330,6 +334,13 @@
           "paragraphs": [
             "Many forms are plain PDFs that people print, write on and scan again. A fillable form saves that effort for the person filling it in and gives you answers that are clear to read. Creating fillable fields is often a paid feature of desktop PDF software; here it is free, with no limit on pages.",
             "It suits event sign-ups, school and club forms, price lists, checklists, feedback sheets and any form you send out more than once."
+          ]
+        },
+        {
+          "heading": "Finding the fields for you",
+          "paragraphs": [
+            "Most forms already show where answers go: a line after a label, an empty box, a small square to tick. Find fields automatically reads those from the page and places a field on each one, so a two-page application form is ready in seconds instead of drawing every box. Each field is named from the label beside it, such as Name, Phone or Married, which also makes the answers easy to read later.",
+            "It works on PDFs made on a computer, where lines and text are part of the file. It cannot see into a scanned picture, so draw those fields by hand. It is careful by design: borders, tables and boxes with text in them are left alone, and fields you already drew are not doubled. Check every page before you save."
           ]
         },
         {
