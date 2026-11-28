@@ -50,6 +50,12 @@ export function rentMonths(start: string, end: string, payDay: number): RentMont
   return result;
 }
 
+/** The Indian financial year (April to March) that contains `today`, or the one `back` years earlier, as two yyyy-mm months. */
+export function financialYear(today: Date, back = 0): { start: string; end: string; label: string } {
+  const startYear = (today.getMonth() >= 3 ? today.getFullYear() : today.getFullYear() - 1) - back;
+  return { start: `${startYear}-04`, end: `${startYear + 1}-03`, label: `${startYear}-${String(startYear + 1).slice(2)}` };
+}
+
 /** How many months lie between the two months, counting both ends, without the cap. 0 when invalid. */
 export function monthSpan(start: string, end: string): number {
   const from = parseMonth(start);

@@ -8,6 +8,7 @@ import { PdfFileBar } from '../../common/PdfFileBar';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult, StartOverButton } from '../../common/SaveResult';
 import { useResultFile } from '../../../lib/useResultFile';
+import { pdfBlob } from '../../../lib/pdf/toBlob';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { bookletPlan, makeBooklet } from '../../../lib/more/booklet';
 import { PAGE_SIZES, type PageSizeId } from '../../../lib/more/pageSize';
@@ -50,7 +51,7 @@ export const BookletMaker: React.FC = () => {
     try {
       const result = await makeBooklet(pdf.source.bytes, { paper, rightToLeft, gutter: Math.max(0, Number(gutter) || 0) * 2.835, backCover, sheetsPerSet, manualDuplex: manual, reverseBacks, rotateBacks });
       const setText = result.sets > 1 ? `, in ${result.sets} sets to fold separately` : '';
-      saved.set(new Blob([result.pdf as BlobPart], { type: 'application/pdf' }), generateFileName('booklet', 'pdf', { base: pdf.source.name }), { key: settingsKey, detail: `${result.sheets} sheets of paper, ${result.sheets * 2} printed sides${setText}` });
+      saved.set(pdfBlob(result.pdf), generateFileName('booklet', 'pdf', { base: pdf.source.name }), { key: settingsKey, detail: `${result.sheets} sheets of paper, ${result.sheets * 2} printed sides${setText}` });
     } catch { pdf.setMessage('Could not make a booklet from this PDF. If it is damaged, try the Sanitize PDF tool first.'); } finally { setBusy(false); }
   };
 
@@ -81,6 +82,7 @@ export const BookletMaker: React.FC = () => {
             {blanks > 0 ? `, with ${blanks} blank ${blanks === 1 ? 'page' : 'pages'} added ${backCover ? 'before the last page' : 'at the end'}` : ''}
             {sets > 1 ? `, folded as ${sets} sets` : ''}.
           </p>
+          {blanks > 0 && pages > 4 && <p className="text-[11px] text-slate-500">Tip: a booklet uses pages in fours. With {blanks} more {blanks === 1 ? 'page' : 'pages'} (or {4 - blanks} fewer) the last sheet would be full and no page would be left blank.</p>}
           {showPreview && plan && (
             <div className="space-y-2" aria-label="Pages on each printed side">
               {plan.sets.map((setSides, setIndex) => (

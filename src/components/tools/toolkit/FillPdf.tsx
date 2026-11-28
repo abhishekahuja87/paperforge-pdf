@@ -12,6 +12,7 @@ import { Note } from '../../common/CalcKit';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
 import { Slider, Toggle, card, heading } from '../../common/PanelKit';
 import { generateFileName } from '../../../lib/pdf/naming';
+import { pdfBlob } from '../../../lib/pdf/toBlob';
 import { applyFormFields, readFormFields, type FieldEntry, type FormFieldInfo } from '../../../lib/toolkit/formFields';
 import { PDFJS_ASSETS } from '../../../lib/pdf/pdfjsAssets';
 
@@ -47,6 +48,8 @@ export const FillPdf: React.FC = () => {
   const [message, setMessage] = useState('');
   const canvas = useRef<HTMLCanvasElement>(null);
   const drag = useRef<number | null>(null);
+  const tapStart = useRef<{ x: number; y: number } | null>(null);
+  const [zoom, setZoom] = useState('1');
   const nextId = useRef(1);
   const [view, setView] = useState({ w: 1, h: 1 });
 
@@ -132,7 +135,7 @@ export const FillPdf: React.FC = () => {
         const colour = rgb(r, g, b);
         const px = item.x * width; const py = height - item.y * height;
         if (item.kind === 'text') {
-          target.drawText(item.text, { x: px, y: py - item.size * 0.8, size: item.size, font, color: colour });
+          target.drawText(item.text, { x: px, y: py - item.size * 0.3, size: item.size, font, color: colour });
         } else {
           const s = item.size; const left = px - s / 2; const top = py + s / 2;
           const stroke = Math.max(1, s * 0.12);
@@ -145,7 +148,7 @@ export const FillPdf: React.FC = () => {
           }
         }
       }
-      saved.set(new Blob([(await doc.save()) as BlobPart], { type: 'application/pdf' }), generateFileName(`${name || 'document'}-filled`, 'pdf'), { key: settingsKey });
+      saved.set(pdfBlob(await doc.save()), generateFileName(`${name || 'document'}-filled`, 'pdf'), { key: settingsKey });
     } catch {
       setMessage('Could not fill this PDF. If it is protected, unlock it first. A form field may also contain a character it cannot hold: use plain letters and digits there, then try again.');
     } finally { setBusy(false); }
@@ -212,17 +215,26 @@ export const FillPdf: React.FC = () => {
       {bytes && (
         <div className={`${card} space-y-3`}>
           <h2 className={heading}>Tap the page to place it</h2>
-          <p className="text-[11px] text-slate-500">Tap an empty spot to add. Drag something you added to move it.</p>
+          <p className="text-[11px] text-slate-500">Tap a spot to add. The text is centred on the spot you tap, so tap on the line or in the box. Drag something you added to move it, and swipe to scroll. Use Zoom for small boxes.</p>
           <label className="text-xs font-semibold text-slate-700">Page
             <select value={page} onChange={(event) => setPage(Number(event.target.value))} className="ml-2 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs">
               {Array.from({ length: pages }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
             </select>
           </label>
+          <ChoiceButtons label="Zoom the page" value={zoom} onChange={setZoom} options={[{ value: '1', label: 'Fit' }, { value: '1.6', label: 'Larger' }, { value: '2.4', label: 'Largest' }]} />
+          <div className={zoom === '1' ? '' : 'max-h-[70vh] overflow-auto rounded-lg border border-slate-200'}>
           <div
-            className="relative mx-auto w-full max-w-xl cursor-crosshair touch-none select-none overflow-hidden rounded-lg border border-slate-300 bg-white"
-            onPointerDown={addAt}
-            onPointerMove={move}
-            onPointerUp={() => { drag.current = null; }}
+            className="relative mx-auto cursor-crosshair select-none overflow-hidden rounded-lg border border-slate-300 bg-white"
+            style={{ width: zoom === '1' ? '100%' : `${Number(zoom) * 100}%`, maxWidth: zoom === '1' ? '36rem' : undefined, touchAction: 'pan-x pan-y' }}
+            onPointerDown={(event) => { tapStart.current = { x: event.clientX, y: event.clientY }; }}
+            onPointerMove={(event) => { if (drag.current !== null) move(event); }}
+            onPointerUp={(event) => {
+              const begun = tapStart.current; tapStart.current = null;
+              const wasDragging = drag.current !== null; drag.current = null;
+              // A tap places something; a swipe that scrolls the page does not.
+              if (!wasDragging && begun && Math.hypot(event.clientX - begun.x, event.clientY - begun.y) < 10) addAt(event);
+            }}
+            onPointerCancel={() => { tapStart.current = null; drag.current = null; }}
             onPointerLeave={() => { drag.current = null; }}
           >
             <canvas ref={canvas} className="block h-auto w-full" />
@@ -232,8 +244,8 @@ export const FillPdf: React.FC = () => {
                 onPointerDown={(event) => { event.stopPropagation(); drag.current = item.id; }}
                 className="absolute cursor-move whitespace-nowrap outline outline-1 outline-dashed outline-orange-400"
                 style={item.kind === 'text'
-                  ? { left: `${item.x * 100}%`, top: `${item.y * 100}%`, fontSize: item.size * scale, lineHeight: 1, color: item.color, fontFamily: 'Helvetica, Arial, sans-serif' }
-                  : { left: `${item.x * 100}%`, top: `${item.y * 100}%`, width: item.size * scale, height: item.size * scale, transform: 'translate(-50%, -50%)', color: item.color }}
+                  ? { left: `${item.x * 100}%`, top: `${item.y * 100}%`, transform: 'translateY(-50%)', fontSize: item.size * scale, lineHeight: 1, color: item.color, fontFamily: 'Helvetica, Arial, sans-serif', touchAction: 'none' }
+                  : { left: `${item.x * 100}%`, top: `${item.y * 100}%`, width: item.size * scale, height: item.size * scale, transform: 'translate(-50%, -50%)', color: item.color, touchAction: 'none' }}
               >
                 {item.kind === 'text' ? item.text : (
                   <svg viewBox="0 0 10 10" className="h-full w-full" fill="none" stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -242,6 +254,7 @@ export const FillPdf: React.FC = () => {
                 )}
               </div>
             ))}
+          </div>
           </div>
           {items.length > 0 && (
             <ul className="space-y-1">

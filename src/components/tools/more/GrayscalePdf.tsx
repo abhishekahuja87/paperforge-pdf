@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { Note } from '../../common/CalcKit';
@@ -10,6 +10,8 @@ import { PdfFileBar } from '../../common/PdfFileBar';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult, StartOverButton } from '../../common/SaveResult';
 import { useResultFile } from '../../../lib/useResultFile';
+import { pdfBlob } from '../../../lib/pdf/toBlob';
+import { formatFileSize } from '../../../lib/pdf/fileName';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { safeRenderScale } from '../../../lib/pdf/renderScale';
 import { toGray, type GrayMode } from '../../../lib/more/grayscale';
@@ -26,12 +28,49 @@ export const GrayscalePdf: React.FC = () => {
   const pdf = usePdfSource(() => saved.clear());
   const [mode, setMode] = useState<GrayMode>('gray');
   const [quality, setQuality] = useState('150');
+  const [cutoff, setCutoff] = useState('160');
+  const [previewReady, setPreviewReady] = useState(false);
+  const preview = useRef<HTMLCanvasElement>(null);
+  const firstPage = useRef<ImageData | null>(null);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState('');
 
-  const settingsKey = JSON.stringify([pdf.source?.name, pdf.source?.size, mode, quality]);
+  const settingsKey = JSON.stringify([pdf.source?.name, pdf.source?.size, mode, quality, cutoff]);
   const outdated = saved.isOutdated(settingsKey);
   const startOver = () => { saved.clear(); pdf.clear(); };
+
+  // A small picture of page 1, drawn once per file, so the person sees what the choice does before converting.
+  useEffect(() => {
+    firstPage.current = null; setPreviewReady(false);
+    const source = pdf.source;
+    if (!source) return undefined;
+    let cancelled = false;
+    const task = pdfjsLib.getDocument({ ...PDFJS_ASSETS, data: new Uint8Array(source.bytes.slice(0)) });
+    void (async () => {
+      try {
+        const doc = await task.promise; const page = await doc.getPage(1);
+        const base = page.getViewport({ scale: 1 });
+        const viewport = page.getViewport({ scale: Math.min(2, 360 / base.width) });
+        const canvas = document.createElement('canvas'); canvas.width = Math.round(viewport.width); canvas.height = Math.round(viewport.height);
+        const context = canvas.getContext('2d', { willReadFrequently: true });
+        if (!context || cancelled) return;
+        context.fillStyle = '#ffffff'; context.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: context, viewport, canvas }).promise;
+        if (!cancelled) { firstPage.current = context.getImageData(0, 0, canvas.width, canvas.height); setPreviewReady(true); }
+      } catch { /* the preview is a bonus; converting still works */ }
+    })();
+    return () => { cancelled = true; void task.destroy(); };
+  }, [pdf.source]);
+  useEffect(() => {
+    const element = preview.current; const base = firstPage.current;
+    if (!element || !base || !previewReady) return;
+    element.width = base.width; element.height = base.height;
+    const context = element.getContext('2d');
+    if (!context) return;
+    const copy = new ImageData(new Uint8ClampedArray(base.data), base.width, base.height);
+    toGray(copy.data, mode, Number(cutoff));
+    context.putImageData(copy, 0, 0);
+  }, [previewReady, mode, cutoff]);
 
   const run = async () => {
     if (!pdf.source) return;
@@ -53,7 +92,7 @@ export const GrayscalePdf: React.FC = () => {
         context.fillStyle = '#ffffff'; context.fillRect(0, 0, canvas.width, canvas.height);
         await page.render({ canvasContext: context, viewport, canvas }).promise;
         const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
-        toGray(pixels.data, mode);
+        toGray(pixels.data, mode, Number(cutoff));
         context.putImageData(pixels, 0, 0);
         const blob = await toBlob(canvas, mode === 'gray' ? 'image/jpeg' : 'image/png', 0.85);
         if (!blob) throw new Error('image');
@@ -65,7 +104,9 @@ export const GrayscalePdf: React.FC = () => {
         page.cleanup();
         if (number % 2 === 0) await tick();
       }
-      saved.set(new Blob([await out.save() as BlobPart], { type: 'application/pdf' }), generateFileName('grayscale', 'pdf', { base: pdf.source.name, details: mode === 'gray' ? 'grey' : 'bw' }), { key: settingsKey, detail: `${doc.numPages} pages in ${mode === 'gray' ? 'greys' : 'black and white'}` });
+      const bytes = await out.save();
+      const change = bytes.length < pdf.source.size ? `${formatFileSize(pdf.source.size)} to ${formatFileSize(bytes.length)}` : `${formatFileSize(bytes.length)}, larger than the original ${formatFileSize(pdf.source.size)} because the pages are pictures`;
+      saved.set(pdfBlob(bytes), generateFileName('grayscale', 'pdf', { base: pdf.source.name, details: mode === 'gray' ? 'grey' : 'bw' }), { key: settingsKey, detail: `${doc.numPages} pages in ${mode === 'gray' ? 'greys' : 'black and white'}, ${change}` });
     } catch { pdf.setMessage('Could not convert this PDF. Try a lower quality, or close other tabs for a very large file.'); }
     finally { void task.destroy(); setBusy(false); setProgress(''); }
   };
@@ -81,6 +122,11 @@ export const GrayscalePdf: React.FC = () => {
           <h2 className={heading}>Colour settings</h2>
           <ChoiceButtons label="Convert to" value={mode} onChange={(value) => setMode(value as GrayMode)} options={[{ value: 'gray', label: 'Shades of grey' }, { value: 'blackwhite', label: 'Black and white only' }]} />
           <ChoiceButtons label="Quality" value={quality} onChange={setQuality} options={[{ value: '100', label: 'Smaller file' }, { value: '150', label: 'Balanced' }, { value: '220', label: 'Sharper' }]} />
+          {mode === 'blackwhite' && <ChoiceButtons label="Black and white cut-off" value={cutoff} onChange={setCutoff} options={[{ value: '120', label: 'Clean (drops grey)' }, { value: '160', label: 'Normal' }, { value: '200', label: 'Keeps faint marks' }]} />}
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-2">
+            <p className="mb-1 text-[11px] font-semibold text-slate-700">Page 1 as it will look{!previewReady ? ' (loading…)' : ''}</p>
+            <canvas ref={preview} role="img" aria-label="Preview of page 1 after conversion" className="mx-auto block max-h-80 w-auto max-w-full rounded border border-slate-200 bg-white" />
+          </div>
           <p className="text-xs text-slate-600">Each page is redrawn as a picture, so text can no longer be selected or searched. Keep your original if you need that. Black and white only suits text pages and drawings, not photos.</p>
         </div>
       )}

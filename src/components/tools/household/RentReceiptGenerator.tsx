@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { CalcFooter, Note, SelectField, calcCard } from '../../common/CalcKit';
 import { fieldClass } from '../../common/FieldKit';
 import { CURRENCIES, formatMoney } from '../../../lib/freelancers/currency';
-import { HRA_PAN_LIMIT, MAX_RECEIPT_MONTHS, formatDay, isPanShape, monthSpan, rentMonths, rupeesInWords } from '../../../lib/household/rent';
+import { HRA_PAN_LIMIT, MAX_RECEIPT_MONTHS, financialYear, formatDay, isPanShape, monthSpan, rentMonths, rupeesInWords, type RentMonth } from '../../../lib/household/rent';
 import { PrintCreditToggle } from '../../common/PrintCredit';
 import { printAs } from '../../../lib/pdf/printName';
 
@@ -53,6 +53,9 @@ export const RentReceiptGenerator: React.FC = () => {
   const [payDay, setPayDay] = useState('1');
   const [mode, setMode] = useState('Bank transfer');
   const [stamp, setStamp] = useState(false);
+  const [reference, setReference] = useState('');
+  const [revFrom, setRevFrom] = useState('');
+  const [revRent, setRevRent] = useState('');
 
   useEffect(() => {
     const saved = loadDetails();
@@ -68,9 +71,14 @@ export const RentReceiptGenerator: React.FC = () => {
   const months = rentMonths(start, end, Number(payDay));
   const pages: typeof months[] = [];
   for (let i = 0; i < months.length; i += PER_PAGE) pages.push(months.slice(i, i + PER_PAGE));
-  const words = currency === 'INR' ? rupeesInWords(amount) : '';
+  const revisedTyped = Number(revRent.replace(/,/g, ''));
+  const revised = Number.isFinite(revisedTyped) && revisedTyped > 0 && revisedTyped <= MAX_RENT ? revisedTyped : 0;
+  /** The rent for one month: the new rent from the month the rent changed, the usual rent before it. */
+  const rentFor = (month: RentMonth) => (revFrom && revised > 0 && month.from.slice(0, 7) >= revFrom ? revised : amount);
+  const total = months.reduce((sum, month) => sum + rentFor(month), 0);
   const pan = details.pan.trim().toUpperCase();
-  const annual = amount * 12;
+  const annual = Math.max(amount, revised) * 12;
+  const today = new Date();
 
   return (
     <section className={calcCard}>
@@ -86,9 +94,18 @@ export const RentReceiptGenerator: React.FC = () => {
           <Field label="First month" type="month" value={start} onChange={setStart} />
           <Field label="Last month" type="month" value={end} onChange={setEnd} />
           <Field label="Day of the month it was paid (1 to 28)" value={payDay} onChange={setPayDay} />
+          <Field label="Payment reference (optional)" value={reference} onChange={setReference} placeholder="UPI ref, cheque no. or transaction ID" hint="Printed on each receipt, so it matches your bank statement." />
+          <Field label="Rent changes from (optional)" type="month" value={revFrom} onChange={setRevFrom} hint="For a rent increase part-way through the period." />
+          <Field label="Rent after the change" value={revRent} onChange={setRevRent} placeholder="16500" />
           <SelectField label="How it was paid" value={mode} onChange={setMode} options={['Bank transfer', 'UPI', 'Cheque', 'Cash'].map((item) => ({ value: item, label: item }))} />
         </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+          <span className="font-semibold text-slate-700">Quick months:</span>
+          {[0, 1].map((back) => { const fy = financialYear(today, back); return <button key={back} type="button" onClick={() => { setStart(fy.start); setEnd(fy.end); }} className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50">{back === 0 ? 'This' : 'Last'} financial year ({fy.label})</button>; })}
+        </div>
         {span > MAX_RECEIPT_MONTHS && <p role="alert" className="mt-2 text-xs text-rose-800">That range is {span} months. Receipts are made for the first {MAX_RECEIPT_MONTHS}; make a second set for the rest.</p>}
+        {revFrom && revRent.trim() !== '' && revised === 0 && <p role="alert" className="mt-2 text-xs text-rose-800">Enter the new monthly rent as a positive number, for example 16500.</p>}
+        {amount > 0 && months.length > 0 && <p role="status" className="mt-2 text-xs text-slate-700">{months.length} {months.length === 1 ? 'receipt' : 'receipts'}, rent paid in total <strong>{formatMoney(total, currency, 0)}</strong>{revFrom && revised > 0 ? ' (with the change of rent)' : ''}. Keep this total handy for your HRA declaration.</p>}
         {amountInvalid && <p role="alert" className="mt-2 text-xs text-rose-800">Enter the monthly rent as a positive number, for example 15000.</p>}
         {span === 0 && <p role="alert" className="mt-2 text-xs text-rose-800">Choose a last month that is the same as or after the first month.</p>}
         {currency === 'INR' && amount > 0 && annual > HRA_PAN_LIMIT && !isPanShape(pan) && <p role="status" className="mt-2 text-xs text-amber-800">Yearly rent is about {formatMoney(annual, 'INR', 0)}. For an HRA claim above Rs 1 lakh a year, employers usually ask for the landlord's PAN, so add it above.</p>}
@@ -122,9 +139,9 @@ export const RentReceiptGenerator: React.FC = () => {
                   <p className="text-right text-[11px] text-slate-600">Date: {formatDay(month.paidOn)}</p>
                 </header>
                 <p className="mt-3 leading-relaxed">
-                  Received with thanks from <strong>{details.tenant || 'Tenant name'}</strong> the sum of <strong>{formatMoney(amount, currency)}</strong>
-                  {words && <> ({words})</>} as rent for the period <strong>{formatDay(month.from)}</strong> to <strong>{formatDay(month.to)}</strong>
-                  {details.address ? <> for the property at {details.address}</> : null}, paid by {mode.toLowerCase()}.
+                  Received with thanks from <strong>{details.tenant || 'Tenant name'}</strong> the sum of <strong>{formatMoney(rentFor(month), currency)}</strong>
+                  {currency === 'INR' && rentFor(month) > 0 && <> ({rupeesInWords(rentFor(month))})</>} as rent for the period <strong>{formatDay(month.from)}</strong> to <strong>{formatDay(month.to)}</strong>
+                  {details.address ? <> for the property at {details.address}</> : null}, paid by {mode.toLowerCase()}{reference.trim() ? ` (reference ${reference.trim()})` : ''}.
                 </p>
                 <footer className="mt-4 flex items-end justify-between gap-3">
                   <div className="text-[11px] text-slate-600">

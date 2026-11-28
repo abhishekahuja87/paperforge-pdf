@@ -10,7 +10,7 @@ export const formatMoney = (value: number, currency: string, fractionDigits?: nu
   if (!Number.isFinite(value)) return '-';
   const digits = fractionDigits ?? (currency === 'JPY' ? 0 : 2);
   try {
-    return new Intl.NumberFormat(undefined, { style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+    return new Intl.NumberFormat(currency === 'INR' ? 'en-IN' : undefined, { style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
   } catch {
     return `${currency} ${value.toFixed(digits)}`;
   }
