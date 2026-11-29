@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AdvancedOptions } from '../common/AdvancedOptions';
 import { ColorField } from '../common/ColorPicker';
 import { PdfFileBar } from '../common/PdfFileBar';
 import { SaveResult, StartOverButton } from '../common/SaveResult';
@@ -215,6 +216,7 @@ export const WatermarkPdf: React.FC = () => {
           </div>
 
           {/* Sliders: Size, Rotation, Opacity */}
+          <AdvancedOptions>
           <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="space-y-1">
@@ -306,6 +308,7 @@ export const WatermarkPdf: React.FC = () => {
               </div>
             )}
           </div>
+          </AdvancedOptions>
 
           {/* Error Message */}
           {errorMessage && (
