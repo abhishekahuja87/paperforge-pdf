@@ -19,6 +19,20 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-29',
+    path: '/printable-planner-maker',
+    tool: 'Printable Planner Maker',
+    title: 'Shorter page: layout and ink options are tucked away',
+    summary: 'What to make and Dates stay in view; the layout options and the ink and line options each open with one tap, already filled in.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/powerpoint-makers',
+    tool: 'PowerPoint Makers',
+    title: 'Shorter page: font and extras sit under Show advanced options',
+    summary: 'On every PowerPoint maker the starter, fields, outline and design stay in view; the font and the extra switches are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
     path: '/invitation-card-maker',
     tool: 'Invitation Card Maker',
     title: 'Shorter page: extra options now sit under Show advanced options',

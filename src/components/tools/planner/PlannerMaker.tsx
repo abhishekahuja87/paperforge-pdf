@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Download, Printer, RotateCcw } from 'lucide-react';
 import { Note, SelectField } from '../../common/CalcKit';
@@ -116,7 +117,8 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
 
           <div className={card}>
             <h2 className={heading}>3. Layout</h2>
-            <div className="mt-3 space-y-3">
+            <AdvancedOptions showLabel="Show layout options" hideLabel="Hide layout options">
+            <div className="space-y-3">
               <SelectField label="Page size" value={settings.page} onChange={(page) => update({ page: page as PageSizeId })} options={Object.entries(PAGE_SIZES).map(([value, item]) => ({ value, label: item.label }))} />
               <ChoiceButtons label="Orientation" value={settings.landscape ? 'landscape' : 'portrait'} onChange={(value) => update({ landscape: value === 'landscape' })} options={[{ value: 'landscape', label: 'Landscape' }, { value: 'portrait', label: 'Portrait' }]} />
               <Slider label="Margin" value={settings.margin} min={4} max={30} step={1} onChange={(margin) => update({ margin })} />
@@ -133,14 +135,17 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                 </>
               )}
             </div>
+            </AdvancedOptions>
           </div>
 
           <div className={card}>
             <h2 className={heading}>4. Ink and lines</h2>
-            <div className="mt-3 space-y-3">
+            <AdvancedOptions showLabel="Show ink and line options" hideLabel="Hide ink and line options">
+            <div className="space-y-3">
               <StylePicker value={{ tone: settings.tone, theme: settings.theme, font: settings.font }} onChange={(patch) => update(patch)} />
               <ChoiceButtons label="Line weight" value={settings.weight} onChange={(value) => update({ weight: value as Weight })} options={(Object.entries(WEIGHTS) as [Weight, { label: string }][]).map(([value, item]) => ({ value, label: item.label }))} />
             </div>
+            </AdvancedOptions>
           </div>
         </div>
 
