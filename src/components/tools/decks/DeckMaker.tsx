@@ -1,4 +1,5 @@
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Download } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -101,6 +102,7 @@ export const DeckMaker: React.FC<{ spec: DeckSpec }> = ({ spec }) => {
           </div>
           <p className="mt-1 text-[11px] text-slate-500">{c.designHint}</p>
         </div>
+        <AdvancedOptions><div className="space-y-3">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{c.font}</p><ChoiceButtons label={c.font} value={state.font} onChange={(v) => set('font', v)} options={c.fonts} /></div>
         {!spec.quiz && (
           <label className="flex items-start gap-2 text-xs font-semibold text-slate-700">
@@ -109,6 +111,7 @@ export const DeckMaker: React.FC<{ spec: DeckSpec }> = ({ spec }) => {
           </label>
         )}
         {spec.quiz && <div><p className="mb-1 text-xs font-semibold text-slate-700">{c.answers}</p><ChoiceButtons label={c.answers} value={state.answers} onChange={(v) => set('answers', v as State['answers'])} options={c.answerOptions} /></div>}
+        </div></AdvancedOptions>
       </section>
 
       {brackets && <Note>{c.bracket}</Note>}
