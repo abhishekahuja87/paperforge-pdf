@@ -10,6 +10,7 @@ import { PresetGrid, type Preset } from './PresetGrid';
 import { makeRow, readRows, RowsEditor, type Column, type FormRow } from './RowsEditor';
 import { TimedPlayer } from './TimedPlayer';
 import { FIELD, LABEL, ORANGE } from './ui';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 
 interface Saved { rows: FormRow[]; seconds: number; logo: string }
 const COLUMNS: Column[] = [
@@ -43,14 +44,18 @@ export const NoticeBoard: React.FC = () => {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <section className={`${calcCard} space-y-4`}>
-        <PresetGrid presets={BOARDS} active={active} hint="Pick a sample, then replace the words with your own." onPick={(id) => { const board = BOARDS.find((entry) => entry.id === id); if (!board) return; update({ rows: board.notices.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, rows: [] }); setActive(null); }} clearLabel="Clear the notices and start again" />
+        <PresetGrid compact presets={BOARDS} active={active} hint="Pick a sample, then replace the words with your own." onPick={(id) => { const board = BOARDS.find((entry) => entry.id === id); if (!board) return; update({ rows: board.notices.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, rows: [] }); setActive(null); }} clearLabel="Clear the notices and start again" />
       </section>
       <div ref={ref} className="scroll-mt-[69px]">
         <RowsEditor title="Messages" columns={COLUMNS} rows={saved.rows} onChange={(rows) => { update({ rows }); setActive(null); }} blank={{ title: '', text: '', theme: 'orange', image: '', video: '' }} addLabel="Add a message" empty="No messages yet. Pick a sample above or add your own." />
       </div>
       <section className={`${calcCard} space-y-4`}>
-        <label className={`${LABEL} max-w-xs`}>Seconds on each message<input type="number" inputMode="numeric" min={3} max={300} value={saved.seconds} onChange={(event) => update({ seconds: Number(event.target.value) })} className={FIELD} /></label>
-        <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Logo in the corner (optional)" />
+        <AdvancedOptions>
+          <div className="space-y-4">
+            <label className={`${LABEL} max-w-xs`}>Seconds on each message<input type="number" inputMode="numeric" min={3} max={300} value={saved.seconds} onChange={(event) => update({ seconds: Number(event.target.value) })} className={FIELD} /></label>
+            <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Logo in the corner (optional)" />
+          </div>
+        </AdvancedOptions>
         <p className="text-sm font-semibold text-stone-800">{notices.length === 0 ? 'Add some messages to start.' : `${notices.length} ${notices.length === 1 ? 'message' : 'messages'}, about ${notices.length * clampInt(saved.seconds, 3, 300, 8)} seconds for one round. It keeps looping.`}</p>
         <button type="button" onClick={() => setPlaying(true)} disabled={notices.length === 0} className={ORANGE}><Play className="h-4 w-4" aria-hidden="true" />Show on screen</button>
         <Note>Open this page on the screen and tap Show on screen. The messages loop until you close it. Your messages and pictures are saved only in this browser (if it is full, pictures may not be kept). A video plays muted and looping during its message, comes from your device and is not uploaded, but it is not kept when you reload the page, so add it again next time. Keep videos short.</Note>

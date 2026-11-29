@@ -12,6 +12,7 @@ import { LogoField } from './LogoField';
 import { PresetGrid, type Preset } from './PresetGrid';
 import { ScreenShell } from './ScreenShell';
 import { CHECK, FIELD, LABEL, ORANGE } from './ui';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 
 type StartMode = 'press' | 'clock';
 interface Saved { title: string; subject: string; startMode: StartMode; startTime: string; minutes: number; warn: number; rules: string; sound: boolean; theme: Theme; logo: string }
@@ -89,14 +90,12 @@ export const ExamHall: React.FC = () => {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <section className={`${calcCard} space-y-4`}>
-        <PresetGrid presets={PRESETS} active={active} hint="Pick a length, then change anything below." onPick={(id) => { const preset = PRESETS.find((entry) => entry.id === id); if (!preset) return; update(preset.values); setActive(id); }} onClear={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(null); }} clearLabel="Reset to the starting values" />
+        <PresetGrid compact presets={PRESETS} active={active} hint="Pick a length, then change anything below." onPick={(id) => { const preset = PRESETS.find((entry) => entry.id === id); if (!preset) return; update(preset.values); setActive(id); }} onClear={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(null); }} clearLabel="Reset to the starting values" />
       </section>
       <section className={`${calcCard} space-y-4`}>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className={LABEL}>Exam name<input type="text" value={saved.title} onChange={(event) => { update({ title: event.target.value }); setActive(null); }} className={FIELD} /></label>
-          <label className={LABEL}>Subject, class or paper (optional)<input type="text" value={saved.subject} onChange={(event) => update({ subject: event.target.value })} placeholder="For example Maths, Class 10" className={FIELD} /></label>
           <label className={LABEL}>Length (minutes)<input type="number" inputMode="numeric" min={1} max={600} value={saved.minutes} onChange={(event) => { update({ minutes: Number(event.target.value) }); setActive(null); }} className={FIELD} /></label>
-          <label className={LABEL}>Warning for the last (minutes, 0 for none)<input type="number" inputMode="numeric" min={0} max={600} value={saved.warn} onChange={(event) => update({ warn: Number(event.target.value) })} className={FIELD} /></label>
         </div>
         <div role="radiogroup" aria-label="When the exam starts" className="grid gap-2 sm:grid-cols-2">
           {([['press', 'Start when I press the button', 'The clock starts the moment you tap Start the exam.'], ['clock', 'Start at a set time', 'The screen counts down to the start time you choose.']] as const).map(([id, label, blurb]) => (
@@ -112,14 +111,22 @@ export const ExamHall: React.FC = () => {
             <button type="button" onClick={() => update({ startTime: nowTime() })} className="mt-1 text-[11px] font-semibold text-orange-800 underline">Use the time now</button>
           </label>
         )}
-        <label className={LABEL}>Rules shown on the screen (one per line)
-          <textarea rows={5} value={saved.rules} onChange={(event) => update({ rules: event.target.value })} className={FIELD} />
-        </label>
-        <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-          <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => update({ sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Beep when the exam starts, the warning begins and time is up</label>
-        </div>
-        <ThemePicker name="exam-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
-        <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="School or centre logo in the corner (optional)" />
+        <AdvancedOptions>
+          <div className="space-y-4">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className={LABEL}>Subject, class or paper (optional)<input type="text" value={saved.subject} onChange={(event) => update({ subject: event.target.value })} placeholder="For example Maths, Class 10" className={FIELD} /></label>
+              <label className={LABEL}>Warning for the last (minutes, 0 for none)<input type="number" inputMode="numeric" min={0} max={600} value={saved.warn} onChange={(event) => update({ warn: Number(event.target.value) })} className={FIELD} /></label>
+            </div>
+            <label className={LABEL}>Rules shown on the screen (one per line)
+              <textarea rows={5} value={saved.rules} onChange={(event) => update({ rules: event.target.value })} className={FIELD} />
+            </label>
+            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+              <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => update({ sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Beep when the exam starts, the warning begins and time is up</label>
+            </div>
+            <ThemePicker name="exam-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
+            <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="School or centre logo in the corner (optional)" />
+          </div>
+        </AdvancedOptions>
         <button type="button" onClick={start} disabled={saved.startMode === 'clock' && !clockStart} className={ORANGE}><Play className="h-4 w-4" aria-hidden="true" />Start the exam screen</button>
         <Note>The screen shows the current time, the time left, when the exam started and ends, and your rules. It turns amber for the last minutes and red when time is up. Your settings are saved only in this browser. Check the clock on the device against the hall clock before you begin.</Note>
       </section>

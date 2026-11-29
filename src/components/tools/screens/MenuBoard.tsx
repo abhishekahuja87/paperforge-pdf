@@ -11,6 +11,7 @@ import { PresetGrid, type Preset } from './PresetGrid';
 import { makeRow, readRows, RowsEditor, type Column, type FormRow } from './RowsEditor';
 import { TimedPlayer } from './TimedPlayer';
 import { FIELD, LABEL, ORANGE } from './ui';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 
 interface Saved { shop: string; rows: FormRow[]; perPage: number; seconds: number; currency: string; theme: Theme; logo: string }
 const COLUMNS: Column[] = [
@@ -47,24 +48,28 @@ export const MenuBoard: React.FC = () => {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <section className={`${calcCard} space-y-4`}>
-        <PresetGrid presets={MENUS} active={active} hint="Pick a sample, then replace the names and prices with your own." onPick={(id) => { const menu = MENUS.find((entry) => entry.id === id); if (!menu) return; update({ shop: menu.shop, rows: menu.items.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, shop: 'Our Menu', rows: [] }); setActive(null); }} clearLabel="Clear the items and start again" />
+        <PresetGrid compact presets={MENUS} active={active} hint="Pick a sample, then replace the names and prices with your own." onPick={(id) => { const menu = MENUS.find((entry) => entry.id === id); if (!menu) return; update({ shop: menu.shop, rows: menu.items.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, shop: 'Our Menu', rows: [] }); setActive(null); }} clearLabel="Clear the items and start again" />
         <label className={LABEL}>Shop or board name<input type="text" value={saved.shop} onChange={(event) => update({ shop: event.target.value })} className={FIELD} /></label>
       </section>
       <div ref={ref} className="scroll-mt-[69px]">
         <RowsEditor title="Items" columns={COLUMNS} rows={saved.rows} onChange={(rows) => { update({ rows }); setActive(null); }} blank={{ section: '', name: '', price: '', note: '', image: '' }} addLabel="Add an item" empty="No items yet. Pick a sample above, add an item, or paste many at once." bulk={{ keys: ['name', 'price', 'note'], hint: 'One item per line: name | price | note. Items you paste go in no section, so set the Section afterwards if you use sections.', example: 'Masala chai | 20\nSamosa | 15 | Served hot' }} />
       </div>
       <section className={`${calcCard} space-y-4`}>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className={LABEL}>Items on each screen
-            <select value={saved.perPage} onChange={(event) => update({ perPage: Number(event.target.value) })} className={FIELD}>{[3, 4, 5, 6, 8, 10].map((count) => <option key={count} value={count}>{count}</option>)}</select>
-          </label>
-          <label className={LABEL}>Seconds on each screen<input type="number" inputMode="numeric" min={3} max={300} value={saved.seconds} onChange={(event) => update({ seconds: Number(event.target.value) })} className={FIELD} /></label>
-          <label className={LABEL}>Put this before prices that are only numbers
-            <select value={saved.currency} onChange={(event) => update({ currency: event.target.value })} className={FIELD}>{CURRENCIES.map(([value, label]) => <option key={label} value={value}>{label}</option>)}</select>
-          </label>
-        </div>
-        <ThemePicker name="menu-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
-        <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Shop logo in the corner (optional)" />
+        <AdvancedOptions>
+          <div className="space-y-4">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className={LABEL}>Items on each screen
+                <select value={saved.perPage} onChange={(event) => update({ perPage: Number(event.target.value) })} className={FIELD}>{[3, 4, 5, 6, 8, 10].map((count) => <option key={count} value={count}>{count}</option>)}</select>
+              </label>
+              <label className={LABEL}>Seconds on each screen<input type="number" inputMode="numeric" min={3} max={300} value={saved.seconds} onChange={(event) => update({ seconds: Number(event.target.value) })} className={FIELD} /></label>
+              <label className={LABEL}>Put this before prices that are only numbers
+                <select value={saved.currency} onChange={(event) => update({ currency: event.target.value })} className={FIELD}>{CURRENCIES.map(([value, label]) => <option key={label} value={value}>{label}</option>)}</select>
+              </label>
+            </div>
+            <ThemePicker name="menu-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
+            <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Shop logo in the corner (optional)" />
+          </div>
+        </AdvancedOptions>
         <p className="text-sm font-semibold text-stone-800">{items.length === 0 ? 'Add some items to start.' : `${items.length} ${items.length === 1 ? 'item' : 'items'} on ${slides.length} ${slides.length === 1 ? 'screen' : 'screens'}, about ${slides.length * clampInt(saved.seconds, 3, 300, 10)} seconds for one round. It keeps looping.`}</p>
         <button type="button" onClick={() => setPlaying(true)} disabled={items.length === 0} className={ORANGE}><Play className="h-4 w-4" aria-hidden="true" />Show on screen</button>
         <Note>Open this page on the screen by your counter and tap Show on screen. The board loops until you close it. Your menu is saved only in this browser. Prices are shown exactly as typed, so check them before you show the board. Pictures are shrunk in your browser and kept on this device.</Note>

@@ -13,6 +13,7 @@ import { LogoField } from './LogoField';
 import { rowId } from './RowsEditor';
 import { ScreenShell } from './ScreenShell';
 import { CHECK, FIELD, LABEL, ORANGE, OUTLINE, SMALL_BUTTON } from './ui';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 
 interface Saved { title: string; teams: Team[]; step: number; sort: boolean; sound: boolean; theme: Theme; logo: string }
 const team = (name: string): Team => ({ id: rowId(), name, score: 0 });
@@ -82,14 +83,20 @@ export const Scoreboard: React.FC = () => {
         <h2 className="text-sm font-black text-stone-900">Settings</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className={LABEL}>Heading<input type="text" value={saved.title} onChange={(event) => setSaved({ ...saved, title: event.target.value })} className={FIELD} /></label>
-          <label className={LABEL}>Points for each tap<input type="number" inputMode="numeric" min={1} max={1000} value={step} onChange={(event) => setSaved({ ...saved, step: Math.max(1, Math.min(1000, Math.round(Number(event.target.value)) || 1)) })} className={FIELD} /></label>
         </div>
-        <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-          <label className={CHECK}><input type="checkbox" checked={saved.sort} onChange={(event) => setSaved({ ...saved, sort: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the highest score first</label>
-          <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Small beep for each point</label>
-        </div>
-        <ThemePicker name="scores-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
-        <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} />
+        <AdvancedOptions>
+          <div className="space-y-4">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className={LABEL}>Points for each tap<input type="number" inputMode="numeric" min={1} max={1000} value={step} onChange={(event) => setSaved({ ...saved, step: Math.max(1, Math.min(1000, Math.round(Number(event.target.value)) || 1)) })} className={FIELD} /></label>
+            </div>
+            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+              <label className={CHECK}><input type="checkbox" checked={saved.sort} onChange={(event) => setSaved({ ...saved, sort: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the highest score first</label>
+              <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Small beep for each point</label>
+            </div>
+            <ThemePicker name="scores-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+            <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} />
+          </div>
+        </AdvancedOptions>
         <Note>Up to {MAX_TEAMS} teams. Teams on the same score share a place. The scores are saved only in this browser, so a refresh keeps them. Nothing is sent anywhere.</Note>
       </section>
       {full && (

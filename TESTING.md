@@ -1492,3 +1492,4 @@ Checked in a browser harness: Image resizer outputs for 10, 20, 50, 100 and 300 
 - [ ] Focus mode on a phone, on the interval timer: little space above and below the title; the ready timers wrap and the five looks sit in one row with no sideways scrolling.
 - [ ] Interval and circuit timer on a computer: the five screen looks are a sensible size with the summary and Start button beside them; Show advanced options opens in two columns; the phone layout is unchanged.
 - [ ] Interval and circuit timer on a computer: Show advanced options opens above the Start timer button, which stays at the bottom.
+- [ ] Display tools (Spelling Bee, Menu Board, Notice Board, Routine, Daily Timings, Lucky Draw, Queue Token, Exam Hall, Scoreboard, Spinner Wheel, Seating Plan) on a phone and a computer: main choices visible, Show advanced options opens the rest already filled in, Start is below it, no sideways scrolling, and the display still works with the options closed.

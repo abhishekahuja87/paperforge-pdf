@@ -13,6 +13,7 @@ import { PresetGrid, type Preset } from './PresetGrid';
 import { makeRow, readRows, RowsEditor, type Column, type FormRow } from './RowsEditor';
 import { ScreenShell } from './ScreenShell';
 import { CHECK, FIELD, LABEL, ORANGE } from './ui';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 
 type Hours = '12' | '24';
 interface Saved { title: string; rows: FormRow[]; hours: Hours; clock: boolean; theme: Theme; logo: string }
@@ -81,23 +82,27 @@ export const TimingsBoard: React.FC = () => {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <section className={`${calcCard} space-y-4`}>
-        <PresetGrid presets={BOARDS} active={active} hint="Pick a sample, then change the times and names." onPick={(id) => { const board = BOARDS.find((entry) => entry.id === id); if (!board) return; update({ title: board.title, rows: board.rows.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, title: 'Daily timings', rows: [] }); setActive(null); }} clearLabel="Clear the timings and start again" />
+        <PresetGrid compact presets={BOARDS} active={active} hint="Pick a sample, then change the times and names." onPick={(id) => { const board = BOARDS.find((entry) => entry.id === id); if (!board) return; update({ title: board.title, rows: board.rows.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, title: 'Daily timings', rows: [] }); setActive(null); }} clearLabel="Clear the timings and start again" />
         <label className={LABEL}>Board heading<input type="text" value={saved.title} onChange={(event) => update({ title: event.target.value })} className={FIELD} /></label>
       </section>
       <div ref={ref} className="scroll-mt-[69px]">
         <RowsEditor title="Timings" columns={COLUMNS} rows={saved.rows} onChange={(rows) => { update({ rows }); setActive(null); }} blank={{ time: '', title: '', note: '' }} addLabel="Add a timing" empty="No timings yet. Pick a sample above or add your own." />
       </div>
       <section className={`${calcCard} space-y-4`}>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className={LABEL}>Show times as
-            <select value={saved.hours} onChange={(event) => update({ hours: oneOf(event.target.value, ['12', '24'] as const, '12') })} className={FIELD}><option value="12">12-hour (2:30 PM)</option><option value="24">24-hour (14:30)</option></select>
-          </label>
-        </div>
-        <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-          <label className={CHECK}><input type="checkbox" checked={saved.clock} onChange={(event) => update({ clock: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the clock</label>
-        </div>
-        <ThemePicker name="timings-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
-        <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Logo in the corner (optional, for example your temple, clinic or society)" />
+        <AdvancedOptions>
+          <div className="space-y-4">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className={LABEL}>Show times as
+                <select value={saved.hours} onChange={(event) => update({ hours: oneOf(event.target.value, ['12', '24'] as const, '12') })} className={FIELD}><option value="12">12-hour (2:30 PM)</option><option value="24">24-hour (14:30)</option></select>
+              </label>
+            </div>
+            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+              <label className={CHECK}><input type="checkbox" checked={saved.clock} onChange={(event) => update({ clock: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the clock</label>
+            </div>
+            <ThemePicker name="timings-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
+            <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Logo in the corner (optional, for example your temple, clinic or society)" />
+          </div>
+        </AdvancedOptions>
         <p className="text-sm font-semibold text-stone-800">{count === 0 ? 'Add some timings to start.' : `${count} ${count === 1 ? 'timing' : 'timings'}. The one on now is highlighted and the next one is marked.`}</p>
         <button type="button" onClick={() => setPlaying(true)} disabled={count === 0} className={ORANGE}><Play className="h-4 w-4" aria-hidden="true" />Show on screen</button>
         <Note>The board sorts the times for you and follows this device’s clock, so the current activity changes by itself. Your timings are saved only in this browser. Check the times before you put the board on display.</Note>

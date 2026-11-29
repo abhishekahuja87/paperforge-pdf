@@ -13,6 +13,7 @@ import { ConfirmButton } from '../shared/ConfirmButton';
 import { LogoField } from './LogoField';
 import { ScreenShell } from './ScreenShell';
 import { FIELD, LABEL, ORANGE, OUTLINE } from './ui';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 
 interface Saved { title: string; names: string; columns: number; mode: SeatMode; grid: string[][]; theme: Theme; logo: string }
 const DEFAULTS: Saved = { title: 'Seating plan', names: '', columns: 4, mode: 'shuffled', grid: [], theme: 'light', logo: '' };
@@ -77,9 +78,16 @@ export const SeatingPlan: React.FC = () => {
           </label>
         </div>
         <p className="text-xs text-stone-600">{names.length} {names.length === 1 ? 'name' : 'names'}{names.length > 0 ? `, about ${Math.ceil(names.length / saved.columns)} rows` : ''}.</p>
+        <AdvancedOptions>
+          <div className="space-y-4">
+            <ThemePicker name="seating-theme" label="Screen colour" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+            <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} />
+          </div>
+        </AdvancedOptions>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => make()} disabled={names.length === 0} className={ORANGE}><Shuffle className="h-4 w-4" aria-hidden="true" />{saved.grid.length ? 'Make a new plan' : 'Make the plan'}</button>
         </div>
+        <Note>Seats are numbered from the front row. Your names and plan are saved only in this browser, so use first names or roll numbers if the device is shared. Nothing is sent anywhere. Mixing the order uses your browser’s secure random numbers.</Note>
       </section>
       {saved.grid.length > 0 && (
         <section className={`${calcCard} space-y-4`}>
@@ -94,12 +102,6 @@ export const SeatingPlan: React.FC = () => {
           </div>
         </section>
       )}
-      <section className={`${calcCard} space-y-4`}>
-        <h2 className="text-sm font-black text-stone-900">Board colours</h2>
-        <ThemePicker name="seating-theme" label="Screen colour" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
-        <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} />
-        <Note>Seats are numbered from the front row. Your names and plan are saved only in this browser, so use first names or roll numbers if the device is shared. Nothing is sent anywhere. Mixing the order uses your browser’s secure random numbers.</Note>
-      </section>
       {full && (
         <ScreenShell surface={style.surface} label="Seating plan" onClose={close} logo={saved.logo || undefined}>
           <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 sm:px-10">

@@ -11,6 +11,7 @@ import { readTheme, type Theme } from '../../../lib/screens/timed';
 import { LogoField } from './LogoField';
 import { ScreenShell } from './ScreenShell';
 import { CHECK, FIELD, LABEL, ORANGE, OUTLINE } from './ui';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 
 interface Saved { state: TokenState; width: number; sound: boolean; theme: Theme; logo: string }
 const DEFAULTS: Saved = { state: { prefix: '', current: 0, last: [], counter: '' }, width: 2, sound: true, theme: 'dark', logo: '' };
@@ -66,19 +67,25 @@ export const QueueToken: React.FC = () => {
       </section>
       <section className={`${calcCard} space-y-4`}>
         <h2 className="text-sm font-black text-stone-900">Settings</h2>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <label className={LABEL}>Heading above the number<input type="text" value={state.counter} onChange={(event) => patch({ counter: event.target.value })} placeholder="For example Counter 2 or Dr Rao’s room" className={FIELD} /></label>
-          <label className={LABEL}>Letter before the number (optional)<input type="text" maxLength={3} value={state.prefix} onChange={(event) => patch({ prefix: event.target.value })} placeholder="For example A" className={FIELD} /></label>
-          <label className={LABEL}>Digits
-            <select value={width} onChange={(event) => setSaved({ ...saved, width: Number(event.target.value) })} className={FIELD}>{[1, 2, 3, 4].map((count) => <option key={count} value={count}>{count}</option>)}</select>
-          </label>
-          <label className={LABEL}>Jump to number<input type="number" inputMode="numeric" min={0} value={state.current} onChange={(event) => patch({ current: Math.max(0, Math.round(Number(event.target.value)) || 0) })} className={FIELD} /></label>
+        <div className="grid gap-3 sm:grid-cols-2">
+            <label className={LABEL}>Heading above the number<input type="text" value={state.counter} onChange={(event) => patch({ counter: event.target.value })} placeholder="For example Counter 2 or Dr Rao’s room" className={FIELD} /></label>
         </div>
-        <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-          <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Chime when the next number is called</label>
-        </div>
-        <ThemePicker name="token-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
-        <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} label="Logo in the corner (optional, for example your clinic or shop)" />
+        <AdvancedOptions>
+          <div className="space-y-4">
+            <div className="grid gap-3 sm:grid-cols-3">
+              <label className={LABEL}>Letter before the number (optional)<input type="text" maxLength={3} value={state.prefix} onChange={(event) => patch({ prefix: event.target.value })} placeholder="For example A" className={FIELD} /></label>
+              <label className={LABEL}>Digits
+                <select value={width} onChange={(event) => setSaved({ ...saved, width: Number(event.target.value) })} className={FIELD}>{[1, 2, 3, 4].map((count) => <option key={count} value={count}>{count}</option>)}</select>
+              </label>
+              <label className={LABEL}>Jump to number<input type="number" inputMode="numeric" min={0} value={state.current} onChange={(event) => patch({ current: Math.max(0, Math.round(Number(event.target.value)) || 0) })} className={FIELD} /></label>
+            </div>
+            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+              <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Chime when the next number is called</label>
+            </div>
+            <ThemePicker name="token-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+            <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} label="Logo in the corner (optional, for example your clinic or shop)" />
+          </div>
+        </AdvancedOptions>
         <Note>Give people numbered slips or tell them their number, then press Next as each person is called. On the big screen the right arrow, space bar or Next button calls the next number and the left arrow goes back. The numbers are saved only in this browser, so the count survives a reload. Nothing is sent anywhere, so it cannot show on a second screen by itself: open this page on the device that is connected to the display.</Note>
       </section>
       {full && (

@@ -13,6 +13,7 @@ import { PresetGrid, type Preset } from './PresetGrid';
 import { makeRow, readRows, RowsEditor, type Column, type FormRow } from './RowsEditor';
 import { TimedPlayer } from './TimedPlayer';
 import { CHECK, FIELD, LABEL, ORANGE } from './ui';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 
 interface Saved { rows: FormRow[]; prepare: number; sound: boolean; timer: boolean; theme: Theme; seconds: number; logo: string }
 const KEYS = ['name', 'note', 'seconds', 'image', 'exerciseId'];
@@ -62,7 +63,7 @@ export const RoutineDisplay: React.FC = () => {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <section className={`${calcCard} space-y-4`}>
-        <PresetGrid presets={SETS} active={active} hint="Pick a ready routine, then change, add or remove any step. Stretches come with pictures; your own steps can have a picture of your own or none." onPick={(id) => { const set = SETS.find((entry) => entry.id === id); if (!set) return; update({ rows: set.steps.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, rows: [] }); setActive(null); }} clearLabel="Clear the steps and start again" />
+        <PresetGrid compact presets={SETS} active={active} hint="Pick a ready routine, then change, add or remove any step. Stretches come with pictures; your own steps can have a picture of your own or none." onPick={(id) => { const set = SETS.find((entry) => entry.id === id); if (!set) return; update({ rows: set.steps.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, rows: [] }); setActive(null); }} clearLabel="Clear the steps and start again" />
       </section>
       <div ref={ref} className="scroll-mt-[69px]">
         <RowsEditor
@@ -79,16 +80,20 @@ export const RoutineDisplay: React.FC = () => {
         />
       </div>
       <section className={`${calcCard} space-y-4`}>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className={LABEL}>Seconds for each new step<input type="number" inputMode="numeric" min={3} max={3600} value={saved.seconds} onChange={(event) => update({ seconds: Number(event.target.value) })} className={FIELD} /></label>
-          <label className={LABEL}>Get ready (seconds)<input type="number" inputMode="numeric" min={0} max={120} value={saved.prepare} onChange={(event) => update({ prepare: Number(event.target.value) })} className={FIELD} /></label>
-        </div>
-        <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-          <label className={CHECK}><input type="checkbox" checked={saved.timer} onChange={(event) => update({ timer: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the big countdown</label>
-          <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => update({ sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Soft beep at each change</label>
-        </div>
-        <ThemePicker name="routine-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
-        <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} />
+        <AdvancedOptions>
+          <div className="space-y-4">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className={LABEL}>Seconds for each new step<input type="number" inputMode="numeric" min={3} max={3600} value={saved.seconds} onChange={(event) => update({ seconds: Number(event.target.value) })} className={FIELD} /></label>
+              <label className={LABEL}>Get ready (seconds)<input type="number" inputMode="numeric" min={0} max={120} value={saved.prepare} onChange={(event) => update({ prepare: Number(event.target.value) })} className={FIELD} /></label>
+            </div>
+            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+              <label className={CHECK}><input type="checkbox" checked={saved.timer} onChange={(event) => update({ timer: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the big countdown</label>
+              <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => update({ sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Soft beep at each change</label>
+            </div>
+            <ThemePicker name="routine-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
+            <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} />
+          </div>
+        </AdvancedOptions>
         <p className="text-sm font-semibold text-stone-800">{steps.length === 0 ? 'Add some steps to start.' : `${steps.length} ${steps.length === 1 ? 'step' : 'steps'}, about ${formatDuration(totalSeconds(slides))} in all.`}</p>
         <button type="button" onClick={() => setPlaying(true)} disabled={steps.length === 0} className={ORANGE}><Play className="h-4 w-4" aria-hidden="true" />Start routine</button>
         <Note>Each step shows its name, your cue, a picture if it has one, a countdown and the next step. Your routine is saved only in this browser. For exercises and stretches this is general information, not medical advice: move gently, never force a stretch and stop if something hurts.</Note>
