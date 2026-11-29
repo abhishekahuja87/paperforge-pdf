@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-11-29',
     path: '/interval-circuit-timer',
     tool: 'Interval and Circuit Timer',
+    title: 'Just pick a timer and a look, with the rest under Show advanced options',
+    summary: 'The page now opens with HIIT already filled in. You only choose a ready timer such as Tabata and a screen look, then press Start. Work, rest, rounds, sets, round names, beeps, the big countdown and the logo are all still there, filled in, under a Show advanced options link.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/interval-circuit-timer',
+    tool: 'Interval and Circuit Timer',
     title: 'One compact screen with every option, no scrolling on a computer',
     summary: 'The setup is now a single compact layout: ready timers across the top, every setting visible at once, and no hidden more-options section. On a computer it fits on one screen in two columns; on a phone it stacks neatly with the Start button always in reach.',
   },
