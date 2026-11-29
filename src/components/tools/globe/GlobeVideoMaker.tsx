@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { ArrowDown, ArrowUp, Image as ImageIcon, Music as MusicIcon, Pause, Play, Plus, Trash2, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
@@ -436,6 +437,7 @@ export const GlobeVideoMaker: React.FC<{ preset?: string }> = ({ preset }) => {
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
           {GLOBE_STYLES.map((style) => <StyleThumb key={style.id} id={style.id} chosen={options.styleId === style.id} onPick={() => update({ styleId: style.id })} />)}
         </div>
+        <AdvancedOptions>
         <div className="space-y-3">
           {layout === 'chain' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.motion}</p><ChoiceButtons label={ui.motion} value={options.motion} onChange={(value) => update({ motion: value as GlobeOptions['motion'] })} options={names(ui.motions)} /></div>}
           {layout !== 'visited' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.line}</p><ChoiceButtons label={ui.line} value={options.line} onChange={(value) => update({ line: value as GlobeOptions['line'] })} options={names(ui.lines)} /></div>}
@@ -489,6 +491,7 @@ export const GlobeVideoMaker: React.FC<{ preset?: string }> = ({ preset }) => {
             <Toggle label={ui.facts} hint={ui.factsHint} checked={options.facts} onChange={(value) => update({ facts: value })} />
           </div>
         </div>
+        </AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-4`}>

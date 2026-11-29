@@ -474,3 +474,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L131 | N-Up, Resize page size, Grayscale PDF: Show advanced options, filled in, result unchanged with it closed, cut-off and fit mode still work | | |
 | L132 | Invitation card and QR generator: Show advanced options, filled in, QR with logo still scans, card fonts/border still apply | | |
 | L133 | Planner maker and PowerPoint makers: options under Show ... options, filled in, still change the output | | |
+| L134 | Globe, chart, region map and explainer video makers: Show advanced options, filled in, preview and video unchanged with it closed | | |

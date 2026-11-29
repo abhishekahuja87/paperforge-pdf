@@ -19,6 +19,34 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-29',
+    path: '/globe-video-maker',
+    tool: 'Globe Video Maker',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'The globe look stays in view; motion, lines, pins, colours, cards and the other switches are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/chart-reveal-video-maker',
+    tool: 'Chart Reveal Video Maker',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'The chart type stays in view; style, font, speed, highlight, sorting and the value switches are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/region-map-video-maker',
+    tool: 'Region Map Video Maker',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'The map style stays in view; font, speed, zoom, counter and finale options are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/explainer-video-maker',
+    tool: 'Explainer Video Maker',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'Style and layout stay in view; reveal, font, speed, zoom and boxes are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
     path: '/printable-planner-maker',
     tool: 'Printable Planner Maker',
     title: 'Shorter page: layout and ink options are tucked away',

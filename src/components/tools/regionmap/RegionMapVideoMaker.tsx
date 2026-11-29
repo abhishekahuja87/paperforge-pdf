@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Image as ImageIcon, Mic, Pause, Play, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -284,6 +285,7 @@ export const RegionMapVideoMaker: React.FC = () => {
         <h2 className={heading}>{ui.look}</h2>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.style}</p>
           <ChoiceButtons label={ui.style} value={options.style} onChange={(value) => update({ style: value as StyleId, font: STYLES[value as StyleId].font })} options={names(ui.styles)} /></div>
+        <AdvancedOptions><div className="space-y-4">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.font}</p>
           <ChoiceButtons label={ui.font} value={options.font} onChange={(value) => update({ font: value as FontId })} options={names(ui.fonts)} /></div>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.speed}</p>
@@ -298,6 +300,7 @@ export const RegionMapVideoMaker: React.FC = () => {
         {options.finale && options.endCard && <label className="block text-xs font-semibold text-slate-700">{ui.endText}
           <input type="text" value={options.endText} maxLength={60} placeholder={ui.wordTotal} onChange={(event) => update({ endText: event.target.value })} className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" /></label>}
         <p className="text-[11px] text-slate-500">{ui.textOptionsHint}</p>
+        </div></AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-3`}>
