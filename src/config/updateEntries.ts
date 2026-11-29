@@ -19,6 +19,20 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-29',
+    path: '/invitation-card-maker',
+    tool: 'Invitation Card Maker',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'Colours stay in view; fonts, text size, decorations and border are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/qr-code-generator',
+    tool: 'QR Code Generator',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'Code and background colours stay in view; error correction, round dots, blank border and the centre logo are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
     path: '/n-up-pdf',
     tool: 'N-Up PDF',
     title: 'Shorter page: extra options now sit under Show advanced options',
