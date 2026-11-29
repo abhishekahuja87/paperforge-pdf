@@ -51,7 +51,7 @@ export const IntervalTimer: React.FC = () => {
   };
   const compact = s.compact;
   const number = (key: 'prepare' | 'work' | 'rest' | 'rounds' | 'sets' | 'setRest', label: string, min: number, max: number) => (
-    <label className={LABEL}>{label}<input type="number" inputMode="numeric" min={min} max={max} value={s[key]} onChange={(event) => set(key, Number(event.target.value))} className={FIELD} /></label>
+    <label className={`${LABEL} min-w-0`}>{label}<input type="number" inputMode="numeric" min={min} max={max} value={s[key]} onChange={(event) => set(key, Number(event.target.value))} className={FIELD} /></label>
   );
   const summary = `${config.rounds * config.sets} work rounds, about ${formatDuration(totalSeconds(slides))} in all.`;
   const names = (
@@ -86,9 +86,9 @@ export const IntervalTimer: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-sm font-black text-stone-900">Your timer</h2>{view}</div>
         {compact ? (
           <>
-            <div className="grid grid-cols-3 gap-2">
-              {number('work', 'Work (sec)', 3, 7200)}
-              {number('rest', 'Rest (sec)', 0, 3600)}
+            <div className="grid grid-cols-3 items-end gap-2">
+              {number('work', 'Work (s)', 3, 7200)}
+              {number('rest', 'Rest (s)', 0, 3600)}
               {number('rounds', 'Rounds', 1, 99)}
             </div>
             <p className="rounded-lg bg-orange-50 px-3 py-2 text-xs font-semibold text-orange-900">{summary}</p>
@@ -96,11 +96,12 @@ export const IntervalTimer: React.FC = () => {
             <details className="rounded-xl border border-stone-200 bg-white">
               <summary className="cursor-pointer list-none px-3 py-2.5 text-sm font-bold text-stone-900 [&::-webkit-details-marker]:hidden">More options: sets, names, sound, logo</summary>
               <div className="space-y-3 border-t border-stone-200 p-3">
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 items-end gap-2">
                   {number('sets', 'Sets', 1, 20)}
-                  {number('setRest', 'Set rest (sec)', 0, 3600)}
-                  {number('prepare', 'Get ready (sec)', 0, 120)}
+                  {number('setRest', 'Set rest (s)', 0, 3600)}
+                  {number('prepare', 'Get ready (s)', 0, 120)}
                 </div>
+                <p className="-mt-1 text-[11px] text-stone-500">Set rest is the pause between sets. Get ready is the countdown before the first round. All in seconds.</p>
                 {names}
                 {switches}
                 {logo}
