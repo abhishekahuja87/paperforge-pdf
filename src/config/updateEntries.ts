@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-11-29',
     path: '/interval-circuit-timer',
     tool: 'Interval and Circuit Timer',
+    title: 'A wider layout on computers, same simple look on phones',
+    summary: 'On a computer the screen looks now sit at a sensible size on the left, with the summary, plan bar and Start button beside them, and the advanced options open in two columns. Phones keep the same single column as before.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/interval-circuit-timer',
+    tool: 'Interval and Circuit Timer',
     title: 'Tighter focus mode, and no sideways scrolling for the options on a phone',
     summary: 'In focus mode the title now sits close to the timer with less space above and below, so everything you need is on the screen at once. On a phone the ready timers wrap onto two lines and the five screen looks sit in one even row, instead of scrolling sideways.',
   },

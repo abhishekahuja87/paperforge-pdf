@@ -63,12 +63,13 @@ export const IntervalTimer: React.FC = () => {
     <div className="mx-auto max-w-5xl space-y-3">
       <section className={`${calcCard} space-y-4`}>
         <PresetGrid compact presets={PRESETS} active={matching(s)} onPick={pick} onClear={() => { setS({ ...DEFAULTS, logo: s.logo }); }} clearLabel="Reset" title="Pick a ready timer" />
-        <LookPicker value={s.look} onChange={(look) => setS({ ...s, look })} />
-        <div className="space-y-1.5">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-x-8">
+        <div className="md:col-start-1 md:row-span-2 md:row-start-1"><LookPicker value={s.look} onChange={(look) => setS({ ...s, look })} /></div>
+        <div className="space-y-1.5 md:col-start-2 md:row-start-1 md:self-start">
           <p className="rounded-lg bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-900">{summary}</p>
           <PlanStrip slides={slides} />
         </div>
-        <AdvancedOptions>
+        <div className="md:col-span-2 md:row-start-3"><AdvancedOptions>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-3">
               <div className="grid grid-cols-3 items-end gap-2">
@@ -94,9 +95,10 @@ export const IntervalTimer: React.FC = () => {
               </div>
             </div>
           </div>
-        </AdvancedOptions>
-        <div className="sticky bottom-3 z-10 md:static"><button type="button" onClick={() => setPlaying(true)} className={`${ORANGE} w-full shadow-lg md:shadow-sm`}><Play className="h-4 w-4" aria-hidden="true" />Start timer</button></div>
-        <p className="text-[11px] leading-4 text-stone-500">Saved only in this browser. The timer fills the screen and keeps it awake; turn the volume up for beeps. Tap the screen, press space, or use the buttons to pause. Exercise at a level that suits you and stop if something hurts.</p>
+        </AdvancedOptions></div>
+        <div className="sticky bottom-3 z-10 md:static md:col-start-2 md:row-start-2 md:self-end"><button type="button" onClick={() => setPlaying(true)} className={`${ORANGE} w-full shadow-lg md:shadow-sm`}><Play className="h-4 w-4" aria-hidden="true" />Start timer</button></div>
+        <p className="text-[11px] leading-4 text-stone-500 md:col-span-2 md:row-start-4">Saved only in this browser. The timer fills the screen and keeps it awake; turn the volume up for beeps. Tap the screen, press space, or use the buttons to pause. Exercise at a level that suits you and stop if something hurts.</p>
+        </div>
       </section>
       {playing && <TimedPlayer slides={slides} label="Interval timer" showTimer={s.timer} sound={s.sound} theme={s.look === 'clean' ? 'light' : 'dark'} look={s.look} logo={s.logo || undefined} onClose={close} />}
     </div>
