@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Image as ImageIcon, Mic, Pause, Play, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -261,6 +262,7 @@ export const ChartVideoMaker: React.FC = () => {
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.type}</p>
           <ChoiceButtons label={ui.type} value={options.type} onChange={(value) => update({ type: value as ChartType })} options={names(ui.types)} />
           <p className="mt-1 text-[11px] text-slate-500">{ui.typeHint[options.type]}</p></div>
+        <AdvancedOptions><div className="space-y-4">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.style}</p>
           <ChoiceButtons label={ui.style} value={options.style} onChange={(value) => update({ style: value as StyleId, font: STYLES[value as StyleId].font })} options={names(ui.styles)} /></div>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.font}</p>
@@ -277,6 +279,7 @@ export const ChartVideoMaker: React.FC = () => {
         {options.values && (options.type === 'bar' || options.type === 'hbar' || options.type === 'donut') && <Toggle label={ui.countUp} checked={options.countUp} onChange={(value) => update({ countUp: value })} />}
         {(options.type === 'bar' || options.type === 'hbar' || options.type === 'line') && <Toggle label={ui.grid} checked={options.grid} onChange={(value) => update({ grid: value })} />}
         {(options.type === 'bar' || options.type === 'hbar' || options.type === 'race') && <Toggle label={ui.multi} checked={options.multi} onChange={(value) => update({ multi: value })} />}
+        </div></AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-4`}>

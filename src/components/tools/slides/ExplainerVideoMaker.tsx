@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Image as ImageIcon, Mic, Pause, Play, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -303,6 +304,7 @@ export const ExplainerVideoMaker: React.FC = () => {
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.layout}</p>
           <ChoiceButtons label={ui.layout} value={options.layout} onChange={(value) => update({ layout: value as LayoutId })} options={names(ui.layouts)} />
           <p className="mt-1 text-[11px] text-slate-500">{ui.layoutHint}</p></div>
+        <AdvancedOptions><div className="space-y-4">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.reveal}</p>
           <ChoiceButtons label={ui.reveal} value={options.reveal} onChange={(value) => update({ reveal: value as RevealId })} options={names(ui.reveals)} /></div>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.font}</p>
@@ -311,6 +313,7 @@ export const ExplainerVideoMaker: React.FC = () => {
           <ChoiceButtons label={ui.speed} value={options.speed} onChange={(value) => update({ speed: value as SpeedId })} options={names(ui.speeds)} /></div>
         <Toggle label={ui.zoom} checked={options.zoom} onChange={(value) => update({ zoom: value })} />
         <Toggle label={ui.boxes} checked={options.boxes} onChange={(value) => update({ boxes: value })} />
+        </div></AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-3`}>
