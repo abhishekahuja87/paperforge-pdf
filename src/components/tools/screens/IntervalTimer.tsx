@@ -7,6 +7,7 @@ import { readLook, type LookId } from '../../../lib/screens/timerLooks';
 import { usePersisted } from '../../../lib/screens/usePersisted';
 import { LogoField } from './LogoField';
 import { LookPicker } from './LookPicker';
+import { PlanStrip } from './PlanStrip';
 import { PresetGrid, type Preset } from './PresetGrid';
 import { TimedPlayer } from './TimedPlayer';
 import { CHECK, FIELD, LABEL, ORANGE } from './ui';
@@ -92,6 +93,7 @@ export const IntervalTimer: React.FC = () => {
               {number('rounds', 'Rounds', 1, 99)}
             </div>
             <p className="rounded-lg bg-orange-50 px-3 py-2 text-xs font-semibold text-orange-900">{summary}</p>
+            <PlanStrip slides={slides} />
             <LookPicker value={s.look} onChange={(look) => setS({ ...s, look })} />
             <details className="rounded-xl border border-stone-200 bg-white">
               <summary className="cursor-pointer list-none px-3 py-2.5 text-sm font-bold text-stone-900 [&::-webkit-details-marker]:hidden">More options: sets, names, sound, logo</summary>
@@ -123,6 +125,7 @@ export const IntervalTimer: React.FC = () => {
             {switches}
             {logo}
             <p className="text-sm font-semibold text-stone-800">{summary}</p>
+            <PlanStrip slides={slides} />
             {start}
           </>
         )}

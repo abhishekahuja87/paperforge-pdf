@@ -42,16 +42,17 @@ interface RingStyle { stroke: string; lowStroke: string; track: string; inner: s
 const TimerRing: React.FC<{ remaining: number; total: number; low: boolean; label: string; look: RingStyle }> = ({ remaining, total, low, label, look }) => {
   const fraction = total > 0 ? Math.min(1, Math.max(0, remaining / total)) : 0;
   const circumference = 2 * Math.PI * 45;
+  const clock = formatClock(remaining);
   const stroke = low ? look.lowStroke : look.stroke;
   return (
-    <div role="timer" aria-label="Time left" className="relative mx-auto aspect-square w-[min(78vw,44vh,26rem)] shrink-0">
+    <div role="timer" aria-label="Time left" className="relative mx-auto aspect-square w-[min(78vw,52vh,40rem)] shrink-0 [@media(max-height:520px)]:w-[min(60vw,40vh)]" style={{ containerType: 'size' }}>
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full -rotate-90 overflow-visible" aria-hidden="true">
         <circle cx="50" cy="50" r="45" fill={look.inner} stroke={look.track} strokeWidth="5" />
         <circle cx="50" cy="50" r="45" fill="none" stroke={stroke} strokeWidth="5" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - fraction)} className="transition-[stroke-dashoffset] duration-200 ease-linear" style={look.glow ? { filter: `drop-shadow(0 0 ${low ? 6 : 4}px ${stroke})` } : undefined} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        {label && <span className={`text-[clamp(0.8rem,2.4vw,1.3rem)] font-bold uppercase tracking-[0.25em] ${look.label}`}>{label}</span>}
-        <span className={`text-[clamp(3rem,15vw,7.5rem)] font-black leading-none tabular-nums ${look.number} ${low ? 'motion-safe:animate-pulse' : ''}`}>{formatClock(remaining)}</span>
+        {label && <span className={`font-bold uppercase tracking-[0.25em] ${look.label}`} style={{ fontSize: '5cqw' }}>{label}</span>}
+        <span className={`font-black leading-none tabular-nums ${look.number} ${low ? 'motion-safe:animate-pulse' : ''}`} style={{ fontSize: `${clock.length >= 6 ? 17 : clock.length === 5 ? 21 : 26}cqw` }}>{clock}</span>
       </div>
     </div>
   );
@@ -66,6 +67,8 @@ export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, show
   const slide: TimedSlide = slides[Math.min(index, slides.length - 1)] ?? { key: 'end', title: '', seconds: 0, tone: 'info' };
   const last = index >= slides.length - 1;
   const timed = slide.seconds > 0;
+  // A phone held upright gets a one-off tip: the timer is bigger on its side, and a tap anywhere pauses it.
+  const [upright] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(orientation: portrait) and (max-width: 640px)').matches === true);
   const manual = useMemo(() => slides.every((entry) => entry.seconds === 0), [slides]);
 
   const go = useCallback((target: number) => {
@@ -136,12 +139,14 @@ export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, show
   );
 
   return (
-    <ScreenShell surface={`${surface} transition-colors duration-300`} label={label} onClose={onClose} bar={bar} onKey={onKey} onScreenClick={manual ? () => go(index + 1) : undefined} logo={logo}>
+    <ScreenShell surface={`${surface} transition-colors duration-300`} label={label} onClose={onClose} bar={bar} onKey={onKey} onScreenClick={manual ? () => go(index + 1) : look && timed ? () => setPaused((value) => !value) : undefined} logo={logo}>
       <style>{FLIP_CSS}</style>
       {showRise && phase && <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 -z-10 transition-[height] duration-200 ease-linear ${RISE[phase]}`} style={{ height: `${risen}%` }} />}
       <div className={`h-1.5 w-full ${clean ? 'bg-stone-200' : 'bg-black/20'}`}><div className={`h-full transition-[width] duration-300 ${clean ? 'bg-stone-800' : 'bg-white/80'}`} style={{ width: `${progress}%` }} /></div>
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-4 sm:px-10">
         <div className="m-auto flex w-full max-w-6xl flex-col items-center gap-4 text-center">
+          {look && paused && <p role="status" className="rounded-full bg-black/30 px-4 py-1.5 text-[clamp(0.9rem,2vw,1.4rem)] font-bold">Paused · tap anywhere to continue</p>}
+          {look && upright && index === 0 && !paused && timed && <p className="rounded-full bg-black/20 px-4 py-1.5 text-xs font-semibold">Tip: turn your phone sideways for a bigger timer. Tap anywhere to pause.</p>}
           {slide.chip && <p className={`text-[clamp(0.95rem,2vw,1.6rem)] font-bold uppercase tracking-wider ${muted}`}>{slide.chip}</p>}
           {slide.video && <video key={slide.video} src={slide.video} autoPlay muted loop playsInline className="max-h-[38vh] max-w-full rounded-2xl bg-black" />}
           {slide.image && !slide.video && (slide.image2
@@ -151,7 +156,7 @@ export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, show
                 : <><img src={slide.image} alt="" className="absolute inset-0 h-full w-full object-cover" /><img src={slide.image2} alt="" aria-hidden="true" className="mdu-wk-b absolute inset-0 h-full w-full object-cover" /></>}
             </span>
             : <img src={slide.image} alt="" className="max-h-[34vh] max-w-full rounded-2xl bg-white object-contain" />)}
-          <h2 className={`break-words font-black leading-[1.05] tracking-tight ${slide.rows ? 'text-[clamp(1.8rem,5vw,4rem)]' : showRing ? 'text-[clamp(2rem,6.5vw,5.5rem)]' : 'text-[clamp(2.2rem,8vw,7rem)]'}`}>{slide.title}</h2>
+          <h2 className={`break-words font-black leading-[1.05] tracking-tight ${slide.rows ? 'text-[clamp(1.8rem,5vw,4rem)]' : showRing ? 'text-[clamp(1.6rem,6.5vw,7rem)] [@media(max-height:520px)]:text-[clamp(1.3rem,5vh,2rem)]' : 'text-[clamp(2.2rem,8vw,7rem)]'}`}>{slide.title}</h2>
           {slide.rows && (
             <ul className="w-full max-w-4xl space-y-2 text-left">
               {slide.rows.map((row, position) => (
