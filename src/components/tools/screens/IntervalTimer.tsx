@@ -5,6 +5,7 @@ import { bool, isRecord, num, str } from '../../../lib/screens/read';
 import { buildIntervalSlides, clampInt, formatDuration, totalSeconds, type IntervalConfig } from '../../../lib/screens/timed';
 import { readLook, type LookId } from '../../../lib/screens/timerLooks';
 import { usePersisted } from '../../../lib/screens/usePersisted';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { LogoField } from './LogoField';
 import { LookPicker } from './LookPicker';
 import { PlanStrip } from './PlanStrip';
@@ -13,7 +14,6 @@ import { TimedPlayer } from './TimedPlayer';
 import { CHECK, FIELD, LABEL, ORANGE } from './ui';
 
 interface Settings { prepare: number; work: number; rest: number; rounds: number; sets: number; setRest: number; names: string; sound: boolean; timer: boolean; logo: string; look: LookId }
-const DEFAULTS: Settings = { prepare: 10, work: 40, rest: 20, rounds: 8, sets: 1, setRest: 60, names: '', sound: true, timer: true, logo: '', look: 'ring' };
 
 interface IntervalPreset extends Preset { values: Partial<Settings>; names: string[] }
 /** Each ready timer brings its own round names, so the screen is useful at once. They are only a start: edit or clear them. */
@@ -26,6 +26,12 @@ const PRESETS: IntervalPreset[] = [
   { id: 'study', label: 'Study', blurb: '25 minutes focus, 5 minutes break, 4 rounds.', values: { work: 1500, rest: 300, rounds: 4, sets: 1, prepare: 5 }, names: ['Maths', 'Science', 'English', 'Revision'] },
 ];
 
+/** The timer a first-time visitor sees: HIIT, already filled in, so Start works at once. */
+const HIIT = PRESETS.find((preset) => preset.id === 'hiit')!;
+const DEFAULTS: Settings = { prepare: 10, work: 40, rest: 20, rounds: 10, sets: 1, setRest: 60, names: HIIT.names.join('\n'), sound: true, timer: true, logo: '', look: 'ring' };
+/** The ready timer whose numbers match the settings, so the right button stays marked after a reload. */
+const matching = (settings: Settings): string | null => PRESETS.find((preset) => (Object.entries(preset.values) as Array<[keyof Settings, unknown]>).every(([key, value]) => settings[key] === value))?.id ?? null;
+
 const readSettings = (value: unknown): Settings | null => (isRecord(value) ? {
   prepare: num(value.prepare, DEFAULTS.prepare), work: num(value.work, DEFAULTS.work), rest: num(value.rest, DEFAULTS.rest), rounds: num(value.rounds, DEFAULTS.rounds), sets: num(value.sets, DEFAULTS.sets),
   setRest: num(value.setRest, DEFAULTS.setRest), names: str(value.names), sound: bool(value.sound, true), timer: bool(value.timer, true), logo: str(value.logo), look: readLook(value.look),
@@ -33,7 +39,6 @@ const readSettings = (value: unknown): Settings | null => (isRecord(value) ? {
 
 export const IntervalTimer: React.FC = () => {
   const [s, setS] = usePersisted<Settings>('mdu-interval-v1', DEFAULTS, readSettings);
-  const [active, setActive] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const close = useCallback(() => setPlaying(false), []);
 
@@ -42,13 +47,12 @@ export const IntervalTimer: React.FC = () => {
     names: s.names.split(/\r?\n/),
   }), [s]);
   const slides = useMemo(() => buildIntervalSlides(config), [config]);
-  const set = <K extends keyof Settings>(key: K, value: Settings[K]) => { setS({ ...s, [key]: value }); setActive(null); };
+  const set = <K extends keyof Settings>(key: K, value: Settings[K]) => { setS({ ...s, [key]: value }); };
   const pick = (id: string) => {
     const preset = PRESETS.find((entry) => entry.id === id);
     if (!preset) return;
     const rounds = preset.values.rounds ?? s.rounds;
     setS({ ...s, ...preset.values, names: preset.names.slice(0, rounds).join('\n') });
-    setActive(id);
   };
   const number = (key: 'prepare' | 'work' | 'rest' | 'rounds' | 'sets' | 'setRest', label: string, min: number, max: number, hint?: string) => (
     <label className={`${LABEL} min-w-0`} title={hint}>{label}<input type="number" inputMode="numeric" min={min} max={max} value={s[key]} onChange={(event) => set(key, Number(event.target.value))} className={FIELD} /></label>
@@ -58,37 +62,39 @@ export const IntervalTimer: React.FC = () => {
   return (
     <div className="mx-auto max-w-5xl space-y-3">
       <section className={`${calcCard} space-y-4`}>
-        <PresetGrid compact presets={PRESETS} active={active} onPick={pick} onClear={() => { setS({ ...DEFAULTS, logo: s.logo }); setActive(null); }} clearLabel="Reset" title="Pick a ready timer, then change anything" />
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="space-y-3">
-            <div className="grid grid-cols-3 items-end gap-2">
-              {number('work', 'Work (s)', 3, 7200)}
-              {number('rest', 'Rest (s)', 0, 3600)}
-              {number('rounds', 'Rounds', 1, 99)}
-            </div>
-            <div className="grid grid-cols-3 items-end gap-2">
-              {number('sets', 'Sets', 1, 20)}
-              {number('setRest', 'Set rest (s)', 0, 3600, 'The pause between sets')}
-              {number('prepare', 'Get ready (s)', 0, 120, 'The countdown before the first round')}
-            </div>
-            <div className="space-y-1">
-              <div className="flex items-center justify-between gap-2"><label htmlFor="interval-names" className="text-xs font-bold text-stone-700">Round names (optional, one per line)</label>{s.names !== '' && <button type="button" onClick={() => set('names', '')} className="text-[11px] font-semibold text-stone-500 underline hover:text-orange-800">Clear</button>}</div>
-              <textarea id="interval-names" rows={3} value={s.names} onChange={(event) => set('names', event.target.value)} placeholder={'Squats\nPush-ups\nPlank'} className={FIELD} />
-            </div>
-          </div>
-          <div className="space-y-3">
-            <div className="space-y-1.5">
-              <p className="rounded-lg bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-900">{summary}</p>
-              <PlanStrip slides={slides} />
-            </div>
-            <LookPicker value={s.look} onChange={(look) => setS({ ...s, look })} />
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5">
-              <label className={CHECK}><input type="checkbox" checked={s.sound} onChange={(event) => set('sound', event.target.checked)} className="h-4 w-4 accent-orange-700" />Beeps</label>
-              <label className={CHECK}><input type="checkbox" checked={s.timer} onChange={(event) => set('timer', event.target.checked)} className="h-4 w-4 accent-orange-700" />Big countdown</label>
-              <LogoField logo={s.logo} onChange={(value) => set('logo', value)} label="" />
-            </div>
-          </div>
+        <PresetGrid compact presets={PRESETS} active={matching(s)} onPick={pick} onClear={() => { setS({ ...DEFAULTS, logo: s.logo }); }} clearLabel="Reset" title="Pick a ready timer" />
+        <LookPicker value={s.look} onChange={(look) => setS({ ...s, look })} />
+        <div className="space-y-1.5">
+          <p className="rounded-lg bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-900">{summary}</p>
+          <PlanStrip slides={slides} />
         </div>
+        <AdvancedOptions>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="space-y-3">
+              <div className="grid grid-cols-3 items-end gap-2">
+                {number('work', 'Work (s)', 3, 7200)}
+                {number('rest', 'Rest (s)', 0, 3600)}
+                {number('rounds', 'Rounds', 1, 99)}
+              </div>
+              <div className="grid grid-cols-3 items-end gap-2">
+                {number('sets', 'Sets', 1, 20)}
+                {number('setRest', 'Set rest (s)', 0, 3600, 'The pause between sets')}
+                {number('prepare', 'Get ready (s)', 0, 120, 'The countdown before the first round')}
+              </div>
+            </div>
+            <div className="space-y-3">
+              <div className="space-y-1">
+                <div className="flex items-center justify-between gap-2"><label htmlFor="interval-names" className="text-xs font-bold text-stone-700">Round names (optional, one per line)</label>{s.names !== '' && <button type="button" onClick={() => set('names', '')} className="text-[11px] font-semibold text-stone-500 underline hover:text-orange-800">Clear</button>}</div>
+                <textarea id="interval-names" rows={3} value={s.names} onChange={(event) => set('names', event.target.value)} placeholder={'Squats\nPush-ups\nPlank'} className={FIELD} />
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5">
+                <label className={CHECK}><input type="checkbox" checked={s.sound} onChange={(event) => set('sound', event.target.checked)} className="h-4 w-4 accent-orange-700" />Beeps</label>
+                <label className={CHECK}><input type="checkbox" checked={s.timer} onChange={(event) => set('timer', event.target.checked)} className="h-4 w-4 accent-orange-700" />Big countdown</label>
+                <LogoField logo={s.logo} onChange={(value) => set('logo', value)} label="" />
+              </div>
+            </div>
+          </div>
+        </AdvancedOptions>
         <div className="sticky bottom-3 z-10 md:static"><button type="button" onClick={() => setPlaying(true)} className={`${ORANGE} w-full shadow-lg md:shadow-sm`}><Play className="h-4 w-4" aria-hidden="true" />Start timer</button></div>
         <p className="text-[11px] leading-4 text-stone-500">Saved only in this browser. The timer fills the screen and keeps it awake; turn the volume up for beeps. Tap the screen, press space, or use the buttons to pause. Exercise at a level that suits you and stop if something hurts.</p>
       </section>
