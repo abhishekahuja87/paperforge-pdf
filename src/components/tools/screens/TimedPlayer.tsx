@@ -17,13 +17,40 @@ interface Props {
   theme: Theme;
   /** Optional logo or picture shown in a corner. */
   logo?: string;
+  /** Show the countdown inside a ring that empties as time runs out. */
+  ring?: boolean;
   onClose: () => void;
 }
 
-const TONE_SURFACE = { work: 'bg-green-700 text-white', rest: 'bg-blue-800 text-white', info: '', reveal: 'bg-orange-600 text-white' } as const;
+const TONE_SURFACE = {
+  work: 'bg-gradient-to-br from-green-500 via-green-700 to-emerald-950 text-white',
+  rest: 'bg-gradient-to-br from-sky-500 via-blue-700 to-indigo-950 text-white',
+  ready: 'bg-gradient-to-br from-amber-500 via-orange-600 to-rose-800 text-white',
+  info: '',
+  reveal: 'bg-orange-600 text-white',
+} as const;
+const TONE_LABEL: Record<string, string> = { work: 'Work', rest: 'Rest', ready: 'Get ready' };
+
+/** A ring that empties as the time runs out, with the time in the middle. */
+const TimerRing: React.FC<{ remaining: number; total: number; low: boolean; label: string }> = ({ remaining, total, low, label }) => {
+  const fraction = total > 0 ? Math.min(1, Math.max(0, remaining / total)) : 0;
+  const circumference = 2 * Math.PI * 45;
+  return (
+    <div role="timer" aria-label="Time left" className="relative mx-auto aspect-square w-[min(78vw,44vh,26rem)] shrink-0">
+      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
+        <circle cx="50" cy="50" r="45" fill="rgba(0,0,0,0.18)" stroke="rgba(255,255,255,0.22)" strokeWidth="5" />
+        <circle cx="50" cy="50" r="45" fill="none" stroke={low ? '#fecaca' : '#ffffff'} strokeWidth="5" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - fraction)} className="transition-[stroke-dashoffset] duration-200 ease-linear" style={{ filter: 'drop-shadow(0 0 3px rgba(255,255,255,0.55))' }} />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        {label && <span className="text-[clamp(0.8rem,2.4vw,1.3rem)] font-bold uppercase tracking-[0.25em] text-white/80">{label}</span>}
+        <span className={`text-[clamp(3rem,15vw,7.5rem)] font-black leading-none tabular-nums ${low ? 'text-red-100 motion-safe:animate-pulse' : ''}`}>{formatClock(remaining)}</span>
+      </div>
+    </div>
+  );
+};
 
 /** One player for every timed show: it follows a list of slides, counts down each one, and waits for a click when a slide has no time. */
-export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, showTimer, sound, theme: defaultTheme, logo, onClose }) => {
+export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, showTimer, sound, theme: defaultTheme, logo, ring = false, onClose }) => {
   const [index, setIndex] = useState(0);
   const [remaining, setRemaining] = useState(slides[0]?.seconds ?? 0);
   const [paused, setPaused] = useState(false);
@@ -81,6 +108,7 @@ export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, show
   const low = timed && slide.tone !== 'reveal' && remaining <= 3;
   const lowColour = !toneSurface && style.onLight ? 'text-red-600' : 'text-red-300';
   const btn = 'bg-black/20 hover:bg-black/30';
+  const showRing = ring && showTimer && timed;
 
   const bar = (
     <>
@@ -105,7 +133,7 @@ export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, show
                 : <><img src={slide.image} alt="" className="absolute inset-0 h-full w-full object-cover" /><img src={slide.image2} alt="" aria-hidden="true" className="mdu-wk-b absolute inset-0 h-full w-full object-cover" /></>}
             </span>
             : <img src={slide.image} alt="" className="max-h-[34vh] max-w-full rounded-2xl bg-white object-contain" />)}
-          <h2 className={`break-words font-black leading-[1.05] tracking-tight ${slide.rows ? 'text-[clamp(1.8rem,5vw,4rem)]' : 'text-[clamp(2.2rem,8vw,7rem)]'}`}>{slide.title}</h2>
+          <h2 className={`break-words font-black leading-[1.05] tracking-tight ${slide.rows ? 'text-[clamp(1.8rem,5vw,4rem)]' : showRing ? 'text-[clamp(2rem,6.5vw,5.5rem)]' : 'text-[clamp(2.2rem,8vw,7rem)]'}`}>{slide.title}</h2>
           {slide.rows && (
             <ul className="w-full max-w-4xl space-y-2 text-left">
               {slide.rows.map((row, position) => (
@@ -122,7 +150,8 @@ export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, show
             </ul>
           )}
           {slide.note && <p className={`max-w-4xl whitespace-pre-wrap break-words ${slide.tone === 'reveal' ? 'text-[clamp(1.4rem,4vw,3.4rem)] font-bold tracking-[0.2em]' : `text-[clamp(1.1rem,2.8vw,2.4rem)] ${muted}`}`}>{slide.note}</p>}
-          {showTimer && timed && <p aria-label="Time left" className={`text-[clamp(4rem,18vw,13rem)] font-black leading-none tabular-nums ${low ? lowColour : ''}`}>{formatClock(remaining)}</p>}
+          {showRing && <TimerRing remaining={remaining} total={slide.seconds} low={low} label={TONE_LABEL[slide.tone] ?? ''} />}
+          {showTimer && timed && !showRing && <p aria-label="Time left" className={`text-[clamp(4rem,18vw,13rem)] font-black leading-none tabular-nums ${low ? lowColour : ''}`}>{formatClock(remaining)}</p>}
           {slide.next && <p className={`text-[clamp(1rem,2.2vw,1.8rem)] ${muted}`}>Next: <span className="font-bold">{slide.next}</span></p>}
           {manual && index === 0 && <p className={`text-sm ${muted}`}>Click, press space or the right arrow to move on.</p>}
         </div>
