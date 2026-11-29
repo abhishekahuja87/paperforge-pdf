@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { ColorField } from '../../common/ColorPicker';
 import { Link } from 'react-router-dom';
 import { generateFileName } from '../../../lib/pdf/naming';
@@ -193,6 +194,7 @@ export const QrGenerator: React.FC<{ initialKind?: QrKind }> = ({ initialKind = 
               </div>
               {contrast < 4 && <Note>Low contrast ({contrast.toFixed(1)}:1). Many phones will struggle to read this. Use a darker code on a lighter background.</Note>}
               {inverted && contrast >= 4 && <Note>Light code on a dark background is an inverted code. Some older scanners cannot read it. Test with more than one phone.</Note>}
+              <AdvancedOptions><div className="space-y-3">
               <SelectField label="Error correction" value={hasLogo ? 'H' : ecc} onChange={(v) => setEcc(v as EccLevel)} options={[{ value: 'L', label: 'Low (7%): smallest code' }, { value: 'M', label: 'Medium (15%): good default' }, { value: 'Q', label: 'Quartile (25%): for print wear' }, { value: 'H', label: 'High (30%): for logos and rough surfaces' }]} />
               <Toggle label="Round dots" checked={style.rounded} onChange={(v) => set('rounded', v)} hint="Softer look. Keep contrast high." />
               <Slider label="Blank border" value={style.quiet} min={2} max={8} step={1} unit="modules" onChange={(v) => set('quiet', v)} />
@@ -207,6 +209,7 @@ export const QrGenerator: React.FC<{ initialKind?: QrKind }> = ({ initialKind = 
                   <button type="button" onClick={() => { setLogoHref(''); logoImage.current = null; }} className="text-xs font-semibold text-slate-600 underline">Remove logo</button>
                 </div>)}
               </div>
+              </div></AdvancedOptions>
             </div>
           </div>
         </div>

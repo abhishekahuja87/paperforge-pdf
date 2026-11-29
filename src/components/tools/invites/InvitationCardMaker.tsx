@@ -1,4 +1,5 @@
 import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Download, ImagePlus } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { fieldClass } from '../../common/FieldKit';
@@ -187,6 +188,7 @@ export const InvitationCardMaker: React.FC = () => {
             ))}
           </div>
         </div>
+        <AdvancedOptions><div className="space-y-3">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="block text-xs font-semibold text-slate-700">{c.headFont}
             <select value={s.headFont || design.headFont} onChange={(e) => set('headFont', e.target.value)} className={fieldClass}>{HEAD_FONTS.map((f) => <option key={f} value={f}>{f}</option>)}</select>
@@ -201,6 +203,7 @@ export const InvitationCardMaker: React.FC = () => {
           <Toggle label={c.decorations} checked={s.decorations} onChange={(v) => set('decorations', v)} />
           <Toggle label={c.border} checked={s.border} onChange={(v) => set('border', v)} />
         </div>
+        </div></AdvancedOptions>
         {(s.headFont || s.bodyFont || s.palette) && <button type="button" onClick={() => setS((x) => ({ ...x, headFont: '', bodyFont: '', palette: '' }))} className="text-xs font-semibold text-orange-700 underline">{c.paletteDefault}</button>}
       </section>
 

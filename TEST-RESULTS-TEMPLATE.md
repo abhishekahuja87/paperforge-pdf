@@ -472,3 +472,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L129 | Booklet maker and Bates numbering: Show advanced options, filled in, result unchanged with it closed, header/footer still stamp | | |
 | L130 | Watermark PDF and Add Page Numbers: Show advanced options, filled in, result unchanged with it closed, page scope and skip-first-page still work | | |
 | L131 | N-Up, Resize page size, Grayscale PDF: Show advanced options, filled in, result unchanged with it closed, cut-off and fit mode still work | | |
+| L132 | Invitation card and QR generator: Show advanced options, filled in, QR with logo still scans, card fonts/border still apply | | |
