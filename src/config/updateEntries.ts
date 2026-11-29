@@ -19,6 +19,20 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-29',
+    path: '/watermark-pdf',
+    tool: 'Watermark PDF',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'Presets, text and colour stay in view; size, rotation, opacity, font and which pages are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/add-page-numbers',
+    tool: 'Add Page Numbers',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'Position and numbering format stay in view; font, size, margin, skip first page and start number are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
     path: '/pdf-booklet-maker',
     tool: 'PDF Booklet Maker',
     title: 'Shorter page: extra options now sit under Show advanced options',
