@@ -17,9 +17,9 @@ export const PresetGrid: React.FC<{ title?: string; hint?: string; presets: Pres
     {hint && !compact && <p className="text-xs text-stone-500">{hint}</p>}
     {compact ? (
       <>
-        <div role="group" aria-label={title} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible">
+        <div role="group" aria-label={title} className="flex flex-wrap gap-2">
           {presets.map((preset) => (
-            <button key={preset.id} type="button" aria-pressed={active === preset.id} onClick={() => onPick(preset.id)} className={`inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border px-3.5 text-sm font-bold transition ${active === preset.id ? 'border-orange-600 bg-orange-700 text-white' : 'border-orange-200 bg-white text-stone-800 hover:border-orange-400'}`}>
+            <button key={preset.id} type="button" aria-pressed={active === preset.id} onClick={() => onPick(preset.id)} className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-3.5 text-sm font-bold transition ${active === preset.id ? 'border-orange-600 bg-orange-700 text-white' : 'border-orange-200 bg-white text-stone-800 hover:border-orange-400'}`}>
               {active === preset.id && <Check className="h-4 w-4" aria-hidden="true" />}{preset.label}
             </button>
           ))}

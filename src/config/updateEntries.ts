@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-11-29',
     path: '/interval-circuit-timer',
     tool: 'Interval and Circuit Timer',
+    title: 'Tighter focus mode, and no sideways scrolling for the options on a phone',
+    summary: 'In focus mode the title now sits close to the timer with less space above and below, so everything you need is on the screen at once. On a phone the ready timers wrap onto two lines and the five screen looks sit in one even row, instead of scrolling sideways.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/interval-circuit-timer',
+    tool: 'Interval and Circuit Timer',
     title: 'Just pick a timer and a look, with the rest under Show advanced options',
     summary: 'The page now opens with HIIT already filled in. You only choose a ready timer such as Tabata and a screen look, then press Start. Work, rest, rounds, sets, round names, beeps, the big countdown and the logo are all still there, filled in, under a Show advanced options link.',
   },
