@@ -1488,3 +1488,4 @@ Checked in a browser harness: Image resizer outputs for 10, 20, 50, 100 and 300 
 - [ ] Bulk Certificate Maker: try Elegant, Royal and Corporate, change the lettering, switch the date on and off, and make a PDF of 3 names.
 - [ ] Interval and circuit timer: tap Tabata and check the round names fill in, try each of the five screen looks on a phone (get ready, work, rest, last 3 seconds), and compare Compact view with Full view.
 - [ ] Display Studio slideshow on a phone: start the show and check the buttons are at the top and nothing is hidden by Chrome's full-screen message at the bottom.
+- [ ] Interval and circuit timer on a TV or monitor and a phone held sideways: the ring fills the screen without overlapping anything; tap anywhere to pause and tap again; check the plan bar under the summary matches the timer.

@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-11-29',
     path: '/interval-circuit-timer',
     tool: 'Interval and Circuit Timer',
+    title: 'Tap anywhere to pause, a bigger ring on TVs, and a plan bar before you start',
+    summary: 'Tap the screen to pause and tap again to continue, with a clear Paused label. The ring grows to fill a TV or monitor and fits a phone held sideways. A coloured bar under the summary shows the whole session of work, rest and get-ready blocks before you press Start, and a phone held upright gets a tip to turn it sideways.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/interval-circuit-timer',
+    tool: 'Interval and Circuit Timer',
     title: 'Five screen looks, a compact phone view, and round names filled in for you',
     summary: 'Pick a ready timer such as Tabata and the numbers and the round names fill in at once. Choose how the full-screen countdown looks: colour ring, neon, clean, rising colour or big numbers. A compact view keeps the setup short on a phone, with the Start button always in reach.',
   },
