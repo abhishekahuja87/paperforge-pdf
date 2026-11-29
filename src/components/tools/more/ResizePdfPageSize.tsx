@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Toggle, card, heading } from '../../common/PanelKit';
 import { FileDropZone } from '../../common/FileDropZone';
 import { UploadNote } from '../../common/UploadNote';
@@ -81,8 +82,10 @@ export const ResizePdfPageSize: React.FC = () => {
             </div>
           )}
           <ChoiceButtons label="Orientation" value={orientation} onChange={(value) => setOrientation(value as Orientation)} options={[{ value: 'auto', label: 'Keep each page as it is' }, { value: 'portrait', label: 'All portrait' }, { value: 'landscape', label: 'All landscape' }]} />
+          <AdvancedOptions><div className="space-y-3">
           <ChoiceButtons label="How the page fits" value={fit} onChange={(value) => setFit(value as FitMode)} options={[{ value: 'fit', label: 'Fit whole page' }, { value: 'fill', label: 'Fill the page (edges may be cut)' }, { value: 'stretch', label: 'Stretch' }]} />
           <label className="block text-xs font-semibold text-slate-700">Margin (mm)<input type="number" min={0} max={40} value={margin} onChange={(event) => setMargin(event.target.value)} className={`${fieldClass} w-28`} /></label>
+          </div></AdvancedOptions>
           {matching > 0 && (
             <Toggle
               label={matching === sizes.length ? `Leave the pages that are already ${paperLabel} unchanged` : matching === 1 ? `Leave the 1 page that is already ${paperLabel} unchanged` : `Leave the ${matching} pages that are already ${paperLabel} unchanged`}

@@ -19,6 +19,27 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-29',
+    path: '/n-up-pdf',
+    tool: 'N-Up PDF',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'The pages-per-sheet choice stays in view; paper size, spacing and the other layout switches are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/resize-pdf-page-size',
+    tool: 'Resize PDF Page Size',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'Paper size and orientation stay in view; how the page fits and the margin are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/grayscale-pdf',
+    tool: 'Grayscale PDF',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'The Convert to choice stays in view; quality and the black and white cut-off are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
     path: '/watermark-pdf',
     tool: 'Watermark PDF',
     title: 'Shorter page: extra options now sit under Show advanced options',
