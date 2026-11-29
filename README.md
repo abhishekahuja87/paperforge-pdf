@@ -161,7 +161,7 @@ Most used, Workspaces, the topic lists, then What's new and Guides as compact bl
 ### Focus mode and one Collapse all (Nov 2026)
 
 - `lib/focusMode.tsx` (`FocusModeProvider`, `useFocusMode`): a visitor-chosen view of a tool page. Off on every load unless the link has `?focus=1` or the visitor turned it on earlier in the visit (sessionStorage, try/catch). `ToolLayout` registers itself as a tool page, so the mode only applies there; on a tool page the address is kept in step (`?focus=1` added or removed with `replace`). Escape exits. Canonical addresses never include the query, and the full page is always rendered for crawlers.
-- In focus mode: `Header` becomes a slim bar with "Exit focus (Esc)", `Footer` is hidden, and `ToolLayout` shows only a one-line title and the tool. The article, steps, questions, update note and ad slots are not rendered. Ads are deliberately hidden in focus mode for now; revisit after AdSense review.
+- In focus mode: `Header` becomes a slim bar with "Exit focus (Esc)", `Footer` is hidden, and `ToolLayout` shows only a one-line title and the tool, with tight spacing (about 12px above and 10px between the title and the tool). The article, steps, questions, update note and ad slots are not rendered. Ads are deliberately hidden in focus mode for now; revisit after AdSense review.
 - `ToolArticle` sections are now `<details open>` (heading inside the summary). `ToolLayout` has one "Collapse all / Expand all" button that folds or opens every foldable section below the tool, article sections and questions together. The button's own state is kept by counting open `details` (toggle listener plus MutationObserver). The old button inside `ToolGuide` was removed.
 
 ### One accordion on tool pages

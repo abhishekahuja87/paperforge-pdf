@@ -79,7 +79,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
 
   return (
     <div className={isWorkshop ? 'min-h-full bg-[var(--theme-background)] text-stone-900' : ''}>
-      <div className={`mx-auto px-4 py-8 ${isWorkshop ? 'max-w-6xl space-y-6 sm:py-8' : 'max-w-5xl space-y-8'}`}>
+      <div className={`mx-auto px-4 ${focusOn ? 'max-w-6xl space-y-2.5 py-3 sm:py-4' : isWorkshop ? 'max-w-6xl space-y-6 py-8 sm:py-8' : 'max-w-5xl space-y-8 py-8'}`}>
         <PageMetadata
           title={toolPageTitle(title)}
           description={metaDescription(subtitle)}
