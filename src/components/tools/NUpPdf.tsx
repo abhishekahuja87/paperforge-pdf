@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AdvancedOptions } from '../common/AdvancedOptions';
 import { PdfFileBar } from '../common/PdfFileBar';
 import { SaveResult, StartOverButton } from '../common/SaveResult';
 import { FileDropZone } from '../common/FileDropZone';
@@ -179,6 +180,7 @@ export const NUpPdf: React.FC = () => {
           </div>
 
           {/* Paper Size & Options */}
+          <AdvancedOptions>
           <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
@@ -227,6 +229,7 @@ export const NUpPdf: React.FC = () => {
               </div>
             </div>
           </div>
+          </AdvancedOptions>
 
           {/* Error Message */}
           {errorMessage && (

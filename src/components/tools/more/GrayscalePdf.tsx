@@ -3,6 +3,7 @@ import * as pdfjsLib from 'pdfjs-dist';
 import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { card, heading } from '../../common/PanelKit';
 import { FileDropZone } from '../../common/FileDropZone';
 import { UploadNote } from '../../common/UploadNote';
@@ -121,8 +122,10 @@ export const GrayscalePdf: React.FC = () => {
         <div className={`${card} space-y-3`}>
           <h2 className={heading}>Colour settings</h2>
           <ChoiceButtons label="Convert to" value={mode} onChange={(value) => setMode(value as GrayMode)} options={[{ value: 'gray', label: 'Shades of grey' }, { value: 'blackwhite', label: 'Black and white only' }]} />
+          <AdvancedOptions><div className="space-y-3">
           <ChoiceButtons label="Quality" value={quality} onChange={setQuality} options={[{ value: '100', label: 'Smaller file' }, { value: '150', label: 'Balanced' }, { value: '220', label: 'Sharper' }]} />
           {mode === 'blackwhite' && <ChoiceButtons label="Black and white cut-off" value={cutoff} onChange={setCutoff} options={[{ value: '120', label: 'Clean (drops grey)' }, { value: '160', label: 'Normal' }, { value: '200', label: 'Keeps faint marks' }]} />}
+          </div></AdvancedOptions>
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-2">
             <p className="mb-1 text-[11px] font-semibold text-slate-700">Page 1 as it will look{!previewReady ? ' (loading…)' : ''}</p>
             <canvas ref={preview} role="img" aria-label="Preview of page 1 after conversion" className="mx-auto block max-h-80 w-auto max-w-full rounded border border-slate-200 bg-white" />
