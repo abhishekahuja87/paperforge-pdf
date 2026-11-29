@@ -19,6 +19,20 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-29',
+    path: '/photo-story-video-maker',
+    tool: 'Photo Story Video Maker',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'The look choice stays in view; background fill, caption style, motion, transition, font and speed are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/handwriting-video-maker',
+    tool: 'Handwriting Video Maker',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'Font, background and ink stay in view; writing speed, underline, pen and big first letter are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
     path: '/team-scoreboard-display',
     tool: 'Team Scoreboard Display',
     title: 'Shorter page: extra options now sit under Show advanced options',

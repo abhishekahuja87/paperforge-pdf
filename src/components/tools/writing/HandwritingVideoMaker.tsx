@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Image as ImageIcon, Pause, Play, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Toggle, card, heading } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
@@ -180,12 +181,14 @@ export const HandwritingVideoMaker: React.FC = () => {
           <div role="group" aria-label={ui.ink} className="flex flex-wrap gap-2">
             {INK_COLOURS.map((colour) => <button key={colour} type="button" aria-label={colour} aria-pressed={options.ink === colour} onClick={() => update({ ink: colour })} className={`h-10 w-10 rounded-full border-2 ${options.ink === colour ? 'border-orange-600 ring-2 ring-orange-200' : 'border-slate-300'}`} style={{ background: colour }} />)}
           </div></div>
+        <AdvancedOptions><div className="space-y-4">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.speed}</p>
           <ChoiceButtons label={ui.speed} value={options.speed} onChange={(value) => update({ speed: value as SpeedId })} options={names(ui.speeds)} /></div>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.underline}</p>
           <ChoiceButtons label={ui.underline} value={options.underline} onChange={(value) => update({ underline: value as UnderlineId })} options={names(ui.underlines)} /></div>
         <Toggle label={ui.pen} checked={options.pen} onChange={(value) => update({ pen: value })} />
         <Toggle label={ui.bigFirst} checked={options.bigFirst} onChange={(value) => update({ bigFirst: value })} />
+        </div></AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-4`}>

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Image as ImageIcon, Mic, Pause, Play, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Toggle, card, heading } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
@@ -333,6 +334,7 @@ export const PhotoStoryMaker: React.FC = () => {
         <h2 className={heading}>{ui.look}</h2>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.lookLabel}</p>
           <ChoiceButtons label={ui.lookLabel} value={options.look} onChange={(value) => update({ look: value as LookId, font: LOOKS[value as LookId].font })} options={names(ui.looks)} /></div>
+        <AdvancedOptions><div className="space-y-4">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.fill}</p>
           <ChoiceButtons label={ui.fill} value={options.fill} onChange={(value) => update({ fill: value as FillId })} options={names(ui.fills)} />
           <p className="mt-1 text-[11px] text-slate-500">{ui.fillHint[options.fill]}</p></div>
@@ -347,6 +349,7 @@ export const PhotoStoryMaker: React.FC = () => {
           <ChoiceButtons label={ui.font} value={options.font} onChange={(value) => update({ font: value as FontId })} options={names(ui.fonts)} /></div>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.speed}</p>
           <ChoiceButtons label={ui.speed} value={options.speed} onChange={(value) => update({ speed: value as SpeedId })} options={names(ui.speeds)} /></div>
+        </div></AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-3`}>
