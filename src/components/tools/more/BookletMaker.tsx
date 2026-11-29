@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Toggle, card, heading } from '../../common/PanelKit';
 import { FileDropZone } from '../../common/FileDropZone';
 import { UploadNote } from '../../common/UploadNote';
@@ -72,11 +73,13 @@ export const BookletMaker: React.FC = () => {
               <Toggle label="Turn the backs upside down" hint="Turn on if a test sheet came out with the back printed upside down." checked={rotateBacks} onChange={setRotateBacks} />
             </div>
           )}
+          <AdvancedOptions><div className="space-y-3">
           <ChoiceButtons label="Fold as" value={setSize} onChange={setSetSize} options={SET_SIZES.map((value) => ({ value, label: value === '0' ? 'One booklet' : `Sets of ${value} sheets` }))} />
           <p className="text-[11px] text-slate-500">More than about 8 to 10 sheets folded together will not lie flat. For a thick booklet, fold each set on its own and stack the sets in order before stapling or stitching.</p>
           <Toggle label="Keep the last page as the back cover" hint="Blank pages go just before the last page instead of after it." checked={backCover} onChange={setBackCover} />
           <label className="block text-xs font-semibold text-slate-700">Space around each page (mm)<input type="number" min={0} max={30} value={gutter} onChange={(event) => setGutter(event.target.value)} className={`${fieldClass} w-28`} /></label>
           <Toggle label="Right-to-left book" hint="For Urdu, Arabic and Hebrew books, which open from the other side." checked={rightToLeft} onChange={setRightToLeft} />
+          </div></AdvancedOptions>
           <p className="text-xs text-slate-700">
             {pages} pages need <span className="font-bold text-slate-900">{sheets} sheets of paper</span>
             {blanks > 0 ? `, with ${blanks} blank ${blanks === 1 ? 'page' : 'pages'} added ${backCover ? 'before the last page' : 'at the end'}` : ''}
