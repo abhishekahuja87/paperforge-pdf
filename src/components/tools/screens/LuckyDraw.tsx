@@ -12,6 +12,7 @@ import { ThemePicker } from '../shared/ThemePicker';
 import { LogoField } from './LogoField';
 import { ScreenShell } from './ScreenShell';
 import { CHECK, FIELD, LABEL, ORANGE, OUTLINE } from './ui';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 
 type Source = 'range' | 'list';
 interface Saved { source: Source; from: number; to: number; prefix: string; digits: number; list: string; prizes: string; title: string; sound: boolean; theme: Theme; logo: string }
@@ -110,13 +111,17 @@ export const LuckyDraw: React.FC = () => {
           </label>
         )}
         {tickets.length === 0 && <p role="status" className="text-xs text-red-700">There are no tickets yet. Check that the last number is not smaller than the first.</p>}
-        <label className={LABEL}>Prizes, one per line, in the order they are drawn (optional)
-          <textarea rows={3} value={saved.prizes} onChange={(event) => setSaved({ ...saved, prizes: event.target.value })} placeholder={'Third prize: Water bottle\nSecond prize: Headphones\nFirst prize: Smart watch'} className={FIELD} />
-        </label>
-        <label className={LABEL}>Heading<input type="text" value={saved.title} onChange={(event) => setSaved({ ...saved, title: event.target.value })} className={FIELD} /></label>
-        <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Ticking sound while drawing</label>
-        <ThemePicker name="draw-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
-        <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} label="Logo in the corner (optional, for example your society or shop)" />
+        <AdvancedOptions>
+          <div className="space-y-4">
+            <label className={LABEL}>Prizes, one per line, in the order they are drawn (optional)
+              <textarea rows={3} value={saved.prizes} onChange={(event) => setSaved({ ...saved, prizes: event.target.value })} placeholder={'Third prize: Water bottle\nSecond prize: Headphones\nFirst prize: Smart watch'} className={FIELD} />
+            </label>
+            <label className={LABEL}>Heading<input type="text" value={saved.title} onChange={(event) => setSaved({ ...saved, title: event.target.value })} className={FIELD} /></label>
+            <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Ticking sound while drawing</label>
+            <ThemePicker name="draw-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+            <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} label="Logo in the corner (optional, for example your society or shop)" />
+          </div>
+        </AdvancedOptions>
         <Note>Each ticket is drawn with your browser’s secure random numbers and cannot be drawn twice until you press Start again. Up to 5,000 numbered tickets or 500 names. Everything stays on this page and nothing is sent anywhere. This tool picks names and numbers only; check your local rules before running a prize draw that people pay to enter.</Note>
       </section>
       {full && (

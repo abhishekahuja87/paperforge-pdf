@@ -13,6 +13,7 @@ import { ThemePicker } from '../shared/ThemePicker';
 import { LogoField } from './LogoField';
 import { ScreenShell } from './ScreenShell';
 import { CHECK, FIELD, LABEL, ORANGE, OUTLINE } from './ui';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 
 interface Saved { text: string; remove: boolean; sound: boolean; theme: Theme; logo: string }
 const DEFAULTS: Saved = { text: '', remove: false, sound: true, theme: 'dark', logo: '' };
@@ -112,12 +113,16 @@ export const SpinnerWheel: React.FC = () => {
       </section>
       <section className={`${calcCard} space-y-4`}>
         <h2 className="text-sm font-black text-stone-900">Settings</h2>
-        <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-          <label className={CHECK}><input type="checkbox" checked={saved.remove} onChange={(event) => { setSaved({ ...saved, remove: event.target.checked }); setRemoved([]); }} className="h-4 w-4 accent-orange-700" />Take a choice off the wheel after it wins</label>
-          <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Sound when the wheel stops</label>
-        </div>
-        <ThemePicker name="wheel-theme" label="Big screen colour" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
-        <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} />
+        <AdvancedOptions>
+          <div className="space-y-4">
+            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+              <label className={CHECK}><input type="checkbox" checked={saved.remove} onChange={(event) => { setSaved({ ...saved, remove: event.target.checked }); setRemoved([]); }} className="h-4 w-4 accent-orange-700" />Take a choice off the wheel after it wins</label>
+              <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Sound when the wheel stops</label>
+            </div>
+            <ThemePicker name="wheel-theme" label="Big screen colour" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+            <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} />
+          </div>
+        </AdvancedOptions>
         <Note>The winner is chosen with your browser’s secure random numbers before the wheel turns, so every choice has the same chance and the spin only shows it. The list is saved only in this browser. Nothing is sent anywhere.</Note>
       </section>
       {full && (

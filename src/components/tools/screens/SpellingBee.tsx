@@ -11,6 +11,7 @@ import { PresetGrid, type Preset } from './PresetGrid';
 import { makeRow, readRows, RowsEditor, type Column, type FormRow } from './RowsEditor';
 import { TimedPlayer } from './TimedPlayer';
 import { CHECK, FIELD, LABEL, ORANGE } from './ui';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 
 interface Saved { rows: FormRow[]; mode: BeeMode; auto: boolean; think: number; reveal: number; shuffle: boolean; theme: Theme; logo: string }
 const COLUMNS: Column[] = [
@@ -49,7 +50,7 @@ export const SpellingBee: React.FC = () => {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <section className={`${calcCard} space-y-4`}>
-        <PresetGrid presets={LISTS} active={active} hint="Pick a ready word list, then change, add or remove words." onPick={(id) => { const list = LISTS.find((entry) => entry.id === id); if (!list) return; update({ rows: list.words.map(([word, hint]) => makeRow({ word, hint })) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, rows: [] }); setActive(null); }} clearLabel="Clear the words and start again" />
+        <PresetGrid compact presets={LISTS} active={active} hint="Pick a ready word list, then change, add or remove words." onPick={(id) => { const list = LISTS.find((entry) => entry.id === id); if (!list) return; update({ rows: list.words.map(([word, hint]) => makeRow({ word, hint })) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, rows: [] }); setActive(null); }} clearLabel="Clear the words and start again" />
       </section>
       <div ref={ref} className="scroll-mt-[69px]">
         <RowsEditor title="Words" columns={COLUMNS} rows={saved.rows} onChange={(rows) => { update({ rows }); setActive(null); }} blank={{ word: '', hint: '', image: '' }} addLabel="Add a word" empty="No words yet. Pick a list above, add a word, or paste many at once." bulk={{ keys: ['word', 'hint'], hint: 'One word per line: word | meaning or clue. You can also use a tab or " - " between them.', example: 'library | a place with many books\nelephant - the biggest land animal' }} />
@@ -65,18 +66,22 @@ export const SpellingBee: React.FC = () => {
             </label>
           ))}
         </div>
-        <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-          <label className={CHECK}><input type="checkbox" checked={saved.auto} onChange={(event) => update({ auto: event.target.checked })} className="h-4 w-4 accent-orange-700" />Move on by itself (otherwise you click)</label>
-          <label className={CHECK}><input type="checkbox" checked={saved.shuffle} onChange={(event) => update({ shuffle: event.target.checked })} className="h-4 w-4 accent-orange-700" />Shuffle the words</label>
-        </div>
-        {saved.auto && (
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label className={LABEL}>Seconds to think<input type="number" inputMode="numeric" min={3} max={600} value={saved.think} onChange={(event) => update({ think: Number(event.target.value) })} className={FIELD} /></label>
-            <label className={LABEL}>Seconds to show the answer<input type="number" inputMode="numeric" min={1} max={120} value={saved.reveal} onChange={(event) => update({ reveal: Number(event.target.value) })} className={FIELD} /></label>
+        <AdvancedOptions>
+          <div className="space-y-4">
+            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+              <label className={CHECK}><input type="checkbox" checked={saved.auto} onChange={(event) => update({ auto: event.target.checked })} className="h-4 w-4 accent-orange-700" />Move on by itself (otherwise you click)</label>
+              <label className={CHECK}><input type="checkbox" checked={saved.shuffle} onChange={(event) => update({ shuffle: event.target.checked })} className="h-4 w-4 accent-orange-700" />Shuffle the words</label>
+            </div>
+            {saved.auto && (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className={LABEL}>Seconds to think<input type="number" inputMode="numeric" min={3} max={600} value={saved.think} onChange={(event) => update({ think: Number(event.target.value) })} className={FIELD} /></label>
+                <label className={LABEL}>Seconds to show the answer<input type="number" inputMode="numeric" min={1} max={120} value={saved.reveal} onChange={(event) => update({ reveal: Number(event.target.value) })} className={FIELD} /></label>
+              </div>
+            )}
+            <ThemePicker name="bee-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
+            <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Logo in the corner (optional, for example your school)" />
           </div>
-        )}
-        <ThemePicker name="bee-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
-        <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Logo in the corner (optional, for example your school)" />
+        </AdvancedOptions>
         <p className="text-sm font-semibold text-stone-800">{words.length === 0 ? 'Add some words to start.' : `${words.length} ${words.length === 1 ? 'word' : 'words'}, ${saved.auto ? 'moves on by itself' : 'moves when you click'}.`}</p>
         <button type="button" onClick={start} disabled={words.length === 0} className={ORANGE}><Play className="h-4 w-4" aria-hidden="true" />Start the bee</button>
         <Note>Your word list is saved only in this browser. Click, press space or the right arrow to reveal and move on; the left arrow goes back. Escape or Close leaves.</Note>

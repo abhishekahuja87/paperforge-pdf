@@ -467,3 +467,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | W3 | Scores kept after reload; main tool's own work not changed; New tournament works | | |
 | W4 | Own title, 4 steps, 3 sections, 8 questions in page source; 13 pages in sitemap | | |
 | W5 | Links from the main tool and the section FAQ work; no sideways scroll at 360 px | | |
+| L127 | Display tools (11): Show advanced options opens the remaining settings filled in, Start below, works with it closed, no sideways scroll | | |
