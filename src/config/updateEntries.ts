@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-11-29',
     path: '/interval-circuit-timer',
     tool: 'Interval and Circuit Timer',
+    title: 'Start timer is always the last thing on the page',
+    summary: 'On a computer the Show advanced options link and its fields now sit above the Start timer button, the same order as on a phone, so opening them never pushes the main button out of place.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/interval-circuit-timer',
+    tool: 'Interval and Circuit Timer',
     title: 'A wider layout on computers, same simple look on phones',
     summary: 'On a computer the screen looks now sit at a sensible size on the left, with the summary, plan bar and Start button beside them, and the advanced options open in two columns. Phones keep the same single column as before.',
   },
