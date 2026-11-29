@@ -469,3 +469,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | W5 | Links from the main tool and the section FAQ work; no sideways scroll at 360 px | | |
 | L127 | Display tools (11): Show advanced options opens the remaining settings filled in, Start below, works with it closed, no sideways scroll | | |
 | L128 | Photo story and handwriting video makers: Show advanced options, filled in, video unchanged with it closed, no sideways scroll | | |
+| L129 | Booklet maker and Bates numbering: Show advanced options, filled in, result unchanged with it closed, header/footer still stamp | | |

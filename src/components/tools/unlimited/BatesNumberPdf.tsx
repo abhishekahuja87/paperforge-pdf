@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Toggle, card, heading } from '../../common/PanelKit';
 import { FileDropZone } from '../../common/FileDropZone';
 import { MainActionButton } from '../../common/MainActionButton';
@@ -140,10 +141,11 @@ export const BatesNumberPdf: React.FC = () => {
               <label className="text-xs font-semibold text-slate-700">After the number<input value={suffix} maxLength={20} onChange={(event) => setSuffix(event.target.value)} className={fieldClass} /></label>
             </div>
             <ChoiceButtons label="Number position" value={spot} onChange={(value) => setSpot(value as StampSpot)} options={SPOTS} />
-            <Toggle label="Keep counting from one file to the next" hint="Turn off to start again at the first number in every file." checked={continueAcross} onChange={setContinueAcross} />
             <p className="text-xs text-slate-600">First stamp: <span className="font-bold text-slate-900">{sample}</span></p>
           </>
         )}
+        <AdvancedOptions><div className="space-y-3">
+        {stampNumber && (<Toggle label="Keep counting from one file to the next" hint="Turn off to start again at the first number in every file." checked={continueAcross} onChange={setContinueAcross} />)}
         <label className="block text-xs font-semibold text-slate-700">Header text (optional)<input value={header} maxLength={120} onChange={(event) => setHeader(event.target.value)} placeholder="Confidential - {file}" className={fieldClass} /></label>
         {header.trim() && <ChoiceButtons label="Header position" value={headerSpot} onChange={(value) => setHeaderSpot(value as StampSpot)} options={SPOTS} />}
         <label className="block text-xs font-semibold text-slate-700">Footer text (optional)<input value={footer} maxLength={120} onChange={(event) => setFooter(event.target.value)} placeholder="Page {page} of {pages}" className={fieldClass} /></label>
@@ -153,6 +155,7 @@ export const BatesNumberPdf: React.FC = () => {
           <label className="text-xs font-semibold text-slate-700">Text size (pt)<input type="number" min={5} max={24} value={size} onChange={(event) => setSize(event.target.value)} className={fieldClass} /></label>
           <div><p className="mb-1.5 text-xs font-semibold text-slate-700">Colour</p><ChoiceButtons label="Colour" value={color} onChange={(value) => setColor(value as keyof typeof COLORS)} options={[{ value: 'black', label: 'Black' }, { value: 'grey', label: 'Grey' }, { value: 'blue', label: 'Blue' }]} /></div>
         </div>
+        </div></AdvancedOptions>
       </div>
       {files.length > 0 && (!saved.result || outdated) && (
         <MainActionButton onClick={() => void run()} busy={busy} busyLabel={progress || 'Working...'}>{files.length > 1 ? 'Stamp all PDFs' : 'Stamp PDF'}</MainActionButton>

@@ -19,6 +19,20 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-29',
+    path: '/pdf-booklet-maker',
+    tool: 'PDF Booklet Maker',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'Paper and printer stay in view; fold size, back cover, page spacing and right-to-left are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/pdf-bates-numbering',
+    tool: 'PDF Bates Numbering',
+    title: 'Shorter page: extra options now sit under Show advanced options',
+    summary: 'The number settings stay in view; header, footer, text size, colour and counting across files are under Show advanced options, already filled in.',
+  },
+  {
+    date: '2026-11-29',
     path: '/photo-story-video-maker',
     tool: 'Photo Story Video Maker',
     title: 'Shorter page: extra options now sit under Show advanced options',
