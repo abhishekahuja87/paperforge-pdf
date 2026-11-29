@@ -26,6 +26,13 @@ export const ENTRIES: SiteUpdate[] = [
   },
   {
     date: '2026-11-29',
+    path: '/display-studio',
+    tool: 'Display Studio',
+    title: 'Slideshow buttons no longer hide behind the phone full-screen message',
+    summary: 'On a phone the browser shows its own full-screen notice along the bottom for a few seconds. The slideshow buttons now sit at the top on phones, and captions and the slide count sit above that notice.',
+  },
+  {
+    date: '2026-11-29',
     path: '/bulk-certificate-maker',
     tool: 'Bulk Certificate Maker',
     title: 'Smaller names, an optional date, and seven new looks',

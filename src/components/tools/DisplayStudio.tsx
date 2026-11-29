@@ -310,8 +310,8 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
   const clockPositionClass: Record<ClockPosition, string> = {
     'top-left': 'left-4 top-4 sm:left-8 sm:top-8',
     'top-right': 'right-4 top-4 sm:right-8 sm:top-8',
-    'bottom-left': 'bottom-20 left-4 sm:bottom-24 sm:left-8',
-    'bottom-right': 'bottom-20 right-4 sm:bottom-24 sm:right-8',
+    'bottom-left': 'bottom-28 left-4 sm:bottom-24 sm:left-8',
+    'bottom-right': 'bottom-28 right-4 sm:bottom-24 sm:right-8',
   };
 
   return (
@@ -357,18 +357,18 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
           )}
 
           {currentSlide?.caption && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-16 z-10 bg-gradient-to-t from-black/75 to-transparent px-6 pb-3 pt-10 text-center text-lg font-semibold text-white sm:bottom-20 sm:text-2xl">
+            <div className="pointer-events-none absolute inset-x-0 bottom-24 z-10 bg-gradient-to-t from-black/75 to-transparent px-6 pb-3 pt-10 text-center text-lg font-semibold text-white sm:bottom-20 sm:text-2xl">
               {currentSlide.caption}
             </div>
           )}
 
           {showSlideCounter && currentSlide && (
-            <div className="pointer-events-none absolute bottom-4 left-4 z-10 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white sm:bottom-7 sm:left-8">
+            <div className="pointer-events-none absolute bottom-24 left-4 z-10 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white sm:bottom-7 sm:left-8">
               {Math.max(0, currentIndex) + 1} / {playbackOrder.length}
             </div>
           )}
 
-          <div className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 via-black/60 to-transparent px-4 pb-4 pt-12 transition-opacity duration-300 sm:px-8 sm:pb-7 ${controlsVisible ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
+          <div className={`absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-black/85 via-black/60 to-transparent px-4 pb-12 pt-4 transition-opacity duration-300 sm:bottom-0 sm:top-auto sm:bg-gradient-to-t sm:px-8 sm:pb-7 sm:pt-12 ${controlsVisible ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
             <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-2">
               <button type="button" className="rounded-full p-3 text-white hover:bg-white/15" onClick={goToPrevious} aria-label={ui.previousSlide}><SkipBack className="h-5 w-5" /></button>
               <button type="button" className="rounded-full bg-white px-5 py-3 font-bold text-slate-900 hover:bg-indigo-100" onClick={() => setIsPlaying((value) => !value)}>

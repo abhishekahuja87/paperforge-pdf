@@ -112,7 +112,7 @@ export const WorkoutBoard: React.FC<Props> = ({ plan, timing, show, onClose }) =
         <button type="button" aria-label="Close" onClick={onClose} className={`flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-bold ${btn}`}><X className="h-4 w-4" aria-hidden="true" />Close</button>
       </div>
 
-      <div className="grid min-h-0 flex-1 gap-3 overflow-y-auto px-4 pb-4 sm:px-6 lg:grid-cols-3">
+      <div className="grid min-h-0 flex-1 gap-3 overflow-y-auto px-4 pb-24 sm:px-6 sm:pb-4 lg:grid-cols-3">
         {BLOCKS.map((block) => {
           const items = plan.blocks[block.id];
           return (
