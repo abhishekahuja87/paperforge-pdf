@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { beep } from '../../../lib/screens/beep';
+import { PHASE_COLOUR, type LookId } from '../../../lib/screens/timerLooks';
 import { formatClock, type Theme, type TimedSlide } from '../../../lib/screens/timed';
 import { THEME_STYLES } from '../../../lib/screens/themes';
 import { FLIP_CSS } from '../shared/flipCss';
@@ -17,8 +18,8 @@ interface Props {
   theme: Theme;
   /** Optional logo or picture shown in a corner. */
   logo?: string;
-  /** Show the countdown inside a ring that empties as time runs out. */
-  ring?: boolean;
+  /** How the countdown looks. Leave out for the plain big number. */
+  look?: LookId;
   onClose: () => void;
 }
 
@@ -29,28 +30,35 @@ const TONE_SURFACE = {
   info: '',
   reveal: 'bg-orange-600 text-white',
 } as const;
+/** The same phases on a flat colour, for the looks that draw big numbers. */
+const FLAT_SURFACE = { work: 'bg-green-800 text-white', rest: 'bg-blue-900 text-white', ready: 'bg-orange-700 text-white' } as const;
+/** The lighter colour that rises up the screen in the "rising colour" look. */
+const RISE: Record<string, string> = { work: 'bg-green-600', rest: 'bg-blue-700', ready: 'bg-orange-600' };
 const TONE_LABEL: Record<string, string> = { work: 'Work', rest: 'Rest', ready: 'Get ready' };
 
+interface RingStyle { stroke: string; lowStroke: string; track: string; inner: string; glow?: string; label: string; number: string }
+
 /** A ring that empties as the time runs out, with the time in the middle. */
-const TimerRing: React.FC<{ remaining: number; total: number; low: boolean; label: string }> = ({ remaining, total, low, label }) => {
+const TimerRing: React.FC<{ remaining: number; total: number; low: boolean; label: string; look: RingStyle }> = ({ remaining, total, low, label, look }) => {
   const fraction = total > 0 ? Math.min(1, Math.max(0, remaining / total)) : 0;
   const circumference = 2 * Math.PI * 45;
+  const stroke = low ? look.lowStroke : look.stroke;
   return (
     <div role="timer" aria-label="Time left" className="relative mx-auto aspect-square w-[min(78vw,44vh,26rem)] shrink-0">
-      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
-        <circle cx="50" cy="50" r="45" fill="rgba(0,0,0,0.18)" stroke="rgba(255,255,255,0.22)" strokeWidth="5" />
-        <circle cx="50" cy="50" r="45" fill="none" stroke={low ? '#fecaca' : '#ffffff'} strokeWidth="5" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - fraction)} className="transition-[stroke-dashoffset] duration-200 ease-linear" style={{ filter: 'drop-shadow(0 0 3px rgba(255,255,255,0.55))' }} />
+      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full -rotate-90 overflow-visible" aria-hidden="true">
+        <circle cx="50" cy="50" r="45" fill={look.inner} stroke={look.track} strokeWidth="5" />
+        <circle cx="50" cy="50" r="45" fill="none" stroke={stroke} strokeWidth="5" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - fraction)} className="transition-[stroke-dashoffset] duration-200 ease-linear" style={look.glow ? { filter: `drop-shadow(0 0 ${low ? 6 : 4}px ${stroke})` } : undefined} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        {label && <span className="text-[clamp(0.8rem,2.4vw,1.3rem)] font-bold uppercase tracking-[0.25em] text-white/80">{label}</span>}
-        <span className={`text-[clamp(3rem,15vw,7.5rem)] font-black leading-none tabular-nums ${low ? 'text-red-100 motion-safe:animate-pulse' : ''}`}>{formatClock(remaining)}</span>
+        {label && <span className={`text-[clamp(0.8rem,2.4vw,1.3rem)] font-bold uppercase tracking-[0.25em] ${look.label}`}>{label}</span>}
+        <span className={`text-[clamp(3rem,15vw,7.5rem)] font-black leading-none tabular-nums ${look.number} ${low ? 'motion-safe:animate-pulse' : ''}`}>{formatClock(remaining)}</span>
       </div>
     </div>
   );
 };
 
 /** One player for every timed show: it follows a list of slides, counts down each one, and waits for a click when a slide has no time. */
-export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, showTimer, sound, theme: defaultTheme, logo, ring = false, onClose }) => {
+export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, showTimer, sound, theme: defaultTheme, logo, look, onClose }) => {
   const [index, setIndex] = useState(0);
   const [remaining, setRemaining] = useState(slides[0]?.seconds ?? 0);
   const [paused, setPaused] = useState(false);
@@ -101,14 +109,23 @@ export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, show
   }, [go, index, manual]);
 
   const style = THEME_STYLES[slide.theme ?? defaultTheme];
-  const toneSurface = TONE_SURFACE[slide.tone];
+  const phase = slide.tone === 'work' || slide.tone === 'rest' || slide.tone === 'ready' ? slide.tone : null;
+  const toneSurface = phase && look === 'neon' ? 'bg-slate-950 text-white' : phase && look === 'clean' ? '' : phase && (look === 'digits' || look === 'fill') ? FLAT_SURFACE[phase] : TONE_SURFACE[slide.tone];
   const surface = toneSurface || style.surface;
   const muted = toneSurface || !style.onLight ? 'text-white/85' : style.muted;
   const progress = slides.length > 1 ? (index / (slides.length - 1)) * 100 : 100;
   const low = timed && slide.tone !== 'reveal' && remaining <= 3;
   const lowColour = !toneSurface && style.onLight ? 'text-red-600' : 'text-red-300';
   const btn = 'bg-black/20 hover:bg-black/30';
-  const showRing = ring && showTimer && timed;
+  const showRing = (look === 'ring' || look === 'neon' || look === 'clean') && showTimer && timed;
+  const showRise = look === 'fill' && timed && phase !== null;
+  const clean = look === 'clean' && phase !== null;
+  const ringLook: RingStyle = look === 'neon' && phase
+    ? { stroke: PHASE_COLOUR[phase].neon, lowStroke: '#fb7185', track: 'rgba(255,255,255,0.08)', inner: 'rgba(255,255,255,0.03)', glow: 'yes', label: 'text-white/70', number: 'text-white' }
+    : clean && phase
+      ? { stroke: PHASE_COLOUR[phase].clean, lowStroke: '#dc2626', track: '#e7e5e4', inner: '#fafaf9', label: 'text-stone-500', number: 'text-stone-900' }
+      : { stroke: '#ffffff', lowStroke: '#fecaca', track: 'rgba(255,255,255,0.22)', inner: 'rgba(0,0,0,0.18)', glow: 'yes', label: 'text-white/80', number: 'text-white' };
+  const risen = slide.seconds > 0 ? Math.min(100, Math.max(0, (1 - remaining / slide.seconds) * 100)) : 0;
 
   const bar = (
     <>
@@ -121,7 +138,8 @@ export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, show
   return (
     <ScreenShell surface={`${surface} transition-colors duration-300`} label={label} onClose={onClose} bar={bar} onKey={onKey} onScreenClick={manual ? () => go(index + 1) : undefined} logo={logo}>
       <style>{FLIP_CSS}</style>
-      <div className="h-1.5 w-full bg-black/20"><div className="h-full bg-white/80 transition-[width] duration-300" style={{ width: `${progress}%` }} /></div>
+      {showRise && phase && <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 -z-10 transition-[height] duration-200 ease-linear ${RISE[phase]}`} style={{ height: `${risen}%` }} />}
+      <div className={`h-1.5 w-full ${clean ? 'bg-stone-200' : 'bg-black/20'}`}><div className={`h-full transition-[width] duration-300 ${clean ? 'bg-stone-800' : 'bg-white/80'}`} style={{ width: `${progress}%` }} /></div>
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-4 sm:px-10">
         <div className="m-auto flex w-full max-w-6xl flex-col items-center gap-4 text-center">
           {slide.chip && <p className={`text-[clamp(0.95rem,2vw,1.6rem)] font-bold uppercase tracking-wider ${muted}`}>{slide.chip}</p>}
@@ -150,8 +168,8 @@ export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, show
             </ul>
           )}
           {slide.note && <p className={`max-w-4xl whitespace-pre-wrap break-words ${slide.tone === 'reveal' ? 'text-[clamp(1.4rem,4vw,3.4rem)] font-bold tracking-[0.2em]' : `text-[clamp(1.1rem,2.8vw,2.4rem)] ${muted}`}`}>{slide.note}</p>}
-          {showRing && <TimerRing remaining={remaining} total={slide.seconds} low={low} label={TONE_LABEL[slide.tone] ?? ''} />}
-          {showTimer && timed && !showRing && <p aria-label="Time left" className={`text-[clamp(4rem,18vw,13rem)] font-black leading-none tabular-nums ${low ? lowColour : ''}`}>{formatClock(remaining)}</p>}
+          {showRing && <TimerRing remaining={remaining} total={slide.seconds} low={low} label={TONE_LABEL[slide.tone] ?? ''} look={ringLook} />}
+          {showTimer && timed && !showRing && <p aria-label="Time left" className={`${look === 'fill' || look === 'digits' ? 'text-[clamp(5rem,26vw,16rem)]' : 'text-[clamp(4rem,18vw,13rem)]'} font-black leading-none tabular-nums ${low ? lowColour : ''}`}>{formatClock(remaining)}</p>}
           {slide.next && <p className={`text-[clamp(1rem,2.2vw,1.8rem)] ${muted}`}>Next: <span className="font-bold">{slide.next}</span></p>}
           {manual && index === 0 && <p className={`text-sm ${muted}`}>Click, press space or the right arrow to move on.</p>}
         </div>

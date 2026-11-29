@@ -5,10 +5,22 @@ import { ConfirmButton } from '../shared/ConfirmButton';
 export interface Preset { id: string; label: string; blurb: string }
 
 /** Quick-start buttons. The chosen one stays marked "Loaded" so it is clear on a phone that the tap worked. */
-export const PresetGrid: React.FC<{ title?: string; hint?: string; presets: Preset[]; active: string | null; onPick: (id: string) => void; /** Wipes what is saved on this device and starts again. Shown as a two-tap button. */ onClear?: () => void; clearLabel?: string }> = ({ title = 'Quick start', hint, presets, active, onPick, onClear, clearLabel = 'Clear everything and start again' }) => (
+export const PresetGrid: React.FC<{ title?: string; hint?: string; presets: Preset[]; active: string | null; onPick: (id: string) => void; /** Wipes what is saved on this device and starts again. Shown as a two-tap button. */ onClear?: () => void; clearLabel?: string; /** One scrolling row of small buttons instead of the grid of cards, for a phone. */ compact?: boolean }> = ({ title = 'Quick start', hint, presets, active, onPick, onClear, clearLabel = 'Clear everything and start again', compact = false }) => (
   <div className="space-y-2">
     <h2 className="text-sm font-black text-stone-900">{title}</h2>
-    {hint && <p className="text-xs text-stone-500">{hint}</p>}
+    {hint && !compact && <p className="text-xs text-stone-500">{hint}</p>}
+    {compact ? (
+      <>
+        <div role="group" aria-label={title} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+          {presets.map((preset) => (
+            <button key={preset.id} type="button" aria-pressed={active === preset.id} onClick={() => onPick(preset.id)} className={`inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full border px-4 text-sm font-bold transition ${active === preset.id ? 'border-orange-600 bg-orange-700 text-white' : 'border-orange-200 bg-white text-stone-800 hover:border-orange-400'}`}>
+              {active === preset.id && <Check className="h-4 w-4" aria-hidden="true" />}{preset.label}
+            </button>
+          ))}
+        </div>
+        {presets.find((preset) => preset.id === active) && <p className="text-[11px] text-stone-500">{presets.find((preset) => preset.id === active)?.blurb}</p>}
+      </>
+    ) : (
     <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
       {presets.map((preset) => (
         <li key={preset.id}>
@@ -19,6 +31,7 @@ export const PresetGrid: React.FC<{ title?: string; hint?: string; presets: Pres
         </li>
       ))}
     </ul>
+    )}
     {onClear && <ConfirmButton label={clearLabel} confirmLabel="Tap again to clear" onConfirm={onClear} />}
   </div>
 );

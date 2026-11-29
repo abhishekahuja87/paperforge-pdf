@@ -21,8 +21,8 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-11-29',
     path: '/interval-circuit-timer',
     tool: 'Interval and Circuit Timer',
-    title: 'A colourful ring timer, and one tap to fill the round names',
-    summary: 'The full-screen timer now has a gradient screen for each phase (orange to get ready, green for work, blue for rest) with a ring around the time that empties as it runs out and turns pink for the last 3 seconds. Fill the optional round names with a ready list: bodyweight, cardio, boxing or study.',
+    title: 'Five screen looks, a compact phone view, and round names filled in for you',
+    summary: 'Pick a ready timer such as Tabata and the numbers and the round names fill in at once. Choose how the full-screen countdown looks: colour ring, neon, clean, rising colour or big numbers. A compact view keeps the setup short on a phone, with the Start button always in reach.',
   },
   {
     date: '2026-11-29',
