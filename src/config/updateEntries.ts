@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-11-29',
     path: '/interval-circuit-timer',
     tool: 'Interval and Circuit Timer',
+    title: 'One compact screen with every option, no scrolling on a computer',
+    summary: 'The setup is now a single compact layout: ready timers across the top, every setting visible at once, and no hidden more-options section. On a computer it fits on one screen in two columns; on a phone it stacks neatly with the Start button always in reach.',
+  },
+  {
+    date: '2026-11-29',
+    path: '/interval-circuit-timer',
+    tool: 'Interval and Circuit Timer',
     title: 'Tap anywhere to pause, a bigger ring on TVs, and a plan bar before you start',
     summary: 'Tap the screen to pause and tap again to continue, with a clear Paused label. The ring grows to fill a TV or monitor and fits a phone held sideways. A coloured bar under the summary shows the whole session of work, rest and get-ready blocks before you press Start, and a phone held upright gets a tip to turn it sideways.',
   },

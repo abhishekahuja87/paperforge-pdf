@@ -10,7 +10,7 @@ const Thumb: React.FC<{ id: LookId }> = ({ id }) => {
     </>
   );
   return (
-    <svg viewBox="0 0 64 48" className="h-12 w-16 rounded-lg" aria-hidden="true">
+    <svg viewBox="0 0 64 48" className="h-10 w-14 rounded-md" aria-hidden="true">
       {id === 'ring' && <><defs><linearGradient id="lk-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#22c55e" /><stop offset="1" stopColor="#064e3b" /></linearGradient></defs><rect width="64" height="48" fill="url(#lk-ring)" />{arc('#ffffff')}</>}
       {id === 'neon' && <><rect width="64" height="48" fill="#020617" />{arc('#4ade80', true)}</>}
       {id === 'clean' && <><rect width="64" height="48" fill="#ffffff" stroke="#d6d3d1" />{arc('#16a34a')}</>}
@@ -22,11 +22,11 @@ const Thumb: React.FC<{ id: LookId }> = ({ id }) => {
 
 /** Choose how the full-screen timer looks. The choice marked with a tick is the one in use. */
 export const LookPicker: React.FC<{ value: LookId; onChange: (value: LookId) => void }> = ({ value, onChange }) => (
-  <div className="space-y-1.5">
+  <div className="space-y-1">
     <p className="text-xs font-bold text-stone-700">Screen look</p>
     <div role="radiogroup" aria-label="Screen look" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
       {LOOKS.map((look) => (
-        <button key={look.id} type="button" role="radio" aria-checked={value === look.id} onClick={() => onChange(look.id)} className={`flex shrink-0 flex-col items-center gap-1 rounded-xl border p-1.5 text-[11px] font-bold transition ${value === look.id ? 'border-orange-500 bg-orange-50 text-orange-900 ring-2 ring-orange-200' : 'border-stone-200 bg-white text-stone-700 hover:border-orange-300'}`}>
+        <button key={look.id} type="button" role="radio" aria-checked={value === look.id} onClick={() => onChange(look.id)} className={`flex shrink-0 flex-col items-center gap-0.5 rounded-lg border p-1 text-[10px] font-bold transition ${value === look.id ? 'border-orange-500 bg-orange-50 text-orange-900 ring-2 ring-orange-200' : 'border-stone-200 bg-white text-stone-700 hover:border-orange-300'}`}>
           <Thumb id={look.id} />
           {look.label}
         </button>
