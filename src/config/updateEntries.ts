@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-29',
+    path: '/interval-circuit-timer',
+    tool: 'Interval and Circuit Timer',
+    title: 'A colourful ring timer, and one tap to fill the round names',
+    summary: 'The full-screen timer now has a gradient screen for each phase (orange to get ready, green for work, blue for rest) with a ring around the time that empties as it runs out and turns pink for the last 3 seconds. Fill the optional round names with a ready list: bodyweight, cardio, boxing or study.',
+  },
+  {
+    date: '2026-11-29',
     path: '/bulk-certificate-maker',
     tool: 'Bulk Certificate Maker',
     title: 'Smaller names, an optional date, and seven new looks',

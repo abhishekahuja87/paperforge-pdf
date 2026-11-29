@@ -1,6 +1,6 @@
 /** Pure logic for the big-screen tools (interval timer, yoga display, spelling bee, menu board, notice board). No React, so it can be tested on its own. */
 
-export type Tone = 'work' | 'rest' | 'info' | 'reveal';
+export type Tone = 'work' | 'rest' | 'ready' | 'info' | 'reveal';
 export type Theme = 'dark' | 'light' | 'orange' | 'green' | 'blue' | 'rose';
 export const THEMES: Array<{ id: Theme; label: string }> = [
   { id: 'dark', label: 'Dark' }, { id: 'light', label: 'Light' }, { id: 'orange', label: 'Sunrise' }, { id: 'green', label: 'Forest' }, { id: 'blue', label: 'Ocean' }, { id: 'rose', label: 'Rose' },
@@ -57,7 +57,7 @@ export function buildIntervalSlides(config: IntervalConfig): TimedSlide[] {
   const names = config.names.map((name) => name.trim()).filter(Boolean);
   const nameFor = (round: number): string => names[(round - 1) % Math.max(1, names.length)] ?? 'Work';
   const slides: TimedSlide[] = [];
-  if (config.prepare > 0) slides.push({ key: 'prepare', chip: 'Get ready', title: 'Get ready', seconds: config.prepare, tone: 'info', next: nameFor(1) });
+  if (config.prepare > 0) slides.push({ key: 'prepare', chip: 'Starting soon', title: 'Get ready', seconds: config.prepare, tone: 'ready', next: nameFor(1) });
   for (let set = 1; set <= config.sets; set += 1) {
     for (let round = 1; round <= config.rounds; round += 1) {
       const lastRound = round === config.rounds;

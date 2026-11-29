@@ -1486,3 +1486,4 @@ Checked in a browser harness: Image resizer outputs for 10, 20, 50, 100 and 300 
 - [ ] Society meeting notice and maintenance reminder: fill the boxes, switch on the extra sheet, print.
 - [ ] Society maintenance receipt book: print one page at 100% and check the counterfoil lines up when cut.
 - [ ] Bulk Certificate Maker: try Elegant, Royal and Corporate, change the lettering, switch the date on and off, and make a PDF of 3 names.
+- [ ] Interval and circuit timer: tap Bodyweight under the names, start the timer on a phone and watch the ring for get ready, work, rest and the last 3 seconds.
