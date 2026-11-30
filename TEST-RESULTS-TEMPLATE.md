@@ -490,3 +490,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L147 | Planner maker: five monthly designs, notes on all planners, weekly hourly grid | | |
 | L148 | Planner maker: new week, day and year designs and colour/font presets | | |
 | L149 | New fonts (rounded, elegant, handwriting) in preview, print and PDF | | |
+| L150 | Invitation card maker and price tag maker keep typed text after refresh; clear works | | |
