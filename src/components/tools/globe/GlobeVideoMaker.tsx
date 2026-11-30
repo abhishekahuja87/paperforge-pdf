@@ -26,6 +26,7 @@ import { recordCanvas, recordSupport, videoSize } from '../../../lib/globe/recor
 import { canEncodeAac, encodeAac, readMusic, renderMusic, type Music } from '../../../lib/globe/audio';
 import { canEncodeOffline, encodeOffline } from '../../../lib/globe/encode';
 import type { GlobeOptions, ShapeId, Stop } from '../../../lib/globe/types';
+import { fitBox } from '../../../lib/previewBox';
 
 const STORAGE_KEY = 'mdu_globe_video_v1';
 const MORE_PLACES = ['Singapore', 'Dubai', 'London', 'Tokyo', 'Paris', 'Sydney', 'Brazil', 'Canada', 'Egypt', 'Kenya', 'Germany', 'Italy', 'Mexico', 'Thailand'];
@@ -388,7 +389,7 @@ export const GlobeVideoMaker: React.FC<{ preset?: string }> = ({ preset }) => {
       <section className={card}>
         <h2 className={heading}>{ui.preview}</h2>
         <div className="mt-3 flex justify-center rounded-xl bg-slate-900 p-2">
-          <canvas ref={canvas} width={previewW} height={previewH} style={{ aspectRatio: ratio }} className="max-h-[70vh] w-full max-w-md rounded-lg" role="img" aria-label={`${stops[0]!.label} to ${stops[stops.length - 1]!.label}`} />
+          <canvas ref={canvas} width={previewW} height={previewH} style={fitBox(ratio)} className="rounded-lg" role="img" aria-label={`${stops[0]!.label} to ${stops[stops.length - 1]!.label}`} />
         </div>
         <div className="mt-3 flex items-center gap-3">
           <button type="button" onClick={togglePlay} disabled={recording} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40">

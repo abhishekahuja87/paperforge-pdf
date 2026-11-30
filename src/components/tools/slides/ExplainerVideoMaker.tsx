@@ -20,6 +20,7 @@ import { canRecordVoice, paddedVoice, playVoice, readVoiceFile, renderVoice, sta
 import { canEncodeAac, encodeAac } from '../../../lib/globe/audio';
 import { canEncodeOffline, encodeOffline } from '../../../lib/globe/encode';
 import { recordCanvas, recordSupport, videoSize } from '../../../lib/globe/record';
+import { fitBox } from '../../../lib/previewBox';
 
 const STORAGE_KEY = 'mdu_slides_video_v1';
 type Shape = 'reel' | 'wide' | 'square' | 'portrait';
@@ -256,7 +257,7 @@ export const ExplainerVideoMaker: React.FC = () => {
       <section className={card}>
         <h2 className={heading}>{ui.preview}</h2>
         <div className="mt-3 flex justify-center rounded-xl bg-slate-900 p-2">
-          <canvas ref={canvas} width={previewW} height={previewH} style={{ aspectRatio: ratio }} className="max-h-[70vh] w-full max-w-md rounded-lg" role="img" aria-label={deck.slides[0]?.title || ui.preview} />
+          <canvas ref={canvas} width={previewW} height={previewH} style={fitBox(ratio)} className="rounded-lg" role="img" aria-label={deck.slides[0]?.title || ui.preview} />
         </div>
         {!preview && <p className="mt-2 text-xs text-slate-600">{ui.empty}</p>}
         <div className="mt-3 flex items-center gap-3">
