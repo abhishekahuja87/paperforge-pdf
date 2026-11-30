@@ -41,7 +41,7 @@ export const SIZE_PRESET_PATTERN = /^resize-image-to-(\d+)kb$/;
 export const VARIANT_PAGES = [
   'wifi-password-sign-printable', 'restaurant-menu-card-printable',
   'dot-grid-paper-generator', 'graph-paper-generator', 'cornell-notes-template', 'hexagon-graph-paper-generator', 'calligraphy-practice-sheet-generator', 'cross-stitch-pattern-grid-generator',
-  'printable-calendar-maker', 'daily-planner-printable', 'daily-menu-planner-printable', 'monthly-menu-planner-printable',
+  'printable-calendar-maker', 'daily-planner-printable', 'daily-menu-planner-printable', 'monthly-menu-planner-printable', 'party-menu-planner-printable',
   'health-log-sheet-printable', 'emergency-info-card-printable', 'doctor-visit-sheet-printable', 'caregiver-daily-log-printable',
   'monthly-household-budget-sheet-printable', 'warranty-service-record-printable', 'udhaar-credit-ledger-printable', 'daily-cash-sales-sheet-printable', 'stock-count-sheet-printable', 'pet-vaccination-tracker-printable', 'pet-sitter-instructions-printable',
   'lock-a-file-with-password',

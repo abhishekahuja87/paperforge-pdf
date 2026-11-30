@@ -477,3 +477,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L134 | Globe, chart, region map and explainer video makers: Show advanced options, filled in, preview and video unchanged with it closed | | |
 | L135 | Tournament fixture pages: new team-by-team, timing and bracket sections read correctly | | |
 | L136 | PDF Booklet Maker: fold picture on a phone, new FAQ and article section read correctly | | |
+| L137 | Party menu planner: /party-menu-planner-printable, courses chips, date/guests, dishes by course, who-is-bringing-it column, print and PDF | | |

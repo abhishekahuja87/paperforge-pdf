@@ -21,10 +21,14 @@ export const PLANNER_TOOLS: PackTool[] = [
   }, planners.toolCatalog),
   definePackTool({
     id: 'daily-menu-planner-printable', kind: 'mealDaily', guideKey: 'dailyMenuGuide', category: 'everyday', icon: 'grid', tier: 'more',
-    keywords: ['daily menu planner', 'daily meal planner printable', 'day menu template', 'dinner planner printable', 'lunch box planner', 'party menu planner', 'festival menu planner'],
+    keywords: ['daily menu planner', 'daily meal planner printable', 'day menu template', 'dinner planner printable', 'lunch box planner'],
   }, planners.toolCatalog),
   definePackTool({
     id: 'monthly-menu-planner-printable', kind: 'mealMonthly', guideKey: 'monthlyMenuGuide', category: 'everyday', icon: 'grid', tier: 'more',
     keywords: ['monthly menu planner', 'monthly meal planner printable', 'month meal plan template', 'school menu calendar', 'hostel mess menu template', 'canteen menu calendar', 'meal plan calendar'],
+  }, planners.toolCatalog),
+  definePackTool({
+    id: 'party-menu-planner-printable', kind: 'mealParty', guideKey: 'partyMenuGuide', category: 'everyday', icon: 'grid', tier: 'more',
+    keywords: ['party menu planner', 'party menu template', 'dinner party menu planner printable', 'birthday party menu planner', 'event menu planner', 'potluck menu planner', 'festival menu planner', 'house party food planner'],
   }, planners.toolCatalog),
 ];
