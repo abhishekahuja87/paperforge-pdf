@@ -1501,3 +1501,4 @@ Checked in a browser harness: Image resizer outputs for 10, 20, 50, 100 and 300 
 - [ ] Printable Planner Maker and the PowerPoint makers on a phone: layout and ink options (planner) and font/agenda/answers (decks) open already filled in and still change the preview and the downloaded file.
 - [ ] Globe, Chart Reveal, Region Map and Explainer video makers on a phone: Show advanced options opens the rest already filled in, the preview still reflects changes, and a made video is the same with it closed.
 - [ ] Tournament pages (e.g. /round-robin-schedule-8-teams, /knockout-bracket-16-teams): the new sections (team-by-team schedule, how long it takes, if the top seeds win) read correctly and the page still loads fast.
+- [ ] PDF Booklet Maker: the fold picture shows before a PDF is chosen and fits a phone; the new answers about A5 from A4, stapling and printing from Acrobat/Word/Chrome read correctly.

@@ -135,8 +135,8 @@
       ]
     },
     "pdfBookletMakerGuide": {
-      "title": "PDF Booklet Maker Online: Print Two Pages per Sheet and Fold",
-      "subtitle": "Arrange a PDF into booklet order, two pages to a sheet, then print double-sided and fold. Free, no sign-up, no page limit. Nothing is uploaded.",
+      "title": "PDF Booklet Maker Online: A4 to A5, Print and Fold",
+      "subtitle": "Turn any PDF into a booklet: the pages are reordered and placed two to a sheet, ready to print double-sided and fold in half. A4 sheets make an A5 booklet and Letter sheets make a half-letter one. Free, no sign-up, nothing is uploaded.",
       "faq": [
         [
           "What does the booklet maker do?",
@@ -173,6 +173,18 @@
         [
           "What if my page count does not fill the last sheet?",
           "The booklet uses pages in fours, so the tool adds blank pages. It tells you how many, and shows how many pages to add or remove so that no page is left blank."
+        ],
+        [
+          "Can I make an A5 booklet from A4 paper?",
+          "Yes. Choose A4 under Paper to print on. Each A4 sheet is printed landscape with two pages on a side, and folding it in half gives A5 pages. In the same way Letter sheets make a half-letter booklet and A3 sheets make an A4 booklet."
+        ],
+        [
+          "Where do I staple a booklet, and what is saddle stitch?",
+          "Saddle stitch means stapling along the fold, usually with two staples about a quarter and three quarters of the way down the spine. Use a long-reach stapler, or open the booklet flat on a soft surface and press the staples through from the outside. For a thick booklet, fold it in sets and stack the sets before binding."
+        ],
+        [
+          "How do I print a PDF as a booklet without Acrobat?",
+          "Make the booklet here, save the new PDF, then print it on both sides. The page order is already worked out, so you do not need a booklet option in the print window. Print at 100% or Actual size, flip on the short edge, then fold and staple."
         ],
         [
           "Is my file uploaded anywhere?",
@@ -343,6 +355,14 @@
           "paragraphs": [
             "Choose double-sided printing and flip on the short edge. Print at actual size so the pages are not shrunk again. After printing, fold the whole stack in half and staple along the fold.",
             "The page list shows what is on every printed side, so you can check the order before you print."
+          ]
+        },
+        {
+          "heading": "Print a PDF as a booklet in Acrobat, Word or Chrome",
+          "paragraphs": [
+            "Adobe Acrobat and Reader have a Booklet option under Page Sizing and Handling in the print window. It works for a simple booklet, but it gives no choice of sets for thick booklets, no back cover option and no help for a printer that prints one side only.",
+            "In Word, a document can be set up as a booklet with Multiple pages: Book fold under Layout, Margins, Custom Margins. That works for a Word file, not for a PDF you already have.",
+            "The print windows of Chrome and Edge have a pages per sheet setting but no booklet order, so the pages would not read correctly after folding. Making the booklet here first puts the pages in the right order, and then any printer or print window can print it."
           ]
         },
         {
