@@ -32,7 +32,7 @@ export const SheetPreview: React.FC<Props> = ({ sheet, pageLabel, id }) => {
   return (
     <>
     <style>{`@media screen and (min-width:1024px){#${id}{width:min(100%,${(ratio * 78).toFixed(2)}vh)!important}}`}</style>
-    <svg id={id} role="img" aria-label="Preview of the paper" viewBox={`0 0 ${sheet.width} ${sheet.height}`} className="mx-auto block h-auto bg-white" style={{ aspectRatio: `${sheet.width} / ${sheet.height}`, width: `min(100%, ${(ratio * 46).toFixed(2)}vh)`, outline: '1px solid #cbd5e1' }}>
+    <svg id={id} role="img" aria-label="Preview of the paper" viewBox={`0 0 ${sheet.width} ${sheet.height}`} className="mx-auto block h-auto bg-white" style={{ aspectRatio: `${sheet.width} / ${sheet.height}`, width: `min(100%, ${(ratio * 46).toFixed(2)}vh)`, boxShadow: '0 1px 6px rgba(15, 23, 42, 0.28)' }}>
       <rect width={sheet.width} height={sheet.height} fill="#ffffff" />
       {rects.map((item, index) => <rect key={`r${index}`} x={item.x} y={item.y} width={item.w} height={item.h} fill={item.c} />)}
       {pictures.map((item, index) => <image key={`i${index}`} href={item.src} x={item.x} y={item.y} width={item.w} height={item.h} preserveAspectRatio="xMidYMid meet" />)}

@@ -291,9 +291,10 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
               <span>Live preview · {sizeLabel}</span>
               {hasBackSide(settings) && <ChoiceButtons label="Preview side" value={side} onChange={(value) => setSide(value as 'front' | 'back')} options={[{ value: 'front', label: 'Front' }, { value: 'back', label: 'Back' }]} />}
             </div>
-            <div id="paper-print" className="mx-auto w-full max-w-xl rounded-md border border-slate-300 bg-white shadow-sm">
+            <div id="paper-print" className="mx-auto w-full max-w-xl">
               <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} />
             </div>
+            <p className="text-center text-[11px] text-slate-500">Only the white sheet prints and exports. Nothing outside it is included.</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => void download()} disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Building...' : 'Download PDF'}</button>
               <ShareFileButton className={shareFileLargeClass} getFile={async () => { const { blob, name } = await makePdf(); return toFile(blob, name); }} />
