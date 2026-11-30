@@ -491,3 +491,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L148 | Planner maker: new week, day and year designs and colour/font presets | | |
 | L149 | New fonts (rounded, elegant, handwriting) in preview, print and PDF | | |
 | L150 | Invitation card maker and price tag maker keep typed text after refresh; clear works | | |
+| L151 | Planner maker: colours and font in a single section, no duplicate pickers | | |

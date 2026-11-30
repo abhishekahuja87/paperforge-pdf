@@ -27,8 +27,7 @@ export const StylePresets: React.FC<{ value: StyleChoice; onChange: (patch: { th
   const font = value.font ?? 'sans';
   return (
     <div>
-      <p className="text-xs font-bold text-slate-900">Colours and font</p>
-      <div className="mt-2 grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-2">
         {STYLE_PRESETS.map((item) => {
           const colours = THEMES[item.theme];
           const active = theme === item.theme && font === item.font;

@@ -115,7 +115,6 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                 {LANDSCAPE_ONLY.has(`${settings.kind}:${designOf(settings)}`) && !settings.landscape && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">This design needs a landscape page. Switch to landscape under Layout, or this page prints with the classic design.</p>}
               </div>
             )}
-            <div className="mt-4"><StylePresets value={{ tone: settings.tone, theme: settings.theme, font: settings.font }} onChange={(patch) => update(patch)} /></div>
           </div>
 
           <div className={card}>
@@ -163,8 +162,9 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
           </div>
 
           <div className={card}>
-            <h2 className={heading}>4. Ink and lines</h2>
-            <AdvancedOptions showLabel="Show ink and line options" hideLabel="Hide ink and line options">
+            <h2 className={heading}>4. Colours and font</h2>
+            <div className="mt-3"><StylePresets value={{ tone: settings.tone, theme: settings.theme, font: settings.font }} onChange={(patch) => update(patch)} /></div>
+            <AdvancedOptions showLabel="Mix your own colours, font and line weight" hideLabel="Hide the mix-your-own options">
             <div className="space-y-3">
               <StylePicker value={{ tone: settings.tone, theme: settings.theme, font: settings.font }} onChange={(patch) => update(patch)} />
               <ChoiceButtons label="Line weight" value={settings.weight} onChange={(value) => update({ weight: value as Weight })} options={(Object.entries(WEIGHTS) as [Weight, { label: string }][]).map(([value, item]) => ({ value, label: item.label }))} />
