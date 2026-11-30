@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-30',
+    path: '/math-worksheet-generator',
+    tool: 'Worksheets, recipe card, menu card, timetable and cleaning checklists',
+    title: 'Your typed text now stays after a refresh',
+    summary: 'Worksheet, puzzle, recipe, menu, question paper, lesson plan, timetable and cleaning checklist makers keep what you typed in this browser only. Reset removes it. Sheets with names, addresses, money, health or IDs are never saved.',
+  },
+  {
+    date: '2026-11-30',
     path: '/invitation-card-maker',
     tool: 'Invitation card maker and price tag maker',
     title: 'Your typed text now stays after a refresh',
