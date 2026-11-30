@@ -10,7 +10,7 @@ export const AdvancedOptions: React.FC<{ children: React.ReactNode; showLabel?: 
   const panel = useId();
   return (
     <div>
-      <button type="button" aria-expanded={open} aria-controls={panel} onClick={() => setOpen(!open)} className="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-orange-800 underline decoration-orange-300 underline-offset-4 hover:text-orange-900">
+      <button type="button" aria-expanded={open} aria-controls={panel} onClick={() => setOpen(!open)} className="inline-flex min-h-9 items-center gap-1 text-left text-sm font-semibold text-orange-800 underline decoration-orange-300 underline-offset-4 hover:text-orange-900">
         {open ? hideLabel : showLabel}
         <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>

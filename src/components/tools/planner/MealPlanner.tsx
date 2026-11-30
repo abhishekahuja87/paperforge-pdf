@@ -127,7 +127,7 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
             </div>
           </div>
 
-          <div className={card}><AdvancedOptions showLabel="Adjust everything (dates, dishes, paper, ink)" hideLabel="Adjust everything (dates, dishes, paper, ink)">
+          <div className={card}><AdvancedOptions showLabel="Adjust everything (dates, dishes, paper, ink)" hideLabel="Hide settings">
             <div className="mt-4 space-y-5">
               <div className="space-y-3">
                 <h2 className={heading}>Dates</h2>
