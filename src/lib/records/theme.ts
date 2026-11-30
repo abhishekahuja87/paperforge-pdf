@@ -28,4 +28,7 @@ export const FONTS: Record<FontId, FontFace> = {
   sans: { label: 'Clean sans (Helvetica)', cw: 0.19 },
   serif: { label: 'Classic serif (Times)', cw: 0.175 },
   mono: { label: 'Typewriter (Courier)', cw: 0.216 },
+  rounded: { label: 'Rounded modern (Poppins)', cw: 0.21 },
+  elegant: { label: 'Elegant serif (Playfair)', cw: 0.19 },
+  hand: { label: 'Handwriting (Caveat)', cw: 0.162 },
 };

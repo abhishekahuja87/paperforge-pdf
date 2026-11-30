@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-11-30',
     path: '/printable-planner-maker',
     tool: 'Printable calendar and planner maker',
+    title: 'Three new fonts: rounded modern, elegant serif and handwriting',
+    summary: 'Pick Poppins-style rounded, Playfair-style elegant serif or Caveat-style handwriting for planners, paper and the other printable sheets. The new colour and font styles use them, and they show in the preview, the print and the downloaded PDF.',
+  },
+  {
+    date: '2026-11-30',
+    path: '/printable-planner-maker',
+    tool: 'Printable calendar and planner maker',
     title: 'More designs for weekly, daily and yearly planners, and one-tap colour and font styles',
     summary: 'Weekly planners now come as modern band, day boxes or weekly focus; daily planners as modern, morning-afternoon-evening or checklist; the year page as modern band or a year grid. Ten ready-made colour and font styles set the look in one tap.',
   },

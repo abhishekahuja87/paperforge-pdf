@@ -8,18 +8,18 @@ interface Preset { id: string; label: string; theme: ThemeId; font: FontId }
 /** Ready-made pairs of a colour theme and a typeface. */
 export const STYLE_PRESETS: Preset[] = [
   { id: 'soft', label: 'Soft gray', theme: 'gray', font: 'sans' },
-  { id: 'ocean', label: 'Clean ocean', theme: 'ocean', font: 'sans' },
+  { id: 'ocean', label: 'Clean ocean', theme: 'ocean', font: 'rounded' },
   { id: 'forest', label: 'Classic forest', theme: 'forest', font: 'serif' },
-  { id: 'sunset', label: 'Warm sunset', theme: 'sunset', font: 'sans' },
-  { id: 'rose', label: 'Elegant rose', theme: 'rose', font: 'serif' },
-  { id: 'teal', label: 'Fresh teal', theme: 'teal', font: 'sans' },
+  { id: 'sunset', label: 'Warm handwriting', theme: 'sunset', font: 'hand' },
+  { id: 'rose', label: 'Elegant rose', theme: 'rose', font: 'elegant' },
+  { id: 'teal', label: 'Fresh teal', theme: 'teal', font: 'rounded' },
   { id: 'night', label: 'Midnight', theme: 'night', font: 'sans' },
-  { id: 'royal', label: 'Royal purple', theme: 'royal', font: 'serif' },
+  { id: 'royal', label: 'Royal purple', theme: 'royal', font: 'elegant' },
   { id: 'sepia', label: 'Sepia journal', theme: 'sepia', font: 'serif' },
   { id: 'type', label: 'Typewriter', theme: 'classic', font: 'mono' },
 ];
 
-const FAMILY: Record<FontId, string> = { sans: 'Helvetica, Arial, sans-serif', serif: '"Times New Roman", Times, serif', mono: '"Courier New", Courier, monospace' };
+const FAMILY: Record<FontId, string> = { sans: 'Helvetica, Arial, sans-serif', serif: '"Times New Roman", Times, serif', mono: '"Courier New", Courier, monospace', rounded: 'Poppins, Helvetica, Arial, sans-serif', elegant: '"Playfair Display", Georgia, serif', hand: 'Caveat, "Comic Sans MS", cursive' };
 
 /** One tap sets the colours and the font together; the separate pickers under "Ink and lines" stay for fine tuning. */
 export const StylePresets: React.FC<{ value: StyleChoice; onChange: (patch: { theme: ThemeId; font: FontId }) => void }> = ({ value, onChange }) => {

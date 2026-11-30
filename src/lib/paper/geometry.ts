@@ -5,7 +5,7 @@ import { BINDING_MM, DOT_RADIUS, HEADER_LABELS, MARGIN_COLORS, PAGE_SIZES, WEIGH
 
 /** Everything on a sheet is a handful of simple shapes in millimetres, origin top-left. The SVG preview and the PDF export both draw this list. */
 /** Typefaces every PDF reader has, so nothing is downloaded: sans (Helvetica), serif (Times) and typewriter (Courier). */
-export type FontId = 'sans' | 'serif' | 'mono';
+export type FontId = 'sans' | 'serif' | 'mono' | 'rounded' | 'elegant' | 'hand';
 
 export type Item =
   | { t: 'rect'; x: number; y: number; w: number; h: number; c: string }
