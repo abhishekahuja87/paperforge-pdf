@@ -107,6 +107,24 @@
         "Download or print",
         "Check the preview, then download the PDF and print it at Actual size."
       ]
+    ],
+    "party-menu-planner-printable": [
+      [
+        "Open the party menu",
+        "On this page, or from the Menu planner, choose Party menu. The page shows one sheet for one event, with a block for each course."
+      ],
+      [
+        "Choose the courses",
+        "Tap the courses you will serve: welcome drinks, starters, soup, salad, main course, breads and rice, sides, desserts or drinks. The sheet divides itself evenly between the courses you pick."
+      ],
+      [
+        "Add the event, date and guests",
+        "Open Adjust everything, then type the name of the party, the date and how many guests are coming. Turn on the who-is-bringing-it column for a potluck, and notes lines for a shopping reminder."
+      ],
+      [
+        "Type the dishes or write them in",
+        "Type one dish per line under each course, or leave them empty to print ruled lines to write on. Download the PDF or print the page at Actual size."
+      ]
     ]
   },
   "pageGuides": {
@@ -327,6 +345,36 @@
         [
           "Why are the boxes blank when I can type dishes in the weekly menu?",
           "The monthly page repeats a month of dates, and a different dish for each date does not fit the typed-menu setup. Use the weekly or daily menu if you want typed dishes, or write the dishes in by hand."
+        ],
+        [
+          "Is my information uploaded or stored?",
+          "No. The page is drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}}. The page still loads advertising and other resources from the network."
+        ]
+      ]
+    },
+    "partyMenuGuide": {
+      "title": "Party Menu Planner Printable: Courses, Dishes and Guests",
+      "subtitle": "Plan the food for a party on one printable sheet. Choose the courses, add the guest count and date, type the dishes or write them in, and add a column for who is bringing each dish.",
+      "faq": [
+        [
+          "What is on the party menu planner?",
+          "One sheet for one event. It has a heading with the party name, the date and the number of guests, then a block for every course you choose, each with ruled lines for the dishes. Notes lines and a who-is-bringing-it column can be added."
+        ],
+        [
+          "How do I plan the menu for a party?",
+          "Start with the main course, because everything else is chosen to go with it. Then add one or two starters, a bread or rice dish, a dessert and a drink. For a small party, two or three dishes per course is usually plenty, and fewer, well-made dishes are easier than many."
+        ],
+        [
+          "Can I use it for a potluck?",
+          "Yes. Turn on the column to write who is bringing it. Each dish line gets a space on the right for a name, so guests do not all arrive with the same dish."
+        ],
+        [
+          "Can I change which courses are printed?",
+          "Yes. Choose any of nine courses, from welcome drinks to desserts. The sheet always fits on one page and shares the height equally between the courses you select."
+        ],
+        [
+          "Does it work for a birthday, wedding function or festival meal?",
+          "Yes. It is a plain, flexible sheet: use the heading for the occasion, the date and guest count for the event, and the course blocks for whatever you serve. For a long function with many dishes, make one sheet for each day or meal."
         ],
         [
           "Is my information uploaded or stored?",
@@ -558,6 +606,38 @@
           "paragraphs": [
             "Write the dinners first, because they take the most planning. Then add the other meals, or leave them for the days that need them. Repeating dishes on a rotation, such as a fixed fish, dal or one-pot day each week, makes planning a month take only a few minutes.",
             "Leave one or two blank dates each week for eating out or leftovers."
+          ]
+        }
+      ]
+    },
+    "party-menu-planner-printable": {
+      "sections": [
+        {
+          "heading": "What the Party Menu Planner does",
+          "paragraphs": [
+            "It prints a single sheet for one event. At the top is the name of the party, with the date and the number of guests on the right. Below that is a block for each course you choose, such as welcome drinks, starters, main course, breads and rice, and desserts. Each block has ruled lines for the dishes.",
+            "You can type the dishes in first and print them neatly, or leave the lines empty and write the menu by hand. It runs in your browser, so nothing you type is uploaded."
+          ]
+        },
+        {
+          "heading": "Planning a party menu step by step",
+          "paragraphs": [
+            "Begin with the main course and build the rest around it. Pick a bread or rice dish that suits it, then a starter that is light enough not to spoil the meal, and a dessert that can be made the day before. Add welcome drinks and a drink for the table if you want them.",
+            "Think about your guests before you finalise the list. Note vegetarian, vegan and allergy needs beside the dish, and make sure each course has something everyone can eat. The notes lines are a good place for this."
+          ]
+        },
+        {
+          "heading": "Using it for a potluck or a shared party",
+          "paragraphs": [
+            "When friends or family bring food, turn on the who-is-bringing-it column. Fill in the dishes as people offer them, and the sheet shows at a glance which courses still have a gap. It stops three people bringing the same dessert.",
+            "Print the sheet or send the PDF so everyone sees the same plan."
+          ]
+        },
+        {
+          "heading": "Timing and shopping on the day",
+          "paragraphs": [
+            "Use the notes lines for a shopping list and for what must be done in advance, such as marinating, setting the dessert or chilling the drinks. A simple order that works for most parties is to shop two days before, prepare the dessert and any sauces the day before, and cook the main dishes last.",
+            "Keep the printed sheet in the kitchen and tick off each dish as it goes out."
           ]
         }
       ]

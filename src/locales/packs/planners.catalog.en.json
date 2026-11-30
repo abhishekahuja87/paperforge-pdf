@@ -23,6 +23,10 @@
     "monthly-menu-planner-printable": [
       "Monthly Menu Planner Printable: Month of Meals on One Page",
       "Print a monthly menu planner calendar with room for each day's meals."
+    ],
+    "party-menu-planner-printable": [
+      "Party Menu Planner Printable: Courses, Dishes and Guests",
+      "Print a party menu planner with a block for each course, the guest count and a column for who is bringing what."
     ]
   }
 }

@@ -116,6 +116,43 @@ function dayPage(c: Ctx, date: Date): void {
   }
 }
 
+/** One page for one event: the title, the date and guests, then a block for each course with lines to write the dishes. */
+function partyPage(c: Ctx): void {
+  const { s } = c;
+  const courses = s.courses.length > 0 ? s.courses : ['Main course'];
+  text(c, c.x, c.y + 8, 18, s.title.trim() || 'Party menu', true);
+  const date = parseIso(s.partyDate);
+  const facts = [date ? longDate(date, LOCALE) : '', s.guests.trim() ? `Guests: ${s.guests.trim()}` : ''].filter(Boolean);
+  facts.forEach((fact, i) => text(c, c.x + c.w, c.y + 5 + i * 5, 10, fact, false, 'end'));
+  const top = c.y + 14;
+  const notesH = s.notes ? Math.min(34, (c.y + c.h - top) * 0.2) : 0;
+  const bottom = c.y + c.h - notesH - (s.notes ? 5 : 0);
+  const blockH = (bottom - top) / courses.length;
+  const labelW = Math.min(36, c.w * 0.22);
+  const whoW = s.potluck ? Math.min(48, c.w * 0.26) : 0;
+  const lineEnd = c.x + c.w - whoW - (s.potluck ? 3 : 0);
+  courses.forEach((course, i) => {
+    const y = top + i * blockH;
+    line(c, c.x, y, c.x + c.w, y, c.weight * 1.6);
+    text(c, c.x + 1.5, y + 6, 11, course, true);
+    if (s.potluck) text(c, c.x + c.w - whoW, y + 6, 8, 'Who is bringing it', false, 'start', TEXT);
+    const typed = (s.courseDishes[course] ?? '').split(/\n/).map((value) => value.trim()).filter(Boolean);
+    const rows = Math.max(1, Math.floor((blockH - 6) / 8));
+    for (let r = 0; r < rows; r += 1) {
+      const ruleY = y + 6 + (r + 1) * 8;
+      if (ruleY > y + blockH - 0.5) break;
+      line(c, c.x + labelW, ruleY, lineEnd, ruleY, c.weight * 0.8);
+      if (s.potluck) line(c, c.x + c.w - whoW, ruleY, c.x + c.w, ruleY, c.weight * 0.8);
+      if (typed[r]) fitText(c, c.x + labelW + 1.5, ruleY - 1.6, lineEnd - c.x - labelW - 3, 6, typed[r]!, 10.5);
+    }
+  });
+  line(c, c.x, bottom, c.x + c.w, bottom, c.weight * 1.6);
+  if (s.notes) {
+    text(c, c.x, bottom + 5, 9, 'Notes', true);
+    ruled(c, c.x, c.x + c.w, bottom + 5, c.y + c.h, 7);
+  }
+}
+
 function monthPage(c: Ctx, year: number, month: number): void {
   const { s } = c;
   const top = c.y + heading(c, `Menu: ${monthName(year, month, LOCALE)} ${year}`);
@@ -165,6 +202,7 @@ export function buildMealPages(s: MealSettings): Sheet[] {
     const ctx: Ctx = { s: settings, x: margin, y: margin, w: width - 2 * margin, h: height - 2 * margin, color, weight, items: [] };
     if (s.kind === 'week') weekPage(ctx, addDays(startOfWeek(start, s.weekStart), i * 7));
     else if (s.kind === 'day') dayPage(ctx, addDays(start, i));
+    else if (s.kind === 'party') partyPage(ctx);
     else {
       const index = s.month - 1 + i;
       monthPage(ctx, s.year + Math.floor(index / 12), (index % 12) + 1);

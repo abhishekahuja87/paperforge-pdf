@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-30',
+    path: '/party-menu-planner-printable',
+    tool: 'Party Menu Planner',
+    title: 'New: Party menu planner, courses, dishes and guests on one sheet',
+    summary: 'The Menu planner has a fourth kind, Party menu. Choose the courses (welcome drinks, starters, main course, breads and rice, desserts and more), add the party name, date and guests, type the dishes or write them in, and add a who-is-bringing-it column for a potluck. It has its own page and is also reached from the weekly, daily and monthly menu pages.',
+  },
+  {
+    date: '2026-11-30',
     path: '/pdf-booklet-maker',
     tool: 'PDF Booklet Maker',
     title: 'Booklet Maker: a fold picture and answers on A5 booklets, stapling and printing without Acrobat',

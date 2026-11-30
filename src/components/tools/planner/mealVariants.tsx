@@ -5,3 +5,4 @@ import { MealPlanner } from './MealPlanner';
 export const WeeklyMenuPage: React.FC = () => <MealPlanner initialKind="week" />;
 export const DailyMenuPage: React.FC = () => <MealPlanner initialKind="day" />;
 export const MonthlyMenuPage: React.FC = () => <MealPlanner initialKind="month" />;
+export const PartyMenuPage: React.FC = () => <MealPlanner initialKind="party" />;
