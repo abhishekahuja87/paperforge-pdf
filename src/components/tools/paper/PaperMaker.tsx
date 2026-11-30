@@ -229,7 +229,9 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
               </div>
               {tightMargin && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge, so lines near the edge may be cut off. Use 5 mm or more to be safe.</p>}
               <Toggle label="Binding or hole-punch margin" checked={settings.binding} onChange={(binding) => update({ binding })} hint={`Adds 12 mm on the ${settings.landscape ? 'top' : 'left'} edge so punched holes and spiral rings stay clear of the pattern`} />
-              {settings.binding && <Toggle label="Switch the binding edge on back pages" checked={settings.bindingAlternate} onChange={(bindingAlternate) => update({ bindingAlternate })} hint="For double-sided printing: back pages get the extra margin on the opposite edge, so holes line up" />}
+              {settings.binding && <Toggle label="Printing on both sides? Move the margin on back pages" checked={settings.bindingAlternate} onChange={(bindingAlternate) => update({ bindingAlternate })} hint="Turn on only if you print on both sides of each sheet. Page 1 has the margin on the left and page 2 on the right, so the margin and holes sit on the same edge when you flip the sheet. Leave off for one-sided printing." />}
+              <ChoiceButtons label="Punch-hole guides" value={settings.holes} onChange={(holes) => update({ holes: holes as PaperSettings['holes'] })} options={[{ value: 'none', label: 'None' }, { value: '2', label: '2 holes' }, { value: '3', label: '3 holes' }, { value: '4', label: '4 holes' }]} />
+              {settings.holes !== 'none' && <p className="text-[11px] text-slate-500">Rings are drawn 12 mm from the binding edge at the standard spacing ({settings.holes === '3' ? '108 mm, US 3-ring' : '80 mm'}), and the pattern is kept clear of them. Holes that do not fit the page are left out. Use the rings as a guide for a punch, not as a template for the printer.</p>}
             </div>
           </div>
 
@@ -260,8 +262,6 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
           <div className="border-t border-slate-200 pt-4">
             <h2 className={heading}>Extras</h2>
             <div className="mt-3 space-y-3">
-              <ChoiceButtons label="Punch-hole guides" value={settings.holes} onChange={(holes) => update({ holes: holes as PaperSettings['holes'] })} options={[{ value: 'none', label: 'None' }, { value: '2', label: '2 holes' }, { value: '3', label: '3 holes' }, { value: '4', label: '4 holes' }]} />
-              {settings.holes !== 'none' && <p className="text-[11px] text-slate-500">Rings are drawn 12 mm from the binding edge at the standard spacing ({settings.holes === '3' ? '108 mm, US 3-ring' : '80 mm'}), and the pattern is kept clear of them. Holes that do not fit the page are left out. Use the rings as a guide for a punch, not as a template for the printer.</p>}
               <label className="block text-xs font-semibold text-slate-700">Corner label (name, class or "Draft")
                 <input type="text" maxLength={40} value={settings.stamp.text} onChange={(event) => update({ stamp: { ...settings.stamp, text: event.target.value } })} className={fieldClass} />
               </label>
