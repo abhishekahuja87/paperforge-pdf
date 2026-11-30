@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSavedSettings } from '../../../lib/persist/useSavedSettings';
 import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Download, Printer, RotateCcw } from 'lucide-react';
@@ -35,7 +36,8 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
     const carry = (location.state as { carry?: Carry } | null)?.carry;
     return { ...defaultPlanner(), ...carry, kind: carry?.kind ?? initialKind ?? 'month' };
   };
-  const [settings, setSettings] = useState<PlannerSettings>(make);
+  // Kept in this browser. The kind comes from the address, and the dates start from today each visit.
+  const [settings, setSettings, clearSaved] = useSavedSettings<PlannerSettings>('mdu_saved_planner_v1', make, ['kind', 'startDate', 'year', 'month']);
   const [index, setIndex] = useState(0);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -168,9 +170,10 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
               <button type="button" onClick={() => void download()} disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Building...' : `Download PDF${pages.length > 1 ? ` (${pages.length} pages)` : ''}`}</button>
               <ShareFileButton className={shareFileLargeClass} getFile={async () => { const { blob, name } = await makePdf(); return toFile(blob, name); }} />
               <button type="button" onClick={() => printAs('planner', { base: settings.title, details: `${settings.kind}-${settings.kind === 'month' ? `${settings.year}-${String(settings.month).padStart(2, '0')}` : settings.kind === 'year' ? settings.year : settings.startDate}` })} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"><Printer className="h-4 w-4" aria-hidden="true" />Print this page</button><PrintCreditToggle />
-              <button type="button" onClick={() => { setSettings(make()); setIndex(0); setMessage(''); }} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><RotateCcw className="h-4 w-4" aria-hidden="true" />Reset</button>
+              <button type="button" onClick={() => { clearSaved(); setIndex(0); setMessage(''); }} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><RotateCcw className="h-4 w-4" aria-hidden="true" />Reset</button>
             </div>
             {message && <p role="status" className="text-xs text-slate-700">{message}</p>}
+            <p className="text-[11px] text-slate-500">What you type and choose is saved in this browser only, so a refresh keeps it. Reset clears it.</p>
             <p className="text-[11px] text-slate-500">Print uses the page shown, at 100% scale. To print several pages, download the PDF and print it with "Actual size".</p>
           </div>
         </div>
