@@ -15,6 +15,7 @@ import { paddedVoice, playVoice, renderVoice, type Voice } from '../../../lib/se
 import { canEncodeAac, encodeAac } from '../../../lib/globe/audio';
 import { canEncodeOffline, encodeOffline } from '../../../lib/globe/encode';
 import { recordCanvas, recordSupport, videoSize } from '../../../lib/globe/record';
+import { fitBox } from '../../../lib/previewBox';
 
 type Shape = 'reel' | 'wide' | 'square' | 'portrait';
 interface Saved { options: CaptionOptions; shape: Shape; quality: 720 | 1080 | 2160 }
@@ -160,7 +161,7 @@ export const CaptionVideoPanel: React.FC<Props> = ({ storageKey, cues, voice, du
       <section className={card}>
         <h2 className={heading}>{ui.preview}</h2>
         <div className="mt-3 flex justify-center rounded-xl bg-slate-900 p-2">
-          <canvas ref={canvas} width={previewW} height={previewH} style={{ aspectRatio: ratio }} className="max-h-[70vh] w-full max-w-md rounded-lg" role="img" aria-label={ui.preview} />
+          <canvas ref={canvas} width={previewW} height={previewH} style={fitBox(ratio)} className="rounded-lg" role="img" aria-label={ui.preview} />
         </div>
         {!preview && <p className="mt-2 text-xs text-slate-600">{ui.empty}</p>}
         <div className="mt-3 flex items-center gap-3">

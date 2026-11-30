@@ -486,3 +486,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L143 | Paper maker: single Binding and punch holes choice; both-sides switch appears with a margin | | |
 | L144 | Paper maker: page margins quick choice, margin line colour, preview matches paper size on phone | | |
 | L145 | Paper maker preview: no grey border, shadow, note under preview | | |
+| L146 | Video maker previews keep the true shape on phones (portrait, square, landscape) | | |

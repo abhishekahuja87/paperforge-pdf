@@ -13,6 +13,7 @@ import '../shops/posterFonts.css';
 import { BACKGROUNDS, INK_COLOURS, makeRenderer, MAX_LINES, MAX_LINE_LENGTH, buildScene, type BackgroundId, type FontId, type Renderer, type SceneData, type SpeedId, type UnderlineId, type WriteOptions } from '../../../lib/writing/scene';
 import { canEncodeOffline, encodeOffline } from '../../../lib/globe/encode';
 import { recordCanvas, recordSupport, videoSize } from '../../../lib/globe/record';
+import { fitBox } from '../../../lib/previewBox';
 
 const STORAGE_KEY = 'mdu_writing_video_v1';
 type Shape = 'reel' | 'wide' | 'square' | 'portrait';
@@ -148,7 +149,7 @@ export const HandwritingVideoMaker: React.FC = () => {
       <section className={card}>
         <h2 className={heading}>{ui.preview}</h2>
         <div className="mt-3 flex justify-center rounded-xl bg-slate-900 p-2">
-          <canvas ref={canvas} width={previewW} height={previewH} style={{ aspectRatio: ratio }} className="max-h-[70vh] w-full max-w-md rounded-lg" role="img" aria-label={options.lines[0] ?? ui.empty} />
+          <canvas ref={canvas} width={previewW} height={previewH} style={fitBox(ratio)} className="rounded-lg" role="img" aria-label={options.lines[0] ?? ui.empty} />
         </div>
         {preparing && <p className="mt-2 text-xs text-slate-600" role="status">{preparing}</p>}
         {!preview && !preparing && <p className="mt-2 text-xs text-slate-600">{ui.empty}</p>}
