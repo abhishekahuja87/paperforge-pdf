@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -170,8 +171,7 @@ export const BulkLetterMaker: React.FC = () => {
       </section>
 
       <section className={card}>
-        <details>
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.dateMode}</p><ChoiceButtons label={ui.dateMode} value={saved.dateMode} onChange={(v) => change({ dateMode: v as DateMode })} options={names(ui.dates)} /></div>
             {saved.dateMode === 'typed' && field(ui.dateTyped, 'dateTyped', '26 November 2026', 30)}
@@ -183,7 +183,7 @@ export const BulkLetterMaker: React.FC = () => {
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p><ChoiceButtons label={ui.size} value={saved.size} onChange={(v) => change({ size: v as TextSizeId })} options={names(ui.sizes)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(v) => change({ output: v as OutputId })} options={names(ui.outputs)} /><p className="mt-1 text-[11px] text-slate-500">{ui.outputHint}</p></div>
           </div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-3`}>

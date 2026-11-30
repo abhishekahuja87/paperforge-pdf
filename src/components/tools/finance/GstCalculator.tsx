@@ -1,16 +1,18 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../common/KeptTool';
 import { CalcFooter, InputGrid, Note, NumberField, SelectField, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { computeGst, impliedGstRate } from '../../../lib/finance/calculators';
 import { formatInrPaise, formatPercent, parseAmount } from '../../../lib/finance/format';
 
 const QUICK_RATES = [0, 3, 5, 18, 40];
 
-export const GstCalculator: React.FC = () => {
-  const [amount, setAmount] = useState('1000');
-  const [rate, setRate] = useState('18');
-  const [mode, setMode] = useState<'add' | 'remove' | 'rate'>('add');
-  const [supply, setSupply] = useState<'within' | 'between'>('within');
-  const [withGst, setWithGst] = useState('1180');
+const GstCalculatorInner: React.FC = () => {
+  const [amount, setAmount] = useKeptState<string>('gst', 'amount', '1000');
+  const [rate, setRate] = useKeptState<string>('gst', 'rate', '18');
+  const [mode, setMode] = useKeptState<'add' | 'remove' | 'rate'>('gst', 'mode', 'add', ['add', 'remove', 'rate']);
+  const [supply, setSupply] = useKeptState<'within' | 'between'>('gst', 'supply', 'within', ['within', 'between']);
+  const [withGst, setWithGst] = useKeptState<string>('gst', 'withGst', '1180');
 
   const result = useMemo(() => {
     const value = parseAmount(amount);
@@ -75,4 +77,5 @@ export const GstCalculator: React.FC = () => {
   );
 };
 
+export const GstCalculator = withKept('gst', GstCalculatorInner);
 export default GstCalculator;

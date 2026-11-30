@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { CameraButton } from '../../common/CameraButton';
 import { Image as ImageIcon } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
@@ -146,8 +147,7 @@ export const BackgroundRemover: React.FC = () => {
         <label className="block text-xs font-semibold text-slate-700"><span className="flex justify-between"><span>{ui.tolerance}</span><span className="font-bold text-slate-900">{tolerance}</span></span>
           <input type="range" min={2} max={80} step={1} value={tolerance} onChange={(event) => change({ tolerance: Number(event.target.value) })} className="mt-1 w-full accent-orange-700" /></label>
         <p className="-mt-2 text-[11px] text-slate-500">{ui.toleranceHint}</p>
-        <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-4">
             <Toggle label={ui.edgesOnly} checked={edgesOnly} onChange={(value) => change({ edgesOnly: value })} hint={ui.edgesOnlyHint} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shrink}</p>
@@ -157,7 +157,7 @@ export const BackgroundRemover: React.FC = () => {
               <ChoiceButtons label={ui.smooth} value={String(smooth)} onChange={(value) => change({ smooth: Number(value) })} options={names(ui.amounts)} />
               <p className="mt-1 text-[11px] text-slate-500">{ui.smoothHint}</p></div>
           </div>
-        </details>
+        </AdvancedOptions>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.fill}</p>
           <ChoiceButtons label={ui.fill} value={fill} onChange={(value) => change({ fill: value as Fill })} options={names(ui.fills)} />
           {fill === 'colour' && <label className="mt-2 flex items-center gap-2 text-xs font-semibold text-slate-700">{ui.pickColour}<input type="color" value={colour} onChange={(event) => change({ colour: event.target.value })} className="h-11 w-16 rounded border border-slate-300" /></label>}

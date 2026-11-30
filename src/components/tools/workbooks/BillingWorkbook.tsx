@@ -1,4 +1,5 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { Toggle, card, heading } from '../../common/PanelKit';
@@ -79,13 +80,12 @@ export const BillingWorkbook: React.FC = () => {
           <TextField label={t.defaultQty} value={saved.defaultQty} onChange={(v) => change({ defaultQty: v.replace(/[^\d.,]/g, '') })} max={10} hint={t.defaultQtyHint} />
         </div>
         <Toggle label={t.prefill} hint={t.prefillHint} checked={saved.prefill} onChange={(v) => change({ prefill: v })} />
-        <details className="rounded-xl border border-slate-200 p-3">
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.moreOptions}</summary>
+        <AdvancedOptions showLabel={ui.moreOptions} hideLabel={ui.moreOptions}>
           <div className="mt-3 space-y-3">
             <NumberField label={t.spare} value={saved.spare} onChange={(v) => change({ spare: v })} min={0} max={100} hint={t.spareHint} />
             <TextField label={t.message} value={saved.message} onChange={(v) => change({ message: v })} max={400} multiline={3} hint={t.messageHint} />
           </div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       <RegionPanel region={region} onPreset={setPreset} onPatch={patchRegion} code word />

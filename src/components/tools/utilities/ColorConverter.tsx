@@ -1,4 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../common/KeptTool';
 import { ColorField } from '../../common/ColorPicker';
 import { calcCard } from '../../common/CalcKit';
 import { CopyButton, fieldClass } from '../../common/FieldKit';
@@ -15,9 +17,9 @@ const Verdict: React.FC<{ label: string; pass: boolean }> = ({ label, pass }) =>
   <li className={`rounded-md px-2 py-1 text-[11px] font-semibold ${pass ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}>{label}: {pass ? 'Pass' : 'Fail'}</li>
 );
 
-export const ColorConverter: React.FC = () => {
-  const [hex, setHex] = useState('#ea580c');
-  const [background, setBackground] = useState('#ffffff');
+const ColorConverterInner: React.FC = () => {
+  const [hex, setHex] = useKeptState<string>('color', 'hex', '#ea580c');
+  const [background, setBackground] = useKeptState<string>('color', 'background', '#ffffff');
   const rgb = useMemo(() => parseHex(hex), [hex]);
   const bg = useMemo(() => parseHex(background), [background]);
   const hsl = rgb ? rgbToHsl(rgb) : null;
@@ -88,4 +90,5 @@ export const ColorConverter: React.FC = () => {
   );
 };
 
+export const ColorConverter = withKept('color', ColorConverterInner);
 export default ColorConverter;

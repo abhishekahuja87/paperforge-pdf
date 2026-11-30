@@ -19,6 +19,20 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-30',
+    path: '/sip-calculator',
+    tool: 'SIP, PPF, GST, CAGR, EPF, lumpsum, RD, interest, inflation, margin and colour tools',
+    title: 'Your numbers now stay after a refresh',
+    summary: 'These calculators keep what you typed and chose in this browser only. The orange Clear saved button under each tool removes it and goes back to the examples.',
+  },
+  {
+    date: '2026-11-30',
+    path: '/printable-paper-maker',
+    tool: 'All tools with extra settings',
+    title: 'Extra settings now open the same way everywhere',
+    summary: 'The "More options" and "Adjust everything" sections in 33 tools now use one tidy link that opens and closes the settings, so they look and work the same on a phone.',
+  },
+  {
+    date: '2026-11-30',
     path: '/emi-calculator',
     tool: 'EMI, FD, percentage, discount, running pace, cricket and lorem ipsum tools, tambola tickets',
     title: 'Your numbers now stay after a refresh',

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -130,8 +131,7 @@ export const BulkCertificateMaker: React.FC = () => {
       </section>
 
       <section className={card}>
-        <details>
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-3">
             {field(ui.preface, 'preface', '', 'text', 80)}
             <Toggle label={ui.showDate} hint={saved.showDate ? undefined : ui.dateHint} checked={saved.showDate} onChange={(value) => change({ showDate: value, date: value && !saved.date ? today() : saved.date })} />
@@ -144,7 +144,7 @@ export const BulkCertificateMaker: React.FC = () => {
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.paper}</p><ChoiceButtons label={ui.paper} value={saved.paper} onChange={(value) => change({ paper: value as PaperId })} options={names(ui.papers)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(value) => change({ output: value as OutputId })} options={names(ui.outputs)} /><p className="mt-1 text-[11px] text-slate-500">{ui.outputHint}</p></div>
           </div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-3`}>

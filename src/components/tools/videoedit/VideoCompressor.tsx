@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Scissors, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -172,8 +173,7 @@ export const VideoCompressor: React.FC = () => {
 
       <section className={`${card} space-y-4`}>
         <h2 className={heading}>{ui.finish}</h2>
-        <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.limit}</p>
               <ChoiceButtons label={ui.limit} value={String(limitMb)} onChange={(value) => change({ limitMb: Number(value) })} options={names(ui.limits)} />
@@ -189,7 +189,7 @@ export const VideoCompressor: React.FC = () => {
               <p className="mt-1 text-[11px] text-slate-500">{ui.smoothHint}</p></div>
             <Toggle label={ui.keepSound} checked={sound} onChange={(value) => change({ sound: value })} hint={ui.keepSoundHint} />
           </div>
-        </details>
+        </AdvancedOptions>
         {opened && plan && (
           <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-800">
             <p className="font-semibold">{ui.estimate.replace('{size}', mb(plan.bytes)).replace('{w}', String(size.width)).replace('{h}', String(size.height)).replace('{fps}', String(fps)).replace('{seconds}', secs(duration))}</p>

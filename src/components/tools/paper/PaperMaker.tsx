@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Link, useLocation } from 'react-router-dom';
 import { Download, FolderOpen, Printer, RotateCcw, Save } from 'lucide-react';
 import { Note, SelectField } from '../../common/CalcKit';
@@ -133,8 +134,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
             </div>
           </div>
 
-          <details className={card}>
-            <summary className="cursor-pointer text-sm font-bold text-slate-900">Adjust everything <span className="font-normal text-slate-500">(spacing, size, margins, ink, header, extras)</span></summary>
+          <div className={card}><AdvancedOptions showLabel="Adjust everything (spacing, size, margins, ink, header, extras)" hideLabel="Adjust everything (spacing, size, margins, ink, header, extras)">
             <div className="mt-4 space-y-5">
             <div>
               <h2 className={heading}>{STYLES.find((item) => item.id === settings.style)?.label} settings</h2>
@@ -273,7 +273,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
           </div>
 
             </div>
-          </details>
+          </AdvancedOptions></div>
 
           <div className={card}>
             <h2 className={heading}>How many pages</h2>

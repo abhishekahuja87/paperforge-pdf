@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Mic, Play, Square } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -142,8 +143,7 @@ export const TapCaptions: React.FC = () => {
             </div>
           </div>
         )}
-        <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shift}</p>
               <ChoiceButtons label={ui.shift} value={String(shift)} onChange={(value) => setSaved({ ...saved, shift: Number(value) })} options={names(ui.shifts)} />
@@ -152,7 +152,7 @@ export const TapCaptions: React.FC = () => {
               <ChoiceButtons label={ui.hold} value={String(hold)} onChange={(value) => setSaved({ ...saved, hold: Number(value) })} options={names(ui.holds)} />
               <p className="mt-1 text-[11px] text-slate-500">{ui.holdHint}</p></div>
           </div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       {lines.length > 0 && (

@@ -1,4 +1,5 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Download } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -62,8 +63,7 @@ export const RegionPanel: React.FC<{ region: Region; onPreset: (id: RegionId) =>
     <h2 className={heading}>{ui.regionTitle}</h2>
     <p className="text-[11px] text-slate-500">{ui.regionHint}</p>
     <ChoiceButtons label={ui.regionTitle} value={region.id} onChange={(v) => onPreset(v as RegionId)} options={REGION_IDS.map((id) => ({ value: id, label: ui.regionNames[id] }))} />
-    <details className="rounded-xl border border-slate-200 p-3">
-      <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.regionMore}</summary>
+    <AdvancedOptions showLabel={ui.regionMore} hideLabel={ui.regionMore}>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <TextField label={ui.symbol} value={region.symbol} onChange={(v) => onPatch({ symbol: v })} max={6} hint={ui.symbolHint} />
         {word && <TextField label={ui.word} value={region.word} onChange={(v) => onPatch({ word: v.replace(/[^A-Za-z]/g, '') })} max={6} hint={ui.wordHint} />}
@@ -75,7 +75,7 @@ export const RegionPanel: React.FC<{ region: Region; onPreset: (id: RegionId) =>
           <select value={region.paper} onChange={(e) => onPatch({ paper: e.target.value as 'a4' | 'letter' })} className={inputClass}><option value="a4">A4</option><option value="letter">Letter</option></select></label>
       </div>
       <div className="mt-3"><Toggle label={ui.lakh} hint={ui.lakhHint} checked={region.lakh} onChange={(v) => onPatch({ lakh: v })} /></div>
-    </details>
+    </AdvancedOptions>
   </section>
 );
 

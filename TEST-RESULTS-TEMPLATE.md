@@ -493,3 +493,5 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L150 | Invitation card maker and price tag maker keep typed text after refresh; clear works | | |
 | L151 | Record sheets (recipe, menu, worksheets, timetable, cleaning) keep typed text; sensitive sheets never do | | |
 | L152 | Calculators and small tools keep typed numbers after refresh; one Clear saved button each | | |
+| L153 | More calculators keep typed numbers; one Clear saved each | | |
+| L154 | More options / Adjust everything sections use the shared AdvancedOptions link | | |

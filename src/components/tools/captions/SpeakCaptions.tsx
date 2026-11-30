@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Mic, Square } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -136,12 +137,11 @@ export const SpeakCaptions: React.FC = () => {
               </li>
             ))}
           </ul>
-          <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-            <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.more}</summary>
+          <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
             <div className="mt-3 space-y-2"><p className="text-xs font-semibold text-slate-700">{ui.nudge}</p>
               <ChoiceButtons label={ui.nudge} value={String(nudge)} onChange={(value) => setSaved({ ...saved, nudge: Number(value) })} options={names(ui.nudges)} />
               <p className="text-[11px] text-slate-500">{ui.nudgeHint}</p></div>
-          </details>
+          </AdvancedOptions>
           <p className="text-[11px] text-slate-500">{ui.scripts}</p>
         </section>
       )}

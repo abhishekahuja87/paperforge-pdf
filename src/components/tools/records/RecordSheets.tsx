@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Download, Printer, RotateCcw } from 'lucide-react';
 import { Note, SelectField } from '../../common/CalcKit';
@@ -159,8 +160,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
             {def.fields.map(renderField)}
           </div>
 
-          <details className={card}>
-            <summary className="cursor-pointer text-sm font-bold text-slate-900">Adjust everything <span className="font-normal text-slate-500">(paper, ink)</span></summary>
+          <div className={card}><AdvancedOptions showLabel="Adjust everything (paper, ink)" hideLabel="Adjust everything (paper, ink)">
             <div className="mt-4 space-y-5">
               <div className="space-y-3">
                 <h2 className={heading}>Paper</h2>
@@ -175,7 +175,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
                 <ChoiceButtons label="Line weight" value={paper.weight} onChange={(value) => setPaperValue({ weight: value as Weight })} options={(Object.entries(WEIGHTS) as [Weight, { label: string }][]).map(([value, item]) => ({ value, label: item.label }))} />
               </div>
             </div>
-          </details>
+          </AdvancedOptions></div>
         </div>
 
         <div className="order-1 lg:order-2">

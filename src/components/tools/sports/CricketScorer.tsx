@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Undo2 } from 'lucide-react';
 import { calcCard, NumberField, SelectField } from '../../common/CalcKit';
 import { usePersisted } from '../../../lib/screens/usePersisted';
@@ -117,8 +118,7 @@ export const CricketScorer: React.FC = () => {
         </details>
       )}
 
-      <details className="rounded-xl border border-slate-200 p-3">
-        <summary className="cursor-pointer text-sm font-semibold text-slate-900">Options (all optional)</summary>
+      <AdvancedOptions showLabel="Options (all optional)" hideLabel="Options (all optional)">
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <SelectField label="Overs in the innings" value={String(saved.oversLimit)} onChange={(v) => setSaved({ ...saved, oversLimit: Number(v) })} options={OVER_CHOICES} />
           <NumberField label="Target to chase" value={saved.target ? String(saved.target) : ''} onChange={(v) => setSaved({ ...saved, target: Math.max(0, Math.floor(Number(v) || 0)) })} step="1" hint="Leave empty if you are batting first" />
@@ -126,7 +126,7 @@ export const CricketScorer: React.FC = () => {
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" onClick={startChase} disabled={saved.balls.length === 0} className={ghostButton}>End innings and start the chase</button>
         </div>
-      </details>
+      </AdvancedOptions>
       <p className="text-center text-[11px] text-slate-500">The innings is saved on this device, so it is still here if you close the page. It does not record player names.</p>
     </section>
   );

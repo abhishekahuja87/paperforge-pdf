@@ -1,12 +1,14 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../common/KeptTool';
 import { CalcFooter, InputGrid, Note, NumberField, ResultActions, SimpleTable, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { formatInr, parseAmount } from '../../../lib/finance/format';
 import { inflation } from '../../../lib/utilities/more';
 
-export const InflationCalculator: React.FC = () => {
-  const [amount, setAmount] = useState('100000');
-  const [rate, setRate] = useState('6');
-  const [years, setYears] = useState('10');
+const InflationCalculatorInner: React.FC = () => {
+  const [amount, setAmount] = useKeptState<string>('inflation', 'amount', '100000');
+  const [rate, setRate] = useKeptState<string>('inflation', 'rate', '6');
+  const [years, setYears] = useKeptState<string>('inflation', 'years', '10');
   const result = useMemo(() => {
     const a = parseAmount(amount);
     const t = parseAmount(years);
@@ -45,4 +47,5 @@ export const InflationCalculator: React.FC = () => {
   );
 };
 
+export const InflationCalculator = withKept('inflation', InflationCalculatorInner);
 export default InflationCalculator;

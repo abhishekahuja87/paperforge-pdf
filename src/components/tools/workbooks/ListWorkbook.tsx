@@ -1,4 +1,5 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { Toggle, card, heading } from '../../common/PanelKit';
@@ -63,14 +64,13 @@ export const ListWorkbook: React.FC<{ spec: ListSpec }> = ({ spec }) => {
         )}
         {(spec.toggles ?? []).filter((f) => !inMore.has(f.key)).map(toggle)}
         {inMore.size > 0 && (
-          <details className="rounded-xl border border-slate-200 p-3">
-            <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.moreOptions}</summary>
+          <AdvancedOptions showLabel={ui.moreOptions} hideLabel={ui.moreOptions}>
             <div className="mt-3 space-y-3">
               {spec.texts.filter((f) => inMore.has(f.key)).map(textField)}
               {spec.numbers.filter((f) => inMore.has(f.key)).map(numberField)}
               {(spec.toggles ?? []).filter((f) => inMore.has(f.key)).map(toggle)}
             </div>
-          </details>
+          </AdvancedOptions>
         )}
       </section>
 
