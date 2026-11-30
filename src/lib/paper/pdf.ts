@@ -74,8 +74,14 @@ export async function embedImages(doc: import('pdf-lib').PDFDocument, sheets: Sh
   return map;
 }
 
+/** The small grey "Made with" line at the bottom left of a page, the same as the one printed from the browser. */
+function drawCredit(page: import('pdf-lib').PDFPage, heightMm: number, text: string | null | undefined, fonts: Parameters<typeof drawItems>[3], lib: typeof import('pdf-lib')): void {
+  if (!text) return;
+  drawItems(page, [{ t: 'text', x: 6, y: heightMm - 3, size: 7, text, c: '#9a9a9a', bold: false, anchor: 'start' }], heightMm, fonts, lib);
+}
+
 /** Builds the whole bundle as a vector PDF. Identical pages are drawn once and reused, so 50 pages stay small. */
-export async function buildPaperPdf(settings: PaperSettings): Promise<Uint8Array> {
+export async function buildPaperPdf(settings: PaperSettings, credit?: string | null): Promise<Uint8Array> {
   const lib = await import('pdf-lib');
   const { PDFDocument } = lib;
   const out = await PDFDocument.create();
@@ -102,6 +108,7 @@ export async function buildPaperPdf(settings: PaperSettings): Promise<Uint8Array
     const template = templates[side];
     if (template) page.drawPage(template, { x: 0, y: 0 });
     else drawItems(page, sheet.fixed, sheet.height, fonts, lib);
+    drawCredit(page, sheet.height, credit, fonts, lib);
     if (sheet.pageNumber) {
       const n = sheet.pageNumber;
       drawItems(page, [{ t: 'text', x: n.x, y: n.y, size: n.size, text: `Page ${settings.startPage + index}`, c: n.c, anchor: n.anchor }], sheet.height, fonts, lib);
@@ -113,7 +120,7 @@ export async function buildPaperPdf(settings: PaperSettings): Promise<Uint8Array
 }
 
 /** Builds a PDF with one page per sheet, for layouts where every page differs (calendars, planners). */
-export async function buildPdfFromSheets(sheets: Sheet[], title: string): Promise<Uint8Array> {
+export async function buildPdfFromSheets(sheets: Sheet[], title: string, credit?: string | null): Promise<Uint8Array> {
   const lib = await import('pdf-lib');
   const { PDFDocument } = lib;
   const out = await PDFDocument.create();
@@ -122,6 +129,7 @@ export async function buildPdfFromSheets(sheets: Sheet[], title: string): Promis
   for (const sheet of sheets) {
     const page = out.addPage([sheet.width * PT, sheet.height * PT]);
     drawItems(page, sheet.fixed, sheet.height, fonts, lib, images);
+    drawCredit(page, sheet.height, credit, fonts, lib);
   }
   out.setTitle(title);
   out.setCreator('MyDailyUtils');

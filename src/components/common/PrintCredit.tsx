@@ -1,15 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { siteConfig } from '../../config/site';
+import { PRINT_CREDIT_KEY, creditHost, readCreditChoice } from '../../lib/pdf/printCredit';
 import { Toggle } from './PanelKit';
 
-const KEY = 'mdu.printCredit.v1';
-const host = siteConfig.url.replace(/^https?:\/\/(www\.)?/, '');
-
-/** The choice the visitor made themselves, or null when they have not chosen. It is shared by every printable tool on this device. */
-function readChoice(): boolean | null {
-  try { const v = window.localStorage.getItem(KEY); return v === 'on' ? true : v === 'off' ? false : null; } catch { return null; }
-}
+const KEY = PRINT_CREDIT_KEY;
+const host = creditHost;
+const readChoice = readCreditChoice;
 
 /**
  * A "Print a small credit at the bottom" switch for a printable tool, and the credit itself. The credit is a small grey line at the bottom left

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { pdfCredit } from '../../../lib/pdf/printCredit';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { useSavedSettings } from '../../../lib/persist/useSavedSettings';
 import { AdvancedOptions } from '../../common/AdvancedOptions';
@@ -50,7 +51,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
   const countLabel = settings.kind === 'month' ? 'months' : settings.kind === 'week' ? 'weeks' : settings.kind === 'day' ? 'days' : 'pages';
 
   /** Builds the PDF and its file name; Save and Share both use it, so they always give the same file. */
-  const makePdf = async (): Promise<{ blob: Blob; name: string }> => ({ blob: pdfBlob(await buildPdfFromSheets(pages, `${settings.kind} planner`)), name: generateFileName('planner', 'pdf', { details: `${settings.kind}-${settings.kind === 'month' ? `${settings.year}-${String(settings.month).padStart(2, '0')}` : settings.kind === 'year' ? settings.year : settings.startDate}` }) });
+  const makePdf = async (): Promise<{ blob: Blob; name: string }> => ({ blob: pdfBlob(await buildPdfFromSheets(pages, `${settings.kind} planner`, pdfCredit())), name: generateFileName('planner', 'pdf', { details: `${settings.kind}-${settings.kind === 'month' ? `${settings.year}-${String(settings.month).padStart(2, '0')}` : settings.kind === 'year' ? settings.year : settings.startDate}` }) });
 
   const download = async () => {
     setBusy(true);

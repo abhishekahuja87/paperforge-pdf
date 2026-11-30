@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { pdfCredit } from '../../../lib/pdf/printCredit';
 import { Link, useLocation } from 'react-router-dom';
 import { Download, FolderOpen, Printer, RotateCcw, Save } from 'lucide-react';
 import { Note, SelectField } from '../../common/CalcKit';
@@ -67,7 +68,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
   const toggleField = (field: HeaderField) => update({ headerFields: settings.headerFields.includes(field) ? settings.headerFields.filter((item) => item !== field) : [...settings.headerFields, field] });
 
   /** Builds the PDF and its file name; Save and Share both use it, so they always give the same file. */
-  const makePdf = async (): Promise<{ blob: Blob; name: string }> => ({ blob: pdfBlob(await buildPaperPdf(settings)), name: generateFileName('paper', 'pdf', { details: `${settings.style}-${settings.page}${settings.pages > 1 ? `-${settings.pages}pages` : ''}` }) });
+  const makePdf = async (): Promise<{ blob: Blob; name: string }> => ({ blob: pdfBlob(await buildPaperPdf(settings, pdfCredit())), name: generateFileName('paper', 'pdf', { details: `${settings.style}-${settings.page}${settings.pages > 1 ? `-${settings.pages}pages` : ''}` }) });
 
   const download = async () => {
     setBusy(true);
