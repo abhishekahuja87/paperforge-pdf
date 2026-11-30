@@ -16,6 +16,8 @@ import { MakerActions, MakerPreview, PREVIEW_HEIGHT, actionButton } from '../../
 import { resolveTheme } from '../../../lib/paper/style';
 import { FONTS, THEMES } from '../../../lib/records/theme';
 import { StylePicker } from '../paper/StylePicker';
+import { StylePresets } from './StylePresets';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { SheetPreview } from '../paper/SheetPreview';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { pdfBlob } from '../../../lib/pdf/toBlob';
@@ -174,13 +176,13 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
           </MakerSection>
 
           <MakerSection step={3} title="Colour, font and lines" summary={styleSummary} openOnDesktop rememberAs="planner-style">
-            <div className="space-y-4">
-              <StylePicker
-                value={{ tone: settings.tone, theme: settings.theme, font: settings.font }}
-                onChange={(patch) => update(patch)}
-                beside={<SelectField label="Lines" value={settings.weight} onChange={(value) => update({ weight: value as Weight })} options={(Object.keys(WEIGHTS) as Weight[]).map((value) => ({ value, label: LINE_LABEL[value] }))} />}
-              />
-              <p className="text-[11px] text-slate-500">Thin lines suit small handwriting; Thick shows up better on a light printer.</p>
+            <div className="space-y-3">
+              {/* Ready-made pairs first (one tap), then your own colour and font under the link. */}
+              <StylePresets value={{ tone: settings.tone, theme: settings.theme, font: settings.font }} onChange={(patch) => update(patch)} />
+              <SelectField label="Lines" value={settings.weight} onChange={(value) => update({ weight: value as Weight })} options={(Object.keys(WEIGHTS) as Weight[]).map((value) => ({ value, label: `${LINE_LABEL[value]}${value === 'hairline' ? ' (small handwriting)' : value === 'bold' ? ' (light printers)' : ''}` }))} />
+              <AdvancedOptions showLabel="Mix your own colour and font" hideLabel="Hide colour and font">
+                <StylePicker value={{ tone: settings.tone, theme: settings.theme, font: settings.font }} onChange={(patch) => update(patch)} />
+              </AdvancedOptions>
             </div>
           </MakerSection>
 
