@@ -1508,3 +1508,4 @@ Checked in a browser harness: Image resizer outputs for 10, 20, 50, 100 and 300 
 - [ ] Menu planners, Planner Maker, paper (graph/lined), record sheets and health sheets: Download PDF and Share include a small grey 'Made with mydailyutils.in' line at the bottom left when the tick box is on, and not when it is off; the line does not cover the content (check with a 5 mm margin).
 - [ ] Resume builder: with the 'Made with' tick box on, the downloaded Word file ends with a small grey 'Made with mydailyutils.in' line; off, it does not.
 - [ ] Paper maker: choose 2, 3 or 4 punch-hole guides; the grey rings with crosshairs are clearly visible in the preview on a phone and in the PDF, 12 mm from the binding edge.
+- [ ] Paper maker: the "Punch-hole guides" choice sits right under the binding margin switches; the back-page switch is worded "Printing on both sides? Move the margin on back pages" and, when on, page 2 has its margin and rings on the right.
