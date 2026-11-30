@@ -60,10 +60,25 @@ export const DESIGNS: Record<PlannerKind, PlannerDesign[]> = {
   week: [
     { id: 'classic', label: 'Lines for each day', hint: 'Space to write for every day' },
     { id: 'hours', label: 'Hourly grid', hint: 'Days across, hours down (landscape)' },
+    { id: 'modern', label: 'Modern band', hint: 'Coloured day labels, shaded weekend' },
+    { id: 'boxes', label: 'Day boxes', hint: 'Eight boxes: seven days and a notes box' },
+    { id: 'focus', label: 'Weekly focus', hint: 'Goals and to-dos beside the days' },
   ],
-  day: [{ id: 'classic', label: 'Schedule and to-dos', hint: 'Hours, priorities, to-do list' }],
-  year: [{ id: 'classic', label: 'Twelve months', hint: 'All months on one page' }],
+  day: [
+    { id: 'classic', label: 'Schedule and to-dos', hint: 'Hours, priorities, to-do list' },
+    { id: 'modern', label: 'Modern band', hint: 'The same page with coloured section bands' },
+    { id: 'agenda', label: 'Morning, afternoon, evening', hint: 'Three blocks to write in' },
+    { id: 'checklist', label: 'Checklist day', hint: 'A big to-do list, gratitude and water' },
+  ],
+  year: [
+    { id: 'classic', label: 'Twelve months', hint: 'All months on one page' },
+    { id: 'modern', label: 'Modern band', hint: 'Coloured month bands, shaded weekends' },
+    { id: 'grid', label: 'Year grid', hint: 'Months across, dates down (landscape)' },
+  ],
 };
+
+/** Designs that need a landscape page. On a portrait page they print as the classic design. */
+export const LANDSCAPE_ONLY = new Set(['week:hours', 'year:grid']);
 
 /** The design in use for the kind, falling back to the classic one. */
 export const designOf = (s: Pick<PlannerSettings, 'kind' | 'design'>): string => (DESIGNS[s.kind].some((item) => item.id === s.design) ? (s.design as string) : 'classic');

@@ -10,9 +10,10 @@ import { buildPdfFromSheets } from '../../../lib/paper/pdf';
 import { PAGE_SIZES, WEIGHTS, type PageSizeId, type Weight } from '../../../lib/paper/types';
 import { buildPlannerPages } from '../../../lib/planner/layout';
 import { monthName } from '../../../lib/planner/dates';
-import { DESIGNS, KINDS, LOCALES, MAX_COUNT, defaultPlanner, designOf, type PlannerKind, type PlannerSettings } from '../../../lib/planner/types';
+import { DESIGNS, KINDS, LANDSCAPE_ONLY, LOCALES, MAX_COUNT, defaultPlanner, designOf, type PlannerKind, type PlannerSettings } from '../../../lib/planner/types';
 import { Slider, Toggle, card, heading } from '../../common/PanelKit';
 import { StylePicker } from '../paper/StylePicker';
+import { StylePresets } from './StylePresets';
 import { SheetPreview } from '../paper/SheetPreview';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { pdfBlob } from '../../../lib/pdf/toBlob';
@@ -100,7 +101,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                 <p className="text-xs font-bold text-slate-900">Design</p>
                 <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
                   {DESIGNS[settings.kind].map((item) => {
-                    const thumb = buildPlannerPages({ ...settings, design: item.id, count: 1, hours: settings.hours })[0]!;
+                    const thumb = buildPlannerPages({ ...settings, design: item.id, count: 1, landscape: LANDSCAPE_ONLY.has(`${settings.kind}:${item.id}`) ? true : settings.landscape })[0]!;
                     const active = designOf(settings) === item.id;
                     return (
                       <button key={item.id} type="button" aria-pressed={active} onClick={() => update({ design: item.id })} className={`rounded-lg border p-1.5 text-left ${active ? 'border-orange-400 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
@@ -111,9 +112,10 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                     );
                   })}
                 </div>
-                {settings.kind === 'week' && designOf(settings) === 'hours' && !settings.landscape && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">The hourly grid needs a landscape page. Switch to landscape under Layout, or this page prints with lines for each day.</p>}
+                {LANDSCAPE_ONLY.has(`${settings.kind}:${designOf(settings)}`) && !settings.landscape && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">This design needs a landscape page. Switch to landscape under Layout, or this page prints with the classic design.</p>}
               </div>
             )}
+            <div className="mt-4"><StylePresets value={{ tone: settings.tone, theme: settings.theme, font: settings.font }} onChange={(patch) => update(patch)} /></div>
           </div>
 
           <div className={card}>
