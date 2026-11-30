@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-30',
+    path: '/pdf-booklet-maker',
+    tool: 'PDF Booklet Maker',
+    title: 'Booklet Maker: a fold picture and answers on A5 booklets, stapling and printing without Acrobat',
+    summary: 'A small picture shows how a sheet is printed, folded and stapled. New answers cover making an A5 booklet from A4, where to staple, and how to print a booklet from Acrobat, Word or Chrome.',
+  },
+  {
+    date: '2026-11-30',
     path: '/knockout-bracket-8-teams',
     tool: 'Tournament schedule pages',
     title: 'More on every round robin and knockout page',

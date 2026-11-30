@@ -19,6 +19,26 @@ const PAPERS: PageSizeId[] = ['a4', 'a3', 'letter', 'legal', 'tabloid'];
 /** Sheets per folded set. 0 = one booklet. Sets of 4 to 8 sheets fold flat on office paper. */
 const SET_SIZES = ['0', '4', '5', '6', '8'];
 
+
+/** Small picture of how a sheet becomes a booklet: two pages a side, folded in half, stapled along the fold. */
+const FoldDiagram: React.FC = () => (
+  <figure className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+    <svg viewBox="0 0 260 112" role="img" aria-label="A sheet with two pages on each side is folded in half along the middle and stapled on the fold" className="mx-auto h-auto w-full max-w-sm">
+      <g fill="#fff" stroke="#94a3b8" strokeWidth="1.5">
+        <rect x="8" y="14" width="124" height="80" rx="3" /><line x1="70" y1="14" x2="70" y2="94" strokeDasharray="4 3" />
+      </g>
+      <g fill="#475569" fontSize="11" fontFamily="system-ui, sans-serif" textAnchor="middle">
+        <text x="39" y="58">8</text><text x="101" y="58">1</text><text x="70" y="108">Print both sides</text>
+      </g>
+      <path d="M142 54h28m-8-7 8 7-8 7" fill="none" stroke="#c2410c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <g fill="#fff" stroke="#94a3b8" strokeWidth="1.5"><rect x="182" y="14" width="62" height="80" rx="3" /><rect x="186" y="18" width="62" height="80" rx="3" fill="#f8fafc" /></g>
+      <g stroke="#c2410c" strokeWidth="2" strokeLinecap="round"><line x1="186" y1="38" x2="196" y2="38" /><line x1="186" y1="76" x2="196" y2="76" /></g>
+      <g fill="#475569" fontSize="11" fontFamily="system-ui, sans-serif" textAnchor="middle"><text x="215" y="108">Fold and staple</text></g>
+    </svg>
+    <figcaption className="mt-1 text-center text-[11px] text-slate-500">Print both sides, flip on the short edge, fold in half and staple along the fold.</figcaption>
+  </figure>
+);
+
 /** Put the pages of a PDF in booklet order, two to a sheet, to print double-sided and fold. No limit on pages or file size beyond your device. */
 export const BookletMaker: React.FC = () => {
   const saved = useResultFile();
@@ -60,6 +80,7 @@ export const BookletMaker: React.FC = () => {
     <section className="mx-auto min-w-0 space-y-4">
       {pdf.dialog}
       {!pdf.source && <UploadNote>Your pages are reordered and placed two to a sheet, ready to print on both sides and fold. Works with printers that print one side only, too.</UploadNote>}
+      {!pdf.source && <FoldDiagram />}
       {!pdf.source ? <FileDropZone accept=".pdf,application/pdf" readingPdf={pdf.reading} disabled={pdf.reading} onFiles={(files) => { void pdf.open(files); }} /> : <PdfFileBar name={pdf.source.name} size={pdf.source.size} pages={pdf.source.pages} onChange={startOver} />}
 
       {pdf.source && (
