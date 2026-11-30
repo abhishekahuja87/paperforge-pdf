@@ -1,0 +1,153 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ChevronLeft, ChevronRight, Download, Maximize2, Printer, X } from 'lucide-react';
+
+/** Space kept for the sticky site header plus a small gap. The header is about 57 px tall. */
+export const STICKY_TOP = 'lg:top-[4.5rem]';
+/** Height a preview may use on a wide screen so the label, the page and the buttons all fit in the window. */
+export const PREVIEW_HEIGHT = 'calc(100vh - 15rem)';
+
+interface Props {
+  /** For example "297 × 210 mm". */
+  size: string;
+  page?: { index: number; count: number; onChange: (index: number) => void };
+  /** The page drawing. Give its id to the print rule of the tool. */
+  children: React.ReactNode;
+  /** The one-row actions (see MakerActions). */
+  actions: React.ReactNode;
+  /** Small options under the buttons, such as the print credit and Clear saved. */
+  extras?: React.ReactNode;
+  /** Notes shown under the panel; they are not sticky, so the panel never grows taller than the window. */
+  notes?: React.ReactNode;
+  /**
+   * The page again, drawn to fill the screen (for example a SheetPreview with `fitHeight` and its own id). When given,
+   * a Full screen button opens it on its own, with the pager and nothing else around it.
+   */
+  fullView?: React.ReactNode;
+}
+
+const pagerButton = 'inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white disabled:opacity-40';
+
+/**
+ * The page on its own over the whole window: a dark backdrop, the page as large as fits, the page size, Previous and
+ * Next, and Close. Esc closes it, the arrow keys turn pages. It also asks the browser for real full screen where it can
+ * (not on iPhone), and leaving browser full screen closes it too.
+ */
+const FullView: React.FC<{ size: string; page?: Props['page']; onClose: () => void; children: React.ReactNode }> = ({ size, page, onClose, children }) => {
+  const box = useRef<HTMLDivElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
+  const turn = useRef(page);
+  useEffect(() => { turn.current = page; });
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    close.current?.focus();
+    const element = box.current;
+    let wentFull = false;
+    if (element && typeof element.requestFullscreen === 'function') {
+      element.requestFullscreen().then(() => { wentFull = true; }).catch(() => undefined);
+    }
+    const onKey = (event: KeyboardEvent) => {
+      const p = turn.current;
+      if (event.key === 'Escape') onClose();
+      else if (p && event.key === 'ArrowRight') p.onChange(Math.min(p.count - 1, p.index + 1));
+      else if (p && event.key === 'ArrowLeft') p.onChange(Math.max(0, p.index - 1));
+    };
+    // Leaving browser full screen (Esc in most browsers) closes the view as well.
+    const onFull = () => { if (wentFull && !document.fullscreenElement) onClose(); };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('fullscreenchange', onFull);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('fullscreenchange', onFull);
+      document.body.style.overflow = overflow;
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+      opener?.focus();
+    };
+  }, [onClose]);
+  return createPortal(
+    <div ref={box} role="dialog" aria-modal="true" aria-label="Full screen preview" className="fixed inset-0 z-[100] flex flex-col bg-slate-800 print:hidden">
+      <div className="flex items-center justify-between gap-2 px-3 py-2 text-xs text-slate-200">
+        <span className="truncate">{size}</span>
+        {page && page.count > 1 && (
+          <span className="flex items-center gap-1.5 text-slate-800">
+            <button type="button" aria-label="Previous page" disabled={page.index === 0} onClick={() => page.onChange(Math.max(0, page.index - 1))} className={pagerButton}><ChevronLeft className="h-4 w-4" aria-hidden="true" /></button>
+            <span className="tabular-nums text-slate-200">Page {Math.min(page.index, page.count - 1) + 1} of {page.count}</span>
+            <button type="button" aria-label="Next page" disabled={page.index >= page.count - 1} onClick={() => page.onChange(Math.min(page.count - 1, page.index + 1))} className={pagerButton}><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
+          </span>
+        )}
+        <button ref={close} type="button" onClick={onClose} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-xs font-semibold text-slate-900 hover:bg-slate-100">
+          <X className="h-4 w-4" aria-hidden="true" />Close
+        </button>
+      </div>
+      <div className="flex min-h-0 flex-1 items-center justify-center px-3 pb-3">
+        <div className="w-full">{children}</div>
+      </div>
+    </div>,
+    document.body,
+  );
+};
+
+/**
+ * The right-hand column of a printable maker: the label with the page size and pager, the live page, and the actions.
+ * On a wide screen it stays in view below the sticky header while the options scroll; it is kept shorter than the
+ * window, because a sticky box taller than the window scrolls away and hid its own label.
+ */
+export const MakerPreview: React.FC<Props> = ({ size, page, children, actions, extras, notes, fullView }) => {
+  const [full, setFull] = useState(false);
+  const closeFull = React.useCallback(() => setFull(false), []);
+  return (
+  // h-full: the wrapper fills the tall grid column, which is the room the sticky panel moves in.
+  <div className="space-y-3 lg:h-full">
+    <div className={`space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 lg:sticky ${STICKY_TOP} lg:z-10`}>
+      <div className="flex min-h-8 items-center justify-between gap-2 text-[11px] text-slate-600">
+        <span className="flex min-w-0 items-center gap-2">
+          {/* Highlighted so people see at once that the page below changes as they choose options. */}
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-orange-700 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white motion-safe:animate-pulse" />
+            Live preview
+          </span>
+          <span className="truncate text-slate-600">{size}</span>
+        </span>
+        {fullView && (
+          <button type="button" onClick={() => setFull(true)} title="See the page on its own, as large as your screen allows" className="ml-auto inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">
+            <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />Full screen
+          </button>
+        )}
+        {page && page.count > 1 && (
+          <span className="flex items-center gap-1">
+            <button type="button" aria-label="Previous page" disabled={page.index === 0} onClick={() => page.onChange(Math.max(0, page.index - 1))} className={pagerButton}><ChevronLeft className="h-4 w-4" aria-hidden="true" /></button>
+            <span className="tabular-nums">Page {Math.min(page.index, page.count - 1) + 1} of {page.count}</span>
+            <button type="button" aria-label="Next page" disabled={page.index >= page.count - 1} onClick={() => page.onChange(Math.min(page.count - 1, page.index + 1))} className={pagerButton}><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
+          </span>
+        )}
+      </div>
+      {children}
+      {actions}
+      {extras && <div className="flex flex-wrap items-center gap-x-4 gap-y-1">{extras}</div>}
+    </div>
+    {notes && <div className="space-y-1 px-1 text-[11px] text-slate-500">{notes}</div>}
+    {full && fullView && <FullView size={size} page={page} onClose={closeFull}>{fullView}</FullView>}
+  </div>
+  );
+};
+
+/** Shared look of the secondary buttons in the action row, also given to the Share button. */
+export const actionButton = 'inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-60 sm:flex-none sm:px-4';
+
+/**
+ * Download, Print and Share on one row on every screen size. Download is the main action and takes the spare width;
+ * the page count sits inside it so the row never wraps.
+ */
+export const MakerActions: React.FC<{ onDownload: () => void; busy?: boolean; pages?: number; onPrint?: () => void; share?: React.ReactNode }> = ({ onDownload, busy = false, pages = 1, onPrint, share }) => (
+  <div className="flex flex-nowrap items-stretch gap-2">
+    <button type="button" onClick={onDownload} disabled={busy} className="inline-flex min-h-11 min-w-0 flex-[2] items-center justify-center gap-1.5 rounded-xl bg-orange-700 px-3 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60">
+      <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span className="truncate">{busy ? 'Building...' : 'Download PDF'}</span>
+      {!busy && pages > 1 && <span className="shrink-0 rounded-full bg-white/20 px-1.5 text-[11px] font-semibold">{pages} pages</span>}
+    </button>
+    {onPrint && <button type="button" onClick={onPrint} className={actionButton}><Printer className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="truncate">Print</span></button>}
+    {share}
+  </div>
+);

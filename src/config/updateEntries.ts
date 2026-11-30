@@ -19,6 +19,34 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-30',
+    path: '/printable-planner-maker',
+    tool: 'Planner and Calendar Maker',
+    title: 'See your page full screen',
+    summary: 'A Full screen button beside Live preview shows the page on its own, as large as your screen allows, with Previous and Next for more pages. Press Esc or Close to go back. The colour, font and line options take less room, sections side by side line up, and the notes about saving, printing and holidays are in one Good to know box under the tool.',
+  },
+  {
+    date: '2026-11-30',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
+    title: 'Habit tracker, goals and list designs',
+    summary: 'Three new monthly pages to print and write on: a month with goals and a to-do list beside it, a habit tracker with every date across the page, and the month as a list with one line per date.',
+  },
+  {
+    date: '2026-11-30',
+    path: '/printable-planner-maker',
+    tool: 'Weekly Planner Maker',
+    title: 'Week with habits and daily to-do lists',
+    summary: 'Two new weekly pages: the week with priorities, a habit grid and notes, and a tick list for every day of the week.',
+  },
+  {
+    date: '2026-11-30',
+    path: '/printable-planner-maker',
+    tool: 'Planner and Calendar Maker',
+    title: 'Cleaner, quicker to use',
+    summary: 'On a computer the options get the wide column, in two columns, so most of them fit on one screen beside a smaller live preview. Options are in four numbered sections that open and close, and on a phone only the first one starts open, under the preview and Download. The preview stays in view while you scroll on a computer, and Download, Print and Share sit on one row.',
+  },
+  {
+    date: '2026-11-30',
     path: '/sip-calculator',
     tool: 'SIP, PPF, GST, CAGR, EPF, lumpsum, RD, interest, inflation, margin and colour tools',
     title: 'Your numbers now stay after a refresh',

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 /**
  * Prints what is missing when tools are added: run `node scripts/check-hub-coverage.mjs` before opening a PR that adds or
  * changes a tool. It only reads source files (no build, no install), and it reports; it never changes anything.
@@ -48,7 +49,8 @@ for (const tile of tiles.matchAll(/\{ collection: '(\w+)', label: '[^']*'(, blur
   if (!tile[2]) { say(`FAIL  hero tile "${tile[1]}" has no blurb`); failed = true; }
 }
 
-const credit = spawnSync(process.execPath, [new URL('./check-print-credit.mjs', import.meta.url).pathname], { encoding: 'utf8' });
+// fileURLToPath, not URL.pathname: on Windows the pathname starts with /C:/ and the script would not start.
+const credit = spawnSync(process.execPath, [fileURLToPath(new URL('./check-print-credit.mjs', import.meta.url))], { encoding: 'utf8' });
 say(credit.stdout.trim());
 if (credit.status !== 0) failed = true;
 

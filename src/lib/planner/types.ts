@@ -56,6 +56,9 @@ export const DESIGNS: Record<PlannerKind, PlannerDesign[]> = {
     { id: 'minimal', label: 'Minimal', hint: 'Light lines, no boxes' },
     { id: 'photo', label: 'Photo space', hint: 'A frame for a picture or drawing' },
     { id: 'mini', label: 'With mini months', hint: 'Last and next month at the top' },
+    { id: 'sidebar', label: 'Month with goals', hint: 'Calendar with goals, to-dos and dates beside it' },
+    { id: 'tracker', label: 'Habit tracker', hint: 'Habits down the side, every day across to tick' },
+    { id: 'list', label: 'Month as a list', hint: 'Every date on its own line, for a diary or log' },
   ],
   week: [
     { id: 'classic', label: 'Lines for each day', hint: 'Space to write for every day' },
@@ -63,6 +66,8 @@ export const DESIGNS: Record<PlannerKind, PlannerDesign[]> = {
     { id: 'modern', label: 'Modern band', hint: 'Coloured day labels, shaded weekend' },
     { id: 'boxes', label: 'Day boxes', hint: 'Eight boxes: seven days and a notes box' },
     { id: 'focus', label: 'Weekly focus', hint: 'Goals and to-dos beside the days' },
+    { id: 'habits', label: 'Week with habits', hint: 'Days, priorities, a habit grid and notes' },
+    { id: 'todo', label: 'Daily to-do lists', hint: 'A tick list for every day of the week' },
   ],
   day: [
     { id: 'classic', label: 'Schedule and to-dos', hint: 'Hours, priorities, to-do list' },

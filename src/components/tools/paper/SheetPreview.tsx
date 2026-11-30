@@ -20,10 +20,14 @@ function groupPaths(items: Item[]): { key: string; d: string; kind: 'line' | 'do
 
 const FAMILY: Record<FontId, string> = { sans: 'Helvetica, Arial, sans-serif', serif: '"Times New Roman", Times, serif', mono: '"Courier New", Courier, monospace', rounded: 'Helvetica, Arial, sans-serif', elegant: '"Times New Roman", Times, serif', hand: 'Helvetica, Arial, sans-serif' };
 
-interface Props { sheet: Sheet; pageLabel: string | null; id: string }
+interface Props { sheet: Sheet; pageLabel: string | null; id: string   /** Tallest the page may be drawn on a wide screen, as a CSS length (default 78vh). */
+  desktopHeight?: string;
+  /** Fit the page to this height on every screen size, for the full-screen view (replaces the phone and desktop sizes). */
+  fitHeight?: string;
+}
 
 /** Live preview: the page drawn in millimetres, so what you see is what the PDF contains. */
-export const SheetPreview: React.FC<Props> = ({ sheet, pageLabel, id }) => {
+export const SheetPreview: React.FC<Props> = ({ sheet, pageLabel, id, desktopHeight = '78vh', fitHeight }) => {
   const paths = useMemo(() => groupPaths(sheet.fixed), [sheet.fixed]);
   const texts = sheet.fixed.filter((item): item is Extract<Item, { t: 'text' }> => item.t === 'text');
   const rects = sheet.fixed.filter((item): item is Extract<Item, { t: 'rect' }> => item.t === 'rect');
@@ -37,8 +41,8 @@ export const SheetPreview: React.FC<Props> = ({ sheet, pageLabel, id }) => {
   const ratio = sheet.width / sheet.height;
   return (
     <>
-    <style>{`@media screen and (min-width:1024px){#${id}{width:min(100%,${(ratio * 78).toFixed(2)}vh)!important}}`}</style>
-    <svg id={id} role="img" aria-label="Preview of the paper" viewBox={`0 0 ${sheet.width} ${sheet.height}`} className="mx-auto block h-auto bg-white" style={{ aspectRatio: `${sheet.width} / ${sheet.height}`, width: `min(100%, ${(ratio * 46).toFixed(2)}vh)`, boxShadow: '0 1px 6px rgba(15, 23, 42, 0.28)' }}>
+    {!fitHeight && <style>{`@media screen and (min-width:1024px){#${id}{width:min(100%,calc(${desktopHeight} * ${ratio.toFixed(4)}))!important}}`}</style>}
+    <svg id={id} role="img" aria-label="Preview of the paper" viewBox={`0 0 ${sheet.width} ${sheet.height}`} className="mx-auto block h-auto bg-white" style={{ aspectRatio: `${sheet.width} / ${sheet.height}`, width: fitHeight ? `min(100%, calc(${fitHeight} * ${ratio.toFixed(4)}))` : `min(100%, ${(ratio * 46).toFixed(2)}vh)`, boxShadow: '0 1px 6px rgba(15, 23, 42, 0.28)' }}>
       <rect width={sheet.width} height={sheet.height} fill="#ffffff" />
       {rects.map((item, index) => <rect key={`r${index}`} x={item.x} y={item.y} width={item.w} height={item.h} fill={item.c} />)}
       {pictures.map((item, index) => <image key={`i${index}`} href={item.src} x={item.x} y={item.y} width={item.w} height={item.h} preserveAspectRatio="xMidYMid meet" />)}

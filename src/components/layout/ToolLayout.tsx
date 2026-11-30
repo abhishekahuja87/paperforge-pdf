@@ -131,7 +131,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
         {/* Everything foldable sits in one accordion. A guide lists the written sections together with its
             questions; with no guide, the article shows on its own. */}
         {!focusOn && (
-          <GuideRegistryContext.Provider value={{ guideShowsArticle, setGuideShowsArticle, folds: { total: folds.total, allOpen, toggleAll } }}>
+          <GuideRegistryContext.Provider value={{ guideShowsArticle, setGuideShowsArticle, folds: { total: folds.total, allOpen, toggleAll }, wide }}>
             <div ref={foldRef} className="space-y-6">
               <ToolArticle id={pathname.replace(/^\/+|\/+$/g, '')} />
               {seoContent && (

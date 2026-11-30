@@ -25,6 +25,7 @@ Every user-visible improvement to a tool needs an entry at the top of the list i
 
 ## Rules that stop repeat mistakes
 
+- A tool's small print (what is saved in this browser, how to print, what the tool leaves out such as holidays or tax rules) goes in one `ToolNotes` box ("Good to know", `components/common/ToolNotes.tsx`) at the end of the tool, never as loose grey lines or several Note boxes between the options. Warnings about what the person just chose (a margin too small, a limit crossed) stay next to that field.
 - Never write `new Blob([bytes as BlobPart], ...)` by hand. Use `pdfBlob(bytes)` or `bytesToBlob(bytes, type)` from `src/lib/pdf/toBlob.ts`.
 - `usePersisted` reloads when its key changes, so a key must contain everything that makes the saved data different (for example the team count).
 - Every page that reuses one tool component for several routes must pass `key={page.path}`.

@@ -187,7 +187,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'exercise-library': ['yoga poses', 'yoga poses with pictures', 'how to do a squat', 'home workout', 'exercise instructions', 'bodyweight exercises', 'gym exercises'],
   'solar-system-explorer': ['planets in order', 'planet sizes', 'solar system for kids', 'distance of planets from sun'],
   'printable-paper-maker': ['graph paper pdf', 'dot grid printable', 'lined paper', 'cornell notes', 'isometric paper', 'free printable paper'],
-  'printable-planner-maker': ['weekly planner pdf', 'monthly calendar printable', 'daily planner', 'yearly calendar', 'printable calendar 2027'],
+  'printable-planner-maker': ['weekly planner pdf', 'monthly calendar printable', 'daily planner', 'yearly calendar', 'printable calendar 2027', 'weekly to do list printable'],
   'printable-meal-planner': ['weekly menu planner', 'meal plan printable', 'dinner planner', 'grocery list template', 'what to cook this week'],
   'printable-flashcard-maker': ['flashcards pdf', 'double sided flashcards', 'print flash cards', 'vocabulary cards', 'study cards'],
   'resume-builder': ['cv maker', 'make a resume free', 'resume for freshers', 'cv template', 'resume pdf'],
