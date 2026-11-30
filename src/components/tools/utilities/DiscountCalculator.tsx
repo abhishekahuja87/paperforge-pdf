@@ -1,15 +1,17 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../../components/common/KeptTool';
 import { CalcFooter, InputGrid, Note, NumberField, ResultActions, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { formatInrPaise, parseAmount } from '../../../lib/finance/format';
 
-export const DiscountCalculator: React.FC = () => {
-  const [mode, setMode] = useState('price');
-  const [price, setPrice] = useState('2499');
-  const [discount, setDiscount] = useState('30');
-  const [extra, setExtra] = useState('0');
-  const [gst, setGst] = useState('0');
-  const [sale, setSale] = useState('1749');
+const DiscountCalculatorInner: React.FC = () => {
+  const [mode, setMode] = useKeptState<string>('discount', 'mode', 'price');
+  const [price, setPrice] = useKeptState<string>('discount', 'price', '2499');
+  const [discount, setDiscount] = useKeptState<string>('discount', 'discount', '30');
+  const [extra, setExtra] = useKeptState<string>('discount', 'extra', '0');
+  const [gst, setGst] = useKeptState<string>('discount', 'gst', '0');
+  const [sale, setSale] = useKeptState<string>('discount', 'sale', '1749');
 
   const forward = useMemo(() => {
     const p = parseAmount(price);
@@ -83,4 +85,5 @@ export const DiscountCalculator: React.FC = () => {
   );
 };
 
+export const DiscountCalculator = withKept('discount', DiscountCalculatorInner);
 export default DiscountCalculator;

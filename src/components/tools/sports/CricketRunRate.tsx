@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../common/KeptTool';
 import { InputGrid, Note, NumberField, ResultActions, SelectField, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { parseAmount } from '../../../lib/finance/format';
 import { chase, battingAverage, bowlingAverage, bowlingStrikeRate, economy, netRunRate, oversToBalls, runRate, strikeRate, type InningsLine } from '../../../lib/sports/cricket';
@@ -26,10 +28,10 @@ const OversField: React.FC<{ label: string; value: string; onChange: (value: str
 };
 
 const ChaseTab: React.FC = () => {
-  const [format, setFormat] = useState('20');
-  const [target, setTarget] = useState('180');
-  const [score, setScore] = useState('92');
-  const [overs, setOvers] = useState('10.0');
+  const [format, setFormat] = useKeptState<string>('cricket', 'chase_format', '20');
+  const [target, setTarget] = useKeptState<string>('cricket', 'chase_target', '180');
+  const [score, setScore] = useKeptState<string>('cricket', 'chase_score', '92');
+  const [overs, setOvers] = useKeptState<string>('cricket', 'chase_overs', '10.0');
   const quota = Number(format);
   const result = useMemo(() => {
     const balls = oversToBalls(overs);
@@ -123,13 +125,13 @@ const NrrTab: React.FC = () => {
 };
 
 const StatsTab: React.FC = () => {
-  const [runs, setRuns] = useState('620');
-  const [facedBalls, setFacedBalls] = useState('540');
-  const [innings, setInnings] = useState('20');
-  const [notOuts, setNotOuts] = useState('3');
-  const [conceded, setConceded] = useState('310');
-  const [bowledOvers, setBowledOvers] = useState('48.3');
-  const [wickets, setWickets] = useState('12');
+  const [runs, setRuns] = useKeptState<string>('cricket', 'stats_runs', '620');
+  const [facedBalls, setFacedBalls] = useKeptState<string>('cricket', 'stats_facedBalls', '540');
+  const [innings, setInnings] = useKeptState<string>('cricket', 'stats_innings', '20');
+  const [notOuts, setNotOuts] = useKeptState<string>('cricket', 'stats_notOuts', '3');
+  const [conceded, setConceded] = useKeptState<string>('cricket', 'stats_conceded', '310');
+  const [bowledOvers, setBowledOvers] = useKeptState<string>('cricket', 'stats_bowledOvers', '48.3');
+  const [wickets, setWickets] = useKeptState<string>('cricket', 'stats_wickets', '12');
   const out = Math.max(0, whole(innings) - whole(notOuts));
   const bowledBalls = oversToBalls(bowledOvers);
   return (
@@ -165,7 +167,7 @@ const StatsTab: React.FC = () => {
   );
 };
 
-export const CricketRunRate: React.FC = () => {
+const CricketRunRateInner: React.FC = () => {
   const [tab, setTab] = useState<Tab>('chase');
   return (
     <section className={`${calcCard} space-y-4`}>
@@ -179,4 +181,5 @@ export const CricketRunRate: React.FC = () => {
   );
 };
 
+export const CricketRunRate = withKept('cricket', CricketRunRateInner);
 export default CricketRunRate;

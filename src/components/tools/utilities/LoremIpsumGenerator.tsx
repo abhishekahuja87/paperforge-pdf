@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../../components/common/KeptTool';
 import { RefreshCw } from 'lucide-react';
 import { InputGrid, NumberField, calcCard } from '../../common/CalcKit';
 import { ChoiceButtons, CopyButton, fieldClass } from '../../common/FieldKit';
@@ -8,15 +10,15 @@ import { englishParagraphs, randomCharacters, randomWords, type CharacterSets } 
 const clamp = (text: string, min: number, max: number) => Math.max(min, Math.min(max, Math.floor(Number(text)) || min));
 const SEPARATORS: Record<string, string> = { space: ' ', line: '\n', comma: ', ' };
 
-export const LoremIpsumGenerator: React.FC = () => {
-  const [mode, setMode] = useState('lorem');
-  const [paragraphs, setParagraphs] = useState('3');
-  const [sentences, setSentences] = useState('4');
-  const [startLorem, setStartLorem] = useState(true);
-  const [format, setFormat] = useState('text');
-  const [wordCount, setWordCount] = useState('50');
-  const [separator, setSeparator] = useState('space');
-  const [length, setLength] = useState('32');
+const LoremIpsumGeneratorInner: React.FC = () => {
+  const [mode, setMode] = useKeptState<string>('lorem', 'mode', 'lorem');
+  const [paragraphs, setParagraphs] = useKeptState<string>('lorem', 'paragraphs', '3');
+  const [sentences, setSentences] = useKeptState<string>('lorem', 'sentences', '4');
+  const [startLorem, setStartLorem] = useKeptState<boolean>('lorem', 'startLorem', true);
+  const [format, setFormat] = useKeptState<string>('lorem', 'format', 'text');
+  const [wordCount, setWordCount] = useKeptState<string>('lorem', 'wordCount', '50');
+  const [separator, setSeparator] = useKeptState<string>('lorem', 'separator', 'space');
+  const [length, setLength] = useKeptState<string>('lorem', 'length', '32');
   const [sets, setSets] = useState<CharacterSets>({ lower: true, upper: true, digits: true, symbols: false });
   const [seed, setSeed] = useState(0);
 
@@ -90,4 +92,5 @@ export const LoremIpsumGenerator: React.FC = () => {
   );
 };
 
+export const LoremIpsumGenerator = withKept('lorem', LoremIpsumGeneratorInner);
 export default LoremIpsumGenerator;

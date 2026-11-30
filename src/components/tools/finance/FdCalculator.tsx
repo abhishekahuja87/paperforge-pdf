@@ -1,16 +1,18 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../../components/common/KeptTool';
 import { CalcFooter, InputGrid, Note, NumberField, SelectField, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { afterTaxInterest, computeFd, TDS_LIMIT, type Compounding } from '../../../lib/finance/calculators';
 import { formatInr, formatPercent, parseAmount } from '../../../lib/finance/format';
 
-export const FdCalculator: React.FC = () => {
-  const [amount, setAmount] = useState('500000');
-  const [rate, setRate] = useState('7');
-  const [years, setYears] = useState('5');
-  const [months, setMonths] = useState('0');
-  const [compounding, setCompounding] = useState<Compounding>('quarterly');
-  const [taxRate, setTaxRate] = useState('0');
-  const [holder, setHolder] = useState<'regular' | 'senior'>('regular');
+const FdCalculatorInner: React.FC = () => {
+  const [amount, setAmount] = useKeptState<string>('fd', 'amount', '500000');
+  const [rate, setRate] = useKeptState<string>('fd', 'rate', '7');
+  const [years, setYears] = useKeptState<string>('fd', 'years', '5');
+  const [months, setMonths] = useKeptState<string>('fd', 'months', '0');
+  const [compounding, setCompounding] = useKeptState<Compounding>('fd', 'compounding', 'quarterly');
+  const [taxRate, setTaxRate] = useKeptState<string>('fd', 'taxRate', '0');
+  const [holder, setHolder] = useKeptState<'regular' | 'senior'>('fd', 'holder', 'regular');
 
   const result = useMemo(() => {
     const principal = parseAmount(amount);
@@ -75,4 +77,5 @@ export const FdCalculator: React.FC = () => {
   );
 };
 
+export const FdCalculator = withKept('fd', FdCalculatorInner);
 export default FdCalculator;
