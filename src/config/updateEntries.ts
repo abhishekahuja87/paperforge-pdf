@@ -18,6 +18,13 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-11-30',
+    path: '/knockout-bracket-8-teams',
+    tool: 'Tournament schedule pages',
+    title: 'More on every round robin and knockout page',
+    summary: 'Round robin pages now list each team\'s opponents round by round and how long the tournament takes. Knockout pages now show the bracket round by round if the top seeds win, the path of the top seed and how long it takes.',
+  },
+  {
     date: '2026-11-29',
     path: '/globe-video-maker',
     tool: 'Globe Video Maker',

@@ -41,6 +41,8 @@ Guide steps, questions and articles are not one big file. `src/locales/contentIn
 
 Tools that come in families (Word templates, PowerPoint makers, Excel makers, printables) share their privacy, "is it free" and "do I need Word" answers, and that is fine. But every page must also say something only it can say: the real sections, slides, columns or formulas of that tool, written from its source data (starters, section lists, sheet builders), never invented. When you add a tool to a family, add a section to its `toolArticles` entry that names what it actually produces and gives advice a reader can use. Then run `node scripts/check-page-text.mjs` after `vite build --ssr src/prerender/shellData.ts --outDir dist-ssr`; it fails when a tool page has fewer than 200 words that no other page repeats.
 
+`node scripts/check-page-text.mjs` (via `pnpm run check:text`) also compares every pair of tool pages. Two pages that share 75% or more of their wording fail the check, because Google then indexes one and leaves the other as "Crawled - currently not indexed". Pairs from 60% up are listed as a warning. Fix a failure by adding something only that page can say (a worked example, its own numbers, its own table), or merge the pages.
+
 ## When you add or change a tool: keep search and topic pages in step
 
 Every new tool, and every change to what a tool does, must also update the places that people and Google read. Run `node scripts/check-hub-coverage.mjs` before opening the PR; it lists what is missing (it reads source files only).

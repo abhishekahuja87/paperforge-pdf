@@ -2229,6 +2229,23 @@
           ]
         },
         {
+          "heading": "Team-by-team schedule for 4 teams",
+          "paragraphs": [
+            "Each team plays 3 matches. This is who every team meets in each round, so each team can see its own dates.",
+            "Team 1: round 1 v Team 4, round 2 v Team 3, round 3 v Team 2.",
+            "Team 2: round 1 v Team 3, round 2 v Team 4, round 3 v Team 1.",
+            "Team 3: round 1 v Team 2, round 2 v Team 1, round 3 v Team 4.",
+            "Team 4: round 1 v Team 1, round 2 v Team 2, round 3 v Team 3."
+          ]
+        },
+        {
+          "heading": "How long a round robin for 4 teams takes",
+          "paragraphs": [
+            "A round robin for 4 teams has 6 matches in 3 rounds. With 2 courts, a whole round is played at once, so the time is the number of rounds times the length of a match: 20-minute matches take 1 h on 2 courts or 2 h on one court; 30-minute matches take 1 h 30 min on 2 courts or 3 h on one court; 45-minute matches take 2 h 15 min on 2 courts or 4 h 30 min on one court; 60-minute matches take 3 h on 2 courts or 6 h on one court. Add breaks between rounds.",
+            "A home and away round robin doubles every figure: 12 matches in 6 rounds."
+          ]
+        },
+        {
           "heading": "Running the tournament",
           "paragraphs": [
             "If you play one round a day, a round robin for 4 teams takes 3 days, and a home and away round robin takes 6 days. With fewer courts or pitches, play part of a round at a time.",
@@ -2258,6 +2275,24 @@
           ]
         },
         {
+          "heading": "Team-by-team schedule for 5 teams",
+          "paragraphs": [
+            "Each team plays 4 matches. This is who every team meets in each round, so each team can see its own dates.",
+            "Team 1: round 1 rest, round 2 v Team 5, round 3 v Team 4, round 4 v Team 3, round 5 v Team 2.",
+            "Team 2: round 1 v Team 5, round 2 v Team 3, round 3 rest, round 4 v Team 4, round 5 v Team 1.",
+            "Team 3: round 1 v Team 4, round 2 v Team 2, round 3 v Team 5, round 4 v Team 1, round 5 rest.",
+            "Team 4: round 1 v Team 3, round 2 rest, round 3 v Team 1, round 4 v Team 2, round 5 v Team 5.",
+            "Team 5: round 1 v Team 2, round 2 v Team 1, round 3 v Team 3, round 4 rest, round 5 v Team 4."
+          ]
+        },
+        {
+          "heading": "How long a round robin for 5 teams takes",
+          "paragraphs": [
+            "A round robin for 5 teams has 10 matches in 5 rounds. With 2 courts, a whole round is played at once, so the time is the number of rounds times the length of a match: 20-minute matches take 1 h 40 min on 2 courts or 3 h 20 min on one court; 30-minute matches take 2 h 30 min on 2 courts or 5 h on one court; 45-minute matches take 3 h 45 min on 2 courts or 7 h 30 min on one court; 60-minute matches take 5 h on 2 courts or 10 h on one court. Add breaks between rounds.",
+            "A home and away round robin doubles every figure: 20 matches in 10 rounds."
+          ]
+        },
+        {
           "heading": "Running the tournament",
           "paragraphs": [
             "If you play one round a day, a round robin for 5 teams takes 5 days, and a home and away round robin takes 10 days. With fewer courts or pitches, play part of a round at a time.",
@@ -2284,6 +2319,25 @@
             "Round 3: Team 1 vs Team 4, Team 5 vs Team 3, Team 6 vs Team 2.",
             "Round 4: Team 3 vs Team 1, Team 4 vs Team 2, Team 5 vs Team 6.",
             "Round 5: Team 1 vs Team 2, Team 3 vs Team 6, Team 4 vs Team 5."
+          ]
+        },
+        {
+          "heading": "Team-by-team schedule for 6 teams",
+          "paragraphs": [
+            "Each team plays 5 matches. This is who every team meets in each round, so each team can see its own dates.",
+            "Team 1: round 1 v Team 6, round 2 v Team 5, round 3 v Team 4, round 4 v Team 3, round 5 v Team 2.",
+            "Team 2: round 1 v Team 5, round 2 v Team 3, round 3 v Team 6, round 4 v Team 4, round 5 v Team 1.",
+            "Team 3: round 1 v Team 4, round 2 v Team 2, round 3 v Team 5, round 4 v Team 1, round 5 v Team 6.",
+            "Team 4: round 1 v Team 3, round 2 v Team 6, round 3 v Team 1, round 4 v Team 2, round 5 v Team 5.",
+            "Team 5: round 1 v Team 2, round 2 v Team 1, round 3 v Team 3, round 4 v Team 6, round 5 v Team 4.",
+            "Team 6: round 1 v Team 1, round 2 v Team 4, round 3 v Team 2, round 4 v Team 5, round 5 v Team 3."
+          ]
+        },
+        {
+          "heading": "How long a round robin for 6 teams takes",
+          "paragraphs": [
+            "A round robin for 6 teams has 15 matches in 5 rounds. With 3 courts, a whole round is played at once, so the time is the number of rounds times the length of a match: 20-minute matches take 1 h 40 min on 3 courts or 5 h on one court; 30-minute matches take 2 h 30 min on 3 courts or 7 h 30 min on one court; 45-minute matches take 3 h 45 min on 3 courts or 11 h 15 min on one court; 60-minute matches take 5 h on 3 courts or 15 h on one court. Add breaks between rounds.",
+            "A home and away round robin doubles every figure: 30 matches in 10 rounds."
           ]
         },
         {
@@ -2318,6 +2372,26 @@
           ]
         },
         {
+          "heading": "Team-by-team schedule for 7 teams",
+          "paragraphs": [
+            "Each team plays 6 matches. This is who every team meets in each round, so each team can see its own dates.",
+            "Team 1: round 1 rest, round 2 v Team 7, round 3 v Team 6, round 4 v Team 5, round 5 v Team 4, round 6 v Team 3, round 7 v Team 2.",
+            "Team 2: round 1 v Team 7, round 2 v Team 5, round 3 v Team 3, round 4 rest, round 5 v Team 6, round 6 v Team 4, round 7 v Team 1.",
+            "Team 3: round 1 v Team 6, round 2 v Team 4, round 3 v Team 2, round 4 v Team 7, round 5 v Team 5, round 6 v Team 1, round 7 rest.",
+            "Team 4: round 1 v Team 5, round 2 v Team 3, round 3 rest, round 4 v Team 6, round 5 v Team 1, round 6 v Team 2, round 7 v Team 7.",
+            "Team 5: round 1 v Team 4, round 2 v Team 2, round 3 v Team 7, round 4 v Team 1, round 5 v Team 3, round 6 rest, round 7 v Team 6.",
+            "Team 6: round 1 v Team 3, round 2 rest, round 3 v Team 1, round 4 v Team 4, round 5 v Team 2, round 6 v Team 7, round 7 v Team 5.",
+            "Team 7: round 1 v Team 2, round 2 v Team 1, round 3 v Team 5, round 4 v Team 3, round 5 rest, round 6 v Team 6, round 7 v Team 4."
+          ]
+        },
+        {
+          "heading": "How long a round robin for 7 teams takes",
+          "paragraphs": [
+            "A round robin for 7 teams has 21 matches in 7 rounds. With 3 courts, a whole round is played at once, so the time is the number of rounds times the length of a match: 20-minute matches take 2 h 20 min on 3 courts or 7 h on one court; 30-minute matches take 3 h 30 min on 3 courts or 10 h 30 min on one court; 45-minute matches take 5 h 15 min on 3 courts or 15 h 45 min on one court; 60-minute matches take 7 h on 3 courts or 21 h on one court. Add breaks between rounds.",
+            "A home and away round robin doubles every figure: 42 matches in 14 rounds."
+          ]
+        },
+        {
           "heading": "Running the tournament",
           "paragraphs": [
             "If you play one round a day, a round robin for 7 teams takes 7 days, and a home and away round robin takes 14 days. With fewer courts or pitches, play part of a round at a time.",
@@ -2346,6 +2420,27 @@
             "Round 5: Team 1 vs Team 4, Team 5 vs Team 3, Team 6 vs Team 2, Team 7 vs Team 8.",
             "Round 6: Team 3 vs Team 1, Team 4 vs Team 2, Team 5 vs Team 8, Team 6 vs Team 7.",
             "Round 7: Team 1 vs Team 2, Team 3 vs Team 8, Team 4 vs Team 7, Team 5 vs Team 6."
+          ]
+        },
+        {
+          "heading": "Team-by-team schedule for 8 teams",
+          "paragraphs": [
+            "Each team plays 7 matches. This is who every team meets in each round, so each team can see its own dates.",
+            "Team 1: round 1 v Team 8, round 2 v Team 7, round 3 v Team 6, round 4 v Team 5, round 5 v Team 4, round 6 v Team 3, round 7 v Team 2.",
+            "Team 2: round 1 v Team 7, round 2 v Team 5, round 3 v Team 3, round 4 v Team 8, round 5 v Team 6, round 6 v Team 4, round 7 v Team 1.",
+            "Team 3: round 1 v Team 6, round 2 v Team 4, round 3 v Team 2, round 4 v Team 7, round 5 v Team 5, round 6 v Team 1, round 7 v Team 8.",
+            "Team 4: round 1 v Team 5, round 2 v Team 3, round 3 v Team 8, round 4 v Team 6, round 5 v Team 1, round 6 v Team 2, round 7 v Team 7.",
+            "Team 5: round 1 v Team 4, round 2 v Team 2, round 3 v Team 7, round 4 v Team 1, round 5 v Team 3, round 6 v Team 8, round 7 v Team 6.",
+            "Team 6: round 1 v Team 3, round 2 v Team 8, round 3 v Team 1, round 4 v Team 4, round 5 v Team 2, round 6 v Team 7, round 7 v Team 5.",
+            "Team 7: round 1 v Team 2, round 2 v Team 1, round 3 v Team 5, round 4 v Team 3, round 5 v Team 8, round 6 v Team 6, round 7 v Team 4.",
+            "Team 8: round 1 v Team 1, round 2 v Team 6, round 3 v Team 4, round 4 v Team 2, round 5 v Team 7, round 6 v Team 5, round 7 v Team 3."
+          ]
+        },
+        {
+          "heading": "How long a round robin for 8 teams takes",
+          "paragraphs": [
+            "A round robin for 8 teams has 28 matches in 7 rounds. With 4 courts, a whole round is played at once, so the time is the number of rounds times the length of a match: 20-minute matches take 2 h 20 min on 4 courts or 9 h 20 min on one court; 30-minute matches take 3 h 30 min on 4 courts or 14 h on one court; 45-minute matches take 5 h 15 min on 4 courts or 21 h on one court; 60-minute matches take 7 h on 4 courts or 28 h on one court. Add breaks between rounds.",
+            "A home and away round robin doubles every figure: 56 matches in 14 rounds."
           ]
         },
         {
@@ -2382,6 +2477,28 @@
           ]
         },
         {
+          "heading": "Team-by-team schedule for 9 teams",
+          "paragraphs": [
+            "Each team plays 8 matches. This is who every team meets in each round, so each team can see its own dates.",
+            "Team 1: round 1 rest, round 2 v Team 9, round 3 v Team 8, round 4 v Team 7, round 5 v Team 6, round 6 v Team 5, round 7 v Team 4, round 8 v Team 3, round 9 v Team 2.",
+            "Team 2: round 1 v Team 9, round 2 v Team 7, round 3 v Team 5, round 4 v Team 3, round 5 rest, round 6 v Team 8, round 7 v Team 6, round 8 v Team 4, round 9 v Team 1.",
+            "Team 3: round 1 v Team 8, round 2 v Team 6, round 3 v Team 4, round 4 v Team 2, round 5 v Team 9, round 6 v Team 7, round 7 v Team 5, round 8 v Team 1, round 9 rest.",
+            "Team 4: round 1 v Team 7, round 2 v Team 5, round 3 v Team 3, round 4 rest, round 5 v Team 8, round 6 v Team 6, round 7 v Team 1, round 8 v Team 2, round 9 v Team 9.",
+            "Team 5: round 1 v Team 6, round 2 v Team 4, round 3 v Team 2, round 4 v Team 9, round 5 v Team 7, round 6 v Team 1, round 7 v Team 3, round 8 rest, round 9 v Team 8.",
+            "Team 6: round 1 v Team 5, round 2 v Team 3, round 3 rest, round 4 v Team 8, round 5 v Team 1, round 6 v Team 4, round 7 v Team 2, round 8 v Team 9, round 9 v Team 7.",
+            "Team 7: round 1 v Team 4, round 2 v Team 2, round 3 v Team 9, round 4 v Team 1, round 5 v Team 5, round 6 v Team 3, round 7 rest, round 8 v Team 8, round 9 v Team 6.",
+            "Team 8: round 1 v Team 3, round 2 rest, round 3 v Team 1, round 4 v Team 6, round 5 v Team 4, round 6 v Team 2, round 7 v Team 9, round 8 v Team 7, round 9 v Team 5.",
+            "Team 9: round 1 v Team 2, round 2 v Team 1, round 3 v Team 7, round 4 v Team 5, round 5 v Team 3, round 6 rest, round 7 v Team 8, round 8 v Team 6, round 9 v Team 4."
+          ]
+        },
+        {
+          "heading": "How long a round robin for 9 teams takes",
+          "paragraphs": [
+            "A round robin for 9 teams has 36 matches in 9 rounds. With 4 courts, a whole round is played at once, so the time is the number of rounds times the length of a match: 20-minute matches take 3 h on 4 courts or 12 h on one court; 30-minute matches take 4 h 30 min on 4 courts or 18 h on one court; 45-minute matches take 6 h 45 min on 4 courts or 27 h on one court; 60-minute matches take 9 h on 4 courts or 36 h on one court. Add breaks between rounds.",
+            "A home and away round robin doubles every figure: 72 matches in 18 rounds."
+          ]
+        },
+        {
           "heading": "Running the tournament",
           "paragraphs": [
             "If you play one round a day, a round robin for 9 teams takes 9 days, and a home and away round robin takes 18 days. With fewer courts or pitches, play part of a round at a time.",
@@ -2412,6 +2529,29 @@
             "Round 7: Team 1 vs Team 4, Team 5 vs Team 3, Team 6 vs Team 2, Team 7 vs Team 10, Team 8 vs Team 9.",
             "Round 8: Team 3 vs Team 1, Team 4 vs Team 2, Team 5 vs Team 10, Team 6 vs Team 9, Team 7 vs Team 8.",
             "Round 9: Team 1 vs Team 2, Team 3 vs Team 10, Team 4 vs Team 9, Team 5 vs Team 8, Team 6 vs Team 7."
+          ]
+        },
+        {
+          "heading": "Team-by-team schedule for 10 teams",
+          "paragraphs": [
+            "Each team plays 9 matches. This is who every team meets in each round, so each team can see its own dates.",
+            "Team 1: round 1 v Team 10, round 2 v Team 9, round 3 v Team 8, round 4 v Team 7, round 5 v Team 6, round 6 v Team 5, round 7 v Team 4, round 8 v Team 3, round 9 v Team 2.",
+            "Team 2: round 1 v Team 9, round 2 v Team 7, round 3 v Team 5, round 4 v Team 3, round 5 v Team 10, round 6 v Team 8, round 7 v Team 6, round 8 v Team 4, round 9 v Team 1.",
+            "Team 3: round 1 v Team 8, round 2 v Team 6, round 3 v Team 4, round 4 v Team 2, round 5 v Team 9, round 6 v Team 7, round 7 v Team 5, round 8 v Team 1, round 9 v Team 10.",
+            "Team 4: round 1 v Team 7, round 2 v Team 5, round 3 v Team 3, round 4 v Team 10, round 5 v Team 8, round 6 v Team 6, round 7 v Team 1, round 8 v Team 2, round 9 v Team 9.",
+            "Team 5: round 1 v Team 6, round 2 v Team 4, round 3 v Team 2, round 4 v Team 9, round 5 v Team 7, round 6 v Team 1, round 7 v Team 3, round 8 v Team 10, round 9 v Team 8.",
+            "Team 6: round 1 v Team 5, round 2 v Team 3, round 3 v Team 10, round 4 v Team 8, round 5 v Team 1, round 6 v Team 4, round 7 v Team 2, round 8 v Team 9, round 9 v Team 7.",
+            "Team 7: round 1 v Team 4, round 2 v Team 2, round 3 v Team 9, round 4 v Team 1, round 5 v Team 5, round 6 v Team 3, round 7 v Team 10, round 8 v Team 8, round 9 v Team 6.",
+            "Team 8: round 1 v Team 3, round 2 v Team 10, round 3 v Team 1, round 4 v Team 6, round 5 v Team 4, round 6 v Team 2, round 7 v Team 9, round 8 v Team 7, round 9 v Team 5.",
+            "Team 9: round 1 v Team 2, round 2 v Team 1, round 3 v Team 7, round 4 v Team 5, round 5 v Team 3, round 6 v Team 10, round 7 v Team 8, round 8 v Team 6, round 9 v Team 4.",
+            "Team 10: round 1 v Team 1, round 2 v Team 8, round 3 v Team 6, round 4 v Team 4, round 5 v Team 2, round 6 v Team 9, round 7 v Team 7, round 8 v Team 5, round 9 v Team 3."
+          ]
+        },
+        {
+          "heading": "How long a round robin for 10 teams takes",
+          "paragraphs": [
+            "A round robin for 10 teams has 45 matches in 9 rounds. With 5 courts, a whole round is played at once, so the time is the number of rounds times the length of a match: 20-minute matches take 3 h on 5 courts or 15 h on one court; 30-minute matches take 4 h 30 min on 5 courts or 22 h 30 min on one court; 45-minute matches take 6 h 45 min on 5 courts or 33 h 45 min on one court; 60-minute matches take 9 h on 5 courts or 45 h on one court. Add breaks between rounds.",
+            "A home and away round robin doubles every figure: 90 matches in 18 rounds."
           ]
         },
         {
@@ -2450,6 +2590,31 @@
           ]
         },
         {
+          "heading": "Team-by-team schedule for 12 teams",
+          "paragraphs": [
+            "Each team plays 11 matches. This is who every team meets in each round, so each team can see its own dates.",
+            "Team 1: round 1 v Team 12, round 2 v Team 11, round 3 v Team 10, round 4 v Team 9, round 5 v Team 8, round 6 v Team 7, round 7 v Team 6, round 8 v Team 5, round 9 v Team 4, round 10 v Team 3, round 11 v Team 2.",
+            "Team 2: round 1 v Team 11, round 2 v Team 9, round 3 v Team 7, round 4 v Team 5, round 5 v Team 3, round 6 v Team 12, round 7 v Team 10, round 8 v Team 8, round 9 v Team 6, round 10 v Team 4, round 11 v Team 1.",
+            "Team 3: round 1 v Team 10, round 2 v Team 8, round 3 v Team 6, round 4 v Team 4, round 5 v Team 2, round 6 v Team 11, round 7 v Team 9, round 8 v Team 7, round 9 v Team 5, round 10 v Team 1, round 11 v Team 12.",
+            "Team 4: round 1 v Team 9, round 2 v Team 7, round 3 v Team 5, round 4 v Team 3, round 5 v Team 12, round 6 v Team 10, round 7 v Team 8, round 8 v Team 6, round 9 v Team 1, round 10 v Team 2, round 11 v Team 11.",
+            "Team 5: round 1 v Team 8, round 2 v Team 6, round 3 v Team 4, round 4 v Team 2, round 5 v Team 11, round 6 v Team 9, round 7 v Team 7, round 8 v Team 1, round 9 v Team 3, round 10 v Team 12, round 11 v Team 10.",
+            "Team 6: round 1 v Team 7, round 2 v Team 5, round 3 v Team 3, round 4 v Team 12, round 5 v Team 10, round 6 v Team 8, round 7 v Team 1, round 8 v Team 4, round 9 v Team 2, round 10 v Team 11, round 11 v Team 9.",
+            "Team 7: round 1 v Team 6, round 2 v Team 4, round 3 v Team 2, round 4 v Team 11, round 5 v Team 9, round 6 v Team 1, round 7 v Team 5, round 8 v Team 3, round 9 v Team 12, round 10 v Team 10, round 11 v Team 8.",
+            "Team 8: round 1 v Team 5, round 2 v Team 3, round 3 v Team 12, round 4 v Team 10, round 5 v Team 1, round 6 v Team 6, round 7 v Team 4, round 8 v Team 2, round 9 v Team 11, round 10 v Team 9, round 11 v Team 7.",
+            "Team 9: round 1 v Team 4, round 2 v Team 2, round 3 v Team 11, round 4 v Team 1, round 5 v Team 7, round 6 v Team 5, round 7 v Team 3, round 8 v Team 12, round 9 v Team 10, round 10 v Team 8, round 11 v Team 6.",
+            "Team 10: round 1 v Team 3, round 2 v Team 12, round 3 v Team 1, round 4 v Team 8, round 5 v Team 6, round 6 v Team 4, round 7 v Team 2, round 8 v Team 11, round 9 v Team 9, round 10 v Team 7, round 11 v Team 5.",
+            "Team 11: round 1 v Team 2, round 2 v Team 1, round 3 v Team 9, round 4 v Team 7, round 5 v Team 5, round 6 v Team 3, round 7 v Team 12, round 8 v Team 10, round 9 v Team 8, round 10 v Team 6, round 11 v Team 4.",
+            "Team 12: round 1 v Team 1, round 2 v Team 10, round 3 v Team 8, round 4 v Team 6, round 5 v Team 4, round 6 v Team 2, round 7 v Team 11, round 8 v Team 9, round 9 v Team 7, round 10 v Team 5, round 11 v Team 3."
+          ]
+        },
+        {
+          "heading": "How long a round robin for 12 teams takes",
+          "paragraphs": [
+            "A round robin for 12 teams has 66 matches in 11 rounds. With 6 courts, a whole round is played at once, so the time is the number of rounds times the length of a match: 20-minute matches take 3 h 40 min on 6 courts or 22 h on one court; 30-minute matches take 5 h 30 min on 6 courts or 33 h on one court; 45-minute matches take 8 h 15 min on 6 courts or 49 h 30 min on one court; 60-minute matches take 11 h on 6 courts or 66 h on one court. Add breaks between rounds.",
+            "A home and away round robin doubles every figure: 132 matches in 22 rounds."
+          ]
+        },
+        {
           "heading": "Running the tournament",
           "paragraphs": [
             "If you play one round a day, a round robin for 12 teams takes 11 days, and a home and away round robin takes 22 days. With fewer courts or pitches, play part of a round at a time.",
@@ -2473,6 +2638,22 @@
             "This is the first round the tool makes for 6 teams, in seed order. Team 1 is the top seed. Replace the team names with your own.",
             "Team 1 has a bye, Team 4 vs Team 5, Team 2 has a bye, Team 3 vs Team 6.",
             "The slot order for 8 places is 1, 8, 4, 5, 2, 7, 3, 6. Seed 1 plays the lowest seed, and the top seeds are kept apart until the latest round possible."
+          ]
+        },
+        {
+          "heading": "If the top seeds win: the 6-team bracket round by round",
+          "paragraphs": [
+            "If the higher seed wins every match, this is how the bracket plays out, starting from the first round the tool makes. Real results will differ, but it shows which rounds each seed can reach.",
+            "Round 1 (Quarter-finals): Team 1 bye, Team 4 v Team 5, Team 2 bye, Team 3 v Team 6. Winners: Team 1, Team 4, Team 2, Team 3.",
+            "Semi-finals: Team 1 v Team 4, Team 2 v Team 3.",
+            "Final: Team 1 v Team 2.",
+            "On this path Team 1 has a bye in the quarter-finals, plays Team 4 in the semi-finals, plays Team 2 in the final. Team 1 is the champion."
+          ]
+        },
+        {
+          "heading": "How long a knockout for 6 teams takes",
+          "paragraphs": [
+            "A knockout for 6 teams has 5 matches in 3 rounds, and the first round has 2 matches. With 2 courts the first round is played at once and later rounds need fewer. 20-minute matches take 1 h on 2 courts or 1 h 40 min on one court; 30-minute matches take 1 h 30 min on 2 courts or 2 h 30 min on one court; 45-minute matches take 2 h 15 min on 2 courts or 3 h 45 min on one court; 60-minute matches take 3 h on 2 courts or 5 h on one court."
           ]
         },
         {
@@ -2502,6 +2683,22 @@
           ]
         },
         {
+          "heading": "If the top seeds win: the 8-team bracket round by round",
+          "paragraphs": [
+            "If the higher seed wins every match, this is how the bracket plays out, starting from the first round the tool makes. Real results will differ, but it shows which rounds each seed can reach.",
+            "Round 1 (Quarter-finals): Team 1 v Team 8, Team 4 v Team 5, Team 2 v Team 7, Team 3 v Team 6. Winners: Team 1, Team 4, Team 2, Team 3.",
+            "Semi-finals: Team 1 v Team 4, Team 2 v Team 3.",
+            "Final: Team 1 v Team 2.",
+            "On this path Team 1 plays Team 8 in the quarter-finals, plays Team 4 in the semi-finals, plays Team 2 in the final. Team 1 is the champion."
+          ]
+        },
+        {
+          "heading": "How long a knockout for 8 teams takes",
+          "paragraphs": [
+            "A knockout for 8 teams has 7 matches in 3 rounds, and the first round has 4 matches. With 4 courts the first round is played at once and later rounds need fewer. 20-minute matches take 1 h on 4 courts or 2 h 20 min on one court; 30-minute matches take 1 h 30 min on 4 courts or 3 h 30 min on one court; 45-minute matches take 2 h 15 min on 4 courts or 5 h 15 min on one court; 60-minute matches take 3 h on 4 courts or 7 h on one court."
+          ]
+        },
+        {
           "heading": "Running the knockout",
           "paragraphs": [
             "Play each round in turn. Rounds get shorter: 4 matches, 2 matches, 1 match. With one court, that is 7 matches in all.",
@@ -2525,6 +2722,23 @@
             "This is the first round the tool makes for 10 teams, in seed order. Team 1 is the top seed. Replace the team names with your own.",
             "Team 1 has a bye, Team 8 vs Team 9, Team 4 has a bye, Team 5 has a bye, Team 2 has a bye, Team 7 vs Team 10, Team 3 has a bye, Team 6 has a bye.",
             "The slot order for 16 places is 1, 16, 8, 9, 4, 13, 5, 12, 2, 15, 7, 10, 3, 14, 6, 11. Seed 1 plays the lowest seed, and the top seeds are kept apart until the latest round possible."
+          ]
+        },
+        {
+          "heading": "If the top seeds win: the 10-team bracket round by round",
+          "paragraphs": [
+            "If the higher seed wins every match, this is how the bracket plays out, starting from the first round the tool makes. Real results will differ, but it shows which rounds each seed can reach.",
+            "Round 1 (Round of 16): Team 1 bye, Team 8 v Team 9, Team 4 bye, Team 5 bye, Team 2 bye, Team 7 v Team 10, Team 3 bye, Team 6 bye. Winners: Team 1, Team 8, Team 4, Team 5, Team 2, Team 7, Team 3, Team 6.",
+            "Quarter-finals: Team 1 v Team 8, Team 4 v Team 5, Team 2 v Team 7, Team 3 v Team 6.",
+            "Semi-finals: Team 1 v Team 4, Team 2 v Team 3.",
+            "Final: Team 1 v Team 2.",
+            "On this path Team 1 has a bye in the round of 16, plays Team 8 in the quarter-finals, plays Team 4 in the semi-finals, plays Team 2 in the final. Team 1 is the champion."
+          ]
+        },
+        {
+          "heading": "How long a knockout for 10 teams takes",
+          "paragraphs": [
+            "A knockout for 10 teams has 9 matches in 4 rounds, and the first round has 2 matches. With 2 courts the first round is played at once and later rounds need fewer. 20-minute matches take 1 h 20 min on 2 courts or 3 h on one court; 30-minute matches take 2 h on 2 courts or 4 h 30 min on one court; 45-minute matches take 3 h on 2 courts or 6 h 45 min on one court; 60-minute matches take 4 h on 2 courts or 9 h on one court."
           ]
         },
         {
@@ -2554,6 +2768,23 @@
           ]
         },
         {
+          "heading": "If the top seeds win: the 12-team bracket round by round",
+          "paragraphs": [
+            "If the higher seed wins every match, this is how the bracket plays out, starting from the first round the tool makes. Real results will differ, but it shows which rounds each seed can reach.",
+            "Round 1 (Round of 16): Team 1 bye, Team 8 v Team 9, Team 4 bye, Team 5 v Team 12, Team 2 bye, Team 7 v Team 10, Team 3 bye, Team 6 v Team 11. Winners: Team 1, Team 8, Team 4, Team 5, Team 2, Team 7, Team 3, Team 6.",
+            "Quarter-finals: Team 1 v Team 8, Team 4 v Team 5, Team 2 v Team 7, Team 3 v Team 6.",
+            "Semi-finals: Team 1 v Team 4, Team 2 v Team 3.",
+            "Final: Team 1 v Team 2.",
+            "On this path Team 1 has a bye in the round of 16, plays Team 8 in the quarter-finals, plays Team 4 in the semi-finals, plays Team 2 in the final. Team 1 is the champion."
+          ]
+        },
+        {
+          "heading": "How long a knockout for 12 teams takes",
+          "paragraphs": [
+            "A knockout for 12 teams has 11 matches in 4 rounds, and the first round has 4 matches. With 4 courts the first round is played at once and later rounds need fewer. 20-minute matches take 1 h 20 min on 4 courts or 3 h 40 min on one court; 30-minute matches take 2 h on 4 courts or 5 h 30 min on one court; 45-minute matches take 3 h on 4 courts or 8 h 15 min on one court; 60-minute matches take 4 h on 4 courts or 11 h on one court."
+          ]
+        },
+        {
           "heading": "Running the knockout",
           "paragraphs": [
             "Play each round in turn. Rounds get shorter: 8 matches, 4 matches, 2 matches, 1 match. With one court, that is 11 matches in all.",
@@ -2577,6 +2808,23 @@
             "This is the first round the tool makes for 16 teams, in seed order. Team 1 is the top seed. Replace the team names with your own.",
             "Team 1 vs Team 16, Team 8 vs Team 9, Team 4 vs Team 13, Team 5 vs Team 12, Team 2 vs Team 15, Team 7 vs Team 10, Team 3 vs Team 14, Team 6 vs Team 11.",
             "The slot order for 16 places is 1, 16, 8, 9, 4, 13, 5, 12, 2, 15, 7, 10, 3, 14, 6, 11. Seed 1 plays the lowest seed, and the top seeds are kept apart until the latest round possible."
+          ]
+        },
+        {
+          "heading": "If the top seeds win: the 16-team bracket round by round",
+          "paragraphs": [
+            "If the higher seed wins every match, this is how the bracket plays out, starting from the first round the tool makes. Real results will differ, but it shows which rounds each seed can reach.",
+            "Round 1 (Round of 16): Team 1 v Team 16, Team 8 v Team 9, Team 4 v Team 13, Team 5 v Team 12, Team 2 v Team 15, Team 7 v Team 10, Team 3 v Team 14, Team 6 v Team 11. Winners: Team 1, Team 8, Team 4, Team 5, Team 2, Team 7, Team 3, Team 6.",
+            "Quarter-finals: Team 1 v Team 8, Team 4 v Team 5, Team 2 v Team 7, Team 3 v Team 6.",
+            "Semi-finals: Team 1 v Team 4, Team 2 v Team 3.",
+            "Final: Team 1 v Team 2.",
+            "On this path Team 1 plays Team 16 in the round of 16, plays Team 8 in the quarter-finals, plays Team 4 in the semi-finals, plays Team 2 in the final. Team 1 is the champion."
+          ]
+        },
+        {
+          "heading": "How long a knockout for 16 teams takes",
+          "paragraphs": [
+            "A knockout for 16 teams has 15 matches in 4 rounds, and the first round has 8 matches. With 8 courts the first round is played at once and later rounds need fewer. 20-minute matches take 1 h 20 min on 8 courts or 5 h on one court; 30-minute matches take 2 h on 8 courts or 7 h 30 min on one court; 45-minute matches take 3 h on 8 courts or 11 h 15 min on one court; 60-minute matches take 4 h on 8 courts or 15 h on one court."
           ]
         },
         {
