@@ -483,4 +483,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L140 | Downloaded PDF has the Made with line when ticked, none when unticked (planners, menus, paper, record and health sheets) | | |
 | L141 | Resume Word download has the Made with line when ticked, none when unticked | | |
 | L142 | Paper maker punch-hole guides clearly visible in preview and PDF | | |
-| L143 | Paper maker punch-hole guides next to binding options; back-page switch wording clear | | |
+| L143 | Paper maker: single Binding and punch holes choice; both-sides switch appears with a margin | | |
