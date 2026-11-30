@@ -31,9 +31,17 @@ const rect = (c: Ctx, x: number, y: number, w: number, h: number, color: string)
 const GREY = '#8a8a8a';
 const NOTES_H = 30;
 
+/** A section title: bold text, or a coloured band in the modern designs. `y` is the text baseline. */
+function section(c: Ctx, x: number, y: number, w: number, label: string): void {
+  if (designOf(c.s) === 'modern') {
+    rect(c, x, y - 4.6, w, 6.4, theme(c).accent);
+    text(c, x + 1.5, y, 9, label, true, 'start', '#ffffff');
+  } else text(c, x, y, 9, label, true);
+}
+
 /** A "Notes" title with lines under it, from y down to the bottom of the box. */
 function notesBlock(c: Ctx, x: number, w: number, y: number, bottom: number, step = 7): void {
-  text(c, x, y + 4, 9, 'Notes', true);
+  section(c, x, y + 4, w, 'Notes');
   ruled(c, x, x + w, y + 5, bottom, step);
 }
 
@@ -163,17 +171,107 @@ function monthPage(c: Ctx, year: number, month: number): void {
   if (s.notes) notesBlock(c, c.x, c.w, bottom + 4, c.y + c.h);
 }
 
+type DayLabel = (i: number) => { name: string; number: string; weekend: boolean };
+
+/** Coloured day labels and a shaded weekend. Seven columns across in landscape, seven rows down in portrait. */
+function weekModern(c: Ctx, top: number, bottom: number, label: DayLabel): void {
+  const th = theme(c);
+  const areaH = bottom - top;
+  if (c.s.landscape) {
+    const colW = c.w / 7;
+    const headH = 15;
+    for (let i = 0; i < 7; i += 1) if (label(i).weekend) rect(c, c.x + i * colW, top + headH, colW, areaH - headH, th.tint);
+    rect(c, c.x, top, c.w, headH, th.accent);
+    for (let i = 0; i < 7; i += 1) {
+      const x = c.x + i * colW;
+      text(c, x + colW / 2, top + 5.5, 8.5, label(i).name, true, 'middle', '#ffffff');
+      text(c, x + colW / 2, top + 12, 11, label(i).number, true, 'middle', '#ffffff');
+      if (i > 0) line(c, x, top + headH, x, bottom, c.weight * 0.6);
+      ruled(c, x + 1, x + colW - 1, top + headH, bottom, 8);
+    }
+    line(c, c.x, bottom, c.x + c.w, bottom, c.weight * 1.4);
+    return;
+  }
+  const rowH = areaH / 7;
+  const labelW = 28;
+  for (let i = 0; i < 7; i += 1) {
+    const y = top + i * rowH;
+    if (label(i).weekend) rect(c, c.x + labelW, y, c.w - labelW, rowH, th.tint);
+    rect(c, c.x, y, labelW, rowH - 0.8, th.accent);
+    text(c, c.x + 2, y + 6, 9.5, label(i).name, true, 'start', '#ffffff');
+    text(c, c.x + 2, y + 14, 14, label(i).number, true, 'start', '#ffffff');
+    ruled(c, c.x + labelW + 2, c.x + c.w, y, y + rowH, 8);
+    line(c, c.x + labelW, y + rowH, c.x + c.w, y + rowH, c.weight * 0.8);
+  }
+}
+
+/** Eight boxes in two columns: the seven days and a notes (or to-do) box. */
+function weekBoxes(c: Ctx, top: number, label: DayLabel): void {
+  const th = theme(c);
+  const gap = 5;
+  const cellW = (c.w - gap) / 2;
+  const cellH = (c.y + c.h - top - gap * 3) / 4;
+  const box = (col: number, row: number, name: string, number: string, tinted: boolean, extra: 'lines' | 'todo') => {
+    const x = c.x + col * (cellW + gap);
+    const y = top + row * (cellH + gap);
+    if (tinted) rect(c, x, y, cellW, 7, th.tint);
+    line(c, x, y, x + cellW, y, c.weight * 1.4); line(c, x, y + cellH, x + cellW, y + cellH, c.weight * 1.4);
+    line(c, x, y, x, y + cellH, c.weight * 1.4); line(c, x + cellW, y, x + cellW, y + cellH, c.weight * 1.4);
+    text(c, x + 2, y + 5, 9, name, true, 'start', th.fill ? th.accent : TEXT);
+    if (number) text(c, x + cellW - 2, y + 5, 9, number, true, 'end');
+    line(c, x, y + 7, x + cellW, y + 7, c.weight);
+    if (extra === 'lines') ruled(c, x + 1, x + cellW - 1, y + 7, y + cellH, 7.5);
+    else for (let r = 0; (r + 1) * 8 + 7 <= cellH; r += 1) { ring(c, x + 3, y + 7 + (r + 1) * 8 - 2.3, 1.6); line(c, x + 7, y + 7 + (r + 1) * 8, x + cellW - 1, y + 7 + (r + 1) * 8, c.weight * 0.8); }
+  };
+  for (let i = 0; i < 7; i += 1) box(i < 4 ? 0 : 1, i < 4 ? i : i - 4, label(i).name, label(i).number, label(i).weekend, 'lines');
+  if (c.s.notes) box(1, 3, 'Notes', '', false, 'lines');
+  else box(1, 3, 'To do', '', false, 'todo');
+}
+
+/** Weekly goals, to-dos and notes in a column beside seven day rows. */
+function weekFocus(c: Ctx, top: number, label: DayLabel): void {
+  const th = theme(c);
+  const leftW = c.w * 0.3;
+  const gap = 6;
+  const rx = c.x + leftW + gap;
+  const rw = c.w - leftW - gap;
+  const bottom = c.y + c.h;
+  const heightAvail = bottom - top;
+  section(c, c.x, top + 5, leftW, 'Goals this week');
+  for (let i = 0; i < 3; i += 1) { const y = top + 7 + (i + 1) * 9; ring(c, c.x + 2, y - 2.5, 1.7); line(c, c.x + 6, y, c.x + leftW, y); }
+  const todoY = top + 7 + 3 * 9 + 7;
+  section(c, c.x, todoY, leftW, 'To do');
+  const todoEnd = c.s.notes ? todoY + (bottom - todoY) * 0.6 : bottom;
+  for (let y = todoY + 9; y <= todoEnd; y += 8) { ring(c, c.x + 2, y - 2.3, 1.6); line(c, c.x + 6, y, c.x + leftW, y, c.weight * 0.8); }
+  if (c.s.notes) notesBlock(c, c.x, leftW, todoEnd + 2, bottom);
+  const rowH = heightAvail / 7;
+  for (let i = 0; i < 7; i += 1) {
+    const y = top + i * rowH;
+    if (label(i).weekend) rect(c, rx, y, rw, rowH, th.tint);
+    line(c, rx, y, rx + rw, y, i === 0 ? c.weight * 1.6 : c.weight);
+    text(c, rx + 1.5, y + 6, 10, label(i).name, true);
+    text(c, rx + 1.5, y + 12, 9, label(i).number);
+    ruled(c, rx + 28, rx + rw, y + 1, y + rowH, 8);
+  }
+  line(c, rx, bottom, rx + rw, bottom, c.weight * 1.6);
+}
+
 function weekPage(c: Ctx, first: Date): void {
   const { s } = c;
   const last = addDays(first, 6);
   const top = c.y + heading(c, `${shortDate(first, s.locale)} – ${shortDate(last, s.locale)} ${last.getUTCFullYear()}`);
-  const bottom = c.y + c.h - (s.notes ? NOTES_H + 4 : 0);
+  const design = designOf(s);
+  const ownNotes = design === 'boxes' || design === 'focus';
+  const bottom = c.y + c.h - (s.notes && !ownNotes ? NOTES_H + 4 : 0);
   const areaH = bottom - top;
-  if (s.notes) notesBlock(c, c.x, c.w, bottom + 4, c.y + c.h);
-  const labelFor = (i: number) => {
+  if (s.notes && !ownNotes) notesBlock(c, c.x, c.w, bottom + 4, c.y + c.h);
+  const labelFor: DayLabel = (i) => {
     const day = addDays(first, i);
-    return { name: weekdayName(day.getUTCDay(), s.locale, 'long'), number: String(day.getUTCDate()) };
+    return { name: weekdayName(day.getUTCDay(), s.locale, 'long'), number: String(day.getUTCDate()), weekend: day.getUTCDay() === 0 || day.getUTCDay() === 6 };
   };
+  if (design === 'boxes') return weekBoxes(c, top, labelFor);
+  if (design === 'focus') return weekFocus(c, top, labelFor);
+  if (design === 'modern') return weekModern(c, top, bottom, labelFor);
   if (s.landscape && designOf(s) === 'hours') {
     const { from, to, step } = s.hours;
     const slots = Math.max(1, Math.round(((to - from) * 60) / step));
@@ -226,8 +324,61 @@ function weekPage(c: Ctx, first: Date): void {
   line(c, c.x, top + areaH, c.x + c.w, top + areaH, c.weight * 1.6);
 }
 
+/** The date at the top of a daily page. Returns the y where the content can start. */
+function dayHeading(c: Ctx, date: Date): number {
+  text(c, c.x, c.y + 8, 17, longDate(date, c.s.locale), true);
+  if (c.s.title.trim()) text(c, c.x + c.w, c.y + 8, 10, c.s.title.trim(), false, 'end');
+  return c.y + 14;
+}
+
+/** Three rows with a circle to tick, for the day's top priorities. Returns the y below them. */
+function priorities(c: Ctx, x: number, w: number, y: number): number {
+  section(c, x, y + 5, w, 'Top priorities');
+  for (let i = 0; i < 3; i += 1) { const ly = y + 7 + (i + 1) * 9; ring(c, x + 2, ly - 2.5, 1.7); line(c, x + 6, ly, x + w, ly); }
+  return y + 7 + 3 * 9;
+}
+
+/** Morning, afternoon and evening blocks to write in, under the priorities. */
+function dayAgenda(c: Ctx, date: Date): void {
+  const top = dayHeading(c, date);
+  const bottom = c.y + c.h;
+  let y = priorities(c, c.x, c.w, top) + 5;
+  const notesH = c.s.notes ? NOTES_H : 0;
+  const blockH = (bottom - notesH - y - (c.s.notes ? 4 : 0)) / 3;
+  ['Morning', 'Afternoon', 'Evening'].forEach((name) => {
+    section(c, c.x, y + 4.6, c.w, name);
+    ruled(c, c.x, c.x + c.w, y + 5, y + blockH - 2, 8);
+    y += blockH;
+  });
+  if (c.s.notes) notesBlock(c, c.x, c.w, y + 4, bottom);
+}
+
+/** A big to-do list on the left; priorities, gratitude, water and notes on the right. */
+function dayChecklist(c: Ctx, date: Date): void {
+  const top = dayHeading(c, date);
+  const bottom = c.y + c.h;
+  const leftW = c.w * 0.58;
+  const rightX = c.x + leftW + 6;
+  const rightW = c.w - leftW - 6;
+  section(c, c.x, top + 5, leftW, 'To do');
+  for (let y = top + 7 + 9; y <= bottom; y += 9) { ring(c, c.x + 2.5, y - 2.6, 2); line(c, c.x + 7, y, c.x + leftW, y, c.weight * 0.8); }
+  let y = priorities(c, rightX, rightW, top) + 6;
+  section(c, rightX, y + 4.6, rightW, 'Grateful for');
+  for (let i = 0; i < 3; i += 1) line(c, rightX, y + 5 + (i + 1) * 8, rightX + rightW, y + 5 + (i + 1) * 8, c.weight * 0.8);
+  y += 5 + 3 * 8 + 6;
+  section(c, rightX, y + 4.6, rightW, 'Water');
+  const gap = Math.min(7, rightW / 8);
+  for (let i = 0; i < 8; i += 1) ring(c, rightX + 2.5 + i * gap, y + 10, 2.2);
+  y += 16;
+  if (c.s.notes) notesBlock(c, rightX, rightW, y, bottom);
+  else { section(c, rightX, y + 4.6, rightW, 'Tomorrow'); ruled(c, rightX, rightX + rightW, y + 5, bottom, 8); }
+}
+
 function dayPage(c: Ctx, date: Date): void {
   const { s } = c;
+  const design = designOf(s);
+  if (design === 'agenda') return dayAgenda(c, date);
+  if (design === 'checklist') return dayChecklist(c, date);
   text(c, c.x, c.y + 8, 17, longDate(date, s.locale), true);
   if (s.title.trim()) text(c, c.x + c.w, c.y + 8, 10, s.title.trim(), false, 'end');
   const top = c.y + 14;
@@ -239,7 +390,7 @@ function dayPage(c: Ctx, date: Date): void {
   const { from, to, step } = s.hours;
   const slots = Math.max(1, Math.round(((to - from) * 60) / step));
   const slotH = (bottom - top - 7) / slots;
-  text(c, c.x, top + 5, 9, 'Schedule', true);
+  section(c, c.x, top + 5, leftW, 'Schedule');
   const gridTop = top + 7;
   line(c, c.x, gridTop, c.x + leftW, gridTop, c.weight * 1.6);
   for (let i = 0; i < slots; i += 1) {
@@ -249,7 +400,7 @@ function dayPage(c: Ctx, date: Date): void {
     line(c, c.x, gridTop + (i + 1) * slotH, c.x + leftW, gridTop + (i + 1) * slotH, i === slots - 1 ? c.weight * 1.6 : c.weight * 0.8);
   }
   line(c, c.x + 13, gridTop, c.x + 13, gridTop + slots * slotH);
-  text(c, rightX, top + 5, 9, 'Top priorities', true);
+  section(c, rightX, top + 5, rightW, 'Top priorities');
   const priorityTop = top + 7;
   for (let i = 0; i < 3; i += 1) {
     const y = priorityTop + (i + 1) * 9;
@@ -257,7 +408,7 @@ function dayPage(c: Ctx, date: Date): void {
     line(c, rightX + 6, y, rightX + rightW, y);
   }
   const todoTitle = priorityTop + 3 * 9 + 7;
-  text(c, rightX, todoTitle, 9, 'To do', true);
+  section(c, rightX, todoTitle, rightW, 'To do');
   const notesH = s.notes ? Math.max(30, (bottom - todoTitle) * 0.32) : 0;
   const notesTop = bottom - notesH;
   const todoRows = Math.max(1, Math.floor((notesTop - todoTitle - (s.notes ? 6 : 2)) / 8));
@@ -271,6 +422,10 @@ function dayPage(c: Ctx, date: Date): void {
 
 function yearPage(c: Ctx): void {
   const { s } = c;
+  const design = designOf(s);
+  if (design === 'grid' && s.landscape) return yearGrid(c);
+  const modern = design === 'modern';
+  const th = theme(c);
   const top = c.y + heading(c, String(s.year));
   const cols = s.landscape ? 4 : 3;
   const rows = 12 / cols;
@@ -282,17 +437,53 @@ function yearPage(c: Ctx): void {
   for (let m = 0; m < 12; m += 1) {
     const x = c.x + (m % cols) * (cellW + gap);
     const y = top + Math.floor(m / cols) * (cellH + gap);
-    text(c, x, y + 4.5, 9.5, monthName(s.year, m + 1, s.locale), true);
-    line(c, x, y + 6.5, x + cellW, y + 6.5, c.weight * 1.4);
     const dayW = cellW / 7;
-    for (let d = 0; d < 7; d += 1) text(c, x + d * dayW + dayW / 2, y + 11, 6, weekdayName((s.weekStart + d) % 7, s.locale, 'narrow'), true, 'middle');
     const offset = (firstWeekday(s.year, m + 1) - s.weekStart + 7) % 7;
     const rowH = Math.min(5.2, (cellH - 14) / 6);
+    if (modern) {
+      for (let d = 0; d < 7; d += 1) { const wd = (s.weekStart + d) % 7; if (wd === 0 || wd === 6) rect(c, x + d * dayW, y + 12.5, dayW, cellH - 12.5, th.tint); }
+      rect(c, x, y, cellW, 6.5, th.accent);
+      text(c, x + 1.5, y + 4.7, 9.5, monthName(s.year, m + 1, s.locale), true, 'start', '#ffffff');
+    } else {
+      text(c, x, y + 4.5, 9.5, monthName(s.year, m + 1, s.locale), true);
+      line(c, x, y + 6.5, x + cellW, y + 6.5, c.weight * 1.4);
+    }
+    for (let d = 0; d < 7; d += 1) text(c, x + d * dayW + dayW / 2, y + 11, 6, weekdayName((s.weekStart + d) % 7, s.locale, 'narrow'), true, 'middle');
     for (let day = 1; day <= daysInMonth(s.year, m + 1); day += 1) {
       const index = offset + day - 1;
       text(c, x + (index % 7) * dayW + dayW / 2, y + 16 + Math.floor(index / 7) * rowH, 6.5, String(day), false, 'middle');
     }
   }
+}
+
+/** Months across and dates down, with the weekday beside each date. Landscape only. */
+function yearGrid(c: Ctx): void {
+  const { s } = c;
+  const th = theme(c);
+  const top = c.y + heading(c, String(s.year));
+  const headH = 7;
+  const colW = c.w / 12;
+  const rowH = (c.y + c.h - top - headH) / 31;
+  const size = Math.min(6.5, rowH * 1.35);
+  for (let m = 0; m < 12; m += 1) {
+    const x = c.x + m * colW;
+    const days = daysInMonth(s.year, m + 1);
+    const first = firstWeekday(s.year, m + 1);
+    for (let day = 1; day <= 31; day += 1) {
+      const y = top + headH + (day - 1) * rowH;
+      const wd = (first + day - 1) % 7;
+      if (day > days) rect(c, x, y, colW - 0.6, rowH, '#f0f0f0');
+      else if (wd === 0 || wd === 6) rect(c, x, y, colW - 0.6, rowH, th.tint);
+    }
+    rect(c, x, top, colW - 0.6, headH, th.accent);
+    text(c, x + (colW - 0.6) / 2, top + 4.9, 7.5, monthName(s.year, m + 1, s.locale), true, 'middle', '#ffffff');
+    for (let day = 1; day <= days; day += 1) {
+      const y = top + headH + (day - 1) * rowH;
+      text(c, x + 1.2, y + rowH - 1.3, size, String(day), true);
+      text(c, x + colW - 1.8, y + rowH - 1.3, size * 0.85, weekdayName((first + day - 1) % 7, s.locale, 'narrow'), false, 'end', GREY);
+    }
+  }
+  for (let day = 0; day <= 31; day += 1) line(c, c.x, top + headH + day * rowH, c.x + c.w, top + headH + day * rowH, c.weight * 0.4, '#bdbdbd');
 }
 
 /** Builds every page of the planner. */

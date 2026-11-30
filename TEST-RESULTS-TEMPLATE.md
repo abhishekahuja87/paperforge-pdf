@@ -488,3 +488,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L145 | Paper maker preview: no grey border, shadow, note under preview | | |
 | L146 | Video maker previews keep the true shape on phones (portrait, square, landscape) | | |
 | L147 | Planner maker: five monthly designs, notes on all planners, weekly hourly grid | | |
+| L148 | Planner maker: new week, day and year designs and colour/font presets | | |
