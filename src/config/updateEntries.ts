@@ -20,6 +20,13 @@ export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-30',
     path: '/printable-meal-planner',
+    tool: 'Menu Planners and Planner Maker',
+    title: 'A Clear saved button with an orange outline',
+    summary: 'Because your typing is now kept in this browser, there is a Clear saved button (orange outline) next to Print. Tap it twice to remove what was saved and start again.',
+  },
+  {
+    date: '2026-11-30',
+    path: '/printable-meal-planner',
     tool: 'Menu Planners (weekly, daily, monthly, party)',
     title: 'Your typing now stays after a refresh',
     summary: 'What you type and choose (dishes, headings, courses, paper, colours) is kept in this browser, so refreshing the page no longer wipes it. Nothing is sent anywhere. Reset clears it. Dates start from today each visit.',
