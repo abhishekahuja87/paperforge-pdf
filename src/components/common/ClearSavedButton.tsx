@@ -6,7 +6,7 @@ import { Trash2 } from 'lucide-react';
  * the first tap asks, the second clears; it goes back to normal after a few seconds. Orange outline, not a filled button,
  * so it is easy to find but never looks like the main action.
  */
-export const ClearSavedButton: React.FC<{ onClear: () => void; label?: string }> = ({ onClear, label = 'Clear saved' }) => {
+export const ClearSavedButton: React.FC<{ onClear: () => void; label?: string; compact?: boolean }> = ({ onClear, label = 'Clear saved', compact = false }) => {
   const [sure, setSure] = useState(false);
   useEffect(() => {
     if (!sure) return undefined;
@@ -17,7 +17,9 @@ export const ClearSavedButton: React.FC<{ onClear: () => void; label?: string }>
     <button
       type="button"
       onClick={() => { if (sure) { setSure(false); onClear(); } else setSure(true); }}
-      className={`inline-flex min-h-11 items-center gap-2 rounded-xl border-2 px-3 py-2 text-xs font-bold ${sure ? 'border-orange-600 bg-orange-50 text-orange-900' : 'border-orange-400 bg-white text-orange-800 hover:bg-orange-50'}`}
+      className={compact
+        ? `inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold ${sure ? 'bg-orange-100 text-orange-900' : 'text-slate-600 hover:bg-slate-100 hover:text-orange-800'}`
+        : `inline-flex min-h-11 items-center gap-2 rounded-xl border-2 px-3 py-2 text-xs font-bold ${sure ? 'border-orange-600 bg-orange-50 text-orange-900' : 'border-orange-400 bg-white text-orange-800 hover:bg-orange-50'}`}
     >
       <Trash2 className="h-4 w-4" aria-hidden="true" />
       {sure ? 'Tap again to clear' : label}

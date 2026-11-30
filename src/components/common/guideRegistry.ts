@@ -9,6 +9,8 @@ export const GuideRegistryContext = createContext<{
   setGuideShowsArticle: (on: boolean) => void;
   /** Fold state of every row below the tool, so the toggle can sit right above the list. */
   folds: { total: number; allOpen: boolean; toggleAll: () => void };
+  /** The tool uses the wide page; the guide, questions, article and related tools then match its width. */
+  wide?: boolean;
 }>({
   guideShowsArticle: false,
   setGuideShowsArticle: () => undefined,

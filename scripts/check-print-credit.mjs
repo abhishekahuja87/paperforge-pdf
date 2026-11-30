@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 /**
  * Fails when a tool can print or download a sheet but does not offer the "Made with" credit.
  *
@@ -9,9 +10,9 @@
  * Run by scripts/check-hub-coverage.mjs, or alone: node scripts/check-print-credit.mjs
  */
 import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 
-const root = new URL('../src/', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../src/', import.meta.url)); // not .pathname: that gives /C:/ on Windows
 const NO_CREDIT = {
   'components/common/CalcKit.tsx': 'calculator results printed as a plain record, not a sheet to hand out',
   'components/tools/hiring/JobDescriptionBuilder.tsx': 'a company posts this as its own job ad',
@@ -29,7 +30,7 @@ walk(join(root, 'components'));
 
 let failed = false;
 for (const file of files) {
-  const rel = file.slice(root.length);
+  const rel = file.slice(root.length).split(sep).join('/');
   const text = readFileSync(file, 'utf8');
   if (!USES.test(text) || rel in NO_CREDIT) continue;
   if (!text.includes('<PrintCreditToggle')) { console.log(`FAIL  ${rel}: prints or downloads a sheet but has no <PrintCreditToggle />. Add it next to the print button, or list the tool in NO_CREDIT in scripts/check-print-credit.mjs with a reason.`); failed = true; }

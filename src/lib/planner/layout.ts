@@ -15,9 +15,12 @@ const text = (c: Ctx, x: number, y: number, size: number, value: string, bold = 
   c.items.push({ t: 'text', x: r3(x), y: r3(y), size, text: value, c: color, bold, anchor });
 const ring = (c: Ctx, x: number, y: number, r: number) => c.items.push({ t: 'ring', x: r3(x), y: r3(y), r: r3(r), w: c.weight, c: c.color });
 
-function heading(c: Ctx, value: string): number {
+/** Size of the heading the person types (a name or project), printed bold in the accent colour beside the date title. */
+const TITLE_PT = 15;
+
+function heading(c: Ctx, value: string, withTitle = true): number {
   text(c, c.x, c.y + 8, 22, value, true);
-  if (c.s.title.trim()) text(c, c.x + c.w, c.y + 8, 10, c.s.title.trim(), false, 'end');
+  if (withTitle && c.s.title.trim()) text(c, c.x + c.w, c.y + 8, TITLE_PT, c.s.title.trim(), true, 'end', theme(c).accent);
   return 14;
 }
 
@@ -49,22 +52,23 @@ interface Box { x: number; y: number; w: number; h: number }
 type Look = 'classic' | 'modern' | 'minimal';
 
 /** The heading of a monthly page for a design. Returns the height it uses, from the top of the page. */
-function monthHeading(c: Ctx, look: Look, year: number, month: number): number {
+/** withTitle false: the design prints the typed title itself (mini months puts it under the month name). */
+function monthHeading(c: Ctx, look: Look, year: number, month: number, withTitle = true): number {
   const { s } = c;
   const name = monthName(year, month, s.locale);
   if (look === 'modern') {
     text(c, c.x, c.y + 12, 30, name, true, 'start', theme(c).accent);
     text(c, c.x + c.w, c.y + 12, 30, String(year), false, 'end', GREY);
-    if (s.title.trim()) text(c, c.x + c.w, c.y + 19, 9, s.title.trim(), false, 'end');
+    if (s.title.trim()) text(c, c.x + c.w, c.y + 19.5, 12, s.title.trim(), true, 'end', theme(c).accent);
     return 20;
   }
   if (look === 'minimal') {
     text(c, c.x, c.y + 13, 32, name, false, 'start', '#222222');
     text(c, c.x + name.length * 6.1 + 4, c.y + 13, 14, String(year), false, 'start', GREY);
-    if (s.title.trim()) text(c, c.x + c.w, c.y + 13, 9, s.title.trim(), false, 'end');
+    if (s.title.trim()) text(c, c.x + c.w, c.y + 13, TITLE_PT, s.title.trim(), true, 'end', theme(c).accent);
     return 22;
   }
-  return heading(c, `${name} ${year}`);
+  return heading(c, `${name} ${year}`, withTitle);
 }
 
 /** The weekday names and the day boxes of one month inside a box. */
@@ -136,12 +140,12 @@ function monthPage(c: Ctx, year: number, month: number): void {
   const design = designOf(s);
   const look: Look = design === 'modern' ? 'modern' : design === 'minimal' ? 'minimal' : 'classic';
   const bottom = c.y + c.h - (s.notes ? NOTES_H + 4 : 0);
-  let top = c.y + monthHeading(c, look, year, month);
+  let top = c.y + monthHeading(c, look, year, month, design !== 'mini');
   let box: Box = { x: c.x, y: top, w: c.w, h: bottom - top };
   if (design === 'mini') {
     const miniW = Math.min(40, (c.w - 75) / 2);
     top = c.y + 36;
-    if (s.title.trim()) text(c, c.x, c.y + 16, 10, s.title.trim());
+    if (s.title.trim()) text(c, c.x, c.y + 17, 13, s.title.trim(), true, 'start', theme(c).accent);
     if (miniW >= 26) {
       const [py, pm] = shiftMonth(year, month, -1);
       const [ny, nm] = shiftMonth(year, month, 1);
@@ -167,8 +171,80 @@ function monthPage(c: Ctx, year: number, month: number): void {
       box = { x: c.x, y: top + photoH + 6, w: c.w, h: avail - photoH - 6 };
     }
   }
-  monthGrid(c, year, month, box, look);
+  if (design === 'tracker') monthTracker(c, year, month, top, bottom);
+  else if (design === 'list') monthList(c, year, month, top, bottom);
+  else monthGrid(c, year, month, design === 'sidebar' ? monthSidebar(c, top, bottom) : box, look);
   if (s.notes) notesBlock(c, c.x, c.w, bottom + 4, c.y + c.h);
+}
+
+/** A side column of goals, to-dos and important dates beside the month grid. Returns the box left for the grid. */
+function monthSidebar(c: Ctx, top: number, bottom: number): Box {
+  const sideW = Math.max(48, c.w * 0.27);
+  const gap = 6;
+  const x = c.x;
+  section(c, x, top + 5, sideW, 'Goals');
+  let y = top + 7;
+  for (let i = 0; i < 3; i += 1) { y += 9; ring(c, x + 2, y - 2.5, 1.7); line(c, x + 6, y, x + sideW, y); }
+  y += 9;
+  section(c, x, y, sideW, 'To do');
+  const todoEnd = y + (bottom - y) * 0.55;
+  for (let ty = y + 9; ty <= todoEnd; ty += 8) { ring(c, x + 2, ty - 2.3, 1.6); line(c, x + 6, ty, x + sideW, ty, c.weight * 0.8); }
+  section(c, x, todoEnd + 8, sideW, 'Important dates');
+  ruled(c, x, x + sideW, todoEnd + 9, bottom, 8);
+  return { x: x + sideW + gap, y: top, w: c.w - sideW - gap, h: bottom - top };
+}
+
+/** Habits down the side and every day of the month across, with a box to tick for each day. */
+function monthTracker(c: Ctx, year: number, month: number, top: number, bottom: number): void {
+  const { s } = c;
+  const th = theme(c);
+  const days = daysInMonth(year, month);
+  const first = firstWeekday(year, month);
+  const nameW = Math.max(38, c.w * 0.2);
+  const cellW = (c.w - nameW) / days;
+  const headH = 11;
+  const rowH = 8;
+  const rows = Math.max(4, Math.min(24, Math.floor((bottom - top - headH) / rowH)));
+  const gridTop = top + headH;
+  const gridBottom = gridTop + rows * rowH;
+  for (let d = 0; d < days; d += 1) {
+    const weekday = (first + d) % 7;
+    const x = c.x + nameW + d * cellW;
+    if (weekday === 0 || weekday === 6) rect(c, x, top, cellW, gridBottom - top, th.tint);
+    text(c, x + cellW / 2, top + 4.2, 5.5, weekdayName(weekday, s.locale, 'narrow'), false, 'middle', GREY);
+    text(c, x + cellW / 2, top + 9, cellW >= 7 ? 7.5 : 6, String(d + 1), true, 'middle');
+  }
+  text(c, c.x + 1, top + 9, 9, 'Habit', true, 'start', th.fill ? th.accent : TEXT);
+  for (let r = 0; r <= rows; r += 1) line(c, c.x, gridTop + r * rowH, c.x + c.w, gridTop + r * rowH, r === 0 || r === rows ? c.weight * 1.4 : c.weight * 0.7);
+  line(c, c.x, top, c.x + c.w, top, c.weight * 1.4);
+  for (let d = 0; d <= days; d += 1) line(c, c.x + nameW + d * cellW, top, c.x + nameW + d * cellW, gridBottom, d === 0 || d === days ? c.weight * 1.4 : c.weight * 0.5);
+  line(c, c.x, top, c.x, gridBottom, c.weight * 1.4);
+}
+
+/** Every date of the month on its own ruled line, in two columns, for a diary, a log or a gratitude list. */
+function monthList(c: Ctx, year: number, month: number, top: number, bottom: number): void {
+  const { s } = c;
+  const th = theme(c);
+  const days = daysInMonth(year, month);
+  const first = firstWeekday(year, month);
+  const gap = 8;
+  const colW = (c.w - gap) / 2;
+  const perCol = Math.ceil(days / 2);
+  const rowH = (bottom - top) / perCol;
+  for (let d = 0; d < days; d += 1) {
+    const col = d < perCol ? 0 : 1;
+    const row = col === 0 ? d : d - perCol;
+    const x = c.x + col * (colW + gap);
+    const y = top + row * rowH;
+    const weekday = (first + d) % 7;
+    if (weekday === 0 || weekday === 6) rect(c, x, y, colW, rowH, th.tint);
+    text(c, x + 1.5, y + Math.min(rowH - 1.5, 5.5), 9, String(d + 1), true, 'start', th.fill ? th.accent : TEXT);
+    text(c, x + 8, y + Math.min(rowH - 1.5, 5.5), 7, weekdayName(weekday, s.locale, 'short'), false, 'start', GREY);
+    line(c, x, y + rowH, x + colW, y + rowH, c.weight * 0.8);
+    if (rowH >= 14) ruled(c, x + 18, x + colW, y + 1, y + rowH - 1, 7);
+  }
+  line(c, c.x, top, c.x + colW, top, c.weight * 1.4);
+  line(c, c.x + colW + gap, top, c.x + c.w, top, c.weight * 1.4);
 }
 
 type DayLabel = (i: number) => { name: string; number: string; weekend: boolean };
@@ -206,7 +282,7 @@ function weekModern(c: Ctx, top: number, bottom: number, label: DayLabel): void 
 }
 
 /** Eight boxes in two columns: the seven days and a notes (or to-do) box. */
-function weekBoxes(c: Ctx, top: number, label: DayLabel): void {
+function weekBoxes(c: Ctx, top: number, label: DayLabel, days: 'lines' | 'todo' = 'lines'): void {
   const th = theme(c);
   const gap = 5;
   const cellW = (c.w - gap) / 2;
@@ -223,9 +299,43 @@ function weekBoxes(c: Ctx, top: number, label: DayLabel): void {
     if (extra === 'lines') ruled(c, x + 1, x + cellW - 1, y + 7, y + cellH, 7.5);
     else for (let r = 0; (r + 1) * 8 + 7 <= cellH; r += 1) { ring(c, x + 3, y + 7 + (r + 1) * 8 - 2.3, 1.6); line(c, x + 7, y + 7 + (r + 1) * 8, x + cellW - 1, y + 7 + (r + 1) * 8, c.weight * 0.8); }
   };
-  for (let i = 0; i < 7; i += 1) box(i < 4 ? 0 : 1, i < 4 ? i : i - 4, label(i).name, label(i).number, label(i).weekend, 'lines');
-  if (c.s.notes) box(1, 3, 'Notes', '', false, 'lines');
+  for (let i = 0; i < 7; i += 1) box(i < 4 ? 0 : 1, i < 4 ? i : i - 4, label(i).name, label(i).number, label(i).weekend, days);
+  if (c.s.notes || days === 'todo') box(1, 3, 'Notes', '', false, 'lines');
   else box(1, 3, 'To do', '', false, 'todo');
+}
+
+/** Seven day rows on the left; priorities, a small habit grid (habits by day) and notes on the right. */
+function weekHabits(c: Ctx, top: number, label: DayLabel): void {
+  const th = theme(c);
+  const bottom = c.y + c.h;
+  const rightW = c.w * 0.36;
+  const gap = 6;
+  const leftW = c.w - rightW - gap;
+  const rowH = (bottom - top) / 7;
+  for (let i = 0; i < 7; i += 1) {
+    const y = top + i * rowH;
+    if (label(i).weekend) rect(c, c.x, y, leftW, rowH, th.tint);
+    line(c, c.x, y, c.x + leftW, y, i === 0 ? c.weight * 1.6 : c.weight);
+    text(c, c.x + 1.5, y + 6, 10, label(i).name, true, 'start', th.fill ? th.accent : TEXT);
+    text(c, c.x + 1.5, y + 12, 9, label(i).number);
+    ruled(c, c.x + 28, c.x + leftW, y + 1, y + rowH, 8);
+  }
+  line(c, c.x, bottom, c.x + leftW, bottom, c.weight * 1.6);
+  const rx = c.x + leftW + gap;
+  section(c, rx, top + 5, rightW, 'Priorities');
+  let y = top + 7;
+  for (let i = 0; i < 3; i += 1) { y += 9; ring(c, rx + 2, y - 2.5, 1.7); line(c, rx + 6, y, rx + rightW, y); }
+  y += 10;
+  section(c, rx, y, rightW, 'Habits');
+  const nameW = rightW * 0.4;
+  const dayW = (rightW - nameW) / 7;
+  for (let i = 0; i < 7; i += 1) text(c, rx + nameW + i * dayW + dayW / 2, y + 6, 6.5, label(i).name.slice(0, 1), true, 'middle', GREY);
+  const gridTop = y + 8;
+  const habitRows = 6;
+  for (let r = 0; r <= habitRows; r += 1) line(c, rx, gridTop + r * 7, rx + rightW, gridTop + r * 7, r === 0 || r === habitRows ? c.weight * 1.2 : c.weight * 0.6);
+  for (let i = 0; i <= 7; i += 1) line(c, rx + nameW + i * dayW, gridTop, rx + nameW + i * dayW, gridTop + habitRows * 7, c.weight * 0.6);
+  const afterHabits = gridTop + habitRows * 7 + 6;
+  if (c.s.notes && bottom - afterHabits > 20) notesBlock(c, rx, rightW, afterHabits, bottom);
 }
 
 /** Weekly goals, to-dos and notes in a column beside seven day rows. */
@@ -261,7 +371,7 @@ function weekPage(c: Ctx, first: Date): void {
   const last = addDays(first, 6);
   const top = c.y + heading(c, `${shortDate(first, s.locale)} – ${shortDate(last, s.locale)} ${last.getUTCFullYear()}`);
   const design = designOf(s);
-  const ownNotes = design === 'boxes' || design === 'focus';
+  const ownNotes = design === 'boxes' || design === 'focus' || design === 'habits' || design === 'todo';
   const bottom = c.y + c.h - (s.notes && !ownNotes ? NOTES_H + 4 : 0);
   const areaH = bottom - top;
   if (s.notes && !ownNotes) notesBlock(c, c.x, c.w, bottom + 4, c.y + c.h);
@@ -270,6 +380,8 @@ function weekPage(c: Ctx, first: Date): void {
     return { name: weekdayName(day.getUTCDay(), s.locale, 'long'), number: String(day.getUTCDate()), weekend: day.getUTCDay() === 0 || day.getUTCDay() === 6 };
   };
   if (design === 'boxes') return weekBoxes(c, top, labelFor);
+  if (design === 'todo') return weekBoxes(c, top, labelFor, 'todo');
+  if (design === 'habits') return weekHabits(c, top, labelFor);
   if (design === 'focus') return weekFocus(c, top, labelFor);
   if (design === 'modern') return weekModern(c, top, bottom, labelFor);
   if (s.landscape && designOf(s) === 'hours') {
@@ -327,7 +439,7 @@ function weekPage(c: Ctx, first: Date): void {
 /** The date at the top of a daily page. Returns the y where the content can start. */
 function dayHeading(c: Ctx, date: Date): number {
   text(c, c.x, c.y + 8, 17, longDate(date, c.s.locale), true);
-  if (c.s.title.trim()) text(c, c.x + c.w, c.y + 8, 10, c.s.title.trim(), false, 'end');
+  if (c.s.title.trim()) text(c, c.x + c.w, c.y + 8, TITLE_PT, c.s.title.trim(), true, 'end', theme(c).accent);
   return c.y + 14;
 }
 
@@ -380,7 +492,7 @@ function dayPage(c: Ctx, date: Date): void {
   if (design === 'agenda') return dayAgenda(c, date);
   if (design === 'checklist') return dayChecklist(c, date);
   text(c, c.x, c.y + 8, 17, longDate(date, s.locale), true);
-  if (s.title.trim()) text(c, c.x + c.w, c.y + 8, 10, s.title.trim(), false, 'end');
+  if (s.title.trim()) text(c, c.x + c.w, c.y + 8, TITLE_PT, s.title.trim(), true, 'end', theme(c).accent);
   const top = c.y + 14;
   const bottom = c.y + c.h;
   const leftW = c.w * 0.58;

@@ -3,7 +3,7 @@
     "printable-planner-maker": [
       [
         "Choose the planner",
-        "Pick Monthly calendar, Weekly planner, Daily planner or Year at a glance. Each opens with sensible settings."
+        "Pick Monthly calendar, Weekly planner, Daily planner or Year at a glance, then a design: for example a week with habits, daily to-do lists, a month with goals or a habit tracker."
       ],
       [
         "Set the dates and language",
@@ -15,7 +15,7 @@
       ],
       [
         "Download or print",
-        "Flip through the pages in the preview, then download one PDF with all of them, or print the page shown."
+        "Flip through the pages in the preview, or tap Full screen to see a page on its own. Then download one PDF with all of them, or print the page shown."
       ]
     ],
     "printable-meal-planner": [
@@ -47,11 +47,11 @@
       ],
       [
         "Adjust the page",
-        "Choose A4, A5, US Letter or Legal in landscape or portrait, the margins, an ink tone and the line weight. Turn the notes lines on or off."
+        "Pick a design, such as the classic grid, the month with goals, a habit tracker or the month as a list. Then choose A4, A5, US Letter or Legal in landscape or portrait, the margins, colour and line thickness, and turn the notes lines on or off."
       ],
       [
         "Download and print",
-        "Flip through the months in the preview, download the PDF and print it at Actual size."
+        "Flip through the months in the preview, or tap Full screen to check a page at full size. Then download the PDF and print it at Actual size."
       ]
     ],
     "daily-planner-printable": [
@@ -141,6 +141,18 @@
           "Monthly calendars for any month and year, weekly planners, daily planners with an hourly schedule, priorities and a to-do list, and a year-at-a-glance page with all twelve months."
         ],
         [
+          "Can I print a weekly planner with a habit tracker?",
+          "Yes. Choose Weekly planner and then the Week with habits design. The page has the seven days, three priorities, a grid of six habits by seven days and space for notes."
+        ],
+        [
+          "Is there a weekly to-do list template?",
+          "Yes. The Daily to-do lists design gives each day of the week its own box of tick circles, with a Notes box at the end. Print as many weeks as you need in one PDF."
+        ],
+        [
+          "Can I see the page bigger before I print?",
+          "Yes. Tap Full screen beside Live preview. The page opens on its own, as large as your screen allows, with buttons for the previous and next page. Press Esc or Close to go back to the options."
+        ],
+        [
           "Can I print a calendar for any year?",
           "Yes, any year from 1900 to 2200. The days of the week are worked out for you, including leap years. For a 12-month calendar, start in January and choose a count of 12 months."
         ],
@@ -227,6 +239,18 @@
         [
           "How do I make a 12-month calendar?",
           "Set the starting month to January, choose a count of 12 months and download the PDF. You get twelve pages, one per month, in one file."
+        ],
+        [
+          "Can I make a printable habit tracker?",
+          "Yes. Choose the Habit tracker design. It lists the days of the month across the page and leaves rows for your habits, so you can tick each day. The weekends are shaded and the month and year are printed for you."
+        ],
+        [
+          "Is there a monthly calendar with space for goals and a to-do list?",
+          "Yes. The Month with goals design keeps the full calendar and adds a side column with three goals, a to-do list and lines for important dates."
+        ],
+        [
+          "Can I see the page bigger before I print?",
+          "Yes. Tap Full screen beside Live preview. The page opens on its own, as large as your screen allows, with buttons for the previous and next page. Press Esc or Close to go back to the options."
         ],
         [
           "Does the calendar include holidays?",
@@ -401,6 +425,14 @@
           ]
         },
         {
+          "heading": "Weekly pages to print and fill in by hand",
+          "paragraphs": [
+            "Lines for each day, Hourly grid, Modern band, Day boxes and Weekly focus cover the usual weekly planner. Week with habits keeps the seven days on the left and adds three priorities, a habit grid of six habits by seven days, and notes on the right, so one page covers the plan and the routine.",
+            "Daily to-do lists gives every day its own box of tick circles and a Notes box in the eighth space. It suits a chore chart, a study plan or a work week where you list jobs rather than times.",
+            "The monthly calendar has its own designs too: Month with goals, a Habit tracker with every date across the page, and Month as a list with one line per date for a diary or log."
+          ]
+        },
+        {
           "heading": "A calendar for the whole year",
           "paragraphs": [
             "To make a full year of monthly calendars, choose January as the starting month and 12 as the count. The PDF has twelve pages in order, so you can print them double-sided or pin them up one after another. For a school year, start in the month your term begins and choose up to 24 months.",
@@ -483,6 +515,14 @@
           "paragraphs": [
             "In many countries the week starts on Monday, in others on Sunday, and in some places on Saturday. The calendar lets you choose, and the weekday names across the top change at once. The names can be shown in English, Spanish, French, German, Portuguese, Italian or Dutch.",
             "A short heading line prints your name, class or team at the top of each page, which is handy when you print calendars for several people."
+          ]
+        },
+        {
+          "heading": "Eight month designs to print and write on",
+          "paragraphs": [
+            "Classic grid, Modern band, Minimal, Photo space and With mini months are calendars with a box for every day. Month with goals puts a column beside the calendar with three goals, a to-do list with tick circles and lines for important dates, which suits a fridge or a desk.",
+            "Habit tracker lists your habits down the left side and every date of the month across the top, with weekends shaded, so you tick one small square per habit per day. Write up to about twenty habits, such as water, reading or a walk. Turn the notes lines off to get more rows.",
+            "Month as a list puts every date on its own ruled line in two columns, with the day name beside it. Use it as a one-line diary, a gratitude list, a symptom or mood log, or a record of who did the school run."
           ]
         },
         {

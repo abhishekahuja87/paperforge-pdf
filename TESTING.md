@@ -1520,3 +1520,25 @@ Checked in a browser harness: Image resizer outputs for 10, 20, 50, 100 and 300 
 - [ ] EMI, FD, percentage, discount, running pace, cricket run rate, lorem ipsum and tambola ticket maker: change a number, refresh, and it is still there; the orange Clear saved button (tap twice) goes back to the examples. There is exactly one Clear saved button per tool.
 - [ ] SIP, PPF, GST, CAGR, EPF, lumpsum, RD, simple and compound interest, inflation, margin and colour converter: change a number, refresh, and it is still there; Clear saved (tap twice) restores the examples. One Clear saved button per tool.
 - [ ] "More options" / "Adjust everything" sections (paper maker, record sheets, care sheets, meal planner, workbooks, video and caption makers, bulk letter/certificate makers): the orange link opens and closes the settings, values typed inside are kept when closed, and nothing is cut off on a phone. Long labels are left-aligned, and the open state reads "Hide settings".
+
+## Planner maker layout (2026-11-30)
+Checked at 1366 x 768, 768 x 1024 and 375 x 812: the preview label stays below the header while scrolling (panel top 72 px, bottom 493 px of 768), Download and Print on one row, sections 1 and 2 open on desktop and all closed on tablet and phone with summaries, sections open and close, no sideways scroll.
+- [ ] On your laptop, scroll the options: "Live preview · 297 × 210 mm" stays visible.
+- [ ] On a phone: Share appears beside Download and Print and the row does not wrap.
+- [ ] Download the PDF and print one page: unchanged from before.
+
+- Planner follow-up (2026-11-30): at 320 px with page text at 130% there is no sideways scroll in any kind (it was 21 px); picking a kind on a phone scrolls to the live preview (panel top 65 px, header 57 px), on a desktop the page stays where it was; the two notes sit under the tool, not behind the sticky preview.
+- [ ] On your phone with a large text size: no sideways scroll on the Monthly, Weekly, Daily and Year pages.
+
+- Planner width and new designs (2026-11-30): at 1366 x 768 the options column is 688 px with sections in two columns and the preview 416 px; How to use, the questions, the article and Related tools are 1120 px wide like the tool, questions in two columns; at 375 px the layout is unchanged (preview first, only step 1 open, no sideways scroll). Month with goals, Habit tracker, Month as a list, Week with habits and Daily to-do lists checked in the preview in portrait. The mini-months design printed the typed title twice (once over the mini calendars); now once.
+- [ ] On your laptop: the options fit beside the preview with little scrolling; the "Live preview" pill is easy to spot.
+- [ ] Print or download Habit tracker and Month with goals in portrait and landscape; the day squares are big enough to tick with a pen.
+- [ ] Week with habits and Daily to-do lists: print a week and check the boxes and lines are easy to write in.
+- [ ] Other wide tools (for example the paper maker): How to use and the questions line up with the tool and read well in two columns.
+
+- Planner full screen and compact options (2026-11-30): at 1366 x 768 the options end at 1168 px instead of 1250 (Colour, font and lines 342 px instead of 571); Full screen opens a dialog with the page 492 x 696 px, focus on Close, page scroll locked; Esc closes it and unlocks scrolling. At 375 px the page is 351 px wide in the dialog and there is no sideways scroll.
+- [ ] Planner on a laptop and a phone: tap Full screen, flip pages with the arrows (and the arrow keys on a laptop), press Esc or Close; you are back where you were.
+- Planner equal sections and Good to know (2026-11-30): at 1366 x 768 Dates and Colour, font and lines are both 342 px; closing Colour makes it 59 px and Dates goes back to 301 px. The Good to know box is 1120 px wide with four notes in two columns; at 375 px it is 343 px wide with no sideways scroll.
+- [ ] On your laptop: sections 2 and 3 end at the same line on Monthly, Weekly, Daily and Year.
+- [ ] Under the tool there is one Good to know box (saving, printing, holidays, languages) and no other loose notes.
+- [ ] Paper maker, Meal planner, Care sheets and Record sheets: Font is now a drop-down and the colour swatches are a little smaller; picking each still changes the preview and the PDF.
