@@ -19,6 +19,20 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-30',
+    path: '/printable-meal-planner',
+    tool: 'Menu Planners (weekly, daily, monthly, party)',
+    title: 'Your typing now stays after a refresh',
+    summary: 'What you type and choose (dishes, headings, courses, paper, colours) is kept in this browser, so refreshing the page no longer wipes it. Nothing is sent anywhere. Reset clears it. Dates start from today each visit.',
+  },
+  {
+    date: '2026-11-30',
+    path: '/printable-planner-maker',
+    tool: 'Printable Planner Maker',
+    title: 'Your typing now stays after a refresh',
+    summary: 'Headings, paper, colours and layout are kept in this browser, so refreshing the page no longer wipes them. Nothing is sent anywhere. Reset clears them. Dates start from today each visit.',
+  },
+  {
+    date: '2026-11-30',
     path: '/party-menu-planner-printable',
     tool: 'Party Menu Planner',
     title: 'New: Party menu planner, courses, dishes and guests on one sheet',
