@@ -8,6 +8,7 @@ import type { FontId } from '../../../lib/paper/geometry';
 import { PAGE_SIZES, WEIGHTS, type PageSizeId, type ToneId, type Weight } from '../../../lib/paper/types';
 import type { ThemeId } from '../../../lib/records/theme';
 import type { Logo } from '../../../lib/paper/image';
+import { canSave, clearSavedValues, loadSavedValues, saveValues } from '../../../lib/records/savedValues';
 import { clearProfile, loadProfile, saveProfile } from '../../../lib/records/profile';
 import { LogoPicker } from '../paper/LogoPicker';
 import { StylePicker } from '../paper/StylePicker';
@@ -41,7 +42,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
   const make = () => {
     const carry = (location.state as { carry?: Carry } | null)?.carry;
     const saved: ReturnType<typeof remembered> = carry ? {} : remembered(family.key);
-    return { remembered: Boolean(!carry && loadProfile()), values: { ...startValues(family), ...carry?.valuesById }, common: { page: 'a4' as PageSizeId, margin: 10, tone: 'charcoal' as ToneId, weight: 'normal' as Weight, heading: '', theme: 'classic' as ThemeId, font: 'sans' as FontId, logo: (saved.logo ?? null) as Logo | null, ...saved.look, ...carry?.common } };
+    return { remembered: Boolean(!carry && loadProfile()), values: { ...startValues(family), ...(carry ? {} : Object.fromEntries(family.sheets.flatMap((sheet) => { const kept = loadSavedValues(sheet); return kept ? [[sheet.id, kept]] : []; }))), ...carry?.valuesById }, common: { page: 'a4' as PageSizeId, margin: 10, tone: 'charcoal' as ToneId, weight: 'normal' as Weight, heading: '', theme: 'classic' as ThemeId, font: 'sans' as FontId, logo: (saved.logo ?? null) as Logo | null, ...saved.look, ...carry?.common } };
   };
   const initial = useMemo(make, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [activeId, setActiveId] = useState(initialId);
@@ -64,7 +65,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
   const common: Common = { ...paper, landscape };
   const pages = useMemo(() => def.build(values, common), [def, values, paper, landscape]); // eslint-disable-line react-hooks/exhaustive-deps
   const current = pages[Math.min(index, pages.length - 1)]!;
-  const setValue = (key: string, value: string | number | boolean) => { setValuesById((all) => ({ ...all, [def.id]: { ...all[def.id], [key]: value } })); setIndex(0); };
+  const setValue = (key: string, value: string | number | boolean) => { setValuesById((all) => { const next = { ...all[def.id]!, [key]: value }; saveValues(def, next); return { ...all, [def.id]: next }; }); setIndex(0); };
   const setPaperValue = (patch: Partial<typeof paper>) => { setPaper((p) => ({ ...p, ...patch })); setIndex(0); };
 
   /** Builds the PDF and its file name; Save and Share both use it, so they always give the same file. */
@@ -196,14 +197,14 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
               <button type="button" onClick={() => void download()} disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Building...' : `Download PDF${pages.length > 1 ? ` (${pages.length} pages)` : ''}`}</button>
               <ShareFileButton className={shareFileLargeClass} getFile={async () => { const { blob, name } = await makePdf(); return toFile(blob, name); }} />
               <button type="button" onClick={() => printAs(def.id.replace(/-printable$/, ''))} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"><Printer className="h-4 w-4" aria-hidden="true" />Print this page</button><PrintCreditToggle />
-              <button type="button" onClick={() => { const fresh = make(); setValuesById(startValues(family)); setPaper({ ...fresh.common, heading: '' }); setLandscapeFor({}); setIndex(0); setMessage(''); }} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><RotateCcw className="h-4 w-4" aria-hidden="true" />Reset</button>
+              <button type="button" onClick={() => { const fresh = make(); clearSavedValues(family); setValuesById(startValues(family)); setPaper({ ...fresh.common, heading: '' }); setLandscapeFor({}); setIndex(0); setMessage(''); }} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><RotateCcw className="h-4 w-4" aria-hidden="true" />Reset</button>
             </div>
             {message && <p role="status" className="text-xs text-slate-700">{message}</p>}
             <p className="text-[11px] text-slate-500">Print uses the page shown, at 100% scale. To print several pages, download the PDF and print it with "Actual size".</p>
           </div>
         </div>
       </div>
-      <div className="print:hidden"><Note>What you type is printed on the sheet; the name, logo and look are saved on this device only if you tick Remember. {family.note ?? "These sheets help you keep records; check your own rules and your vet's or accountant's advice where it matters."}</Note></div>
+      <div className="print:hidden"><Note>What you type is printed on the sheet;{canSave(def.id) ? ' it is also kept in this browser only, so a refresh does not lose it (Reset removes it);' : ''} the name, logo and look are saved on this device only if you tick Remember. {family.note ?? "These sheets help you keep records; check your own rules and your vet's or accountant's advice where it matters."}</Note></div>
     </section>
   );
 };
