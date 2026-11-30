@@ -20,6 +20,13 @@ export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-30',
     path: '/printable-meal-planner',
+    tool: 'Printable sheets (menu, planner, paper, record and health sheets)',
+    title: 'The Made with line is now in the downloaded PDF too',
+    summary: 'The small grey Made with line at the bottom left now appears in the downloaded and shared PDF as well as when you print from the page. It follows the same tick box: untick it for a clean sheet.',
+  },
+  {
+    date: '2026-11-30',
+    path: '/printable-meal-planner',
     tool: 'Menu Planners and Planner Maker',
     title: 'A Clear saved button with an orange outline',
     summary: 'Because your typing is now kept in this browser, there is a Clear saved button (orange outline) next to Print. Tap it twice to remove what was saved and start again.',

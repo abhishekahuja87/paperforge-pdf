@@ -480,3 +480,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L137 | Party menu planner: /party-menu-planner-printable, courses chips, date/guests, dishes by course, who-is-bringing-it column, print and PDF | | |
 | L138 | Menu planners and Planner Maker: type, refresh keeps it, Reset clears it, dates start today, works with storage blocked | | |
 | L139 | Clear saved button: orange outline, two taps, clears saved text | | |
+| L140 | Downloaded PDF has the Made with line when ticked, none when unticked (planners, menus, paper, record and health sheets) | | |
