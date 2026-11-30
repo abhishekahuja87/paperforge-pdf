@@ -43,7 +43,7 @@ Tools that come in families (Word templates, PowerPoint makers, Excel makers, pr
 
 `node scripts/check-page-text.mjs` (via `pnpm run check:text`) also compares every pair of tool pages. Two pages that share 75% or more of their wording fail the check, because Google then indexes one and leaves the other as "Crawled - currently not indexed". Pairs from 60% up are listed as a warning. Fix a failure by adding something only that page can say (a worked example, its own numbers, its own table), or merge the pages.
 
-**Keeping what people type.** Printables and display tools keep their typed text and choices in this browser with `useSavedSettings` (`src/lib/persist/useSavedSettings.ts`), so a refresh does not wipe them. Reset clears them, and a note near the preview says so. Never use it for passwords, files, photos, ID, bank or health details, or invoices and receipts with customer names.
+**Keeping what people type.** Printables and display tools keep their typed text and choices in this browser with `useSavedSettings` (`src/lib/persist/useSavedSettings.ts`), so a refresh does not wipe them. Put the shared `ClearSavedButton` (orange outline, two taps) at the end of the action row so people can clear what was saved, and add a note near the preview that says so. Never use it for passwords, files, photos, ID, bank or health details, or invoices and receipts with customer names.
 
 ## When you add or change a tool: keep search and topic pages in step
 
