@@ -15,7 +15,8 @@ import { BODY_FONTS, DESIGNS, HEAD_FONTS, PALETTES, SIZES, designOf, palOf, type
 import { renderInvite, type InviteContent } from '../../../lib/invites/render';
 import { isoFrom, longDate } from '../../../lib/docs/kit';
 import T from '../../../locales/packs/invites.text.en.json';
-import { ConfirmButton } from '../shared/ConfirmButton';
+import { ClearSavedButton } from '../../common/ClearSavedButton';
+import { useSavedSettings } from '../../../lib/persist/useSavedSettings';
 import { useRegion } from '../workbooks/shared';
 import { InviteThumb } from './InviteThumb';
 import '../shops/posterFonts.css';
@@ -46,7 +47,8 @@ const Field: React.FC<{ label: string; value: string; onChange: (v: string) => v
 
 /** Invitation card maker: choose an occasion and a design, type your words, add a photo, and download a picture or PDF. */
 export const InvitationCardMaker: React.FC = () => {
-  const [s, setS] = useState<State>(() => fromOccasion('wedding'));
+  // Words and choices are kept in this browser (not the photo). The date always starts 30 days from today.
+  const [s, setS, clearSaved] = useSavedSettings<State>('mdu_saved_invite_v1', () => fromOccasion('wedding'), ['date']);
   const [photo, setPhoto] = useState<LoadedImage | null>(null);
   const [fonts, setFonts] = useState('loading');
   const [message, setMessage] = useState('');
@@ -118,7 +120,7 @@ export const InvitationCardMaker: React.FC = () => {
     setBusy('');
   };
 
-  const startAgain = () => { setS(fromOccasion('wedding')); setPhoto(null); setMessage(''); setNotice(true); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const startAgain = () => { clearSaved(); setPhoto(null); setMessage(''); setNotice(true); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const chooseOccasion = (id: string) => { setS((x) => fromOccasion(id, { size: x.size, scale: x.scale })); setNotice(false); };
 
   return (
@@ -239,7 +241,8 @@ export const InvitationCardMaker: React.FC = () => {
           <button type="button" disabled={busy !== ''} onClick={() => void make('pdf')} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-orange-700 bg-white px-4 py-3 text-sm font-bold text-orange-800 hover:bg-orange-50 disabled:opacity-60"><Download className="h-4 w-4" aria-hidden="true" />{busy === 'pdf' ? c.working : c.downloadPdf}</button>
         </div>
         <div><ShareFileButton className={shareFileLargeClass} getFile={async () => { const { blob, name } = await build('png'); return toFile(blob, name); }} /></div>
-        <div><ConfirmButton label={c.startAgain} confirmLabel={c.startAgainConfirm} onConfirm={startAgain} disabled={busy !== ''} /></div>
+        <div><ClearSavedButton label={c.startAgain} onClear={startAgain} /></div>
+        <p className="text-[11px] text-slate-500">What you type and choose is saved in this browser only, so a refresh keeps it (the photo is not saved). {c.startAgain} removes it.</p>
         {notice && <p role="status" className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700">{c.startedAgain}</p>}
         <p className="text-[11px] text-slate-500">{c.printNote}</p>
         <ul className="list-disc space-y-1 pl-5 text-[11px] text-slate-500">{c.notes.map((n) => <li key={n}>{n}</li>)}</ul>

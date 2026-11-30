@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { ColorField } from '../../common/ColorPicker';
 import { Printer } from 'lucide-react';
 import { CalcFooter, Note, SelectField, calcCard } from '../../common/CalcKit';
@@ -9,6 +9,8 @@ import { encodeQr } from '../../../lib/qr/encoder';
 import { defaultStyle, qrSvg } from '../../../lib/qr/render';
 import { MAX_COPIES, MAX_TAGS, TAG_SIZES, expandTags, parseTagLines, withPrefix, type TagItem, type TagSize } from '../../../lib/shops/priceTags';
 import { PrintCreditToggle } from '../../common/PrintCredit';
+import { ClearSavedButton } from '../../common/ClearSavedButton';
+import { useSavedSettings } from '../../../lib/persist/useSavedSettings';
 import { printAs } from '../../../lib/pdf/printName';
 
 const SAMPLE = 'Basmati rice 5 kg | 649 | 749 | 8901234500011\nGreen tea 100 bags | 199 | | 8901234500028\nSteel water bottle | 349 | 499 | SKU-1042';
@@ -30,15 +32,21 @@ function codeMarkup(item: TagItem, kind: string, color: string): string {
   return canEncode128(item.code) ? code128Svg(item.code, 40, 10, color) : '';
 }
 
+interface SavedTags { text: string; sizeId: TagSize['id']; copies: string; prefix: string; shop: string; accent: string; codeKind: string; showSave: boolean }
+
 export const PriceTagMaker: React.FC = () => {
-  const [text, setText] = useState('');
-  const [sizeId, setSizeId] = useState<TagSize['id']>('medium');
-  const [copies, setCopies] = useState('1');
-  const [prefix, setPrefix] = useState('Rs ');
-  const [shop, setShop] = useState('');
-  const [accent, setAccent] = useState('#c2410c');
-  const [codeKind, setCodeKind] = useState('barcode');
-  const [showSave, setShowSave] = useState(true);
+  // Kept in this browser, so a refresh does not lose a typed price list.
+  const [saved, setSaved, clearSaved] = useSavedSettings<SavedTags>('mdu_saved_pricetags_v1', () => ({ text: '', sizeId: 'medium', copies: '1', prefix: 'Rs ', shop: '', accent: '#c2410c', codeKind: 'barcode', showSave: true }));
+  const { text, sizeId, copies, prefix, shop, accent, codeKind, showSave } = saved;
+  const patch = (change: Partial<SavedTags>) => setSaved((current) => ({ ...current, ...change }));
+  const setText = (value: string) => patch({ text: value });
+  const setSizeId = (value: TagSize['id']) => patch({ sizeId: value });
+  const setCopies = (value: string) => patch({ copies: value });
+  const setPrefix = (value: string) => patch({ prefix: value });
+  const setShop = (value: string) => patch({ shop: value });
+  const setAccent = (value: string) => patch({ accent: value });
+  const setCodeKind = (value: string) => patch({ codeKind: value });
+  const setShowSave = (value: boolean) => patch({ showSave: value });
 
   const size = TAG_SIZES.find((item) => item.id === sizeId) ?? TAG_SIZES[1];
   const items = useMemo(() => parseTagLines(text), [text]);
@@ -73,7 +81,9 @@ export const PriceTagMaker: React.FC = () => {
         {items.length > 0 && tags.length >= MAX_TAGS && <p role="status" className="mt-2 text-xs text-amber-800">Limited to {MAX_TAGS} tags in one go. Print this set, then make the next one.</p>}
         <div className="mt-4 flex flex-wrap gap-2">
           <button type="button" disabled={tags.length === 0} onClick={() => printAs('price-tags', { base: shop, details: `${tags.length}-tags` })} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-800 disabled:cursor-not-allowed disabled:opacity-50"><Printer className="h-4 w-4" aria-hidden="true" />Print or save as PDF ({tags.length} {tags.length === 1 ? 'tag' : 'tags'}, {sheets.length} {sheets.length === 1 ? 'sheet' : 'sheets'})</button><PrintCreditToggle />
+          <ClearSavedButton onClear={clearSaved} />
         </div>
+        <p className="mt-2 text-[11px] text-slate-500">What you type and choose is saved in this browser only, so a refresh keeps it. Clear saved removes it.</p>
         <p className="mt-2 text-[11px] text-slate-500">In the print window choose A4, scale 100% (not "Fit to page") and turn off "Headers and footers". Cut along the light borders.</p>
         <h3 className="mt-5 text-sm font-semibold text-slate-900">Preview{sheets.length > PREVIEW_SHEETS ? ` (first ${PREVIEW_SHEETS} of ${sheets.length} sheets)` : ''}</h3>
       </div>

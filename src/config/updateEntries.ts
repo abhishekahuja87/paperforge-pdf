@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-30',
+    path: '/invitation-card-maker',
+    tool: 'Invitation card maker and price tag maker',
+    title: 'Your typed text now stays after a refresh',
+    summary: 'The invitation card maker and the price tag maker keep what you typed and chose in this browser only, so a refresh does not wipe it. Use the orange Start again or Clear saved button to remove it. Photos are never saved.',
+  },
+  {
+    date: '2026-11-30',
     path: '/printable-planner-maker',
     tool: 'Printable calendar and planner maker',
     title: 'Three new fonts: rounded modern, elegant serif and handwriting',
