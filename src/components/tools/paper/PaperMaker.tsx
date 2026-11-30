@@ -134,7 +134,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
             </div>
           </div>
 
-          <div className={card}><AdvancedOptions showLabel="Adjust everything (spacing, size, margins, ink, header, extras)" hideLabel="Adjust everything (spacing, size, margins, ink, header, extras)">
+          <div className={card}><AdvancedOptions showLabel="Adjust everything (spacing, size, margins, ink, header, extras)" hideLabel="Hide settings">
             <div className="mt-4 space-y-5">
             <div>
               <h2 className={heading}>{STYLES.find((item) => item.id === settings.style)?.label} settings</h2>

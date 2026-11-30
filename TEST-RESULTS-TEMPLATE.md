@@ -495,3 +495,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L152 | Calculators and small tools keep typed numbers after refresh; one Clear saved button each | | |
 | L153 | More calculators keep typed numbers; one Clear saved each | | |
 | L154 | More options / Adjust everything sections use the shared AdvancedOptions link | | |
+| L155 | Settings link: long labels left-aligned, 'Hide settings' when open; no sideways scroll at phone width | | |

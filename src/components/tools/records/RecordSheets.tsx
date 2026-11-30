@@ -160,7 +160,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
             {def.fields.map(renderField)}
           </div>
 
-          <div className={card}><AdvancedOptions showLabel="Adjust everything (paper, ink)" hideLabel="Adjust everything (paper, ink)">
+          <div className={card}><AdvancedOptions showLabel="Adjust everything (paper, ink)" hideLabel="Hide settings">
             <div className="mt-4 space-y-5">
               <div className="space-y-3">
                 <h2 className={heading}>Paper</h2>

@@ -121,7 +121,7 @@ const WriteDocument: React.FC = () => {
             <input type="text" maxLength={80} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Offer letter" className={fieldClass} />
           </label>
         </div>
-        <div className={card}><AdvancedOptions showLabel="Look and page (theme, colour, paper)" hideLabel="Look and page (theme, colour, paper)">
+        <div className={card}><AdvancedOptions showLabel="Look and page (theme, colour, paper)" hideLabel="Hide settings">
           <div className="mt-4 space-y-4">
             <div>
               <p className="text-xs font-semibold text-slate-700">Theme</p>
