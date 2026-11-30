@@ -1,6 +1,6 @@
 import { THEMES, type ThemeId } from '../records/theme';
 import type { FontId } from './geometry';
-import { DEFAULT_SETTINGS, canTwoUp, type HexOrientation, type HoleGuide, type StampCorner, type StoryRatio, STORY_RATIOS, PAGE_SIZES, STYLES, TONES, WEIGHTS, HEADER_LABELS, type CornellBody, type DotSize, type HeaderField, type IsoAxis, type IsoMode, type MusicMode, type PageSizeId, type PaperSettings, type PaperStyle, type ToneId, type Weight } from './types';
+import { DEFAULT_SETTINGS, canTwoUp, type HexOrientation, type HoleGuide, type MarginColor, type StampCorner, type StoryRatio, STORY_RATIOS, PAGE_SIZES, STYLES, TONES, WEIGHTS, HEADER_LABELS, type CornellBody, type DotSize, type HeaderField, type IsoAxis, type IsoMode, type MusicMode, type PageSizeId, type PaperSettings, type PaperStyle, type ToneId, type Weight } from './types';
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const num = (value: unknown, min: number, max: number, fallback: number) => (typeof value === 'number' && Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback);
@@ -47,7 +47,7 @@ export function coerceSettings(input: unknown): PaperSettings {
     startPage: Math.round(num(input.startPage, 1, 9999, d.startPage)),
     dot: { spacing: num(dot.spacing, 2, 15, d.dot.spacing), size: pick<DotSize>(dot.size, ['fine', 'medium', 'bold'], d.dot.size) },
     graph: { size: num(graph.size, 1.5, 25, d.graph.size), major: graph.major === 0 || graph.major === 5 || graph.major === 10 ? graph.major : d.graph.major, axes: bool(graph.axes, d.graph.axes) },
-    lined: { spacing: num(lined.spacing, 4, 15, d.lined.spacing), marginLine: bool(lined.marginLine, d.lined.marginLine), midline: bool(lined.midline, d.lined.midline) },
+    lined: { spacing: num(lined.spacing, 4, 15, d.lined.spacing), marginLine: bool(lined.marginLine, d.lined.marginLine), midline: bool(lined.midline, d.lined.midline), marginColor: pick<MarginColor>(lined.marginColor, ['red', 'vivid', 'blue', 'gray'], d.lined.marginColor) },
     cornell: { cuePercent: num(cornell.cuePercent, 15, 40, d.cornell.cuePercent), summaryMm: num(cornell.summaryMm, 20, 90, d.cornell.summaryMm), body: pick<CornellBody>(cornell.body, ['lined', 'dot', 'plain'], d.cornell.body) },
     isometric: { pitch: num(iso.pitch, 3, 20, d.isometric.pitch), mode: pick<IsoMode>(iso.mode, ['dots', 'lines'], d.isometric.mode), axis: pick<IsoAxis>(iso.axis, ['vertical', 'horizontal'], d.isometric.axis) },
     music: { mode: pick<MusicMode>(music.mode, ['staff', 'tab'], d.music.mode), space: num(music.space, 1.2, 3, d.music.space), gap: num(music.gap, 6, 30, d.music.gap), clefSpace: bool(music.clefSpace, d.music.clefSpace) },
@@ -79,7 +79,7 @@ export const PRESETS: PaperPreset[] = [
   { id: 'bujo', label: 'Bullet journal (A5)', hint: 'Dot grid, 5 mm, binding edge', patch: withBase((s) => ({ ...s, style: 'dot', page: 'a5', binding: true, bindingAlternate: true, dot: { spacing: 5, size: 'medium' } })) },
   { id: 'math', label: 'Maths and engineering', hint: 'Graph 5 mm, every 5th line darker, axes', patch: withBase((s) => ({ ...s, style: 'graph', tone: 'slate', graph: { size: 5, major: 5, axes: true } })) },
   { id: 'lecture', label: 'Lecture notes', hint: 'Cornell notes with date and page number', patch: withBase((s) => ({ ...s, style: 'cornell', headerFields: ['page'], binding: true })) },
-  { id: 'handwriting', label: 'Handwriting practice', hint: 'Wide ruled with a dotted midline', patch: withBase((s) => ({ ...s, style: 'lined', lined: { spacing: 8.7, marginLine: false, midline: true } })) },
+  { id: 'handwriting', label: 'Handwriting practice', hint: 'Wide ruled with a dotted midline', patch: withBase((s) => ({ ...s, style: 'lined', lined: { ...s.lined, spacing: 8.7, marginLine: false, midline: true } })) },
   { id: 'sketch', label: '3D sketching', hint: 'Isometric dots, 8 mm', patch: withBase((s) => ({ ...s, style: 'isometric', tone: 'cyan', isometric: { pitch: 8, mode: 'dots', axis: 'vertical' } })) },
   { id: 'guitar', label: 'Guitar practice', hint: 'Six-line TAB sheets', patch: withBase((s) => ({ ...s, style: 'music', music: { mode: 'tab', space: 1.9, gap: 12, clefSpace: true } })) },
   { id: 'copperplate', label: 'Calligraphy practice', hint: 'Copperplate, 55 degree slant guides', patch: withBase((s) => ({ ...s, style: 'calligraphy', tone: 'slate', calligraphy: { xHeight: 4.5, ascender: 2, descender: 2, gap: 3, slant: 55, slantLines: true, slantSpacing: 12 } })) },

@@ -14,6 +14,15 @@ export type IsoAxis = 'vertical' | 'horizontal';
 export type MusicMode = 'staff' | 'tab';
 export type HexOrientation = 'pointy' | 'flat';
 export type StoryRatio = '16:9' | '9:16' | '4:3' | '1:1' | '2.39:1';
+/** Colour of the vertical margin line on lined paper. */
+export type MarginColor = 'red' | 'vivid' | 'blue' | 'gray';
+export const MARGIN_COLORS: Record<MarginColor, { label: string; color: string }> = {
+  red: { label: 'Soft red', color: '#d98f8f' },
+  vivid: { label: 'Bright red', color: '#d62828' },
+  blue: { label: 'Blue', color: '#5b8def' },
+  gray: { label: 'Grey', color: '#8a8a8a' },
+};
+
 export type HoleGuide = 'none' | '2' | '3' | '4';
 export type StampCorner = 'tl' | 'tr' | 'bl' | 'br';
 
@@ -37,7 +46,7 @@ export interface PaperSettings {
   startPage: number;
   dot: { spacing: number; size: DotSize };
   graph: { size: number; major: 0 | 5 | 10; axes: boolean };
-  lined: { spacing: number; marginLine: boolean; midline: boolean };
+  lined: { spacing: number; marginLine: boolean; midline: boolean; marginColor: MarginColor };
   cornell: { cuePercent: number; summaryMm: number; body: CornellBody };
   isometric: { pitch: number; mode: IsoMode; axis: IsoAxis };
   music: { mode: MusicMode; space: number; gap: number; clefSpace: boolean };
@@ -111,7 +120,7 @@ export const DEFAULT_SETTINGS: PaperSettings = {
   startPage: 1,
   dot: { spacing: 5, size: 'medium' },
   graph: { size: 5, major: 5, axes: false },
-  lined: { spacing: 7.1, marginLine: true, midline: false },
+  lined: { spacing: 7.1, marginLine: true, midline: false, marginColor: 'red' },
   cornell: { cuePercent: 28, summaryMm: 45, body: 'lined' },
   isometric: { pitch: 8, mode: 'dots', axis: 'vertical' },
   music: { mode: 'staff', space: 1.9, gap: 14, clefSpace: true },
