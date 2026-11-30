@@ -39,7 +39,7 @@ export function coerceSettings(input: unknown): PaperSettings {
     bindingAlternate: bool(input.bindingAlternate, d.bindingAlternate),
     tone: pick<ToneId>(input.tone, Object.keys(TONES) as ToneId[], d.tone),
     ...(typeof input.theme === 'string' && input.theme in THEMES ? { theme: input.theme as ThemeId } : {}),
-    ...(input.font === 'serif' || input.font === 'mono' ? { font: input.font as FontId } : {}),
+    ...(input.font === 'serif' || input.font === 'mono' || input.font === 'rounded' || input.font === 'elegant' || input.font === 'hand' ? { font: input.font as FontId } : {}),
     weight: pick<Weight>(input.weight, Object.keys(WEIGHTS) as Weight[], d.weight),
     header: bool(input.header, d.header),
     headerFields: fields,

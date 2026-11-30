@@ -2,6 +2,7 @@ import type { PDFFont, PDFImage, PDFPage } from 'pdf-lib';
 import { buildSheet, hasBackSide, type FontId, type Item, type Sheet, type Side } from './geometry';
 import type { PaperSettings } from './types';
 import { pdfCredit } from '../pdf/printCredit';
+import { getOutline, isOutline, loadOutline, outlinePath } from './outlineFont';
 
 const PT = 72 / 25.4;
 
@@ -47,6 +48,9 @@ export function drawItems(page: PDFPage, items: Item[], height: number, fonts: F
       page.drawCircle({ x: item.x * PT, y: (height - item.y) * PT, size: item.r * PT, color: color(item.c) });
     } else if (item.t === 'ring') {
       page.drawCircle({ x: item.x * PT, y: (height - item.y) * PT, size: item.r * PT, borderColor: color(item.c), borderWidth: item.w * PT });
+    } else if (getOutline(item.font)) {
+      const outline = getOutline(item.font)!;
+      page.drawSvgPath(outlinePath(item.bold ? outline.bold : outline.regular, item.text, item.size, item.x, item.y, item.anchor), { x: 0, y: height * PT, scale: PT, color: color(item.c) });
     } else {
       const font = pickFont(fonts, item.font, Boolean(item.bold));
       const text = safeText(font, item.text);
@@ -83,6 +87,13 @@ function drawCredit(page: import('pdf-lib').PDFPage, heightMm: number, credit: s
   drawItems(page, [{ t: 'text', x: 6, y: heightMm - 3, size: 7, text, c: '#9a9a9a', bold: false, anchor: 'start' }], heightMm, fonts, lib);
 }
 
+/** Loads the outline typefaces the sheets use, so the text can be drawn. A typeface that cannot be loaded is drawn in the plain font. */
+async function loadUsedOutlines(sheets: Sheet[]): Promise<void> {
+  const used = new Set<string>();
+  for (const sheet of sheets) for (const item of sheet.fixed) if (item.t === 'text' && isOutline(item.font)) used.add(item.font);
+  await Promise.all([...used].map((id) => loadOutline(id as FontId)));
+}
+
 /** Builds the whole bundle as a vector PDF. Identical pages are drawn once and reused, so 50 pages stay small. */
 export async function buildPaperPdf(settings: PaperSettings, credit?: string | null): Promise<Uint8Array> {
   const lib = await import('pdf-lib');
@@ -90,6 +101,7 @@ export async function buildPaperPdf(settings: PaperSettings, credit?: string | n
   const out = await PDFDocument.create();
   const fonts = await embedFonts(out, lib);
   const sheets: Record<Side, Sheet> = { front: buildSheet(settings, 'front'), back: buildSheet(settings, hasBackSide(settings) ? 'back' : 'front') };
+  await loadUsedOutlines([sheets.front, sheets.back]);
   const widthPt = sheets.front.width * PT;
   const heightPt = sheets.front.height * PT;
 
@@ -128,6 +140,7 @@ export async function buildPdfFromSheets(sheets: Sheet[], title: string, credit?
   const { PDFDocument } = lib;
   const out = await PDFDocument.create();
   const fonts = await embedFonts(out, lib);
+  await loadUsedOutlines(sheets);
   const images = await embedImages(out, sheets);
   for (const sheet of sheets) {
     const page = out.addPage([sheet.width * PT, sheet.height * PT]);
