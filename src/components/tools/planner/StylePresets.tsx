@@ -21,14 +21,13 @@ export const STYLE_PRESETS: Preset[] = [
 
 const FAMILY: Record<FontId, string> = { sans: 'Helvetica, Arial, sans-serif', serif: '"Times New Roman", Times, serif', mono: '"Courier New", Courier, monospace', rounded: 'Poppins, Helvetica, Arial, sans-serif', elegant: '"Playfair Display", Georgia, serif', hand: 'Caveat, "Comic Sans MS", cursive' };
 
-/** One tap sets the colours and the font together; the separate pickers under "Ink and lines" stay for fine tuning. */
+/** One tap sets the colours and the font together; "Mix your own colour and font" under them stays for fine tuning. */
 export const StylePresets: React.FC<{ value: StyleChoice; onChange: (patch: { theme: ThemeId; font: FontId }) => void }> = ({ value, onChange }) => {
   const theme = resolveTheme(value).id;
   const font = value.font ?? 'sans';
   return (
     <div>
-      <p className="text-xs font-bold text-slate-900">Colours and font</p>
-      <div className="mt-2 grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-2">
         {STYLE_PRESETS.map((item) => {
           const colours = THEMES[item.theme];
           const active = theme === item.theme && font === item.font;
