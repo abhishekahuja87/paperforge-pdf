@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Mic, Music, Sparkles, Square } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -145,8 +146,7 @@ export const VoiceCleaner: React.FC = () => {
 
       <section className={`${card} space-y-4`}>
         <h2 className={heading}>{ui.finish}</h2>
-        <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.noise}</p>
               <ChoiceButtons label={ui.noise} value={settings.noise} onChange={(value) => change({ noise: value as NoiseLevel })} options={names(ui.noises)} />
@@ -158,7 +158,7 @@ export const VoiceCleaner: React.FC = () => {
               <ChoiceButtons label={ui.silence} value={settings.silence} onChange={(value) => change({ silence: value as SilenceMode })} options={names(ui.silences)} />
               <p className="mt-1 text-[11px] text-slate-500">{ui.silenceHint}</p></div>
           </div>
-        </details>
+        </AdvancedOptions>
         <p className="text-[11px] text-slate-500">{ui.tip}</p>
       </section>
 

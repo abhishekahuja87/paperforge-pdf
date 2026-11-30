@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Camera, Pause, Play, Square, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -160,8 +161,7 @@ export const Teleprompter: React.FC = () => {
           <p className="text-[11px] text-slate-500">{ui.speedHint}</p></div>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p>
           <ChoiceButtons label={ui.size} value={size} onChange={(value) => update({ size: value as SizeId })} options={names(ui.sizes)} /></div>
-        <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.camera}</p>
               <ChoiceButtons label={ui.camera} value={camera} onChange={(value) => { update({ camera: value as Saved['camera'] }); if (stream && !busy) cameraOff(); }} options={names(ui.cameras)} /></div>
@@ -173,7 +173,7 @@ export const Teleprompter: React.FC = () => {
             <Toggle label={ui.countdown} checked={countdown} onChange={(value) => update({ countdown: value })} />
             <Toggle label={ui.mirror} hint={ui.mirrorHint} checked={mirror} onChange={(value) => update({ mirror: value })} />
           </div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-3`}>

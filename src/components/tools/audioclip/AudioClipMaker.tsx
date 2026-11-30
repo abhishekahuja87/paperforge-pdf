@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Image as ImageIcon, Music, Pause, Play, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -237,8 +238,7 @@ export const AudioClipMaker: React.FC = () => {
 
       <section className={`${card} space-y-4`}>
         <h2 className={heading}>{ui.finish}</h2>
-        <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.look}</p>
               <ChoiceButtons label={ui.look} value={options.look} onChange={(value) => update({ look: value as ClipLookId, font: CLIP_LOOKS[value as ClipLookId].font })} options={names(ui.looks)} /></div>
@@ -270,7 +270,7 @@ export const AudioClipMaker: React.FC = () => {
               </div>
               <p className="mt-1 text-[11px] text-slate-500">{ui.trimHint}</p></div>}
           </div>
-        </details>
+        </AdvancedOptions>
         <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
           <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { setSaved({ ...saved, quality: value === '2160' ? 2160 : value === '1080' ? 1080 : 720 }); reset(); }} options={names(ui.qualities).filter((item) => item.value !== '2160' || fourK || quality === 2160)} />

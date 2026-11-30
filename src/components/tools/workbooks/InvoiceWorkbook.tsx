@@ -1,4 +1,5 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { Toggle, card, heading } from '../../common/PanelKit';
@@ -87,8 +88,7 @@ export const InvoiceWorkbook: React.FC = () => {
             <TextField label={t.taxRate} value={saved.taxRates[i]!} onChange={(v) => setTax(i, 'taxRates', v.replace(/[^\d.,]/g, ''))} placeholder="%" max={6} />
           </div>))}</div>
         <Note>{t.taxNote}</Note>
-        <details className="rounded-xl border border-slate-200 p-3">
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.moreOptions}</summary>
+        <AdvancedOptions showLabel={ui.moreOptions} hideLabel={ui.moreOptions}>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <TextField label={t.docTitle} value={saved.title} onChange={(v) => change({ title: v })} max={24} />
             <TextField label={t.numberStart} value={saved.invoiceNo} onChange={(v) => change({ invoiceNo: v })} max={24} />
@@ -97,7 +97,7 @@ export const InvoiceWorkbook: React.FC = () => {
             <div className="space-y-2"><Toggle label={t.discount} checked={saved.discount} onChange={(v) => change({ discount: v })} /><Toggle label={t.roundOff} hint={t.roundOffHint} checked={saved.roundOff} onChange={(v) => change({ roundOff: v })} /></div>
           </div>
           <div className="mt-3"><TextField label={t.notes} value={saved.notes} onChange={(v) => change({ notes: v })} max={400} multiline={3} /></div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       <RegionPanel region={region} onPreset={setPreset} onPatch={patchRegion} tax />

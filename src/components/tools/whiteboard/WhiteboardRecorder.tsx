@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Pause, Play, Square, Undo2, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -144,8 +145,7 @@ export const WhiteboardRecorder: React.FC = () => {
           <button type="button" onClick={undo} disabled={strokes === 0} className={buttonClass}><Undo2 className="h-4 w-4" aria-hidden="true" />{ui.undo}</button>
           <ConfirmButton label={ui.clear} confirmLabel={ui.clearConfirm} onConfirm={clear} disabled={strokes === 0} />
         </div>
-        <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.background}</p>
               <ChoiceButtons label={ui.background} value={look} onChange={(value) => change({ board: value as BoardId })} options={names(ui.boards)} /></div>
@@ -154,7 +154,7 @@ export const WhiteboardRecorder: React.FC = () => {
               <p className="mt-1 text-[11px] text-slate-500">{ui.shapeHint}</p></div>
             <Toggle label={ui.voice} hint={ui.voiceHint} checked={voice} onChange={(value) => { if (!recording) change({ voice: value }); }} />
           </div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-3`}>

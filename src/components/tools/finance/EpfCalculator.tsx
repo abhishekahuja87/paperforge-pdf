@@ -1,15 +1,17 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../common/KeptTool';
 import { CalcFooter, InputGrid, Note, NumberField, ResultActions, SimpleTable, SplitBar, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { formatInr, parseAmount } from '../../../lib/finance/format';
 import { projectEpf } from '../../../lib/utilities/dev';
 
-export const EpfCalculator: React.FC = () => {
-  const [wage, setWage] = useState('30000');
-  const [balance, setBalance] = useState('0');
-  const [age, setAge] = useState('30');
-  const [retire, setRetire] = useState('58');
-  const [raise, setRaise] = useState('5');
-  const [rate, setRate] = useState('8.25');
+const EpfCalculatorInner: React.FC = () => {
+  const [wage, setWage] = useKeptState<string>('epf', 'wage', '30000');
+  const [balance, setBalance] = useKeptState<string>('epf', 'balance', '0');
+  const [age, setAge] = useKeptState<string>('epf', 'age', '30');
+  const [retire, setRetire] = useKeptState<string>('epf', 'retire', '58');
+  const [raise, setRaise] = useKeptState<string>('epf', 'raise', '5');
+  const [rate, setRate] = useKeptState<string>('epf', 'rate', '8.25');
 
   const result = useMemo(() => {
     const w = parseAmount(wage);
@@ -56,4 +58,5 @@ export const EpfCalculator: React.FC = () => {
   );
 };
 
+export const EpfCalculator = withKept('epf', EpfCalculatorInner);
 export default EpfCalculator;

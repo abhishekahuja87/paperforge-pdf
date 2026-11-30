@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Link, useLocation } from 'react-router-dom';
 import { FileDropZone } from '../../common/FileDropZone';
 import { Note } from '../../common/CalcKit';
@@ -120,8 +121,7 @@ const WriteDocument: React.FC = () => {
             <input type="text" maxLength={80} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Offer letter" className={fieldClass} />
           </label>
         </div>
-        <details className={card}>
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">Look and page <span className="font-normal text-slate-500">(theme, colour, paper)</span></summary>
+        <div className={card}><AdvancedOptions showLabel="Look and page (theme, colour, paper)" hideLabel="Look and page (theme, colour, paper)">
           <div className="mt-4 space-y-4">
             <div>
               <p className="text-xs font-semibold text-slate-700">Theme</p>
@@ -155,7 +155,7 @@ const WriteDocument: React.FC = () => {
             </label>
             <button type="button" onClick={() => { setStyle({ ...DEFAULT_STYLE }); setHeader(''); setFooter(''); setWatermark(''); }} className={chip(false)}>Reset the look</button>
           </div>
-        </details>
+        </AdvancedOptions></div>
         <LockPanel noun="document" prepare={prepare} />
         <button type="button" onClick={() => { const el = editorRef.current; if (el) { el.innerHTML = '<p><br></p>'; el.dispatchEvent(new Event('input', { bubbles: true })); } setTemplate(''); setTitle(''); setStyle({ ...DEFAULT_STYLE }); setHeader(''); setFooter(''); setWatermark(''); forget(); }} className={chip(false)}>Clear the page and start again</button>
       </div>

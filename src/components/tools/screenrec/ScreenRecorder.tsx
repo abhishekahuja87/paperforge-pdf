@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Monitor, Pause, Play, Square } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -89,8 +90,7 @@ export const ScreenRecorder: React.FC = () => {
       <section className={`${card} space-y-4`}>
         <h2 className={heading}>{ui.options}</h2>
         <Toggle label={ui.mic} checked={mic} onChange={(value) => setOptions({ mic: value })} hint={ui.micHint} />
-        <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-4">
             <Toggle label={ui.face} checked={bubble.show} onChange={(value) => setBubble({ show: value })} hint={ui.faceHint} />
             {bubble.show && <>
@@ -108,7 +108,7 @@ export const ScreenRecorder: React.FC = () => {
               <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => setOptions({ quality: value === '720' ? 720 : 1080 })} options={names(ui.qualities)} />
               <p className="mt-1 text-[11px] text-slate-500">{ui.qualityHint}</p></div>
           </div>
-        </details>
+        </AdvancedOptions>
         <p className="text-[11px] text-slate-500">{ui.howItWorks}</p>
       </section>
 

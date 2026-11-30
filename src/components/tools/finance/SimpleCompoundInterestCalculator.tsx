@@ -1,13 +1,15 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../common/KeptTool';
 import { CalcFooter, InputGrid, Note, NumberField, ResultActions, SelectField, SimpleTable, SplitBar, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { formatInr, parseAmount } from '../../../lib/finance/format';
 import { compoundInterest, simpleInterest } from '../../../lib/utilities/interest';
 
-export const SimpleCompoundInterestCalculator: React.FC = () => {
-  const [principal, setPrincipal] = useState('100000');
-  const [rate, setRate] = useState('8');
-  const [years, setYears] = useState('3');
-  const [perYear, setPerYear] = useState('4');
+const SimpleCompoundInterestCalculatorInner: React.FC = () => {
+  const [principal, setPrincipal] = useKeptState<string>('interest', 'principal', '100000');
+  const [rate, setRate] = useKeptState<string>('interest', 'rate', '8');
+  const [years, setYears] = useKeptState<string>('interest', 'years', '3');
+  const [perYear, setPerYear] = useKeptState<string>('interest', 'perYear', '4');
 
   const result = useMemo(() => {
     const p = parseAmount(principal);
@@ -64,4 +66,5 @@ export const SimpleCompoundInterestCalculator: React.FC = () => {
   );
 };
 
+export const SimpleCompoundInterestCalculator = withKept('interest', SimpleCompoundInterestCalculatorInner);
 export default SimpleCompoundInterestCalculator;

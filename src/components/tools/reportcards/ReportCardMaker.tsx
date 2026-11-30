@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -146,8 +147,7 @@ export const ReportCardMaker: React.FC = () => {
       </section>
 
       <section className={card}>
-        <details>
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-3">
             <div><label className="block text-xs font-semibold text-slate-700">{ui.bands}
               <textarea value={saved.bands} onChange={(event) => change({ bands: event.target.value })} rows={7} spellCheck={false} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-xs text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" /></label>
@@ -160,7 +160,7 @@ export const ReportCardMaker: React.FC = () => {
             <Toggle label={ui.cardsOn} checked={saved.cards} onChange={(value) => change({ cards: value })} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(value) => change({ output: value as OutputId })} options={names(ui.outputs)} /><p className="mt-1 text-[11px] text-slate-500">{ui.outputHint}</p></div>
           </div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-3`}>

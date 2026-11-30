@@ -1,15 +1,17 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../common/KeptTool';
 import { CalcFooter, InputGrid, Note, NumberField, SimpleTable, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { computeSip, inflationAdjusted, sipForTarget } from '../../../lib/finance/calculators';
 import { formatInr, parseAmount } from '../../../lib/finance/format';
 
-export const SipCalculator: React.FC = () => {
-  const [monthly, setMonthly] = useState('10000');
-  const [rate, setRate] = useState('12');
-  const [years, setYears] = useState('15');
-  const [stepUp, setStepUp] = useState('0');
-  const [inflation, setInflation] = useState('6');
-  const [goal, setGoal] = useState('');
+const SipCalculatorInner: React.FC = () => {
+  const [monthly, setMonthly] = useKeptState<string>('sip', 'monthly', '10000');
+  const [rate, setRate] = useKeptState<string>('sip', 'rate', '12');
+  const [years, setYears] = useKeptState<string>('sip', 'years', '15');
+  const [stepUp, setStepUp] = useKeptState<string>('sip', 'stepUp', '0');
+  const [inflation, setInflation] = useKeptState<string>('sip', 'inflation', '6');
+  const [goal, setGoal] = useKeptState<string>('sip', 'goal', '');
 
   const result = useMemo(() => {
     const m = parseAmount(monthly);
@@ -70,4 +72,5 @@ export const SipCalculator: React.FC = () => {
   );
 };
 
+export const SipCalculator = withKept('sip', SipCalculatorInner);
 export default SipCalculator;

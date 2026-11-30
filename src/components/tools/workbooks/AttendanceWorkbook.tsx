@@ -1,4 +1,5 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { Toggle, card, heading } from '../../common/PanelKit';
@@ -79,13 +80,12 @@ export const AttendanceWorkbook: React.FC = () => {
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{labels.attendance.weekdays.map((d, i) => <Toggle key={d} label={d} checked={region.weekOff[i] ?? false} onChange={(v) => patchRegion({ weekOff: region.weekOff.map((x, k) => (k === i ? v : x)) })} />)}</div>
         <TextField label={t.holidays} value={saved.holidays} onChange={(v) => change({ holidays: v })} placeholder={ex.attendance.holidayPlaceholder} max={2000} multiline={4} hint={t.holidaysHint} />
         {holidays.bad > 0 && <Note>{t.holidaysBad.replace('{n}', String(holidays.bad))}</Note>}
-        <details className="rounded-xl border border-slate-200 p-3">
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.moreOptions}</summary>
+        <AdvancedOptions showLabel={ui.moreOptions} hideLabel={ui.moreOptions}>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <NumberField label={t.alert} value={saved.minPercent} onChange={(v) => change({ minPercent: v })} min={0} max={100} hint={t.alertHint} />
             <NumberField label={t.spare} value={saved.spare} onChange={(v) => change({ spare: v })} min={0} max={100} hint={t.spareHint} />
           </div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       <RegionPanel region={region} onPreset={setPreset} onPatch={patchRegion} />

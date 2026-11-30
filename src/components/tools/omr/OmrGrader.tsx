@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { ScanLine } from 'lucide-react';
 import { FileDropZone } from '../../common/FileDropZone';
 import { MainActionButton } from '../../common/MainActionButton';
@@ -248,8 +249,7 @@ export const OmrGrader: React.FC = () => {
       </section>
 
       <section className={card}>
-        <details>
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {numberField(ui.questions, saved.questions, (value) => change({ questions: Math.round(value) }, true), 1, 100)}
@@ -266,7 +266,7 @@ export const OmrGrader: React.FC = () => {
             <Toggle label={ui.includeAnswers} checked={saved.includeAnswers} onChange={(value) => change({ includeAnswers: value })} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(value) => change({ output: value as OutputId })} options={[{ value: 'xlsx', label: ui.outputs.xlsx }, { value: 'csv', label: ui.outputs.csv }]} /></div>
           </div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-3`}>

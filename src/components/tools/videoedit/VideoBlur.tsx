@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { EyeOff, Plus, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -251,8 +252,7 @@ export const VideoBlur: React.FC = () => {
       )}
 
       <section className={card}>
-        <details>
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.style}</p><ChoiceButtons label={ui.style} value={saved.style} onChange={(value) => change({ style: value as StyleId })} options={names(ui.styles)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shape}</p><ChoiceButtons label={ui.shape} value={saved.shape} onChange={(value) => change({ shape: value as ShapeId })} options={names(ui.shapes)} /></div>
@@ -260,7 +260,7 @@ export const VideoBlur: React.FC = () => {
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p><ChoiceButtons label={ui.size} value={String(saved.short)} onChange={(value) => change({ short: Number(value) })} options={names(ui.sizes)} /></div>
             <Toggle label={ui.keepSound} hint={ui.keepSoundHint} checked={saved.sound} onChange={(value) => change({ sound: value })} />
           </div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-3`}>

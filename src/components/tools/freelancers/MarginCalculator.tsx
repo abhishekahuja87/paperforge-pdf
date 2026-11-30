@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, {} from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../common/KeptTool';
 import { CalcFooter, InputGrid, Note, NumberField, ResultActions, SelectField, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { CURRENCIES, formatMoney } from '../../../lib/freelancers/currency';
@@ -6,15 +8,15 @@ import { breakEvenUnits, discountImpact, marginFromMarkup, marginOf, markupFromM
 
 const pct = (value: number) => (Number.isFinite(value) ? `${(Math.round(value * 100) / 100).toString()}%` : '-');
 
-export const MarginCalculator: React.FC = () => {
-  const [mode, setMode] = useState('prices');
-  const [currency, setCurrency] = useState('USD');
-  const [cost, setCost] = useState('60');
-  const [price, setPrice] = useState('100');
-  const [targetMargin, setTargetMargin] = useState('40');
-  const [targetMarkup, setTargetMarkup] = useState('66.67');
-  const [discount, setDiscount] = useState('10');
-  const [fixed, setFixed] = useState('1000');
+const MarginCalculatorInner: React.FC = () => {
+  const [mode, setMode] = useKeptState<string>('margin', 'mode', 'prices');
+  const [currency, setCurrency] = useKeptState<string>('margin', 'currency', 'USD');
+  const [cost, setCost] = useKeptState<string>('margin', 'cost', '60');
+  const [price, setPrice] = useKeptState<string>('margin', 'price', '100');
+  const [targetMargin, setTargetMargin] = useKeptState<string>('margin', 'targetMargin', '40');
+  const [targetMarkup, setTargetMarkup] = useKeptState<string>('margin', 'targetMarkup', '66.67');
+  const [discount, setDiscount] = useKeptState<string>('margin', 'discount', '10');
+  const [fixed, setFixed] = useKeptState<string>('margin', 'fixed', '1000');
   const money = (value: number) => formatMoney(value, currency);
   const c = Number(cost);
   const p = Number(price);
@@ -87,4 +89,5 @@ export const MarginCalculator: React.FC = () => {
   );
 };
 
+export const MarginCalculator = withKept('margin', MarginCalculatorInner);
 export default MarginCalculator;

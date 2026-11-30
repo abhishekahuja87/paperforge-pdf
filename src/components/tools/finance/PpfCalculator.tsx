@@ -1,14 +1,16 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../common/KeptTool';
 import { CalcFooter, InputGrid, Note, NumberField, SelectField, SimpleTable, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { computePpf } from '../../../lib/finance/calculators';
 import { formatInr, parseAmount } from '../../../lib/finance/format';
 
 const MAX_YEARLY = 150000;
 
-export const PpfCalculator: React.FC = () => {
-  const [deposit, setDeposit] = useState('150000');
-  const [rate, setRate] = useState('7.1');
-  const [years, setYears] = useState('15');
+const PpfCalculatorInner: React.FC = () => {
+  const [deposit, setDeposit] = useKeptState<string>('ppf', 'deposit', '150000');
+  const [rate, setRate] = useKeptState<string>('ppf', 'rate', '7.1');
+  const [years, setYears] = useKeptState<string>('ppf', 'years', '15');
 
   const yearly = Math.min(parseAmount(deposit), MAX_YEARLY);
   const result = useMemo(() => (yearly > 0 ? computePpf(yearly, parseAmount(rate), Number(years)) : null), [yearly, rate, years]);
@@ -42,4 +44,5 @@ export const PpfCalculator: React.FC = () => {
   );
 };
 
+export const PpfCalculator = withKept('ppf', PpfCalculatorInner);
 export default PpfCalculator;

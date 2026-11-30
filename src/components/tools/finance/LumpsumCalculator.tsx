@@ -1,13 +1,15 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../common/KeptTool';
 import { CalcFooter, InputGrid, Note, NumberField, ResultActions, SimpleTable, SplitBar, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { formatInr, parseAmount } from '../../../lib/finance/format';
 import { inflation, lumpsum, yearlyGrowth } from '../../../lib/utilities/more';
 
-export const LumpsumCalculator: React.FC = () => {
-  const [amount, setAmount] = useState('500000');
-  const [rate, setRate] = useState('12');
-  const [years, setYears] = useState('10');
-  const [infl, setInfl] = useState('6');
+const LumpsumCalculatorInner: React.FC = () => {
+  const [amount, setAmount] = useKeptState<string>('lumpsum', 'amount', '500000');
+  const [rate, setRate] = useKeptState<string>('lumpsum', 'rate', '12');
+  const [years, setYears] = useKeptState<string>('lumpsum', 'years', '10');
+  const [infl, setInfl] = useKeptState<string>('lumpsum', 'infl', '6');
   const result = useMemo(() => {
     const a = parseAmount(amount);
     const t = parseAmount(years);
@@ -51,4 +53,5 @@ export const LumpsumCalculator: React.FC = () => {
   );
 };
 
+export const LumpsumCalculator = withKept('lumpsum', LumpsumCalculatorInner);
 export default LumpsumCalculator;

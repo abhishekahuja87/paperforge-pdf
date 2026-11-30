@@ -1,14 +1,16 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../common/KeptTool';
 import { CalcFooter, InputGrid, Note, NumberField, ResultActions, SimpleTable, SplitBar, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { formatInr, parseAmount } from '../../../lib/finance/format';
 import { afterTaxInterest } from '../../../lib/finance/calculators';
 import { recurringDeposit } from '../../../lib/utilities/interest';
 
-export const RdCalculator: React.FC = () => {
-  const [monthly, setMonthly] = useState('5000');
-  const [rate, setRate] = useState('6.5');
-  const [months, setMonths] = useState('60');
-  const [taxRate, setTaxRate] = useState('0');
+const RdCalculatorInner: React.FC = () => {
+  const [monthly, setMonthly] = useKeptState<string>('rd', 'monthly', '5000');
+  const [rate, setRate] = useKeptState<string>('rd', 'rate', '6.5');
+  const [months, setMonths] = useKeptState<string>('rd', 'months', '60');
+  const [taxRate, setTaxRate] = useKeptState<string>('rd', 'taxRate', '0');
 
   const result = useMemo(() => {
     const m = parseAmount(monthly);
@@ -57,4 +59,5 @@ export const RdCalculator: React.FC = () => {
   );
 };
 
+export const RdCalculator = withKept('rd', RdCalculatorInner);
 export default RdCalculator;

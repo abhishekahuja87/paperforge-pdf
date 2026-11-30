@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { FileText, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -194,8 +195,7 @@ export const SubtitleBurner: React.FC = () => {
 
       <section className={`${card} space-y-4`}>
         <h2 className={heading}>{ui.finish}</h2>
-        <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.look}</p>
               <ChoiceButtons label={ui.look} value={options.look} onChange={(value) => change({ look: value as BurnLookId })} options={names(ui.looks)} /></div>
@@ -216,7 +216,7 @@ export const SubtitleBurner: React.FC = () => {
               <ChoiceButtons label={ui.quality} value={quality} onChange={(value) => { reset(); setSaved((current) => ({ ...current, quality: value as QualityId })); }} options={names(ui.qualities)} />
               <p className="mt-1 text-[11px] text-slate-500">{ui.qualityHint}</p></div>
           </div>
-        </details>
+        </AdvancedOptions>
         {opened && plan && <p className="rounded-xl border border-slate-200 bg-white p-3 text-xs font-semibold text-slate-800">{ui.estimate.replace('{size}', mb(plan.bytes)).replace('{w}', String(size.width)).replace('{h}', String(size.height)).replace('{seconds}', secs(duration))}</p>}
       </section>
 

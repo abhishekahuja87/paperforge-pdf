@@ -1,12 +1,14 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../common/KeptTool';
 import { CalcFooter, InputGrid, Note, NumberField, ResultActions, SimpleTable, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { formatInr, formatPercent, parseAmount } from '../../../lib/finance/format';
 import { cagr } from '../../../lib/utilities/interest';
 
-export const CagrCalculator: React.FC = () => {
-  const [initial, setInitial] = useState('100000');
-  const [final, setFinal] = useState('200000');
-  const [years, setYears] = useState('5');
+const CagrCalculatorInner: React.FC = () => {
+  const [initial, setInitial] = useKeptState<string>('cagr', 'initial', '100000');
+  const [final, setFinal] = useKeptState<string>('cagr', 'final', '200000');
+  const [years, setYears] = useKeptState<string>('cagr', 'years', '5');
 
   const result = useMemo(() => {
     const i = parseAmount(initial);
@@ -47,4 +49,5 @@ export const CagrCalculator: React.FC = () => {
   );
 };
 
+export const CagrCalculator = withKept('cagr', CagrCalculatorInner);
 export default CagrCalculator;

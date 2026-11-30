@@ -1,4 +1,5 @@
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -222,8 +223,7 @@ export const WhatsAppChatPdf: React.FC = () => {
       </section>
 
       <section className={card}>
-        <details>
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-3">
             <label className="block text-xs font-semibold text-slate-700">{ui.titleLabel}
               <input type="text" value={titleText} maxLength={80} placeholder={autoTitle || ui.titlePlaceholder} onChange={(event) => { stale(); setTitleText(event.target.value); }} className={inputClass} /></label>
@@ -242,7 +242,7 @@ export const WhatsAppChatPdf: React.FC = () => {
             <Toggle label={ui.media} hint={ui.mediaHint} checked={saved.media} onChange={(value) => change({ media: value })} />
             <Toggle label={ui.deleted} checked={saved.deleted} onChange={(value) => change({ deleted: value })} />
           </div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-3`}>

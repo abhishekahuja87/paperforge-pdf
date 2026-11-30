@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Printer } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -166,8 +167,7 @@ export const ReviewSignMaker: React.FC = () => {
       </section>
 
       <section className={card}>
-        <details>
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-3">
             {field(ui.headline, 'headline', '', 60)}{field(ui.scanLabel, 'scanLabel', '', 40)}{field(ui.subline, 'subline', '', 50)}{field(ui.tagline, 'tagline', '', 50)}
             <Toggle label={ui.showRating} checked={saved.showRating} onChange={(v: boolean) => change({ showRating: v })} hint={ui.ratingHint} />
@@ -184,7 +184,7 @@ export const ReviewSignMaker: React.FC = () => {
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p><ChoiceButtons label={ui.size} value={saved.size} onChange={(v) => change({ size: v as SizeId })} options={names(ui.sizes)} /><p className="mt-1 text-[11px] text-slate-500">{ui.sizeHint}</p></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(v) => change({ output: v as OutputId })} options={names(ui.outputs)} /></div>
           </div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-3`}>

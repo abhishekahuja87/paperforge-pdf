@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { ImagePlus, Music, Pause, Play, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -172,8 +173,7 @@ export const BeforeAfterMaker: React.FC = () => {
       </section>
 
       <section className={card}>
-        <details>
-          <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.more}</summary>
+        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.length}</p>
               <ChoiceButtons label={ui.length} value={options.length} onChange={(value) => change({ length: value as LengthId })} options={names(ui.lengths)} /></div>
@@ -196,7 +196,7 @@ export const BeforeAfterMaker: React.FC = () => {
               {music && <p className="mt-1 text-xs text-slate-800">{ui.musicAdded.replace('{name}', music.name)}</p>}
               {musicMessage && <Note>{musicMessage}</Note>}</div>
           </div>
-        </details>
+        </AdvancedOptions>
       </section>
 
       <section className={`${card} space-y-3`}>
