@@ -10,7 +10,7 @@ import { buildPdfFromSheets } from '../../../lib/paper/pdf';
 import { PAGE_SIZES, WEIGHTS, type PageSizeId, type Weight } from '../../../lib/paper/types';
 import { buildPlannerPages } from '../../../lib/planner/layout';
 import { monthName } from '../../../lib/planner/dates';
-import { KINDS, LOCALES, MAX_COUNT, defaultPlanner, type PlannerKind, type PlannerSettings } from '../../../lib/planner/types';
+import { DESIGNS, KINDS, LOCALES, MAX_COUNT, defaultPlanner, designOf, type PlannerKind, type PlannerSettings } from '../../../lib/planner/types';
 import { Slider, Toggle, card, heading } from '../../common/PanelKit';
 import { StylePicker } from '../paper/StylePicker';
 import { SheetPreview } from '../paper/SheetPreview';
@@ -95,6 +95,25 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                 );
               })}
             </div>
+            {DESIGNS[settings.kind].length > 1 && (
+              <div className="mt-4">
+                <p className="text-xs font-bold text-slate-900">Design</p>
+                <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
+                  {DESIGNS[settings.kind].map((item) => {
+                    const thumb = buildPlannerPages({ ...settings, design: item.id, count: 1, hours: settings.hours })[0]!;
+                    const active = designOf(settings) === item.id;
+                    return (
+                      <button key={item.id} type="button" aria-pressed={active} onClick={() => update({ design: item.id })} className={`rounded-lg border p-1.5 text-left ${active ? 'border-orange-400 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                        <span className="block overflow-hidden rounded border border-slate-200 bg-white" aria-hidden="true"><SheetPreview sheet={thumb} id={`design-${settings.kind}-${item.id}`} pageLabel={null} /></span>
+                        <span className="mt-1 block text-xs font-bold text-slate-900">{item.label}</span>
+                        <span className="block text-[11px] leading-tight text-slate-500">{item.hint}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {settings.kind === 'week' && designOf(settings) === 'hours' && !settings.landscape && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">The hourly grid needs a landscape page. Switch to landscape under Layout, or this page prints with lines for each day.</p>}
+              </div>
+            )}
           </div>
 
           <div className={card}>
@@ -129,8 +148,8 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
               <label className="block text-xs font-semibold text-slate-700">Heading on each page (optional)
                 <input type="text" maxLength={40} value={settings.title} placeholder="Your name or project" onChange={(event) => update({ title: event.target.value })} className={fieldClass} />
               </label>
-              {settings.kind === 'month' && <Toggle label="Notes lines under the calendar" checked={settings.notes} onChange={(notes) => update({ notes })} />}
-              {settings.kind === 'day' && (
+              <Toggle label="Notes area" checked={settings.notes} onChange={(notes) => update({ notes })} hint={settings.kind === 'month' ? 'Ruled lines under the calendar' : settings.kind === 'day' ? 'A box for notes under the to-do list' : 'Ruled lines at the bottom of the page'} />
+              {(settings.kind === 'day' || (settings.kind === 'week' && designOf(settings) === 'hours')) && (
                 <>
                   <Slider label="Schedule starts at" value={settings.hours.from} min={0} max={20} step={1} unit=":00" onChange={(from) => update({ hours: { ...settings.hours, from, to: Math.max(settings.hours.to, from + 2) } })} />
                   <Slider label="Schedule ends at" value={settings.hours.to} min={2} max={24} step={1} unit=":00" onChange={(to) => update({ hours: { ...settings.hours, to, from: Math.min(settings.hours.from, to - 2) } })} />

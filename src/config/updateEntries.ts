@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-30',
+    path: '/printable-calendar-maker',
+    tool: 'Printable calendar and planner maker',
+    title: 'Five monthly designs, notes on every planner and an hourly weekly grid',
+    summary: 'Pick a monthly design (classic, modern band, minimal, photo space, with mini months) from small previews. Every planner now has a Notes area switch, and the weekly planner can show an hourly grid in landscape.',
+  },
+  {
+    date: '2026-11-30',
     path: '/printable-meal-planner',
     tool: 'Printable sheets (menu, planner, paper, record and health sheets)',
     title: 'The Made with line is now in the downloaded PDF too',
