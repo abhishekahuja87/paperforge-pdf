@@ -10,6 +10,11 @@ const PRIVACY = ['Is my data sent anywhere when I use this page?', 'No. The team
 const names = (n) => Array.from({ length: n }, (_, i) => `Team ${i + 1}`);
 const list = (items) => items.join(', ');
 
+const seedNo = (team) => Number(team.replace('Team ', ''));
+const LENGTHS = [20, 30, 45, 60];
+const hours = (minutes) => { const h = Math.floor(minutes / 60); const m = minutes % 60; return h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`; };
+const timeLine = (matches, courts, rounds, lengths = LENGTHS) => lengths.map((len) => `${len}-minute matches take ${hours(rounds * len)} on ${courts} ${courts === 1 ? 'court' : 'courts'} or ${hours(matches * len)} on one court`).join('; ');
+
 function roundRobinContent(page) {
   const n = page.teams;
   const teams = names(n);
@@ -39,6 +44,14 @@ function roundRobinContent(page) {
         return `Round ${r + 1}: ${list(round.map(([a, b]) => `${a} vs ${b}`))}${resting ? `. ${resting} rests` : ''}.`;
       }),
     ]],
+    [`Team-by-team schedule for ${n} teams`, [
+      `Each team plays ${n - 1} matches. This is who every team meets in each round, so each team can see its own dates.`,
+      ...teams.map((t) => `${t}: ${list(rounds.map((round, r) => { const pair = round.find((p) => p.includes(t)); return pair ? `round ${r + 1} v ${pair[0] === t ? pair[1] : pair[0]}` : `round ${r + 1} rest`; }))}.`),
+    ]],
+    [`How long a round robin for ${n} teams takes`, [
+      `A round robin for ${n} teams has ${matches} matches in ${rounds.length} rounds. With ${perRound} ${perRound === 1 ? 'court' : 'courts'}, a whole round is played at once, so the time is the number of rounds times the length of a match: ${timeLine(matches, perRound, rounds.length)}. Add breaks between rounds.`,
+      `A home and away round robin doubles every figure: ${matches * 2} matches in ${rounds.length * 2} rounds.`,
+    ]],
     ['Running the tournament', [
       `If you play one round a day, a round robin for ${n} teams takes ${rounds.length} days, and a home and away round robin takes ${rounds.length * 2} days. With fewer courts or pitches, play part of a round at a time.`,
       'The tool adds the scores to a points table. A win is worth 3 points and a draw 1 by default, and you can change both. Teams level on points are ordered by score difference, then by scores for.',
@@ -57,6 +70,27 @@ function roundRobinContent(page) {
     PRIVACY,
   ];
   return { title, subtitle, steps, article, faqs };
+}
+
+function projection(teams, first, byes) {
+  let ties = first.map((t) => (t.a && t.b ? [t.a, t.b] : [t.a || t.b]));
+  const lines = [];
+  let winners = ties.map((t) => t.reduce((best, x) => (seedNo(x) < seedNo(best) ? x : best)));
+  const top = 'Team 1';
+  const path = [];
+  const firstTie = first.find((t) => t.a === top || t.b === top);
+  path.push(firstTie.a && firstTie.b ? `plays ${firstTie.a === top ? firstTie.b : firstTie.a} in the ${roundName(first.length).toLowerCase()}` : `has a bye in the ${roundName(first.length).toLowerCase()}`);
+  lines.push(`Round 1 (${roundName(first.length)}): ${list(first.map((t) => (t.a && t.b ? `${t.a} v ${t.b}` : `${t.a || t.b} bye`)))}. Winners: ${list(winners)}.`);
+  while (winners.length > 1) {
+    const next = [];
+    for (let i = 0; i < winners.length; i += 2) next.push([winners[i], winners[i + 1]]);
+    const name = roundName(next.length);
+    lines.push(`${name}: ${list(next.map(([a, b]) => `${a} v ${b}`))}.`);
+    const opp = next.find((t) => t.includes(top));
+    path.push(`plays ${opp[0] === top ? opp[1] : opp[0]} in the ${name.toLowerCase()}`);
+    winners = next.map(([a, b]) => (seedNo(a) < seedNo(b) ? a : b));
+  }
+  return [`If the higher seed wins every match, this is how the bracket plays out, starting from the first round the tool makes. Real results will differ, but it shows which rounds each seed can reach.`, ...lines, `On this path ${top} ${list(path)}. ${winners[0]} is the champion.`];
 }
 
 function knockoutContent(page) {
@@ -87,6 +121,10 @@ function knockoutContent(page) {
       `This is the first round the tool makes for ${n} teams, in seed order. Team 1 is the top seed. Replace the team names with your own.`,
       `${list(first.map((t) => (t.a && t.b ? `${t.a} vs ${t.b}` : `${t.a || t.b} has a bye`)))}.`,
       `The slot order for ${size} places is ${seedOrder(size).join(', ')}. Seed 1 plays the lowest seed, and the top seeds are kept apart until the latest round possible.`,
+    ]],
+    [`If the top seeds win: the ${n}-team bracket round by round`, projection(teams, first, byes)],
+    [`How long a knockout for ${n} teams takes`, [
+      `A knockout for ${n} teams has ${n - 1} matches in ${totalRounds} rounds, and the first round has ${realFirst.length} ${realFirst.length === 1 ? 'match' : 'matches'}. With ${Math.max(1, realFirst.length)} ${realFirst.length === 1 ? 'court' : 'courts'} the first round is played at once and later rounds need fewer. ${timeLine(n - 1, Math.max(1, realFirst.length), totalRounds)}.`,
     ]],
     ['Running the knockout', [
       `Play each round in turn. Rounds get shorter: ${list(roundsInfo.map((r) => `${r.ties} ${r.ties === 1 ? 'match' : 'matches'}`))}. With one court, that is ${n - 1} matches in all.`,
