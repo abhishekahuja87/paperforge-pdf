@@ -7,7 +7,7 @@ import { buildSheet, hasBackSide } from '../../../lib/paper/geometry';
 import { buildPaperPdf } from '../../../lib/paper/pdf';
 import { forStyle, parseSettingsFile, serializeSettings } from '../../../lib/paper/settings';
 import { encodeShare, decodeShare } from '../../../lib/paper/share';
-import { DEFAULT_SETTINGS, HEADER_LABELS, PAGE_SIZES, STORY_RATIOS, STYLES, WEIGHTS, canTwoUp, type HeaderField, type PaperSettings, type PaperStyle, type Weight } from '../../../lib/paper/types';
+import { DEFAULT_SETTINGS, HEADER_LABELS, MARGIN_COLORS, PAGE_SIZES, STORY_RATIOS, STYLES, WEIGHTS, canTwoUp, type HeaderField, type MarginColor, type PaperSettings, type PaperStyle, type Weight } from '../../../lib/paper/types';
 import { SheetPreview } from './SheetPreview';
 import { Slider, Toggle, card, heading } from '../../common/PanelKit';
 import { StylePicker } from './StylePicker';
@@ -154,6 +154,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
                 {presetButtons([{ label: 'Narrow 6.35 mm', value: 6.35 }, { label: 'College 7.1 mm', value: 7.1 }, { label: 'Wide 8.7 mm', value: 8.7 }], settings.lined.spacing, (spacing) => update({ lined: { ...settings.lined, spacing } }))}
                 <Slider label="Line spacing" value={settings.lined.spacing} min={4} max={15} step={0.1} onChange={(spacing) => update({ lined: { ...settings.lined, spacing } })} />
                 <Toggle label="Margin line on the left" checked={settings.lined.marginLine} onChange={(marginLine) => update({ lined: { ...settings.lined, marginLine } })} />
+                {settings.lined.marginLine && <ChoiceButtons label="Margin line colour" value={settings.lined.marginColor} onChange={(marginColor) => update({ lined: { ...settings.lined, marginColor: marginColor as MarginColor } })} options={(Object.keys(MARGIN_COLORS) as MarginColor[]).map((id) => ({ value: id, label: MARGIN_COLORS[id].label }))} />}
                 <Toggle label="Dotted midline between lines" checked={settings.lined.midline} onChange={(midline) => update({ lined: { ...settings.lined, midline } })} hint="A guide for the height of small letters when practising handwriting" />
               </>)}
               {settings.style === 'cornell' && (<>
@@ -221,6 +222,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
             <div className="mt-3 space-y-3">
               <SelectField label="Page size" value={settings.page} onChange={(page) => update({ page: page as PaperSettings['page'] })} options={Object.entries(PAGE_SIZES).map(([value, item]) => ({ value, label: item.label }))} />
               <ChoiceButtons label="Orientation" value={settings.landscape ? 'landscape' : 'portrait'} onChange={(value) => update({ landscape: value === 'landscape' })} options={[{ value: 'portrait', label: 'Portrait' }, { value: 'landscape', label: 'Landscape' }]} />
+              <ChoiceButtons label="Page margins" value={[12, 6, 0].map(String).includes(String(margins.top)) && margins.top === margins.bottom && margins.top === margins.left && margins.top === margins.right ? String(margins.top) : 'custom'} onChange={(size) => { if (size !== 'custom') update({ margins: { top: Number(size), bottom: Number(size), left: Number(size), right: Number(size) } }); }} options={[{ value: '12', label: 'Normal 12 mm' }, { value: '6', label: 'Narrow 6 mm' }, { value: '0', label: 'None, edge to edge' }, { value: 'custom', label: 'Custom' }]} />
               <div className="grid grid-cols-2 gap-3">
                 <Slider label="Top" value={margins.top} min={0} max={40} step={1} onChange={(v) => setMargin('top', v)} />
                 <Slider label="Bottom" value={margins.bottom} min={0} max={40} step={1} onChange={(v) => setMargin('bottom', v)} />

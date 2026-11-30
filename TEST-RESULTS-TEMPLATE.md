@@ -484,3 +484,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L141 | Resume Word download has the Made with line when ticked, none when unticked | | |
 | L142 | Paper maker punch-hole guides clearly visible in preview and PDF | | |
 | L143 | Paper maker: single Binding and punch holes choice; both-sides switch appears with a margin | | |
+| L144 | Paper maker: page margins quick choice, margin line colour, preview matches paper size on phone | | |

@@ -1,7 +1,7 @@
 import { clipSegment, fit, r3, type Box } from './util';
 import { calligraphy, crossStitch, hexGrid, holeGuides, stampItem, storyboard, twoUpItems } from './extra';
 import { inkOf, restyle } from './style';
-import { BINDING_MM, DOT_RADIUS, HEADER_LABELS, PAGE_SIZES, WEIGHTS, canTwoUp, type HeaderField, type PaperSettings } from './types';
+import { BINDING_MM, DOT_RADIUS, HEADER_LABELS, MARGIN_COLORS, PAGE_SIZES, WEIGHTS, canTwoUp, type HeaderField, type PaperSettings } from './types';
 
 /** Everything on a sheet is a handful of simple shapes in millimetres, origin top-left. The SVG preview and the PDF export both draw this list. */
 /** Typefaces every PDF reader has, so nothing is downloaded: sans (Helvetica), serif (Times) and typewriter (Courier). */
@@ -92,7 +92,7 @@ function squareGrid(area: Rect, step: number, weight: number, color: string, maj
   return items;
 }
 
-function ruledLines(area: Rect, step: number, weight: number, color: string, marginLine: boolean, midline: boolean, startX = area.x): Item[] {
+function ruledLines(area: Rect, step: number, weight: number, color: string, marginLine: boolean, midline: boolean, startX = area.x, marginColor = ACCENT): Item[] {
   const items: Item[] = [];
   const left = startX;
   const right = area.x + area.w;
@@ -102,7 +102,7 @@ function ruledLines(area: Rect, step: number, weight: number, color: string, mar
   }
   if (marginLine) {
     const mx = r3(Math.min(area.x + area.w * 0.8, area.x + 22));
-    items.push({ t: 'line', x1: mx, y1: r3(area.y), x2: mx, y2: r3(area.y + area.h), w: weight * 1.3, c: ACCENT });
+    items.push({ t: 'line', x1: mx, y1: r3(area.y), x2: mx, y2: r3(area.y + area.h), w: weight * 1.3, c: marginColor });
   }
   return items;
 }
@@ -281,7 +281,7 @@ function buildPage(settings: PaperSettings, side: Side): Sheet {
   switch (settings.style) {
     case 'dot': fixed.push(...dotGrid(area, settings.dot.spacing, DOT_RADIUS[settings.dot.size], color)); break;
     case 'graph': fixed.push(...squareGrid(area, settings.graph.size, weight, color, settings.graph.major, settings.graph.axes)); break;
-    case 'lined': fixed.push(...ruledLines(area, settings.lined.spacing, weight, color, settings.lined.marginLine, settings.lined.midline)); break;
+    case 'lined': fixed.push(...ruledLines(area, settings.lined.spacing, weight, color, settings.lined.marginLine, settings.lined.midline, undefined, MARGIN_COLORS[settings.lined.marginColor].color)); break;
     case 'isometric': fixed.push(...isometric(area, settings.isometric.pitch, settings.isometric.mode, settings.isometric.axis, weight, color, DOT_RADIUS.medium)); break;
     case 'music': fixed.push(...musicLines(area, settings.music.mode, settings.music.space, settings.music.gap, settings.music.clefSpace, weight, color)); break;
     case 'hex': fixed.push(...hexGrid(area, settings.hex, weight, color)); break;
