@@ -1,6 +1,7 @@
 import type { PDFFont, PDFImage, PDFPage } from 'pdf-lib';
 import { buildSheet, hasBackSide, type FontId, type Item, type Sheet, type Side } from './geometry';
 import type { PaperSettings } from './types';
+import { pdfCredit } from '../pdf/printCredit';
 
 const PT = 72 / 25.4;
 
@@ -75,7 +76,9 @@ export async function embedImages(doc: import('pdf-lib').PDFDocument, sheets: Sh
 }
 
 /** The small grey "Made with" line at the bottom left of a page, the same as the one printed from the browser. */
-function drawCredit(page: import('pdf-lib').PDFPage, heightMm: number, text: string | null | undefined, fonts: Parameters<typeof drawItems>[3], lib: typeof import('pdf-lib')): void {
+function drawCredit(page: import('pdf-lib').PDFPage, heightMm: number, credit: string | null | undefined, fonts: Parameters<typeof drawItems>[3], lib: typeof import('pdf-lib')): void {
+  // Not passed = follow the visitor's choice (on until they turn it off). Pass null only for a file that must never carry the line.
+  const text = credit === undefined ? pdfCredit() : credit;
   if (!text) return;
   drawItems(page, [{ t: 'text', x: 6, y: heightMm - 3, size: 7, text, c: '#9a9a9a', bold: false, anchor: 'start' }], heightMm, fonts, lib);
 }
