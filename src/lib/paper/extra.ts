@@ -140,9 +140,9 @@ export function holeGuides(width: number, height: number, mode: PaperSettings['h
     if (p < 8 || p > along - 8) continue;
     const x = landscape ? p : fixedPos;
     const y = landscape ? fixedPos : p;
-    items.push({ t: 'ring', x: r3(x), y: r3(y), r: 3, w: 0.2, c: '#999999' });
-    items.push({ t: 'line', x1: r3(x - 4.5), y1: r3(y), x2: r3(x + 4.5), y2: r3(y), w: 0.15, c: '#999999' });
-    items.push({ t: 'line', x1: r3(x), y1: r3(y - 4.5), x2: r3(x), y2: r3(y + 4.5), w: 0.15, c: '#999999' });
+    items.push({ t: 'ring', x: r3(x), y: r3(y), r: 3.5, w: 0.4, c: '#6b7280' });
+    items.push({ t: 'line', x1: r3(x - 5.5), y1: r3(y), x2: r3(x + 5.5), y2: r3(y), w: 0.3, c: '#6b7280' });
+    items.push({ t: 'line', x1: r3(x), y1: r3(y - 5.5), x2: r3(x), y2: r3(y + 5.5), w: 0.3, c: '#6b7280' });
   }
   return items;
 }
