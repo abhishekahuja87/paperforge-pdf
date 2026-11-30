@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { pdfCredit } from '../../../lib/pdf/printCredit';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Download, Plus, Printer, RotateCcw, Trash2 } from 'lucide-react';
 import { Note, SelectField } from '../../common/CalcKit';
@@ -63,7 +62,7 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
   const toggleSection = (key: keyof CareSettings['visitSections']) => update({ visitSections: { ...s.visitSections, [key]: !s.visitSections[key] } });
 
   /** Builds the PDF and its file name; Save and Share both use it, so they always give the same file. */
-  const makePdf = async (): Promise<{ blob: Blob; name: string }> => ({ blob: pdfBlob(await buildPdfFromSheets(pages, `${s.kind} sheet`, pdfCredit())), name: generateFileName('health-sheet', 'pdf', { details: s.kind }) });
+  const makePdf = async (): Promise<{ blob: Blob; name: string }> => ({ blob: pdfBlob(await buildPdfFromSheets(pages, `${s.kind} sheet`)), name: generateFileName('health-sheet', 'pdf', { details: s.kind }) });
 
   const download = async () => {
     setBusy(true);

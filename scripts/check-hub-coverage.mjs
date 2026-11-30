@@ -10,6 +10,7 @@
  * Exit code is 1 when check 1, 3 or 4 fails. Check 2 is advice only.
  */
 import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const sections = read('src/config/homeSections.ts');
@@ -46,6 +47,10 @@ for (const match of hubs.matchAll(/path: ['"]([^'"]+)['"][\s\S]*?\n    descripti
 for (const tile of tiles.matchAll(/\{ collection: '(\w+)', label: '[^']*'(, blurb: '[^']+')?/g)) {
   if (!tile[2]) { say(`FAIL  hero tile "${tile[1]}" has no blurb`); failed = true; }
 }
+
+const credit = spawnSync(process.execPath, [new URL('./check-print-credit.mjs', import.meta.url).pathname], { encoding: 'utf8' });
+say(credit.stdout.trim());
+if (credit.status !== 0) failed = true;
 
 say(failed ? '\nSome checks failed.' : '\nAll required checks passed.');
 process.exit(failed ? 1 : 0);

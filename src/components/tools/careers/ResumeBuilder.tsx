@@ -15,6 +15,7 @@ import { generateFileName } from '../../../lib/pdf/naming';
 import { buildResumeWord } from '../../../lib/careers/resumeDocx';
 import { PrintCreditToggle } from '../../common/PrintCredit';
 import { printAs } from '../../../lib/pdf/printName';
+import { pdfCredit } from '../../../lib/pdf/printCredit';
 
 const STORAGE_KEY = 'mdu.resume.v1';
 const inputClass = 'mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900';
@@ -133,7 +134,10 @@ export const ResumeBuilder: React.FC = () => {
     setWordBusy(true);
     try {
       const { buildDocx } = await import('../../../lib/docx/write');
-      downloadBlob(await buildDocx(buildResumeWord(resume, style)), generateFileName('resume', 'docx'));
+      const model = buildResumeWord(resume, style);
+      const credit = pdfCredit(false);
+      if (credit) model.blocks.push({ type: 'p', runs: [{ text: credit }], size: 7, color: '#9a9a9a', before: 10, after: 0 });
+      downloadBlob(await buildDocx(model), generateFileName('resume', 'docx'));
       setMessage('Word file saved. Open it in Word, Google Docs or WPS Office to keep editing.');
     } catch { setMessage('The Word file could not be made. Please try again.'); }
     setWordBusy(false);

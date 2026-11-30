@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { pdfCredit } from '../../../lib/pdf/printCredit';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Download, Printer, RotateCcw } from 'lucide-react';
 import { Note, SelectField } from '../../common/CalcKit';
@@ -69,7 +68,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
   const setPaperValue = (patch: Partial<typeof paper>) => { setPaper((p) => ({ ...p, ...patch })); setIndex(0); };
 
   /** Builds the PDF and its file name; Save and Share both use it, so they always give the same file. */
-  const makePdf = async (): Promise<{ blob: Blob; name: string }> => ({ blob: pdfBlob(await buildPdfFromSheets(pages, def.label, pdfCredit())), name: generateFileName(def.id.replace(/-printable$/, ''), 'pdf') });
+  const makePdf = async (): Promise<{ blob: Blob; name: string }> => ({ blob: pdfBlob(await buildPdfFromSheets(pages, def.label)), name: generateFileName(def.id.replace(/-printable$/, ''), 'pdf') });
 
   const download = async () => {
     setBusy(true);

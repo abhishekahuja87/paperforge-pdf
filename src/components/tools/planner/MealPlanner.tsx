@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { pdfCredit } from '../../../lib/pdf/printCredit';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Download, Printer } from 'lucide-react';
@@ -68,7 +67,7 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
     update({ dishes: { ...settings.dishes, [String(weekday)]: { ...settings.dishes[String(weekday)], [meal]: value.slice(0, MAX_DISH) } } });
 
   /** Builds the PDF and its file name; Save and Share both use it, so they always give the same file. */
-  const makePdf = async (): Promise<{ blob: Blob; name: string }> => ({ blob: pdfBlob(await buildPdfFromSheets(pages, `${settings.kind} menu`, pdfCredit())), name: generateFileName('meal-planner', 'pdf', { details: detailsOf }) });
+  const makePdf = async (): Promise<{ blob: Blob; name: string }> => ({ blob: pdfBlob(await buildPdfFromSheets(pages, `${settings.kind} menu`)), name: generateFileName('meal-planner', 'pdf', { details: detailsOf }) });
 
   const download = async () => {
     setBusy(true);
