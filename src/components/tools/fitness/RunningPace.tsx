@@ -1,4 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../../components/common/KeptTool';
 import { InputGrid, Note, NumberField, ResultActions, SimpleTable, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { parseAmount } from '../../../lib/finance/format';
 import { RACES, formatClock, fromKm, paceSeconds, riegel, speed, splits, toKm, toSeconds, type DistanceUnit } from '../../../lib/fitness/running';
@@ -9,15 +11,15 @@ const MODES: Array<{ id: Mode; label: string }> = [{ id: 'pace', label: 'Find my
 
 const num = (text: string): number => Math.max(0, parseAmount(text));
 
-export const RunningPace: React.FC = () => {
-  const [mode, setMode] = useState<Mode>('pace');
-  const [unit, setUnit] = useState<DistanceUnit>('km');
-  const [distance, setDistance] = useState('5');
-  const [h, setH] = useState('0');
-  const [m, setM] = useState('30');
-  const [s, setS] = useState('0');
-  const [pm, setPm] = useState('6');
-  const [ps, setPs] = useState('0');
+const RunningPaceInner: React.FC = () => {
+  const [mode, setMode] = useKeptState<Mode>('pace', 'mode', 'pace');
+  const [unit, setUnit] = useKeptState<DistanceUnit>('pace', 'unit', 'km');
+  const [distance, setDistance] = useKeptState<string>('pace', 'distance', '5');
+  const [h, setH] = useKeptState<string>('pace', 'h', '0');
+  const [m, setM] = useKeptState<string>('pace', 'm', '30');
+  const [s, setS] = useKeptState<string>('pace', 's', '0');
+  const [pm, setPm] = useKeptState<string>('pace', 'pm', '6');
+  const [ps, setPs] = useKeptState<string>('pace', 'ps', '0');
 
   const result = useMemo(() => {
     const total = toSeconds(num(h), num(m), num(s));
@@ -81,4 +83,5 @@ export const RunningPace: React.FC = () => {
   );
 };
 
+export const RunningPace = withKept('pace', RunningPaceInner);
 export default RunningPace;

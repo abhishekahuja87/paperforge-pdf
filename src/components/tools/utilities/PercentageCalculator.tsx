@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../../components/common/KeptTool';
 import { CalcFooter, calcCard } from '../../common/CalcKit';
 import { fieldClass } from '../../common/FieldKit';
 import { acceptNumber, useShared } from '../../../lib/shareState';
@@ -25,17 +27,17 @@ const Field: React.FC<{ label: string; value: string; onChange: (v: string) => v
   );
 };
 
-export const PercentageCalculator: React.FC = () => {
-  const [a1, setA1] = useState('15');
-  const [b1, setB1] = useState('2400');
-  const [a2, setA2] = useState('45');
-  const [b2, setB2] = useState('180');
-  const [a3, setA3] = useState('80');
-  const [b3, setB3] = useState('100');
-  const [a4, setA4] = useState('20');
-  const [b4, setB4] = useState('500');
-  const [a5, setA5] = useState('25');
-  const [b5, setB5] = useState('60');
+const PercentageCalculatorInner: React.FC = () => {
+  const [a1, setA1] = useKeptState<string>('percent', 'a1', '15');
+  const [b1, setB1] = useKeptState<string>('percent', 'b1', '2400');
+  const [a2, setA2] = useKeptState<string>('percent', 'a2', '45');
+  const [b2, setB2] = useKeptState<string>('percent', 'b2', '180');
+  const [a3, setA3] = useKeptState<string>('percent', 'a3', '80');
+  const [b3, setB3] = useKeptState<string>('percent', 'b3', '100');
+  const [a4, setA4] = useKeptState<string>('percent', 'a4', '20');
+  const [b4, setB4] = useKeptState<string>('percent', 'b4', '500');
+  const [a5, setA5] = useKeptState<string>('percent', 'a5', '25');
+  const [b5, setB5] = useKeptState<string>('percent', 'b5', '60');
 
   const r1 = (num(a1) / 100) * num(b1);
   const r2 = (num(a2) / num(b2)) * 100;
@@ -73,4 +75,5 @@ export const PercentageCalculator: React.FC = () => {
   );
 };
 
+export const PercentageCalculator = withKept('percent', PercentageCalculatorInner);
 export default PercentageCalculator;

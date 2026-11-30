@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-11-30',
+    path: '/emi-calculator',
+    tool: 'EMI, FD, percentage, discount, running pace, cricket and lorem ipsum tools, tambola tickets',
+    title: 'Your numbers now stay after a refresh',
+    summary: 'These tools keep what you typed and chose in this browser only. The orange Clear saved button under each tool removes it and goes back to the examples.',
+  },
+  {
+    date: '2026-11-30',
     path: '/math-worksheet-generator',
     tool: 'Worksheets, recipe card, menu card, timetable and cleaning checklists',
     title: 'Your typed text now stays after a refresh',

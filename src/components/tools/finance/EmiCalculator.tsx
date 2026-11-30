@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useKeptState } from '../../../lib/persist/useKeptState';
+import { withKept } from '../../../components/common/KeptTool';
 import { CalcFooter, InputGrid, NumberField, SelectField, SimpleTable, Stat, StatGrid, calcCard } from '../../common/CalcKit';
 import { fieldClass } from '../../common/FieldKit';
 import { formatInr, parseAmount } from '../../../lib/finance/format';
@@ -16,13 +18,13 @@ import { ShareFileButton, shareFileButtonClass } from '../../common/ShareFileBut
 
 const noExtraInputs = (): ExtraInputs => ({ every: '', amount: '', start: '1', rows: [] });
 
-export const EmiCalculator: React.FC = () => {
-  const [amount, setAmount] = useState('2500000');
-  const [rate, setRate] = useState('8.5');
-  const [tenure, setTenure] = useState('20');
-  const [unit, setUnit] = useState('years');
+const EmiCalculatorInner: React.FC = () => {
+  const [amount, setAmount] = useKeptState<string>('emi', 'amount', '2500000');
+  const [rate, setRate] = useKeptState<string>('emi', 'rate', '8.5');
+  const [tenure, setTenure] = useKeptState<string>('emi', 'tenure', '20');
+  const [unit, setUnit] = useKeptState<string>('emi', 'unit', 'years');
   const [extraInputs, setExtraInputs] = useState<ExtraInputs>(noExtraInputs);
-  const [view, setView] = useState<'yearly' | 'monthly'>('yearly');
+  const [view, setView] = useKeptState<'yearly' | 'monthly'>('emi', 'view', 'yearly');
   const [startMonth, setStartMonth] = useState('');
 
   const principal = parseAmount(amount);
@@ -118,4 +120,5 @@ export const EmiCalculator: React.FC = () => {
   );
 };
 
+export const EmiCalculator = withKept('emi', EmiCalculatorInner);
 export default EmiCalculator;

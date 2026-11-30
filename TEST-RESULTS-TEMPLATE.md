@@ -492,3 +492,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L149 | New fonts (rounded, elegant, handwriting) in preview, print and PDF | | |
 | L150 | Invitation card maker and price tag maker keep typed text after refresh; clear works | | |
 | L151 | Record sheets (recipe, menu, worksheets, timetable, cleaning) keep typed text; sensitive sheets never do | | |
+| L152 | Calculators and small tools keep typed numbers after refresh; one Clear saved button each | | |

@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useKeptState } from '../../../../lib/persist/useKeptState';
+import { withKept } from '../../../../components/common/KeptTool';
 import { Download, Shuffle } from 'lucide-react';
 import { Note } from '../../../common/CalcKit';
 import { card, heading } from '../../../common/PanelKit';
@@ -24,11 +26,11 @@ const Ticket: React.FC<{ ticket: TambolaTicket; number: number; colour: string }
   </div>
 );
 
-export const TicketMaker: React.FC = () => {
-  const [books, setBooks] = useState(1);
-  const [title, setTitle] = useState('Tambola');
-  const [footer, setFooter] = useState('');
-  const [theme, setTheme] = useState('orange');
+const TicketMakerInner: React.FC = () => {
+  const [books, setBooks] = useKeptState<number>('tambola', 'books', 1);
+  const [title, setTitle] = useKeptState<string>('tambola', 'title', 'Tambola');
+  const [footer, setFooter] = useKeptState<string>('tambola', 'footer', '');
+  const [theme, setTheme] = useKeptState<string>('tambola', 'theme', 'orange');
   const [seed, setSeed] = useState(0);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -106,3 +108,5 @@ export const TicketMaker: React.FC = () => {
     </div>
   );
 };
+
+export const TicketMaker = withKept('tambola', TicketMakerInner);
