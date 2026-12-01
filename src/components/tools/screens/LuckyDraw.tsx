@@ -12,17 +12,21 @@ import { readTheme, type Theme } from '../../../lib/screens/timed';
 import { usePersisted } from '../../../lib/screens/usePersisted';
 import { parseList, randomInt } from '../../../lib/toolkit/pick';
 import { ThemePicker } from '../shared/ThemePicker';
+import { themeLabel } from '../../../lib/screens/timed';
 import { LogoField } from './LogoField';
 import { ScreenShell } from './ScreenShell';
+import { SizePicker } from './SizePicker';
+import { MEDIUM_SIZES, SIZE_FACTOR, readSize, type SizeId } from '../../../lib/screens/sizes';
 import { CHECK, FIELD, LABEL, OUTLINE } from './ui';
 
 type Source = 'range' | 'list';
-interface Saved { source: Source; from: number; to: number; prefix: string; digits: number; list: string; prizes: string; title: string; sound: boolean; theme: Theme; logo: string }
-const DEFAULTS: Saved = { source: 'range', from: 1, to: 100, prefix: '', digits: 3, list: '', prizes: '', title: 'Lucky draw', sound: true, theme: 'dark', logo: '' };
-const read = (value: unknown): Saved | null => (isRecord(value) ? {
+interface Saved { source: Source; from: number; to: number; prefix: string; digits: number; list: string; prizes: string; title: string; sound: boolean; theme: Theme; logo: string; textSize: SizeId }
+const DEFAULTS: Saved = { source: 'range', from: 1, to: 100, prefix: '', digits: 3, list: '', prizes: '', title: 'Lucky draw', sound: true, theme: 'dark', logo: '', textSize: 'm' };
+const readBase = (value: unknown): Omit<Saved, 'textSize'> | null => (isRecord(value) ? {
   source: oneOf(value.source, ['range', 'list'] as const, 'range'), from: num(value.from, 1), to: num(value.to, 100), prefix: str(value.prefix), digits: num(value.digits, 3), list: str(value.list), prizes: str(value.prizes),
   title: str(value.title, 'Lucky draw'), sound: bool(value.sound, true), theme: readTheme(value.theme), logo: str(value.logo),
 } : null);
+const read = (value: unknown): Saved | null => { const base = readBase(value); return base ? { ...base, textSize: readSize(isRecord(value) ? value.textSize : undefined) } : null; };
 interface Result { ticket: string; prize: string }
 const reduced = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -110,10 +114,11 @@ export const LuckyDraw: React.FC = () => {
               <label className={LABEL}>Heading<input type="text" value={saved.title} onChange={(event) => setSaved({ ...saved, title: event.target.value })} className={FIELD} /></label>
             </div>
           </MakerSection>
-          <MakerSection step={3} title="Screen options" summary={`${saved.theme}${saved.sound ? ' · ticking sound' : ''}`} openOnDesktop rememberAs="draw-screen">
+          <MakerSection step={3} title="Screen options" summary={`${themeLabel(saved.theme)}${saved.sound ? ' · ticking sound' : ''}`} openOnDesktop rememberAs="draw-screen">
             <div className="grid items-start gap-4 md:grid-cols-2">
               <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Ticking sound while drawing</label>
               <ThemePicker name="draw-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+              <SizePicker value={{ ...MEDIUM_SIZES, text: saved.textSize }} onChange={(sizes) => setSaved({ ...saved, textSize: sizes.text })} show={['text']} />
               <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} label="Logo in the corner (optional, for example your society or shop)" /></div>
             </div>
           </MakerSection>
@@ -146,7 +151,7 @@ export const LuckyDraw: React.FC = () => {
         )}
       />
       {full && (
-        <ScreenShell surface={style.surface} label="Lucky draw" onClose={close} bar={bar} onKey={onKey} logo={saved.logo || undefined}>
+        <ScreenShell surface={style.surface} label="Lucky draw" onClose={close} bar={bar} onKey={onKey} logo={saved.logo || undefined} scale={SIZE_FACTOR[saved.textSize]}>
           <div className="m-auto flex w-full max-w-6xl flex-col items-center gap-4 px-6 text-center">
             <p className={`text-[clamp(1.4rem,4vw,3.4rem)] font-bold uppercase tracking-widest ${style.accent}`}>{nextPrize || saved.title.trim() || 'Lucky draw'}</p>
             <p className="max-w-full break-words text-[clamp(4rem,20vw,16rem)] font-black leading-none tabular-nums" aria-live="polite">{shown || '?'}</p>

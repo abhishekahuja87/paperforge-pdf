@@ -9,20 +9,24 @@ import { callNext, formatToken, type TokenState } from '../../../lib/screens/clo
 import { bool, isRecord, num, str } from '../../../lib/screens/read';
 import { usePersisted } from '../../../lib/screens/usePersisted';
 import { ThemePicker } from '../shared/ThemePicker';
+import { themeLabel } from '../../../lib/screens/timed';
 import { THEME_STYLES } from '../../../lib/screens/themes';
 import { readTheme, type Theme } from '../../../lib/screens/timed';
 import { LogoField } from './LogoField';
 import { ScreenShell } from './ScreenShell';
+import { SizePicker } from './SizePicker';
+import { MEDIUM_SIZES, SIZE_FACTOR, readSize, type SizeId } from '../../../lib/screens/sizes';
 import { CHECK, FIELD, LABEL, OUTLINE } from './ui';
 
-interface Saved { state: TokenState; width: number; sound: boolean; theme: Theme; logo: string }
-const DEFAULTS: Saved = { state: { prefix: '', current: 0, last: [], counter: '' }, width: 2, sound: true, theme: 'dark', logo: '' };
-const read = (value: unknown): Saved | null => {
+interface Saved { state: TokenState; width: number; sound: boolean; theme: Theme; logo: string; textSize: SizeId }
+const DEFAULTS: Saved = { state: { prefix: '', current: 0, last: [], counter: '' }, width: 2, sound: true, theme: 'dark', logo: '', textSize: 'm' };
+const readBase = (value: unknown): Omit<Saved, 'textSize'> | null => {
   if (!isRecord(value) || !isRecord(value.state)) return null;
   const last = Array.isArray(value.state.last) ? value.state.last.filter((entry): entry is number => typeof entry === 'number').slice(0, 6) : [];
   return { state: { prefix: str(value.state.prefix), current: Math.max(0, num(value.state.current, 0)), last, counter: str(value.state.counter) }, width: Math.min(5, Math.max(1, num(value.width, 2))), sound: bool(value.sound, true), theme: readTheme(value.theme, value.light), logo: str(value.logo) };
 };
 
+const read = (value: unknown): Saved | null => { const base = readBase(value); return base ? { ...base, textSize: readSize(isRecord(value) ? value.textSize : undefined) } : null; };
 /** A "now serving" display for a clinic, shop, office or bank counter. The staff press Next; the screen shows the number. */
 export const QueueToken: React.FC = () => {
   const [saved, setSaved] = usePersisted<Saved>('mdu-token-v1', DEFAULTS, read);
@@ -65,10 +69,11 @@ export const QueueToken: React.FC = () => {
               <label className={LABEL}>Jump to number<input type="number" inputMode="numeric" min={0} value={state.current} onChange={(event) => patch({ current: Math.max(0, Math.round(Number(event.target.value)) || 0) })} className={FIELD} /></label>
             </div>
           </MakerSection>
-          <MakerSection step={2} title="Screen options" summary={`${saved.theme}${saved.sound ? ' · chime' : ''}${saved.logo ? ' · logo' : ''}`} openOnDesktop rememberAs="token-screen">
+          <MakerSection step={2} title="Screen options" summary={`${themeLabel(saved.theme)}${saved.sound ? ' · chime' : ''}${saved.logo ? ' · logo' : ''}`} openOnDesktop rememberAs="token-screen">
             <div className="grid items-start gap-4 md:grid-cols-2">
               <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Chime when the next number is called</label>
               <ThemePicker name="token-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+              <SizePicker value={{ ...MEDIUM_SIZES, text: saved.textSize }} onChange={(sizes) => setSaved({ ...saved, textSize: sizes.text })} show={['text']} />
               <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} label="Logo in the corner (optional, for example your clinic or shop)" /></div>
             </div>
           </MakerSection>
@@ -101,7 +106,7 @@ export const QueueToken: React.FC = () => {
         )}
       />
       {full && (
-        <ScreenShell surface={surface} label="Now serving display" onClose={close} bar={bar} onKey={onKey} logo={saved.logo || undefined}>
+        <ScreenShell surface={surface} label="Now serving display" onClose={close} bar={bar} onKey={onKey} logo={saved.logo || undefined} scale={SIZE_FACTOR[saved.textSize]}>
           <div className="m-auto flex w-full max-w-6xl flex-col items-center gap-4 px-6 text-center">
             <p className={`text-[clamp(1.4rem,4vw,3.4rem)] font-bold uppercase tracking-widest ${style.accent}`}>{state.counter.trim() || 'Now serving'}</p>
             <p className="text-[clamp(6rem,30vw,26rem)] font-black leading-none tabular-nums" aria-live="polite">{state.current === 0 ? '—' : show(state.current)}</p>

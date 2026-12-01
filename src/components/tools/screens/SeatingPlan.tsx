@@ -11,18 +11,24 @@ import { readTheme, type Theme } from '../../../lib/screens/timed';
 import { usePersisted } from '../../../lib/screens/usePersisted';
 import { parseList } from '../../../lib/toolkit/pick';
 import { ThemePicker } from '../shared/ThemePicker';
+import { themeLabel } from '../../../lib/screens/timed';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { LogoField } from './LogoField';
 import { ScreenShell } from './ScreenShell';
+import { SizePicker } from './SizePicker';
+import { MEDIUM_SIZES, SIZE_FACTOR, readSize, type SizeId } from '../../../lib/screens/sizes';
 import { FIELD, LABEL, OUTLINE } from './ui';
 
-interface Saved { title: string; names: string; columns: number; mode: SeatMode; grid: string[][]; theme: Theme; logo: string }
-const DEFAULTS: Saved = { title: 'Seating plan', names: '', columns: 4, mode: 'shuffled', grid: [], theme: 'light', logo: '' };
-const read = (value: unknown): Saved | null => {
+interface Saved { title: string; names: string; columns: number; mode: SeatMode; grid: string[][]; theme: Theme; logo: string; textSize: SizeId }
+/** A sample class of 16 already seated, so the board can go on screen at once. Replace the names with your own. */
+const SAMPLE_NAMES = 'Aarav\nAnanya\nArjun\nDiya\nIshaan\nKavya\nKabir\nMeera\nNikhil\nPriya\nRohan\nSara\nTanvi\nVihaan\nYash\nZoya';
+const DEFAULTS: Saved = { title: 'Seating plan', names: SAMPLE_NAMES, columns: 4, mode: 'shuffled', grid: seatGrid(seatNames(SAMPLE_NAMES.split('\n'), 'listed'), 4), theme: 'light', logo: '', textSize: 'm' };
+const readBase = (value: unknown): Omit<Saved, 'textSize'> | null => {
   if (!isRecord(value)) return null;
   const grid = Array.isArray(value.grid) ? value.grid.filter(Array.isArray).slice(0, 60).map((row) => (row as unknown[]).slice(0, 12).map((cell) => str(cell))) : [];
   return { title: str(value.title, 'Seating plan'), names: str(value.names), columns: Math.max(1, Math.min(12, num(value.columns, 4))), mode: oneOf(value.mode, ['listed', 'shuffled', 'alphabetical'] as const, 'shuffled'), grid, theme: readTheme(value.theme, undefined), logo: str(value.logo) };
 };
+const read = (value: unknown): Saved | null => { const base = readBase(value); return base ? { ...base, textSize: readSize(isRecord(value) ? value.textSize : undefined) } : null; };
 const MODES: Array<[SeatMode, string]> = [['shuffled', 'Mix them up'], ['listed', 'Keep my order'], ['alphabetical', 'A to Z']];
 
 const Grid: React.FC<{ grid: string[][]; big?: boolean; picked?: [number, number] | null; onPick?: (row: number, column: number) => void; cell: string }> = ({ grid, big, picked, onPick, cell }) => (
@@ -97,9 +103,10 @@ export const SeatingPlan: React.FC = () => {
               </div>
             </MakerSection>
           )}
-          <MakerSection step={saved.grid.length > 0 ? 4 : 3} title="Screen options" summary={`${saved.theme}${saved.logo ? ' · logo' : ''}`} openOnDesktop rememberAs="seating-screen">
+          <MakerSection step={saved.grid.length > 0 ? 4 : 3} title="Screen options" summary={`${themeLabel(saved.theme)}${saved.logo ? ' · logo' : ''}`} openOnDesktop rememberAs="seating-screen">
             <div className="grid items-start gap-4 md:grid-cols-2">
               <ThemePicker name="seating-theme" label="Screen colour" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+              <SizePicker value={{ ...MEDIUM_SIZES, text: saved.textSize }} onChange={(sizes) => setSaved({ ...saved, textSize: sizes.text })} show={['text']} />
               <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} />
             </div>
           </MakerSection>
@@ -141,7 +148,7 @@ export const SeatingPlan: React.FC = () => {
         )}
       />
       {full && (
-        <ScreenShell surface={style.surface} label="Seating plan" onClose={close} logo={saved.logo || undefined}>
+        <ScreenShell surface={style.surface} label="Seating plan" onClose={close} logo={saved.logo || undefined} scale={SIZE_FACTOR[saved.textSize]}>
           <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 sm:px-10">
             <h2 className="text-center text-[clamp(1.6rem,4.5vw,3.6rem)] font-black leading-tight">{saved.title.trim() || 'Seating plan'}</h2>
             <p className={`text-center text-xs font-bold uppercase tracking-widest ${style.muted}`}>Front of the class</p>

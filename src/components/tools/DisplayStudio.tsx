@@ -453,7 +453,6 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
                 {errors.map((error) => <p key={error}>{error}</p>)}
               </div>
             )}
-            {notice && <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">{notice}</p>}
 
             <MakerSection step={1} title={ui.yourSlidePlaylist} summary={`${slideCount} of ${slides.length} slides included`} openAlways openOnDesktop rememberAs="display-slides">
               <div className="flex flex-wrap items-center gap-1.5">
@@ -463,6 +462,8 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
                 <button type="button" className={smallControl} onClick={() => setSlides((items) => items.map((slide) => ({ ...slide, included: false })))}>Hide all</button>
                 <button type="button" className={`${smallControl} text-rose-700 hover:bg-rose-50`} onClick={clearSlides}><Trash2 className="h-4 w-4" aria-hidden="true" />Clear</button>
               </div>
+              {/* What the last action did, as a quiet line in the playlist (the other tools have no coloured banners). */}
+              <p role="status" aria-live="polite" className="mt-1.5 text-[11px] text-stone-500 empty:hidden">{notice}</p>
               {/* One small row per slide: thumbnail, name and remove; Show, preview, order and seconds; then the caption. It fits a phone. */}
               <ol className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-1.5 xl:grid-cols-2">
                 {slides.map((slide, index) => {

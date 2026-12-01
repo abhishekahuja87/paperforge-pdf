@@ -14,12 +14,16 @@ import { ConfirmButton } from '../shared/ConfirmButton';
 import { ThemePicker } from '../shared/ThemePicker';
 import { LogoField } from './LogoField';
 import { ScreenShell } from './ScreenShell';
+import { SizePicker } from './SizePicker';
+import { MEDIUM_SIZES, SIZE_FACTOR, readSize, type SizeId } from '../../../lib/screens/sizes';
 import { CHECK, FIELD, LABEL, OUTLINE } from './ui';
 
-interface Saved { text: string; remove: boolean; sound: boolean; theme: Theme; logo: string }
-const DEFAULTS: Saved = { text: '', remove: false, sound: true, theme: 'dark', logo: '' };
-const read = (value: unknown): Saved | null => (isRecord(value) ? { text: str(value.text), remove: bool(value.remove, false), sound: bool(value.sound, true), theme: readTheme(value.theme), logo: str(value.logo) } : null);
+interface Saved { text: string; remove: boolean; sound: boolean; theme: Theme; logo: string; textSize: SizeId }
+const readBase = (value: unknown): Omit<Saved, 'textSize'> | null => (isRecord(value) ? { text: str(value.text), remove: bool(value.remove, false), sound: bool(value.sound, true), theme: readTheme(value.theme), logo: str(value.logo) } : null);
+const read = (value: unknown): Saved | null => { const base = readBase(value); return base ? { ...base, textSize: readSize(isRecord(value) ? value.textSize : undefined) } : null; };
 const SAMPLE = 'Asha\nRahul\nMeera\nKabir\nIsha\nVikram';
+/** The sample names are on the wheel, so Spin works at once. */
+const DEFAULTS: Saved = { text: SAMPLE, remove: false, sound: true, theme: 'dark', logo: '', textSize: 'm' };
 const MAX_SLICES = 40;
 const reduced = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -113,6 +117,7 @@ export const SpinnerWheel: React.FC = () => {
                 <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Sound when the wheel stops</label>
               </div>
               <ThemePicker name="wheel-theme" label="Big screen colour" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+              <SizePicker value={{ ...MEDIUM_SIZES, text: saved.textSize }} onChange={(sizes) => setSaved({ ...saved, textSize: sizes.text })} show={['text']} />
               <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} /></div>
             </div>
           </MakerSection>
@@ -136,12 +141,17 @@ export const SpinnerWheel: React.FC = () => {
             )}
             summary={winner ? <>Winner: <strong>{winner}</strong></> : options.length > 0 ? `${options.length} ${options.length === 1 ? 'choice' : 'choices'} on the wheel. Each has the same chance.` : undefined}
             action={<ShowButton onClick={spin} disabled={spinning || options.length === 0} label={spinning ? 'Spinning…' : 'Spin the wheel'} />}
-            extras={<button type="button" onClick={() => setFull(true)} disabled={options.length === 0} className={`${OUTLINE} w-full`}><Maximize className="h-4 w-4" aria-hidden="true" />Show on the big screen</button>}
+            extras={(
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => setFull(true)} disabled={options.length === 0} className={`${OUTLINE} flex-1`}><Maximize className="h-4 w-4" aria-hidden="true" />Show on the big screen</button>
+                <ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setRemoved([]); setWinner(''); }} disabled={saved.text === DEFAULTS.text && removed.length === 0 && !winner} />
+              </div>
+            )}
           />
         )}
       />
       {full && (
-        <ScreenShell surface={style.surface} label="Spinner wheel" onClose={close} bar={bar} onKey={onKey} logo={saved.logo || undefined}>
+        <ScreenShell surface={style.surface} label="Spinner wheel" onClose={close} bar={bar} onKey={onKey} logo={saved.logo || undefined} scale={SIZE_FACTOR[saved.textSize]}>
           <div className="m-auto flex w-full flex-col items-center gap-3 px-4 py-4 text-center">
             <Wheel options={options} rotation={rotation} ms={ms} size="min(62vh, 92vw)" />
             <p aria-live="polite" className="min-h-[1.2em] break-words text-[clamp(2rem,7vw,5rem)] font-black leading-tight">{winner}</p>

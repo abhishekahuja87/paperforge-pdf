@@ -38,16 +38,16 @@
     ],
     "menu-board-display": [
       [
-        "Pick a sample or start empty",
-        "Start from a cafe menu, daily specials or a price list, then replace the names and prices with your own, or paste many lines at once."
+        "Pick a ready board",
+        "Twelve boards are ready, from a cafe and a restaurant to a sweet shop, an ice cream parlour and a salon price list. Each brings its own items, colours and layout; the cafe board is ready the first time you open the page."
       ],
       [
-        "Add items, sections and prices",
-        "Each item has a name, a price, an optional note and an optional section such as Hot drinks or Snacks."
+        "Change the items and prices",
+        "Each item has a name, a price, an optional note, an optional section such as Hot drinks, an optional emoji icon and an optional picture. Paste many lines at once if you have a list."
       ],
       [
-        "Choose how it looks",
-        "Set how many items show on each screen, how many seconds each screen stays, a rupee or other symbol before prices and a screen colour."
+        "Choose the look",
+        "Pick List, Two columns or Picture cards, one of 19 light or dark screen colours, the size of the words and pictures, a faded background picture and your logo."
       ],
       [
         "Show it on the screen",
@@ -83,7 +83,7 @@
       ],
       [
         "Choose the style",
-        "Show times as 12-hour or 24-hour, show or hide the clock, and choose a light or dark screen."
+        "Show times as 12-hour or 24-hour, show or hide the clock, choose one of 19 light or dark screen colours and the size of the words."
       ],
       [
         "Show it on the screen",
@@ -128,8 +128,8 @@
     ],
     "step-by-step-routine-display": [
       [
-        "Pick a ready routine or start empty",
-        "Start from Morning stretch, Desk break, Cool-down stretch, Breathing and relaxing, Kids’ morning routine or Classroom stations, or build your own from scratch."
+        "Pick a ready routine",
+        "Morning stretch is ready the first time you open the page. Or start from Desk break, Cool-down stretch, Breathing and relaxing, Kids’ morning routine or Classroom stations."
       ],
       [
         "Add steps with pictures or your own",
@@ -137,7 +137,7 @@
       ],
       [
         "Set the screen",
-        "Choose the get ready time, the soft beep, the big countdown, a light or dark screen and an optional logo in the corner."
+        "Choose the get ready time, the soft beep, the big countdown, one of 19 light or dark screen colours, the size of the words, pictures and timer, and an optional logo in the corner."
       ],
       [
         "Start the routine",
@@ -308,11 +308,15 @@
         ],
         [
           "How many items can I show?",
-          "Up to 300 items. Choose 3 to 10 items on each screen so the text stays large enough to read from the queue, and the board moves through all of them."
+          "Up to 300 items. Choose 3 to 12 items on each screen; Two columns fits more on one screen and Picture cards fewer, so the text stays large enough to read from the queue. The board moves through all of them."
         ],
         [
           "Can I add pictures of dishes or my logo?",
-          "Yes. Each item can have its own small picture, shown beside its name and price, and you can add your shop logo to the corner of the screen. Pictures are shrunk in your browser and kept only on this device. You can use the board with no pictures at all."
+          "Yes. Each item can have its own picture or an emoji icon, shown beside its name in a list or big on a picture card. You can add a background picture, shown faded behind the menu, and your shop logo in the corner. Pictures are shrunk in your browser and kept only on this device. You can use the board with no pictures at all."
+        ],
+        [
+          "Which designs are there?",
+          "Twelve ready boards: Cafe on kraft paper, Restaurant in black and gold with two columns, Juice and shake bar in mint cards, Bakery in blush cards, Sweet shop in maroon with prices per kg, Pizza and fast food, Tea stall on a chalkboard, Ice cream parlour in lavender, Salon price list, Tiffin and thali, Daily specials and a plain Price list. You can change the colour, layout and sizes of any of them."
         ],
         [
           "Is my information uploaded or stored?",
@@ -479,6 +483,10 @@
         [
           "Can I paste a list of steps?",
           "Yes. Choose Paste many at once and put one step per line in the form name, cue, seconds. The cue and seconds are optional."
+        ],
+        [
+          "Can I make the picture bigger and the words smaller?",
+          "Yes. Under Size on the screen, set Words, Pictures and Timer to Small, Medium, Large or Extra large. A routine starts with large pictures and small words and timer. On a landscape screen the picture sits on the left and the words and timer on the right, so the picture can be tall."
         ],
         [
           "Is this medical advice?",
@@ -685,6 +693,13 @@
           "paragraphs": [
             "A menu screen by the counter helps customers decide before they reach the front of the queue. This page turns any TV or monitor with a browser into a menu board: type the items and prices, choose how many show at once and leave it running.",
             "Items are grouped into sections such as hot drinks, cold drinks and snacks, with each section shown on its own screen and long sections split across pages."
+          ]
+        },
+        {
+          "heading": "Twelve ready boards and three layouts",
+          "paragraphs": [
+            "Each ready board is a complete example you can change: the cafe board lists masala chai, filter coffee and samosa under Hot drinks, Cold drinks and Snacks on kraft paper; the restaurant board shows starters, main course, breads and desserts in two columns on black and gold; the sweet shop board gives kaju katli and laddoo prices per kg on maroon.",
+            "List puts a dotted line between each name and its price, the way a printed menu does. Two columns fits eight or more items on one screen. Picture cards show a big picture or emoji for each item, which suits juice bars, bakeries and ice cream counters where people choose by looking."
           ]
         },
         {

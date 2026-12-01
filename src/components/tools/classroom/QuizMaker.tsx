@@ -38,7 +38,8 @@ const sampleQuestions = (): QuizQuestion[] => SAMPLE.map((entry) => ({
 function loadQuiz(): Quiz {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    return (raw ? readQuiz(JSON.parse(raw)) : null) ?? emptyQuiz();
+    // A first visit opens on the sample quiz, so Start works at once.
+    return (raw ? readQuiz(JSON.parse(raw)) : null) ?? { ...emptyQuiz(), title: 'Sample quiz', subject: 'Maths', questions: sampleQuestions() };
   } catch {
     return emptyQuiz();
   }
