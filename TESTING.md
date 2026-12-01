@@ -1552,3 +1552,4 @@ Checked at 1366 x 768, 768 x 1024 and 375 x 812: the preview label stays below t
 - [ ] Paper maker, meal planner, care sheets and record sheets: the Font buttons work and nothing overlaps.
 - [ ] Paper maker, Meal planner, Care sheets and Record sheets: Font is now a drop-down and the colour swatches are a little smaller; picking each still changes the preview and the PDF.
 - [ ] Planner pages: the guide (steps, questions), the article and the related tools look exactly like on the other tools (same width, one column, white cards). Under the planner the small notes are plain grey lines plus the amber holiday note, with no "Good to know" box.
+- [ ] Planner preview panel: same light grey panel and plain "Live preview" label as the paper maker and meal planner (no white card, no green label).
