@@ -1,13 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronUp, Search } from 'lucide-react';
+import { ChevronDown, ChevronUp, Download, RotateCcw, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PdfFileBar } from '../../common/PdfFileBar';
-import { UploadNote } from '../../common/UploadNote';
-import { copyText, downloadBlob } from '../../../lib/browserTools';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ShareFileButton } from '../../common/ShareFileButton';
+import { saveBlob } from '../../../lib/images/canvas';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { buildTable, DEFAULT_OPTIONS, findRecordSets, recordsOf } from '../../../lib/devtools/jsonToCsv';
 import { childrenOf, isContainer, jsonStats, kindOf, parseJson, pathKey, pathLabel, searchJson, sortKeysDeep, valueAtKeys, type JsonKind } from '../../../lib/devtools/jsonTree';
-import { CopyButton, ChoiceButtons, fieldClass } from '../../common/FieldKit';
+import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
+import { CopyMain, DevLayout, OutputBox, ResultPanel, panelSecond } from './DevLayout';
 import { Toggle } from '../../common/PanelKit';
 import { DataTable } from './DataTable';
 import { JsonInput } from './JsonInput';
@@ -105,11 +108,7 @@ export const JsonViewer: React.FC = () => {
   }, [table, filter]);
 
   if (!source || root === null || !stats) {
-    return (
-      <section className="mx-auto min-w-0">
-        <JsonInput onLoad={load} sample={SAMPLE} actionLabel="View JSON" error={error} />
-      </section>
-    );
+    return <JsonInput onLoad={load} sample={SAMPLE} actionLabel="View JSON" error={error} />;
   }
 
   budget.current.left = NODE_BUDGET;
@@ -121,62 +120,41 @@ export const JsonViewer: React.FC = () => {
   const go = (step: number) => { if (search.hits.length) setHitIndex((safeHit + step + search.hits.length) % search.hits.length); };
   const container = isContainer(selectedValue);
   const valueText = selectedValue === undefined ? '' : JSON.stringify(selectedValue, null, 2);
+  const saveName = generateFileName('formatted-json', 'json', { base: source.name || 'data' });
+  const makeFile = () => new File([pretty || JSON.stringify(root, null, Number(indent))], saveName, { type: 'application/json' });
+  const facts = [`${stats.counts.object.toLocaleString('en-IN')} objects`, `${stats.counts.array.toLocaleString('en-IN')} lists`, `${(stats.counts.string + stats.counts.number + stats.counts.boolean + stats.counts.null).toLocaleString('en-IN')} values`, `${stats.keys.toLocaleString('en-IN')} keys`, `${stats.maxDepth} levels deep`];
 
   return (
-    <section className="mx-auto min-w-0 space-y-4">
-      <PdfFileBar name={source.name || 'Pasted JSON'} size={source.size} onChange={() => { setSource(null); setError(''); }} />
-
-      <ul className="flex flex-wrap gap-1.5 text-[11px] text-slate-600" aria-label="What is in this JSON">
-        {[[`${stats.counts.object.toLocaleString('en-IN')} objects`], [`${stats.counts.array.toLocaleString('en-IN')} lists`], [`${(stats.counts.string + stats.counts.number + stats.counts.boolean + stats.counts.null).toLocaleString('en-IN')} values`], [`${stats.keys.toLocaleString('en-IN')} keys`], [`${stats.maxDepth} levels deep`]].map(([text]) => <li key={text} className="rounded-full bg-slate-100 px-2.5 py-1">{text}</li>)}
-      </ul>
-
-      <ChoiceButtons label="View as" value={mode} onChange={(value) => setMode(value as 'tree' | 'table' | 'text')} options={[{ value: 'tree', label: 'Tree' }, { value: 'table', label: 'Table' }, { value: 'text', label: 'Formatted text' }]} />
-
-      {mode === 'tree' && (
-        <>
-          <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-3">
-            <div className="flex flex-wrap gap-2">
-              <button type="button" className={BUTTON} onClick={() => { setLevel(Infinity); setOverrides(new Map()); }}>Expand all</button>
-              <button type="button" className={BUTTON} onClick={() => { setLevel(1); setOverrides(new Map()); }}>Collapse all</button>
-              {[1, 2, 3, 4].map((n) => <button key={n} type="button" className={BUTTON} onClick={() => { setLevel(n); setOverrides(new Map()); }} title={`Open down to level ${n}`}>Level {n}</button>)}
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <label className="relative min-w-0 flex-1 basis-56">
-                <span className="sr-only">Search keys and values</span>
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-                <input value={query} onChange={(event) => { setQuery(event.target.value); setHitIndex(0); }} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); go(event.shiftKey ? -1 : 1); } }} placeholder="Search keys and values" className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm" />
-              </label>
-              {query.trim() && (
-                <div className="flex items-center gap-1.5 text-xs text-slate-600" aria-live="polite">
-                  <span>{search.hits.length ? `${safeHit + 1} of ${search.hits.length}${search.capped ? '+' : ''}` : 'No match'}</span>
-                  <button type="button" className={BUTTON} onClick={() => go(-1)} disabled={!search.hits.length} aria-label="Previous match"><ChevronUp className="h-4 w-4" aria-hidden="true" /></button>
-                  <button type="button" className={BUTTON} onClick={() => go(1)} disabled={!search.hits.length} aria-label="Next match"><ChevronDown className="h-4 w-4" aria-hidden="true" /></button>
-                </div>
-              )}
-            </div>
-            <Toggle label="Sort keys A to Z" checked={sorted} onChange={setSorted} />
-          </div>
-
-          <div ref={frame} role="tree" aria-label="JSON tree" className="max-h-[36rem] overflow-auto rounded-xl border border-slate-200 bg-white p-2">
-            <JsonTreeNode value={root} keys={[]} kinds={[]} depth={0} ctx={ctx} />
-          </div>
-
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs" aria-live="polite">
-            {selected ? (
+    <DevLayout
+      options={<>
+        <PdfFileBar name={source.name || 'Pasted JSON'} size={source.size} onChange={() => { setSource(null); setError(''); }} />
+        <MakerSection step={1} title="View and search" summary={`${mode === 'tree' ? 'Tree' : mode === 'table' ? 'Table' : 'Formatted text'}${query.trim() ? ` · “${query.trim()}”` : ''}${sorted ? ' · keys A to Z' : ''}`} openAlways openOnDesktop rememberAs="json-viewer-view">
+          <div className="space-y-3">
+            <ChoiceButtons label="View as" value={mode} onChange={(value) => setMode(value as 'tree' | 'table' | 'text')} options={[{ value: 'tree', label: 'Tree' }, { value: 'table', label: 'Table' }, { value: 'text', label: 'Formatted text' }]} />
+            {mode === 'tree' && (
               <>
-                <p className="font-semibold text-slate-700">Selected: <span className="break-all font-mono font-normal text-slate-900">{selectedPath}</span> <span className="text-slate-500">({kindOf(selectedValue)}{container ? `, ${(Array.isArray(selectedValue) ? selectedValue.length : Object.keys(selectedValue as object).length).toLocaleString('en-IN')} ${Array.isArray(selectedValue) ? 'items' : 'keys'}` : ''})</span></p>
-                {!container && <p className="mt-1 max-h-24 overflow-auto whitespace-pre-wrap break-words font-mono text-slate-700">{valueText}</p>}
-                <div className="mt-2 flex flex-wrap gap-2"><CopyButton text={selectedPath} label="Copy path" /><CopyButton text={valueText} label={container ? 'Copy this part as JSON' : 'Copy value'} /></div>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" className={BUTTON} onClick={() => { setLevel(Infinity); setOverrides(new Map()); }}>Expand all</button>
+                  <button type="button" className={BUTTON} onClick={() => { setLevel(1); setOverrides(new Map()); }}>Collapse all</button>
+                  {[1, 2, 3, 4].map((n) => <button key={n} type="button" className={BUTTON} onClick={() => { setLevel(n); setOverrides(new Map()); }} title={`Open down to level ${n}`}>Level {n}</button>)}
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <label className="relative min-w-0 flex-1 basis-56">
+                    <span className="sr-only">Search keys and values</span>
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+                    <input value={query} onChange={(event) => { setQuery(event.target.value); setHitIndex(0); }} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); go(event.shiftKey ? -1 : 1); } }} placeholder="Search keys and values" className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm" />
+                  </label>
+                  {query.trim() && (
+                    <div className="flex items-center gap-1.5 text-xs text-slate-600" aria-live="polite">
+                      <span>{search.hits.length ? `${safeHit + 1} of ${search.hits.length}${search.capped ? '+' : ''}` : 'No match'}</span>
+                      <button type="button" className={BUTTON} onClick={() => go(-1)} disabled={!search.hits.length} aria-label="Previous match"><ChevronUp className="h-4 w-4" aria-hidden="true" /></button>
+                      <button type="button" className={BUTTON} onClick={() => go(1)} disabled={!search.hits.length} aria-label="Next match"><ChevronDown className="h-4 w-4" aria-hidden="true" /></button>
+                    </div>
+                  )}
+                </div>
               </>
-            ) : <p className="text-slate-500">Tap any row to see its path and copy it or its value.</p>}
-          </div>
-        </>
-      )}
-
-      {mode === 'table' && (
-        <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-3">
-          {lists.length === 0 ? <p className="text-xs text-slate-600">There is no list of records in this JSON to show as a table. Use the tree instead.</p> : (
-            <>
+            )}
+            {mode === 'table' && lists.length > 0 && (
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="block text-xs font-semibold text-slate-700">List to show
                   <select value={Math.min(tableSet, lists.length - 1)} onChange={(event) => setTableSet(Number(event.target.value))} className={fieldClass}>
@@ -187,28 +165,56 @@ export const JsonViewer: React.FC = () => {
                   <input value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Type to show matching rows" className={fieldClass} />
                 </label>
               </div>
-              {table && <DataTable caption="The list as a table" columns={table.columns} rows={tableRows} maxRows={200} maxColumns={30} />}
-              <p className="text-xs text-slate-600">Need the whole table in a spreadsheet? <Link to="/json-to-csv-converter" className="font-semibold text-orange-800 underline">Convert this JSON to CSV</Link>.</p>
-            </>
-          )}
-        </div>
-      )}
-
-      {mode === 'text' && (
-        <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-3">
-          <div className="flex flex-wrap items-center gap-3">
-            <ChoiceButtons label="Indentation" value={indent} onChange={setIndent} options={[{ value: '2', label: '2 spaces' }, { value: '4', label: '4 spaces' }, { value: '0', label: 'Minified' }]} />
+            )}
+            {mode === 'text' && <ChoiceButtons label="Indentation" value={indent} onChange={setIndent} options={[{ value: '2', label: '2 spaces' }, { value: '4', label: '4 spaces' }, { value: '0', label: 'Minified' }]} />}
             <Toggle label="Sort keys A to Z" checked={sorted} onChange={setSorted} />
           </div>
-          <pre className="max-h-[36rem] overflow-auto whitespace-pre-wrap break-words rounded-lg bg-slate-50 p-3 font-mono text-xs leading-relaxed text-slate-800">{pretty.length > 400_000 ? `${pretty.slice(0, 400_000)}\n\n… The rest is left out of this view. Copy or save to get everything.` : pretty}</pre>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className={BUTTON} onClick={() => { void copyText(pretty); }}>Copy text</button>
-            <button type="button" className={BUTTON} onClick={() => downloadBlob(new Blob([pretty], { type: 'application/json;charset=utf-8' }), generateFileName('formatted-json', 'json', { base: source.name }))}>Save as .json</button>
-          </div>
-        </div>
+        </MakerSection>
+
+        <MakerSection step={2} title={mode === 'tree' ? 'Tree' : mode === 'table' ? 'Table' : 'Formatted text'} summary={facts.slice(3).join(' · ')} openAlways openOnDesktop rememberAs="json-viewer-data">
+          {mode === 'tree' && (
+            <div ref={frame} role="tree" aria-label="JSON tree" className="max-h-[calc(100vh-12rem)] min-h-64 overflow-auto rounded-lg border border-slate-200 bg-white p-2">
+              <JsonTreeNode value={root} keys={[]} kinds={[]} depth={0} ctx={ctx} />
+            </div>
+          )}
+          {mode === 'table' && (lists.length === 0
+            ? <p className="text-xs text-slate-600">There is no list of records in this JSON to show as a table. Use the tree instead.</p>
+            : table && <DataTable caption="The list as a table" columns={table.columns} rows={tableRows} maxRows={200} maxColumns={30} />)}
+          {mode === 'text' && <pre className="max-h-[calc(100vh-12rem)] overflow-auto whitespace-pre-wrap break-words rounded-lg bg-slate-50 p-3 font-mono text-xs leading-relaxed text-slate-800">{pretty.length > 400_000 ? `${pretty.slice(0, 400_000)}\n\n… The rest is left out of this view. Copy or save to get everything.` : pretty}</pre>}
+        </MakerSection>
+        <ToolNotes folded items={[
+          'Your JSON stays in this browser and is never uploaded.',
+          'Links in values open in a new tab only when you tap them.',
+          'Very big files show the first part of each long list; use Show more in the tree to see the rest.',
+        ]} />
+      </>}
+      panel={(
+        <ResultPanel title={mode === 'tree' ? 'Selected' : mode === 'table' ? 'Table' : 'Formatted text'} status={facts.slice(0, 3).join(' · ')}>
+          {mode === 'tree' && (selected ? (
+            <div className="space-y-2 text-xs" aria-live="polite">
+              <p className="font-semibold text-slate-700">Path <span className="text-slate-500">({kindOf(selectedValue)}{container ? `, ${(Array.isArray(selectedValue) ? selectedValue.length : Object.keys(selectedValue as object).length).toLocaleString('en-IN')} ${Array.isArray(selectedValue) ? 'items' : 'keys'}` : ''})</span></p>
+              <p className="break-all rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-slate-900">{selectedPath}</p>
+              <OutputBox value={valueText} label="Selected value" />
+              <div className="flex flex-wrap gap-2"><CopyMain text={selectedPath} label="Copy path" /><CopyMain text={valueText} label={container ? 'Copy as JSON' : 'Copy value'} /></div>
+            </div>
+          ) : <p className="rounded-lg bg-slate-50 px-3 py-6 text-center text-xs text-slate-500">Tap any row in the tree to see its path and value here, ready to copy.</p>)}
+          {mode === 'table' && (
+            <div className="space-y-2 text-xs text-slate-600">
+              <p>{table ? `${tableRows.length.toLocaleString('en-IN')} of ${table.rows.length.toLocaleString('en-IN')} rows · ${table.columns.length} columns` : 'No list of records to show.'}</p>
+              <p>Need the whole table in a spreadsheet? <Link to="/json-to-csv-converter" className="font-semibold text-orange-800 underline">Convert this JSON to CSV</Link>.</p>
+            </div>
+          )}
+          {mode === 'text' && (
+            <div className="flex flex-wrap gap-2">
+              <CopyMain text={pretty} label="Copy text" />
+              <button type="button" className={`${panelSecond} flex-1`} onClick={() => { const file = makeFile(); saveBlob(file, file.name); }}><Download className="h-4 w-4" aria-hidden="true" />Save .json</button>
+              <ShareFileButton getFile={makeFile} iconOnly title="Share the JSON file" />
+            </div>
+          )}
+          <button type="button" onClick={() => { setSource(null); setError(''); }} className={`${panelSecond} w-full`}><RotateCcw className="h-4 w-4" aria-hidden="true" />Open another JSON</button>
+        </ResultPanel>
       )}
-      <UploadNote>Your JSON stays in this browser. Links in values open in a new tab only when you tap them.</UploadNote>
-    </section>
+    />
   );
 };
 

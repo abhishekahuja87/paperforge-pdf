@@ -35,10 +35,10 @@ interface PackToolSpec {
 
 /**
  * Kinds drawn by the shared printable makers (paper, planner and meal planner, care sheets, record sheets and their
- * families) and the big-screen display tools (screen... and classroom..., but not screenRec, the screen recorder). They get the wide page
+ * families) and the big-screen display tools (screen... and classroom..., but not screenRec, the screen recorder) and the developer tools (dev...). They get the wide page
  * and the wide guide, the same look as the calendar maker. The prefixes match exactly the kinds in those registries.
  */
-const MAKER_KIND = /^(paper|planner|meal|care|rec|sh|mk|classroom|screen(?!Rec))[A-Z]/;
+const MAKER_KIND = /^(paper|planner|meal|care|rec|sh|mk|classroom|dev|screen(?!Rec))[A-Z]/;
 
 /** Builds a PackTool whose title and description come from the pack's text file, so the wording lives in one place. */
 export function definePackTool(spec: PackToolSpec, catalog: Record<string, string[]>): PackTool {

@@ -34,68 +34,68 @@
         "Pick Lorem ipsum, Random sentences (readable English), Random words or Random characters."
       ],
       [
-        "Set the amount",
+        "Set how much",
         "Choose paragraphs and sentences, a number of words with a separator, or a length and the sets of characters to use. Lorem ipsum and sentences can also be HTML paragraphs."
       ],
       [
         "Copy it",
-        "Generate again for different text and copy the result."
+        "The text on the right updates as you change the settings. Tap New for different text, then copy it."
       ]
     ],
     "color-converter": [
       [
         "Choose a colour",
-        "Use the colour picker or type a HEX code, or edit the RGB or HSL numbers."
+        "Use the colour picker, type a HEX code, edit the RGB or HSL numbers, or tap one of the lighter and darker shades."
       ],
       [
         "Copy the values",
-        "Copy the HEX, RGB or HSL value for your CSS or design tool."
+        "Copy the HEX, RGB, HSL or a CSS variable for your stylesheet or design tool."
       ],
       [
         "Check contrast",
-        "Pick a background colour to see the contrast ratio and whether it passes WCAG AA and AAA."
+        "Pick a background colour to see sample text on it, the contrast ratio and whether it passes WCAG AA and AAA. Swap text and background in one tap."
       ]
     ],
     "uuid-generator": [
       [
         "Choose how many",
-        "Pick 1, 5, 10, 25 or 100."
+        "Pick 1, 5, 10, 25, 100 or 500."
       ],
       [
-        "Pick the style",
-        "Choose uppercase, with or without hyphens, and with or without braces."
+        "Pick the format",
+        "Uppercase, with or without hyphens, with braces, or as a quoted list ready to paste into code."
       ],
       [
-        "Copy",
-        "Copy one list of all the UUIDs, or generate new ones."
+        "Copy or save",
+        "Copy them all, save them as a text file, or tap New for a fresh set."
       ]
     ],
     "timestamp-converter": [
       [
-        "Paste a timestamp",
-        "Enter a Unix timestamp in seconds or milliseconds."
+        "Enter a timestamp",
+        "The current time is ready. Enter a Unix timestamp in seconds, milliseconds, microseconds or nanoseconds."
       ],
       [
         "Read the date",
-        "See UTC, India time, your own time zone, ISO 8601 and how long ago or from now."
+        "The panel on the right shows it in your chosen time zone, UTC, your own time zone, ISO 8601, email format, how long ago and the day, week and quarter."
       ],
       [
-        "Convert a date",
-        "Use the second box to turn a date and time into a timestamp."
+        "Convert, add and compare",
+        "Turn a date and time into a timestamp, add or subtract time, find the time between two timestamps or paste many at once."
       ]
     ],
     "url-encoder-decoder": [
       [
         "Choose a direction",
-        "Pick encode or decode."
+        "Pick encode or decode, and a whole URL (keeps / ? & =) or a value or query part (encodes them too)."
       ],
       [
-        "Choose what you convert",
-        "Pick a value or query part (encodes special characters) or a whole URL (keeps the structure)."
+        "Type or paste the text",
+        "A sample link is ready. The result on the right updates as you type."
       ],
       [
         "Copy the result",
-        "Copy the output. If it is a URL with a query string, its parameters are listed."
+        "Copy it, or tap Swap to use the result as the input. A link’s query parameters are listed under the result."
       ]
     ],
     "gst-invoice-generator": [
@@ -338,16 +338,16 @@
     ],
     "password-generator": [
       [
-        "Set the length",
-        "Drag the slider; 16 or more characters is a good default."
+        "Choose what to make",
+        "A password or a numeric PIN, and how many."
       ],
       [
-        "Choose characters",
-        "Pick lowercase, uppercase, numbers and symbols, and optionally avoid look-alike characters."
+        "Set the length and characters",
+        "Drag the slider (16 or more characters is a good default) and pick lowercase, uppercase, numbers and symbols, or avoid look-alike characters."
       ],
       [
         "Copy it",
-        "Generate a new one if you like, then copy it into your password manager."
+        "Check the strength and guess time on the right, tap New for another, then copy it into your password manager."
       ]
     ],
     "income-tax-calculator": [
@@ -613,29 +613,29 @@
     "json-formatter": [
       [
         "Enter JSON",
-        "Paste JSON, open a local file or load the example."
+        "A sample is ready. Paste your own JSON, choose or drop a .json file, or tap Try the sample JSON."
       ],
       [
-        "Choose an action",
-        "Format, minify or validate, and optionally sort object keys."
+        "Pick the format",
+        "Choose 2 spaces, 4 spaces, tabs or minified on one line, and sort the keys A to Z if you like. The result on the right updates as you type."
       ],
       [
-        "Copy or download",
-        "Copy the result or download it as formatted.json."
+        "Copy or save",
+        "Copy the result, save it as a .json file or share it. If the JSON has a mistake, the line and column are shown, with a fix for comments and trailing commas."
       ]
     ],
     "base64-tool": [
       [
-        "Choose an operation",
-        "Select Base64 encode, decode or hash."
+        "Choose what to do",
+        "Encode to Base64, decode Base64 or work out a SHA hash. Turn on URL-safe Base64 for web tokens and links."
       ],
       [
         "Enter text or choose a file",
-        "Base64 processes UTF-8 text; hashing also supports local files."
+        "A sample text is ready. Type or paste your own; a hash can also be of a file on your device."
       ],
       [
-        "Run and copy",
-        "Calculate the result locally and copy it."
+        "Copy the result",
+        "The result updates as you type. Copy it, or turn it straight back with Decode it back or Encode it back."
       ]
     ],
     "image-to-pdf": [

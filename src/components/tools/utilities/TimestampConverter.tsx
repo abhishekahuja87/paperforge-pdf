@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { CalcFooter, SimpleTable, calcCard } from '../../common/CalcKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { CopyMain, DevLayout, ResultPanel } from '../devtools/DevLayout';
 import { CopyButton, DateField, fieldClass } from '../../common/FieldKit';
 import { zonedTimeToDate } from '../../../lib/utilities/dev';
 import { dateFacts, formatWithOffset, parseEpoch, toRfc2822 } from '../../../lib/utilities/timestampTools';
@@ -52,49 +54,70 @@ export const TimestampConverter: React.FC = () => {
   }, [date, time, zone]);
 
   return (
-    <section className={`${calcCard} space-y-6`}>
-      <LiveEpoch />
-
-      <div>
-        <h2 className="text-sm font-bold text-slate-900">Timestamp to date</h2>
-        <div className="mt-2 grid gap-3 sm:grid-cols-[1fr_16rem]">
-          <label className="block min-w-0 text-xs font-semibold text-slate-700">Unix timestamp
-            <span className="mt-1.5 flex gap-2">
-              <input value={stamp} onChange={(event) => setStamp(event.target.value)} inputMode="numeric" className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2.5 font-mono text-sm text-slate-900" />
-              <button type="button" onClick={() => setStamp(String(Math.floor(Date.now() / 1000)))} className="min-h-11 shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Use now</button>
-            </span>
-          </label>
-          <ZoneSelect label="Show in time zone" value={showZone} onChange={setShowZone} />
-        </div>
-        {parsed ? (
-          <>
-            <p className="mt-2 text-xs text-slate-600" aria-live="polite">Read as <strong>{parsed.unit}</strong> from its size.</p>
-            <SimpleTable caption="The timestamp as a date" head={['Format', 'Value']} rows={rows} />
-          </>
-        ) : <p className="mt-3 text-xs text-red-700" role="alert">Enter a whole number such as 1700000000.</p>}
-        <p className="mt-2 text-xs text-slate-500">Up to 11 digits are read as seconds, 12 to 14 as milliseconds, 15 to 17 as microseconds and longer numbers as nanoseconds.</p>
-      </div>
-
-      <div>
-        <h2 className="text-sm font-bold text-slate-900">Date to timestamp</h2>
-        <div className="mt-2 grid gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-3">
-          <DateField label="Date" value={date} onChange={setDate} />
-          <label className="block text-xs font-semibold text-slate-700">Time<input type="time" value={time} onChange={(event) => setTime(event.target.value)} className={fieldClass} /></label>
-          <ZoneSelect label="Time zone" value={zone} onChange={setZone} />
-        </div>
-        {reverse ? (
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            {[['Seconds', String(Math.floor(reverse.getTime() / 1000))], ['Milliseconds', String(reverse.getTime())]].map(([label, value]) => (
-              <div key={label} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2"><div><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{label}</p><p className="font-mono text-sm font-bold">{value}</p></div><CopyButton text={value!} label="Copy" /></div>
-            ))}
+    <DevLayout
+      options={<>
+        <MakerSection step={1} title="Timestamp to date" summary={parsed ? `${stamp} · read as ${parsed.unit}` : 'Enter a timestamp'} openAlways openOnDesktop rememberAs="timestamp-to-date">
+          <div className="space-y-2">
+            <div className="grid gap-3 sm:grid-cols-[1fr_16rem]">
+              <label className="block min-w-0 text-xs font-semibold text-slate-700">Unix timestamp
+                <span className="mt-1.5 flex gap-2">
+                  <input value={stamp} onChange={(event) => setStamp(event.target.value)} inputMode="numeric" className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2.5 font-mono text-sm text-slate-900" />
+                  <button type="button" onClick={() => setStamp(String(Math.floor(Date.now() / 1000)))} className="min-h-11 shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Use now</button>
+                </span>
+              </label>
+              <ZoneSelect label="Show in time zone" value={showZone} onChange={setShowZone} />
+            </div>
+            <p className="text-xs text-slate-500">Up to 11 digits are read as seconds, 12 to 14 as milliseconds, 15 to 17 as microseconds and longer numbers as nanoseconds.</p>
           </div>
-        ) : <p className="mt-3 text-xs text-red-700" role="alert">Enter a valid date and time.</p>}
-      </div>
-
-      <TimestampMath start={stamp} />
-      <TimestampBatch />
-      <CalcFooter />
-    </section>
+        </MakerSection>
+        <MakerSection step={2} title="Date to timestamp" summary={reverse ? `${date} ${time} → ${Math.floor(reverse.getTime() / 1000)}` : 'Enter a date and time'} openAlways openOnDesktop rememberAs="timestamp-from-date">
+          <div className="space-y-3">
+            <div className="grid gap-3 sm:grid-cols-3">
+              <DateField label="Date" value={date} onChange={setDate} />
+              <label className="block text-xs font-semibold text-slate-700">Time<input type="time" value={time} onChange={(event) => setTime(event.target.value)} className={fieldClass} /></label>
+              <ZoneSelect label="Time zone" value={zone} onChange={setZone} />
+            </div>
+            {reverse ? (
+              <div className="grid gap-2 sm:grid-cols-2">
+                {[['Seconds', String(Math.floor(reverse.getTime() / 1000))], ['Milliseconds', String(reverse.getTime())]].map(([label, value]) => (
+                  <div key={label} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2"><div><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{label}</p><p className="font-mono text-sm font-bold">{value}</p></div><CopyButton text={value!} label="Copy" /></div>
+                ))}
+              </div>
+            ) : <p className="text-xs text-red-700" role="alert">Enter a valid date and time.</p>}
+          </div>
+        </MakerSection>
+        <MakerSection step={3} title="Right now" summary="The current Unix time, ticking" openOnDesktop rememberAs="timestamp-now">
+          <LiveEpoch />
+        </MakerSection>
+        <MakerSection step={4} title="Timestamp maths" summary="Add or subtract time, or find the time between two" openOnDesktop rememberAs="timestamp-maths">
+          <TimestampMath start={stamp} />
+        </MakerSection>
+        <MakerSection step={5} title="Many timestamps at once" summary="Paste a list, get a table" openOnDesktop rememberAs="timestamp-batch">
+          <TimestampBatch />
+        </MakerSection>
+        <ToolNotes folded items={[
+          'Everything is worked out in this browser from your device’s clock and its time zone list. Nothing is uploaded.',
+          'A Unix timestamp counts seconds since 1 January 1970 at midnight UTC. It is the same moment everywhere; only how it is written changes with the time zone.',
+        ]} />
+      </>}
+      panel={(
+        <ResultPanel title="The date" status={parsed ? `Read as ${parsed.unit}` : ''} error={parsed ? undefined : 'Enter a whole number such as 1700000000.'}>
+          {parsed && (
+            <>
+              <dl className="divide-y divide-slate-100 rounded-lg border border-slate-200 bg-white text-xs">
+                {rows.map(([label, value]) => (
+                  <div key={label} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-2 px-3 py-1.5">
+                    <dt className="text-slate-500">{label}</dt>
+                    <dd className="break-words font-mono text-slate-900">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="flex"><CopyMain text={parsed.date.toISOString()} label="Copy ISO 8601" /></div>
+            </>
+          )}
+        </ResultPanel>
+      )}
+    />
   );
 };
 

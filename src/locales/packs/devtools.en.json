@@ -3,7 +3,7 @@
     "json-to-csv-converter": [
       [
         "Add your JSON",
-        "Drop a .json file, or paste the text. Tap Use a sample to try it first."
+        "Drop a .json file, or paste the text. Tap No file handy? Try a sample JSON to try it first."
       ],
       [
         "Pick the list",

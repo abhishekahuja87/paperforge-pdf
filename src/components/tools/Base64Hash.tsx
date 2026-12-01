@@ -1,7 +1,11 @@
-import React, { useState } from 'react';
-import { AlertCircle, Check, Clipboard, RotateCcw, ShieldCheck } from 'lucide-react';
-import { copyText } from '../../lib/browserTools';
+import React, { useEffect, useMemo, useState } from 'react';
 import { FileDropZone } from '../common/FileDropZone';
+import { MakerSection } from '../common/MakerSection';
+import { ToolNotes } from '../common/ToolNotes';
+import { ChoiceButtons, fieldClass } from '../common/FieldKit';
+import { Toggle } from '../common/PanelKit';
+import { ConfirmButton } from './shared/ConfirmButton';
+import { CopyMain, DevLayout, OutputBox, ResultPanel, panelSecond } from './devtools/DevLayout';
 import { useTranslation } from 'react-i18next';
 
 type ToolMode = 'encode' | 'decode' | 'hash';
@@ -51,170 +55,112 @@ function bytesToHex(bytes: Uint8Array): string {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
+const SAMPLE_TEXT = 'Hello from MyDailyUtils! नमस्ते 👋';
+const MODE_LABEL: Record<ToolMode, string> = { encode: 'Encode to Base64', decode: 'Decode Base64', hash: 'Hash or checksum' };
+
+/** Base64 encode and decode and SHA hashes of text or a file, worked out as you type. Done in your browser. */
 export const Base64Hash: React.FC = () => {
   const { t, i18n } = useTranslation();
   const [mode, setMode] = useState<ToolMode>('encode');
-  const [input, setInput] = useState('');
-  const [output, setOutput] = useState('');
+  const [input, setInput] = useState(SAMPLE_TEXT);
   const [urlSafe, setUrlSafe] = useState(false);
   const [algorithm, setAlgorithm] = useState<HashAlgorithm>('SHA-256');
   const [hashInput, setHashInput] = useState<HashInput>('text');
   const [file, setFile] = useState<File | null>(null);
-  const [error, setError] = useState('');
-  const [status, setStatus] = useState('');
-  const [isCopied, setIsCopied] = useState(false);
-  const [isWorking, setIsWorking] = useState(false);
+  const [hash, setHash] = useState<{ value: string; error: string; working: boolean }>({ value: '', error: '', working: false });
 
-  const selectMode = (nextMode: ToolMode) => {
-    setMode(nextMode);
-    setOutput('');
-    setError('');
-    setStatus('');
-    setIsCopied(false);
-  };
+  // Encode and decode are instant, so they follow the text as it is typed.
+  const coded = useMemo(() => {
+    if (mode === 'hash' || !input) return { value: '', error: '' };
+    try { return { value: mode === 'encode' ? encodeUtf8(input, urlSafe) : decodeUtf8(input, urlSafe), error: '' }; }
+    catch (reason) { return { value: '', error: reason instanceof Error ? reason.message : 'Could not convert this text.' }; }
+  }, [mode, input, urlSafe]);
 
-  const run = async () => {
-    setError('');
-    setStatus('');
-    setOutput('');
-    setIsCopied(false);
-    if (mode !== 'hash') {
-      try {
-        const result = mode === 'encode' ? encodeUtf8(input, urlSafe) : decodeUtf8(input, urlSafe);
-        if (mode === 'encode' && !input) throw new Error('Enter text to encode.');
-        setOutput(result);
-        setStatus(mode === 'encode' ? 'Text encoded as UTF-8 Base64.' : 'Base64 decoded as UTF-8 text.');
-      } catch (reason) {
-        setError(reason instanceof Error ? reason.message : 'Base64 operation failed.');
-      }
-      return;
-    }
+  // A hash is worked out a moment after the text or file changes.
+  useEffect(() => {
+    if (mode !== 'hash') return undefined;
+    let cancelled = false;
+    const source = hashInput === 'file' ? file : input;
+    if (!source) { setHash({ value: '', error: '', working: false }); return undefined; }
+    if (hashInput === 'file' && file && file.size > MAX_HASH_FILE_BYTES) { setHash({ value: '', error: 'File hashing is limited to 100 MB in the browser. Use a desktop tool for bigger files.', working: false }); return undefined; }
+    if (!globalThis.crypto?.subtle) { setHash({ value: '', error: 'Secure browser cryptography is not available here. Open this page over HTTPS.', working: false }); return undefined; }
+    setHash((current) => ({ ...current, working: true }));
+    const timer = window.setTimeout(() => {
+      void (async () => {
+        try {
+          const data = hashInput === 'file' && file ? await file.arrayBuffer() : new TextEncoder().encode(input);
+          const digest = await crypto.subtle.digest(algorithm, data);
+          if (!cancelled) setHash({ value: bytesToHex(new Uint8Array(digest)), error: '', working: false });
+        } catch (reason) {
+          if (!cancelled) setHash({ value: '', error: reason instanceof Error ? `Hash calculation failed: ${reason.message}` : 'Hash calculation failed.', working: false });
+        }
+      })();
+    }, 150);
+    return () => { cancelled = true; window.clearTimeout(timer); };
+  }, [mode, hashInput, file, input, algorithm]);
 
-    if (hashInput === 'text' && !input) {
-      setError('Enter text to hash.');
-      return;
-    }
-    if (hashInput === 'file' && !file) {
-      setError('Choose a file to hash.');
-      return;
-    }
-    if (hashInput === 'file' && file && file.size > MAX_HASH_FILE_BYTES) {
-      setError('For browser memory safety, file hashing is limited to 100 MB. Try hashing the file in smaller parts or use a local desktop tool.');
-      return;
-    }
-    if (!globalThis.crypto?.subtle) {
-      setError('Secure browser cryptography is unavailable here. Open this page over HTTPS or localhost.');
-      return;
-    }
-    setIsWorking(true);
-    try {
-      const data = hashInput === 'file' && file
-        ? await file.arrayBuffer()
-        : new TextEncoder().encode(input);
-      const digest = await crypto.subtle.digest(algorithm, data);
-      setOutput(bytesToHex(new Uint8Array(digest)));
-      setStatus(`${algorithm} fingerprint calculated locally${hashInput === 'file' && file ? ` for ${file.name}` : ''}.`);
-    } catch (reason) {
-      setError(reason instanceof Error ? `Hash calculation failed: ${reason.message}` : 'Hash calculation failed.');
-    } finally {
-      setIsWorking(false);
-    }
-  };
-
-  const copyOutput = async () => {
-    try {
-      await copyText(output);
-      setIsCopied(true);
-      setStatus('Output copied to clipboard.');
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Could not copy the output.');
-    }
-  };
-
-  const reset = () => {
-    setInput('');
-    setOutput('');
-    setFile(null);
-    setError('');
-    setStatus('');
-    setIsCopied(false);
-  };
+  const output = mode === 'hash' ? hash.value : coded.value;
+  const problem = mode === 'hash' ? hash.error : coded.error;
+  const status = !output ? (mode === 'hash' && hash.working ? 'Working it out…' : '')
+    : mode === 'hash' ? `${algorithm} · ${output.length / 2} bytes${hashInput === 'file' && file ? ` · ${file.name}` : ''}`
+    : `${input.length.toLocaleString('en-IN')} → ${output.length.toLocaleString('en-IN')} characters`;
+  const changed = mode !== 'encode' || input !== SAMPLE_TEXT || urlSafe || file !== null;
 
   return (
-    <section className="mx-auto min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
-      <div className="mb-5 grid grid-cols-3 gap-2 rounded-xl bg-slate-100 p-1">
-        {([
-          ['encode', 'Encode Base64'],
-          ['decode', 'Decode Base64'],
-          ['hash', 'Hash / checksum'],
-        ] as const).map(([value, label]) => (
-          <button key={value} type="button" onClick={() => selectMode(value)} disabled={isWorking} aria-pressed={mode === value} className={`rounded-lg px-2 py-2.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm ${mode === value ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>{label}</button>
-        ))}
-      </div>
-
-      {mode === 'hash' && (
-        <div className="mb-4 grid gap-3 sm:grid-cols-2">
-          <label className="text-xs font-semibold text-slate-700">
-            Hash this
-            <select value={hashInput} disabled={isWorking} onChange={(event) => { setHashInput(event.target.value as HashInput); setOutput(''); setError(''); }} className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm">
-              <option value="text">Text</option>
-              <option value="file">A file</option>
-            </select>
-          </label>
-          <label className="text-xs font-semibold text-slate-700">
-            Algorithm
-            <select value={algorithm} disabled={isWorking} onChange={(event) => { setAlgorithm(event.target.value as HashAlgorithm); setOutput(''); }} className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm">
-              <option>SHA-256</option>
-              <option>SHA-384</option>
-              <option>SHA-512</option>
-              <option>SHA-1</option>
-            </select>
-          </label>
-          {hashInput === 'file' && (
-            <div className="sm:col-span-2">
-              <FileDropZone
-                disabled={isWorking}
-                onFiles={(files) => { setFile(files[0]); setOutput(''); setError(''); setStatus(''); }}
-              />
+    <DevLayout
+      options={<>
+        <MakerSection step={1} title="What to do" summary={`${MODE_LABEL[mode]}${mode === 'hash' ? ` · ${algorithm}` : urlSafe ? ' · URL-safe' : ''}`} openAlways openOnDesktop rememberAs="base64-mode">
+          <div className="space-y-3">
+            <ChoiceButtons label="What to do" value={mode} onChange={(value) => setMode(value as ToolMode)} options={(['encode', 'decode', 'hash'] as const).map((value) => ({ value, label: MODE_LABEL[value] }))} />
+            {mode !== 'hash' && <Toggle label="URL-safe Base64" hint="Uses - and _ instead of + and /, and leaves out the = padding when encoding, as in web tokens and links." checked={urlSafe} onChange={setUrlSafe} />}
+            {mode === 'hash' && (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <p className="mb-1.5 text-xs font-semibold text-slate-700">Hash this</p>
+                  <ChoiceButtons label="Hash this" value={hashInput} onChange={(value) => setHashInput(value as HashInput)} options={[{ value: 'text', label: 'Text' }, { value: 'file', label: 'A file' }]} />
+                </div>
+                <label className="block text-xs font-semibold text-slate-700">Algorithm
+                  <select value={algorithm} onChange={(event) => setAlgorithm(event.target.value as HashAlgorithm)} className={fieldClass}>
+                    <option>SHA-256</option><option>SHA-384</option><option>SHA-512</option><option>SHA-1</option>
+                  </select>
+                </label>
+              </div>
+            )}
+          </div>
+        </MakerSection>
+        <MakerSection step={2} title={mode === 'hash' && hashInput === 'file' ? 'Your file' : mode === 'decode' ? 'Base64 to decode' : 'Your text'} summary={mode === 'hash' && hashInput === 'file' ? (file?.name ?? 'No file yet') : `${input.length.toLocaleString('en-IN')} characters`} openAlways openOnDesktop rememberAs="base64-input">
+          {mode === 'hash' && hashInput === 'file' ? (
+            <div className="space-y-2">
+              <FileDropZone onFiles={(files) => setFile(files[0] ?? null)} />
+              {file && <p className="text-xs text-slate-600">Chosen: <strong>{file.name}</strong> ({(file.size / 1024 / 1024).toFixed(2)} MB)</p>}
             </div>
+          ) : (
+            <label className="block text-xs font-semibold text-slate-700">{mode === 'encode' ? 'Plain text (UTF-8)' : mode === 'decode' ? 'Base64 text' : 'Text to hash (UTF-8)'}
+              <textarea value={input} onChange={(event) => setInput(event.target.value)} spellCheck={false} rows={10} placeholder={mode === 'decode' ? 'Paste Base64 text to decode' : 'Type or paste text'} className={`${fieldClass} resize-y font-mono text-xs leading-relaxed`} />
+              <span className="mt-1 flex justify-between font-normal text-slate-500">
+                <button type="button" onClick={() => setInput(mode === 'decode' ? encodeUtf8(SAMPLE_TEXT, urlSafe) : SAMPLE_TEXT)} className="font-semibold text-orange-800 underline">Use a sample</button>
+                <span>{input.length.toLocaleString('en-IN')} characters</span>
+              </span>
+            </label>
           )}
-          {mode === 'hash' && hashInput === 'file' && <p lang={i18n.language} className="mb-3 text-[10px] text-slate-500">{t('base64Upload.memory')}</p>}
-        </div>
+        </MakerSection>
+        <ToolNotes folded items={[
+          'Base64 is a way of writing data as text, not encryption: anyone can decode it.',
+          'SHA hashes are one-way fingerprints. The same text or file always gives the same hash, and a hash cannot be turned back into the text.',
+          mode === 'hash' && hashInput === 'file' ? <span key="memory" lang={i18n.language}>{t('base64Upload.memory')}</span> : 'Everything is worked out in this browser. Nothing is uploaded.',
+        ]} />
+      </>}
+      panel={(
+        <ResultPanel status={status} error={problem || undefined}>
+          <OutputBox value={output} label={mode === 'hash' ? `${algorithm} hash` : mode === 'encode' ? 'Base64 output' : 'Decoded text'} placeholder={mode === 'hash' && hashInput === 'file' ? 'Choose a file to see its hash.' : 'Type some text to see the result.'} tall />
+          <div className="flex flex-wrap gap-2">
+            <CopyMain text={output} />
+            {mode === 'decode' && output && <button type="button" onClick={() => { setMode('encode'); setInput(output); }} className={panelSecond}>Encode it back</button>}
+            {mode === 'encode' && output && <button type="button" onClick={() => { setMode('decode'); setInput(output); }} className={panelSecond}>Decode it back</button>}
+          </div>
+          <ConfirmButton label="Start again" onConfirm={() => { setMode('encode'); setInput(SAMPLE_TEXT); setUrlSafe(false); setFile(null); setHashInput('text'); setAlgorithm('SHA-256'); }} disabled={!changed} />
+        </ResultPanel>
       )}
-
-      {(mode !== 'hash' || hashInput === 'text') && (
-        <label className="block text-xs font-semibold text-slate-700">
-          {mode === 'encode' ? 'Plain text (UTF-8)' : mode === 'decode' ? 'Base64 input' : 'Text to hash (UTF-8)'}
-          <textarea value={input} disabled={isWorking} onChange={(event) => { setInput(event.target.value); setOutput(''); setError(''); setStatus(''); }} spellCheck={false} rows={7} placeholder={mode === 'encode' ? 'Enter text to encode...' : mode === 'decode' ? 'Paste Base64 text to decode...' : 'Enter text to hash...'} className="mt-1.5 w-full resize-y rounded-xl border border-stone-200 bg-white p-4 font-mono text-xs leading-relaxed text-stone-800 outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100" />
-          <span className="mt-1 block text-right font-normal text-slate-400">{input.length.toLocaleString()} characters</span>
-        </label>
-      )}
-
-      {mode !== 'hash' && (
-        <label className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-slate-600">
-          <input type="checkbox" checked={urlSafe} onChange={(event) => { setUrlSafe(event.target.checked); setOutput(''); }} className="accent-indigo-600" />
-          Use URL-safe Base64 (- and _ instead of + and /; omit padding when encoding)
-        </label>
-      )}
-
-      <div className="mt-4 space-y-2">
-        {(mode === 'hash' && hashInput === 'file' ? file !== null : input.length > 0) && <button type="button" onClick={() => void run()} disabled={isWorking} className="w-full rounded-xl bg-orange-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:cursor-not-allowed disabled:opacity-50">
-          {isWorking ? 'Calculating...' : mode === 'encode' ? 'Encode to Base64' : mode === 'decode' ? 'Decode Base64' : `Calculate ${algorithm}`}
-        </button>}
-        {(input || file || output || error || status) && <button type="button" onClick={reset} disabled={isWorking} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"><RotateCcw className="h-3.5 w-3.5" />Clear</button>}
-      </div>
-
-      {output && (
-        <div className="mt-5">
-          <label className="block text-xs font-semibold text-slate-700">{mode === 'hash' ? `${algorithm} digest (hex)` : mode === 'encode' ? 'Base64 output' : 'Decoded UTF-8 text'}
-            <textarea readOnly value={output} rows={Math.min(10, Math.max(3, Math.ceil(output.length / 100)))} className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800" />
-          </label>
-          <button type="button" onClick={() => void copyOutput()} className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">{isCopied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Clipboard className="h-3.5 w-3.5" />}{isCopied ? 'Copied' : 'Copy output'}</button>
-        </div>
-      )}
-      {status && <p role="status" className="mt-3 flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-800"><ShieldCheck className="h-4 w-4 shrink-0" />{status}</p>}
-      {error && <p role="alert" className="mt-3 flex items-start gap-2 rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-xs leading-relaxed text-red-700"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{error}</p>}
-      <p className="mt-5 border-t border-slate-100 pt-4 text-center text-[10px] text-slate-400">Base64 is encoding, not encryption. SHA hashes are one-way fingerprints and cannot be reversed. All processing happens locally in your browser.</p>
-    </section>
+    />
   );
 };

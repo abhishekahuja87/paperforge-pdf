@@ -68,12 +68,15 @@ export type UtilityKind = keyof typeof TOOLS;
  */
 const SHAREABLE = new Set<UtilityKind>(['simpleCompound', 'rd', 'cagr', 'age', 'dateDifference', 'percentage', 'discount', 'unit', 'numberToWords', 'gratuity', 'lumpsum', 'inflation', 'bmi', 'epf', 'timeZone']);
 
+/** The developer tools use the wide two-column page (input on the left, result on the right), the same as the makers. */
+const WIDE = new Set<UtilityKind>(['lorem', 'color', 'uuid', 'timestamp', 'url', 'password']);
+
 export const UtilityPage: React.FC<{ kind: UtilityKind }> = ({ kind }) => {
   const { i18n } = useTranslation();
   const { Component, guide: guideId } = TOOLS[kind];
   const guide = usePageGuide(guideId);
   return (
-    <ToolLayout title={guide.title} subtitle={guide.subtitle} contentLanguage={i18n.language} seoContent={<ToolGuide toolName={guide.title} faqs={guide.faqs} contentLanguage={guide.language} />}>
+    <ToolLayout wide={WIDE.has(kind)} wideGuide={WIDE.has(kind)} title={guide.title} subtitle={guide.subtitle} contentLanguage={i18n.language} seoContent={<ToolGuide toolName={guide.title} faqs={guide.faqs} contentLanguage={guide.language} />}>
       <ShareProvider key={kind}>
         <Suspense fallback={<div className="py-10 text-center text-sm text-slate-500" role="status">Loading…</div>}>
           <Component />
