@@ -12,13 +12,12 @@ export interface AccordionItem {
  * One look for every foldable row on a tool page: the written sections and the questions share this card.
  * Rows start open so all text is visible; the page's "Collapse all" button folds them.
  */
-export const AccordionList: React.FC<{ items: AccordionItem[]; lang?: string; columns?: boolean }> = ({ items, lang = 'en', columns = false }) => (
-  // columns: on a wide page each row is its own card in two columns (one column on smaller screens), so lines stay readable.
-  <div lang={lang} className={columns ? 'gap-3 lg:columns-2' : 'divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white'}>
+export const AccordionList: React.FC<{ items: AccordionItem[]; lang?: string }> = ({ items, lang = 'en' }) => (
+  <div lang={lang} className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
     {items.map((item) => {
       const Heading = item.level === 3 ? 'h3' : 'h2';
       return (
-        <details key={item.key} open className={columns ? 'group mb-3 break-inside-avoid rounded-xl border border-stone-200 bg-white px-4 py-3' : 'group px-4 py-3'}>
+        <details key={item.key} open className="group px-4 py-3">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
             <Heading className="text-sm font-semibold text-stone-900">{item.title}</Heading>
             <span aria-hidden="true" className="text-lg leading-none text-orange-600 transition group-open:rotate-45">+</span>

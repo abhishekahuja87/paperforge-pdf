@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { useSavedSettings } from '../../../lib/persist/useSavedSettings';
 import { Link, useLocation } from 'react-router-dom';
-import { SelectField } from '../../common/CalcKit';
+import { Note, SelectField } from '../../common/CalcKit';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ChoiceButtons, DateField, fieldClass } from '../../common/FieldKit';
 import { buildPdfFromSheets } from '../../../lib/paper/pdf';
@@ -239,9 +239,9 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
       <ToolNotes items={[
         'Your choices are kept in this browser only, so a refresh keeps them. Clear saved removes them.',
         'Print uses the page shown, at 100% scale. For several pages, download the PDF and print it at Actual size.',
-        'Public holidays and school terms differ by country and year, so they are not printed; write them in by hand.',
         'Month and day names appear in the language you choose, for languages that use the Latin alphabet.',
       ]} />
+      <div className="print:hidden"><Note>Public holidays and school terms differ by country and year, so they are not printed; write them in by hand.</Note></div>
     </section>
   );
 };
