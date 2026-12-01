@@ -7,7 +7,7 @@ import { usePageGuide } from '../lib/usePageGuide';
 export const Base64ToolPage: React.FC = () => {
   const guide = usePageGuide('base64');
   return (
-    <ToolLayout title={guide.title} subtitle={guide.subtitle} contentLanguage={guide.language} seoContent={<ToolGuide toolName={guide.title} faqs={guide.faqs} contentLanguage={guide.language} />}>
+    <ToolLayout wide wideGuide title={guide.title} subtitle={guide.subtitle} contentLanguage={guide.language} seoContent={<ToolGuide toolName={guide.title} faqs={guide.faqs} contentLanguage={guide.language} />}>
       <Base64Hash />
     </ToolLayout>
   );

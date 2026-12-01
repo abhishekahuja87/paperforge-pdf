@@ -18,6 +18,13 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-03',
+    path: '/json-formatter',
+    tool: 'JSON formatter, viewer, JSON to CSV, Base64, URL, timestamp, UUID, colour, password and lorem ipsum tools',
+    title: 'Input on the left, live result on the right',
+    summary: 'Every developer tool now has a wide page with numbered steps on the left and the result on the right, with Copy and Save always in view. The JSON formatter and Base64 tool update as you type, each tool opens with a working example, and the colour converter shows lighter and darker shades.',
+  },
+  {
     date: '2026-12-01',
     path: '/classroom-seating-plan-display',
     tool: 'Classroom seating plan',

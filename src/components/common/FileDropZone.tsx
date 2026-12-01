@@ -13,6 +13,10 @@ interface FileDropZoneProps {
   disabled?: boolean;
   /** Offer "try a sample PDF" under a PDF-only box, so a visitor with no file at hand can still see the tool work. Turn off where a sample makes no sense (for example unlocking). */
   showSample?: boolean;
+  /** A tool's own sample for files that are not PDFs (for example a JSON file): shown as the same link under the box. */
+  onSample?: () => void;
+  /** The words of that link, for example "No file handy? Try a sample JSON". */
+  sampleLabel?: string;
 }
 
 const FORMAT_NAMES: Array<[RegExp, string]> = [
@@ -49,6 +53,8 @@ export const FileDropZone: React.FC<FileDropZoneProps> = ({
   onFiles,
   disabled = false,
   showSample = true,
+  onSample,
+  sampleLabel,
 }) => {
   const { t, i18n } = useTranslation();
   const formats = describeAccept(accept);
@@ -131,7 +137,12 @@ export const FileDropZone: React.FC<FileDropZoneProps> = ({
       {acceptsPhotosOnly(accept) && !disabled && (
         <div className="mt-2 flex justify-center"><CameraButton onPhoto={(file) => selectFiles([file])} className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-orange-900 hover:bg-orange-50" /></div>
       )}
-      {offerSample && (
+      {onSample && !disabled && (
+        <div className="mt-2 flex justify-center">
+          <button type="button" onClick={onSample} className="min-h-10 rounded-lg px-3 text-xs font-semibold text-orange-800 underline decoration-orange-300 underline-offset-2 hover:text-orange-900">{sampleLabel ?? 'No file handy? Try a sample'}</button>
+        </div>
+      )}
+      {offerSample && !onSample && (
         <div className="mt-2 flex justify-center">
           <button type="button" disabled={makingSample} onClick={() => void trySample()} className="min-h-10 rounded-lg px-3 text-xs font-semibold text-orange-800 underline decoration-orange-300 underline-offset-2 hover:text-orange-900 disabled:opacity-60">
             <span lang={i18n.language}>{t('dropZone.trySample')}</span>

@@ -11,8 +11,7 @@ export const TimestampBatch: React.FC = () => {
   const csv = useMemo(() => batchToCsv(rows), [rows]);
   return (
     <div>
-      <h2 className="text-sm font-bold text-slate-900">Many timestamps at once</h2>
-      <p className="mt-1 text-xs text-slate-500">Paste one timestamp per line (commas also work). Seconds, milliseconds, microseconds and nanoseconds are told apart by size.</p>
+      <p className="text-xs text-slate-500">Paste one timestamp per line (commas also work). Seconds, milliseconds, microseconds and nanoseconds are told apart by size.</p>
       <div className="mt-2 grid gap-3 sm:grid-cols-[1fr_16rem]">
         <label className="block text-xs font-semibold text-slate-700">Timestamps
           <textarea value={text} onChange={(event) => setText(event.target.value)} rows={6} spellCheck={false} className={`${fieldClass} font-mono`} />
