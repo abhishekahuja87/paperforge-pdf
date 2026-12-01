@@ -27,12 +27,14 @@ interface Props {
   thumb?: (row: FormRow) => string | undefined;
   /** Extra controls shown under the list, for example a picker for the exercise library. */
   extra?: React.ReactNode;
+  /** Inside a numbered section that already has the heading: no card of its own and no title, only the Clear all link. */
+  bare?: boolean;
 }
 
 const SIZE = { wide: 'min-w-[12rem] flex-[3]', mid: 'min-w-[8rem] flex-[2]', narrow: 'w-24' } as const;
 
 /** A list of rows with the same fields: edit, reorder, remove, add one, or paste many lines at once. Used by the big-screen tools. */
-export const RowsEditor: React.FC<Props> = ({ title, columns, rows, onChange, blank, addLabel, bulk, empty, thumb, extra }) => {
+export const RowsEditor: React.FC<Props> = ({ title, columns, rows, onChange, blank, addLabel, bulk, empty, thumb, extra, bare = false }) => {
   const [pasteOpen, setPasteOpen] = useState(false);
   const [pasted, setPasted] = useState('');
   const [error, setError] = useState('');
@@ -56,9 +58,9 @@ export const RowsEditor: React.FC<Props> = ({ title, columns, rows, onChange, bl
   };
 
   return (
-    <section className="space-y-2 rounded-2xl border border-stone-200 bg-white/70 p-3 sm:p-4" aria-label={title}>
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-base font-black tracking-tight text-stone-900">{title} <span className="text-xs font-semibold text-stone-500">({rows.length})</span></h2>
+    <section className={bare ? 'space-y-2' : 'space-y-2 rounded-2xl border border-stone-200 bg-white/70 p-3 sm:p-4'} aria-label={title}>
+      <div className={`flex items-baseline gap-3 ${bare ? 'justify-end' : 'justify-between'}`}>
+        {!bare && <h2 className="text-base font-black tracking-tight text-stone-900">{title} <span className="text-xs font-semibold text-stone-500">({rows.length})</span></h2>}
         {rows.length > 0 && <button type="button" onClick={() => onChange([])} className="inline-flex items-center gap-1 text-xs font-semibold text-stone-600 underline"><Trash2 className="h-3.5 w-3.5" aria-hidden="true" />Clear all</button>}
       </div>
       {rows.length === 0 ? <p className="rounded-lg bg-stone-50 px-3 py-2 text-xs text-stone-500">{empty}</p> : (

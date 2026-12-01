@@ -1,5 +1,4 @@
 import { PLAY_FAMILY } from './play';
-import { CERT_FAMILY } from './cert';
 import { LABEL_FAMILY } from './label';
 import { NOTICE_FAMILY } from './notice';
 import { OPS_FAMILY } from './ops';
@@ -16,5 +15,5 @@ import { TEACH_FAMILY } from './teach';
 import { SHOPDOC_FAMILY } from './shopdoc';
 import type { Family } from './types';
 
-export const FAMILIES: Record<Family['key'], Family> = { home: HOME_FAMILY, shop: SHOP_FAMILY, pet: PET_FAMILY, teach: TEACH_FAMILY, clean: CLEAN_FAMILY, study: STUDY_FAMILY, event: EVENT_FAMILY, kin: KIN_FAMILY, auto: AUTO_FAMILY, life: LIFE_FAMILY, play: PLAY_FAMILY, cert: CERT_FAMILY, label: LABEL_FAMILY, notice: NOTICE_FAMILY, ops: OPS_FAMILY, shopdoc: SHOPDOC_FAMILY } as Record<Family['key'], Family>;
+export const FAMILIES: Record<Family['key'], Family> = { home: HOME_FAMILY, shop: SHOP_FAMILY, pet: PET_FAMILY, teach: TEACH_FAMILY, clean: CLEAN_FAMILY, study: STUDY_FAMILY, event: EVENT_FAMILY, kin: KIN_FAMILY, auto: AUTO_FAMILY, life: LIFE_FAMILY, play: PLAY_FAMILY, label: LABEL_FAMILY, notice: NOTICE_FAMILY, ops: OPS_FAMILY, shopdoc: SHOPDOC_FAMILY } as Record<Family['key'], Family>;
 export type { Common, Family, Field, SheetDef, Values } from './types';

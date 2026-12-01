@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Maximize, RotateCcw } from 'lucide-react';
-import { calcCard, Note } from '../../common/CalcKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ScreenLayout, ScreenPanel, ShowButton } from './ScreenLayout';
 import { beep } from '../../../lib/screens/beep';
 import { bool, isRecord, str } from '../../../lib/screens/read';
 import { THEME_STYLES } from '../../../lib/screens/themes';
@@ -12,8 +14,7 @@ import { ConfirmButton } from '../shared/ConfirmButton';
 import { ThemePicker } from '../shared/ThemePicker';
 import { LogoField } from './LogoField';
 import { ScreenShell } from './ScreenShell';
-import { CHECK, FIELD, LABEL, ORANGE, OUTLINE } from './ui';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
+import { CHECK, FIELD, LABEL, OUTLINE } from './ui';
 
 interface Saved { text: string; remove: boolean; sound: boolean; theme: Theme; logo: string }
 const DEFAULTS: Saved = { text: '', remove: false, sound: true, theme: 'dark', logo: '' };
@@ -89,42 +90,56 @@ export const SpinnerWheel: React.FC = () => {
   const bar = <button type="button" onClick={spin} disabled={spinning || options.length === 0} className="flex h-14 items-center gap-2 rounded-full bg-orange-700 px-8 text-base font-bold text-white hover:bg-orange-800 disabled:opacity-50">{spinning ? 'Spinning…' : 'Spin'}</button>;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${calcCard} space-y-4`}>
-        <label className={LABEL}>Choices, one per line (up to {MAX_SLICES})
-          <textarea rows={6} value={saved.text} onChange={(event) => { setSaved({ ...saved, text: event.target.value }); setRemoved([]); setWinner(''); }} placeholder={'Asha\nRahul\nMeera'} className={FIELD} />
-        </label>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => { setSaved({ ...saved, text: SAMPLE }); setRemoved([]); setWinner(''); }} className={OUTLINE}>Try a sample list</button>
-          <ConfirmButton label="Clear the list" confirmLabel="Tap again to clear" onConfirm={() => { setSaved({ ...saved, text: '' }); setRemoved([]); setWinner(''); }} disabled={saved.text.trim() === ''} />
-          <button type="button" onClick={() => { setRemoved([]); setWinner(''); }} disabled={removed.length === 0} className={OUTLINE}><RotateCcw className="h-4 w-4" aria-hidden="true" />Put removed names back</button>
-        </div>
-        {all.length < parseList(saved.text).length && <p role="status" className="text-xs text-red-700">Only the first {MAX_SLICES} choices are used.</p>}
-        {options.length > 0 ? (
-          <>
-            <Wheel options={options} rotation={rotation} ms={ms} size="min(100%, 26rem)" />
-            <p role="status" aria-live="polite" className="min-h-8 text-center text-2xl font-black text-stone-900">{winner || (spinning ? '…' : '')}</p>
-            <div className="flex flex-wrap justify-center gap-2">
-              <button type="button" onClick={spin} disabled={spinning} className={ORANGE}>Spin the wheel</button>
-              <button type="button" onClick={() => setFull(true)} className={OUTLINE}><Maximize className="h-4 w-4" aria-hidden="true" />Show on the big screen</button>
+    <>
+      <ScreenLayout
+        options={<>
+          <MakerSection step={1} title="Choices" summary={`${all.length} ${all.length === 1 ? 'choice' : 'choices'}${removed.length ? `, ${removed.length} taken off` : ''}`} openAlways openOnDesktop rememberAs="wheel-choices">
+            <div className="space-y-3">
+              <label className={LABEL}>Choices, one per line (up to {MAX_SLICES})
+                <textarea rows={7} value={saved.text} onChange={(event) => { setSaved({ ...saved, text: event.target.value }); setRemoved([]); setWinner(''); }} placeholder={'Asha\nRahul\nMeera'} className={FIELD} />
+              </label>
+              {all.length < parseList(saved.text).length && <p role="status" className="text-xs text-red-700">Only the first {MAX_SLICES} choices are used.</p>}
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => { setSaved({ ...saved, text: SAMPLE }); setRemoved([]); setWinner(''); }} className={OUTLINE}>Try a sample list</button>
+                <button type="button" onClick={() => { setRemoved([]); setWinner(''); }} disabled={removed.length === 0} className={OUTLINE}><RotateCcw className="h-4 w-4" aria-hidden="true" />Put removed names back</button>
+                <ConfirmButton label="Clear the list" confirmLabel="Tap again to clear" onConfirm={() => { setSaved({ ...saved, text: '' }); setRemoved([]); setWinner(''); }} disabled={saved.text.trim() === ''} />
+              </div>
             </div>
-          </>
-        ) : <p className="text-sm text-stone-600">Add at least one choice, or try the sample list, to see the wheel.</p>}
-      </section>
-      <section className={`${calcCard} space-y-4`}>
-        <h2 className="text-sm font-black text-stone-900">Settings</h2>
-        <AdvancedOptions>
-          <div className="space-y-4">
-            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-              <label className={CHECK}><input type="checkbox" checked={saved.remove} onChange={(event) => { setSaved({ ...saved, remove: event.target.checked }); setRemoved([]); }} className="h-4 w-4 accent-orange-700" />Take a choice off the wheel after it wins</label>
-              <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Sound when the wheel stops</label>
+          </MakerSection>
+          <MakerSection step={2} title="Wheel options" summary={`${saved.remove ? 'winners come off' : 'winners stay on'}${saved.sound ? ' · sound' : ''}`} openOnDesktop rememberAs="wheel-options">
+            <div className="grid items-start gap-4 md:grid-cols-2">
+              <div className="space-y-1">
+                <label className={CHECK}><input type="checkbox" checked={saved.remove} onChange={(event) => { setSaved({ ...saved, remove: event.target.checked }); setRemoved([]); }} className="h-4 w-4 accent-orange-700" />Take a choice off the wheel after it wins</label>
+                <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Sound when the wheel stops</label>
+              </div>
+              <ThemePicker name="wheel-theme" label="Big screen colour" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+              <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} /></div>
             </div>
-            <ThemePicker name="wheel-theme" label="Big screen colour" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
-            <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} />
-          </div>
-        </AdvancedOptions>
-        <Note>The winner is chosen with your browser’s secure random numbers before the wheel turns, so every choice has the same chance and the spin only shows it. The list is saved only in this browser. Nothing is sent anywhere.</Note>
-      </section>
+          </MakerSection>
+          <ToolNotes folded items={[
+            'The winner is chosen with your browser’s secure random numbers before the wheel turns, so every choice has the same chance and the spin only shows it.',
+            'The list is saved only in this browser. Nothing is sent anywhere.',
+            'On the big screen press space, Enter or the Spin button to spin.',
+          ]} />
+        </>}
+        panel={(
+          <ScreenPanel
+            preview={(
+              <div className={`flex h-full items-center justify-center gap-[3cqw] px-[3cqw] ${style.surface}`}>
+                {options.length > 0 ? (
+                  <>
+                    <div className="shrink-0" style={{ width: '50cqw' }}><Wheel options={options} rotation={rotation} ms={ms} size="50cqw" /></div>
+                    <p role="status" aria-live="polite" className="min-w-0 break-words text-center font-black leading-tight" style={{ fontSize: '6cqw' }}>{winner || (spinning ? '…' : '')}</p>
+                  </>
+                ) : <p className="text-center text-xs opacity-80">Add at least one choice, or try the sample list, to see the wheel.</p>}
+              </div>
+            )}
+            summary={winner ? <>Winner: <strong>{winner}</strong></> : options.length > 0 ? `${options.length} ${options.length === 1 ? 'choice' : 'choices'} on the wheel. Each has the same chance.` : undefined}
+            action={<ShowButton onClick={spin} disabled={spinning || options.length === 0} label={spinning ? 'Spinning…' : 'Spin the wheel'} />}
+            extras={<button type="button" onClick={() => setFull(true)} disabled={options.length === 0} className={`${OUTLINE} w-full`}><Maximize className="h-4 w-4" aria-hidden="true" />Show on the big screen</button>}
+          />
+        )}
+      />
       {full && (
         <ScreenShell surface={style.surface} label="Spinner wheel" onClose={close} bar={bar} onKey={onKey} logo={saved.logo || undefined}>
           <div className="m-auto flex w-full flex-col items-center gap-3 px-4 py-4 text-center">
@@ -133,7 +148,7 @@ export const SpinnerWheel: React.FC = () => {
           </div>
         </ScreenShell>
       )}
-    </div>
+    </>
   );
 };
 

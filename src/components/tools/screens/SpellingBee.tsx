@@ -1,6 +1,8 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { Play } from 'lucide-react';
-import { calcCard, Note } from '../../common/CalcKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ScreenLayout, ScreenPanel, ShowButton, SlidePreview } from './ScreenLayout';
 import { bool, isRecord, num, oneOf, str } from '../../../lib/screens/read';
 import { buildBeeSlides, clampInt, readTheme, type BeeMode, type Theme } from '../../../lib/screens/timed';
 import { usePersisted } from '../../../lib/screens/usePersisted';
@@ -10,8 +12,7 @@ import { LogoField } from './LogoField';
 import { PresetGrid, type Preset } from './PresetGrid';
 import { makeRow, readRows, RowsEditor, type Column, type FormRow } from './RowsEditor';
 import { TimedPlayer } from './TimedPlayer';
-import { CHECK, FIELD, LABEL, ORANGE } from './ui';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
+import { CHECK, FIELD, LABEL } from './ui';
 
 interface Saved { rows: FormRow[]; mode: BeeMode; auto: boolean; think: number; reveal: number; shuffle: boolean; theme: Theme; logo: string }
 const COLUMNS: Column[] = [
@@ -43,51 +44,70 @@ export const SpellingBee: React.FC = () => {
   const [slides, setSlides] = useState<ReturnType<typeof buildBeeSlides> | null>(null);
   const { ref, scroll } = useScrollTo<HTMLDivElement>();
   const close = useCallback(() => setSlides(null), []);
+  const [shown, setShown] = useState(0);
   const words = useMemo(() => saved.rows.filter((row) => (row.word ?? '').trim()).map((row) => ({ word: row.word ?? '', hint: row.hint ?? '', image: row.image || undefined })), [saved.rows]);
   const update = (patch: Partial<Saved>) => setSaved({ ...saved, ...patch });
   const start = () => setSlides(buildBeeSlides(saved.shuffle ? shuffled(words) : words, saved.mode, saved.auto ? clampInt(saved.think, 3, 600, 15) : 0, saved.auto ? clampInt(saved.reveal, 1, 120, 6) : 0));
 
+  // The slides as they will show (in list order) for the small preview: the question and then its answer.
+  const previewSlides = useMemo(() => buildBeeSlides(words, saved.mode, 0, 0), [words, saved.mode]);
+  const shownIndex = Math.min(shown, Math.max(0, previewSlides.length - 1));
+
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${calcCard} space-y-4`}>
-        <PresetGrid compact presets={LISTS} active={active} hint="Pick a ready word list, then change, add or remove words." onPick={(id) => { const list = LISTS.find((entry) => entry.id === id); if (!list) return; update({ rows: list.words.map(([word, hint]) => makeRow({ word, hint })) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, rows: [] }); setActive(null); }} clearLabel="Clear the words and start again" />
-      </section>
-      <div ref={ref} className="scroll-mt-[69px]">
-        <RowsEditor title="Words" columns={COLUMNS} rows={saved.rows} onChange={(rows) => { update({ rows }); setActive(null); }} blank={{ word: '', hint: '', image: '' }} addLabel="Add a word" empty="No words yet. Pick a list above, add a word, or paste many at once." bulk={{ keys: ['word', 'hint'], hint: 'One word per line: word | meaning or clue. You can also use a tab or " - " between them.', example: 'library | a place with many books\nelephant - the biggest land animal' }} />
-      </div>
-      <section className={`${calcCard} space-y-4`}>
-        <h2 className="text-sm font-black text-stone-900">How to play</h2>
-        <div role="radiogroup" aria-label="Game type" className="grid gap-2 sm:grid-cols-2">
-          {([['spell', 'Spell it', 'The clue shows first. Reveal shows the word and its letters.'], ['read', 'Read it', 'The word shows first. Reveal shows its meaning.']] as const).map(([id, label, blurb]) => (
-            <label key={id} className={`cursor-pointer rounded-xl border p-3 transition ${saved.mode === id ? 'border-orange-500 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
-              <input type="radio" name="bee-mode" value={id} checked={saved.mode === id} onChange={() => update({ mode: id })} className="sr-only" />
-              <span className="block text-sm font-bold text-stone-900">{label}</span>
-              <span className="mt-0.5 block text-[11px] leading-4 text-stone-600">{blurb}</span>
-            </label>
-          ))}
-        </div>
-        <AdvancedOptions>
-          <div className="space-y-4">
-            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-              <label className={CHECK}><input type="checkbox" checked={saved.auto} onChange={(event) => update({ auto: event.target.checked })} className="h-4 w-4 accent-orange-700" />Move on by itself (otherwise you click)</label>
-              <label className={CHECK}><input type="checkbox" checked={saved.shuffle} onChange={(event) => update({ shuffle: event.target.checked })} className="h-4 w-4 accent-orange-700" />Shuffle the words</label>
-            </div>
-            {saved.auto && (
-              <div className="grid gap-3 sm:grid-cols-2">
-                <label className={LABEL}>Seconds to think<input type="number" inputMode="numeric" min={3} max={600} value={saved.think} onChange={(event) => update({ think: Number(event.target.value) })} className={FIELD} /></label>
-                <label className={LABEL}>Seconds to show the answer<input type="number" inputMode="numeric" min={1} max={120} value={saved.reveal} onChange={(event) => update({ reveal: Number(event.target.value) })} className={FIELD} /></label>
-              </div>
-            )}
-            <ThemePicker name="bee-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
-            <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Logo in the corner (optional, for example your school)" />
+    <>
+      <ScreenLayout
+        options={<>
+          <MakerSection step={1} title="Quick start" summary={active ? LISTS.find((entry) => entry.id === active)?.label : 'Your own words'} openAlways openOnDesktop rememberAs="bee-start">
+            <PresetGrid compact presets={LISTS} active={active} hint="Pick a ready word list, then change, add or remove words." onPick={(id) => { const list = LISTS.find((entry) => entry.id === id); if (!list) return; update({ rows: list.words.map(([word, hint]) => makeRow({ word, hint })) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, rows: [] }); setActive(null); }} clearLabel="Clear the words and start again" />
+          </MakerSection>
+          <div ref={ref} className="scroll-mt-[69px]">
+            <MakerSection step={2} title="Words" summary={`${words.length} ${words.length === 1 ? 'word' : 'words'}`} openOnDesktop rememberAs="bee-words">
+              <RowsEditor bare title="Words" columns={COLUMNS} rows={saved.rows} onChange={(rows) => { update({ rows }); setActive(null); }} blank={{ word: '', hint: '', image: '' }} addLabel="Add a word" empty="No words yet. Pick a list above, add a word, or paste many at once." bulk={{ keys: ['word', 'hint'], hint: 'One word per line: word | meaning or clue. You can also use a tab or " - " between them.', example: 'library | a place with many books\nelephant - the biggest land animal' }} />
+            </MakerSection>
           </div>
-        </AdvancedOptions>
-        <p className="text-sm font-semibold text-stone-800">{words.length === 0 ? 'Add some words to start.' : `${words.length} ${words.length === 1 ? 'word' : 'words'}, ${saved.auto ? 'moves on by itself' : 'moves when you click'}.`}</p>
-        <button type="button" onClick={start} disabled={words.length === 0} className={ORANGE}><Play className="h-4 w-4" aria-hidden="true" />Start the bee</button>
-        <Note>Your word list is saved only in this browser. Click, press space or the right arrow to reveal and move on; the left arrow goes back. Escape or Close leaves.</Note>
-      </section>
+          <MakerSection step={3} title="How to play and screen" summary={`${saved.mode === 'spell' ? 'Spell it' : 'Read it'} · ${saved.auto ? 'moves by itself' : 'click to move'}${saved.shuffle ? ' · shuffled' : ''}`} openOnDesktop rememberAs="bee-screen">
+            <div className="space-y-4">
+              <div role="radiogroup" aria-label="Game type" className="grid gap-2 sm:grid-cols-2">
+                {([['spell', 'Spell it', 'The clue shows first. Reveal shows the word and its letters.'], ['read', 'Read it', 'The word shows first. Reveal shows its meaning.']] as const).map(([id, label, blurb]) => (
+                  <label key={id} className={`cursor-pointer rounded-xl border p-3 transition ${saved.mode === id ? 'border-orange-500 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
+                    <input type="radio" name="bee-mode" value={id} checked={saved.mode === id} onChange={() => update({ mode: id })} className="sr-only" />
+                    <span className="block text-sm font-bold text-stone-900">{label}</span>
+                    <span className="mt-0.5 block text-[11px] leading-4 text-stone-600">{blurb}</span>
+                  </label>
+                ))}
+              </div>
+              <div className="grid items-start gap-4 md:grid-cols-2">
+                <div className="space-y-1">
+                  <label className={CHECK}><input type="checkbox" checked={saved.auto} onChange={(event) => update({ auto: event.target.checked })} className="h-4 w-4 accent-orange-700" />Move on by itself (otherwise you click)</label>
+                  <label className={CHECK}><input type="checkbox" checked={saved.shuffle} onChange={(event) => update({ shuffle: event.target.checked })} className="h-4 w-4 accent-orange-700" />Shuffle the words</label>
+                  {saved.auto && (
+                    <div className="grid gap-3 pt-2 sm:grid-cols-2">
+                      <label className={LABEL}>Seconds to think<input type="number" inputMode="numeric" min={3} max={600} value={saved.think} onChange={(event) => update({ think: Number(event.target.value) })} className={FIELD} /></label>
+                      <label className={LABEL}>Seconds to show the answer<input type="number" inputMode="numeric" min={1} max={120} value={saved.reveal} onChange={(event) => update({ reveal: Number(event.target.value) })} className={FIELD} /></label>
+                    </div>
+                  )}
+                </div>
+                <ThemePicker name="bee-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
+                <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Logo in the corner (optional, for example your school)" /></div>
+              </div>
+            </div>
+          </MakerSection>
+          <ToolNotes folded items={[
+            'Your word list is saved only in this browser.',
+            'Click, press space or the right arrow to reveal and move on; the left arrow goes back. Escape or Close leaves.',
+          ]} />
+        </>}
+        panel={(
+          <ScreenPanel
+            preview={<SlidePreview slide={previewSlides[shownIndex]} theme={saved.theme} empty="Add a word to see the bee." />}
+            page={{ index: shownIndex, count: previewSlides.length, onChange: setShown }}
+            summary={words.length === 0 ? 'Add some words to start.' : `${words.length} ${words.length === 1 ? 'word' : 'words'}, ${saved.auto ? 'moves on by itself' : 'moves when you click'}.`}
+            action={<ShowButton onClick={start} disabled={words.length === 0} label="Start the bee" icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
+          />
+        )}
+      />
       {slides && <TimedPlayer slides={slides} label="Spelling and vocabulary bee" showTimer={saved.auto} sound={false} theme={saved.theme} logo={saved.logo || undefined} onClose={close} />}
-    </div>
+    </>
   );
 };
 

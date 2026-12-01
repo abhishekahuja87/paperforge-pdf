@@ -1,6 +1,9 @@
 import React, { useCallback, useState } from 'react';
-import { Maximize, Minus, Plus, RotateCcw, Trash2 } from 'lucide-react';
-import { calcCard, Note } from '../../common/CalcKit';
+import { Maximize, Minus, Plus, Trash2 } from 'lucide-react';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ScreenLayout, ScreenPanel, ShowButton } from './ScreenLayout';
+import { ConfirmButton } from '../shared/ConfirmButton';
 import { beep } from '../../../lib/screens/beep';
 import { bool, isRecord, num, str } from '../../../lib/screens/read';
 import { clampScore, ordered, ranks, type Team } from '../../../lib/screens/scores';
@@ -12,8 +15,7 @@ import { ThemePicker } from '../shared/ThemePicker';
 import { LogoField } from './LogoField';
 import { rowId } from './RowsEditor';
 import { ScreenShell } from './ScreenShell';
-import { CHECK, FIELD, LABEL, ORANGE, OUTLINE, SMALL_BUTTON } from './ui';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
+import { CHECK, FIELD, LABEL, OUTLINE, SMALL_BUTTON } from './ui';
 
 interface Saved { title: string; teams: Team[]; step: number; sort: boolean; sound: boolean; theme: Theme; logo: string }
 const team = (name: string): Team => ({ id: rowId(), name, score: 0 });
@@ -52,53 +54,78 @@ export const Scoreboard: React.FC = () => {
   const bar = <p className="rounded-full bg-black/25 px-4 py-2 text-sm font-semibold text-white">Tap a team to add {step}. Keys 1 to {Math.min(9, teams.length) || 1} add too.</p>;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${calcCard} space-y-4`}>
-        {teams.length === 0 && (
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => quick(['Red', 'Blue', 'Green', 'Yellow'])} className={OUTLINE}>4 house teams</button>
-            <button type="button" onClick={() => quick(['Team A', 'Team B'])} className={OUTLINE}>2 teams</button>
-            <button type="button" onClick={() => quick(['Group 1', 'Group 2', 'Group 3', 'Group 4', 'Group 5', 'Group 6'])} className={OUTLINE}>6 groups</button>
-          </div>
-        )}
-        <ul className="space-y-2">
-          {teams.map((entry, index) => (
-            <li key={entry.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-stone-200 p-2">
-              <span aria-hidden="true" className="h-6 w-2 rounded-full" style={{ background: WHEEL_COLOURS[index % WHEEL_COLOURS.length] }} />
-              <input type="text" aria-label={`Name of team ${index + 1}`} value={entry.name} onChange={(event) => rename(entry.id, event.target.value)} className={`${FIELD} min-w-0 flex-1`} />
-              <button type="button" aria-label={`Take ${step} from ${entry.name}`} onClick={() => change(entry.id, -step)} className={SMALL_BUTTON}><Minus className="h-4 w-4" aria-hidden="true" /></button>
-              <span className="w-16 text-center text-xl font-black tabular-nums text-stone-900" aria-label={`${entry.name} score`}>{entry.score}</span>
-              <button type="button" aria-label={`Add ${step} to ${entry.name}`} onClick={() => change(entry.id, step)} className={SMALL_BUTTON}><Plus className="h-4 w-4" aria-hidden="true" /></button>
-              <button type="button" aria-label={`Remove ${entry.name}`} onClick={() => setSaved({ ...saved, teams: teams.filter((item) => item.id !== entry.id) })} className={SMALL_BUTTON}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={add} disabled={teams.length >= MAX_TEAMS} className={ORANGE}><Plus className="h-4 w-4" aria-hidden="true" />Add a team</button>
-          <button type="button" onClick={() => setFull(true)} disabled={teams.length === 0} className={OUTLINE}><Maximize className="h-4 w-4" aria-hidden="true" />Show on the big screen</button>
-          <button type="button" onClick={() => setSaved({ ...saved, teams: teams.map((entry) => ({ ...entry, score: 0 })) })} disabled={teams.every((entry) => entry.score === 0)} className={OUTLINE}><RotateCcw className="h-4 w-4" aria-hidden="true" />Reset scores</button>
-        </div>
-      </section>
-      <section className={`${calcCard} space-y-4`}>
-        <h2 className="text-sm font-black text-stone-900">Settings</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className={LABEL}>Heading<input type="text" value={saved.title} onChange={(event) => setSaved({ ...saved, title: event.target.value })} className={FIELD} /></label>
-        </div>
-        <AdvancedOptions>
-          <div className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-2">
+    <>
+      <ScreenLayout
+        options={<>
+          <MakerSection step={1} title="Teams and scores" summary={`${teams.length} ${teams.length === 1 ? 'team' : 'teams'}`} openAlways openOnDesktop rememberAs="scores-teams">
+            <div className="space-y-3">
+              {teams.length === 0 && (
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => quick(['Red', 'Blue', 'Green', 'Yellow'])} className={OUTLINE}>4 house teams</button>
+                  <button type="button" onClick={() => quick(['Team A', 'Team B'])} className={OUTLINE}>2 teams</button>
+                  <button type="button" onClick={() => quick(['Group 1', 'Group 2', 'Group 3', 'Group 4', 'Group 5', 'Group 6'])} className={OUTLINE}>6 groups</button>
+                </div>
+              )}
+              <ul className="space-y-2">
+                {teams.map((entry, index) => (
+                  <li key={entry.id} className="flex items-center gap-1.5 rounded-xl border border-stone-200 p-2">
+                    <span aria-hidden="true" className="h-6 w-2 shrink-0 rounded-full" style={{ background: WHEEL_COLOURS[index % WHEEL_COLOURS.length] }} />
+                    <input type="text" aria-label={`Name of team ${index + 1}`} value={entry.name} onChange={(event) => rename(entry.id, event.target.value)} className={`${FIELD} min-w-0 flex-1`} />
+                    <button type="button" aria-label={`Take ${step} from ${entry.name}`} onClick={() => change(entry.id, -step)} className={SMALL_BUTTON}><Minus className="h-4 w-4" aria-hidden="true" /></button>
+                    <span className="w-12 shrink-0 text-center text-xl font-black tabular-nums text-stone-900" aria-label={`${entry.name} score`}>{entry.score}</span>
+                    <button type="button" aria-label={`Add ${step} to ${entry.name}`} onClick={() => change(entry.id, step)} className={SMALL_BUTTON}><Plus className="h-4 w-4" aria-hidden="true" /></button>
+                    <button type="button" aria-label={`Remove ${entry.name}`} onClick={() => setSaved({ ...saved, teams: teams.filter((item) => item.id !== entry.id) })} className={SMALL_BUTTON}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" onClick={add} disabled={teams.length >= MAX_TEAMS} className={OUTLINE}><Plus className="h-4 w-4" aria-hidden="true" />Add a team</button>
+            </div>
+          </MakerSection>
+          <MakerSection step={2} title="Board options" summary={`${saved.title.trim() || 'Scoreboard'} · ${step} a tap${saved.sort ? ' · highest first' : ''}`} openOnDesktop rememberAs="scores-options">
+            <div className="grid items-start gap-4 md:grid-cols-2">
+              <label className={LABEL}>Heading<input type="text" value={saved.title} onChange={(event) => setSaved({ ...saved, title: event.target.value })} className={FIELD} /></label>
               <label className={LABEL}>Points for each tap<input type="number" inputMode="numeric" min={1} max={1000} value={step} onChange={(event) => setSaved({ ...saved, step: Math.max(1, Math.min(1000, Math.round(Number(event.target.value)) || 1)) })} className={FIELD} /></label>
+              <div className="space-y-1">
+                <label className={CHECK}><input type="checkbox" checked={saved.sort} onChange={(event) => setSaved({ ...saved, sort: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the highest score first</label>
+                <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Small beep for each point</label>
+              </div>
+              <ThemePicker name="scores-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+              <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} /></div>
             </div>
-            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-              <label className={CHECK}><input type="checkbox" checked={saved.sort} onChange={(event) => setSaved({ ...saved, sort: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the highest score first</label>
-              <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Small beep for each point</label>
-            </div>
-            <ThemePicker name="scores-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
-            <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} />
-          </div>
-        </AdvancedOptions>
-        <Note>Up to {MAX_TEAMS} teams. Teams on the same score share a place. The scores are saved only in this browser, so a refresh keeps them. Nothing is sent anywhere.</Note>
-      </section>
+          </MakerSection>
+          <ToolNotes folded items={[
+            `Up to ${MAX_TEAMS} teams. Teams on the same score share a place.`,
+            'On the big screen tap a team to add points, or press keys 1 to 9.',
+            'The scores are saved only in this browser, so a refresh keeps them. Nothing is sent anywhere.',
+          ]} />
+        </>}
+        panel={(
+          <ScreenPanel
+            preview={(
+              <div className={`flex h-full flex-col gap-[2cqw] p-[3cqw] ${style.surface}`}>
+                <p className="text-center font-black leading-tight" style={{ fontSize: '5cqw' }}>{saved.title.trim() || 'Scoreboard'}</p>
+                {shown.length === 0 ? <p className="m-auto text-xs opacity-80">Add a team to see the board.</p> : (
+                  <ul className={`m-auto grid w-full gap-[1.5cqw] ${shown.length > 4 ? 'grid-cols-3' : shown.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                    {shown.slice(0, 9).map((entry) => {
+                      const index = teams.findIndex((item) => item.id === entry.id);
+                      const first = rank[entry.id] === 1 && entry.score !== 0;
+                      return (
+                        <li key={entry.id} className={`rounded-[1.5cqw] border p-[1cqw] text-center ${first ? style.now : style.card}`} style={{ borderLeftColor: WHEEL_COLOURS[index % WHEEL_COLOURS.length], borderLeftWidth: '1.2cqw' }}>
+                          <span className="block truncate font-bold" style={{ fontSize: '3cqw' }}>{entry.name || `Team ${index + 1}`}</span>
+                          <span className="block font-black leading-none tabular-nums" style={{ fontSize: shown.length > 4 ? '6cqw' : '9cqw' }}>{entry.score}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            )}
+            summary={teams.length === 0 ? 'Pick a quick start or add a team.' : 'Change the scores here or tap the teams on the big screen.'}
+            action={<ShowButton onClick={() => setFull(true)} disabled={teams.length === 0} label="Show on the big screen" icon={<Maximize className="h-4 w-4" aria-hidden="true" />} />}
+            extras={<ConfirmButton label="Reset scores" onConfirm={() => setSaved({ ...saved, teams: teams.map((entry) => ({ ...entry, score: 0 })) })} disabled={teams.every((entry) => entry.score === 0)} />}
+          />
+        )}
+      />
       {full && (
         <ScreenShell surface={style.surface} label="Scoreboard" onClose={close} bar={bar} onKey={onKey} logo={saved.logo || undefined}>
           <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 sm:px-10">
@@ -121,7 +148,7 @@ export const Scoreboard: React.FC = () => {
           </div>
         </ScreenShell>
       )}
-    </div>
+    </>
   );
 };
 

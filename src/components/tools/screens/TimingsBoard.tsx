@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Play } from 'lucide-react';
-import { calcCard, Note } from '../../common/CalcKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ScreenLayout, ScreenPanel, ShowButton, SlidePreview } from './ScreenLayout';
 import { clockText, nowMinutes, sortedTimings, time12, timingsNow } from '../../../lib/screens/clock';
 import { bool, isRecord, oneOf, str } from '../../../lib/screens/read';
 import { usePersisted } from '../../../lib/screens/usePersisted';
@@ -12,8 +14,7 @@ import { LogoField } from './LogoField';
 import { PresetGrid, type Preset } from './PresetGrid';
 import { makeRow, readRows, RowsEditor, type Column, type FormRow } from './RowsEditor';
 import { ScreenShell } from './ScreenShell';
-import { CHECK, FIELD, LABEL, ORANGE } from './ui';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
+import { CHECK, FIELD, LABEL } from './ui';
 
 type Hours = '12' | '24';
 interface Saved { title: string; rows: FormRow[]; hours: Hours; clock: boolean; theme: Theme; logo: string }
@@ -79,36 +80,55 @@ export const TimingsBoard: React.FC = () => {
   const update = (patch: Partial<Saved>) => setSaved({ ...saved, ...patch });
   const count = saved.rows.filter((row) => (row.title ?? '').trim()).length;
 
+  // The board as the screen will show it, sorted by time, for the small preview.
+  const previewSlide = useMemo(() => {
+    const rows = sortedTimings(saved.rows.filter((row) => (row.title ?? '').trim()).map((row) => ({ time: row.time ?? '', title: row.title ?? '', note: row.note ?? '' })));
+    if (!rows.length) return undefined;
+    return { key: 'timings', title: saved.title.trim() || 'Timings', chip: saved.clock ? clockText(new Date(), false) : undefined, rows: rows.map((row) => ({ left: row.title, sub: row.note, right: row.time ? (saved.hours === '12' ? time12(row.time) : row.time) : '' })), seconds: 0, tone: 'info' as const, theme: saved.theme };
+  }, [saved]);
+
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${calcCard} space-y-4`}>
-        <PresetGrid compact presets={BOARDS} active={active} hint="Pick a sample, then change the times and names." onPick={(id) => { const board = BOARDS.find((entry) => entry.id === id); if (!board) return; update({ title: board.title, rows: board.rows.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, title: 'Daily timings', rows: [] }); setActive(null); }} clearLabel="Clear the timings and start again" />
-        <label className={LABEL}>Board heading<input type="text" value={saved.title} onChange={(event) => update({ title: event.target.value })} className={FIELD} /></label>
-      </section>
-      <div ref={ref} className="scroll-mt-[69px]">
-        <RowsEditor title="Timings" columns={COLUMNS} rows={saved.rows} onChange={(rows) => { update({ rows }); setActive(null); }} blank={{ time: '', title: '', note: '' }} addLabel="Add a timing" empty="No timings yet. Pick a sample above or add your own." />
-      </div>
-      <section className={`${calcCard} space-y-4`}>
-        <AdvancedOptions>
-          <div className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className={LABEL}>Show times as
-                <select value={saved.hours} onChange={(event) => update({ hours: oneOf(event.target.value, ['12', '24'] as const, '12') })} className={FIELD}><option value="12">12-hour (2:30 PM)</option><option value="24">24-hour (14:30)</option></select>
-              </label>
+    <>
+      <ScreenLayout
+        options={<>
+          <MakerSection step={1} title="Quick start and heading" summary={saved.title} openAlways openOnDesktop rememberAs="timings-start">
+            <div className="space-y-3">
+              <PresetGrid compact presets={BOARDS} active={active} hint="Pick a sample, then change the times and names." onPick={(id) => { const board = BOARDS.find((entry) => entry.id === id); if (!board) return; update({ title: board.title, rows: board.rows.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, title: 'Daily timings', rows: [] }); setActive(null); }} clearLabel="Clear the timings and start again" />
+              <label className={LABEL}>Board heading<input type="text" value={saved.title} onChange={(event) => update({ title: event.target.value })} className={FIELD} /></label>
             </div>
-            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-              <label className={CHECK}><input type="checkbox" checked={saved.clock} onChange={(event) => update({ clock: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the clock</label>
-            </div>
-            <ThemePicker name="timings-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
-            <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Logo in the corner (optional, for example your temple, clinic or society)" />
+          </MakerSection>
+          <div ref={ref} className="scroll-mt-[69px]">
+            <MakerSection step={2} title="Timings" summary={`${count} ${count === 1 ? 'timing' : 'timings'}`} openOnDesktop rememberAs="timings-rows">
+              <RowsEditor bare title="Timings" columns={COLUMNS} rows={saved.rows} onChange={(rows) => { update({ rows }); setActive(null); }} blank={{ time: '', title: '', note: '' }} addLabel="Add a timing" empty="No timings yet. Pick a sample above or add your own." />
+            </MakerSection>
           </div>
-        </AdvancedOptions>
-        <p className="text-sm font-semibold text-stone-800">{count === 0 ? 'Add some timings to start.' : `${count} ${count === 1 ? 'timing' : 'timings'}. The one on now is highlighted and the next one is marked.`}</p>
-        <button type="button" onClick={() => setPlaying(true)} disabled={count === 0} className={ORANGE}><Play className="h-4 w-4" aria-hidden="true" />Show on screen</button>
-        <Note>The board sorts the times for you and follows this device’s clock, so the current activity changes by itself. Your timings are saved only in this browser. Check the times before you put the board on display.</Note>
-      </section>
+          <MakerSection step={3} title="Screen options" summary={`${saved.hours}-hour${saved.clock ? ' · clock' : ''} · ${saved.theme}`} openOnDesktop rememberAs="timings-screen">
+            <div className="grid items-start gap-4 md:grid-cols-2">
+              <div className="space-y-2">
+                <label className={LABEL}>Show times as
+                  <select value={saved.hours} onChange={(event) => update({ hours: oneOf(event.target.value, ['12', '24'] as const, '12') })} className={FIELD}><option value="12">12-hour (2:30 PM)</option><option value="24">24-hour (14:30)</option></select>
+                </label>
+                <label className={CHECK}><input type="checkbox" checked={saved.clock} onChange={(event) => update({ clock: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the clock</label>
+              </div>
+              <ThemePicker name="timings-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
+              <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Logo in the corner (optional, for example your temple, clinic or society)" /></div>
+            </div>
+          </MakerSection>
+          <ToolNotes folded items={[
+            'The board sorts the times for you and follows this device’s clock, so the current activity changes by itself.',
+            'Your timings are saved only in this browser. Check the times before you put the board on display.',
+          ]} />
+        </>}
+        panel={(
+          <ScreenPanel
+            preview={<SlidePreview slide={previewSlide} theme={saved.theme} empty="Add a timing to see the board." />}
+            summary={count === 0 ? 'Add some timings to start.' : `${count} ${count === 1 ? 'timing' : 'timings'}. On the screen the one on now is highlighted and the next one is marked.`}
+            action={<ShowButton onClick={() => setPlaying(true)} disabled={count === 0} icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
+          />
+        )}
+      />
       {playing && <TimingsScreen saved={saved} onClose={close} />}
-    </div>
+    </>
   );
 };
 

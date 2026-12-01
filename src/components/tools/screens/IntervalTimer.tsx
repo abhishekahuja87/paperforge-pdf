@@ -1,17 +1,18 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { Play } from 'lucide-react';
-import { calcCard } from '../../common/CalcKit';
 import { bool, isRecord, num, str } from '../../../lib/screens/read';
 import { buildIntervalSlides, clampInt, formatDuration, totalSeconds, type IntervalConfig } from '../../../lib/screens/timed';
 import { readLook, type LookId } from '../../../lib/screens/timerLooks';
 import { usePersisted } from '../../../lib/screens/usePersisted';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ScreenLayout, ScreenPanel, ShowButton, SlidePreview } from './ScreenLayout';
 import { LogoField } from './LogoField';
 import { LookPicker } from './LookPicker';
 import { PlanStrip } from './PlanStrip';
 import { PresetGrid, type Preset } from './PresetGrid';
 import { TimedPlayer } from './TimedPlayer';
-import { CHECK, FIELD, LABEL, ORANGE } from './ui';
+import { CHECK, FIELD, LABEL } from './ui';
 
 interface Settings { prepare: number; work: number; rest: number; rounds: number; sets: number; setRest: number; names: string; sound: boolean; timer: boolean; logo: string; look: LookId }
 
@@ -41,6 +42,7 @@ export const IntervalTimer: React.FC = () => {
   const [s, setS] = usePersisted<Settings>('mdu-interval-v1', DEFAULTS, readSettings);
   const [playing, setPlaying] = useState(false);
   const close = useCallback(() => setPlaying(false), []);
+  const [shown, setShown] = useState(0);
 
   const config: IntervalConfig = useMemo(() => ({
     prepare: clampInt(s.prepare, 0, 120, 10), work: clampInt(s.work, 3, 7200, 40), rest: clampInt(s.rest, 0, 3600, 20), rounds: clampInt(s.rounds, 1, 99, 8), sets: clampInt(s.sets, 1, 20, 1), setRest: clampInt(s.setRest, 0, 3600, 60),
@@ -59,49 +61,64 @@ export const IntervalTimer: React.FC = () => {
   );
   const summary = `${config.rounds * config.sets} work rounds, about ${formatDuration(totalSeconds(slides))} in all.`;
 
+  const shownIndex = Math.min(shown, Math.max(0, slides.length - 1));
+  const theme = s.look === 'clean' ? 'light' : 'dark';
+
   return (
-    <div className="mx-auto max-w-5xl space-y-3">
-      <section className={`${calcCard} space-y-4`}>
-        <PresetGrid compact presets={PRESETS} active={matching(s)} onPick={pick} onClear={() => { setS({ ...DEFAULTS, logo: s.logo }); }} clearLabel="Reset" title="Pick a ready timer" />
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-x-8">
-        <div className="md:col-start-1 md:row-start-1"><LookPicker value={s.look} onChange={(look) => setS({ ...s, look })} /></div>
-        <div className="space-y-1.5 md:col-start-2 md:row-start-1 md:self-start">
-          <p className="rounded-lg bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-900">{summary}</p>
-          <PlanStrip slides={slides} />
-        </div>
-        <div className="md:col-span-2 md:row-start-2"><AdvancedOptions>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="space-y-3">
-              <div className="grid grid-cols-3 items-end gap-2">
-                {number('work', 'Work (s)', 3, 7200)}
-                {number('rest', 'Rest (s)', 0, 3600)}
-                {number('rounds', 'Rounds', 1, 99)}
+    <>
+      <ScreenLayout
+        options={<>
+          <MakerSection step={1} title="Pick a ready timer" summary={PRESETS.find((preset) => preset.id === matching(s))?.label ?? 'Your own timer'} openAlways openOnDesktop rememberAs="interval-start">
+            <PresetGrid compact presets={PRESETS} active={matching(s)} onPick={pick} onClear={() => { setS({ ...DEFAULTS, logo: s.logo }); }} clearLabel="Reset" />
+          </MakerSection>
+          <MakerSection step={2} title="Rounds and times" summary={`${config.work} s work · ${config.rest} s rest · ${config.rounds} rounds${config.sets > 1 ? ` × ${config.sets} sets` : ''}`} openOnDesktop rememberAs="interval-rounds">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="space-y-3">
+                <div className="grid grid-cols-3 items-end gap-2">
+                  {number('work', 'Work (s)', 3, 7200)}
+                  {number('rest', 'Rest (s)', 0, 3600)}
+                  {number('rounds', 'Rounds', 1, 99)}
+                </div>
+                <div className="grid grid-cols-3 items-end gap-2">
+                  {number('sets', 'Sets', 1, 20)}
+                  {number('setRest', 'Set rest (s)', 0, 3600, 'The pause between sets')}
+                  {number('prepare', 'Get ready (s)', 0, 120, 'The countdown before the first round')}
+                </div>
               </div>
-              <div className="grid grid-cols-3 items-end gap-2">
-                {number('sets', 'Sets', 1, 20)}
-                {number('setRest', 'Set rest (s)', 0, 3600, 'The pause between sets')}
-                {number('prepare', 'Get ready (s)', 0, 120, 'The countdown before the first round')}
-              </div>
-            </div>
-            <div className="space-y-3">
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2"><label htmlFor="interval-names" className="text-xs font-bold text-stone-700">Round names (optional, one per line)</label>{s.names !== '' && <button type="button" onClick={() => set('names', '')} className="text-[11px] font-semibold text-stone-500 underline hover:text-orange-800">Clear</button>}</div>
-                <textarea id="interval-names" rows={3} value={s.names} onChange={(event) => set('names', event.target.value)} placeholder={'Squats\nPush-ups\nPlank'} className={FIELD} />
+                <textarea id="interval-names" rows={4} value={s.names} onChange={(event) => set('names', event.target.value)} placeholder={'Squats\nPush-ups\nPlank'} className={FIELD} />
               </div>
+            </div>
+          </MakerSection>
+          <MakerSection step={3} title="Look and sound" summary={`${s.look}${s.sound ? ' · beeps' : ''}${s.timer ? ' · big countdown' : ''}`} openOnDesktop rememberAs="interval-look">
+            <div className="space-y-3">
+              <LookPicker value={s.look} onChange={(look) => setS({ ...s, look })} />
               <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5">
                 <label className={CHECK}><input type="checkbox" checked={s.sound} onChange={(event) => set('sound', event.target.checked)} className="h-4 w-4 accent-orange-700" />Beeps</label>
                 <label className={CHECK}><input type="checkbox" checked={s.timer} onChange={(event) => set('timer', event.target.checked)} className="h-4 w-4 accent-orange-700" />Big countdown</label>
-                <LogoField logo={s.logo} onChange={(value) => set('logo', value)} label="" />
               </div>
+              <LogoField logo={s.logo} onChange={(value) => set('logo', value)} />
             </div>
-          </div>
-        </AdvancedOptions></div>
-        <div className="sticky bottom-3 z-10 md:static md:col-start-2 md:row-start-3"><button type="button" onClick={() => setPlaying(true)} className={`${ORANGE} w-full shadow-lg md:shadow-sm`}><Play className="h-4 w-4" aria-hidden="true" />Start timer</button></div>
-        <p className="text-[11px] leading-4 text-stone-500 md:col-start-1 md:row-start-3 md:self-center">Saved only in this browser. The timer fills the screen and keeps it awake; turn the volume up for beeps. Tap the screen, press space, or use the buttons to pause. Exercise at a level that suits you and stop if something hurts.</p>
-        </div>
-      </section>
-      {playing && <TimedPlayer slides={slides} label="Interval timer" showTimer={s.timer} sound={s.sound} theme={s.look === 'clean' ? 'light' : 'dark'} look={s.look} logo={s.logo || undefined} onClose={close} />}
-    </div>
+          </MakerSection>
+          <ToolNotes folded items={[
+            'Your timer is saved only in this browser.',
+            'The timer fills the screen and keeps it awake; turn the volume up for beeps. Tap the screen, press space, or use the buttons to pause.',
+            'Exercise at a level that suits you and stop if something hurts.',
+          ]} />
+        </>}
+        panel={(
+          <ScreenPanel
+            preview={<SlidePreview slide={slides[shownIndex]} theme={theme} />}
+            page={{ index: shownIndex, count: slides.length, onChange: setShown }}
+            summary={summary}
+            action={<ShowButton onClick={() => setPlaying(true)} label="Start timer" icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
+            extras={<PlanStrip slides={slides} />}
+          />
+        )}
+      />
+      {playing && <TimedPlayer slides={slides} label="Interval timer" showTimer={s.timer} sound={s.sound} theme={theme} look={s.look} logo={s.logo || undefined} onClose={close} />}
+    </>
   );
 };
 
