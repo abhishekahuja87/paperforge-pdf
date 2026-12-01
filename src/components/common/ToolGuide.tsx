@@ -49,7 +49,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
   const stepsLanguage = hasLocalizedSteps ? i18n.language : contentLanguage;
   const isWorkshop = appearance === 'workshop';
   const articleSections = useArticleSections(guideId);
-  const { setGuideShowsArticle, wide: wideGuide = false } = useContext(GuideRegistryContext);
+  const { setGuideShowsArticle } = useContext(GuideRegistryContext);
   // Other tools named in the text are linked once; the tool's own page is never linked to itself.
   const seen = new Set<string>();
   const showsArticle = isWorkshop && articleSections.length > 0;
@@ -73,14 +73,14 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
         children: <p><LinkedText pieces={linkPieces(faq.answer, { auto: true, seen, exclude: pathname })} /></p>,
       })),
     ];
-    // One column: steps (three across when wide, four steps in one row on a wide page), then the accordion, then the privacy note.
+    // One column: steps (three across when wide), then the accordion, then the privacy note.
     return (
-      <div className={`@container mx-auto w-full ${wideGuide ? 'max-w-6xl' : 'max-w-3xl'}`}>
+      <div className="@container mx-auto w-full max-w-3xl">
         <div className="space-y-5">
           {displayedSteps.length > 0 && (
             <section aria-label={t('howToUse')} className="space-y-2">
               <h2 className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-stone-500">{t('howToUse')}</h2>
-              <ol lang={stepsLanguage} className={`grid gap-3 @xl:grid-cols-3 ${displayedSteps.length === 4 ? "@5xl:grid-cols-4" : ""}`}>
+              <ol lang={stepsLanguage} className="grid gap-3 @xl:grid-cols-3">
                 {displayedSteps.map((step, index) => (
                   <li key={step.title} className="flex items-start gap-3 rounded-lg border-l-4 border-orange-500 bg-white px-3 py-3 shadow-sm">
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-100 text-xs font-bold text-orange-800">{index + 1}</span>
@@ -99,7 +99,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
                 <h2 className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-stone-500">{t('guideAndQuestions', { defaultValue: 'About this tool and questions' })}</h2>
                 <FoldToggle />
               </div>
-              <AccordionList items={items} lang={contentLanguage} columns={wideGuide} />
+              <AccordionList items={items} lang={contentLanguage} />
             </section>
           )}
         </div>

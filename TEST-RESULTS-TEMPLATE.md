@@ -496,3 +496,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L153 | More calculators keep typed numbers; one Clear saved each | | |
 | L154 | More options / Adjust everything sections use the shared AdvancedOptions link | | |
 | L155 | Settings link: long labels left-aligned, 'Hide settings' when open; no sideways scroll at phone width | | |
+| L156 | Good to know notes: single plain column, no box | | |

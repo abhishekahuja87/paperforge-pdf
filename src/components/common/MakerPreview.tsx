@@ -100,15 +100,12 @@ export const MakerPreview: React.FC<Props> = ({ size, page, children, actions, e
   return (
   // h-full: the wrapper fills the tall grid column, which is the room the sticky panel moves in.
   <div className="space-y-3 lg:h-full">
-    <div className={`space-y-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky ${STICKY_TOP} lg:z-10`}>
+    <div className={`space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 lg:sticky ${STICKY_TOP} lg:z-10`}>
       {/* One row on a computer. On a narrow phone with large text, the pager and Full screen move together to the next line instead of squeezing. */}
       <div className="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1.5 text-[11px] text-slate-600">
         <span className="flex min-w-0 items-center gap-2">
           {/* Plain bold green, with a pulsing dot, so people see at once that the page below follows their choices. */}
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-emerald-700">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600 motion-safe:animate-pulse" />
-            Live preview
-          </span>
+          <span className="shrink-0">Live preview</span>
           <span className="hidden truncate text-slate-500 min-[400px]:inline">{size}</span>
         </span>
         <span className="ml-auto flex shrink-0 items-center gap-1.5">

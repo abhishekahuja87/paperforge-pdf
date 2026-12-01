@@ -34,11 +34,11 @@ export function useArticleSections(id: string): ArticleSection[] {
  */
 export const ToolArticle: React.FC<{ id: string }> = ({ id }) => {
   const sections = useArticleSections(id);
-  const { guideShowsArticle, wide = false } = useContext(GuideRegistryContext);
+  const { guideShowsArticle } = useContext(GuideRegistryContext);
   if (sections.length === 0 || guideShowsArticle) return null;
 
   return (
-    <article className={`print:hidden mx-auto w-full ${wide ? 'max-w-6xl' : 'max-w-3xl'}`}>
+    <article className="print:hidden mx-auto w-full max-w-3xl">
       <div className="mb-1 flex justify-end"><FoldToggle /></div>
       <AccordionList
         items={sections.map((section) => ({
@@ -46,7 +46,6 @@ export const ToolArticle: React.FC<{ id: string }> = ({ id }) => {
           title: section.heading,
           children: <>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</>,
         }))}
-        columns={wide}
       />
     </article>
   );
