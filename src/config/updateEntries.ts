@@ -18,6 +18,27 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-02',
+    path: '/menu-board-display',
+    tool: 'Menu board, notice board, timings, routine, interval timer, exam hall, token, spelling bee, wheel, lucky draw, scoreboard, seating plan and classroom quiz',
+    title: 'See the screen before you show it',
+    summary: 'Every display tool now shows a small picture of the big screen on the right, in your chosen colours, that changes as you type. The options are numbered steps on the left and the Show button stays under the picture.',
+  },
+  {
+    date: '2026-12-02',
+    path: '/display-studio',
+    tool: 'Display & Presentation',
+    title: 'Options on the left, slide preview on the right',
+    summary: 'Your slides, show options and clock settings are numbered steps on the left; the chosen slide shows on the right exactly as it will look on screen, with Start show right under it.',
+  },
+  {
+    date: '2026-12-02',
+    path: '/bulk-certificate-maker',
+    tool: 'Certificate maker',
+    title: 'One certificate maker, 13 designs, logo and blank certificates',
+    summary: 'The single and bulk certificate makers are now one: eight ready certificates, 13 designs in 8 colours, your logo, an event line, and blank certificates to fill in by hand when you have no list of names.',
+  },
+  {
     date: '2026-12-01',
     path: '/printable-flashcard-maker',
     tool: 'Flashcard maker and all printable makers',

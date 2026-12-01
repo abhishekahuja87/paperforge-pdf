@@ -1,6 +1,8 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { Play } from 'lucide-react';
-import { calcCard, Note } from '../../common/CalcKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ScreenLayout, ScreenPanel, ShowButton, SlidePreview } from './ScreenLayout';
 import { EXERCISES, framesOf, imageUrl, type Exercise } from '../../../lib/fitness/exercises';
 import { bool, isRecord, num, str } from '../../../lib/screens/read';
 import { buildSequenceSlides, clampInt, formatDuration, readTheme, totalSeconds, type Theme } from '../../../lib/screens/timed';
@@ -12,8 +14,7 @@ import { LogoField } from './LogoField';
 import { PresetGrid, type Preset } from './PresetGrid';
 import { makeRow, readRows, RowsEditor, type Column, type FormRow } from './RowsEditor';
 import { TimedPlayer } from './TimedPlayer';
-import { CHECK, FIELD, LABEL, ORANGE } from './ui';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
+import { CHECK, FIELD, LABEL } from './ui';
 
 interface Saved { rows: FormRow[]; prepare: number; sound: boolean; timer: boolean; theme: Theme; seconds: number; logo: string }
 const KEYS = ['name', 'note', 'seconds', 'image', 'exerciseId'];
@@ -49,6 +50,7 @@ export const RoutineDisplay: React.FC = () => {
   const [saved, setSaved] = usePersisted<Saved>('mdu-routine-v1', { rows: [], prepare: 10, sound: true, timer: true, theme: 'dark', seconds: 30, logo: '' }, read);
   const [active, setActive] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [shown, setShown] = useState(0);
   const { ref, scroll } = useScrollTo<HTMLDivElement>();
   const close = useCallback(() => setPlaying(false), []);
   const steps = useMemo(() => saved.rows.filter((row) => (row.name ?? '').trim()).map((row) => {
@@ -60,46 +62,63 @@ export const RoutineDisplay: React.FC = () => {
   const update = (patch: Partial<Saved>) => setSaved({ ...saved, ...patch });
   const addFromLibrary = (exercise: Exercise) => { update({ rows: [...saved.rows, makeRow({ name: exercise.name, note: '', seconds: String(saved.seconds), image: '', exerciseId: exercise.id })] }); setActive(null); };
 
+  const shownIndex = Math.min(shown, Math.max(0, slides.length - 1));
+
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${calcCard} space-y-4`}>
-        <PresetGrid compact presets={SETS} active={active} hint="Pick a ready routine, then change, add or remove any step. Stretches come with pictures; your own steps can have a picture of your own or none." onPick={(id) => { const set = SETS.find((entry) => entry.id === id); if (!set) return; update({ rows: set.steps.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, rows: [] }); setActive(null); }} clearLabel="Clear the steps and start again" />
-      </section>
-      <div ref={ref} className="scroll-mt-[69px]">
-        <RowsEditor
-          title="Steps"
-          columns={COLUMNS}
-          rows={saved.rows}
-          onChange={(rows) => { update({ rows }); setActive(null); }}
-          blank={{ name: '', note: '', seconds: String(saved.seconds), image: '', exerciseId: '' }}
-          addLabel="Add your own step"
-          empty="Nothing here yet. Pick a quick start above, add a stretch or exercise with pictures, or add your own step."
-          thumb={(row) => (row.exerciseId ? imageUrl(row.exerciseId, 0) : undefined)}
-          bulk={{ keys: ['name', 'note', 'seconds'], hint: 'One step per line: name | cue | seconds. The cue and seconds are optional.', example: 'Mix the batter | Whisk until smooth | 120\nRest | Cover the bowl | 600' }}
-          extra={<ExercisePicker startGroup="stretching" label="the routine" onPick={addFromLibrary} />}
-        />
-      </div>
-      <section className={`${calcCard} space-y-4`}>
-        <AdvancedOptions>
-          <div className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className={LABEL}>Seconds for each new step<input type="number" inputMode="numeric" min={3} max={3600} value={saved.seconds} onChange={(event) => update({ seconds: Number(event.target.value) })} className={FIELD} /></label>
-              <label className={LABEL}>Get ready (seconds)<input type="number" inputMode="numeric" min={0} max={120} value={saved.prepare} onChange={(event) => update({ prepare: Number(event.target.value) })} className={FIELD} /></label>
-            </div>
-            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-              <label className={CHECK}><input type="checkbox" checked={saved.timer} onChange={(event) => update({ timer: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the big countdown</label>
-              <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => update({ sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Soft beep at each change</label>
-            </div>
-            <ThemePicker name="routine-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
-            <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} />
+    <>
+      <ScreenLayout
+        options={<>
+          <MakerSection step={1} title="Quick start" summary={active ? SETS.find((entry) => entry.id === active)?.label : 'Your own routine'} openAlways openOnDesktop rememberAs="routine-start">
+            <PresetGrid compact presets={SETS} active={active} hint="Pick a ready routine, then change, add or remove any step. Stretches come with pictures; your own steps can have a picture of your own or none." onPick={(id) => { const set = SETS.find((entry) => entry.id === id); if (!set) return; update({ rows: set.steps.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, rows: [] }); setActive(null); }} clearLabel="Clear the steps and start again" />
+          </MakerSection>
+          <div ref={ref} className="scroll-mt-[69px]">
+            <MakerSection step={2} title="Steps" summary={`${steps.length} ${steps.length === 1 ? 'step' : 'steps'}`} openOnDesktop rememberAs="routine-steps">
+              <RowsEditor
+                bare
+                title="Steps"
+                columns={COLUMNS}
+                rows={saved.rows}
+                onChange={(rows) => { update({ rows }); setActive(null); }}
+                blank={{ name: '', note: '', seconds: String(saved.seconds), image: '', exerciseId: '' }}
+                addLabel="Add your own step"
+                empty="Nothing here yet. Pick a quick start above, add a stretch or exercise with pictures, or add your own step."
+                thumb={(row) => (row.exerciseId ? imageUrl(row.exerciseId, 0) : undefined)}
+                bulk={{ keys: ['name', 'note', 'seconds'], hint: 'One step per line: name | cue | seconds. The cue and seconds are optional.', example: 'Mix the batter | Whisk until smooth | 120\nRest | Cover the bowl | 600' }}
+                extra={<ExercisePicker startGroup="stretching" label="the routine" onPick={addFromLibrary} />}
+              />
+            </MakerSection>
           </div>
-        </AdvancedOptions>
-        <p className="text-sm font-semibold text-stone-800">{steps.length === 0 ? 'Add some steps to start.' : `${steps.length} ${steps.length === 1 ? 'step' : 'steps'}, about ${formatDuration(totalSeconds(slides))} in all.`}</p>
-        <button type="button" onClick={() => setPlaying(true)} disabled={steps.length === 0} className={ORANGE}><Play className="h-4 w-4" aria-hidden="true" />Start routine</button>
-        <Note>Each step shows its name, your cue, a picture if it has one, a countdown and the next step. Your routine is saved only in this browser. For exercises and stretches this is general information, not medical advice: move gently, never force a stretch and stop if something hurts.</Note>
-      </section>
+          <MakerSection step={3} title="Screen options" summary={`${saved.seconds} s a step · get ready ${saved.prepare} s${saved.sound ? ' · beep' : ''}`} openOnDesktop rememberAs="routine-screen">
+            <div className="grid items-start gap-4 md:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2 md:col-span-2">
+                <label className={LABEL}>Seconds for each new step<input type="number" inputMode="numeric" min={3} max={3600} value={saved.seconds} onChange={(event) => update({ seconds: Number(event.target.value) })} className={FIELD} /></label>
+                <label className={LABEL}>Get ready (seconds)<input type="number" inputMode="numeric" min={0} max={120} value={saved.prepare} onChange={(event) => update({ prepare: Number(event.target.value) })} className={FIELD} /></label>
+              </div>
+              <div className="space-y-1">
+                <label className={CHECK}><input type="checkbox" checked={saved.timer} onChange={(event) => update({ timer: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the big countdown</label>
+                <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => update({ sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Soft beep at each change</label>
+              </div>
+              <ThemePicker name="routine-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
+              <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => update({ logo })} /></div>
+            </div>
+          </MakerSection>
+          <ToolNotes folded items={[
+            'Each step shows its name, your cue, a picture if it has one, a countdown and the next step.',
+            'Your routine is saved only in this browser.',
+            'For exercises and stretches this is general information, not medical advice: move gently, never force a stretch and stop if something hurts.',
+          ]} />
+        </>}
+        panel={(
+          <ScreenPanel
+            preview={<SlidePreview slide={slides[shownIndex]} theme={saved.theme} empty="Add a step to see the routine." />}
+            page={{ index: shownIndex, count: slides.length, onChange: setShown }}
+            summary={steps.length === 0 ? 'Add some steps to start.' : `${steps.length} ${steps.length === 1 ? 'step' : 'steps'}, about ${formatDuration(totalSeconds(slides))} in all.`}
+            action={<ShowButton onClick={() => setPlaying(true)} disabled={steps.length === 0} label="Start routine" icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
+          />
+        )}
+      />
       {playing && <TimedPlayer slides={slides} label="Step-by-step routine" showTimer={saved.timer} sound={saved.sound} theme={saved.theme} logo={saved.logo || undefined} onClose={close} />}
-    </div>
+    </>
   );
 };
 

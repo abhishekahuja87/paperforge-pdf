@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
-import { calcCard, Note } from '../../common/CalcKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ScreenLayout, ScreenPanel, ShowButton } from './ScreenLayout';
 import { beep } from '../../../lib/screens/beep';
 import { clockText, examStateAt, hms, pad2, time12, type ExamState } from '../../../lib/screens/clock';
 import { bool, isRecord, num, oneOf, str } from '../../../lib/screens/read';
@@ -11,8 +13,7 @@ import { readTheme, type Theme } from '../../../lib/screens/timed';
 import { LogoField } from './LogoField';
 import { PresetGrid, type Preset } from './PresetGrid';
 import { ScreenShell } from './ScreenShell';
-import { CHECK, FIELD, LABEL, ORANGE } from './ui';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
+import { CHECK, FIELD, LABEL } from './ui';
 
 type StartMode = 'press' | 'clock';
 interface Saved { title: string; subject: string; startMode: StartMode; startTime: string; minutes: number; warn: number; rules: string; sound: boolean; theme: Theme; logo: string }
@@ -72,6 +73,33 @@ const ExamScreen: React.FC<{ saved: Saved; startAt: Date; minutes: number; warn:
   );
 };
 
+/** A small still picture of the exam screen for the preview panel, as it looks when the exam begins. */
+const ExamPreview: React.FC<{ saved: Saved; minutes: number }> = ({ saved, minutes }) => {
+  const style = THEME_STYLES[saved.theme];
+  const rules = saved.rules.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const start = saved.startMode === 'clock' ? saved.startTime : nowTime();
+  const [h, m] = start.split(':').map(Number);
+  const endMinutes = ((h || 0) * 60 + (m || 0) + minutes) % 1440;
+  const end = `${pad2(Math.floor(endMinutes / 60))}:${pad2(endMinutes % 60)}`;
+  return (
+    <div className={`flex h-full flex-col p-[4cqw] ${style.surface}`}>
+      <div className="flex items-baseline justify-between gap-[2cqw]">
+        <div className="min-w-0">
+          <p className="truncate font-black leading-tight" style={{ fontSize: '5cqw' }}>{saved.title.trim() || 'Examination'}</p>
+          {saved.subject.trim() && <p className={`truncate font-semibold ${style.muted}`} style={{ fontSize: '3cqw' }}>{saved.subject.trim()}</p>}
+        </div>
+        <p className="font-bold tabular-nums" style={{ fontSize: '4cqw' }}>{time12(start)}</p>
+      </div>
+      <div className="m-auto text-center">
+        <p className="font-bold uppercase tracking-widest" style={{ fontSize: '3cqw' }}>Time left</p>
+        <p className="font-black leading-none tabular-nums" style={{ fontSize: '15cqw' }}>{hms(minutes * 60000)}</p>
+        <p className={style.muted} style={{ fontSize: '2.6cqw' }}>Starts {time12(start)} · Ends {time12(end)} · {minutes} minutes</p>
+      </div>
+      {rules.length > 0 && <ul className={`grid grid-cols-2 gap-x-[3cqw] ${style.muted}`} style={{ fontSize: '2.3cqw' }}>{rules.slice(0, 4).map((rule, index) => <li key={index} className="truncate">• {rule}</li>)}</ul>}
+    </div>
+  );
+};
+
 export const ExamHall: React.FC = () => {
   const [saved, setSaved] = usePersisted<Saved>('mdu-exam-hall-v1', DEFAULTS, read);
   const [active, setActive] = useState<string | null>(null);
@@ -88,50 +116,62 @@ export const ExamHall: React.FC = () => {
   const start = () => setStartAt(saved.startMode === 'clock' ? clockStart : new Date());
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${calcCard} space-y-4`}>
-        <PresetGrid compact presets={PRESETS} active={active} hint="Pick a length, then change anything below." onPick={(id) => { const preset = PRESETS.find((entry) => entry.id === id); if (!preset) return; update(preset.values); setActive(id); }} onClear={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(null); }} clearLabel="Reset to the starting values" />
-      </section>
-      <section className={`${calcCard} space-y-4`}>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className={LABEL}>Exam name<input type="text" value={saved.title} onChange={(event) => { update({ title: event.target.value }); setActive(null); }} className={FIELD} /></label>
-          <label className={LABEL}>Length (minutes)<input type="number" inputMode="numeric" min={1} max={600} value={saved.minutes} onChange={(event) => { update({ minutes: Number(event.target.value) }); setActive(null); }} className={FIELD} /></label>
-        </div>
-        <div role="radiogroup" aria-label="When the exam starts" className="grid gap-2 sm:grid-cols-2">
-          {([['press', 'Start when I press the button', 'The clock starts the moment you tap Start the exam.'], ['clock', 'Start at a set time', 'The screen counts down to the start time you choose.']] as const).map(([id, label, blurb]) => (
-            <label key={id} className={`cursor-pointer rounded-xl border p-3 transition ${saved.startMode === id ? 'border-orange-500 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
-              <input type="radio" name="exam-start" value={id} checked={saved.startMode === id} onChange={() => update({ startMode: id })} className="sr-only" />
-              <span className="block text-sm font-bold text-stone-900">{label}</span>
-              <span className="mt-0.5 block text-[11px] leading-4 text-stone-600">{blurb}</span>
-            </label>
-          ))}
-        </div>
-        {saved.startMode === 'clock' && (
-          <label className={`${LABEL} max-w-xs`}>Start time today<input type="time" value={saved.startTime} onChange={(event) => update({ startTime: event.target.value })} className={FIELD} />
-            <button type="button" onClick={() => update({ startTime: nowTime() })} className="mt-1 text-[11px] font-semibold text-orange-800 underline">Use the time now</button>
-          </label>
-        )}
-        <AdvancedOptions>
-          <div className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className={LABEL}>Subject, class or paper (optional)<input type="text" value={saved.subject} onChange={(event) => update({ subject: event.target.value })} placeholder="For example Maths, Class 10" className={FIELD} /></label>
-              <label className={LABEL}>Warning for the last (minutes, 0 for none)<input type="number" inputMode="numeric" min={0} max={600} value={saved.warn} onChange={(event) => update({ warn: Number(event.target.value) })} className={FIELD} /></label>
+    <>
+      <ScreenLayout
+        options={<>
+          <MakerSection step={1} title="Quick start" summary={active ? PRESETS.find((entry) => entry.id === active)?.label : `${minutes} minutes`} openAlways openOnDesktop rememberAs="exam-start">
+            <PresetGrid compact presets={PRESETS} active={active} hint="Pick a length, then change anything below." onPick={(id) => { const preset = PRESETS.find((entry) => entry.id === id); if (!preset) return; update(preset.values); setActive(id); }} onClear={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(null); }} clearLabel="Reset to the starting values" />
+          </MakerSection>
+          <MakerSection step={2} title="Exam and start" summary={`${saved.title.trim() || 'Examination'} · ${saved.startMode === 'clock' ? `starts ${time12(saved.startTime)}` : 'starts when you press'}`} openOnDesktop rememberAs="exam-details">
+            <div className="space-y-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className={LABEL}>Exam name<input type="text" value={saved.title} onChange={(event) => { update({ title: event.target.value }); setActive(null); }} className={FIELD} /></label>
+                <label className={LABEL}>Length (minutes)<input type="number" inputMode="numeric" min={1} max={600} value={saved.minutes} onChange={(event) => { update({ minutes: Number(event.target.value) }); setActive(null); }} className={FIELD} /></label>
+                <label className={LABEL}>Subject, class or paper (optional)<input type="text" value={saved.subject} onChange={(event) => update({ subject: event.target.value })} placeholder="For example Maths, Class 10" className={FIELD} /></label>
+                <label className={LABEL}>Warning for the last (minutes, 0 for none)<input type="number" inputMode="numeric" min={0} max={600} value={saved.warn} onChange={(event) => update({ warn: Number(event.target.value) })} className={FIELD} /></label>
+              </div>
+              <div role="radiogroup" aria-label="When the exam starts" className="grid gap-2 sm:grid-cols-2">
+                {([['press', 'Start when I press the button', 'The clock starts the moment you tap Start the exam.'], ['clock', 'Start at a set time', 'The screen counts down to the start time you choose.']] as const).map(([id, label, blurb]) => (
+                  <label key={id} className={`cursor-pointer rounded-xl border p-3 transition ${saved.startMode === id ? 'border-orange-500 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
+                    <input type="radio" name="exam-start" value={id} checked={saved.startMode === id} onChange={() => update({ startMode: id })} className="sr-only" />
+                    <span className="block text-sm font-bold text-stone-900">{label}</span>
+                    <span className="mt-0.5 block text-[11px] leading-4 text-stone-600">{blurb}</span>
+                  </label>
+                ))}
+              </div>
+              {saved.startMode === 'clock' && (
+                <label className={`${LABEL} max-w-xs`}>Start time today<input type="time" value={saved.startTime} onChange={(event) => update({ startTime: event.target.value })} className={FIELD} />
+                  <button type="button" onClick={() => update({ startTime: nowTime() })} className="mt-1 text-[11px] font-semibold text-orange-800 underline">Use the time now</button>
+                </label>
+              )}
             </div>
-            <label className={LABEL}>Rules shown on the screen (one per line)
-              <textarea rows={5} value={saved.rules} onChange={(event) => update({ rules: event.target.value })} className={FIELD} />
-            </label>
-            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+          </MakerSection>
+          <MakerSection step={3} title="Rules and screen" summary={`${saved.rules.split(/\r?\n/).filter((line) => line.trim()).length} rules${saved.sound ? ' · beep' : ''}`} openOnDesktop rememberAs="exam-screen">
+            <div className="grid items-start gap-4 md:grid-cols-2">
+              <label className={`${LABEL} md:col-span-2`}>Rules shown on the screen (one per line)
+                <textarea rows={5} value={saved.rules} onChange={(event) => update({ rules: event.target.value })} className={FIELD} />
+              </label>
               <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => update({ sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Beep when the exam starts, the warning begins and time is up</label>
+              <ThemePicker name="exam-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
+              <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="School or centre logo in the corner (optional)" /></div>
             </div>
-            <ThemePicker name="exam-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
-            <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="School or centre logo in the corner (optional)" />
-          </div>
-        </AdvancedOptions>
-        <button type="button" onClick={start} disabled={saved.startMode === 'clock' && !clockStart} className={ORANGE}><Play className="h-4 w-4" aria-hidden="true" />Start the exam screen</button>
-        <Note>The screen shows the current time, the time left, when the exam started and ends, and your rules. It turns amber for the last minutes and red when time is up. Your settings are saved only in this browser. Check the clock on the device against the hall clock before you begin.</Note>
-      </section>
+          </MakerSection>
+          <ToolNotes folded items={[
+            'The screen shows the current time, the time left, when the exam started and ends, and your rules. It turns amber for the last minutes and red when time is up.',
+            'Your settings are saved only in this browser.',
+            'Check the clock on the device against the hall clock before you begin.',
+          ]} />
+        </>}
+        panel={(
+          <ScreenPanel
+            preview={<ExamPreview saved={saved} minutes={minutes} />}
+            summary={`${minutes} minutes${warn ? `, amber for the last ${warn}` : ''}. ${saved.startMode === 'clock' ? `Counts down to ${time12(saved.startTime)} first.` : 'Starts the moment you press.'}`}
+            action={<ShowButton onClick={start} disabled={saved.startMode === 'clock' && !clockStart} label="Start the exam screen" icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
+          />
+        )}
+      />
       {startAt && <ExamScreen saved={saved} startAt={startAt} minutes={minutes} warn={warn} onClose={close} />}
-    </div>
+    </>
   );
 };
 

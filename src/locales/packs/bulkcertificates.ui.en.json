@@ -15,7 +15,7 @@
   "clearNames": "Clear names",
   "count": "{n} certificates",
   "countOne": "1 certificate",
-  "countNone": "No names yet, so the preview shows a sample name.",
+  "countNone": "No names yet: blank certificates, or type names to fill them in.",
   "tooMany": "The most you can make at once is {max} in a PDF and {zipMax} in a zip. Split your list into parts.",
   "preview": "Check the certificate",
   "previewFor": "Showing {n} of {total}",
@@ -40,7 +40,13 @@
     "corporate": "Corporate bars",
     "modern": "Modern band",
     "simple": "Simple",
-    "bright": "Bright and playful"
+    "bright": "Bright and playful",
+    "gilded": "Gold corners",
+    "dotted": "Dotted frame",
+    "band": "Colour bands",
+    "tinted": "Tinted page",
+    "ribbon": "Ribbon and seal",
+    "stars": "Stars for kids"
   },
   "font": "Lettering",
   "fonts": {
@@ -57,7 +63,11 @@
     "gold": "Gold",
     "orange": "Orange",
     "green": "Green",
-    "maroon": "Maroon"
+    "maroon": "Maroon",
+    "blue": "Blue",
+    "purple": "Purple",
+    "teal": "Teal",
+    "black": "Black"
   },
   "paper": "Paper size",
   "papers": {
@@ -89,5 +99,15 @@
   "designPaper": "Design, paper and file",
   "optional": "Optional",
   "sampleName": "sample name",
-  "addNamesFirst": "Add at least one name to make the certificates."
+  "addNamesFirst": "Type names above, or choose how many blank certificates to make.",
+  "event": "Event or programme (optional)",
+  "eventPlaceholder": "Annual Sports Day 2026",
+  "addLogo": "Add a logo",
+  "changeLogo": "Change logo",
+  "removeLogo": "Remove logo",
+  "logoHint": "Printed at the top of every certificate. It stays on this device and is not saved.",
+  "logoFailed": "That picture could not be opened. Try a PNG or JPG.",
+  "blanks": "No names? Make blank certificates",
+  "blanksHint": "With no names in the list, the certificates have an empty line to write each name by hand.",
+  "makeBlank": "Make {n} blank certificates"
 }

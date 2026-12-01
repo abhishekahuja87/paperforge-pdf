@@ -1,5 +1,8 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 
+/** The certificate pages open the one certificate maker (components/tools/certificates) on their own starter. */
+const certificate = (name: string) => lazy(() => import('../certificates/variants').then((m) => ({ default: (m as unknown as Record<string, ComponentType>)[name]! })));
+
 const screen = (name: string) => lazy(() => import('./variants').then((m) => ({ default: (m as unknown as Record<string, ComponentType>)[name]! })));
 
 export const RECORDS_COMPONENTS: Record<string, LazyExoticComponent<ComponentType>> = {
@@ -80,14 +83,14 @@ export const RECORDS_COMPONENTS: Record<string, LazyExoticComponent<ComponentTyp
   mkOmrAnswerSheet: screen('MkOmrAnswerSheetPage'),
   mkRangoliDotGrid: screen('MkRangoliDotGridPage'),
   mkRecipeCard: screen('MkRecipeCardPage'),
-  mkCertificateOfAchievement: screen('MkCertificateOfAchievementPage'),
-  mkCertificateOfParticipation: screen('MkCertificateOfParticipationPage'),
-  mkCertificateOfAppreciation: screen('MkCertificateOfAppreciationPage'),
-  mkCourseCompletionCertificate: screen('MkCourseCompletionCertificatePage'),
-  mkSportsWinnerCertificate: screen('MkSportsWinnerCertificatePage'),
-  mkPerfectAttendanceCertificate: screen('MkPerfectAttendanceCertificatePage'),
-  mkEmployeeOfTheMonthCertificate: screen('MkEmployeeOfTheMonthCertificatePage'),
-  mkBestStudentCertificate: screen('MkBestStudentCertificatePage'),
+  mkCertificateOfAchievement: certificate('AchievementCertificatePage'),
+  mkCertificateOfParticipation: certificate('ParticipationCertificatePage'),
+  mkCertificateOfAppreciation: certificate('AppreciationCertificatePage'),
+  mkCourseCompletionCertificate: certificate('CompletionCertificatePage'),
+  mkSportsWinnerCertificate: certificate('SportsWinnerCertificatePage'),
+  mkPerfectAttendanceCertificate: certificate('PerfectAttendanceCertificatePage'),
+  mkEmployeeOfTheMonthCertificate: certificate('EmployeeOfTheMonthCertificatePage'),
+  mkBestStudentCertificate: certificate('BestStudentCertificatePage'),
   mkNameTagStickerSheet: screen('MkNameTagStickerSheetPage'),
   mkSchoolBookLabel: screen('MkSchoolBookLabelPage'),
   mkKidsNameLabels: screen('MkKidsNameLabelsPage'),

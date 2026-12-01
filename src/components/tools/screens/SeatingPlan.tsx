@@ -1,6 +1,8 @@
 import React, { useCallback, useState } from 'react';
 import { Copy, Maximize, Shuffle } from 'lucide-react';
-import { calcCard, Note } from '../../common/CalcKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ScreenLayout, ScreenPanel, ShowButton } from './ScreenLayout';
 import { copyText } from '../../../lib/browserTools';
 import { isRecord, num, oneOf, str } from '../../../lib/screens/read';
 import { seatGrid, seatNames, seatText, swapSeats, type SeatMode } from '../../../lib/screens/seating';
@@ -12,8 +14,7 @@ import { ThemePicker } from '../shared/ThemePicker';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { LogoField } from './LogoField';
 import { ScreenShell } from './ScreenShell';
-import { FIELD, LABEL, ORANGE, OUTLINE } from './ui';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
+import { FIELD, LABEL, OUTLINE } from './ui';
 
 interface Saved { title: string; names: string; columns: number; mode: SeatMode; grid: string[][]; theme: Theme; logo: string }
 const DEFAULTS: Saved = { title: 'Seating plan', names: '', columns: 4, mode: 'shuffled', grid: [], theme: 'light', logo: '' };
@@ -62,46 +63,83 @@ export const SeatingPlan: React.FC = () => {
   };
   const copy = async () => { try { await copyText(`${saved.title.trim() || 'Seating plan'}\n${seatText(saved.grid)}`); setCopied(true); window.setTimeout(() => setCopied(false), 2000); } catch { /* the plan is on the page to copy by hand */ } };
 
+  const rows = saved.grid.length;
+  const across = Math.max(1, ...saved.grid.map((row) => row.length));
+  // Seat names in the small preview shrink with the number of seats in a row, so a full class still fits.
+  const seatFont = `${Math.max(1.4, Math.min(3.2, 26 / across))}cqw`;
+
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${calcCard} space-y-4`}>
-        <label className={LABEL}>Student names, one per line
-          <textarea rows={6} value={saved.names} onChange={(event) => setSaved({ ...saved, names: event.target.value })} placeholder={'Asha\nRahul\nMeera'} className={FIELD} />
-        </label>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <label className={LABEL}>Heading<input type="text" value={saved.title} onChange={(event) => setSaved({ ...saved, title: event.target.value })} className={FIELD} /></label>
-          <label className={LABEL}>Seats in each row
-            <select value={saved.columns} onChange={(event) => setSaved({ ...saved, columns: Number(event.target.value) })} className={FIELD}>{Array.from({ length: 12 }, (_, index) => index + 1).map((count) => <option key={count} value={count}>{count}</option>)}</select>
-          </label>
-          <label className={LABEL}>Order
-            <select value={saved.mode} onChange={(event) => setSaved({ ...saved, mode: event.target.value as SeatMode })} className={FIELD}>{MODES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
-          </label>
-        </div>
-        <p className="text-xs text-stone-600">{names.length} {names.length === 1 ? 'name' : 'names'}{names.length > 0 ? `, about ${Math.ceil(names.length / saved.columns)} rows` : ''}.</p>
-        <AdvancedOptions>
-          <div className="space-y-4">
-            <ThemePicker name="seating-theme" label="Screen colour" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
-            <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} />
-          </div>
-        </AdvancedOptions>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => make()} disabled={names.length === 0} className={ORANGE}><Shuffle className="h-4 w-4" aria-hidden="true" />{saved.grid.length ? 'Make a new plan' : 'Make the plan'}</button>
-        </div>
-        <Note>Seats are numbered from the front row. Your names and plan are saved only in this browser, so use first names or roll numbers if the device is shared. Nothing is sent anywhere. Mixing the order uses your browser’s secure random numbers.</Note>
-      </section>
-      {saved.grid.length > 0 && (
-        <section className={`${calcCard} space-y-4`}>
-          <h2 className="text-sm font-black text-stone-900">{saved.title.trim() || 'Seating plan'}</h2>
-          <p className="rounded-lg bg-stone-100 px-3 py-1.5 text-center text-xs font-bold uppercase tracking-widest text-stone-600">Front of the class</p>
-          <Grid grid={saved.grid} picked={picked} onPick={pick} cell={cellLight} />
-          <p className="text-xs text-stone-600">To swap two students, tap one seat and then the other. {picked ? 'Now tap the second seat.' : ''}</p>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => setFull(true)} className={ORANGE}><Maximize className="h-4 w-4" aria-hidden="true" />Show on the board</button>
-            <button type="button" onClick={() => void copy()} className={OUTLINE}><Copy className="h-4 w-4" aria-hidden="true" />{copied ? 'Copied' : 'Copy as text'}</button>
-            <ConfirmButton label="Clear names and plan" confirmLabel="Tap again to clear" onConfirm={() => { setSaved({ ...saved, names: '', grid: [] }); setPicked(null); }} />
-          </div>
-        </section>
-      )}
+    <>
+      <ScreenLayout
+        options={<>
+          <MakerSection step={1} title="Student names" summary={`${names.length} ${names.length === 1 ? 'name' : 'names'}`} openAlways openOnDesktop rememberAs="seating-names">
+            <label className={LABEL}>Student names, one per line
+              <textarea rows={7} value={saved.names} onChange={(event) => setSaved({ ...saved, names: event.target.value })} placeholder={'Asha\nRahul\nMeera'} className={FIELD} />
+            </label>
+          </MakerSection>
+          <MakerSection step={2} title="Rows and order" summary={`${saved.columns} seats a row · ${MODES.find(([id]) => id === saved.mode)?.[1] ?? ''}${names.length > 0 ? ` · about ${Math.ceil(names.length / saved.columns)} rows` : ''}`} openOnDesktop rememberAs="seating-rows">
+            <div className="grid gap-3 sm:grid-cols-3">
+              <label className={LABEL}>Heading<input type="text" value={saved.title} onChange={(event) => setSaved({ ...saved, title: event.target.value })} className={FIELD} /></label>
+              <label className={LABEL}>Seats in each row
+                <select value={saved.columns} onChange={(event) => setSaved({ ...saved, columns: Number(event.target.value) })} className={FIELD}>{Array.from({ length: 12 }, (_, index) => index + 1).map((count) => <option key={count} value={count}>{count}</option>)}</select>
+              </label>
+              <label className={LABEL}>Order
+                <select value={saved.mode} onChange={(event) => setSaved({ ...saved, mode: event.target.value as SeatMode })} className={FIELD}>{MODES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
+              </label>
+            </div>
+          </MakerSection>
+          {saved.grid.length > 0 && (
+            <MakerSection step={3} title="Swap seats" summary={picked ? 'Now tap the second seat' : 'Tap two seats to swap them'} openOnDesktop rememberAs="seating-swap">
+              <div className="space-y-2">
+                <p className="rounded-lg bg-stone-100 px-3 py-1.5 text-center text-xs font-bold uppercase tracking-widest text-stone-600">Front of the class</p>
+                <Grid grid={saved.grid} picked={picked} onPick={pick} cell={cellLight} />
+                <p className="text-xs text-stone-600">To swap two students, tap one seat and then the other. {picked ? 'Now tap the second seat.' : ''}</p>
+              </div>
+            </MakerSection>
+          )}
+          <MakerSection step={saved.grid.length > 0 ? 4 : 3} title="Screen options" summary={`${saved.theme}${saved.logo ? ' · logo' : ''}`} openOnDesktop rememberAs="seating-screen">
+            <div className="grid items-start gap-4 md:grid-cols-2">
+              <ThemePicker name="seating-theme" label="Screen colour" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+              <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} />
+            </div>
+          </MakerSection>
+          <ToolNotes folded items={[
+            'Seats are numbered from the front row.',
+            'Your names and plan are saved only in this browser, so use first names or roll numbers if the device is shared. Nothing is sent anywhere.',
+            'Mixing the order uses your browser’s secure random numbers.',
+          ]} />
+        </>}
+        panel={(
+          <ScreenPanel
+            preview={(
+              <div className={`flex h-full flex-col gap-[1.2cqw] p-[3cqw] ${style.surface}`}>
+                <p className="text-center font-black leading-tight" style={{ fontSize: '4.5cqw' }}>{saved.title.trim() || 'Seating plan'}</p>
+                <p className={`text-center font-bold uppercase tracking-widest ${style.muted}`} style={{ fontSize: '2cqw' }}>Front of the class</p>
+                {rows === 0 ? <p className="m-auto text-center text-xs opacity-80">{names.length ? 'Press Make the plan to seat everyone.' : 'Add some names to make a plan.'}</p> : (
+                  <div className="min-h-0 flex-1 space-y-[0.8cqw] overflow-hidden">
+                    {saved.grid.map((row, rowIndex) => (
+                      <div key={rowIndex} className="grid gap-[0.8cqw]" style={{ gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }}>
+                        {row.map((name, columnIndex) => <div key={columnIndex} className={`truncate rounded-[0.8cqw] border px-[0.6cqw] py-[0.4cqw] text-center font-semibold ${name ? cell : 'border-dashed opacity-40'}`} style={{ fontSize: seatFont }}>{name || ' '}</div>)}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+            summary={rows ? `${names.length} students in ${rows} ${rows === 1 ? 'row' : 'rows'} of up to ${across}.` : `${names.length} ${names.length === 1 ? 'name' : 'names'}${names.length > 0 ? `, about ${Math.ceil(names.length / saved.columns)} rows` : ''}.`}
+            action={rows
+              ? <ShowButton onClick={() => setFull(true)} label="Show on the board" icon={<Maximize className="h-4 w-4" aria-hidden="true" />} />
+              : <ShowButton onClick={() => make()} disabled={names.length === 0} label="Make the plan" icon={<Shuffle className="h-4 w-4" aria-hidden="true" />} />}
+            extras={rows > 0 && (
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => make()} disabled={names.length === 0} className={`${OUTLINE} flex-1`}><Shuffle className="h-4 w-4" aria-hidden="true" />Make a new plan</button>
+                <button type="button" onClick={() => void copy()} className={OUTLINE}><Copy className="h-4 w-4" aria-hidden="true" />{copied ? 'Copied' : 'Copy as text'}</button>
+                <ConfirmButton label="Clear names and plan" confirmLabel="Tap again to clear" onConfirm={() => { setSaved({ ...saved, names: '', grid: [] }); setPicked(null); }} />
+              </div>
+            )}
+          />
+        )}
+      />
       {full && (
         <ScreenShell surface={style.surface} label="Seating plan" onClose={close} logo={saved.logo || undefined}>
           <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 sm:px-10">
@@ -111,7 +149,7 @@ export const SeatingPlan: React.FC = () => {
           </div>
         </ScreenShell>
       )}
-    </div>
+    </>
   );
 };
 

@@ -1,6 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Maximize, RotateCcw } from 'lucide-react';
-import { calcCard, Note } from '../../common/CalcKit';
+import { Maximize } from 'lucide-react';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ScreenLayout, ScreenPanel, ShowButton } from './ScreenLayout';
+import { ConfirmButton } from '../shared/ConfirmButton';
 import { beep } from '../../../lib/screens/beep';
 import { drawOne, parsePrizes, rangeTickets } from '../../../lib/screens/draw';
 import { bool, isRecord, num, oneOf, str } from '../../../lib/screens/read';
@@ -11,8 +14,7 @@ import { parseList, randomInt } from '../../../lib/toolkit/pick';
 import { ThemePicker } from '../shared/ThemePicker';
 import { LogoField } from './LogoField';
 import { ScreenShell } from './ScreenShell';
-import { CHECK, FIELD, LABEL, ORANGE, OUTLINE } from './ui';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
+import { CHECK, FIELD, LABEL, OUTLINE } from './ui';
 
 type Source = 'range' | 'list';
 interface Saved { source: Source; from: number; to: number; prefix: string; digits: number; list: string; prizes: string; title: string; sound: boolean; theme: Theme; logo: string }
@@ -71,59 +73,78 @@ export const LuckyDraw: React.FC = () => {
   const set = (changes: Partial<Saved>) => { setSaved({ ...saved, ...changes }); restart(); };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${calcCard} space-y-4`}>
-        <div className="rounded-2xl bg-stone-950 p-5 text-center text-white">
-          <p className="text-xs font-bold uppercase tracking-widest text-orange-300">{nextPrize || saved.title.trim() || 'Lucky draw'}</p>
-          <p className="break-words text-5xl font-black tabular-nums sm:text-6xl" aria-live="polite">{shown || '—'}</p>
-          <p className="mt-1 text-xs text-stone-300">{live.length} {live.length === 1 ? 'ticket' : 'tickets'} left{results.length ? `, ${results.length} drawn` : ''}</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={draw} disabled={rolling || done} className={ORANGE}>Draw {results.length ? 'the next winner' : 'a winner'}</button>
-          <button type="button" onClick={() => setFull(true)} disabled={tickets.length === 0} className={OUTLINE}><Maximize className="h-4 w-4" aria-hidden="true" />Show on the big screen</button>
-          <button type="button" onClick={restart} disabled={results.length === 0 && !shown} className={OUTLINE}><RotateCcw className="h-4 w-4" aria-hidden="true" />Start again</button>
-        </div>
-        {results.length > 0 && (
-          <ol className="space-y-1 text-sm text-stone-800">{results.map((result, index) => <li key={index}><span className="font-black">{index + 1}.</span> {result.ticket}{result.prize && <span className="text-stone-600"> — {result.prize}</span>}</li>)}</ol>
+    <>
+      <ScreenLayout
+        options={<>
+          <MakerSection step={1} title="Tickets" summary={`${tickets.length} ${saved.source === 'range' ? 'numbered tickets' : tickets.length === 1 ? 'name' : 'names'}`} openAlways openOnDesktop rememberAs="draw-tickets">
+            <div className="space-y-3">
+              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Where the tickets come from">
+                {([['range', 'Ticket numbers'], ['list', 'A list of names']] as const).map(([id, label]) => (
+                  <label key={id} className={`flex min-h-10 cursor-pointer items-center rounded-full border px-4 text-sm font-semibold ${saved.source === id ? 'border-orange-500 bg-orange-50 text-orange-900' : 'border-stone-200 bg-white text-stone-700'}`}>
+                    <input type="radio" name="draw-source" className="sr-only" checked={saved.source === id} onChange={() => set({ source: id })} />{label}
+                  </label>
+                ))}
+              </div>
+              {saved.source === 'range' ? (
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <label className={LABEL}>First number<input type="number" inputMode="numeric" value={saved.from} onChange={(event) => set({ from: Number(event.target.value) })} className={FIELD} /></label>
+                  <label className={LABEL}>Last number<input type="number" inputMode="numeric" value={saved.to} onChange={(event) => set({ to: Number(event.target.value) })} className={FIELD} /></label>
+                  <label className={LABEL}>Letters before (optional)<input type="text" maxLength={4} value={saved.prefix} onChange={(event) => set({ prefix: event.target.value })} placeholder="For example A" className={FIELD} /></label>
+                  <label className={LABEL}>Digits
+                    <select value={saved.digits} onChange={(event) => set({ digits: Number(event.target.value) })} className={FIELD}>{[0, 2, 3, 4, 5].map((count) => <option key={count} value={count}>{count === 0 ? 'No padding' : `${count} digits`}</option>)}</select>
+                  </label>
+                </div>
+              ) : (
+                <label className={LABEL}>Names, one per line
+                  <textarea rows={6} value={saved.list} onChange={(event) => set({ list: event.target.value })} placeholder={'Asha\nRahul\nMeera'} className={FIELD} />
+                </label>
+              )}
+              {tickets.length === 0 && <p role="status" className="text-xs text-red-700">There are no tickets yet. Check that the last number is not smaller than the first.</p>}
+            </div>
+          </MakerSection>
+          <MakerSection step={2} title="Prizes and heading" summary={prizes.length ? `${prizes.length} ${prizes.length === 1 ? 'prize' : 'prizes'}` : saved.title} openOnDesktop rememberAs="draw-prizes">
+            <div className="grid gap-3 md:grid-cols-2">
+              <label className={`${LABEL} md:col-span-2`}>Prizes, one per line, in the order they are drawn (optional)
+                <textarea rows={3} value={saved.prizes} onChange={(event) => setSaved({ ...saved, prizes: event.target.value })} placeholder={'Third prize: Water bottle\nSecond prize: Headphones\nFirst prize: Smart watch'} className={FIELD} />
+              </label>
+              <label className={LABEL}>Heading<input type="text" value={saved.title} onChange={(event) => setSaved({ ...saved, title: event.target.value })} className={FIELD} /></label>
+            </div>
+          </MakerSection>
+          <MakerSection step={3} title="Screen options" summary={`${saved.theme}${saved.sound ? ' · ticking sound' : ''}`} openOnDesktop rememberAs="draw-screen">
+            <div className="grid items-start gap-4 md:grid-cols-2">
+              <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Ticking sound while drawing</label>
+              <ThemePicker name="draw-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+              <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} label="Logo in the corner (optional, for example your society or shop)" /></div>
+            </div>
+          </MakerSection>
+          <ToolNotes folded items={[
+            'Each ticket is drawn with your browser’s secure random numbers and cannot be drawn twice until you press Start again.',
+            'Up to 5,000 numbered tickets or 500 names. Everything stays on this page and nothing is sent anywhere.',
+            'This tool picks names and numbers only; check your local rules before running a prize draw that people pay to enter.',
+          ]} />
+        </>}
+        panel={(
+          <ScreenPanel
+            preview={(
+              <div className={`flex h-full flex-col items-center justify-center gap-[1.5cqw] px-[4cqw] text-center ${style.surface}`}>
+                <p className={`font-bold uppercase tracking-widest ${style.accent}`} style={{ fontSize: '4cqw' }}>{nextPrize || saved.title.trim() || 'Lucky draw'}</p>
+                <p className="max-w-full break-words font-black leading-none tabular-nums" style={{ fontSize: '18cqw' }} aria-live="polite">{shown || '?'}</p>
+                <p className={style.muted} style={{ fontSize: '3cqw' }}>{live.length} {live.length === 1 ? 'ticket' : 'tickets'} left{results.length ? `, ${results.length} drawn` : ''}</p>
+              </div>
+            )}
+            summary={results.length > 0 ? (
+              <ol className="space-y-0.5 text-sm text-stone-800">{results.map((result, index) => <li key={index}><span className="font-black">{index + 1}.</span> {result.ticket}{result.prize && <span className="text-stone-600"> — {result.prize}</span>}</li>)}</ol>
+            ) : undefined}
+            action={<ShowButton onClick={draw} disabled={rolling || done} label={done && results.length > 0 ? 'All drawn' : rolling ? 'Drawing…' : `Draw ${results.length ? 'the next winner' : 'a winner'}`} />}
+            extras={(
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => setFull(true)} disabled={tickets.length === 0} className={`${OUTLINE} flex-1`}><Maximize className="h-4 w-4" aria-hidden="true" />Show on the big screen</button>
+                <ConfirmButton label="Start again" onConfirm={restart} disabled={results.length === 0 && !shown} />
+              </div>
+            )}
+          />
         )}
-      </section>
-      <section className={`${calcCard} space-y-4`}>
-        <h2 className="text-sm font-black text-stone-900">Tickets and prizes</h2>
-        <div className="flex gap-2" role="radiogroup" aria-label="Where the tickets come from">
-          {([['range', 'Ticket numbers'], ['list', 'A list of names']] as const).map(([id, label]) => (
-            <label key={id} className={`flex min-h-10 cursor-pointer items-center rounded-full border px-4 text-sm font-semibold ${saved.source === id ? 'border-orange-500 bg-orange-50 text-orange-900' : 'border-stone-200 bg-white text-stone-700'}`}>
-              <input type="radio" name="draw-source" className="sr-only" checked={saved.source === id} onChange={() => set({ source: id })} />{label}
-            </label>
-          ))}
-        </div>
-        {saved.source === 'range' ? (
-          <div className="grid gap-3 sm:grid-cols-4">
-            <label className={LABEL}>First number<input type="number" inputMode="numeric" value={saved.from} onChange={(event) => set({ from: Number(event.target.value) })} className={FIELD} /></label>
-            <label className={LABEL}>Last number<input type="number" inputMode="numeric" value={saved.to} onChange={(event) => set({ to: Number(event.target.value) })} className={FIELD} /></label>
-            <label className={LABEL}>Letters before (optional)<input type="text" maxLength={4} value={saved.prefix} onChange={(event) => set({ prefix: event.target.value })} placeholder="For example A" className={FIELD} /></label>
-            <label className={LABEL}>Digits
-              <select value={saved.digits} onChange={(event) => set({ digits: Number(event.target.value) })} className={FIELD}>{[0, 2, 3, 4, 5].map((count) => <option key={count} value={count}>{count === 0 ? 'No padding' : `${count} digits`}</option>)}</select>
-            </label>
-          </div>
-        ) : (
-          <label className={LABEL}>Names, one per line
-            <textarea rows={5} value={saved.list} onChange={(event) => set({ list: event.target.value })} placeholder={'Asha\nRahul\nMeera'} className={FIELD} />
-          </label>
-        )}
-        {tickets.length === 0 && <p role="status" className="text-xs text-red-700">There are no tickets yet. Check that the last number is not smaller than the first.</p>}
-        <AdvancedOptions>
-          <div className="space-y-4">
-            <label className={LABEL}>Prizes, one per line, in the order they are drawn (optional)
-              <textarea rows={3} value={saved.prizes} onChange={(event) => setSaved({ ...saved, prizes: event.target.value })} placeholder={'Third prize: Water bottle\nSecond prize: Headphones\nFirst prize: Smart watch'} className={FIELD} />
-            </label>
-            <label className={LABEL}>Heading<input type="text" value={saved.title} onChange={(event) => setSaved({ ...saved, title: event.target.value })} className={FIELD} /></label>
-            <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Ticking sound while drawing</label>
-            <ThemePicker name="draw-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
-            <LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} label="Logo in the corner (optional, for example your society or shop)" />
-          </div>
-        </AdvancedOptions>
-        <Note>Each ticket is drawn with your browser’s secure random numbers and cannot be drawn twice until you press Start again. Up to 5,000 numbered tickets or 500 names. Everything stays on this page and nothing is sent anywhere. This tool picks names and numbers only; check your local rules before running a prize draw that people pay to enter.</Note>
-      </section>
+      />
       {full && (
         <ScreenShell surface={style.surface} label="Lucky draw" onClose={close} bar={bar} onKey={onKey} logo={saved.logo || undefined}>
           <div className="m-auto flex w-full max-w-6xl flex-col items-center gap-4 px-6 text-center">
@@ -133,7 +154,7 @@ export const LuckyDraw: React.FC = () => {
           </div>
         </ScreenShell>
       )}
-    </div>
+    </>
   );
 };
 

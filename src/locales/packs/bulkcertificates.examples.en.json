@@ -47,6 +47,54 @@
     "signTwoRole": "Centre Head",
     "organisation": "Rainbow Learning Centre"
   },
+  "sports": {
+    "label": "Sports winner",
+    "hint": "Certificate of Merit for first, second and third places. Gold corners.",
+    "design": "gilded",
+    "accent": "gold",
+    "title": "Certificate of Merit in Sports",
+    "preface": "Awarded to",
+    "reason": "for winning a place in the sports competition",
+    "signOneRole": "Sports Teacher",
+    "signTwoRole": "Principal",
+    "organisation": "Sunrise Public School"
+  },
+  "attendance": {
+    "label": "Perfect attendance",
+    "hint": "A cheerful award for being present every day. Stars for kids.",
+    "design": "stars",
+    "accent": "blue",
+    "title": "Perfect Attendance Award",
+    "preface": "This award is given to",
+    "reason": "for excellent attendance and punctuality",
+    "signOneRole": "Class Teacher",
+    "signTwoRole": "Principal",
+    "organisation": "Sunrise Public School"
+  },
+  "employee": {
+    "label": "Employee of the month",
+    "hint": "For a team member who stood out. Colour bands.",
+    "design": "band",
+    "accent": "teal",
+    "title": "Employee of the Month",
+    "preface": "Congratulations to",
+    "reason": "for dedication, teamwork and excellent performance this month",
+    "signOneRole": "Manager",
+    "signTwoRole": "Director",
+    "organisation": "Brightside Traders"
+  },
+  "student": {
+    "label": "Best student",
+    "hint": "For a class topper or star pupil. Ribbon and seal.",
+    "design": "ribbon",
+    "accent": "purple",
+    "title": "Best Student Award",
+    "preface": "This award is presented to",
+    "reason": "for excellent conduct, effort and results",
+    "signOneRole": "Class Teacher",
+    "signTwoRole": "Principal",
+    "organisation": "Sunrise Public School"
+  },
   "sampleNames": [
     "Riya Sharma | for winning first place in the 100 m race",
     "Aman Verma",
