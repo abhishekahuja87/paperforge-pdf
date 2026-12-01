@@ -15,9 +15,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, actionButton } from '../../common/MakerPreview';
 import { resolveTheme } from '../../../lib/paper/style';
 import { FONTS, THEMES } from '../../../lib/records/theme';
-import { StylePicker } from '../paper/StylePicker';
-import { StylePresets } from './StylePresets';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
+import { StylePicker, choiceButton } from '../paper/StylePicker';
 import { SheetPreview } from '../paper/SheetPreview';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { pdfBlob } from '../../../lib/pdf/toBlob';
@@ -93,14 +91,16 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
   };
 
   // One line per section, shown while it is closed, so the current choices are visible at a glance.
+  // Summaries of closed sections stay short enough for one line on a phone: "A4 (210 × 297 mm)" becomes "A4".
+  const short = (label: string) => label.replace(/\s*\(.*\)\s*$/, '');
   const kindLabel = KINDS.find((item) => item.id === settings.kind)?.label ?? '';
   const designLabel = DESIGNS[settings.kind].find((item) => item.id === designOf(settings))?.label;
   const dateSummary = settings.kind === 'year' ? String(settings.year)
     : settings.kind === 'month' ? `From ${monthName(settings.year, settings.month, settings.locale)} ${settings.year} · ${settings.count} ${settings.count === 1 ? 'month' : 'months'}`
       : `From ${prettyDate(settings.startDate)} · ${settings.count} ${settings.count === 1 ? countLabel.replace(/s$/, '') : countLabel}`;
   const themeId = resolveTheme({ tone: settings.tone, theme: settings.theme, font: settings.font }).id;
-  const styleSummary = `${THEMES[themeId]?.label ?? 'Gray'} · ${FONTS[settings.font ?? 'sans']?.label ?? 'Sans'} · ${LINE_LABEL[settings.weight].toLowerCase()} lines`;
-  const layoutSummary = `${PAGE_SIZES[settings.page].label} ${settings.landscape ? 'landscape' : 'portrait'} · ${settings.margin} mm margin${settings.notes ? ' · notes' : ''}${settings.title ? ` · "${settings.title}"` : ''}`;
+  const styleSummary = `${THEMES[themeId]?.label ?? 'Gray'} · ${short(FONTS[settings.font ?? 'sans']?.label ?? 'Sans')} · ${LINE_LABEL[settings.weight].toLowerCase()} lines`;
+  const layoutSummary = `${short(PAGE_SIZES[settings.page].label)} ${settings.landscape ? 'landscape' : 'portrait'} · ${settings.margin} mm margin${settings.notes ? ' · notes' : ''}${settings.title ? ` · "${settings.title}"` : ''}`;
   const printDetails = `${settings.kind}-${settings.kind === 'month' ? `${settings.year}-${String(settings.month).padStart(2, '0')}` : settings.kind === 'year' ? settings.year : settings.startDate}`;
 
   return (
@@ -136,14 +136,14 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
             {DESIGNS[settings.kind].length > 1 && (
               <div className="mt-4">
                 <p className="text-xs font-bold text-slate-900">Design</p>
-                <div className="mt-2 grid grid-cols-4 gap-1.5 sm:grid-cols-5 lg:grid-cols-8">
+                <div className="mt-2 grid grid-cols-3 gap-1.5 min-[480px]:grid-cols-4 sm:grid-cols-5 lg:grid-cols-8">
                   {DESIGNS[settings.kind].map((item) => {
                     const thumb = buildPlannerPages({ ...settings, design: item.id, count: 1, landscape: LANDSCAPE_ONLY.has(`${settings.kind}:${item.id}`) ? true : settings.landscape })[0]!;
                     const active = designOf(settings) === item.id;
                     return (
-                      <button key={item.id} type="button" aria-pressed={active} onClick={() => update({ design: item.id })} title={item.hint} className={`rounded-lg border p-1 text-left transition ${active ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
-                        <span className="block overflow-hidden rounded border border-slate-200 bg-white" aria-hidden="true"><SheetPreview sheet={thumb} id={`design-${settings.kind}-${item.id}`} pageLabel={null} /></span>
-                        <span className="mt-1 block truncate text-[11px] font-semibold leading-tight text-slate-800">{item.label}</span>
+                      <button key={item.id} type="button" aria-pressed={active} onClick={() => update({ design: item.id })} title={item.hint} className={`flex flex-col justify-start rounded-lg border p-1 text-left transition ${active ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                        <span className="flex aspect-[1/1.42] items-center justify-center overflow-hidden rounded border border-slate-200 bg-white" aria-hidden="true"><SheetPreview sheet={thumb} id={`design-${settings.kind}-${item.id}`} pageLabel={null} /></span>
+                        <span className="mt-1 line-clamp-2 block min-h-[2.5em] text-[11px] font-semibold leading-tight text-slate-800">{item.label}</span>
                       </button>
                     );
                   })}
@@ -156,7 +156,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
           <MakerSection step={2} title="Dates" summary={dateSummary} openOnDesktop rememberAs="planner-dates">
             <div className="space-y-3">
               {(settings.kind === 'month' || settings.kind === 'year') && (
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
                   <label className="block text-xs font-semibold text-slate-700">Year
                     <input type="number" inputMode="numeric" min={1900} max={2200} value={settings.year} onChange={(event) => update({ year: clampInt(Number(event.target.value), 1900, 2200) })} className={fieldClass} />
                   </label>
@@ -168,7 +168,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
               {(settings.kind === 'week' || settings.kind === 'day') && <DateField label={settings.kind === 'week' ? 'Any date in the first week' : 'First day'} value={settings.startDate} onChange={(startDate) => update({ startDate })} />}
               {settings.kind !== 'year' && <Slider label={`How many ${countLabel}`} value={Math.min(settings.count, maxCount)} min={1} max={maxCount} step={1} unit="" onChange={(count) => update({ count })} />}
               {settings.kind === 'month' && <p className="text-[11px] text-slate-500">Choose 12 to make a whole year of monthly pages in one PDF.</p>}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
                 <SelectField label="Week starts on" value={String(settings.weekStart)} onChange={(value) => update({ weekStart: Number(value) as 0 | 1 | 6 })} options={[{ value: '1', label: 'Monday' }, { value: '0', label: 'Sunday' }, { value: '6', label: 'Saturday' }]} />
                 <SelectField label="Language" value={settings.locale} onChange={(locale) => update({ locale })} options={LOCALES.map((item) => ({ value: item.id, label: item.label }))} />
               </div>
@@ -177,12 +177,16 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
 
           <MakerSection step={3} title="Colour, font and lines" summary={styleSummary} openOnDesktop rememberAs="planner-style">
             <div className="space-y-3">
-              {/* Ready-made pairs first (one tap), then your own colour and font under the link. */}
-              <StylePresets value={{ tone: settings.tone, theme: settings.theme, font: settings.font }} onChange={(patch) => update(patch)} />
-              <SelectField label="Lines" value={settings.weight} onChange={(value) => update({ weight: value as Weight })} options={(Object.keys(WEIGHTS) as Weight[]).map((value) => ({ value, label: `${LINE_LABEL[value]}${value === 'hairline' ? ' (small handwriting)' : value === 'bold' ? ' (light printers)' : ''}` }))} />
-              <AdvancedOptions showLabel="Mix your own colour and font" hideLabel="Hide colour and font">
-                <StylePicker value={{ tone: settings.tone, theme: settings.theme, font: settings.font }} onChange={(patch) => update(patch)} />
-              </AdvancedOptions>
+              <StylePicker value={{ tone: settings.tone, theme: settings.theme, font: settings.font }} onChange={(patch) => update(patch)} />
+              <div>
+                <p className="mb-1.5 text-xs font-semibold text-slate-700">Lines</p>
+                <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Line thickness">
+                  {(Object.keys(WEIGHTS) as Weight[]).map((value) => (
+                    <button key={value} type="button" aria-pressed={settings.weight === value} onClick={() => update({ weight: value })} className={choiceButton(settings.weight === value)}>{LINE_LABEL[value]}</button>
+                  ))}
+                </div>
+                <p className="mt-1 text-[11px] text-slate-500">Thin suits small handwriting; Thick shows up better on a light printer.</p>
+              </div>
             </div>
           </MakerSection>
 
@@ -193,7 +197,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                 <span className="mt-1 block text-[11px] font-normal text-slate-500">Printed large and bold at the top of every page.</span>
               </label>
               <Toggle label="Notes area" checked={settings.notes} onChange={(notes) => update({ notes })} hint={settings.kind === 'month' ? 'Ruled lines under the calendar' : settings.kind === 'day' ? 'A box for notes under the to-do list' : 'Ruled lines at the bottom of the page'} />
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
                 <SelectField label="Page size" value={settings.page} onChange={(page) => update({ page: page as PageSizeId })} options={Object.entries(PAGE_SIZES).map(([value, item]) => ({ value, label: item.label }))} />
                 <SelectField label="Orientation" value={settings.landscape ? 'landscape' : 'portrait'} onChange={(value) => update({ landscape: value === 'landscape' })} options={[{ value: 'landscape', label: 'Landscape' }, { value: 'portrait', label: 'Portrait' }]} />
               </div>

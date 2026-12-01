@@ -18,6 +18,13 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-01',
+    path: '/printable-planner-maker',
+    tool: 'Planner and Calendar Maker',
+    title: 'Tidier on small phones',
+    summary: 'On a phone the Download button now always shows its name, the page arrows and Full screen sit together without squeezing the Live preview label, and on narrow screens Download gets its own row with the page count. Clear saved is now a plain outlined button, and design names and drop-downs are no longer cut on small phones. Colour, font and line thickness are now simple buttons, and each font button is written in that font.',
+  },
+  {
     date: '2026-11-30',
     path: '/printable-planner-maker',
     tool: 'Planner and Calendar Maker',

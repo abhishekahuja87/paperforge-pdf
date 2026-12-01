@@ -1541,4 +1541,13 @@ Checked at 1366 x 768, 768 x 1024 and 375 x 812: the preview label stays below t
 - Planner equal sections and Good to know (2026-11-30): at 1366 x 768 Dates and Colour, font and lines are both 342 px; closing Colour makes it 59 px and Dates goes back to 301 px. The Good to know box is 1120 px wide with four notes in two columns; at 375 px it is 343 px wide with no sideways scroll.
 - [ ] On your laptop: sections 2 and 3 end at the same line on Monthly, Weekly, Daily and Year.
 - [ ] Under the tool there is one Good to know box (saving, printing, holidays, languages) and no other loose notes.
+
+- Preview on small phones (2026-12-01): at 328 px with page text at 130% and 3 months, nothing in the preview panel is cut (Download, Print and the page size all fit), the pager and Full screen sit on the line under "Live preview", and there is no sideways scroll; at 375 px the label row is one line (32 px); at 1366 x 768 the label row is one line and the panel is 696 px tall. Focus mode and Download are the same orange.
+- [ ] On your phone with large text: make 3 months; the Download button reads "Download", Print is not cut, and the arrows and Full screen do not cover the Live preview label.
+- [ ] The white preview panel and the green "Live preview" label look right next to the options.
+- Planner alignment sweep (2026-12-01): Monthly, Weekly, Daily and Year at 328 px with 130% text and at 1366 x 768, every section open: no text cut in the tool, no sideways scroll, design names start on one line in every row, sections 2 and 3 the same height, the preview panel 692 px (fits 696).
+- [ ] On your phone: design names are not cut, the Year grid thumbnail lines up with the others, and Week starts on and Language are not cut.
+- [ ] On a phone, Download on its own row shows "Download PDF" and "3 pages"; Clear saved is an outlined button like Print, turns orange on the first tap and clears on the second.
+- Colour and font buttons (2026-12-01): planner section 3 is round colour buttons, six font buttons (each in its own style) and Thin / Normal / Thick; no button text is cut at 1366 px or at 328 px with 130% text; choosing Handwriting marks it and changes the preview. The same picker is used by the paper maker, meal planner, care sheets and record sheets.
+- [ ] Paper maker, meal planner, care sheets and record sheets: the Font buttons work and nothing overlaps.
 - [ ] Paper maker, Meal planner, Care sheets and Record sheets: Font is now a drop-down and the colour swatches are a little smaller; picking each still changes the preview and the PDF.
