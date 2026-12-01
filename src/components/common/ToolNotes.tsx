@@ -10,9 +10,9 @@ export const ToolNotes: React.FC<{ items: React.ReactNode[] }> = ({ items }) => 
   const shown = items.filter(Boolean);
   if (shown.length === 0) return null;
   return (
-    <div className="mt-4 space-y-1 print:hidden">
-      {shown.map((item, index) => <p key={index} className="text-[11px] leading-relaxed text-slate-500">{item}</p>)}
-    </div>
+    <ul className="mt-4 list-disc space-y-1 pl-4 text-[11px] leading-relaxed text-slate-500 marker:text-slate-400 print:hidden">
+      {shown.map((item, index) => <li key={index}>{item}</li>)}
+    </ul>
   );
 };
 
