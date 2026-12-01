@@ -4,8 +4,10 @@ import { beep } from '../../../lib/screens/beep';
 import { PHASE_COLOUR, type LookId } from '../../../lib/screens/timerLooks';
 import { formatClock, type Theme, type TimedSlide } from '../../../lib/screens/timed';
 import { THEME_STYLES } from '../../../lib/screens/themes';
+import { MEDIUM_SIZES, PICTURE_VH, SIZE_FACTOR, fluid, type ScreenSizes } from '../../../lib/screens/sizes';
 import { FLIP_CSS } from '../shared/flipCss';
 import { ScreenShell } from './ScreenShell';
+import { BoardRows } from './BoardRows';
 
 interface Props {
   slides: TimedSlide[];
@@ -20,6 +22,8 @@ interface Props {
   logo?: string;
   /** How the countdown looks. Leave out for the plain big number. */
   look?: LookId;
+  /** How big the words, pictures and timer are. Leave out for medium. */
+  sizes?: ScreenSizes;
   onClose: () => void;
 }
 
@@ -39,13 +43,13 @@ const TONE_LABEL: Record<string, string> = { work: 'Work', rest: 'Rest', ready: 
 interface RingStyle { stroke: string; lowStroke: string; track: string; inner: string; glow?: string; label: string; number: string }
 
 /** A ring that empties as the time runs out, with the time in the middle. */
-const TimerRing: React.FC<{ remaining: number; total: number; low: boolean; label: string; look: RingStyle }> = ({ remaining, total, low, label, look }) => {
+const TimerRing: React.FC<{ remaining: number; total: number; low: boolean; label: string; look: RingStyle; scale: number }> = ({ remaining, total, low, label, look, scale }) => {
   const fraction = total > 0 ? Math.min(1, Math.max(0, remaining / total)) : 0;
   const circumference = 2 * Math.PI * 45;
   const clock = formatClock(remaining);
   const stroke = low ? look.lowStroke : look.stroke;
   return (
-    <div role="timer" aria-label="Time left" className="relative mx-auto aspect-square w-[min(78vw,52vh,40rem)] shrink-0 [@media(max-height:520px)]:w-[min(60vw,40vh)]" style={{ containerType: 'size' }}>
+    <div role="timer" aria-label="Time left" className="relative mx-auto aspect-square shrink-0" style={{ containerType: 'size', width: `min(${78 * Math.min(1, scale)}vw, ${52 * scale}vh, ${40 * scale}rem)` }}>
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full -rotate-90 overflow-visible" aria-hidden="true">
         <circle cx="50" cy="50" r="45" fill={look.inner} stroke={look.track} strokeWidth="5" />
         <circle cx="50" cy="50" r="45" fill="none" stroke={stroke} strokeWidth="5" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - fraction)} className="transition-[stroke-dashoffset] duration-200 ease-linear" style={look.glow ? { filter: `drop-shadow(0 0 ${low ? 6 : 4}px ${stroke})` } : undefined} />
@@ -59,7 +63,12 @@ const TimerRing: React.FC<{ remaining: number; total: number; low: boolean; labe
 };
 
 /** One player for every timed show: it follows a list of slides, counts down each one, and waits for a click when a slide has no time. */
-export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, showTimer, sound, theme: defaultTheme, logo, look, onClose }) => {
+export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, showTimer, sound, theme: defaultTheme, logo, look, sizes = MEDIUM_SIZES, onClose }) => {
+  const text = SIZE_FACTOR[sizes.text];
+  const timerScale = SIZE_FACTOR[sizes.timer];
+  const pictureVh = PICTURE_VH[sizes.picture];
+  // On a landscape screen a slide with a picture puts it on the left and the words and timer on the right, so the picture can be tall.
+  const wideVh = Math.min(80, Math.round(pictureVh * 1.6));
   const [index, setIndex] = useState(0);
   const [remaining, setRemaining] = useState(slides[0]?.seconds ?? 0);
   const [paused, setPaused] = useState(false);
@@ -128,6 +137,7 @@ export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, show
     : clean && phase
       ? { stroke: PHASE_COLOUR[phase].clean, lowStroke: '#dc2626', track: '#e7e5e4', inner: '#fafaf9', label: 'text-stone-500', number: 'text-stone-900' }
       : { stroke: '#ffffff', lowStroke: '#fecaca', track: 'rgba(255,255,255,0.22)', inner: 'rgba(0,0,0,0.18)', glow: 'yes', label: 'text-white/80', number: 'text-white' };
+  const media = Boolean(slide.video || slide.image);
   const risen = slide.seconds > 0 ? Math.min(100, Math.max(0, (1 - remaining / slide.seconds) * 100)) : 0;
 
   const bar = (
@@ -141,42 +151,33 @@ export const TimedPlayer: React.FC<Props> = ({ slides, label, loop = false, show
   return (
     <ScreenShell surface={`${surface} transition-colors duration-300`} label={label} onClose={onClose} bar={bar} onKey={onKey} onScreenClick={manual ? () => go(index + 1) : look && timed ? () => setPaused((value) => !value) : undefined} logo={logo}>
       <style>{FLIP_CSS}</style>
+      {slide.backdrop && <img src={slide.backdrop} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" />}
       {showRise && phase && <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 -z-10 transition-[height] duration-200 ease-linear ${RISE[phase]}`} style={{ height: `${risen}%` }} />}
       <div className={`h-1.5 w-full ${clean ? 'bg-stone-200' : 'bg-black/20'}`}><div className={`h-full transition-[width] duration-300 ${clean ? 'bg-stone-800' : 'bg-white/80'}`} style={{ width: `${progress}%` }} /></div>
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-4 sm:px-10">
-        <div className="m-auto flex w-full max-w-6xl flex-col items-center gap-4 text-center">
-          {look && paused && <p role="status" className="rounded-full bg-black/30 px-4 py-1.5 text-[clamp(0.9rem,2vw,1.4rem)] font-bold">Paused · tap anywhere to continue</p>}
-          {look && upright && index === 0 && !paused && timed && <p className="rounded-full bg-black/20 px-4 py-1.5 text-xs font-semibold">Tip: turn your phone sideways for a bigger timer. Tap anywhere to pause.</p>}
-          {slide.chip && <p className={`text-[clamp(0.95rem,2vw,1.6rem)] font-bold uppercase tracking-wider ${muted}`}>{slide.chip}</p>}
-          {slide.video && <video key={slide.video} src={slide.video} autoPlay muted loop playsInline className="max-h-[38vh] max-w-full rounded-2xl bg-black" />}
+      <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-4 sm:px-10">
+        <div className={`m-auto flex w-full flex-col items-center gap-4 text-center ${media ? 'max-w-6xl landscape:max-w-none landscape:flex-row landscape:gap-[4vw]' : 'max-w-6xl'}`} style={{ '--pic': `${pictureVh}vh`, '--pic-wide': `${wideVh}vh` } as React.CSSProperties}>
+          {media && <div className="flex min-w-0 justify-center landscape:w-1/2 landscape:shrink-0">
+          {slide.video && <video key={slide.video} src={slide.video} autoPlay muted loop playsInline className="max-h-[calc(var(--pic)+4vh)] max-w-full rounded-2xl bg-black landscape:max-h-[var(--pic-wide)]" />}
           {slide.image && !slide.video && (slide.image2
-            ? <span className="relative block aspect-[3/2] w-[min(100%,calc(34vh*1.5))] overflow-hidden rounded-2xl bg-stone-200">
+            ? <span className="relative block aspect-[3/2] w-[min(100%,calc(var(--pic)*1.5))] overflow-hidden rounded-2xl bg-stone-200 landscape:w-[min(100%,calc(var(--pic-wide)*1.5))]">
               {slide.middle && slide.middle.length === 2
                 ? [slide.image, ...slide.middle, slide.image2].map((src, layer) => <img key={layer} src={src} alt="" aria-hidden={layer === 0 ? undefined : true} className={`absolute inset-0 h-full w-full object-cover${layer === 0 ? '' : ` mdu-y${layer}`}`} />)
                 : <><img src={slide.image} alt="" className="absolute inset-0 h-full w-full object-cover" /><img src={slide.image2} alt="" aria-hidden="true" className="mdu-wk-b absolute inset-0 h-full w-full object-cover" /></>}
             </span>
-            : <img src={slide.image} alt="" className="max-h-[34vh] max-w-full rounded-2xl bg-white object-contain" />)}
-          <h2 className={`break-words font-black leading-[1.05] tracking-tight ${slide.rows ? 'text-[clamp(1.8rem,5vw,4rem)]' : showRing ? 'text-[clamp(1.6rem,6.5vw,7rem)] [@media(max-height:520px)]:text-[clamp(1.3rem,5vh,2rem)]' : 'text-[clamp(2.2rem,8vw,7rem)]'}`}>{slide.title}</h2>
-          {slide.rows && (
-            <ul className="w-full max-w-4xl space-y-2 text-left">
-              {slide.rows.map((row, position) => (
-                <li key={position} className="border-b border-current/20 pb-2">
-                  <div className="flex items-center gap-3">
-                    {row.image && <img src={row.image} alt="" className="h-[clamp(2.6rem,7vw,5rem)] w-[clamp(3.4rem,9vw,6.5rem)] shrink-0 rounded-lg bg-white object-cover" />}
-                    <div className="min-w-0 flex-1">
-                      <p className="flex items-baseline justify-between gap-4 text-[clamp(1.2rem,3.4vw,2.6rem)] font-bold leading-tight"><span className="min-w-0 break-words">{row.left}</span>{row.right && <span className="shrink-0 tabular-nums">{row.right}</span>}</p>
-                      {row.sub && <p className={`text-[clamp(0.9rem,1.8vw,1.4rem)] ${muted}`}>{row.sub}</p>}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-          {slide.note && <p className={`max-w-4xl whitespace-pre-wrap break-words ${slide.tone === 'reveal' ? 'text-[clamp(1.4rem,4vw,3.4rem)] font-bold tracking-[0.2em]' : `text-[clamp(1.1rem,2.8vw,2.4rem)] ${muted}`}`}>{slide.note}</p>}
-          {showRing && <TimerRing remaining={remaining} total={slide.seconds} low={low} label={TONE_LABEL[slide.tone] ?? ''} look={ringLook} />}
-          {showTimer && timed && !showRing && <p aria-label="Time left" className={`${look === 'fill' || look === 'digits' ? 'text-[clamp(5rem,26vw,16rem)]' : 'text-[clamp(4rem,18vw,13rem)]'} font-black leading-none tabular-nums ${low ? lowColour : ''}`}>{formatClock(remaining)}</p>}
-          {slide.next && <p className={`text-[clamp(1rem,2.2vw,1.8rem)] ${muted}`}>Next: <span className="font-bold">{slide.next}</span></p>}
+            : <img src={slide.image} alt="" className="max-h-[var(--pic)] max-w-full rounded-2xl bg-white object-contain landscape:max-h-[var(--pic-wide)]" />)}
+          </div>}
+          <div className="flex min-w-0 flex-1 flex-col items-center gap-4">
+          {look && paused && <p role="status" className="rounded-full bg-black/30 px-4 py-1.5 text-[clamp(0.9rem,2vw,1.4rem)] font-bold">Paused · tap anywhere to continue</p>}
+          {look && upright && index === 0 && !paused && timed && <p className="rounded-full bg-black/20 px-4 py-1.5 text-xs font-semibold">Tip: turn your phone sideways for a bigger timer. Tap anywhere to pause.</p>}
+          {slide.chip && <p className={`font-bold uppercase tracking-wider ${muted}`} style={{ fontSize: fluid(0.95, 2, 1.6, text) }}>{slide.chip}</p>}
+          <h2 className="break-words font-black leading-[1.05] tracking-tight" style={{ fontSize: slide.rows ? fluid(1.8, 5, 4, text) : showRing ? `min(${fluid(1.6, 6.5, 7, text)}, ${(9 * text).toFixed(2)}vh)` : `min(${fluid(2.2, media ? 5.5 : 8, 7, text)}, ${(14 * text).toFixed(2)}vh)` }}>{slide.title}</h2>
+          {slide.rows && <BoardRows rows={slide.rows} layout={slide.layout} accent={toneSurface ? '' : style.accent} muted={muted} card={style.card} font={(min, vw, max) => fluid(min, vw, max, text)} pictureWidth={(share) => `${(share * pictureVh / 34).toFixed(2)}vw`} />}
+          {slide.note && <p className={`max-w-4xl whitespace-pre-wrap break-words ${slide.tone === 'reveal' ? 'font-bold tracking-[0.2em]' : muted}`} style={{ fontSize: slide.tone === 'reveal' ? fluid(1.4, 4, 3.4, text) : fluid(1.1, 2.8, 2.4, text) }}>{slide.note}</p>}
+          {showRing && <TimerRing remaining={remaining} total={slide.seconds} low={low} label={TONE_LABEL[slide.tone] ?? ''} look={ringLook} scale={timerScale} />}
+          {showTimer && timed && !showRing && <p aria-label="Time left" className={`font-black leading-none tabular-nums ${low ? lowColour : ''}`} style={{ fontSize: `min(${look === 'fill' || look === 'digits' ? fluid(5, 26, 16, timerScale) : fluid(4, media ? 12 : 18, 13, timerScale)}, ${(30 * timerScale).toFixed(1)}vh)` }}>{formatClock(remaining)}</p>}
+          {slide.next && <p className={muted} style={{ fontSize: fluid(1, 2.2, 1.8, text) }}>Next: <span className="font-bold">{slide.next}</span></p>}
           {manual && index === 0 && <p className={`text-sm ${muted}`}>Click, press space or the right arrow to move on.</p>}
+          </div>
         </div>
       </div>
     </ScreenShell>

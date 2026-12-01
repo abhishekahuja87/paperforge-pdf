@@ -2,7 +2,9 @@ import React from 'react';
 import { ChevronLeft, ChevronRight, Monitor } from 'lucide-react';
 import { STICKY_TOP } from '../../common/MakerPreview';
 import { THEME_STYLES } from '../../../lib/screens/themes';
-import type { Theme, TimedSlide } from '../../../lib/screens/timed';
+import { formatClock, type Theme, type TimedSlide } from '../../../lib/screens/timed';
+import { BoardRows } from './BoardRows';
+import { MEDIUM_SIZES, PICTURE_VH, SIZE_FACTOR, type ScreenSizes } from '../../../lib/screens/sizes';
 
 /**
  * The layout of the big-screen (display) tools, the same idea as the printable makers: numbered option sections on the
@@ -56,28 +58,45 @@ export const ScreenPanel: React.FC<PanelProps> = ({ preview, summary, action, ex
 );
 
 /** A small, simplified picture of one timed slide in the screen colours: chip, title, note, picture or rows, and what is next. */
-export const SlidePreview: React.FC<{ slide?: TimedSlide; theme: Theme; empty?: string }> = ({ slide, theme, empty = 'Add something to show.' }) => {
+export const SlidePreview: React.FC<{ slide?: TimedSlide; theme: Theme; empty?: string; sizes?: ScreenSizes; timer?: boolean }> = ({ slide, theme, empty = 'Add something to show.', sizes = MEDIUM_SIZES, timer = false }) => {
   const style = THEME_STYLES[slide?.theme ?? theme];
+  const t = SIZE_FACTOR[sizes.text];
+  const em = (cqw: number) => `${(cqw * t).toFixed(2)}cqw`;
+  // The preview is a landscape screen, so a picture sits on the left as on the big screen, as tall as the chosen size allows.
+  const picture = `${(Math.min(80, PICTURE_VH[sizes.picture] * 1.6) * 0.5625).toFixed(1)}cqw`;
   if (!slide) return <div className={`flex h-full flex-col items-center justify-center gap-2 p-4 text-center ${style.surface}`}><Monitor className="h-6 w-6 opacity-60" aria-hidden="true" /><p className="text-xs opacity-80">{empty}</p></div>;
   const rows = slide.rows ?? [];
+  const backdrop = slide.backdrop && <img src={slide.backdrop} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-25" />;
+  const clock = timer && slide.seconds > 0 && <p className="self-center font-black leading-none tabular-nums" style={{ fontSize: `${(11 * SIZE_FACTOR[sizes.timer]).toFixed(1)}cqw` }}>{formatClock(slide.seconds)}</p>;
+  if (slide.image && !rows.length) {
+    // A picture slide: the picture on the left, the words and timer on the right, as on a landscape big screen.
+    return (
+      <div className={`relative isolate flex h-full items-center gap-[4cqw] p-[4cqw] ${style.surface}`}>
+        {backdrop}
+        <div className="flex w-1/2 shrink-0 justify-center"><img src={slide.image} alt="" className="max-w-full rounded object-contain" style={{ maxHeight: picture }} /></div>
+        <div className="flex min-w-0 flex-1 flex-col items-center gap-[1.5cqw] text-center">
+          {slide.chip && <span className={`rounded-full px-[2cqw] py-[0.5cqw] font-bold uppercase tracking-wide ${style.chip}`} style={{ fontSize: em(2.2) }}>{slide.chip}</span>}
+          <p className="font-black leading-tight" style={{ fontSize: em(4.6) }}>{slide.title}</p>
+          {slide.note && <p className={style.muted} style={{ fontSize: em(2.6) }}>{slide.note}</p>}
+          {clock}
+          {slide.next && <p className={style.muted} style={{ fontSize: em(2.4) }}>Next: {slide.next}</p>}
+        </div>
+      </div>
+    );
+  }
   return (
-    <div className={`flex h-full flex-col gap-[2cqw] p-[4cqw] ${style.surface}`}>
-      {slide.chip && <span className={`self-start rounded-full px-[2cqw] py-[0.5cqw] font-bold uppercase tracking-wide ${style.chip}`} style={{ fontSize: '2.6cqw' }}>{slide.chip}</span>}
-      <p className="font-black leading-tight" style={{ fontSize: rows.length ? '5.5cqw' : '7cqw' }}>{slide.title}</p>
-      {slide.note && <p className={style.muted} style={{ fontSize: '3.4cqw' }}>{slide.note}</p>}
-      {slide.image && !rows.length && <img src={slide.image} alt="" className="min-h-0 flex-1 self-center rounded object-contain" />}
+    <div className={`relative isolate flex h-full flex-col gap-[2cqw] p-[4cqw] ${style.surface}`}>
+      {backdrop}
+      {slide.chip && <span className={`self-start rounded-full px-[2cqw] py-[0.5cqw] font-bold uppercase tracking-wide ${style.chip}`} style={{ fontSize: em(2.6) }}>{slide.chip}</span>}
+      <p className="font-black leading-tight" style={{ fontSize: em(rows.length ? 5.5 : 7) }}>{slide.title}</p>
+      {slide.note && <p className={style.muted} style={{ fontSize: em(3.4) }}>{slide.note}</p>}
       {rows.length > 0 && (
-        <ul className="min-h-0 flex-1 space-y-[1cqw] overflow-hidden">
-          {rows.slice(0, 6).map((row, index) => (
-            <li key={index} className={`flex items-baseline justify-between gap-[2cqw] rounded border px-[2cqw] py-[0.8cqw] ${style.card}`} style={{ fontSize: '3.4cqw' }}>
-              <span className="min-w-0 truncate font-semibold">{row.left}{row.sub && <span className={`ml-[1.5cqw] font-normal ${style.muted}`}>{row.sub}</span>}</span>
-              {row.right && <span className={`shrink-0 font-bold ${style.accent}`}>{row.right}</span>}
-            </li>
-          ))}
-          {rows.length > 6 && <li className={style.muted} style={{ fontSize: '3cqw' }}>+{rows.length - 6} more</li>}
-        </ul>
+        <div className="relative flex min-h-0 flex-1 items-start justify-center overflow-hidden">
+          <BoardRows rows={rows} layout={slide.layout} accent={style.accent} muted={style.muted} card={style.card} font={(_min, vw) => em(vw)} pictureWidth={(share) => `${(share * PICTURE_VH[sizes.picture] / 34).toFixed(2)}cqw`} />
+        </div>
       )}
-      {slide.next && <p className={`mt-auto ${style.muted}`} style={{ fontSize: '3cqw' }}>Next: {slide.next}</p>}
+      {clock}
+      {slide.next && <p className={`mt-auto ${style.muted}`} style={{ fontSize: em(3) }}>Next: {slide.next}</p>}
     </div>
   );
 };

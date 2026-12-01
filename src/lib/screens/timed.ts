@@ -1,15 +1,29 @@
 /** Pure logic for the big-screen tools (interval timer, yoga display, spelling bee, menu board, notice board). No React, so it can be tested on its own. */
 
 export type Tone = 'work' | 'rest' | 'ready' | 'info' | 'reveal';
-export type Theme = 'dark' | 'light' | 'orange' | 'green' | 'blue' | 'rose';
-export const THEMES: Array<{ id: Theme; label: string }> = [
-  { id: 'dark', label: 'Dark' }, { id: 'light', label: 'Light' }, { id: 'orange', label: 'Sunrise' }, { id: 'green', label: 'Forest' }, { id: 'blue', label: 'Ocean' }, { id: 'rose', label: 'Rose' },
+export type Theme =
+  | 'light' | 'cream' | 'kraft' | 'mint' | 'sky' | 'blush' | 'lavender' | 'lemon'
+  | 'dark' | 'midnight' | 'chalk' | 'gold' | 'orange' | 'green' | 'blue' | 'teal' | 'purple' | 'rose' | 'maroon';
+/** Screen colours. Light ones first (dark words on a pale screen), then dark and bold ones. */
+export const THEMES: Array<{ id: Theme; label: string; light: boolean }> = [
+  { id: 'light', label: 'White', light: true }, { id: 'cream', label: 'Cream', light: true }, { id: 'kraft', label: 'Kraft paper', light: true }, { id: 'mint', label: 'Mint', light: true },
+  { id: 'sky', label: 'Sky', light: true }, { id: 'blush', label: 'Blush', light: true }, { id: 'lavender', label: 'Lavender', light: true }, { id: 'lemon', label: 'Lemon', light: true },
+  { id: 'dark', label: 'Dark', light: false }, { id: 'midnight', label: 'Midnight', light: false }, { id: 'chalk', label: 'Chalkboard', light: false }, { id: 'gold', label: 'Black and gold', light: false },
+  { id: 'orange', label: 'Sunrise', light: false }, { id: 'green', label: 'Forest', light: false }, { id: 'blue', label: 'Ocean', light: false }, { id: 'teal', label: 'Teal', light: false },
+  { id: 'purple', label: 'Royal', light: false }, { id: 'rose', label: 'Rose', light: false }, { id: 'maroon', label: 'Maroon', light: false },
 ];
 export const THEME_IDS: Theme[] = THEMES.map((entry) => entry.id);
 /** Read a saved theme; older saves only had a light-screen tick box. */
 export const readTheme = (value: unknown, legacyLight?: unknown): Theme => (THEME_IDS.includes(value as Theme) ? (value as Theme) : legacyLight === true ? 'light' : 'dark');
 
-export interface BoardRow { left: string; right?: string; sub?: string; image?: string }
+export interface BoardRow { left: string; right?: string; sub?: string; image?: string; /** An emoji shown in place of a picture. */ icon?: string }
+/** How the rows of a board slide are laid out: a list, two columns, or cards with big pictures. */
+export type BoardLayout = 'list' | 'columns' | 'cards';
+export const BOARD_LAYOUTS: Array<{ id: BoardLayout; label: string; blurb: string }> = [
+  { id: 'list', label: 'List', blurb: 'Name, dotted line and price' },
+  { id: 'columns', label: 'Two columns', blurb: 'More items on one screen' },
+  { id: 'cards', label: 'Picture cards', blurb: 'Big pictures or icons' },
+];
 
 /** One screen of a timed show. seconds = 0 means it waits for a click or the next button. */
 export interface TimedSlide {
@@ -25,6 +39,10 @@ export interface TimedSlide {
   /** A video played on the slide. Only lasts for the visit, so it is never saved. */
   video?: string;
   rows?: BoardRow[];
+  /** How the rows are laid out. Leave out for a list. */
+  layout?: BoardLayout;
+  /** A picture behind the whole slide, faded so the words stay easy to read. */
+  backdrop?: string;
   seconds: number;
   tone: Tone;
   next?: string;
@@ -118,7 +136,7 @@ export function buildNoticeSlides(notices: NoticeEntry[], seconds: number): Time
 }
 
 // ---- Menu and price board ----
-export interface MenuItem { section: string; name: string; price: string; note: string; image?: string }
+export interface MenuItem { section: string; name: string; price: string; note: string; image?: string; icon?: string }
 
 export function buildMenuSlides(items: MenuItem[], shop: string, perPage: number, seconds: number): TimedSlide[] {
   const sections: string[] = [];
@@ -129,7 +147,7 @@ export function buildMenuSlides(items: MenuItem[], shop: string, perPage: number
     const inSection = items.filter((item) => item.section.trim() === section);
     const pages = Math.max(1, Math.ceil(inSection.length / perPage));
     for (let page = 0; page < pages; page += 1) {
-      const rows = inSection.slice(page * perPage, (page + 1) * perPage).map((item) => ({ left: item.name.trim(), right: item.price.trim() || undefined, sub: item.note.trim() || undefined, image: item.image || undefined }));
+      const rows = inSection.slice(page * perPage, (page + 1) * perPage).map((item) => ({ left: item.name.trim(), right: item.price.trim() || undefined, sub: item.note.trim() || undefined, image: item.image || undefined, icon: item.icon || undefined }));
       slides.push({ key: `m-${section}-${page}`, chip: shop.trim() || undefined, title: many && section ? section : shop.trim() || 'Menu', note: pages > 1 ? `${page + 1} of ${pages}` : undefined, rows, seconds, tone: 'info' });
     }
   }
@@ -146,3 +164,6 @@ export function splitLines(text: string, columns: number): string[][] {
     return [...head, ...(parts.length >= columns ? [tail] : [])];
   });
 }
+
+/** The name of a screen colour, for summaries ("Chalkboard"). */
+export const themeLabel = (theme: Theme): string => THEMES.find((entry) => entry.id === theme)?.label ?? theme;

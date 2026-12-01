@@ -8,13 +8,16 @@ import { buildBeeSlides, clampInt, readTheme, type BeeMode, type Theme } from '.
 import { usePersisted } from '../../../lib/screens/usePersisted';
 import { useScrollTo } from '../../../lib/screens/useScrollTo';
 import { ThemePicker } from '../shared/ThemePicker';
+import { ConfirmButton } from '../shared/ConfirmButton';
 import { LogoField } from './LogoField';
 import { PresetGrid, type Preset } from './PresetGrid';
-import { makeRow, readRows, RowsEditor, type Column, type FormRow } from './RowsEditor';
+import { SizePicker } from './SizePicker';
+import { readSizes, type ScreenSizes } from '../../../lib/screens/sizes';
+import { makeRow, readRows, RowsEditor, sameRows, type Column, type FormRow } from './RowsEditor';
 import { TimedPlayer } from './TimedPlayer';
 import { CHECK, FIELD, LABEL } from './ui';
 
-interface Saved { rows: FormRow[]; mode: BeeMode; auto: boolean; think: number; reveal: number; shuffle: boolean; theme: Theme; logo: string }
+interface Saved { rows: FormRow[]; mode: BeeMode; auto: boolean; think: number; reveal: number; shuffle: boolean; theme: Theme; logo: string; sizes: ScreenSizes }
 const COLUMNS: Column[] = [
   { key: 'word', label: 'Word', placeholder: 'For example library', size: 'mid' },
   { key: 'hint', label: 'Meaning, clue or sentence', placeholder: 'For example a place with many books', size: 'wide' },
@@ -25,7 +28,9 @@ const LISTS: Array<Preset & { words: Array<[string, string]> }> = [
   { id: 'school', label: 'School words', blurb: '8 everyday school words.', words: [['library', 'a place with many books'], ['calendar', 'it shows the days and months of the year'], ['homework', 'work from school that you do at home'], ['dictionary', 'a book that gives the meanings of words'], ['playground', 'where children play at school'], ['notebook', 'a book to write in'], ['teacher', 'a person who teaches in a class'], ['science', 'the study of nature and how things work']] },
   { id: 'tricky', label: 'Tricky spellings', blurb: '8 words many people spell wrongly.', words: [['necessary', 'needed; you must have it'], ['separate', 'to keep apart'], ['definitely', 'without any doubt'], ['receive', 'to get something that is given'], ['environment', 'the world around us'], ['beautiful', 'very pleasing to look at'], ['calendar', 'a chart of the days of the year'], ['occasion', 'a special event or time']] },
 ];
-const read = (value: unknown): Saved | null => (isRecord(value) ? { rows: readRows(value.rows, ['word', 'hint', 'image']) ?? [], mode: oneOf(value.mode, ['spell', 'read'] as const, 'spell'), auto: bool(value.auto, false), think: num(value.think, 15), reveal: num(value.reveal, 6), shuffle: bool(value.shuffle, false), theme: readTheme(value.theme, value.light), logo: str(value.logo) } : null);
+const listRows = (list: (typeof LISTS)[number]) => list.words.map(([word, hint]) => ({ word, hint }));
+const DEFAULTS: Saved = { rows: listRows(LISTS[0]!).map(makeRow), mode: 'spell', auto: false, think: 15, reveal: 6, shuffle: false, theme: 'dark', logo: '', sizes: readSizes(undefined) };
+const read = (value: unknown): Saved | null => (isRecord(value) ? { sizes: readSizes(value.sizes), rows: readRows(value.rows, ['word', 'hint', 'image']) ?? [], mode: oneOf(value.mode, ['spell', 'read'] as const, 'spell'), auto: bool(value.auto, false), think: num(value.think, 15), reveal: num(value.reveal, 6), shuffle: bool(value.shuffle, false), theme: readTheme(value.theme, value.light), logo: str(value.logo) } : null);
 
 function shuffled<T>(items: T[]): T[] {
   const copy = [...items];
@@ -39,8 +44,8 @@ function shuffled<T>(items: T[]): T[] {
 }
 
 export const SpellingBee: React.FC = () => {
-  const [saved, setSaved] = usePersisted<Saved>('mdu-bee-v1', { rows: [], mode: 'spell', auto: false, think: 15, reveal: 6, shuffle: false, theme: 'dark', logo: '' }, read);
-  const [active, setActive] = useState<string | null>(null);
+  const [saved, setSaved] = usePersisted<Saved>('mdu-bee-v1', DEFAULTS, read);
+  const [active, setActive] = useState<string | null>(() => LISTS.find((list) => sameRows(saved.rows, listRows(list), ['word', 'hint']))?.id ?? null);
   const [slides, setSlides] = useState<ReturnType<typeof buildBeeSlides> | null>(null);
   const { ref, scroll } = useScrollTo<HTMLDivElement>();
   const close = useCallback(() => setSlides(null), []);
@@ -58,7 +63,7 @@ export const SpellingBee: React.FC = () => {
       <ScreenLayout
         options={<>
           <MakerSection step={1} title="Quick start" summary={active ? LISTS.find((entry) => entry.id === active)?.label : 'Your own words'} openAlways openOnDesktop rememberAs="bee-start">
-            <PresetGrid compact presets={LISTS} active={active} hint="Pick a ready word list, then change, add or remove words." onPick={(id) => { const list = LISTS.find((entry) => entry.id === id); if (!list) return; update({ rows: list.words.map(([word, hint]) => makeRow({ word, hint })) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, rows: [] }); setActive(null); }} clearLabel="Clear the words and start again" />
+            <PresetGrid compact presets={LISTS} active={active} hint="Pick a ready word list, then change, add or remove words." onPick={(id) => { const list = LISTS.find((entry) => entry.id === id); if (!list) return; update({ rows: list.words.map(([word, hint]) => makeRow({ word, hint })) }); setActive(id); scroll(); }} />
           </MakerSection>
           <div ref={ref} className="scroll-mt-[69px]">
             <MakerSection step={2} title="Words" summary={`${words.length} ${words.length === 1 ? 'word' : 'words'}`} openOnDesktop rememberAs="bee-words">
@@ -88,6 +93,7 @@ export const SpellingBee: React.FC = () => {
                   )}
                 </div>
                 <ThemePicker name="bee-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
+                <SizePicker value={saved.sizes} onChange={(sizes) => update({ sizes })} show={saved.auto ? ['text', 'picture', 'timer'] : ['text', 'picture']} />
                 <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Logo in the corner (optional, for example your school)" /></div>
               </div>
             </div>
@@ -99,14 +105,15 @@ export const SpellingBee: React.FC = () => {
         </>}
         panel={(
           <ScreenPanel
-            preview={<SlidePreview slide={previewSlides[shownIndex]} theme={saved.theme} empty="Add a word to see the bee." />}
+            preview={<SlidePreview slide={previewSlides[shownIndex]} theme={saved.theme} sizes={saved.sizes} empty="Add a word to see the bee." />}
             page={{ index: shownIndex, count: previewSlides.length, onChange: setShown }}
             summary={words.length === 0 ? 'Add some words to start.' : `${words.length} ${words.length === 1 ? 'word' : 'words'}, ${saved.auto ? 'moves on by itself' : 'moves when you click'}.`}
             action={<ShowButton onClick={start} disabled={words.length === 0} label="Start the bee" icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
+            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(LISTS[0]!.id); setShown(0); }} disabled={active === LISTS[0]!.id && saved.mode === DEFAULTS.mode} />}
           />
         )}
       />
-      {slides && <TimedPlayer slides={slides} label="Spelling and vocabulary bee" showTimer={saved.auto} sound={false} theme={saved.theme} logo={saved.logo || undefined} onClose={close} />}
+      {slides && <TimedPlayer slides={slides} label="Spelling and vocabulary bee" showTimer={saved.auto} sound={false} theme={saved.theme} sizes={saved.sizes} logo={saved.logo || undefined} onClose={close} />}
     </>
   );
 };

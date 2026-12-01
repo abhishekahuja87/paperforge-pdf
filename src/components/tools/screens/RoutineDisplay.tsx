@@ -10,13 +10,16 @@ import { usePersisted } from '../../../lib/screens/usePersisted';
 import { useScrollTo } from '../../../lib/screens/useScrollTo';
 import { ExercisePicker } from '../shared/ExercisePicker';
 import { ThemePicker } from '../shared/ThemePicker';
+import { ConfirmButton } from '../shared/ConfirmButton';
 import { LogoField } from './LogoField';
 import { PresetGrid, type Preset } from './PresetGrid';
-import { makeRow, readRows, RowsEditor, type Column, type FormRow } from './RowsEditor';
+import { SizePicker } from './SizePicker';
+import { readSizes, type ScreenSizes } from '../../../lib/screens/sizes';
+import { makeRow, readRows, RowsEditor, sameRows, type Column, type FormRow } from './RowsEditor';
 import { TimedPlayer } from './TimedPlayer';
 import { CHECK, FIELD, LABEL } from './ui';
 
-interface Saved { rows: FormRow[]; prepare: number; sound: boolean; timer: boolean; theme: Theme; seconds: number; logo: string }
+interface Saved { rows: FormRow[]; prepare: number; sound: boolean; timer: boolean; theme: Theme; seconds: number; logo: string; sizes: ScreenSizes }
 const KEYS = ['name', 'note', 'seconds', 'image', 'exerciseId'];
 const COLUMNS: Column[] = [
   { key: 'name', label: 'Step', placeholder: 'For example Child’s pose, Add the flour, Station 1', size: 'wide' },
@@ -44,11 +47,15 @@ const SETS: Array<Preset & { steps: Array<ReturnType<typeof step>> }> = [
     step('Station 1', 'Reading corner', 300), step('Station 2', 'Maths puzzles', 300), step('Station 3', 'Writing task', 300), step('Station 4', 'Group discussion', 300)] },
 ];
 
-const read = (value: unknown): Saved | null => (isRecord(value) ? { rows: readRows(value.rows, KEYS) ?? [], prepare: num(value.prepare, 10), sound: bool(value.sound, true), timer: bool(value.timer, true), theme: readTheme(value.theme, value.light), seconds: num(value.seconds, 30), logo: str(value.logo) } : null);
+/** A routine shows pictures of each step, so pictures start large and the words and timer small. */
+const ROUTINE_SIZES: ScreenSizes = { text: 's', picture: 'l', timer: 's' };
+const FIRST = SETS[0]!;
+const DEFAULTS: Saved = { rows: FIRST.steps.map(makeRow), prepare: 10, sound: true, timer: true, theme: 'dark', seconds: 30, logo: '', sizes: ROUTINE_SIZES };
+const read = (value: unknown): Saved | null => (isRecord(value) ? { sizes: readSizes(value.sizes, ROUTINE_SIZES), rows: readRows(value.rows, KEYS) ?? [], prepare: num(value.prepare, 10), sound: bool(value.sound, true), timer: bool(value.timer, true), theme: readTheme(value.theme, value.light), seconds: num(value.seconds, 30), logo: str(value.logo) } : null);
 
 export const RoutineDisplay: React.FC = () => {
-  const [saved, setSaved] = usePersisted<Saved>('mdu-routine-v1', { rows: [], prepare: 10, sound: true, timer: true, theme: 'dark', seconds: 30, logo: '' }, read);
-  const [active, setActive] = useState<string | null>(null);
+  const [saved, setSaved] = usePersisted<Saved>('mdu-routine-v1', DEFAULTS, read);
+  const [active, setActive] = useState<string | null>(() => SETS.find((set) => sameRows(saved.rows, set.steps, ['name', 'note', 'seconds']))?.id ?? null);
   const [playing, setPlaying] = useState(false);
   const [shown, setShown] = useState(0);
   const { ref, scroll } = useScrollTo<HTMLDivElement>();
@@ -69,7 +76,7 @@ export const RoutineDisplay: React.FC = () => {
       <ScreenLayout
         options={<>
           <MakerSection step={1} title="Quick start" summary={active ? SETS.find((entry) => entry.id === active)?.label : 'Your own routine'} openAlways openOnDesktop rememberAs="routine-start">
-            <PresetGrid compact presets={SETS} active={active} hint="Pick a ready routine, then change, add or remove any step. Stretches come with pictures; your own steps can have a picture of your own or none." onPick={(id) => { const set = SETS.find((entry) => entry.id === id); if (!set) return; update({ rows: set.steps.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, rows: [] }); setActive(null); }} clearLabel="Clear the steps and start again" />
+            <PresetGrid compact presets={SETS} active={active} hint="Pick a ready routine, then change, add or remove any step. Stretches come with pictures; your own steps can have a picture of your own or none." onPick={(id) => { const set = SETS.find((entry) => entry.id === id); if (!set) return; update({ rows: set.steps.map(makeRow) }); setActive(id); scroll(); }} />
           </MakerSection>
           <div ref={ref} className="scroll-mt-[69px]">
             <MakerSection step={2} title="Steps" summary={`${steps.length} ${steps.length === 1 ? 'step' : 'steps'}`} openOnDesktop rememberAs="routine-steps">
@@ -99,6 +106,7 @@ export const RoutineDisplay: React.FC = () => {
                 <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => update({ sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Soft beep at each change</label>
               </div>
               <ThemePicker name="routine-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
+              <SizePicker value={saved.sizes} onChange={(sizes) => update({ sizes })} />
               <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => update({ logo })} /></div>
             </div>
           </MakerSection>
@@ -110,14 +118,15 @@ export const RoutineDisplay: React.FC = () => {
         </>}
         panel={(
           <ScreenPanel
-            preview={<SlidePreview slide={slides[shownIndex]} theme={saved.theme} empty="Add a step to see the routine." />}
+            preview={<SlidePreview slide={slides[shownIndex]} theme={saved.theme} sizes={saved.sizes} timer={saved.timer} empty="Add a step to see the routine." />}
             page={{ index: shownIndex, count: slides.length, onChange: setShown }}
             summary={steps.length === 0 ? 'Add some steps to start.' : `${steps.length} ${steps.length === 1 ? 'step' : 'steps'}, about ${formatDuration(totalSeconds(slides))} in all.`}
             action={<ShowButton onClick={() => setPlaying(true)} disabled={steps.length === 0} label="Start routine" icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
+            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(SETS[0]!.id); setShown(0); }} disabled={active === SETS[0]!.id} />}
           />
         )}
       />
-      {playing && <TimedPlayer slides={slides} label="Step-by-step routine" showTimer={saved.timer} sound={saved.sound} theme={saved.theme} logo={saved.logo || undefined} onClose={close} />}
+      {playing && <TimedPlayer slides={slides} label="Step-by-step routine" showTimer={saved.timer} sound={saved.sound} theme={saved.theme} sizes={saved.sizes} logo={saved.logo || undefined} onClose={close} />}
     </>
   );
 };

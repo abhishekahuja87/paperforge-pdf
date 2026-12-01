@@ -18,6 +18,20 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-03',
+    path: '/menu-board-display',
+    tool: 'Menu and Price Board Display',
+    title: 'Twelve ready boards, picture cards and a background picture',
+    summary: 'Pick a cafe, restaurant, juice bar, bakery, sweet shop, pizza, tea stall, ice cream, salon, thali, specials or price list board, each with its own colours and layout. Show items as a list, two columns or picture cards, add emoji icons and a faded background picture.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/step-by-step-routine-display',
+    tool: 'All display tools',
+    title: '19 screen colours, adjustable sizes and ready to show at once',
+    summary: 'Every display tool now has light and dark screen colours to choose from and a size choice for the words (and pictures and timer where they appear). Each opens with a ready example, so Show on screen works straight away, and Start again sits under the preview. The routine shows a bigger picture beside smaller words and timer.',
+  },
+  {
     date: '2026-12-02',
     path: '/menu-board-display',
     tool: 'Menu board, notice board, timings, routine, interval timer, exam hall, token, spelling bee, wheel, lucky draw, scoreboard, seating plan and classroom quiz',

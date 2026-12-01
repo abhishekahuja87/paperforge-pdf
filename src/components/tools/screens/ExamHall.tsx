@@ -8,24 +8,28 @@ import { clockText, examStateAt, hms, pad2, time12, type ExamState } from '../..
 import { bool, isRecord, num, oneOf, str } from '../../../lib/screens/read';
 import { usePersisted } from '../../../lib/screens/usePersisted';
 import { ThemePicker } from '../shared/ThemePicker';
+import { ConfirmButton } from '../shared/ConfirmButton';
 import { THEME_STYLES } from '../../../lib/screens/themes';
 import { readTheme, type Theme } from '../../../lib/screens/timed';
 import { LogoField } from './LogoField';
 import { PresetGrid, type Preset } from './PresetGrid';
 import { ScreenShell } from './ScreenShell';
+import { SizePicker } from './SizePicker';
+import { MEDIUM_SIZES, SIZE_FACTOR, readSize, type SizeId } from '../../../lib/screens/sizes';
 import { CHECK, FIELD, LABEL } from './ui';
 
 type StartMode = 'press' | 'clock';
-interface Saved { title: string; subject: string; startMode: StartMode; startTime: string; minutes: number; warn: number; rules: string; sound: boolean; theme: Theme; logo: string }
+interface Saved { title: string; subject: string; startMode: StartMode; startTime: string; minutes: number; warn: number; rules: string; sound: boolean; theme: Theme; logo: string; textSize: SizeId }
 const RULES = 'Write your name and roll number first.\nRead all the questions before you start.\nMobile phones must be switched off and kept away.\nRaise your hand if you need anything.';
-const DEFAULTS: Saved = { title: 'Unit Test', subject: '', startMode: 'press', startTime: '10:00', minutes: 60, warn: 10, rules: RULES, sound: true, theme: 'dark', logo: '' };
+const DEFAULTS: Saved = { title: 'Unit Test', subject: '', startMode: 'press', startTime: '10:00', minutes: 60, warn: 10, rules: RULES, sound: true, theme: 'dark', logo: '', textSize: 'm' };
 const PRESETS: Array<Preset & { values: Partial<Saved> }> = [
   { id: 'board', label: 'Three-hour exam', blurb: '180 minutes with a 15 minute warning.', values: { title: 'Final Examination', minutes: 180, warn: 15 } },
   { id: 'test', label: 'Class test', blurb: '60 minutes with a 10 minute warning.', values: { title: 'Class Test', minutes: 60, warn: 10 } },
   { id: 'unit', label: 'Short test', blurb: '40 minutes with a 5 minute warning.', values: { title: 'Unit Test', minutes: 40, warn: 5 } },
   { id: 'quiz', label: 'Quick quiz', blurb: '20 minutes with a 5 minute warning.', values: { title: 'Quick Quiz', minutes: 20, warn: 5 } },
 ];
-const read = (value: unknown): Saved | null => (isRecord(value) ? { title: str(value.title, DEFAULTS.title), subject: str(value.subject), startMode: oneOf(value.startMode, ['press', 'clock'] as const, 'press'), startTime: str(value.startTime, DEFAULTS.startTime), minutes: num(value.minutes, 60), warn: num(value.warn, 10), rules: str(value.rules, RULES), sound: bool(value.sound, true), theme: readTheme(value.theme, value.light), logo: str(value.logo) } : null);
+const readBase = (value: unknown): Omit<Saved, 'textSize'> | null => (isRecord(value) ? { title: str(value.title, DEFAULTS.title), subject: str(value.subject), startMode: oneOf(value.startMode, ['press', 'clock'] as const, 'press'), startTime: str(value.startTime, DEFAULTS.startTime), minutes: num(value.minutes, 60), warn: num(value.warn, 10), rules: str(value.rules, RULES), sound: bool(value.sound, true), theme: readTheme(value.theme, value.light), logo: str(value.logo) } : null);
+const read = (value: unknown): Saved | null => { const base = readBase(value); return base ? { ...base, textSize: readSize(isRecord(value) ? value.textSize : undefined) } : null; };
 
 const nowTime = (): string => { const now = new Date(); return `${pad2(now.getHours())}:${pad2(now.getMinutes())}`; };
 
@@ -48,7 +52,7 @@ const ExamScreen: React.FC<{ saved: Saved; startAt: Date; minutes: number; warn:
   const rules = saved.rules.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
 
   return (
-    <ScreenShell surface={`${surface} transition-colors duration-500`} label="Exam hall display" onClose={onClose} logo={saved.logo || undefined}>
+    <ScreenShell surface={`${surface} transition-colors duration-500`} label="Exam hall display" onClose={onClose} logo={saved.logo || undefined} scale={SIZE_FACTOR[saved.textSize]}>
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 py-5 sm:px-12">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div className="min-w-0">
@@ -120,7 +124,7 @@ export const ExamHall: React.FC = () => {
       <ScreenLayout
         options={<>
           <MakerSection step={1} title="Quick start" summary={active ? PRESETS.find((entry) => entry.id === active)?.label : `${minutes} minutes`} openAlways openOnDesktop rememberAs="exam-start">
-            <PresetGrid compact presets={PRESETS} active={active} hint="Pick a length, then change anything below." onPick={(id) => { const preset = PRESETS.find((entry) => entry.id === id); if (!preset) return; update(preset.values); setActive(id); }} onClear={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(null); }} clearLabel="Reset to the starting values" />
+            <PresetGrid compact presets={PRESETS} active={active} hint="Pick a length, then change anything below." onPick={(id) => { const preset = PRESETS.find((entry) => entry.id === id); if (!preset) return; update(preset.values); setActive(id); }} />
           </MakerSection>
           <MakerSection step={2} title="Exam and start" summary={`${saved.title.trim() || 'Examination'} · ${saved.startMode === 'clock' ? `starts ${time12(saved.startTime)}` : 'starts when you press'}`} openOnDesktop rememberAs="exam-details">
             <div className="space-y-4">
@@ -153,6 +157,7 @@ export const ExamHall: React.FC = () => {
               </label>
               <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => update({ sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Beep when the exam starts, the warning begins and time is up</label>
               <ThemePicker name="exam-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
+              <SizePicker value={{ ...MEDIUM_SIZES, text: saved.textSize }} onChange={(sizes) => update({ textSize: sizes.text })} show={['text']} />
               <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="School or centre logo in the corner (optional)" /></div>
             </div>
           </MakerSection>
@@ -167,6 +172,7 @@ export const ExamHall: React.FC = () => {
             preview={<ExamPreview saved={saved} minutes={minutes} />}
             summary={`${minutes} minutes${warn ? `, amber for the last ${warn}` : ''}. ${saved.startMode === 'clock' ? `Counts down to ${time12(saved.startTime)} first.` : 'Starts the moment you press.'}`}
             action={<ShowButton onClick={start} disabled={saved.startMode === 'clock' && !clockStart} label="Start the exam screen" icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
+            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(null); }} disabled={saved.title === DEFAULTS.title && saved.minutes === DEFAULTS.minutes && saved.rules === DEFAULTS.rules && saved.subject === DEFAULTS.subject} />}
           />
         )}
       />

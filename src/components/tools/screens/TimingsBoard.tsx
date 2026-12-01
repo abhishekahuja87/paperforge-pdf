@@ -8,16 +8,20 @@ import { bool, isRecord, oneOf, str } from '../../../lib/screens/read';
 import { usePersisted } from '../../../lib/screens/usePersisted';
 import { useScrollTo } from '../../../lib/screens/useScrollTo';
 import { ThemePicker } from '../shared/ThemePicker';
+import { ConfirmButton } from '../shared/ConfirmButton';
+import { themeLabel } from '../../../lib/screens/timed';
 import { THEME_STYLES } from '../../../lib/screens/themes';
 import { readTheme, type Theme } from '../../../lib/screens/timed';
 import { LogoField } from './LogoField';
 import { PresetGrid, type Preset } from './PresetGrid';
-import { makeRow, readRows, RowsEditor, type Column, type FormRow } from './RowsEditor';
+import { makeRow, readRows, RowsEditor, sameRows, type Column, type FormRow } from './RowsEditor';
 import { ScreenShell } from './ScreenShell';
+import { SizePicker } from './SizePicker';
+import { MEDIUM_SIZES, SIZE_FACTOR, readSize, type SizeId } from '../../../lib/screens/sizes';
 import { CHECK, FIELD, LABEL } from './ui';
 
 type Hours = '12' | '24';
-interface Saved { title: string; rows: FormRow[]; hours: Hours; clock: boolean; theme: Theme; logo: string }
+interface Saved { title: string; rows: FormRow[]; hours: Hours; clock: boolean; theme: Theme; logo: string; textSize: SizeId }
 const COLUMNS: Column[] = [
   { key: 'time', label: 'Time', type: 'time', size: 'narrow' },
   { key: 'title', label: 'What happens', placeholder: 'For example Morning aarti', size: 'wide' },
@@ -30,7 +34,10 @@ const BOARDS: Array<Preset & { title: string; rows: Array<{ time: string; title:
   { id: 'hall', label: 'Community hall or society', blurb: 'Activities through the day.', title: 'Today in the hall', rows: [t('07:00', 'Yoga class', 'Ground floor'), t('10:00', 'Senior citizens’ meet'), t('16:00', 'Kids’ activity hour'), t('19:00', 'Society meeting', 'First floor')] },
   { id: 'event', label: 'Event programme', blurb: 'A day’s programme for guests.', title: 'Programme', rows: [t('09:00', 'Registration'), t('10:00', 'Welcome and opening'), t('13:00', 'Lunch'), t('14:00', 'Main session'), t('17:00', 'Closing')] },
 ];
-const read = (value: unknown): Saved | null => (isRecord(value) ? { title: str(value.title, 'Daily timings'), rows: readRows(value.rows, ['time', 'title', 'note']) ?? [], hours: oneOf(value.hours, ['12', '24'] as const, '12'), clock: bool(value.clock, true), theme: readTheme(value.theme, value.light), logo: str(value.logo) } : null);
+const readBase = (value: unknown): Omit<Saved, 'textSize'> | null => (isRecord(value) ? { title: str(value.title, 'Daily timings'), rows: readRows(value.rows, ['time', 'title', 'note']) ?? [], hours: oneOf(value.hours, ['12', '24'] as const, '12'), clock: bool(value.clock, true), theme: readTheme(value.theme, value.light), logo: str(value.logo) } : null);
+/** The first sample board is ready, so Show on screen works at once. */
+const DEFAULTS: Saved = { title: BOARDS[0]!.title, rows: BOARDS[0]!.rows.map(makeRow), hours: '12', clock: true, theme: 'dark', logo: '', textSize: 'm' };
+const read = (value: unknown): Saved | null => { const base = readBase(value); return base ? { ...base, textSize: readSize(isRecord(value) ? value.textSize : undefined) } : null; };
 
 const TimingsScreen: React.FC<{ saved: Saved; onClose: () => void }> = ({ saved, onClose }) => {
   const [now, setNow] = useState(() => new Date());
@@ -42,7 +49,7 @@ const TimingsScreen: React.FC<{ saved: Saved; onClose: () => void }> = ({ saved,
   const shown = (time: string) => (saved.hours === '12' ? time12(time) : time);
 
   return (
-    <ScreenShell surface={style.surface} label="Daily timings board" onClose={onClose} logo={saved.logo || undefined}>
+    <ScreenShell surface={style.surface} label="Daily timings board" onClose={onClose} logo={saved.logo || undefined} scale={SIZE_FACTOR[saved.textSize]}>
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-6 py-5 sm:px-12">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 className="break-words text-[clamp(1.8rem,5vw,4rem)] font-black leading-tight">{saved.title.trim() || 'Timings'}</h2>
@@ -72,8 +79,8 @@ const TimingsScreen: React.FC<{ saved: Saved; onClose: () => void }> = ({ saved,
 };
 
 export const TimingsBoard: React.FC = () => {
-  const [saved, setSaved] = usePersisted<Saved>('mdu-timings-v1', { title: 'Daily timings', rows: [], hours: '12', clock: true, theme: 'dark', logo: '' }, read);
-  const [active, setActive] = useState<string | null>(null);
+  const [saved, setSaved] = usePersisted<Saved>('mdu-timings-v1', DEFAULTS, read);
+  const [active, setActive] = useState<string | null>(() => BOARDS.find((board) => sameRows(saved.rows, board.rows, ['time', 'title', 'note']))?.id ?? null);
   const [playing, setPlaying] = useState(false);
   const { ref, scroll } = useScrollTo<HTMLDivElement>();
   const close = useCallback(() => setPlaying(false), []);
@@ -93,7 +100,7 @@ export const TimingsBoard: React.FC = () => {
         options={<>
           <MakerSection step={1} title="Quick start and heading" summary={saved.title} openAlways openOnDesktop rememberAs="timings-start">
             <div className="space-y-3">
-              <PresetGrid compact presets={BOARDS} active={active} hint="Pick a sample, then change the times and names." onPick={(id) => { const board = BOARDS.find((entry) => entry.id === id); if (!board) return; update({ title: board.title, rows: board.rows.map(makeRow) }); setActive(id); scroll(); }} onClear={() => { setSaved({ ...saved, title: 'Daily timings', rows: [] }); setActive(null); }} clearLabel="Clear the timings and start again" />
+              <PresetGrid compact presets={BOARDS} active={active} hint="Pick a sample, then change the times and names." onPick={(id) => { const board = BOARDS.find((entry) => entry.id === id); if (!board) return; update({ title: board.title, rows: board.rows.map(makeRow) }); setActive(id); scroll(); }} />
               <label className={LABEL}>Board heading<input type="text" value={saved.title} onChange={(event) => update({ title: event.target.value })} className={FIELD} /></label>
             </div>
           </MakerSection>
@@ -102,7 +109,7 @@ export const TimingsBoard: React.FC = () => {
               <RowsEditor bare title="Timings" columns={COLUMNS} rows={saved.rows} onChange={(rows) => { update({ rows }); setActive(null); }} blank={{ time: '', title: '', note: '' }} addLabel="Add a timing" empty="No timings yet. Pick a sample above or add your own." />
             </MakerSection>
           </div>
-          <MakerSection step={3} title="Screen options" summary={`${saved.hours}-hour${saved.clock ? ' · clock' : ''} · ${saved.theme}`} openOnDesktop rememberAs="timings-screen">
+          <MakerSection step={3} title="Screen options" summary={`${saved.hours}-hour${saved.clock ? ' · clock' : ''} · ${themeLabel(saved.theme)}`} openOnDesktop rememberAs="timings-screen">
             <div className="grid items-start gap-4 md:grid-cols-2">
               <div className="space-y-2">
                 <label className={LABEL}>Show times as
@@ -111,6 +118,7 @@ export const TimingsBoard: React.FC = () => {
                 <label className={CHECK}><input type="checkbox" checked={saved.clock} onChange={(event) => update({ clock: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the clock</label>
               </div>
               <ThemePicker name="timings-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
+              <SizePicker value={{ ...MEDIUM_SIZES, text: saved.textSize }} onChange={(sizes) => update({ textSize: sizes.text })} show={['text']} />
               <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Logo in the corner (optional, for example your temple, clinic or society)" /></div>
             </div>
           </MakerSection>
@@ -121,9 +129,10 @@ export const TimingsBoard: React.FC = () => {
         </>}
         panel={(
           <ScreenPanel
-            preview={<SlidePreview slide={previewSlide} theme={saved.theme} empty="Add a timing to see the board." />}
+            preview={<SlidePreview slide={previewSlide} theme={saved.theme} sizes={{ ...MEDIUM_SIZES, text: saved.textSize }} empty="Add a timing to see the board." />}
             summary={count === 0 ? 'Add some timings to start.' : `${count} ${count === 1 ? 'timing' : 'timings'}. On the screen the one on now is highlighted and the next one is marked.`}
             action={<ShowButton onClick={() => setPlaying(true)} disabled={count === 0} icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
+            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(BOARDS[0]!.id); }} disabled={active === BOARDS[0]!.id && saved.title === DEFAULTS.title} />}
           />
         )}
       />

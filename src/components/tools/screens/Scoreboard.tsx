@@ -15,16 +15,20 @@ import { ThemePicker } from '../shared/ThemePicker';
 import { LogoField } from './LogoField';
 import { rowId } from './RowsEditor';
 import { ScreenShell } from './ScreenShell';
+import { SizePicker } from './SizePicker';
+import { MEDIUM_SIZES, SIZE_FACTOR, readSize, type SizeId } from '../../../lib/screens/sizes';
 import { CHECK, FIELD, LABEL, OUTLINE, SMALL_BUTTON } from './ui';
 
-interface Saved { title: string; teams: Team[]; step: number; sort: boolean; sound: boolean; theme: Theme; logo: string }
+interface Saved { title: string; teams: Team[]; step: number; sort: boolean; sound: boolean; theme: Theme; logo: string; textSize: SizeId }
 const team = (name: string): Team => ({ id: rowId(), name, score: 0 });
-const DEFAULTS: Saved = { title: 'Scoreboard', teams: [], step: 1, sort: false, sound: true, theme: 'dark', logo: '' };
-const read = (value: unknown): Saved | null => {
+/** Four house teams are ready, so the board can go on screen at once. */
+const DEFAULTS: Saved = { title: 'Scoreboard', teams: ['Red', 'Blue', 'Green', 'Yellow'].map(team), step: 1, sort: false, sound: true, theme: 'dark', logo: '', textSize: 'm' };
+const readBase = (value: unknown): Omit<Saved, 'textSize'> | null => {
   if (!isRecord(value)) return null;
   const teams = Array.isArray(value.teams) ? value.teams.filter(isRecord).slice(0, 12).map((entry) => ({ id: str(entry.id) || rowId(), name: str(entry.name), score: clampScore(num(entry.score, 0)) })) : [];
   return { title: str(value.title, 'Scoreboard'), teams, step: Math.max(1, Math.min(1000, num(value.step, 1))), sort: bool(value.sort, false), sound: bool(value.sound, true), theme: readTheme(value.theme), logo: str(value.logo) };
 };
+const read = (value: unknown): Saved | null => { const base = readBase(value); return base ? { ...base, textSize: readSize(isRecord(value) ? value.textSize : undefined) } : null; };
 const MAX_TEAMS = 12;
 const ordinal = (rank: number) => (rank === 1 ? '1st' : rank === 2 ? '2nd' : rank === 3 ? '3rd' : `${rank}th`);
 
@@ -90,6 +94,7 @@ export const Scoreboard: React.FC = () => {
                 <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Small beep for each point</label>
               </div>
               <ThemePicker name="scores-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />
+              <SizePicker value={{ ...MEDIUM_SIZES, text: saved.textSize }} onChange={(sizes) => setSaved({ ...saved, textSize: sizes.text })} show={['text']} />
               <div className="md:col-span-2"><LogoField logo={saved.logo} onChange={(logo) => setSaved({ ...saved, logo })} /></div>
             </div>
           </MakerSection>
@@ -127,7 +132,7 @@ export const Scoreboard: React.FC = () => {
         )}
       />
       {full && (
-        <ScreenShell surface={style.surface} label="Scoreboard" onClose={close} bar={bar} onKey={onKey} logo={saved.logo || undefined}>
+        <ScreenShell surface={style.surface} label="Scoreboard" onClose={close} bar={bar} onKey={onKey} logo={saved.logo || undefined} scale={SIZE_FACTOR[saved.textSize]}>
           <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 sm:px-10">
             <h2 className="text-center text-[clamp(1.6rem,4.5vw,3.6rem)] font-black leading-tight">{saved.title.trim() || 'Scoreboard'}</h2>
             <ul className={`m-auto grid w-full max-w-6xl gap-3 ${shown.length > 4 ? 'grid-cols-2 lg:grid-cols-3' : shown.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>

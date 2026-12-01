@@ -11,6 +11,8 @@ export interface Column { key: string; label: string; type?: 'text' | 'number' |
 let counter = 0;
 export const rowId = (): string => { counter += 1; return `r${Date.now().toString(36)}${counter.toString(36)}`; };
 export const makeRow = (values: Record<string, string>): FormRow => ({ id: rowId(), ...values });
+/** True when the rows hold exactly these values (ignoring row ids), so a ready-made list stays marked after a reload. */
+export const sameRows = (rows: FormRow[], wanted: Array<Record<string, string>>, keys: string[]): boolean => rows.length === wanted.length && rows.every((row, index) => keys.every((key) => (row[key] ?? '') === (wanted[index]?.[key] ?? '')));
 
 interface Props {
   title: string;

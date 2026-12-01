@@ -7,14 +7,17 @@ import { usePersisted } from '../../../lib/screens/usePersisted';
 import { MakerSection } from '../../common/MakerSection';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ScreenLayout, ScreenPanel, ShowButton, SlidePreview } from './ScreenLayout';
+import { ConfirmButton } from '../shared/ConfirmButton';
 import { LogoField } from './LogoField';
 import { LookPicker } from './LookPicker';
 import { PlanStrip } from './PlanStrip';
+import { SizePicker } from './SizePicker';
+import { readSizes, type ScreenSizes } from '../../../lib/screens/sizes';
 import { PresetGrid, type Preset } from './PresetGrid';
 import { TimedPlayer } from './TimedPlayer';
 import { CHECK, FIELD, LABEL } from './ui';
 
-interface Settings { prepare: number; work: number; rest: number; rounds: number; sets: number; setRest: number; names: string; sound: boolean; timer: boolean; logo: string; look: LookId }
+interface Settings { prepare: number; work: number; rest: number; rounds: number; sets: number; setRest: number; names: string; sound: boolean; timer: boolean; logo: string; look: LookId; sizes: ScreenSizes }
 
 interface IntervalPreset extends Preset { values: Partial<Settings>; names: string[] }
 /** Each ready timer brings its own round names, so the screen is useful at once. They are only a start: edit or clear them. */
@@ -29,13 +32,13 @@ const PRESETS: IntervalPreset[] = [
 
 /** The timer a first-time visitor sees: HIIT, already filled in, so Start works at once. */
 const HIIT = PRESETS.find((preset) => preset.id === 'hiit')!;
-const DEFAULTS: Settings = { prepare: 10, work: 40, rest: 20, rounds: 10, sets: 1, setRest: 60, names: HIIT.names.join('\n'), sound: true, timer: true, logo: '', look: 'ring' };
+const DEFAULTS: Settings = { prepare: 10, work: 40, rest: 20, rounds: 10, sets: 1, setRest: 60, names: HIIT.names.join('\n'), sound: true, timer: true, logo: '', look: 'ring', sizes: readSizes(undefined) };
 /** The ready timer whose numbers match the settings, so the right button stays marked after a reload. */
 const matching = (settings: Settings): string | null => PRESETS.find((preset) => (Object.entries(preset.values) as Array<[keyof Settings, unknown]>).every(([key, value]) => settings[key] === value))?.id ?? null;
 
 const readSettings = (value: unknown): Settings | null => (isRecord(value) ? {
   prepare: num(value.prepare, DEFAULTS.prepare), work: num(value.work, DEFAULTS.work), rest: num(value.rest, DEFAULTS.rest), rounds: num(value.rounds, DEFAULTS.rounds), sets: num(value.sets, DEFAULTS.sets),
-  setRest: num(value.setRest, DEFAULTS.setRest), names: str(value.names), sound: bool(value.sound, true), timer: bool(value.timer, true), logo: str(value.logo), look: readLook(value.look),
+  setRest: num(value.setRest, DEFAULTS.setRest), names: str(value.names), sound: bool(value.sound, true), timer: bool(value.timer, true), logo: str(value.logo), look: readLook(value.look), sizes: readSizes(value.sizes),
 } : null);
 
 export const IntervalTimer: React.FC = () => {
@@ -69,7 +72,7 @@ export const IntervalTimer: React.FC = () => {
       <ScreenLayout
         options={<>
           <MakerSection step={1} title="Pick a ready timer" summary={PRESETS.find((preset) => preset.id === matching(s))?.label ?? 'Your own timer'} openAlways openOnDesktop rememberAs="interval-start">
-            <PresetGrid compact presets={PRESETS} active={matching(s)} onPick={pick} onClear={() => { setS({ ...DEFAULTS, logo: s.logo }); }} clearLabel="Reset" />
+            <PresetGrid compact presets={PRESETS} active={matching(s)} onPick={pick} />
           </MakerSection>
           <MakerSection step={2} title="Rounds and times" summary={`${config.work} s work · ${config.rest} s rest · ${config.rounds} rounds${config.sets > 1 ? ` × ${config.sets} sets` : ''}`} openOnDesktop rememberAs="interval-rounds">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -98,6 +101,7 @@ export const IntervalTimer: React.FC = () => {
                 <label className={CHECK}><input type="checkbox" checked={s.sound} onChange={(event) => set('sound', event.target.checked)} className="h-4 w-4 accent-orange-700" />Beeps</label>
                 <label className={CHECK}><input type="checkbox" checked={s.timer} onChange={(event) => set('timer', event.target.checked)} className="h-4 w-4 accent-orange-700" />Big countdown</label>
               </div>
+              <SizePicker value={s.sizes} onChange={(sizes) => set('sizes', sizes)} show={['text', 'timer']} />
               <LogoField logo={s.logo} onChange={(value) => set('logo', value)} />
             </div>
           </MakerSection>
@@ -109,15 +113,20 @@ export const IntervalTimer: React.FC = () => {
         </>}
         panel={(
           <ScreenPanel
-            preview={<SlidePreview slide={slides[shownIndex]} theme={theme} />}
+            preview={<SlidePreview slide={slides[shownIndex]} theme={theme} sizes={s.sizes} timer={s.timer} />}
             page={{ index: shownIndex, count: slides.length, onChange: setShown }}
             summary={summary}
             action={<ShowButton onClick={() => setPlaying(true)} label="Start timer" icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
-            extras={<PlanStrip slides={slides} />}
+            extras={(
+              <div className="space-y-2">
+                <PlanStrip slides={slides} />
+                <ConfirmButton label="Start again" onConfirm={() => { setS({ ...DEFAULTS, logo: s.logo }); setShown(0); }} disabled={matching(s) === 'hiit' && s.names === DEFAULTS.names} />
+              </div>
+            )}
           />
         )}
       />
-      {playing && <TimedPlayer slides={slides} label="Interval timer" showTimer={s.timer} sound={s.sound} theme={theme} look={s.look} logo={s.logo || undefined} onClose={close} />}
+      {playing && <TimedPlayer slides={slides} label="Interval timer" showTimer={s.timer} sound={s.sound} theme={theme} look={s.look} sizes={s.sizes} logo={s.logo || undefined} onClose={close} />}
     </>
   );
 };
