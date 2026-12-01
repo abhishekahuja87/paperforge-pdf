@@ -90,6 +90,7 @@ export const SeatingPlan: React.FC = () => {
             <label className={LABEL}>Student names, one per line
               <textarea rows={7} value={saved.names} onChange={(event) => relayout(event.target.value, saved.columns)} placeholder={'Asha\nRahul\nMeera'} className={FIELD} />
             </label>
+            {names.length === 0 && <button type="button" onClick={() => relayout(SAMPLE_NAMES, saved.columns)} className={`${OUTLINE} mt-2`}>Fill with sample names</button>}
           </MakerSection>
           <MakerSection step={2} title="Rows and order" summary={`${saved.columns} seats a row · ${MODES.find(([id]) => id === saved.mode)?.[1] ?? ''}${names.length > 0 ? ` · about ${Math.ceil(names.length / saved.columns)} rows` : ''}`} openOnDesktop rememberAs="seating-rows">
             <div className="grid gap-3 sm:grid-cols-3">
