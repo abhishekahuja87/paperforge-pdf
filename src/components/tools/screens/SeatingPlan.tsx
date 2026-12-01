@@ -5,7 +5,7 @@ import { ToolNotes } from '../../common/ToolNotes';
 import { ScreenLayout, ScreenPanel, ShowButton } from './ScreenLayout';
 import { copyText } from '../../../lib/browserTools';
 import { isRecord, num, oneOf, str } from '../../../lib/screens/read';
-import { seatGrid, seatNames, seatText, swapSeats, type SeatMode } from '../../../lib/screens/seating';
+import { reflowSeats, seatGrid, seatNames, seatText, swapSeats, type SeatMode } from '../../../lib/screens/seating';
 import { THEME_STYLES } from '../../../lib/screens/themes';
 import { readTheme, type Theme } from '../../../lib/screens/timed';
 import { usePersisted } from '../../../lib/screens/usePersisted';
@@ -61,6 +61,14 @@ export const SeatingPlan: React.FC = () => {
   const cell = style.onLight ? cellLight : cellDark;
 
   const make = (mode: SeatMode = saved.mode) => { setSaved({ ...saved, mode, grid: seatGrid(seatNames(names, mode), saved.columns) }); setPicked(null); };
+  // The plan on the page follows what is typed and chosen: the names or seats in a row change, the seats are laid out
+  // again at once and keep any seat already chosen or swapped. "Make a new plan" is only for mixing everyone up again.
+  const relayout = (nextNames: string, columns: number) => {
+    const list = parseList(nextNames);
+    const grid = saved.grid.length > 0 ? reflowSeats(saved.grid, list, columns) : seatGrid(seatNames(list, saved.mode), columns);
+    setSaved({ ...saved, names: nextNames, columns, grid });
+    setPicked(null);
+  };
   const pick = (row: number, column: number) => {
     if (!picked) { setPicked([row, column]); return; }
     if (picked[0] === row && picked[1] === column) { setPicked(null); return; }
@@ -80,17 +88,17 @@ export const SeatingPlan: React.FC = () => {
         options={<>
           <MakerSection step={1} title="Student names" summary={`${names.length} ${names.length === 1 ? 'name' : 'names'}`} openAlways openOnDesktop rememberAs="seating-names">
             <label className={LABEL}>Student names, one per line
-              <textarea rows={7} value={saved.names} onChange={(event) => setSaved({ ...saved, names: event.target.value })} placeholder={'Asha\nRahul\nMeera'} className={FIELD} />
+              <textarea rows={7} value={saved.names} onChange={(event) => relayout(event.target.value, saved.columns)} placeholder={'Asha\nRahul\nMeera'} className={FIELD} />
             </label>
           </MakerSection>
           <MakerSection step={2} title="Rows and order" summary={`${saved.columns} seats a row · ${MODES.find(([id]) => id === saved.mode)?.[1] ?? ''}${names.length > 0 ? ` · about ${Math.ceil(names.length / saved.columns)} rows` : ''}`} openOnDesktop rememberAs="seating-rows">
             <div className="grid gap-3 sm:grid-cols-3">
               <label className={LABEL}>Heading<input type="text" value={saved.title} onChange={(event) => setSaved({ ...saved, title: event.target.value })} className={FIELD} /></label>
               <label className={LABEL}>Seats in each row
-                <select value={saved.columns} onChange={(event) => setSaved({ ...saved, columns: Number(event.target.value) })} className={FIELD}>{Array.from({ length: 12 }, (_, index) => index + 1).map((count) => <option key={count} value={count}>{count}</option>)}</select>
+                <select value={saved.columns} onChange={(event) => relayout(saved.names, Number(event.target.value))} className={FIELD}>{Array.from({ length: 12 }, (_, index) => index + 1).map((count) => <option key={count} value={count}>{count}</option>)}</select>
               </label>
               <label className={LABEL}>Order
-                <select value={saved.mode} onChange={(event) => setSaved({ ...saved, mode: event.target.value as SeatMode })} className={FIELD}>{MODES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
+                <select value={saved.mode} onChange={(event) => make(event.target.value as SeatMode)} className={FIELD}>{MODES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
               </label>
             </div>
           </MakerSection>
