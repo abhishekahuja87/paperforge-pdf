@@ -16,6 +16,8 @@ export interface PackTool {
   shareable: boolean;
   /** Give the screen the wide page (two columns on a computer). For interactive tools that should fit on one screen. */
   wide: boolean;
+  /** The guide and questions under the tool are as wide as the tool (see ToolLayout wideGuide). */
+  wideGuide?: boolean;
 }
 
 interface PackToolSpec {
@@ -28,7 +30,15 @@ interface PackToolSpec {
   keywords: string[];
   shareable?: boolean;
   wide?: boolean;
+  wideGuide?: boolean;
 }
+
+/**
+ * Kinds drawn by the shared printable makers (paper, planner and meal planner, care sheets, record sheets and their
+ * families). They get the wide page and the wide guide, the same look as the calendar maker. The prefixes match
+ * exactly the kinds in those makers' registries.
+ */
+const MAKER_KIND = /^(paper|planner|meal|care|rec|sh|mk)[A-Z]/;
 
 /** Builds a PackTool whose title and description come from the pack's text file, so the wording lives in one place. */
 export function definePackTool(spec: PackToolSpec, catalog: Record<string, string[]>): PackTool {
@@ -37,7 +47,8 @@ export function definePackTool(spec: PackToolSpec, catalog: Record<string, strin
     kind: spec.kind,
     guideKey: spec.guideKey,
     shareable: spec.shareable ?? false,
-    wide: spec.wide ?? false,
+    wide: spec.wide ?? MAKER_KIND.test(spec.kind),
+    wideGuide: spec.wideGuide ?? MAKER_KIND.test(spec.kind),
     tool: { id: spec.id, title, description, category: spec.category, path: `/${spec.id}`, icon: spec.icon, isAvailable: true, tier: spec.tier, keywords: spec.keywords },
   };
 }

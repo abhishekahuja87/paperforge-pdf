@@ -5,8 +5,10 @@ import { Trash2 } from 'lucide-react';
  * Clears what a tool kept in this browser and goes back to the defaults. Two taps, so typed text is not lost by accident:
  * the first tap asks, the second clears; it goes back to normal after a few seconds. Orange outline, not a filled button,
  * so it is easy to find but never looks like the main action.
+ * `compact` is the version under a maker preview: always labelled "Start again" (whether or not the maker saves
+ * anything), grey-outlined like Print and Share, and orange while it waits for the second tap.
  */
-export const ClearSavedButton: React.FC<{ onClear: () => void; label?: string; compact?: boolean }> = ({ onClear, label = 'Clear saved', compact = false }) => {
+export const ClearSavedButton: React.FC<{ onClear: () => void; label?: string; compact?: boolean }> = ({ onClear, label, compact = false }) => {
   const [sure, setSure] = useState(false);
   useEffect(() => {
     if (!sure) return undefined;
@@ -22,7 +24,7 @@ export const ClearSavedButton: React.FC<{ onClear: () => void; label?: string; c
         : `inline-flex min-h-11 items-center gap-2 rounded-xl border-2 px-3 py-2 text-xs font-bold ${sure ? 'border-orange-600 bg-orange-50 text-orange-900' : 'border-orange-400 bg-white text-orange-800 hover:bg-orange-50'}`}
     >
       <Trash2 className="h-4 w-4" aria-hidden="true" />
-      {sure ? 'Tap again to clear' : label}
+      {sure ? (compact ? 'Tap again' : 'Tap again to clear') : label ?? (compact ? 'Start again' : 'Clear saved')}
     </button>
   );
 };

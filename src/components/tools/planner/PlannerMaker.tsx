@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { useSavedSettings } from '../../../lib/persist/useSavedSettings';
 import { Link, useLocation } from 'react-router-dom';
-import { Note, SelectField } from '../../common/CalcKit';
+import { SelectField } from '../../common/CalcKit';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ChoiceButtons, DateField, fieldClass } from '../../common/FieldKit';
 import { buildPdfFromSheets } from '../../../lib/paper/pdf';
@@ -12,7 +12,7 @@ import { monthName } from '../../../lib/planner/dates';
 import { DESIGNS, KINDS, LANDSCAPE_ONLY, LOCALES, MAX_COUNT, defaultPlanner, designOf, type PlannerKind, type PlannerSettings } from '../../../lib/planner/types';
 import { Slider, Toggle } from '../../common/PanelKit';
 import { MakerSection } from '../../common/MakerSection';
-import { MakerActions, MakerPreview, PREVIEW_HEIGHT, actionButton } from '../../common/MakerPreview';
+import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
 import { resolveTheme } from '../../../lib/paper/style';
 import { FONTS, THEMES } from '../../../lib/records/theme';
 import { StylePicker, choiceButton } from '../paper/StylePicker';
@@ -108,8 +108,9 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
       <style>{`@media print { html, body { margin: 0 !important; height: ${current.height}mm !important; max-height: ${current.height}mm !important; overflow: hidden !important; } body * { visibility: hidden !important; } #planner-print, #planner-print * { visibility: visible !important; } #planner-print { position: fixed; left: 0; top: 0; width: ${current.width}mm !important; height: ${current.height}mm !important; box-shadow: none !important; border: 0 !important; } #planner-print svg { width: ${current.width}mm !important; height: ${current.height}mm !important; max-height: none !important; } @page { size: ${current.width}mm ${current.height}mm; margin: 0; } }`}</style>
       {/* minmax(0,1fr) on phones: an unsized column grows to its widest content, which pushed the page wider than the screen with large text. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
-        <div className="order-2 min-w-0 space-y-2.5 lg:order-1 lg:grid lg:grid-cols-2 lg:content-start lg:gap-2.5 lg:space-y-0">
-          <MakerSection step={1} title="What to make" summary={designLabel ? `${kindLabel} · ${designLabel}` : kindLabel} openAlways openOnDesktop rememberAs="planner-what" className="lg:col-span-2">
+        {/* Sections one below the other, each as wide as the options column; the choices inside sit side by side. */}
+        <div className="order-2 min-w-0 space-y-2.5 lg:order-1">
+          <MakerSection step={1} title="What to make" summary={designLabel ? `${kindLabel} · ${designLabel}` : kindLabel} openAlways openOnDesktop rememberAs="planner-what">
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
               {KINDS.map((item) => {
                 const target = KIND_PAGES[item.id];
@@ -154,30 +155,30 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
           </MakerSection>
 
           <MakerSection step={2} title="Dates" summary={dateSummary} openOnDesktop rememberAs="planner-dates">
-            <div className="space-y-3">
+            {/* One row on a computer: five fields for a calendar, four for week and day, three for the year page. */}
+            <div className={`grid grid-cols-1 items-start gap-x-4 gap-y-3 min-[380px]:grid-cols-2 ${settings.kind === 'month' ? 'lg:grid-cols-5' : settings.kind === 'year' ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
               {(settings.kind === 'month' || settings.kind === 'year') && (
-                <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
-                  <label className="block text-xs font-semibold text-slate-700">Year
-                    <input type="number" inputMode="numeric" min={1900} max={2200} value={settings.year} onChange={(event) => update({ year: clampInt(Number(event.target.value), 1900, 2200) })} className={fieldClass} />
-                  </label>
-                  {settings.kind === 'month' && (
-                    <SelectField label="Starting month" value={String(settings.month)} onChange={(value) => update({ month: Number(value) })} options={Array.from({ length: 12 }, (_, m) => ({ value: String(m + 1), label: monthName(2026, m + 1, settings.locale) }))} />
-                  )}
-                </div>
+                <label className="block text-xs font-semibold text-slate-700">Year
+                  <input type="number" inputMode="numeric" min={1900} max={2200} value={settings.year} onChange={(event) => update({ year: clampInt(Number(event.target.value), 1900, 2200) })} className={fieldClass} />
+                </label>
+              )}
+              {settings.kind === 'month' && (
+                <SelectField label="Starting month" value={String(settings.month)} onChange={(value) => update({ month: Number(value) })} options={Array.from({ length: 12 }, (_, m) => ({ value: String(m + 1), label: monthName(2026, m + 1, settings.locale) }))} />
               )}
               {(settings.kind === 'week' || settings.kind === 'day') && <DateField label={settings.kind === 'week' ? 'Any date in the first week' : 'First day'} value={settings.startDate} onChange={(startDate) => update({ startDate })} />}
-              {settings.kind !== 'year' && <Slider label={`How many ${countLabel}`} value={Math.min(settings.count, maxCount)} min={1} max={maxCount} step={1} unit="" onChange={(count) => update({ count })} />}
-              {settings.kind === 'month' && <p className="text-[11px] text-slate-500">Choose 12 to make a whole year of monthly pages in one PDF.</p>}
-              <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
-                <SelectField label="Week starts on" value={String(settings.weekStart)} onChange={(value) => update({ weekStart: Number(value) as 0 | 1 | 6 })} options={[{ value: '1', label: 'Monday' }, { value: '0', label: 'Sunday' }, { value: '6', label: 'Saturday' }]} />
-                <SelectField label="Language" value={settings.locale} onChange={(locale) => update({ locale })} options={LOCALES.map((item) => ({ value: item.id, label: item.label }))} />
-              </div>
+              {settings.kind !== 'year' && (
+                <div>
+                  <Slider label={`How many ${countLabel}`} value={Math.min(settings.count, maxCount)} min={1} max={maxCount} step={1} unit="" onChange={(count) => update({ count })} />
+                  {settings.kind === 'month' && <p className="mt-1 text-[11px] text-slate-500">Choose 12 for a whole year in one PDF.</p>}
+                </div>
+              )}
+              <SelectField label="Week starts on" value={String(settings.weekStart)} onChange={(value) => update({ weekStart: Number(value) as 0 | 1 | 6 })} options={[{ value: '1', label: 'Monday' }, { value: '0', label: 'Sunday' }, { value: '6', label: 'Saturday' }]} />
+              <SelectField label="Language" value={settings.locale} onChange={(locale) => update({ locale })} options={LOCALES.map((item) => ({ value: item.id, label: item.label }))} />
             </div>
           </MakerSection>
 
           <MakerSection step={3} title="Colour, font and lines" summary={styleSummary} openOnDesktop rememberAs="planner-style">
-            <div className="space-y-3">
-              <StylePicker value={{ tone: settings.tone, theme: settings.theme, font: settings.font }} onChange={(patch) => update(patch)} />
+            <StylePicker value={{ tone: settings.tone, theme: settings.theme, font: settings.font }} onChange={(patch) => update(patch)} beside={(
               <div>
                 <p className="mb-1.5 text-xs font-semibold text-slate-700">Lines</p>
                 <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Line thickness">
@@ -187,10 +188,10 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                 </div>
                 <p className="mt-1 text-[11px] text-slate-500">Thin suits small handwriting; Thick shows up better on a light printer.</p>
               </div>
-            </div>
+            )} />
           </MakerSection>
 
-          <MakerSection step={4} title="Page and layout" summary={layoutSummary} openOnDesktop rememberAs="planner-layout" className="lg:col-span-2">
+          <MakerSection step={4} title="Page and layout" summary={layoutSummary} openOnDesktop rememberAs="planner-layout">
             <div className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-5 lg:gap-y-3 lg:space-y-0">
               <label className="block text-xs font-semibold text-slate-700">Your title on every page (optional)
                 <input type="text" maxLength={40} value={settings.title} placeholder="For example Asha's study plan" onChange={(event) => update({ title: event.target.value })} className={fieldClass} />
@@ -212,11 +213,18 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
               )}
             </div>
           </MakerSection>
+
+          <ToolNotes folded items={[
+            'Your choices are kept in this browser only, so a refresh keeps them. Start again removes them and goes back to the defaults.',
+            'Print uses the page shown, at 100% scale. For several pages, download the PDF and print it at Actual size.',
+            'Public holidays and school terms differ by country and year, so they are not printed; write them in by hand.',
+            'Month and day names appear in the language you choose, for languages that use the Latin alphabet.',
+          ]} />
         </div>
 
         <div className="order-1 min-w-0 lg:order-2">
           <MakerPreview
-            size={`${Math.round(current.width * 10) / 10} × ${Math.round(current.height * 10) / 10} mm`}
+            size={`${short(PAGE_SIZES[settings.page].label)} ${current.width > current.height ? 'landscape' : 'portrait'}`}
             page={{ index: Math.min(index, pages.length - 1), count: pages.length, onChange: setIndex }}
             actions={(
               <MakerActions
@@ -224,11 +232,11 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                 busy={busy}
                 pages={pages.length}
                 onPrint={() => printAs('planner', { base: settings.title, details: printDetails })}
-                share={<ShareFileButton className={actionButton} getFile={async () => { const { blob, name } = await makePdf(); return toFile(blob, name); }} />}
+                share={<ShareFileButton iconOnly className={iconButton} getFile={async () => { const { blob, name } = await makePdf(); return toFile(blob, name); }} />}
               />
             )}
             fullView={<SheetPreview sheet={current} id="planner-full" pageLabel={null} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={() => { clearSaved(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact label="Start again" onClear={() => { clearSaved(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="planner-print" className="mx-auto w-full max-w-3xl">
               <SheetPreview sheet={current} id="planner-svg" pageLabel={null} desktopHeight={PREVIEW_HEIGHT} />
@@ -236,12 +244,6 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
           </MakerPreview>
         </div>
       </div>
-      <ToolNotes items={[
-        'Your choices are kept in this browser only, so a refresh keeps them. Clear saved removes them.',
-        'Print uses the page shown, at 100% scale. For several pages, download the PDF and print it at Actual size.',
-        'Month and day names appear in the language you choose, for languages that use the Latin alphabet.',
-      ]} />
-      <div className="print:hidden"><Note>Public holidays and school terms differ by country and year, so they are not printed; write them in by hand.</Note></div>
     </section>
   );
 };

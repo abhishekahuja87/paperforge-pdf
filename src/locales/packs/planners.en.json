@@ -25,7 +25,7 @@
       ],
       [
         "Type the dishes, or leave it blank",
-        "Open Adjust everything and type the dishes for each day if you want them printed. Leave them empty to print boxes you write in by hand."
+        "Open step 5, Type the dishes, and type the dishes for each day if you want them printed. Leave them empty to print boxes you write in by hand."
       ],
       [
         "Set the dates and paper",
@@ -79,7 +79,7 @@
       ],
       [
         "Pick the day and how many days",
-        "Open Adjust everything, choose the first day and how many daily pages to make, up to 62 in one PDF."
+        "Under step 2, Dates, choose the first day and how many daily pages to make, up to 62 in one PDF."
       ],
       [
         "Type the dishes, or write them in",
@@ -97,7 +97,7 @@
       ],
       [
         "Pick the month and year",
-        "Open Adjust everything, choose the starting month and year, and how many months to make, up to 12 in one PDF."
+        "Under step 2, Dates, choose the starting month and year, and how many months to make, up to 12 in one PDF."
       ],
       [
         "Set the paper",
@@ -119,7 +119,7 @@
       ],
       [
         "Add the event, date and guests",
-        "Open Adjust everything, then type the name of the party, the date and how many guests are coming. Turn on the who-is-bringing-it column for a potluck, and notes lines for a shopping reminder."
+        "Under step 2, Party details, type the date and how many guests are coming, and the party name under Page and extras. Turn on the who-is-bringing-it column for a potluck, and notes lines for a shopping reminder."
       ],
       [
         "Type the dishes or write them in",
@@ -200,7 +200,7 @@
         ],
         [
           "Can I type the dishes before printing?",
-          "Yes. Open Adjust everything, then Type the dishes, and fill in what you cook each day. The same menu repeats on every week you make, which suits a family that eats on a regular rotation. Leave the boxes empty for a blank planner."
+          "Yes. Open step 5, Type the dishes, and fill in what you cook each day. The same menu repeats on every week you make, which suits a family that eats on a regular rotation. Leave the boxes empty for a blank planner."
         ],
         [
           "Can I add a grocery or shopping list?",
@@ -220,7 +220,7 @@
         ],
         [
           "What paper size should I print on?",
-          "A4 or Letter in landscape is the best for the weekly menu, because there are seven rows and several meal columns. The daily menu suits portrait. You can also choose A5 or other sizes under Adjust everything."
+          "A4 or Letter in landscape is the best for the weekly menu, because there are seven rows and several meal columns. The daily menu suits portrait. You can also choose A5 or other sizes under Page and extras."
         ],
         [
           "Does it suggest recipes or what to cook?",
@@ -338,7 +338,7 @@
         ],
         [
           "How many days can I print at once?",
-          "Up to 62 days, which is two months, in one PDF. Choose the first day and the number of days under Adjust everything."
+          "Up to 62 days, which is two months, in one PDF. Choose the first day and the number of days under step 2, Dates."
         ],
         [
           "Is my information uploaded or stored?",
