@@ -18,6 +18,13 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-01',
+    path: '/classroom-seating-plan-display',
+    tool: 'Classroom seating plan',
+    title: 'The plan now follows what you type and choose',
+    summary: 'Changing seats in a row, adding or fixing a name, or changing the order updates the plan at once. Seats you already swapped stay where they are. Make a new plan is only for mixing everyone up again.',
+  },
+  {
     date: '2026-12-03',
     path: '/menu-board-display',
     tool: 'Menu and Price Board Display',

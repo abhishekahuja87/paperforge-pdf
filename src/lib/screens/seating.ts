@@ -21,6 +21,34 @@ export function seatGrid(names: readonly string[], columns: number): string[][] 
   return rows;
 }
 
+/**
+ * Lays the same plan out again after the names or the seats in a row change, keeping every seat the person already
+ * chose or swapped. A name still in the list keeps its seat. A name that is gone frees its seat, and a new or retyped
+ * name takes the first freed seat (so fixing a spelling does not move the student), then any extra names go at the end.
+ */
+export function reflowSeats(grid: readonly string[][], names: readonly string[], columns: number): string[][] {
+  const left = new Map<string, number>();
+  for (const name of names) left.set(name, (left.get(name) ?? 0) + 1);
+  const kept: Array<string | null> = grid.flat().map((seat) => {
+    const count = seat ? left.get(seat) ?? 0 : 0;
+    if (count > 0) { left.set(seat, count - 1); return seat; }
+    return null;
+  });
+  const unplaced: string[] = [];
+  for (const name of names) {
+    const count = left.get(name) ?? 0;
+    if (count > 0) { unplaced.push(name); left.set(name, count - 1); }
+  }
+  const out: string[] = [];
+  let next = 0;
+  for (const seat of kept) {
+    if (seat !== null) out.push(seat);
+    else if (next < unplaced.length) out.push(unplaced[next++]!);
+  }
+  while (next < unplaced.length) out.push(unplaced[next++]!);
+  return seatGrid(out, columns);
+}
+
 /** Swaps two seats and returns a new grid. */
 export function swapSeats(grid: readonly string[][], a: [number, number], b: [number, number]): string[][] {
   const copy = grid.map((row) => [...row]);
