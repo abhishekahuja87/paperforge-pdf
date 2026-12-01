@@ -1551,3 +1551,4 @@ Checked at 1366 x 768, 768 x 1024 and 375 x 812: the preview label stays below t
 - Colour and font buttons (2026-12-01): planner section 3 is round colour buttons, six font buttons (each in its own style) and Thin / Normal / Thick; no button text is cut at 1366 px or at 328 px with 130% text; choosing Handwriting marks it and changes the preview. The same picker is used by the paper maker, meal planner, care sheets and record sheets.
 - [ ] Paper maker, meal planner, care sheets and record sheets: the Font buttons work and nothing overlaps.
 - [ ] Paper maker, Meal planner, Care sheets and Record sheets: Font is now a drop-down and the colour swatches are a little smaller; picking each still changes the preview and the PDF.
+- [ ] Planner "Good to know": plain grey list, one point under another in a single column on phone and desktop, no box and no orange icon.
