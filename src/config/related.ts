@@ -1,4 +1,4 @@
-import { COLLECTIONS } from './homeSections';
+import { COLLECTIONS, VARIANT_PAGES } from './homeSections';
 
 /** Hand-picked "what people do next" pairs for the busiest tools. Any tool not listed here gets its neighbours from the same home collection. */
 const PICKS: Record<string, string[]> = {
@@ -28,20 +28,44 @@ const PICKS: Record<string, string[]> = {
   'protect-pdf': ['unlock-pdf', 'sanitize-pdf', 'redact-pdf', 'compress-pdf'],
 };
 
+/**
+ * Variant pages are not in any home collection, so they had no related tools. Each one points to its main tool:
+ * related tools then show the main tool, its other variants, and the main tool's neighbours.
+ */
+const VARIANT_OF: Record<string, string> = {
+  'dot-grid-paper-generator': 'printable-paper-maker', 'graph-paper-generator': 'printable-paper-maker', 'cornell-notes-template': 'printable-paper-maker',
+  'hexagon-graph-paper-generator': 'printable-paper-maker', 'calligraphy-practice-sheet-generator': 'printable-paper-maker', 'cross-stitch-pattern-grid-generator': 'printable-paper-maker',
+  'printable-calendar-maker': 'printable-planner-maker', 'daily-planner-printable': 'printable-planner-maker',
+  'daily-menu-planner-printable': 'printable-meal-planner', 'monthly-menu-planner-printable': 'printable-meal-planner', 'party-menu-planner-printable': 'printable-meal-planner',
+  'health-log-sheet-printable': 'medicine-schedule-chart-printable', 'emergency-info-card-printable': 'medicine-schedule-chart-printable',
+  'doctor-visit-sheet-printable': 'medicine-schedule-chart-printable', 'caregiver-daily-log-printable': 'medicine-schedule-chart-printable',
+};
+
 /** Up to `limit` other tool ids worth opening after this one. Only ids in `exists` are returned. */
 export function relatedToolIds(id: string, exists: (id: string) => boolean, limit = 4): string[] {
   const out: string[] = [];
   const add = (other: string) => { if (other !== id && exists(other) && !out.includes(other)) out.push(other); };
   for (const other of PICKS[id] ?? []) add(other);
+  const parent = VARIANT_OF[id];
+  if (parent) {
+    add(parent);
+    for (const [variant, main] of Object.entries(VARIANT_OF)) if (main === parent) add(variant);
+  }
   if (out.length < limit) {
-    const home = COLLECTIONS.find((collection) => collection.tools.includes(id));
+    const anchor = parent ?? id;
+    const home = COLLECTIONS.find((collection) => collection.tools.includes(anchor));
     if (home) {
-      const at = home.tools.indexOf(id);
+      const at = home.tools.indexOf(anchor);
       for (let step = 1; step < home.tools.length && out.length < limit; step += 1) {
         const next = home.tools[(at + step) % home.tools.length];
         if (next) add(next);
       }
     }
+  }
+  // Any other variant page: its neighbours in the variant list, which keeps each family together.
+  if (out.length < limit && (VARIANT_PAGES as readonly string[]).includes(id)) {
+    const at = VARIANT_PAGES.indexOf(id as (typeof VARIANT_PAGES)[number]);
+    for (const step of [1, -1, 2, -2, 3, -3]) { const next = VARIANT_PAGES[at + step]; if (next) add(next); }
   }
   return out.slice(0, limit);
 }

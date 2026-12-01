@@ -19,6 +19,27 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-01',
+    path: '/printable-flashcard-maker',
+    tool: 'Flashcard maker and all printable makers',
+    title: 'Print button and a roomier Download button',
+    summary: 'The flashcard maker can now print the page shown. On every maker, Print and Share are small icons beside Download, so the Download button always shows its page count.',
+  },
+  {
+    date: '2026-12-01',
+    path: '/price-tag-maker',
+    tool: 'Price tags, visiting card, invitation card, tambola tickets, bulk QR and product catalogue',
+    title: 'Live preview beside the options',
+    summary: 'These makers now use the same layout as the other printables: numbered options on the left, a preview on the right that stays in view, Full screen, the main download button under the preview and a Start again button.',
+  },
+  {
+    date: '2026-12-01',
+    path: '/printable-paper-maker',
+    tool: 'Paper maker, meal planner, health sheets, record sheets, flashcards and bulk certificates',
+    title: 'Same clean layout as the calendar maker',
+    summary: 'Every printable maker now has numbered option sections on the left with the choices side by side, a live preview on the right that stays in view, Full screen, Download, Print and Share in one row, and a Start again button.',
+  },
+  {
+    date: '2026-12-01',
     path: '/printable-planner-maker',
     tool: 'Planner and Calendar Maker',
     title: 'Tidier on small phones',

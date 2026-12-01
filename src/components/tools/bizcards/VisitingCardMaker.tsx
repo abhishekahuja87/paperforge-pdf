@@ -1,8 +1,12 @@
 import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { ColorField } from '../../common/ColorPicker';
 import { Download, FileText, LayoutGrid } from 'lucide-react';
-import { Note } from '../../common/CalcKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { optionsColumn } from '../../common/MakerColumns';
+import { MakerPreview, actionButton, iconButton } from '../../common/MakerPreview';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { fieldClass } from '../../common/FieldKit';
 import { CARD_H, CARD_W, drawCard, type CardData } from '../../../lib/cards/cardRender';
 import { CARD_TEMPLATES, DEFAULT_CARD_TEMPLATE, getCardTemplate, isCardTemplateId } from '../../../lib/cards/cardTemplates';
@@ -46,6 +50,20 @@ function readSaved(): Saved {
   } catch { return base; }
 }
 
+/** The card drawn on a canvas: in the live preview and again, larger, in the full-screen view. */
+const CardCanvas: React.FC<{ spec: ReturnType<typeof getCardTemplate>; data: CardData; accent: string; qr: ReturnType<typeof encodeQr> | null; fit?: string }> = ({ spec, data, accent, qr, fit }) => {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    canvas.width = CARD_W;
+    canvas.height = CARD_H;
+    drawCard(ctx, spec, data, accent, qr);
+  }, [spec, data, accent, qr]);
+  return <canvas ref={ref} role="img" aria-label="Visiting card preview" className="mx-auto block h-auto rounded shadow-lg" style={{ width: fit ? `min(100%, calc(${fit} * ${(CARD_W / CARD_H).toFixed(4)}))` : '100%', aspectRatio: `${CARD_W} / ${CARD_H}` }} />;
+};
+
 const FIELDS: { key: keyof CardData; label: string; max: number; mode?: 'tel' | 'email' | 'url' }[] = [
   { key: 'name', label: 'Name', max: 40 },
   { key: 'title', label: 'Job title', max: 50 },
@@ -64,7 +82,6 @@ export const VisitingCardMaker: React.FC = () => {
   const [qrKind, setQrKind] = useState<'contact' | 'website'>(initial.qrKind);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const spec = getCardTemplate(template);
   const deferredData = useDeferredValue(data);
@@ -86,14 +103,6 @@ export const VisitingCardMaker: React.FC = () => {
   }, [useQr, qrKind, data]);
   const deferredQr = useDeferredValue(qr);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
-    canvas.width = CARD_W;
-    canvas.height = CARD_H;
-    drawCard(ctx, spec, deferredData, deferredAccent, deferredQr);
-  }, [spec, deferredData, deferredAccent, deferredQr]);
 
   const setField = (key: keyof CardData) => (event: React.ChangeEvent<HTMLInputElement>) => setData((current) => ({ ...current, [key]: event.target.value }));
 
@@ -136,78 +145,93 @@ export const VisitingCardMaker: React.FC = () => {
     }
   };
 
-  const button = 'inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60';
+  const startAgain = () => {
+    try { localStorage.removeItem(STORAGE_KEY); } catch { /* storage unavailable */ }
+    setData(SAMPLE); setTemplate(DEFAULT_CARD_TEMPLATE); setAccent(getCardTemplate(DEFAULT_CARD_TEMPLATE).accent); setUseQr(false); setQrKind('contact'); setMessage('');
+  };
+  const designName = CARD_TEMPLATES.find((item) => item.id === template)?.name ?? '';
 
   return (
-    <div className="space-y-4">
-      <Note>Everything is filled in with an example. Type your own details, pick a design and download. Your details stay on your device.</Note>
+    <section className="mx-auto min-w-0">
+      {/* Same layout as the printable makers: numbered sections on the left, the card preview sticky on the right. */}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+        <div className={optionsColumn}>
+          <MakerSection step={1} title="Your details" summary={[data.name, data.company].filter((value) => value.trim()).join(' · ') || 'Not filled in'} openAlways openOnDesktop rememberAs="vcard-details">
+            <div className="grid gap-x-6 gap-y-3 md:grid-cols-2 xl:grid-cols-3">
+              {FIELDS.map((field) => (
+                <label key={field.key} className="block text-xs font-semibold text-slate-700">
+                  {field.label}
+                  <input className={fieldClass} value={data[field.key]} maxLength={field.max} inputMode={field.mode} onChange={setField(field.key)} />
+                </label>
+              ))}
+              <label className="block text-xs font-semibold text-slate-700 md:col-span-2">
+                Address
+                <input className={fieldClass} value={data.address} maxLength={90} onChange={setField('address')} />
+              </label>
+              <div className="space-y-2">
+                <Toggle label="Add a QR code" hint="Scanning it saves your contact or opens your website." checked={useQr} onChange={setUseQr} />
+                {useQr && (
+                  <label className="block text-xs font-semibold text-slate-700">
+                    The QR code
+                    <select className={fieldClass} value={qrKind} onChange={(event) => setQrKind(event.target.value === 'website' ? 'website' : 'contact')}>
+                      <option value="contact">Saves my contact details</option>
+                      <option value="website">Opens my website</option>
+                    </select>
+                  </label>
+                )}
+              </div>
+            </div>
+          </MakerSection>
 
-      <div className={card}>
-        <h3 className={heading}>1. Your details</h3>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          {FIELDS.map((field) => (
-            <label key={field.key} className="block text-xs font-semibold text-slate-700">
-              {field.label}
-              <input className={fieldClass} value={data[field.key]} maxLength={field.max} inputMode={field.mode} onChange={setField(field.key)} />
-            </label>
-          ))}
-          <label className="block text-xs font-semibold text-slate-700 sm:col-span-2">
-            Address
-            <input className={fieldClass} value={data.address} maxLength={90} onChange={setField('address')} />
-          </label>
+          <MakerSection step={2} title="Design" summary={designName} openOnDesktop rememberAs="vcard-design">
+            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
+              {CARD_TEMPLATES.map((item) => (
+                <li key={item.id}>
+                  <button type="button" onClick={() => pick(item.id)} aria-pressed={item.id === template}
+                    className={`w-full rounded-lg border p-1.5 text-left transition ${item.id === template ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                    <CardThumb spec={item} data={deferredData} accent={item.id === template ? deferredAccent : item.accent} />
+                    <span className="mt-1 block text-xs font-bold text-slate-900">{item.name}</span>
+                    <span className="block text-[11px] leading-tight text-slate-500">{item.blurb}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {spec.colour && (
+              <label className="mt-3 flex items-center gap-3 text-xs font-semibold text-slate-700">
+                Colour
+                <ColorField value={accent} onChange={setAccent} label="Card colour" className="h-10 w-14" />
+                <button type="button" onClick={() => setAccent(spec.accent)} className="text-xs font-semibold text-orange-700 underline">Reset colour</button>
+              </label>
+            )}
+          </MakerSection>
+
+          <ToolNotes folded items={[
+            'Everything starts filled in with an example; type your own details over it. Your details stay in this browser only, and Start again puts the example back.',
+            'Size 3.5 × 2 inches (89 × 51 mm), 300 dpi. The A4 sheet has 10 cards with cutting marks; print it at 100% (actual size).',
+          ]} />
         </div>
-        <div className="mt-3 space-y-2">
-          <Toggle label="Add a QR code" hint="Scanning it saves your contact or opens your website." checked={useQr} onChange={setUseQr} />
-          {useQr && (
-            <label className="block text-xs font-semibold text-slate-700">
-              The QR code
-              <select className={fieldClass} value={qrKind} onChange={(event) => setQrKind(event.target.value === 'website' ? 'website' : 'contact')}>
-                <option value="contact">Saves my contact details</option>
-                <option value="website">Opens my website</option>
-              </select>
-            </label>
-          )}
+
+        <div className="order-1 min-w-0 lg:order-2">
+          <MakerPreview
+            size="89 × 51 mm card"
+            actions={(
+              <div className="space-y-2">
+                <button type="button" disabled={busy} onClick={() => void downloadPdf('sheet')} className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-orange-700 px-3 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="min-w-0 text-center leading-tight">{busy ? 'Building...' : 'A4 sheet of 10 (PDF)'}</span></button>
+                <div className="grid grid-cols-2 gap-2 min-[380px]:flex min-[380px]:flex-nowrap">
+                  <button type="button" onClick={() => void downloadPng()} className={actionButton}><Download className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="truncate">PNG</span></button>
+                  <button type="button" disabled={busy} onClick={() => void downloadPdf('single')} className={actionButton}><FileText className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="truncate">PDF</span></button>
+                  <ShareFileButton iconOnly className={iconButton} getFile={async () => { const blob = await render(); return blob ? toFile(blob, generateFileName('visiting-card', 'png', { base: fileBase, details: template })) : null; }} />
+                </div>
+              </div>
+            )}
+            fullView={<CardCanvas spec={spec} data={deferredData} accent={deferredAccent} qr={deferredQr} fit="calc(100vh - 4.5rem)" />}
+            extras={<><ClearSavedButton compact onClear={startAgain} />{message && <p role="alert" className="w-full text-xs font-semibold text-red-700">{message}</p>}</>}
+          >
+            <CardCanvas spec={spec} data={deferredData} accent={deferredAccent} qr={deferredQr} />
+          </MakerPreview>
         </div>
       </div>
-
-      <div className={card}>
-        <h3 className={heading}>2. Design</h3>
-        <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {CARD_TEMPLATES.map((item) => (
-            <li key={item.id}>
-              <button type="button" onClick={() => pick(item.id)} aria-pressed={item.id === template}
-                className={`w-full rounded-lg border-2 p-1.5 text-left ${item.id === template ? 'border-orange-600 bg-orange-50' : 'border-transparent hover:border-slate-200'}`}>
-                <CardThumb spec={item} data={deferredData} accent={item.id === template ? deferredAccent : item.accent} />
-                <span className="mt-1 block text-xs font-bold text-slate-900">{item.name}</span>
-                <span className="block text-[11px] leading-tight text-slate-500">{item.blurb}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        {spec.colour && (
-          <label className="mt-3 flex items-center gap-3 text-xs font-semibold text-slate-700">
-            Colour
-            <ColorField value={accent} onChange={setAccent} label="Card colour" className="h-10 w-14" />
-            <button type="button" onClick={() => setAccent(spec.accent)} className="text-xs font-semibold text-orange-700 underline">Reset</button>
-          </label>
-        )}
-      </div>
-
-      <div className={card}>
-        <h3 className={heading}>Preview</h3>
-        <div className="mt-3 flex justify-center">
-          <canvas ref={canvasRef} role="img" aria-label="Visiting card preview" className="h-auto w-full rounded shadow-lg" style={{ maxWidth: 525, aspectRatio: `${CARD_W} / ${CARD_H}` }} />
-        </div>
-        <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-          <button type="button" onClick={downloadPng} className={`${button} bg-orange-700 text-white hover:bg-orange-800`}><Download className="h-4 w-4" aria-hidden="true" />PNG picture</button>
-          <button type="button" disabled={busy} onClick={() => downloadPdf('single')} className={`${button} border border-slate-300 bg-white text-slate-800 hover:bg-slate-50`}><FileText className="h-4 w-4" aria-hidden="true" />PDF, one card</button>
-          <button type="button" disabled={busy} onClick={() => downloadPdf('sheet')} className={`${button} border border-slate-300 bg-white text-slate-800 hover:bg-slate-50`}><LayoutGrid className="h-4 w-4" aria-hidden="true" />A4 sheet of 10</button>
-          <ShareFileButton className={`${button} border border-orange-300 bg-white text-orange-800 hover:bg-orange-50`} getFile={async () => { const blob = await render(); return blob ? toFile(blob, generateFileName('visiting-card', 'png', { base: fileBase, details: template })) : null; }} />
-        </div>
-        <p className="mt-2 text-[11px] text-slate-500">Size 3.5 × 2 inches (89 × 51 mm), 300 dpi. The A4 sheet has cutting marks; print it at 100% (actual size).</p>
-        {message && <p role="alert" className="mt-2 text-xs font-semibold text-red-700">{message}</p>}
-      </div>
-    </div>
+    </section>
   );
 };
 

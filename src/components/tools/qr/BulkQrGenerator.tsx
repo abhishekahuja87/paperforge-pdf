@@ -1,7 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { ColorField } from '../../common/ColorPicker';
-import { Download, Printer } from 'lucide-react';
-import { CalcFooter, Note, SelectField, calcCard } from '../../common/CalcKit';
+import { CalcFooter, SelectField } from '../../common/CalcKit';
+import { MakerSection } from '../../common/MakerSection';
+import { optionsColumn } from '../../common/MakerColumns';
+import { MakerActions, MakerPreview } from '../../common/MakerPreview';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { fieldClass } from '../../common/FieldKit';
 import { downloadBlob } from '../../../lib/browserTools';
 import { generateFileName } from '../../../lib/pdf/naming';
@@ -13,7 +17,6 @@ import { PrintCreditToggle } from '../../common/PrintCredit';
 import { printAs } from '../../../lib/pdf/printName';
 
 const SAMPLE = 'Table 1, https://example.com/menu?table=1\nTable 2, https://example.com/menu?table=2\nOffice Wi-Fi, WIFI:T:WPA;S:Office;P:password;;';
-const PREVIEW_LIMIT = 24;
 
 interface Built { label: string; content: string; qr: QrCode | null }
 
@@ -60,49 +63,78 @@ export const BulkQrGenerator: React.FC = () => {
     }
   };
 
+  const startAgain = () => { setText(''); setFg('#000000'); setBg('#ffffff'); setFormat('png'); setSize('1024'); setColumns('4'); setMessage(''); };
+
+  /** The labelled codes. In the panel the list scrolls; the printed sheet shows every code. */
+  const codes = (inPanel: boolean) => (
+    <div id={inPanel ? 'bulk-qr-print' : undefined} className="grid gap-2 print:gap-[4mm]" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+      {good.length === 0 && <p className="col-span-full rounded-xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500 print:hidden">Type or paste your list to see the codes.</p>}
+      {good.map((item, index) => (
+        <figure key={index} className="break-inside-avoid rounded-lg border border-slate-200 bg-white p-1.5 text-center">
+          <div className="mx-auto w-full max-w-40" dangerouslySetInnerHTML={{ __html: qrSvg(item.qr, style) }} />
+          <figcaption className="mt-1 break-words text-[10px] font-semibold leading-tight text-slate-900">{item.label || item.content.slice(0, 40)}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+
   return (
-    <section className={calcCard}>
-      <style>{`@media print { body * { visibility: hidden !important; } #bulk-qr-print, #bulk-qr-print * { visibility: visible !important; } #bulk-qr-print { position: absolute; left: 0; top: 0; width: 100% !important; } @page { size: A4; margin: 10mm; } }`}</style>
-      <div className="print:hidden">
-        <label className="block text-xs font-semibold text-slate-700">
-          One code per line: label, then what the code holds
-          <textarea value={text} rows={8} onChange={(event) => setText(event.target.value)} placeholder={SAMPLE} className={`${fieldClass} font-mono text-xs`} />
-        </label>
-        <p className="mt-1 text-[11px] text-slate-500">Separate the label and the content with a comma or a tab (paste two columns from a spreadsheet). A line with only a link is fine. Up to {MAX_BULK} codes.</p>
-        <button type="button" onClick={() => setText(SAMPLE)} className="mt-2 inline-flex min-h-10 items-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Fill with an example</button>
+    <section className="mx-auto min-w-0">
+      <style>{`@media print { body * { visibility: hidden !important; } #bulk-qr-print, #bulk-qr-print * { visibility: visible !important; } #bulk-qr-print { position: absolute; left: 0; top: 0; width: 100% !important; } .bulk-qr-scroll { max-height: none !important; overflow: visible !important; } @page { size: A4; margin: 10mm; } }`}</style>
+      {/* Same layout as the printable makers: numbered sections on the left, the codes sticky on the right. */}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:block">
+        <div className={`${optionsColumn} print:hidden`}>
+          <MakerSection step={1} title="Your list" summary={good.length ? `${good.length} codes` : 'None yet'} openAlways openOnDesktop rememberAs="bulkqr-list">
+            <label className="block text-xs font-semibold text-slate-700">
+              One code per line: label, then what the code holds
+              <textarea value={text} rows={8} onChange={(event) => setText(event.target.value)} placeholder={SAMPLE} className={`${fieldClass} font-mono text-xs`} />
+            </label>
+            <div className="mt-1.5 flex flex-wrap items-start justify-between gap-2">
+              <p className="min-w-0 flex-1 text-[11px] text-slate-500">Separate the label and the content with a comma or a tab (paste two columns from a spreadsheet). A line with only a link is fine. Up to {MAX_BULK} codes.</p>
+              <button type="button" onClick={() => setText(SAMPLE)} className="inline-flex min-h-10 items-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50">Fill with an example</button>
+            </div>
+            {items.length > MAX_BULK && <p role="alert" className="mt-2 text-xs text-rose-800">You pasted {items.length} lines. Only the first {MAX_BULK} are used.</p>}
+            {failed > 0 && <p role="alert" className="mt-2 text-xs text-rose-800">{failed} {failed === 1 ? 'line is' : 'lines are'} too long for a QR code and will be skipped.</p>}
+          </MakerSection>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <SelectField label="File type" value={format} onChange={setFormat} options={[{ value: 'png', label: 'PNG pictures' }, { value: 'svg', label: 'SVG (sharp at any size)' }]} />
-          <SelectField label="PNG size" value={size} onChange={setSize} options={[{ value: '512', label: '512 px' }, { value: '1024', label: '1024 px' }, { value: '2048', label: '2048 px' }]} />
-          <SelectField label="Codes per row on the printed sheet" value={columns} onChange={setColumns} options={['3', '4', '5'].map((value) => ({ value, label: value }))} />
-          <label className="block text-xs font-semibold text-slate-700">Code colour<ColorField value={fg} onChange={setFg} label="Code colour" className="mt-1.5 block h-11 w-full" /></label>
-          <label className="block text-xs font-semibold text-slate-700">Background colour<ColorField value={bg} onChange={setBg} label="Background colour" className="mt-1.5 block h-11 w-full" /></label>
+          <MakerSection step={2} title="Files and printed sheet" summary={`${format === 'svg' ? 'SVG' : `PNG ${size} px`} · ${columns} a row`} openOnDesktop rememberAs="bulkqr-files">
+            <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-3">
+              <SelectField label="File type" value={format} onChange={setFormat} options={[{ value: 'png', label: 'PNG pictures' }, { value: 'svg', label: 'SVG (sharp at any size)' }]} />
+              <SelectField label="PNG size" value={size} onChange={setSize} options={[{ value: '512', label: '512 px' }, { value: '1024', label: '1024 px' }, { value: '2048', label: '2048 px' }]} />
+              <SelectField label="Codes per row on the printed sheet" value={columns} onChange={setColumns} options={['3', '4', '5'].map((value) => ({ value, label: value }))} />
+            </div>
+          </MakerSection>
+
+          <MakerSection step={3} title="Colours" summary={fg === '#000000' && bg === '#ffffff' ? 'Black on white' : 'Your colours'} openOnDesktop rememberAs="bulkqr-colours">
+            <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
+              <label className="block text-xs font-semibold text-slate-700">Code colour<ColorField value={fg} onChange={setFg} label="Code colour" className="mt-1.5 block h-11 w-full" /></label>
+              <label className="block text-xs font-semibold text-slate-700">Background colour<ColorField value={bg} onChange={setBg} label="Background colour" className="mt-1.5 block h-11 w-full" /></label>
+            </div>
+            {contrast < 4 && <p role="alert" className="mt-2 text-xs text-rose-800">These colours are too close. Scanners need a dark code on a light background, so pick colours that contrast strongly.</p>}
+          </MakerSection>
+
+          <ToolNotes folded items={[
+            'Always scan a couple of codes with a phone before you print or share them all.',
+            'The ZIP has one picture for each code and a list.txt with each file name, label and content.',
+            'Print labelled sheet prints every code on A4 with its label under it; choose 100% scale in the print window.',
+            'Your list is not saved or sent anywhere. Start again clears it.',
+          ]} />
         </div>
-        {contrast < 4 && <p role="alert" className="mt-2 text-xs text-rose-800">These colours are too close. Scanners need a dark code on a light background, so pick colours that contrast strongly.</p>}
-        {items.length > MAX_BULK && <p role="alert" className="mt-2 text-xs text-rose-800">You pasted {items.length} lines. Only the first {MAX_BULK} are used.</p>}
-        {failed > 0 && <p role="alert" className="mt-2 text-xs text-rose-800">{failed} {failed === 1 ? 'line is' : 'lines are'} too long for a QR code and will be skipped.</p>}
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button type="button" disabled={busy || good.length === 0} onClick={downloadZip} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-800 disabled:cursor-not-allowed disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Building ZIP...' : `Download ${good.length} codes (ZIP)`}</button>
-          <button type="button" disabled={good.length === 0} onClick={() => printAs('qr-codes', { details: `${good.length}-codes` })} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"><Printer className="h-4 w-4" aria-hidden="true" />Print labelled sheet</button><PrintCreditToggle />
+        <div className="order-1 min-w-0 lg:order-2">
+          <MakerPreview
+            size={`${good.length} ${good.length === 1 ? 'code' : 'codes'} · ${columns} a row`}
+            actions={(
+              <MakerActions onDownload={() => void downloadZip()} busy={busy} disabled={good.length === 0} mainLabel="Download ZIP" pages={good.length} countLabel="codes" onPrint={() => printAs('qr-codes', { details: `${good.length}-codes` })} />
+            )}
+            fullView={good.length ? <div className="mx-auto max-w-5xl rounded-lg bg-white p-4">{codes(false)}</div> : undefined}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={startAgain} />{message && <p role="status" className="w-full text-xs text-emerald-800">{message}</p>}</>}
+          >
+            <div className="bulk-qr-scroll max-h-[calc(100vh-17rem)] overflow-y-auto rounded-md border border-slate-200 bg-white p-2">{codes(true)}</div>
+          </MakerPreview>
         </div>
-        <p role="status" className="mt-2 text-xs text-emerald-800">{message}</p>
-        <h3 className="mt-5 text-sm font-semibold text-slate-900">Preview{good.length > PREVIEW_LIMIT ? ` (first ${PREVIEW_LIMIT} of ${good.length})` : ''}</h3>
       </div>
-
-      <div id="bulk-qr-print" className="mt-2 grid gap-3 print:mt-0 print:gap-[4mm]" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
-        {good.length === 0 && <p className="col-span-full rounded-xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500 print:hidden">Paste your list to see the codes.</p>}
-        {good.map((item, index) => (
-          <figure key={index} className={`break-inside-avoid rounded-lg border border-slate-200 bg-white p-2 text-center ${index >= PREVIEW_LIMIT ? 'hidden print:block' : ''}`}>
-            <div className="mx-auto w-full max-w-40" dangerouslySetInnerHTML={{ __html: qrSvg(item.qr, style) }} />
-            <figcaption className="mt-1 break-words text-[11px] font-semibold leading-tight text-slate-900">{item.label || item.content.slice(0, 40)}</figcaption>
-          </figure>
-        ))}
-      </div>
-      <div className="print:hidden">
-        <Note>Always scan a couple of codes with a phone before you print or share them all.</Note>
-        <CalcFooter />
-      </div>
+      <div className="print:hidden"><CalcFooter /></div>
     </section>
   );
 };

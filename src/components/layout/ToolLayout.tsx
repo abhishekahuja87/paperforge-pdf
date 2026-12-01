@@ -24,6 +24,8 @@ interface ToolLayoutProps {
   seoContent?: React.ReactNode;
   appearance?: 'standard' | 'workshop';
   wide?: boolean;
+  /** The guide, questions, article and related tools use the same wide width as the tool (planner pages for now). */
+  wideGuide?: boolean;
   contentLanguage?: string;
   controlsLanguage?: string;
 }
@@ -35,6 +37,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
   seoContent,
   appearance = 'workshop',
   wide = false,
+  wideGuide = false,
   contentLanguage = 'en',
   controlsLanguage = 'en',
 }) => {
@@ -131,7 +134,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
         {/* Everything foldable sits in one accordion. A guide lists the written sections together with its
             questions; with no guide, the article shows on its own. */}
         {!focusOn && (
-          <GuideRegistryContext.Provider value={{ guideShowsArticle, setGuideShowsArticle, folds: { total: folds.total, allOpen, toggleAll }, wide }}>
+          <GuideRegistryContext.Provider value={{ guideShowsArticle, setGuideShowsArticle, folds: { total: folds.total, allOpen, toggleAll }, wide: wide && wideGuide }}>
             <div ref={foldRef} className="space-y-6">
               <ToolArticle id={pathname.replace(/^\/+|\/+$/g, '')} />
               {seoContent && (

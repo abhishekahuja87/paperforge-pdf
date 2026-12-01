@@ -1,14 +1,14 @@
 {
-  "start": "1. Pick a starter",
+  "start": "Certificate and names",
   "starters": "Quick starters",
   "startersHint": "A starter sets the design, the heading and the wording. The preview below shows a sample name until you add your own list.",
-  "wording": "2. Write the certificate",
+  "wording": "Wording",
   "organisation": "School or organisation name",
   "organisationPlaceholder": "For example Sunrise Public School",
   "title": "Heading",
   "reason": "What it is for",
   "reasonHint": "This line is printed under every name. A person's own line can replace it (see the list below).",
-  "names": "3. Add the names",
+  "names": "Names, one on each line",
   "namesHint": "Type or paste one name on each line, for example from a spreadsheet column. To give one person a different line, write the name, a | sign and the line: Riya Sharma | for winning first place.",
   "namesPlaceholder": "Riya Sharma\nAman Verma\nPriya Singh",
   "useSample": "Use sample names",
@@ -17,7 +17,7 @@
   "countOne": "1 certificate",
   "countNone": "No names yet, so the preview shows a sample name.",
   "tooMany": "The most you can make at once is {max} in a PDF and {zipMax} in a zip. Split your list into parts.",
-  "preview": "4. Check the certificate",
+  "preview": "Check the certificate",
   "previewFor": "Showing {n} of {total}",
   "previous": "Previous name",
   "next": "Next name",
@@ -84,5 +84,10 @@
   "startAgainConfirm": "Tap again to start over",
   "notSaved": "Your names are never saved or uploaded. Only the wording and design are remembered on this device.",
   "sampleSignName": "",
-  "orgFallback": ""
+  "orgFallback": "",
+  "signatures": "Signatures and date",
+  "designPaper": "Design, paper and file",
+  "optional": "Optional",
+  "sampleName": "sample name",
+  "addNamesFirst": "Add at least one name to make the certificates."
 }

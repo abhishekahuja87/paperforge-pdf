@@ -1,7 +1,11 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ColorField } from '../../common/ColorPicker';
 import { Printer } from 'lucide-react';
-import { CalcFooter, Note, SelectField, calcCard } from '../../common/CalcKit';
+import { CalcFooter, SelectField } from '../../common/CalcKit';
+import { MakerSection } from '../../common/MakerSection';
+import { optionsColumn } from '../../common/MakerColumns';
+import { MakerActions, MakerPreview } from '../../common/MakerPreview';
+import { ToolNotes } from '../../common/ToolNotes';
 import { fieldClass } from '../../common/FieldKit';
 import { Toggle } from '../../common/PanelKit';
 import { code128Svg, canEncode128 } from '../../../lib/barcode/code128';
@@ -14,7 +18,6 @@ import { useSavedSettings } from '../../../lib/persist/useSavedSettings';
 import { printAs } from '../../../lib/pdf/printName';
 
 const SAMPLE = 'Basmati rice 5 kg | 649 | 749 | 8901234500011\nGreen tea 100 bags | 199 | | 8901234500028\nSteel water bottle | 349 | 499 | SKU-1042';
-const PREVIEW_SHEETS = 2;
 /** Font scale per size, so text stays in proportion to the tag. */
 const SCALE: Record<TagSize['id'], number> = { small: 1, medium: 1.35, large: 2 };
 
@@ -57,77 +60,107 @@ export const PriceTagMaker: React.FC = () => {
   const skippedCodes = items.filter((item) => codeKind !== 'none' && item.code !== '' && codeMarkup(item, codeKind, '#000000') === '').length;
   const scale = SCALE[size.id];
 
-  return (
-    <section className={calcCard}>
-      <style>{`@media print { body * { visibility: hidden !important; } #tag-print, #tag-print * { visibility: visible !important; } #tag-print { position: absolute; left: 0; top: 0; width: 210mm !important; } .tag-sheet { width: 210mm !important; height: 297mm !important; break-after: page; page-break-after: always; border: 0 !important; } .tag-sheet:last-child { break-after: auto; page-break-after: auto; } @page { size: A4; margin: 0; } }`}</style>
-      <div className="print:hidden">
-        <label className="block text-xs font-semibold text-slate-700">
-          One product per line: name | price | old price (optional) | code (optional)
-          <textarea value={text} rows={7} onChange={(event) => setText(event.target.value)} placeholder={SAMPLE} className={`${fieldClass} font-mono text-xs`} />
-        </label>
-        <p className="mt-1 text-[11px] text-slate-500">Separate the parts with | or a tab (paste columns from a spreadsheet). Commas also work when no price has a comma in it. Leave a part empty to skip it.</p>
-        <button type="button" onClick={() => setText(SAMPLE)} className="mt-2 inline-flex min-h-10 items-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Fill with an example</button>
+  const [shown, setShown] = useState(0);
+  const sheetIndexShown = Math.min(shown, Math.max(0, sheets.length - 1));
+  const print = () => printAs('price-tags', { base: shop, details: `${tags.length}-tags` });
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <SelectField label="Tag size" value={sizeId} onChange={(value) => setSizeId(value as TagSize['id'])} options={TAG_SIZES.map((item) => ({ value: item.id, label: item.label }))} />
-          <SelectField label="Code on the tag" value={codeKind} onChange={setCodeKind} options={[{ value: 'barcode', label: 'Barcode (Code 128)' }, { value: 'qr', label: 'QR code' }, { value: 'none', label: 'None' }]} />
-          <label className="block text-xs font-semibold text-slate-700">Copies of each tag (1 to {MAX_COPIES})<input value={copies} inputMode="numeric" onChange={(event) => setCopies(event.target.value)} className={fieldClass} /></label>
-          <label className="block text-xs font-semibold text-slate-700">Text before the price<input value={prefix} onChange={(event) => setPrefix(event.target.value)} className={fieldClass} placeholder="Rs " /></label>
-          <label className="block text-xs font-semibold text-slate-700">Shop name on the tag (optional)<input value={shop} onChange={(event) => setShop(event.target.value)} className={fieldClass} /></label>
-          <label className="block text-xs font-semibold text-slate-700">Colour<ColorField value={accent} onChange={setAccent} label="Colour" className="mt-1.5 block h-11 w-full" /></label>
-        </div>
-        <div className="mt-3"><Toggle label="Show the saving" checked={showSave} onChange={setShowSave} hint="Adds a line such as Save 20% when the old price is higher than the price." /></div>
-        {skippedCodes > 0 && <p role="alert" className="mt-2 text-xs text-rose-800">{skippedCodes} {skippedCodes === 1 ? 'code cannot' : 'codes cannot'} be drawn as a barcode (letters, digits and simple symbols only, up to 40 characters). Those tags print without a code.</p>}
-        {items.length > 0 && tags.length >= MAX_TAGS && <p role="status" className="mt-2 text-xs text-amber-800">Limited to {MAX_TAGS} tags in one go. Print this set, then make the next one.</p>}
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button type="button" disabled={tags.length === 0} onClick={() => printAs('price-tags', { base: shop, details: `${tags.length}-tags` })} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-800 disabled:cursor-not-allowed disabled:opacity-50"><Printer className="h-4 w-4" aria-hidden="true" />Print or save as PDF ({tags.length} {tags.length === 1 ? 'tag' : 'tags'}, {sheets.length} {sheets.length === 1 ? 'sheet' : 'sheets'})</button><PrintCreditToggle />
-          <ClearSavedButton onClear={clearSaved} />
-        </div>
-        <p className="mt-2 text-[11px] text-slate-500">What you type and choose is saved in this browser only, so a refresh keeps it. Clear saved removes it.</p>
-        <p className="mt-2 text-[11px] text-slate-500">In the print window choose A4, scale 100% (not "Fit to page") and turn off "Headers and footers". Cut along the light borders.</p>
-        <h3 className="mt-5 text-sm font-semibold text-slate-900">Preview{sheets.length > PREVIEW_SHEETS ? ` (first ${PREVIEW_SHEETS} of ${sheets.length} sheets)` : ''}</h3>
-      </div>
-
-      <div id="tag-print" className="mt-2 space-y-4 print:mt-0 print:space-y-0">
-        {sheets.length === 0 && <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500 print:hidden">Paste your products to see the tags.</p>}
-        {sheets.map((sheet, sheetIndex) => (
-          <div key={sheetIndex} className={`tag-sheet mx-auto w-full max-w-[210mm] border border-slate-200 bg-white ${sheetIndex >= PREVIEW_SHEETS ? 'hidden print:block' : ''}`} style={{ aspectRatio: '210 / 297', containerType: 'inline-size', padding: '3.81%' }}>
-            <div className="grid h-full" style={{ gridTemplateColumns: `repeat(${size.columns}, 1fr)`, gridTemplateRows: `repeat(${size.rows}, 1fr)` }}>
-              {sheet.map((item, index) => {
-                const code = codeMarkup(item, codeKind, '#000000');
-                const price = withPrefix(prefix, item.price);
-                const old = withPrefix(prefix, item.oldPrice);
-                const save = showSave ? savePercent(item.price, item.oldPrice) : 0;
-                const fs = (value: number) => `${(value * scale).toFixed(2)}cqw`;
-                return (
-                  <div key={index} className="flex min-h-0 min-w-0 flex-col overflow-hidden border border-dashed border-slate-300 bg-white text-slate-900">
-                    {shop && <div className="truncate px-[4%] py-[1%] font-bold uppercase tracking-wide text-white" style={{ background: accent, fontSize: fs(0.8) }}>{shop}</div>}
-                    <div className="flex min-h-0 flex-1 flex-col justify-between px-[5%] py-[3%]">
-                      <p className="line-clamp-2 break-words font-semibold leading-tight" style={{ fontSize: fs(1.5) }}>{item.name}</p>
-                      <div className="flex flex-wrap items-baseline gap-x-[6%]">
-                        {price && <span className="font-extrabold leading-none" style={{ fontSize: fs(3), color: accent }}>{price}</span>}
-                        {old && <span className="leading-none text-slate-500 line-through" style={{ fontSize: fs(1.3) }}>{old}</span>}
-                        {save > 0 && <span className="font-bold leading-none text-emerald-700" style={{ fontSize: fs(1.1) }}>Save {save}%</span>}
-                      </div>
-                      {code && (
-                        <div className="flex items-end justify-between gap-1">
-                          <div className={codeKind === 'qr' ? 'aspect-square' : 'w-full'} style={codeKind === 'qr' ? { height: fs(4.2), maxHeight: '45%' } : { height: fs(3) }} dangerouslySetInnerHTML={{ __html: code.replace('<svg ', '<svg style="width:100%;height:100%" ') }} />
-                          {codeKind === 'qr' ? <span className="break-all text-right leading-tight text-slate-500" style={{ fontSize: fs(0.8) }}>{item.code}</span> : null}
-                        </div>
-                      )}
-                      {code && codeKind === 'barcode' && <p className="text-center leading-none tracking-wider text-slate-600" style={{ fontSize: fs(0.8) }}>{item.code}</p>}
-                    </div>
+  /** One A4 sheet of tags. Used for the live preview, the printed sheets and the full-screen view. */
+  const sheetView = (sheet: TagItem[], key: React.Key, className = '') => (
+    <div key={key} className={`tag-sheet mx-auto w-full max-w-[210mm] border border-slate-200 bg-white ${className}`} style={{ aspectRatio: '210 / 297', containerType: 'inline-size', padding: '3.81%' }}>
+      <div className="grid h-full" style={{ gridTemplateColumns: `repeat(${size.columns}, 1fr)`, gridTemplateRows: `repeat(${size.rows}, 1fr)` }}>
+        {sheet.map((item, index) => {
+          const code = codeMarkup(item, codeKind, '#000000');
+          const price = withPrefix(prefix, item.price);
+          const old = withPrefix(prefix, item.oldPrice);
+          const save = showSave ? savePercent(item.price, item.oldPrice) : 0;
+          const fs = (value: number) => `${(value * scale).toFixed(2)}cqw`;
+          return (
+            <div key={index} className="flex min-h-0 min-w-0 flex-col overflow-hidden border border-dashed border-slate-300 bg-white text-slate-900">
+              {shop && <div className="truncate px-[4%] py-[1%] font-bold uppercase tracking-wide text-white" style={{ background: accent, fontSize: fs(0.8) }}>{shop}</div>}
+              <div className="flex min-h-0 flex-1 flex-col justify-between px-[5%] py-[3%]">
+                <p className="line-clamp-2 break-words font-semibold leading-tight" style={{ fontSize: fs(1.5) }}>{item.name}</p>
+                <div className="flex flex-wrap items-baseline gap-x-[6%]">
+                  {price && <span className="font-extrabold leading-none" style={{ fontSize: fs(3), color: accent }}>{price}</span>}
+                  {old && <span className="leading-none text-slate-500 line-through" style={{ fontSize: fs(1.3) }}>{old}</span>}
+                  {save > 0 && <span className="font-bold leading-none text-emerald-700" style={{ fontSize: fs(1.1) }}>Save {save}%</span>}
+                </div>
+                {code && (
+                  <div className="flex items-end justify-between gap-1">
+                    <div className={codeKind === 'qr' ? 'aspect-square' : 'w-full'} style={codeKind === 'qr' ? { height: fs(4.2), maxHeight: '45%' } : { height: fs(3) }} dangerouslySetInnerHTML={{ __html: code.replace('<svg ', '<svg style="width:100%;height:100%" ') }} />
+                    {codeKind === 'qr' ? <span className="break-all text-right leading-tight text-slate-500" style={{ fontSize: fs(0.8) }}>{item.code}</span> : null}
                   </div>
-                );
-              })}
+                )}
+                {code && codeKind === 'barcode' && <p className="text-center leading-none tracking-wider text-slate-600" style={{ fontSize: fs(0.8) }}>{item.code}</p>}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
-      <div className="print:hidden">
-        <Note>Check one printed barcode with a scanner or a phone app before you print a full sheet. Barcodes here are Code 128, which most shop scanners read. They are not the official EAN or UPC numbers that packaged goods carry.</Note>
-        <CalcFooter />
+    </div>
+  );
+
+  return (
+    <section className="mx-auto min-w-0">
+      <style>{`@media print { body * { visibility: hidden !important; } #tag-print, #tag-print * { visibility: visible !important; } #tag-print { position: absolute; left: 0; top: 0; width: 210mm !important; } .tag-sheet { width: 210mm !important; height: 297mm !important; break-after: page; page-break-after: always; border: 0 !important; } .tag-sheet:last-child { break-after: auto; page-break-after: auto; } @page { size: A4; margin: 0; } }`}</style>
+      {/* Same layout as the printable makers: numbered sections on the left, the sheet preview sticky on the right. */}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:block">
+        <div className={`${optionsColumn} print:hidden`}>
+          <MakerSection step={1} title="Your products" summary={items.length ? `${items.length} ${items.length === 1 ? 'product' : 'products'}` : 'None yet'} openAlways openOnDesktop rememberAs="tags-products">
+            <label className="block text-xs font-semibold text-slate-700">
+              One product per line: name | price | old price (optional) | code (optional)
+              <textarea value={text} rows={7} onChange={(event) => setText(event.target.value)} placeholder={SAMPLE} className={`${fieldClass} font-mono text-xs`} />
+            </label>
+            <div className="mt-1.5 flex flex-wrap items-start justify-between gap-2">
+              <p className="min-w-0 flex-1 text-[11px] text-slate-500">Separate the parts with | or a tab (paste columns from a spreadsheet). Commas also work when no price has a comma in it. Leave a part empty to skip it.</p>
+              <button type="button" onClick={() => setText(SAMPLE)} className="inline-flex min-h-10 items-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50">Fill with an example</button>
+            </div>
+            {skippedCodes > 0 && <p role="alert" className="mt-2 text-xs text-rose-800">{skippedCodes} {skippedCodes === 1 ? 'code cannot' : 'codes cannot'} be drawn as a barcode (letters, digits and simple symbols only, up to 40 characters). Those tags print without a code.</p>}
+            {items.length > 0 && tags.length >= MAX_TAGS && <p role="status" className="mt-2 text-xs text-amber-800">Limited to {MAX_TAGS} tags in one go. Print this set, then make the next one.</p>}
+          </MakerSection>
+
+          <MakerSection step={2} title="Tag size and code" summary={`${size.label} · ${codeKind === 'none' ? 'no code' : codeKind === 'qr' ? 'QR code' : 'barcode'} · ${copies || 1} ${Number(copies) === 1 ? 'copy' : 'copies'}`} openOnDesktop rememberAs="tags-size">
+            <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-3">
+              <SelectField label="Tag size" value={sizeId} onChange={(value) => setSizeId(value as TagSize['id'])} options={TAG_SIZES.map((item) => ({ value: item.id, label: item.label }))} />
+              <SelectField label="Code on the tag" value={codeKind} onChange={setCodeKind} options={[{ value: 'barcode', label: 'Barcode (Code 128)' }, { value: 'qr', label: 'QR code' }, { value: 'none', label: 'None' }]} />
+              <label className="block text-xs font-semibold text-slate-700">Copies of each tag (1 to {MAX_COPIES})<input value={copies} inputMode="numeric" onChange={(event) => setCopies(event.target.value)} className={fieldClass} /></label>
+            </div>
+          </MakerSection>
+
+          <MakerSection step={3} title="Price, shop and colour" summary={[shop.trim(), prefix.trim() ? `"${prefix.trim()}" before the price` : '', showSave ? 'shows the saving' : ''].filter(Boolean).join(' · ') || 'Optional'} openOnDesktop rememberAs="tags-look">
+            <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-3">
+              <label className="block text-xs font-semibold text-slate-700">Text before the price<input value={prefix} onChange={(event) => setPrefix(event.target.value)} className={fieldClass} placeholder="Rs " /></label>
+              <label className="block text-xs font-semibold text-slate-700">Shop name on the tag (optional)<input value={shop} onChange={(event) => setShop(event.target.value)} className={fieldClass} /></label>
+              <label className="block text-xs font-semibold text-slate-700">Colour<ColorField value={accent} onChange={setAccent} label="Colour" className="mt-1.5 block h-11 w-full" /></label>
+              <div className="md:col-span-3"><Toggle label="Show the saving" checked={showSave} onChange={setShowSave} hint="Adds a line such as Save 20% when the old price is higher than the price." /></div>
+            </div>
+          </MakerSection>
+
+          <ToolNotes folded items={[
+            'What you type and choose is kept in this browser only, so a refresh keeps it. Start again removes it.',
+            'In the print window choose A4, scale 100% (not Fit to page) and turn off Headers and footers. Cut along the light borders.',
+            'Check one printed barcode with a scanner or a phone app before you print a full sheet. Barcodes here are Code 128, which most shop scanners read; they are not the official EAN or UPC numbers that packaged goods carry.',
+          ]} />
+        </div>
+
+        <div className="order-1 min-w-0 lg:order-2">
+          <MakerPreview
+            size={`A4 · ${tags.length} ${tags.length === 1 ? 'tag' : 'tags'}`}
+            page={{ index: sheetIndexShown, count: sheets.length, onChange: setShown }}
+            actions={(
+              <MakerActions onDownload={print} disabled={tags.length === 0} mainLabel="Print or save as PDF" mainIcon={Printer} pages={sheets.length} countLabel={sheets.length === 1 ? 'sheet' : 'sheets'} />
+            )}
+            fullView={sheets.length ? <div className="mx-auto" style={{ width: 'min(100%, calc((100vh - 4.5rem) * 0.7071))' }}>{sheetView(sheets[sheetIndexShown]!, 'full')}</div> : undefined}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={clearSaved} /></>}
+          >
+            {/* Every sheet is in the page for printing; the screen shows the one picked with the arrows. */}
+            <div id="tag-print" className="mx-auto w-full space-y-4 print:space-y-0" style={{ maxWidth: 'calc((100vh - 15.75rem) * 0.7071)' }}>
+              {sheets.length === 0 && <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500 print:hidden">Type or paste your products to see the tags.</p>}
+              {sheets.map((sheet, sheetIndex) => sheetView(sheet, sheetIndex, sheetIndex === sheetIndexShown ? '' : 'hidden print:block'))}
+            </div>
+          </MakerPreview>
+        </div>
       </div>
+      <div className="print:hidden"><CalcFooter /></div>
     </section>
   );
 };
