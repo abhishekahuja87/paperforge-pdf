@@ -99,7 +99,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
                 <h2 className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-stone-500">{t('guideAndQuestions', { defaultValue: 'About this tool and questions' })}</h2>
                 <FoldToggle />
               </div>
-              <AccordionList items={items} lang={contentLanguage} columns={wideGuide} />
+              <AccordionList items={items} lang={contentLanguage} />
             </section>
           )}
         </div>

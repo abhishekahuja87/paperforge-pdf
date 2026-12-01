@@ -46,7 +46,7 @@ export const ToolArticle: React.FC<{ id: string }> = ({ id }) => {
           title: section.heading,
           children: <>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</>,
         }))}
-        columns={wide}
+       
       />
     </article>
   );
