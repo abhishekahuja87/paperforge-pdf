@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pause, Play, Square, Undo2, Video } from 'lucide-react';
+import { Maximize2, Minimize2, Pause, Pencil, Play, Square, Undo2, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { Toggle, heading } from '../../common/PanelKit';
@@ -21,10 +21,10 @@ import { ToolNotes } from '../../common/ToolNotes';
 import { buttonClass } from '../../common/styles';
 
 const STORAGE_KEY = 'mdu_whiteboard_rec_v1';
-interface Saved { board: BoardId; shape: ShapeId; width: WidthId; voice: boolean; bubble: BubbleOptions }
+interface Saved { board: BoardId; shape: ShapeId; width: WidthId; voice: boolean; bubble: BubbleOptions; fullscreen: boolean }
 type StarterId = keyof typeof starters;
 const STARTER_IDS = Object.keys(starters) as StarterId[];
-const DEFAULTS: Saved = { board: 'white', shape: 'wide', width: 'medium', voice: true, bubble: { show: false, corner: 'br', size: 'medium', shape: 'circle', mirror: true } };
+const DEFAULTS: Saved = { board: 'white', shape: 'wide', width: 'medium', voice: true, fullscreen: true, bubble: { show: false, corner: 'br', size: 'medium', shape: 'circle', mirror: true } };
 const names = <T extends Record<string, string>>(map: T) => (Object.keys(map) as (keyof T & string)[]).map((value) => ({ value, label: map[value]! }));
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
@@ -39,7 +39,7 @@ function load(): Saved {
 /** Draw on a board with your finger or a pen while you talk, and save a video of the drawing with your voice. */
 export const WhiteboardRecorder: React.FC = () => {
   const [saved, setSaved] = useState<Saved>(load);
-  const { board: look, shape, width, voice, bubble } = saved;
+  const { board: look, shape, width, voice, bubble, fullscreen } = saved;
   const size = BOARD_SIZE[shape];
   const canvas = useRef<HTMLCanvasElement>(null);
   const board = useMemo(() => new Board(size.width, size.height), [size.width, size.height]);
@@ -49,6 +49,12 @@ export const WhiteboardRecorder: React.FC = () => {
   const [paused, setPaused] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [message, setMessage] = useState('');
+  const [full, setFull] = useState(false);
+  const [pensOpen, setPensOpen] = useState(false);
+  const [portrait, setPortrait] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const realFull = useRef(false);
+  const wake = useRef<{ release: () => Promise<void> } | null>(null);
   const output = useResultFile();
   const take = useRef<Take | null>(null);
   const mic = useRef<MediaStream | null>(null);
@@ -77,7 +83,27 @@ export const WhiteboardRecorder: React.FC = () => {
   }, [recording, board, look]);
   useEffect(() => { if (!recording || paused) return undefined; const timer = window.setInterval(() => setSeconds(clockBase.current + (performance.now() - clockStart.current) / 1000), 250); return () => window.clearInterval(timer); }, [recording, paused]);
   const closeCamera = () => { stopStream(camera.current?.stream ?? null); camera.current = null; };
-  useEffect(() => () => { void take.current?.stop(); stopStream(mic.current); closeCamera(); }, []);
+  useEffect(() => () => { void take.current?.stop(); stopStream(mic.current); closeCamera(); void wake.current?.release().catch(() => undefined); }, []);
+
+  /** Full screen: the real browser full screen where it exists, and always a page-sized cover, so phones that cannot do the real one still work. */
+  const enterFull = () => {
+    setFull(true); setPensOpen(false);
+    const element = stage.current as (HTMLDivElement & { webkitRequestFullscreen?: () => void }) | null;
+    try { const asked = element?.requestFullscreen?.({ navigationUI: 'hide' }); if (asked) void asked.then(() => { realFull.current = true; }).catch(() => undefined); else element?.webkitRequestFullscreen?.(); } catch { /* the cover is enough */ }
+  };
+  const exitFull = () => { realFull.current = false; setFull(false); if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined); };
+  useEffect(() => {
+    // Esc (or the browser's own way out) leaves full screen but keeps the recording going in the normal view.
+    const onChange = () => { if (!document.fullscreenElement && realFull.current) { realFull.current = false; setFull(false); } };
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+  useEffect(() => {
+    if (!full) return undefined;
+    const before = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    const measure = () => setPortrait(window.innerHeight > window.innerWidth); measure(); window.addEventListener('resize', measure);
+    return () => { document.body.style.overflow = before; window.removeEventListener('resize', measure); };
+  }, [full]);
 
   const point = (event: React.PointerEvent<HTMLCanvasElement>): [number, number] => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -98,7 +124,7 @@ export const WhiteboardRecorder: React.FC = () => {
   const up = () => { if (!drawing.current) return; drawing.current = false; board.finish(); setStrokes(board.strokes.length); repaint(); };
 
   const change = (patch: Partial<Saved>) => { output.clear(); setSaved((current) => ({ ...current, ...patch })); };
-  const applyStarter = (id: StarterId) => { const s = starters[id]; const next: Saved = { board: s.board as BoardId, shape: s.shape as ShapeId, width: s.width as WidthId, voice: s.voice, bubble }; if (next.shape !== shape) setStrokes(0); change(next); };
+  const applyStarter = (id: StarterId) => { const s = starters[id]; const next: Saved = { board: s.board as BoardId, shape: s.shape as ShapeId, width: s.width as WidthId, voice: s.voice, bubble, fullscreen }; if (next.shape !== shape) setStrokes(0); change(next); };
   const activeStarter = STARTER_IDS.find((id) => (['board', 'shape', 'width', 'voice'] as const).every((field) => starters[id][field] === saved[field])) ?? '';
   const undo = () => { if (board.undo()) { setStrokes(board.strokes.length); repaint(); } };
   const clear = () => { board.clear(); setStrokes(0); repaint(); };
@@ -107,8 +133,9 @@ export const WhiteboardRecorder: React.FC = () => {
   const begin = async () => {
     const element = canvas.current; if (!element || !choice) return;
     setMessage(''); output.clear();
+    if (fullscreen) enterFull(); // asked first, while the tap still counts as a person's action
     let sound: MediaStream | null = null;
-    if (voice) { try { sound = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch { setMessage(ui.denied); return; } }
+    if (voice) { try { sound = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch { exitFull(); setMessage(ui.denied); return; } }
     mic.current = sound;
     if (bubble.show) {
       try {
@@ -117,18 +144,19 @@ export const WhiteboardRecorder: React.FC = () => {
         await video.play().catch(() => undefined);
         if (!video.videoWidth) await new Promise<void>((resolve) => { video.addEventListener('loadedmetadata', () => resolve(), { once: true }); window.setTimeout(resolve, 4000); });
         camera.current = { stream, video };
-      } catch { stopStream(sound); mic.current = null; setMessage(ui.cameraBlocked); return; }
+      } catch { stopStream(sound); mic.current = null; exitFull(); setMessage(ui.cameraBlocked); return; }
     }
     repaint();
     const picture = element.captureStream(30);
     const mixed = new MediaStream([...picture.getVideoTracks(), ...(sound?.getAudioTracks() ?? [])]);
     take.current = startTake(mixed, choice);
     clockBase.current = 0; clockStart.current = performance.now(); setSeconds(0); setPaused(false); setRecording(true);
+    try { const lock = await (navigator as Navigator & { wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> } }).wakeLock?.request('screen'); if (lock) wake.current = lock; } catch { /* the screen may sleep; the recording still works */ }
   };
   const pause = () => { if (paused) { take.current?.resume(); clockStart.current = performance.now(); setPaused(false); } else { take.current?.pause(); clockBase.current += (performance.now() - clockStart.current) / 1000; setPaused(true); } };
   const stop = async () => {
     const current = take.current; if (!current) return;
-    take.current = null; setRecording(false); setPaused(false);
+    take.current = null; setRecording(false); setPaused(false); exitFull(); void wake.current?.release().catch(() => undefined); wake.current = null;
     try {
       const done = await current.stop(); stopStream(mic.current); mic.current = null; closeCamera(); repaint();
       if (done.seconds < 1.5 || done.blob.size === 0) { setMessage(ui.tooShort); return; }
@@ -164,9 +192,33 @@ export const WhiteboardRecorder: React.FC = () => {
             </div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.thickness}</p>
               <ChoiceButtons label={ui.thickness} value={width} onChange={(value) => change({ width: value as WidthId })} options={names(ui.widths)} /></div>
-            <div className="mx-auto" style={{ width: `min(100%, ${70 * aspect}vh)` }}>
-              <canvas ref={canvas} width={size.width} height={size.height} role="img" aria-label={ui.boardLabel} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-                className="block h-auto w-full touch-none rounded-xl border border-slate-300" style={{ aspectRatio: `${size.width} / ${size.height}`, cursor: 'crosshair', touchAction: 'none' }} />
+            <div ref={stage} className={full ? 'fixed inset-0 z-[100] flex flex-col items-center justify-center gap-2 bg-slate-900 p-2' : ''}>
+              <div className="mx-auto" style={{ width: full ? `min(100%, calc((100dvh - ${pensOpen ? '9.5rem' : '5.5rem'}) * ${aspect}))` : `min(100%, ${70 * aspect}vh)` }}>
+                <canvas ref={canvas} width={size.width} height={size.height} role="img" aria-label={ui.boardLabel} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+                  className="block h-auto w-full touch-none rounded-xl border border-slate-300" style={{ aspectRatio: `${size.width} / ${size.height}`, cursor: 'crosshair', touchAction: 'none' }} />
+              </div>
+              {full && (
+                <div role="group" aria-label={ui.fullBar} className="w-full max-w-3xl space-y-2">
+                  {portrait && shape === 'wide' && <p className="text-center text-[11px] text-slate-300">{ui.turnPhone}</p>}
+                  {pensOpen && (
+                    <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label={ui.pen}>
+                      {PEN_ROLES.map((role) => (
+                        <button key={role} type="button" aria-pressed={tool === role} aria-label={ui.pens[role]} onClick={() => setTool(role)}
+                          className={`h-11 w-11 rounded-full border-2 ${tool === role ? 'border-orange-400 ring-2 ring-orange-300' : 'border-slate-300'}`} style={{ background: swatch(role) }} />
+                      ))}
+                      <button type="button" aria-pressed={tool === 'eraser'} onClick={() => setTool('eraser')} className={`min-h-11 rounded-xl border px-3 text-xs font-bold ${tool === 'eraser' ? 'border-orange-300 bg-orange-100 text-orange-900' : 'border-slate-500 bg-slate-800 text-white'}`}>{ui.eraser}</button>
+                      <button type="button" onClick={undo} disabled={strokes === 0} className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-slate-500 bg-slate-800 px-3 text-xs font-bold text-white disabled:opacity-40"><Undo2 className="h-4 w-4" aria-hidden="true" />{ui.undo}</button>
+                    </div>
+                  )}
+                  <div className="flex items-center justify-center gap-2">
+                    <button type="button" onClick={() => void stop()} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-red-600 px-4 text-sm font-bold text-white"><Square className="h-4 w-4 fill-white" aria-hidden="true" />{ui.stopShort}</button>
+                    <button type="button" onClick={pause} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-500 bg-slate-800 px-3 text-sm font-bold text-white">{paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}{paused ? ui.resume : ui.pause}</button>
+                    <span className="flex items-center gap-1.5 text-sm font-bold tabular-nums text-white"><span className={`h-2.5 w-2.5 rounded-full bg-red-500 ${paused ? '' : 'animate-pulse'}`} />{clock(seconds)}</span>
+                    <button type="button" onClick={() => setPensOpen((open) => !open)} aria-expanded={pensOpen} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-500 bg-slate-800 px-3 text-sm font-bold text-white"><Pencil className="h-4 w-4" aria-hidden="true" />{pensOpen ? ui.pensClose : ui.pensOpen}</button>
+                    <button type="button" onClick={exitFull} aria-label={ui.exitFull} title={ui.exitFull} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-slate-500 bg-slate-800 text-white"><Minimize2 className="h-4 w-4" aria-hidden="true" /></button>
+                  </div>
+                </div>
+              )}
             </div>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={undo} disabled={strokes === 0} className={buttonClass}><Undo2 className="h-4 w-4" aria-hidden="true" />{ui.undo}</button>
@@ -180,6 +232,7 @@ export const WhiteboardRecorder: React.FC = () => {
                   <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { if (recording || value === shape) return; board.clear(); setStrokes(0); change({ shape: value as ShapeId }); }} options={names(ui.shapes)} />
                   <p className="mt-1 text-[11px] text-slate-500">{ui.shapeHint}</p></div>
                 <Toggle label={ui.voice} hint={ui.voiceHint} checked={voice} onChange={(value) => { if (!recording) change({ voice: value }); }} />
+                <Toggle label={ui.fullscreen} hint={ui.fullscreenHint} checked={fullscreen} onChange={(value) => { if (!recording) change({ fullscreen: value }); }} />
                 <Toggle label={face.face} hint={face.faceHint} checked={bubble.show} onChange={(value) => { if (!recording) change({ bubble: { ...bubble, show: value } }); }} />
                 {bubble.show && (
                   <div className="space-y-3">
@@ -206,7 +259,7 @@ export const WhiteboardRecorder: React.FC = () => {
             {message && <Note>{message}</Note>}
             {recording && <p className="flex items-center gap-2 text-sm font-bold text-slate-900"><span className={`h-2.5 w-2.5 rounded-full bg-red-500 ${paused ? '' : 'animate-pulse'}`} />{paused ? ui.paused : ui.recording} {clock(seconds)}</p>}
             {recording
-              ? <div className="space-y-2"><button type="button" onClick={pause} className={`${buttonClass} w-full`}>{paused ? <><Play className="h-4 w-4" aria-hidden="true" />{ui.resume}</> : <><Pause className="h-4 w-4" aria-hidden="true" />{ui.pause}</>}</button>
+              ? <div className="space-y-2">{!full && <button type="button" onClick={enterFull} className={`${buttonClass} w-full`}><Maximize2 className="h-4 w-4" aria-hidden="true" />{ui.goFull}</button>}<button type="button" onClick={pause} className={`${buttonClass} w-full`}>{paused ? <><Play className="h-4 w-4" aria-hidden="true" />{ui.resume}</> : <><Pause className="h-4 w-4" aria-hidden="true" />{ui.pause}</>}</button>
                 <MainActionButton onClick={() => void stop()}><Square className="h-5 w-5" aria-hidden="true" />{ui.stopSave}</MainActionButton></div>
               : <MainActionButton onClick={() => void begin()} disabled={!supported}><Video className="h-5 w-5" aria-hidden="true" />{ui.begin}</MainActionButton>}
             {output.result && (

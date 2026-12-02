@@ -11,7 +11,7 @@
       ],
       [
         "Start recording and draw",
-        "Tap Start recording and allow your microphone. Draw or write with your finger, a pen or the mouse while you explain. Use Undo to remove the last line, and Pause when you need a break."
+        "Tap Start recording and allow your microphone. Draw or write with your finger, a pen or the mouse while you explain. Use Undo to remove the last line, and Pause when you need a break. By default the board fills the screen while you record, with a small bar for Stop, Pause, the timer and a fold-out of pens."
       ],
       [
         "Stop, watch and save",
@@ -39,6 +39,10 @@
         [
           "Can I show my face while I draw?",
           "Yes. Under More options, tick Show my face in a bubble. Your camera appears as a circle or rounded square in the corner you choose, with a white edge, in the same video as your drawing and voice. A dashed circle on the board shows where it will sit before you start, so you can keep your writing away from it. Choose the corner, the size, and whether the picture is mirrored. The camera is switched off as soon as you stop."
+        ],
+        [
+          "Can I record in full screen?",
+          "Yes, and it is on by default (you can turn it off under More options). When you tap Start recording the board fills the screen and the page around it disappears. A small bar has Stop, Pause, the timer, a Pens button for colours, eraser and undo, and a button to leave full screen. Stop brings the normal page back with your video ready to save. If you press Esc, recording carries on in the normal view and Go full screen takes you back. The video is the same size either way."
         ],
         [
           "What can I draw with?",
@@ -78,7 +82,8 @@
           "paragraphs": [
             "Write large and thick so it reads on a small phone screen, and keep each board to one idea. Say what you are about to draw before you draw it, and use different pen colours to mark the important parts.",
             "Clear the board between ideas rather than filling it, and use Pause for a break so the video stays tight.",
-            "A face bubble makes a lesson feel personal. Put it in a corner you will not write in (bottom right suits most left-to-right writing), choose Small if you need the whole board, and check the dashed circle before you begin, because anything drawn under the bubble is hidden in the video."
+            "A face bubble makes a lesson feel personal. Put it in a corner you will not write in (bottom right suits most left-to-right writing), choose Small if you need the whole board, and check the dashed circle before you begin, because anything drawn under the bubble is hidden in the video.",
+            "Full screen gives you the biggest writing area, which matters on a phone. On a wide board, turn the phone sideways; a tall board suits a phone held upright. The screen is also kept awake while you record, where your browser allows it."
           ]
         },
         {

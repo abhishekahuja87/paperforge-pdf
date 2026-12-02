@@ -62,5 +62,14 @@
   "boardLabel": "Drawing board",
   "bubbleHint": "Your face is drawn on the board in the corner you choose, so keep your writing away from it. A dashed circle shows where it will be.",
   "cameraBlocked": "The camera could not be used. Allow camera access for this site in your browser settings, or turn off Show my face in a bubble.",
-  "bubblePlaceholder": "Your face"
+  "bubblePlaceholder": "Your face",
+  "fullscreen": "Full screen while recording",
+  "fullscreenHint": "The board fills the screen once you start, with a small bar to stop or pause. Stopping brings the page back.",
+  "goFull": "Go full screen",
+  "exitFull": "Exit full screen",
+  "pensOpen": "Pens",
+  "pensClose": "Hide pens",
+  "turnPhone": "Turn your phone sideways for a bigger board.",
+  "fullBar": "Recording controls",
+  "stopShort": "Stop"
 }
