@@ -54,5 +54,14 @@ const credit = spawnSync(process.execPath, [fileURLToPath(new URL('./check-print
 say(credit.stdout.trim());
 if (credit.status !== 0) failed = true;
 
+// What's new dates must never be in the future (the page would show tomorrow's date). Today is taken in India time.
+{
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+  const entries = read('src/config/updateEntries.ts');
+  const future = [...new Set([...entries.matchAll(/date: '(\d{4}-\d{2}-\d{2})'/g)].map((match) => match[1]).filter((day) => day > today))];
+  if (future.length) { say(`FAIL: updateEntries.ts has dates after today (${today}): ${future.join(', ')}. Use today's real date.`); failed = true; }
+}
+
 say(failed ? '\nSome checks failed.' : '\nAll required checks passed.');
+
 process.exit(failed ? 1 : 0);
