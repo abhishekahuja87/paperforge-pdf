@@ -504,3 +504,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L161 | Speed and pitch changers keep the voice natural; sample plays from the middle | | |
 | L162 | Compress audio lands under the chosen size (1 to 25 MB) and explains the quality | | |
 | L163 | Voice recorder records, pauses, mixes music under the voice and saves | | |
+| L164 | Audio cutter: zoom in/out/to selection; several parts listed, reordered, ticked and joined; saved length matches | | |
