@@ -512,3 +512,5 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L169 | PDF tools (compress, protect, unlock, sanitize, flatten, extract text and images, grayscale, sample, table to Excel, WhatsApp chat): settings left, result boxes and Save together in the right panel; same files as before | | |
 | L170 | All other PDF tools (merge, split, rotate, organize, sign, redact, fill, booklet and the rest): settings left, button, Save banner and start over in the right panel; same files as before | | |
 | L166 | Whiteboard recorder: face bubble in the saved video, corner/size/shape/mirror, camera off after stop | | |
+| L167 | Whiteboard recorder: full screen while recording, small bar, Esc keeps recording, Stop returns to the page | | |
+| L171 | Whiteboard recorder teaching tools: shapes, maths text, clock/fraction/number line/graph/ruler/protractor, laser, pages, picture | | |
