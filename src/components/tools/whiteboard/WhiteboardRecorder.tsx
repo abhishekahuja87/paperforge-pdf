@@ -10,8 +10,10 @@ import { formatBytes } from '../../../lib/browserTools';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { useResultFile } from '../../../lib/useResultFile';
 import ui from '../../../locales/packs/whiteboardrec.ui.en.json';
+import face from '../../../locales/packs/screenrec.ui.en.json';
 import starters from '../../../locales/packs/whiteboardrec.examples.en.json';
 import { Board, BOARD_SIZE, PEN_ROLES, PEN_WIDTH, penColor, sampleStrokes, type BoardId, type PenRole, type ShapeId, type ToolId, type WidthId } from '../../../lib/whiteboard/board';
+import { bubbleBox, drawBubble, type BubbleOptions, type BubbleShapeId, type BubbleSizeId, type CornerId } from '../../../lib/screenrec/session';
 import { pickRecorderMime, startTake, stopStream, type Take } from '../../../lib/teleprompter/session';
 import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel } from '../media/MediaLayout';
@@ -19,17 +21,17 @@ import { ToolNotes } from '../../common/ToolNotes';
 import { buttonClass } from '../../common/styles';
 
 const STORAGE_KEY = 'mdu_whiteboard_rec_v1';
-interface Saved { board: BoardId; shape: ShapeId; width: WidthId; voice: boolean }
+interface Saved { board: BoardId; shape: ShapeId; width: WidthId; voice: boolean; bubble: BubbleOptions }
 type StarterId = keyof typeof starters;
 const STARTER_IDS = Object.keys(starters) as StarterId[];
-const DEFAULTS: Saved = { board: 'white', shape: 'wide', width: 'medium', voice: true };
+const DEFAULTS: Saved = { board: 'white', shape: 'wide', width: 'medium', voice: true, bubble: { show: false, corner: 'br', size: 'medium', shape: 'circle', mirror: true } };
 const names = <T extends Record<string, string>>(map: T) => (Object.keys(map) as (keyof T & string)[]).map((value) => ({ value, label: map[value]! }));
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
 function load(): Saved {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Partial<Saved> | null;
-    if (raw && typeof raw.board === 'string') return { ...DEFAULTS, ...raw };
+    if (raw && typeof raw.board === 'string') return { ...DEFAULTS, ...raw, bubble: { ...DEFAULTS.bubble, ...(raw.bubble ?? {}) } };
   } catch { /* nothing saved or storage blocked */ }
   return DEFAULTS;
 }
@@ -37,7 +39,7 @@ function load(): Saved {
 /** Draw on a board with your finger or a pen while you talk, and save a video of the drawing with your voice. */
 export const WhiteboardRecorder: React.FC = () => {
   const [saved, setSaved] = useState<Saved>(load);
-  const { board: look, shape, width, voice } = saved;
+  const { board: look, shape, width, voice, bubble } = saved;
   const size = BOARD_SIZE[shape];
   const canvas = useRef<HTMLCanvasElement>(null);
   const board = useMemo(() => new Board(size.width, size.height), [size.width, size.height]);
@@ -50,6 +52,7 @@ export const WhiteboardRecorder: React.FC = () => {
   const output = useResultFile();
   const take = useRef<Take | null>(null);
   const mic = useRef<MediaStream | null>(null);
+  const camera = useRef<{ stream: MediaStream; video: HTMLVideoElement } | null>(null);
   const clockStart = useRef(0);
   const clockBase = useRef(0);
   const drawing = useRef(false);
@@ -57,13 +60,24 @@ export const WhiteboardRecorder: React.FC = () => {
   const supported = choice !== null && typeof HTMLCanvasElement !== 'undefined' && 'captureStream' in HTMLCanvasElement.prototype;
 
   useEffect(() => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch { /* storage blocked */ } }, [saved]);
-  const repaint = () => { const ctx = canvas.current?.getContext('2d'); if (ctx) board.compose(ctx, look); };
+  const repaint = () => {
+    const ctx = canvas.current?.getContext('2d'); if (!ctx) return;
+    board.compose(ctx, look);
+    if (!bubble.show) return;
+    if (camera.current) { drawBubble(ctx, camera.current.video, board.width, board.height, bubble); return; }
+    // Not recording yet: a dashed circle shows where the face will be.
+    const { x, y, d } = bubbleBox(board.width, board.height, bubble);
+    ctx.save(); ctx.setLineDash([10, 8]); ctx.lineWidth = 3; ctx.strokeStyle = look === 'chalk' || look === 'black' ? '#e2e8f0' : '#64748b'; ctx.beginPath();
+    if (bubble.shape === 'circle') ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2); else ctx.roundRect(x, y, d, d, d * 0.18);
+    ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = ctx.strokeStyle; ctx.font = `${Math.round(d * 0.14)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ui.bubblePlaceholder, x + d / 2, y + d / 2); ctx.restore();
+  };
   useEffect(() => { board.setTheme(look); repaint(); // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [board, look, shape]);
+  }, [board, look, shape, bubble.show, bubble.corner, bubble.size, bubble.shape]);
   useEffect(() => { if (!recording) return undefined; const timer = window.setInterval(repaint, 40); return () => window.clearInterval(timer); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recording, board, look]);
   useEffect(() => { if (!recording || paused) return undefined; const timer = window.setInterval(() => setSeconds(clockBase.current + (performance.now() - clockStart.current) / 1000), 250); return () => window.clearInterval(timer); }, [recording, paused]);
-  useEffect(() => () => { void take.current?.stop(); stopStream(mic.current); }, []);
+  const closeCamera = () => { stopStream(camera.current?.stream ?? null); camera.current = null; };
+  useEffect(() => () => { void take.current?.stop(); stopStream(mic.current); closeCamera(); }, []);
 
   const point = (event: React.PointerEvent<HTMLCanvasElement>): [number, number] => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -84,7 +98,7 @@ export const WhiteboardRecorder: React.FC = () => {
   const up = () => { if (!drawing.current) return; drawing.current = false; board.finish(); setStrokes(board.strokes.length); repaint(); };
 
   const change = (patch: Partial<Saved>) => { output.clear(); setSaved((current) => ({ ...current, ...patch })); };
-  const applyStarter = (id: StarterId) => { const s = starters[id]; const next: Saved = { board: s.board as BoardId, shape: s.shape as ShapeId, width: s.width as WidthId, voice: s.voice }; if (next.shape !== shape) setStrokes(0); change(next); };
+  const applyStarter = (id: StarterId) => { const s = starters[id]; const next: Saved = { board: s.board as BoardId, shape: s.shape as ShapeId, width: s.width as WidthId, voice: s.voice, bubble }; if (next.shape !== shape) setStrokes(0); change(next); };
   const activeStarter = STARTER_IDS.find((id) => (['board', 'shape', 'width', 'voice'] as const).every((field) => starters[id][field] === saved[field])) ?? '';
   const undo = () => { if (board.undo()) { setStrokes(board.strokes.length); repaint(); } };
   const clear = () => { board.clear(); setStrokes(0); repaint(); };
@@ -95,7 +109,17 @@ export const WhiteboardRecorder: React.FC = () => {
     setMessage(''); output.clear();
     let sound: MediaStream | null = null;
     if (voice) { try { sound = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch { setMessage(ui.denied); return; } }
-    mic.current = sound; repaint();
+    mic.current = sound;
+    if (bubble.show) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false });
+        const video = document.createElement('video'); video.muted = true; video.playsInline = true; video.srcObject = stream;
+        await video.play().catch(() => undefined);
+        if (!video.videoWidth) await new Promise<void>((resolve) => { video.addEventListener('loadedmetadata', () => resolve(), { once: true }); window.setTimeout(resolve, 4000); });
+        camera.current = { stream, video };
+      } catch { stopStream(sound); mic.current = null; setMessage(ui.cameraBlocked); return; }
+    }
+    repaint();
     const picture = element.captureStream(30);
     const mixed = new MediaStream([...picture.getVideoTracks(), ...(sound?.getAudioTracks() ?? [])]);
     take.current = startTake(mixed, choice);
@@ -106,10 +130,10 @@ export const WhiteboardRecorder: React.FC = () => {
     const current = take.current; if (!current) return;
     take.current = null; setRecording(false); setPaused(false);
     try {
-      const done = await current.stop(); stopStream(mic.current); mic.current = null;
+      const done = await current.stop(); stopStream(mic.current); mic.current = null; closeCamera(); repaint();
       if (done.seconds < 1.5 || done.blob.size === 0) { setMessage(ui.tooShort); return; }
       output.set(done.blob, generateFileName('whiteboard', done.extension), { detail: `${clock(done.seconds)}, ${formatBytes(done.blob.size)}`, key: done.extension });
-    } catch { setMessage(ui.failed); }
+    } catch { closeCamera(); setMessage(ui.failed); }
   };
   const startAgain = () => { board.clear(); setStrokes(0); setTool('main'); output.clear(); setMessage(''); setSaved(DEFAULTS); repaint(); };
 
@@ -156,6 +180,19 @@ export const WhiteboardRecorder: React.FC = () => {
                   <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { if (recording || value === shape) return; board.clear(); setStrokes(0); change({ shape: value as ShapeId }); }} options={names(ui.shapes)} />
                   <p className="mt-1 text-[11px] text-slate-500">{ui.shapeHint}</p></div>
                 <Toggle label={ui.voice} hint={ui.voiceHint} checked={voice} onChange={(value) => { if (!recording) change({ voice: value }); }} />
+                <Toggle label={face.face} hint={face.faceHint} checked={bubble.show} onChange={(value) => { if (!recording) change({ bubble: { ...bubble, show: value } }); }} />
+                {bubble.show && (
+                  <div className="space-y-3">
+                    <p className="text-[11px] text-slate-500">{ui.bubbleHint}</p>
+                    <div><p className="mb-1 text-xs font-semibold text-slate-700">{face.corner}</p>
+                      <ChoiceButtons label={face.corner} value={bubble.corner} onChange={(value) => { if (!recording) change({ bubble: { ...bubble, corner: value as CornerId } }); }} options={names(face.corners)} /></div>
+                    <div><p className="mb-1 text-xs font-semibold text-slate-700">{face.bubbleSize}</p>
+                      <ChoiceButtons label={face.bubbleSize} value={bubble.size} onChange={(value) => { if (!recording) change({ bubble: { ...bubble, size: value as BubbleSizeId } }); }} options={names(face.sizes)} /></div>
+                    <div><p className="mb-1 text-xs font-semibold text-slate-700">{face.shape}</p>
+                      <ChoiceButtons label={face.shape} value={bubble.shape} onChange={(value) => { if (!recording) change({ bubble: { ...bubble, shape: value as BubbleShapeId } }); }} options={names(face.shapes)} /></div>
+                    <Toggle label={face.mirror} hint={face.mirrorHint} checked={bubble.mirror} onChange={(value) => { if (!recording) change({ bubble: { ...bubble, mirror: value } }); }} />
+                  </div>
+                )}
               </div>
             </div>
           </div>

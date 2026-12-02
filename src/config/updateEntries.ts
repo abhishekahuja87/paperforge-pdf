@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-02',
+    path: '/whiteboard-lesson-recorder',
+    tool: 'Whiteboard Lesson Recorder',
+    title: 'New: show your face in a bubble while you draw',
+    summary: 'Tick Show my face in a bubble to put your camera in a corner of the video, with your choice of corner, size, shape and mirror. A dashed circle shows where it will be.',
+  },
+  {
+    date: '2026-12-02',
     path: '/organize-pdf',
     tool: 'Organize PDF',
     title: 'Full screen pages, more room for options',
@@ -214,7 +221,7 @@ export const ENTRIES: SiteUpdate[] = [
     summary: 'Besides WAV, you can now save a smaller M4A that plays on every phone, a tiny Opus file for voice, a lossless FLAC, or an iPhone ringtone (M4R, up to 40 seconds). Each type shows its file size before you save.',
   },
   {
-    date: '2026-12-03',
+    date: '2026-12-02',
     path: '/json-formatter',
     tool: 'JSON formatter, viewer, JSON to CSV, Base64, URL, timestamp, UUID, colour, password and lorem ipsum tools',
     title: 'Input on the left, live result on the right',
@@ -228,14 +235,14 @@ export const ENTRIES: SiteUpdate[] = [
     summary: 'Changing seats in a row, adding or fixing a name, or changing the order updates the plan at once. Seats you already swapped stay where they are. Make a new plan is only for mixing everyone up again.',
   },
   {
-    date: '2026-12-03',
+    date: '2026-12-02',
     path: '/menu-board-display',
     tool: 'Menu and Price Board Display',
     title: 'Twelve ready boards, picture cards and a background picture',
     summary: 'Pick a cafe, restaurant, juice bar, bakery, sweet shop, pizza, tea stall, ice cream, salon, thali, specials or price list board, each with its own colours and layout. Show items as a list, two columns or picture cards, add emoji icons and a faded background picture.',
   },
   {
-    date: '2026-12-03',
+    date: '2026-12-02',
     path: '/step-by-step-routine-display',
     tool: 'All display tools',
     title: '19 screen colours, adjustable sizes and ready to show at once',

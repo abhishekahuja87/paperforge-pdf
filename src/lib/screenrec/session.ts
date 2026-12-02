@@ -34,11 +34,17 @@ export function drawScreen(ctx: CanvasRenderingContext2D, video: HTMLVideoElemen
   const scale = Math.min(W / vw, H / vh); const w = vw * scale, h = vh * scale; ctx.drawImage(video, (W - w) / 2, (H - h) / 2, w, h);
 }
 
+/** Where the bubble sits on a picture of this size: its top left corner and its width. */
+export function bubbleBox(W: number, H: number, bubble: BubbleOptions): { x: number; y: number; d: number } {
+  const d = Math.round(Math.min(W, H) * SIZE_SHARE[bubble.size]); const margin = Math.round(Math.min(W, H) * 0.035);
+  const x = bubble.corner === 'bl' || bubble.corner === 'tl' ? margin : W - margin - d; const y = bubble.corner === 'tl' || bubble.corner === 'tr' ? margin : H - margin - d;
+  return { x, y, d };
+}
+
 /** Draws the camera in a bubble in a corner, with a white edge. */
 export function drawBubble(ctx: CanvasRenderingContext2D, camera: HTMLVideoElement, W: number, H: number, bubble: BubbleOptions) {
   const vw = camera.videoWidth, vh = camera.videoHeight; if (!bubble.show || !vw || !vh) return;
-  const d = Math.round(Math.min(W, H) * SIZE_SHARE[bubble.size]); const margin = Math.round(Math.min(W, H) * 0.035);
-  const x = bubble.corner === 'bl' || bubble.corner === 'tl' ? margin : W - margin - d; const y = bubble.corner === 'tl' || bubble.corner === 'tr' ? margin : H - margin - d;
+  const { x, y, d } = bubbleBox(W, H, bubble);
   ctx.save();
   ctx.beginPath();
   if (bubble.shape === 'circle') ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2); else ctx.roundRect(x, y, d, d, d * 0.18);

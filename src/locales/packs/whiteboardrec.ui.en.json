@@ -59,5 +59,8 @@
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to start over",
   "notSaved": "Your drawing and recording stay on this device and are never uploaded. Only your starter choices are remembered in this browser.",
-  "boardLabel": "Drawing board"
+  "boardLabel": "Drawing board",
+  "bubbleHint": "Your face is drawn on the board in the corner you choose, so keep your writing away from it. A dashed circle shows where it will be.",
+  "cameraBlocked": "The camera could not be used. Allow camera access for this site in your browser settings, or turn off Show my face in a bubble.",
+  "bubblePlaceholder": "Your face"
 }
