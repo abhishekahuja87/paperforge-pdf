@@ -10,6 +10,14 @@
         "Pick a pen colour or the eraser and a thickness. Under More options you can change the board to white, grid paper, chalkboard or black, and the shape to wide, tall or square. To show your face too, tick Show my face in a bubble, then choose its corner, size and shape."
       ],
       [
+        "Add shapes, text and teaching aids",
+        "Under Teaching tools pick Line, Arrow, Box, Circle or Triangle and drag on the board; tick Fill for a soft tint. Text types a label with maths symbols such as ×, ÷, √, π and ², and Teaching aid places a clock, fraction circle or bar, number line, graph axes, ruler or protractor with a tap. Laser pointer draws a red trail that fades, for pointing without leaving marks."
+      ],
+      [
+        "Use pages and a picture",
+        "Use New page for a fresh board and the arrows to move between pages; Undo and Delete page work per page. Under More options, Add a picture to draw over a diagram or a worksheet. The saved video shows whichever page you are on."
+      ],
+      [
         "Start recording and draw",
         "Tap Start recording and allow your microphone. Draw or write with your finger, a pen or the mouse while you explain. Use Undo to remove the last line, and Pause when you need a break. By default the board fills the screen while you record, with a small bar for Stop, Pause, the timer and a fold-out of pens."
       ],
@@ -63,6 +71,14 @@
         [
           "Is my drawing or voice uploaded anywhere?",
           "No. The drawing and your voice are recorded on your own device, so nothing is sent to {{siteName}} or anyone else. The video stays in memory until you save it, and only your starter choices are remembered."
+        ],
+        [
+          "Can I draw neat shapes and use a clock or number line?",
+          "Yes. Pick Box, Circle, Triangle, Line or Arrow and drag. Teaching aid places a clock, fraction circle or bar, number line, graph axes, ruler or protractor for you to draw on."
+        ],
+        [
+          "Can I have more than one page, or draw over a picture?",
+          "Yes. New page adds a board and the arrows switch between them. Add a picture puts an image behind the drawing on the current page. Pages and the picture are not kept after you leave."
         ]
       ]
     }
@@ -84,6 +100,12 @@
             "Clear the board between ideas rather than filling it, and use Pause for a break so the video stays tight.",
             "A face bubble makes a lesson feel personal. Put it in a corner you will not write in (bottom right suits most left-to-right writing), choose Small if you need the whole board, and check the dashed circle before you begin, because anything drawn under the bubble is hidden in the video.",
             "Full screen gives you the biggest writing area, which matters on a phone. On a wide board, turn the phone sideways; a tall board suits a phone held upright. The screen is also kept awake while you record, where your browser allows it."
+          ]
+        },
+        {
+          "heading": "Teaching tools",
+          "paragraphs": [
+            "Clean shapes, typed text with maths symbols and ready-made aids such as a clock, fractions, a number line, graph axes, a ruler and a protractor save you drawing them by hand, so you spend the lesson explaining. The laser pointer shows where you mean without leaving a mark, and pages let you move on without erasing what you just taught."
           ]
         },
         {

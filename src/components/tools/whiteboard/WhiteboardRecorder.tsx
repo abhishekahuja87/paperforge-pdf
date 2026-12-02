@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Maximize2, Minimize2, Pause, Pencil, Play, Square, Undo2, Video } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Pencil, Play, Plus, Square, Undo2, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { Toggle, heading } from '../../common/PanelKit';
@@ -12,9 +12,10 @@ import { useResultFile } from '../../../lib/useResultFile';
 import ui from '../../../locales/packs/whiteboardrec.ui.en.json';
 import face from '../../../locales/packs/screenrec.ui.en.json';
 import starters from '../../../locales/packs/whiteboardrec.examples.en.json';
-import { Board, BOARD_SIZE, PEN_ROLES, PEN_WIDTH, penColor, sampleStrokes, type BoardId, type PenRole, type ShapeId, type ToolId, type WidthId } from '../../../lib/whiteboard/board';
+import { Board, BOARD_SIZE, PEN_ROLES, PEN_WIDTH, TEXT_SIZE, penColor, sampleStrokes, type Page, type BoardId, type PenRole, type ShapeId, type ToolId, type WidthId, type TextSizeId } from '../../../lib/whiteboard/board';
 import { bubbleBox, drawBubble, type BubbleOptions, type BubbleShapeId, type BubbleSizeId, type CornerId } from '../../../lib/screenrec/session';
 import { pickRecorderMime, startTake, stopStream, type Take } from '../../../lib/teleprompter/session';
+import { TeachingTools, TEACH_DEFAULTS, MODES, type Mode, type Teach } from './TeachingTools';
 import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
@@ -44,6 +45,12 @@ export const WhiteboardRecorder: React.FC = () => {
   const canvas = useRef<HTMLCanvasElement>(null);
   const board = useMemo(() => new Board(size.width, size.height), [size.width, size.height]);
   const [tool, setTool] = useState<ToolId>('main');
+  const [teach, setTeach] = useState<Teach>(TEACH_DEFAULTS);
+  const pagesData = useRef<Page[]>([{ strokes: [], image: null }]);
+  const [pageCount, setPageCount] = useState(1);
+  const [pageIndex, setPageIndex] = useState(0);
+  const [hasPicture, setHasPicture] = useState(false);
+  const pictureUrl = useRef<string | null>(null);
   const [strokes, setStrokes] = useState(0);
   const [recording, setRecording] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -83,7 +90,7 @@ export const WhiteboardRecorder: React.FC = () => {
   }, [recording, board, look]);
   useEffect(() => { if (!recording || paused) return undefined; const timer = window.setInterval(() => setSeconds(clockBase.current + (performance.now() - clockStart.current) / 1000), 250); return () => window.clearInterval(timer); }, [recording, paused]);
   const closeCamera = () => { stopStream(camera.current?.stream ?? null); camera.current = null; };
-  useEffect(() => () => { void take.current?.stop(); stopStream(mic.current); closeCamera(); void wake.current?.release().catch(() => undefined); }, []);
+  useEffect(() => () => { void take.current?.stop(); stopStream(mic.current); closeCamera(); void wake.current?.release().catch(() => undefined); if (pictureUrl.current) URL.revokeObjectURL(pictureUrl.current); }, []);
 
   /** Full screen: the real browser full screen where it exists, and always a page-sized cover, so phones that cannot do the real one still work. */
   const enterFull = () => {
@@ -109,25 +116,61 @@ export const WhiteboardRecorder: React.FC = () => {
     const rect = event.currentTarget.getBoundingClientRect();
     return [((event.clientX - rect.left) / rect.width) * board.width, ((event.clientY - rect.top) / rect.height) * board.height];
   };
+  /** The kind of mark in use: the eraser is always free-hand, so choosing it overrides a shape. */
+  const active: Mode = tool === 'eraser' && teach.mode !== 'laser' ? 'free' : teach.mode;
   const down = (event: React.PointerEvent<HTMLCanvasElement>) => {
     if (event.button > 0) return;
-    event.currentTarget.setPointerCapture(event.pointerId); drawing.current = true; output.clear();
-    const [x, y] = point(event); board.begin(tool, PEN_WIDTH[width], x, y); repaint();
+    event.currentTarget.setPointerCapture(event.pointerId); output.clear();
+    const [x, y] = point(event);
+    const role = tool === 'eraser' ? 'main' : tool;
+    if (active === 'laser') { drawing.current = true; board.pointLaser([x, y]); repaint(); return; }
+    if (active === 'text') {
+      if (!teach.text.trim()) { setMessage(ui.textNeeded); return; }
+      setMessage(''); board.addText(role, teach.text.trim(), TEXT_SIZE[teach.textSize as TextSizeId], x, y); setStrokes(board.strokes.length); repaint(); return;
+    }
+    if (active === 'aid') { board.addAid(role, teach.aid, PEN_WIDTH[width as WidthId], x, y); setStrokes(board.strokes.length); repaint(); return; }
+    drawing.current = true;
+    if (active === 'free') board.begin(tool, PEN_WIDTH[width as WidthId], x, y); else board.beginShape(active, role, PEN_WIDTH[width as WidthId], teach.fill, x, y);
+    repaint();
   };
   const move = (event: React.PointerEvent<HTMLCanvasElement>) => {
     if (!drawing.current) return;
     const events = (event.nativeEvent as PointerEvent).getCoalescedEvents?.() ?? [];
     const rect = event.currentTarget.getBoundingClientRect();
-    for (const item of events.length > 0 ? events : [event.nativeEvent as PointerEvent]) board.extend(((item.clientX - rect.left) / rect.width) * board.width, ((item.clientY - rect.top) / rect.height) * board.height);
+    for (const item of events.length > 0 ? events : [event.nativeEvent as PointerEvent]) {
+      const x = ((item.clientX - rect.left) / rect.width) * board.width, y = ((item.clientY - rect.top) / rect.height) * board.height;
+      if (active === 'laser') board.pointLaser([x, y]); else if (active === 'free') board.extend(x, y); else board.extendShape(x, y);
+    }
     repaint();
   };
-  const up = () => { if (!drawing.current) return; drawing.current = false; board.finish(); setStrokes(board.strokes.length); repaint(); };
+  const up = () => {
+    if (!drawing.current) return; drawing.current = false;
+    if (active === 'laser') { if (!recording) board.pointLaser(null); repaint(); return; }
+    if (active === 'free') board.finish(); else board.finishShape();
+    setStrokes(board.strokes.length); repaint();
+  };
 
   const change = (patch: Partial<Saved>) => { output.clear(); setSaved((current) => ({ ...current, ...patch })); };
   const applyStarter = (id: StarterId) => { const s = starters[id]; const next: Saved = { board: s.board as BoardId, shape: s.shape as ShapeId, width: s.width as WidthId, voice: s.voice, bubble, fullscreen }; if (next.shape !== shape) setStrokes(0); change(next); };
   const activeStarter = STARTER_IDS.find((id) => (['board', 'shape', 'width', 'voice'] as const).every((field) => starters[id][field] === saved[field])) ?? '';
   const undo = () => { if (board.undo()) { setStrokes(board.strokes.length); repaint(); } };
   const clear = () => { board.clear(); setStrokes(0); repaint(); };
+  const savePage = () => { pagesData.current[pageIndex] = board.getPage(); };
+  const showPage = (index: number) => { board.setPage(pagesData.current[index]!); setPageIndex(index); setStrokes(board.strokes.length); setHasPicture(board.image !== null); repaint(); };
+  const goPage = (index: number) => { if (index < 0 || index >= pageCount || index === pageIndex) return; output.clear(); savePage(); showPage(index); };
+  const newPage = () => { output.clear(); savePage(); pagesData.current.splice(pageIndex + 1, 0, { strokes: [], image: null }); setPageCount(pagesData.current.length); showPage(pageIndex + 1); };
+  const deletePage = () => {
+    if (pagesData.current.length < 2) { clear(); removePicture(); return; }
+    pagesData.current.splice(pageIndex, 1); setPageCount(pagesData.current.length); showPage(Math.min(pageIndex, pagesData.current.length - 1));
+  };
+  const removePicture = () => { board.setImage(null); setHasPicture(false); if (pictureUrl.current) { URL.revokeObjectURL(pictureUrl.current); pictureUrl.current = null; } repaint(); };
+  const addPicture = (file: File | undefined) => {
+    if (!file) return;
+    const url = URL.createObjectURL(file); const image = new Image();
+    image.onload = () => { if (pictureUrl.current) URL.revokeObjectURL(pictureUrl.current); pictureUrl.current = url; board.setImage(image); setHasPicture(true); output.clear(); repaint(); };
+    image.onerror = () => { URL.revokeObjectURL(url); setMessage(ui.pictureFailed); };
+    image.src = url;
+  };
   const addSample = () => { board.add(sampleStrokes(board.width, board.height)); setStrokes(board.strokes.length); repaint(); };
 
   const begin = async () => {
@@ -163,7 +206,7 @@ export const WhiteboardRecorder: React.FC = () => {
       output.set(done.blob, generateFileName('whiteboard', done.extension), { detail: `${clock(done.seconds)}, ${formatBytes(done.blob.size)}`, key: done.extension });
     } catch { closeCamera(); setMessage(ui.failed); }
   };
-  const startAgain = () => { board.clear(); setStrokes(0); setTool('main'); output.clear(); setMessage(''); setSaved(DEFAULTS); repaint(); };
+  const startAgain = () => { board.setPage({ strokes: [], image: null }); pagesData.current = [board.getPage()]; setPageCount(1); setPageIndex(0); removePicture(); setTeach(TEACH_DEFAULTS); setStrokes(0); setTool('main'); output.clear(); setMessage(''); setSaved(DEFAULTS); repaint(); };
 
   const dark = look === 'chalk' || look === 'black';
   const swatch = (role: PenRole) => penColor(look, role);
@@ -183,6 +226,7 @@ export const WhiteboardRecorder: React.FC = () => {
         <MakerSection step={2} title={ui.board} openAlways rememberAs="whiteboard-2">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.boardHint}</p>
+            <TeachingTools value={teach} onChange={(patch) => { if (patch.mode && tool === 'eraser' && patch.mode !== 'free') setTool('main'); setMessage(''); setTeach((current) => ({ ...current, ...patch })); }} />
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label={ui.pen}>
               {PEN_ROLES.map((role) => (
                 <button key={role} type="button" aria-pressed={tool === role} aria-label={ui.pens[role]} title={ui.pens[role]} onClick={() => setTool(role)}
@@ -193,7 +237,7 @@ export const WhiteboardRecorder: React.FC = () => {
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.thickness}</p>
               <ChoiceButtons label={ui.thickness} value={width} onChange={(value) => change({ width: value as WidthId })} options={names(ui.widths)} /></div>
             <div ref={stage} className={full ? 'fixed inset-0 z-[100] flex flex-col items-center justify-center gap-2 bg-slate-900 p-2' : ''}>
-              <div className="mx-auto" style={{ width: full ? `min(100%, calc((100dvh - ${pensOpen ? '9.5rem' : '5.5rem'}) * ${aspect}))` : `min(100%, ${70 * aspect}vh)` }}>
+              <div className="mx-auto" style={{ width: full ? `min(100%, calc((100dvh - ${pensOpen ? '13.5rem' : '5.5rem'}) * ${aspect}))` : `min(100%, ${70 * aspect}vh)` }}>
                 <canvas ref={canvas} width={size.width} height={size.height} role="img" aria-label={ui.boardLabel} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
                   className="block h-auto w-full touch-none rounded-xl border border-slate-300" style={{ aspectRatio: `${size.width} / ${size.height}`, cursor: 'crosshair', touchAction: 'none' }} />
               </div>
@@ -210,6 +254,19 @@ export const WhiteboardRecorder: React.FC = () => {
                       <button type="button" onClick={undo} disabled={strokes === 0} className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-slate-500 bg-slate-800 px-3 text-xs font-bold text-white disabled:opacity-40"><Undo2 className="h-4 w-4" aria-hidden="true" />{ui.undo}</button>
                     </div>
                   )}
+                  {pensOpen && (
+                    <div className="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label={ui.tools}>
+                      {MODES.map((id) => (
+                        <button key={id} type="button" aria-pressed={teach.mode === id} onClick={() => { if (tool === 'eraser' && id !== 'free') setTool('main'); setMessage(''); setTeach((current) => ({ ...current, mode: id })); }}
+                          className={`min-h-10 rounded-lg border px-2.5 text-xs font-bold ${teach.mode === id ? 'border-orange-300 bg-orange-100 text-orange-900' : 'border-slate-500 bg-slate-800 text-white'}`}>{(ui.modes as Record<string, string>)[id]}</button>
+                      ))}
+                      <span className="mx-1 text-xs font-bold text-slate-300" aria-live="polite">{ui.pageOf.replace('{page}', String(pageIndex + 1)).replace('{total}', String(pageCount))}</span>
+                      <button type="button" onClick={() => goPage(pageIndex - 1)} disabled={pageIndex === 0} aria-label={ui.prevPage} className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-slate-500 bg-slate-800 text-white disabled:opacity-40"><ChevronLeft className="h-4 w-4" aria-hidden="true" /></button>
+                      <button type="button" onClick={() => goPage(pageIndex + 1)} disabled={pageIndex >= pageCount - 1} aria-label={ui.nextPage} className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-slate-500 bg-slate-800 text-white disabled:opacity-40"><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
+                      <button type="button" onClick={newPage} aria-label={ui.newPage} className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-slate-500 bg-slate-800 text-white"><Plus className="h-4 w-4" aria-hidden="true" /></button>
+                    </div>
+                  )}
+                  {message && <p className="text-center text-xs font-semibold text-orange-200">{message}</p>}
                   <div className="flex items-center justify-center gap-2">
                     <button type="button" onClick={() => void stop()} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-red-600 px-4 text-sm font-bold text-white"><Square className="h-4 w-4 fill-white" aria-hidden="true" />{ui.stopShort}</button>
                     <button type="button" onClick={pause} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-500 bg-slate-800 px-3 text-sm font-bold text-white">{paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}{paused ? ui.resume : ui.pause}</button>
@@ -224,12 +281,29 @@ export const WhiteboardRecorder: React.FC = () => {
               <button type="button" onClick={undo} disabled={strokes === 0} className={buttonClass}><Undo2 className="h-4 w-4" aria-hidden="true" />{ui.undo}</button>
               <ConfirmButton label={ui.clear} confirmLabel={ui.clearConfirm} onConfirm={clear} disabled={strokes === 0} />
             </div>
+            <div className="space-y-1" role="group" aria-label={ui.pages}>
+              <p className="text-xs font-semibold text-slate-700">{ui.pages}</p>
+              <div className="flex flex-wrap items-center gap-2">
+                <button type="button" onClick={() => goPage(pageIndex - 1)} disabled={pageIndex === 0} aria-label={ui.prevPage} className={buttonClass}><ChevronLeft className="h-4 w-4" aria-hidden="true" /></button>
+                <span className="min-w-24 text-center text-xs font-bold text-slate-800" aria-live="polite">{ui.pageOf.replace('{page}', String(pageIndex + 1)).replace('{total}', String(pageCount))}</span>
+                <button type="button" onClick={() => goPage(pageIndex + 1)} disabled={pageIndex >= pageCount - 1} aria-label={ui.nextPage} className={buttonClass}><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
+                <button type="button" onClick={newPage} className={buttonClass}><Plus className="h-4 w-4" aria-hidden="true" />{ui.newPage}</button>
+                <ConfirmButton label={ui.deletePage} confirmLabel={ui.deletePageConfirm} onConfirm={deletePage} disabled={pageCount < 2 && strokes === 0 && !hasPicture} />
+              </div>
+              <p className="text-[11px] text-slate-500">{ui.pagesHint}</p>
+            </div>
             <div>
               <div className="mt-3 space-y-3">
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.background}</p>
                   <ChoiceButtons label={ui.background} value={look} onChange={(value) => change({ board: value as BoardId })} options={names(ui.boards)} /></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.picture}</p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className={`${buttonClass} cursor-pointer`}>{ui.addPicture}<input type="file" accept="image/*" className="sr-only" onChange={(event) => { addPicture(event.target.files?.[0]); event.target.value = ''; }} /></label>
+                    {hasPicture && <button type="button" onClick={removePicture} className={buttonClass}>{ui.removePicture}</button>}
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-500">{ui.pictureHint}</p></div>
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shape}</p>
-                  <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { if (recording || value === shape) return; board.clear(); setStrokes(0); change({ shape: value as ShapeId }); }} options={names(ui.shapes)} />
+                  <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { if (recording || value === shape) return; board.clear(); board.setImage(null); pagesData.current = [{ strokes: board.strokes, image: null }]; setPageCount(1); setPageIndex(0); setHasPicture(false); setStrokes(0); change({ shape: value as ShapeId }); }} options={names(ui.shapes)} />
                   <p className="mt-1 text-[11px] text-slate-500">{ui.shapeHint}</p></div>
                 <Toggle label={ui.voice} hint={ui.voiceHint} checked={voice} onChange={(value) => { if (!recording) change({ voice: value }); }} />
                 <Toggle label={ui.fullscreen} hint={ui.fullscreenHint} checked={fullscreen} onChange={(value) => { if (!recording) change({ fullscreen: value }); }} />

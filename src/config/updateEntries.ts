@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-02',
     path: '/whiteboard-lesson-recorder',
     tool: 'Whiteboard Lesson Recorder',
+    title: 'New: teaching tools for explaining',
+    summary: 'Neat shapes, typed text with maths symbols, a clock, fractions, number line, graph axes, ruler and protractor, a laser pointer, several pages and a picture to draw over.',
+  },
+  {
+    date: '2026-12-02',
+    path: '/whiteboard-lesson-recorder',
+    tool: 'Whiteboard Lesson Recorder',
     title: 'New: full screen while you record',
     summary: 'The board fills the screen when you start, with a small bar for Stop, Pause, the timer and a pen fold-out. Stop brings the page back.',
   },
