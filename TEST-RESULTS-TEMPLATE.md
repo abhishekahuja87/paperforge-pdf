@@ -499,3 +499,8 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L156 | Good to know notes: single plain column, no box | | |
 | L157 | Seating plan updates live when seats per row, names or order change; swaps kept | | |
 | L158 | Audio cutter saves WAV, M4A, Opus, FLAC and M4R; sizes shown match; hides unsupported types | | |
+| L159 | Audio toolkit: 18 pages open from the Audio and video topic, each saves a file that plays | | |
+| L160 | MP3 saving works after installing @breezystack/lamejs (converter, bitrate changer, cutter) | | |
+| L161 | Speed and pitch changers keep the voice natural; sample plays from the middle | | |
+| L162 | Compress audio lands under the chosen size (1 to 25 MB) and explains the quality | | |
+| L163 | Voice recorder records, pauses, mixes music under the voice and saves | | |

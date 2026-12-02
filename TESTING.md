@@ -1580,3 +1580,18 @@ Checked at 1366 x 768, 768 x 1024 and 375 x 812: the preview label stays below t
 - [ ] Seating plan: change Seats in each row and the plan and swap grid redo themselves at once (no button). Add, remove or fix the spelling of a name: seats already swapped stay put and a fixed name keeps its seat. Changing Order rebuilds the plan; Make a new plan mixes everyone up again.
 - [ ] Seating plan: clear the names and refresh, the names box stays empty and a "Fill with sample names" button shows under it; tapping it fills the 16 sample names and the plan appears. The button disappears once there are names.
 - [ ] Audio cutter and joiner: the File type choice shows each type with its size (WAV, M4A, Opus (OGG), FLAC, iPhone ringtone M4R). Save each: the file plays, the name ends .wav / .m4a / .ogg / .flac / .m4r, and the size is close to the one shown. A browser without an encoder (some Firefox or older ones) hides M4A, Opus and M4R but always keeps WAV and FLAC. A ringtone part longer than 40 seconds shows the red note and will not save. Quality (Smaller file) makes M4A and Opus clearly smaller.
+
+## Audio toolkit (18 separate pages)
+
+Needs `pnpm add @breezystack/lamejs` first (MP3). Use a 20-second MP3 and a short MP4 with sound.
+
+- [ ] Audio converter (/audio-converter): saves MP3, M4A, Opus, FLAC and WAV; each plays; the size shown first is close to the saved size; types the browser cannot make are not offered.
+- [ ] Compress audio (/compress-audio): choosing 1, 2, 5, 10, 16 or 25 MB gives a file under that size; the note says the quality used; a file already small says so; a long file asking for under 24 kbps warns.
+- [ ] Extract audio from video (/extract-audio-from-video) and Video to MP3 (/video-to-mp3-converter): an MP4 and a MOV give the right length of sound; a video with no sound shows the error; the video is not changed.
+- [ ] Audio speed changer: 1.5x with Keep the pitch gives a file 2/3 as long with the same voice pitch; unticked gives a higher voice; 0.5x doubles the length; the sample plays 15 seconds from the middle.
+- [ ] Audio pitch changer: +12 notes is one octave up with the same length; Keep the same length unticked also shortens the file.
+- [ ] Reverse audio, Audio looper (4 repeats with a Short join is about 4 x length minus 3 joins; no click at the join), Volume booster (+12 dB with soft peaks is louder and does not crackle), Bass booster, Equalizer (presets move the sliders; moving a slider clears the preset), Echo and Reverb (file is a little longer; sample plays).
+- [ ] MP3 bitrate changer: 64 to 320 kbps; the saved size matches the size shown.
+- [ ] Voice recorder: allow the microphone; Pause and Carry on keep one recording; Stop shows Polish it; a music file plays under the voice and fades out; the blocked-microphone message shows when blocked.
+- [ ] Online metronome (tempo 30 to 240, 2 to 7 beats, accent), White noise generator (1 to 30 minutes, exact length), Binaural beats generator (left and right tones differ by the beat): each plays in the preview and saves.
+- [ ] Every page: Start with another file clears everything; Listen first is not shown for the converter, compress, extract, video to MP3 and bitrate pages.

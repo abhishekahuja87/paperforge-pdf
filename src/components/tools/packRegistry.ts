@@ -36,6 +36,7 @@ import { CHARTVIDEO_COMPONENTS } from './chartvideo/registry';
 import { PHOTOSTORY_COMPONENTS } from './photostory/registry';
 import { CAPTIONS_COMPONENTS } from './captions/registry';
 import { AUDIOCLIP_COMPONENTS } from './audioclip/registry';
+import { AUDIOTOOLS_COMPONENTS } from './audiotools/registry';
 import { APPDEMO_COMPONENTS } from './appdemo/registry';
 import { VIDEOCOMPRESS_COMPONENTS } from './videoedit/registry';
 import { VOICECLEAN_COMPONENTS } from './voiceclean/registry';
@@ -99,6 +100,7 @@ export const PACK_COMPONENTS: Record<string, ComponentType> = {
   ...PHOTOSTORY_COMPONENTS,
   ...CAPTIONS_COMPONENTS,
   ...AUDIOCLIP_COMPONENTS,
+  ...AUDIOTOOLS_COMPONENTS,
   ...APPDEMO_COMPONENTS,
   ...VIDEOCOMPRESS_COMPONENTS,
   ...VOICECLEAN_COMPONENTS,
