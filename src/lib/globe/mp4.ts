@@ -65,3 +65,29 @@ export function writeMp4(samples: Mp4Sample[], description: Uint8Array, width: n
   if (audio) for (const sample of audio.samples) { out.set(sample, at); at += sample.length; }
   return out;
 }
+
+/** An audio-only file (.m4a, or .m4r for an iPhone ringtone) holding one AAC track. */
+export function writeM4a(audio: Mp4Audio, bitrate = 128000): Uint8Array {
+  const count = audio.samples.length;
+  const duration = count * 1024;
+  const ftyp = box('ftyp', ascii('M4A '), u32(0), ascii('M4A '), ascii('mp42'), ascii('isom'));
+  const build = (offset: number) => {
+    const esds = full('esds', 0, 0, descriptor(0x03, u16(0), new Uint8Array([0]), descriptor(0x04, new Uint8Array([0x40, 0x15]), zeros(3), u32(bitrate * 1.5), u32(bitrate), descriptor(0x05, audio.description)), descriptor(0x06, new Uint8Array([2]))));
+    const mp4a = box('mp4a', zeros(6), u16(1), zeros(8), u16(audio.channels), u16(16), u16(0), u16(0), u32((audio.sampleRate << 16) >>> 0), esds);
+    const stbl = box('stbl', full('stsd', 0, 0, u32(1), mp4a), full('stts', 0, 0, u32(1), u32(count), u32(1024)), full('stsc', 0, 0, u32(1), u32(1), u32(count), u32(1)),
+      full('stsz', 0, 0, u32(0), u32(count), ...audio.samples.map((sample) => u32(sample.length))), full('stco', 0, 0, u32(1), u32(offset)));
+    const minf = box('minf', full('smhd', 0, 0, zeros(4)), box('dinf', full('dref', 0, 0, u32(1), full('url ', 0, 1))), stbl);
+    const mdia = box('mdia', full('mdhd', 0, 0, u32(0), u32(0), u32(audio.sampleRate), u32(duration), u16(0x55c4), u16(0)), full('hdlr', 0, 0, u32(0), ascii('soun'), zeros(12), ascii('Sound\0')), minf);
+    const trak = box('trak', full('tkhd', 0, 3, u32(0), u32(0), u32(1), u32(0), u32(duration), zeros(8), u16(0), u16(0), u16(0x100), u16(0), MATRIX, u32(0), u32(0)), mdia);
+    return box('moov', full('mvhd', 0, 0, u32(0), u32(0), u32(audio.sampleRate), u32(duration), u32(0x10000), u16(0x100), zeros(10), MATRIX, zeros(24), u32(2)), trak);
+  };
+  const dataStart = ftyp.length + build(0).length + 8;
+  const moov = build(dataStart);
+  const bytes = audio.samples.reduce((sum, sample) => sum + sample.length, 0);
+  const out = new Uint8Array(dataStart + bytes);
+  out.set(ftyp, 0); out.set(moov, ftyp.length);
+  out.set(u32(bytes + 8), ftyp.length + moov.length); out.set(ascii('mdat'), ftyp.length + moov.length + 4);
+  let at = dataStart;
+  for (const sample of audio.samples) { out.set(sample, at); at += sample.length; }
+  return out;
+}

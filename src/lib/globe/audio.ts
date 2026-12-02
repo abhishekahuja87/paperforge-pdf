@@ -43,7 +43,7 @@ export async function canEncodeAac(): Promise<boolean> {
 }
 
 /** Encodes stereo sound as AAC, ready to go into an MP4 file. */
-export async function encodeAac(channels: Float32Array[]): Promise<AacTrack> {
+export async function encodeAac(channels: Float32Array[], bitrate = 128000): Promise<AacTrack> {
   const samples: Uint8Array[] = [];
   let description: Uint8Array | null = null;
   let failure: Error | null = null;
@@ -55,7 +55,7 @@ export async function encodeAac(channels: Float32Array[]): Promise<AacTrack> {
     },
     error: (error) => { failure = error instanceof Error ? error : new Error('Audio encoding failed.'); },
   });
-  encoder.configure({ codec: 'mp4a.40.2', sampleRate: RATE, numberOfChannels: 2, bitrate: 128000 });
+  encoder.configure({ codec: 'mp4a.40.2', sampleRate: RATE, numberOfChannels: 2, bitrate });
   try {
     const block = 4800;
     for (let at = 0; at < channels[0]!.length; at += block) {

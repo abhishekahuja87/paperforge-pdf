@@ -498,3 +498,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L155 | Settings link: long labels left-aligned, 'Hide settings' when open; no sideways scroll at phone width | | |
 | L156 | Good to know notes: single plain column, no box | | |
 | L157 | Seating plan updates live when seats per row, names or order change; swaps kept | | |
+| L158 | Audio cutter saves WAV, M4A, Opus, FLAC and M4R; sizes shown match; hides unsupported types | | |
