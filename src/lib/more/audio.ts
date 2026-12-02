@@ -147,8 +147,10 @@ export function parseTime(text: string): number | null {
 
 /** One sound with both sides mixed together. */
 export function toMono(channels: Channels): Channels {
-  const length = channels[0]!.length; const mixed = new Float32Array(length);
-  for (let i = 0; i < length; i += 1) mixed[i] = (channels[0]![i]! + channels[1]![i]!) / 2;
+  // Sound that is already one channel (the Smaller file choice makes it mono first) passes straight through.
+  if (channels.length < 2) return [channels[0]!];
+  const length = channels[0]!.length; const mixed = new Float32Array(length); const count = channels.length;
+  for (let i = 0; i < length; i += 1) { let sum = 0; for (const channel of channels) sum += channel[i] ?? 0; mixed[i] = sum / count; }
   return [mixed];
 }
 

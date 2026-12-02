@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { EyeOff, Plus, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
@@ -17,6 +16,9 @@ import type { Voice } from '../../../lib/sequence/voice';
 import { canEncodeAac } from '../../../lib/globe/audio';
 import { canEncodeOffline } from '../../../lib/globe/encode';
 import { recordCanvas, recordSupport } from '../../../lib/globe/record';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel } from '../media/MediaLayout';
+import { ToolNotes } from '../../common/ToolNotes';
 import { buttonClass, inputClass } from '../../common/styles';
 
 const STORAGE_KEY = 'mdu_video_blur_v1';
@@ -190,99 +192,109 @@ export const VideoBlur: React.FC = () => {
   );
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.start}</h2>
-        <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-        <p className="text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.pick}</h2>
-        <p className="text-[11px] text-slate-500">{ui.pickHint.replace('{max}', String(MAX_FILE_MB))}</p>
-        <div className="flex flex-wrap items-center gap-2">
-          <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${recording || sampling ? 'pointer-events-none opacity-40' : ''}`}><Video className="h-4 w-4" aria-hidden="true" />{opened ? ui.changeVideo : ui.addVideo}
-            <input type="file" accept="video/*" className="sr-only" onChange={(event) => { const picked = event.target.files?.[0] ?? null; event.target.value = ''; if (picked) void addFile(picked); }} /></label>
-          <button type="button" onClick={() => void trySample()} disabled={recording || sampling} className={buttonClass}>{sampling ? ui.makingSample : ui.trySample}</button>
-        </div>
-        <p className="text-[11px] text-slate-500">{ui.sampleNote}</p>
-        {fileMessage && <Note>{fileMessage}</Note>}
-        {opened && file && <p className="text-xs text-slate-800">{ui.info.replace('{name}', file.name).replace('{size}', formatBytes(file.size)).replace('{w}', String(opened.width)).replace('{h}', String(opened.height)).replace('{seconds}', secs(opened.duration))}</p>}
-        {opened && opened.duration > MAX_SECONDS && <Note>{ui.tooLong.replace('{max}', String(MAX_SECONDS / 60))}</Note>}
-      </section>
-
-      {opened && (
-        <section className={`${card} space-y-3`}>
-          <h2 className={heading}>{ui.boxesTitle}</h2>
-          <p className="text-[11px] text-slate-500">{ui.boxesHint}</p>
-          <div ref={stage} style={{ position: 'relative' }} className="mx-auto w-full max-w-md">
-            <video ref={player} src={opened.url} controls playsInline preload="metadata" className="block h-auto w-full rounded-lg bg-black" aria-label={ui.previewLabel} />
-            <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
-              {boxes.map((b, n) => frame({ x: b.x, y: b.y, w: b.w, h: b.h }, b.id, 'start', n + 1, b.id === selected))}
-              {boxes.filter((b) => b.moves).map((b) => frame(b.end, b.id, 'end', boxes.indexOf(b) + 1, b.id === selected))}
+    <MediaLayout
+      options={<>
+        <MakerSection step={1} title={ui.start} openAlways rememberAs="videoblur-1">
+          <div className="space-y-3">
+            <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
+            <p className="text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p>
+          </div>
+        </MakerSection>
+        <MakerSection step={2} title={ui.pick} openOnDesktop rememberAs="videoblur-2">
+          <div className="space-y-3">
+            <p className="text-[11px] text-slate-500">{ui.pickHint.replace('{max}', String(MAX_FILE_MB))}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${recording || sampling ? 'pointer-events-none opacity-40' : ''}`}><Video className="h-4 w-4" aria-hidden="true" />{opened ? ui.changeVideo : ui.addVideo}
+                <input type="file" accept="video/*" className="sr-only" onChange={(event) => { const picked = event.target.files?.[0] ?? null; event.target.value = ''; if (picked) void addFile(picked); }} /></label>
+              <button type="button" onClick={() => void trySample()} disabled={recording || sampling} className={buttonClass}>{sampling ? ui.makingSample : ui.trySample}</button>
             </div>
+            <p className="text-[11px] text-slate-500">{ui.sampleNote}</p>
+            {fileMessage && <Note>{fileMessage}</Note>}
+            {opened && file && <p className="text-xs text-slate-800">{ui.info.replace('{name}', file.name).replace('{size}', formatBytes(file.size)).replace('{w}', String(opened.width)).replace('{h}', String(opened.height)).replace('{seconds}', secs(opened.duration))}</p>}
+            {opened && opened.duration > MAX_SECONDS && <Note>{ui.tooLong.replace('{max}', String(MAX_SECONDS / 60))}</Note>}
           </div>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={addBox} disabled={boxes.length >= MAX_BOXES || recording} className={buttonClass}><Plus className="h-4 w-4" aria-hidden="true" />{ui.addBox}</button>
-            <button type="button" onClick={showEffect} disabled={boxes.length === 0 || recording} className={buttonClass}><EyeOff className="h-4 w-4" aria-hidden="true" />{ui.check}</button>
-          </div>
-          <p className="text-[11px] text-slate-500">{boxes.length >= MAX_BOXES ? ui.maxBoxes.replace('{max}', String(MAX_BOXES)) : boxes.length === 0 ? ui.noBoxes : ui.checkHint}</p>
-          <canvas ref={checkCanvas} role="img" aria-label={ui.checkLabel} className={`mx-auto h-auto w-full max-w-md rounded-lg bg-black ${checked ? '' : 'hidden'}`} />
-          {boxes.length > 0 && (
-            <div className="space-y-2">
-              <ChoiceButtons label={ui.box.replace('{n}', '')} value={String(selected ?? '')} onChange={(value) => setSelected(Number(value))} options={boxes.map((b, n) => ({ value: String(b.id), label: ui.box.replace('{n}', String(n + 1)) }))} />
-              {current && (
-                <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-                  <Toggle label={ui.moves} hint={ui.movesHint} checked={current.moves} onChange={(value) => patchBox(current.id, { moves: value, end: value ? { x: Math.min(1 - current.w, current.x + 0.2), y: current.y, w: current.w, h: current.h } : { x: current.x, y: current.y, w: current.w, h: current.h } })} />
-                  <div className="grid grid-cols-2 gap-3">
-                    <label className="block text-xs font-semibold text-slate-700">{ui.showFrom}<input type="number" min={0} max={Math.max(0, length)} step={0.5} value={Math.round(current.from * 10) / 10} onChange={(event) => patchBox(current.id, { from: clamp(Number(event.target.value), 0, length) })} className={inputClass} /></label>
-                    <label className="block text-xs font-semibold text-slate-700">{ui.showTo}<input type="number" min={0} max={Math.max(0, length)} step={0.5} value={current.to > 0 ? Math.round(current.to * 10) / 10 : Math.round(length * 10) / 10} onChange={(event) => patchBox(current.id, { to: clamp(Number(event.target.value), 0, length) >= length - 0.05 ? 0 : clamp(Number(event.target.value), 0, length) })} className={inputClass} /></label>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <button type="button" onClick={() => patchBox(current.id, { from: Math.min(player.current?.currentTime ?? 0, length) })} className={buttonClass}>{ui.fromHere}</button>
-                    <button type="button" onClick={() => patchBox(current.id, { to: Math.min(player.current?.currentTime ?? 0, length) >= length - 0.05 ? 0 : Math.max(0.1, player.current?.currentTime ?? 0) })} className={buttonClass}>{ui.toHere}</button>
-                    <button type="button" onClick={() => patchBox(current.id, { to: 0 })} className={buttonClass}>{ui.toEnd}</button>
-                    <button type="button" onClick={() => { reset(); setBoxes((all) => all.filter((b) => b.id !== current.id)); setSelected(null); }} className={buttonClass}>{ui.remove}</button>
-                  </div>
-                </div>
-              )}
+        </MakerSection>
+        {opened && (
+        <MakerSection step={3} title={ui.boxesTitle} openAlways rememberAs="videoblur-3">
+          <div className="space-y-3">
+            <p className="text-[11px] text-slate-500">{ui.boxesHint}</p>
+            <div ref={stage} style={{ position: 'relative' }} className="mx-auto w-full max-w-md">
+              <video ref={player} src={opened.url} controls playsInline preload="metadata" className="block h-auto w-full rounded-lg bg-black" aria-label={ui.previewLabel} />
+              <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
+                {boxes.map((b, n) => frame({ x: b.x, y: b.y, w: b.w, h: b.h }, b.id, 'start', n + 1, b.id === selected))}
+                {boxes.filter((b) => b.moves).map((b) => frame(b.end, b.id, 'end', boxes.indexOf(b) + 1, b.id === selected))}
+              </div>
             </div>
-          )}
-        </section>
-      )}
-
-      <section className={card}>
-        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
-          <div className="mt-3 space-y-3">
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.style}</p><ChoiceButtons label={ui.style} value={saved.style} onChange={(value) => change({ style: value as StyleId })} options={names(ui.styles)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shape}</p><ChoiceButtons label={ui.shape} value={saved.shape} onChange={(value) => change({ shape: value as ShapeId })} options={names(ui.shapes)} /></div>
-            {saved.style !== 'black' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.strength}</p><ChoiceButtons label={ui.strength} value={saved.strength} onChange={(value) => change({ strength: value as StrengthId })} options={names(ui.strengths)} /><p className="mt-1 text-[11px] text-slate-500">{ui.strengthHint}</p></div>}
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p><ChoiceButtons label={ui.size} value={String(saved.short)} onChange={(value) => change({ short: Number(value) })} options={names(ui.sizes)} /></div>
-            <Toggle label={ui.keepSound} hint={ui.keepSoundHint} checked={saved.sound} onChange={(value) => change({ sound: value })} />
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={addBox} disabled={boxes.length >= MAX_BOXES || recording} className={buttonClass}><Plus className="h-4 w-4" aria-hidden="true" />{ui.addBox}</button>
+              <button type="button" onClick={showEffect} disabled={boxes.length === 0 || recording} className={buttonClass}><EyeOff className="h-4 w-4" aria-hidden="true" />{ui.check}</button>
+            </div>
+            <p className="text-[11px] text-slate-500">{boxes.length >= MAX_BOXES ? ui.maxBoxes.replace('{max}', String(MAX_BOXES)) : boxes.length === 0 ? ui.noBoxes : ui.checkHint}</p>
+            {boxes.length > 0 && (
+              <div className="space-y-2">
+                <ChoiceButtons label={ui.box.replace('{n}', '')} value={String(selected ?? '')} onChange={(value) => setSelected(Number(value))} options={boxes.map((b, n) => ({ value: String(b.id), label: ui.box.replace('{n}', String(n + 1)) }))} />
+                {current && (
+                  <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <Toggle label={ui.moves} hint={ui.movesHint} checked={current.moves} onChange={(value) => patchBox(current.id, { moves: value, end: value ? { x: Math.min(1 - current.w, current.x + 0.2), y: current.y, w: current.w, h: current.h } : { x: current.x, y: current.y, w: current.w, h: current.h } })} />
+                    <div className="grid grid-cols-2 gap-3">
+                      <label className="block text-xs font-semibold text-slate-700">{ui.showFrom}<input type="number" min={0} max={Math.max(0, length)} step={0.5} value={Math.round(current.from * 10) / 10} onChange={(event) => patchBox(current.id, { from: clamp(Number(event.target.value), 0, length) })} className={inputClass} /></label>
+                      <label className="block text-xs font-semibold text-slate-700">{ui.showTo}<input type="number" min={0} max={Math.max(0, length)} step={0.5} value={current.to > 0 ? Math.round(current.to * 10) / 10 : Math.round(length * 10) / 10} onChange={(event) => patchBox(current.id, { to: clamp(Number(event.target.value), 0, length) >= length - 0.05 ? 0 : clamp(Number(event.target.value), 0, length) })} className={inputClass} /></label>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button type="button" onClick={() => patchBox(current.id, { from: Math.min(player.current?.currentTime ?? 0, length) })} className={buttonClass}>{ui.fromHere}</button>
+                      <button type="button" onClick={() => patchBox(current.id, { to: Math.min(player.current?.currentTime ?? 0, length) >= length - 0.05 ? 0 : Math.max(0.1, player.current?.currentTime ?? 0) })} className={buttonClass}>{ui.toHere}</button>
+                      <button type="button" onClick={() => patchBox(current.id, { to: 0 })} className={buttonClass}>{ui.toEnd}</button>
+                      <button type="button" onClick={() => { reset(); setBoxes((all) => all.filter((b) => b.id !== current.id)); setSelected(null); }} className={buttonClass}>{ui.remove}</button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
-        </AdvancedOptions>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        {opened && !canMake && boxes.length > 0 && <Note>{ui.noMake}</Note>}
-        {opened && boxes.length === 0 && <Note>{ui.noBoxesToMake}</Note>}
-        {opened && canMake && !smoothOk && <Note>{ui.slowNote}</Note>}
-        {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.03 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
-        {recording
-          ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
-          : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake || soundBusy}><EyeOff className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
-        {message && <Note>{message}</Note>}
-        {result && (
-          <div className="space-y-3 rounded-xl border border-green-200 bg-green-50 p-3">
-            <video src={result.url} controls playsInline className="mx-auto max-h-[60vh] w-full max-w-md rounded-lg bg-black" />
-            <p className="text-xs font-semibold text-slate-800">{ui.checkResult}</p>
-            <SaveResult href={result.url} name={result.name} label={ui.ready} saveLabel={ui.saveVideo} detail={formatBytes(result.size)} />
-          </div>
+        </MakerSection>
         )}
-        <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={recording} />
-        <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
-      </section>
-    </div>
+        <MakerSection step={3 + (opened ? 1 : 0)} title={ui.more} openOnDesktop rememberAs="videoblur-4">
+          <div className="space-y-3">
+            <div>
+              <div className="mt-3 space-y-3">
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.style}</p><ChoiceButtons label={ui.style} value={saved.style} onChange={(value) => change({ style: value as StyleId })} options={names(ui.styles)} /></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shape}</p><ChoiceButtons label={ui.shape} value={saved.shape} onChange={(value) => change({ shape: value as ShapeId })} options={names(ui.shapes)} /></div>
+                {saved.style !== 'black' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.strength}</p><ChoiceButtons label={ui.strength} value={saved.strength} onChange={(value) => change({ strength: value as StrengthId })} options={names(ui.strengths)} /><p className="mt-1 text-[11px] text-slate-500">{ui.strengthHint}</p></div>}
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p><ChoiceButtons label={ui.size} value={String(saved.short)} onChange={(value) => change({ short: Number(value) })} options={names(ui.sizes)} /></div>
+                <Toggle label={ui.keepSound} hint={ui.keepSoundHint} checked={saved.sound} onChange={(value) => change({ sound: value })} />
+              </div>
+            </div>
+          </div>
+        </MakerSection>
+        <ToolNotes folded items={[ui.notSaved]} />
+      </>}
+      panel={(
+        <MediaPanel title="Blur preview">
+            {opened ? (
+              <>
+                <canvas ref={checkCanvas} role="img" aria-label={ui.checkLabel} className={`mx-auto h-auto max-h-[46vh] w-full rounded-lg bg-black object-contain ${checked ? '' : 'hidden'}`} />
+                {!checked && <p className="rounded-lg bg-slate-100 px-3 py-6 text-center text-xs text-slate-500">{boxes.length ? 'Tap Check the blur to see a still of the result here.' : 'Add a blur box on the video to start.'}</p>}
+              </>
+            ) : <div className="flex aspect-video items-center justify-center rounded-lg bg-slate-100 px-4 text-center text-xs text-slate-500">Add a video and a blur box, then tap Check the blur to see a still of the result here.</div>}
+            {opened && !canMake && boxes.length > 0 && <Note>{ui.noMake}</Note>}
+            {opened && boxes.length === 0 && <Note>{ui.noBoxesToMake}</Note>}
+            {opened && canMake && !smoothOk && <Note>{ui.slowNote}</Note>}
+            {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.03 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
+            {recording
+              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
+              : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake || soundBusy}><EyeOff className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
+            {message && <Note>{message}</Note>}
+            {result && (
+              <div className="space-y-3 rounded-xl border border-green-200 bg-green-50 p-3">
+                <details className="rounded-lg border border-slate-200 bg-white p-2"><summary className="cursor-pointer text-xs font-semibold text-slate-700">Watch the saved video</summary><video src={result.url} controls playsInline className="mx-auto mt-2 max-h-[50vh] w-full max-w-md rounded-lg bg-black" /></details>
+                <p className="text-xs font-semibold text-slate-800">{ui.checkResult}</p>
+                <SaveResult href={result.url} name={result.name} label={ui.ready} saveLabel={ui.saveVideo} detail={formatBytes(result.size)} />
+              </div>
+            )}
+            <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={recording} />
+        </MediaPanel>
+      )}
+    />
   );
 };
 

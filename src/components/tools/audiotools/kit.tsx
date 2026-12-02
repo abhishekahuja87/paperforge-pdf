@@ -69,17 +69,19 @@ interface PickerProps {
   title?: string;
   /** Hide the format choice (the tool saves one type only). */
   lockFormat?: boolean;
+  /** No card and heading, for use inside a numbered section. */
+  bare?: boolean;
 }
 
 /** File type, quality and size, the same in every audio tool. */
-export const OutputPicker: React.FC<PickerProps> = ({ formats, value, onChange, seconds, fixedKbps, title = 'File type and size', lockFormat }) => {
+export const OutputPicker: React.FC<PickerProps> = ({ formats, value, onChange, seconds, fixedKbps, title = 'File type and size', lockFormat, bare = false }) => {
   const available = useFormats(formats);
   const info = FORMATS.find((item) => item.id === value.format) ?? FORMATS[0]!;
   const choices = kbpsFor(value.format);
   const set = (patch: Partial<Output>) => onChange({ ...value, ...patch });
   return (
-    <div className={`${card} space-y-3`}>
-      <h2 className={heading}>{title}</h2>
+    <div className={bare ? 'space-y-3' : `${card} space-y-3`}>
+      {!bare && <h2 className={heading}>{title}</h2>}
       {!lockFormat && available.length > 1 && (
         <ChoiceButtons label="File type" value={value.format} onChange={(id) => { const format = id as AudioFormat; set({ format, kbps: kbpsFor(format).length ? (kbpsFor(format).includes(value.kbps) ? value.kbps : kbpsFor(format)[2]!) : value.kbps }); }}
           options={available.map((id) => ({ value: id, label: FORMATS.find((item) => item.id === id)?.label ?? id }))} />
@@ -96,6 +98,34 @@ export const OutputPicker: React.FC<PickerProps> = ({ formats, value, onChange, 
 };
 
 export const defaultOutput = (format: AudioFormat = 'mp3'): Output => ({ format, kbps: 128, mono: false });
+
+/** A short made-up tune (12 seconds of chords, a melody and a soft beat), so people can try a tool without a file of their own. */
+export function sampleTune(rate = RATE): Channels {
+  const seconds = 12;
+  const length = seconds * rate;
+  const left = new Float32Array(length);
+  const right = new Float32Array(length);
+  const chords = [[220, 277.18, 329.63], [196, 246.94, 293.66], [174.61, 220, 261.63], [196, 246.94, 329.63]];
+  const tune = [659.25, 587.33, 523.25, 587.33, 659.25, 659.25, 659.25, 0, 587.33, 587.33, 587.33, 0, 659.25, 783.99, 783.99, 0, 659.25, 587.33, 523.25, 587.33, 659.25, 659.25, 659.25, 659.25];
+  const beat = seconds / tune.length;
+  for (let i = 0; i < length; i += 1) {
+    const t = i / rate;
+    const chord = chords[Math.floor(t / 3) % chords.length]!;
+    let pad = 0;
+    for (const f of chord) pad += Math.sin(2 * Math.PI * f * t);
+    const step = Math.floor(t / beat);
+    const note = tune[step] ?? 0;
+    const into = t - step * beat;
+    const env = note ? Math.exp(-into * 4) * Math.min(1, into * 200) : 0;
+    const lead = note ? (Math.sin(2 * Math.PI * note * t) + 0.3 * Math.sin(4 * Math.PI * note * t)) * env : 0;
+    const k = t % 0.75;
+    const kick = k < 0.12 ? Math.sin(2 * Math.PI * 60 * k) * Math.exp(-k * 30) : 0;
+    const fade = Math.min(1, t * 4, (seconds - t) * 2);
+    left[i] = (pad * 0.07 + lead * 0.3 + kick * 0.5) * fade;
+    right[i] = (pad * 0.07 + lead * 0.22 + kick * 0.5) * fade;
+  }
+  return [left, right];
+}
 
 /** A short WAV of the first seconds of the result, so the person can listen before the full file is made. */
 export function previewBlob(sound: Channels, rate: number, seconds = 15): Blob {

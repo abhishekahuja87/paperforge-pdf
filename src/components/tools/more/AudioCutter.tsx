@@ -1,12 +1,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Check, Pause, Pencil, Play, Plus, Scissors, Trash2, Undo2, ZoomIn, ZoomOut } from 'lucide-react';
-import { Note } from '../../common/CalcKit';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ConfirmButton } from '../shared/ConfirmButton';
+import { MediaLayout, MediaPanel, MediaStartCard } from '../media/MediaLayout';
+import { sampleTune } from '../audiotools/kit';
 import { FileDropZone } from '../../common/FileDropZone';
 import { UploadNote } from '../../common/UploadNote';
 import { MainActionButton } from '../../common/MainActionButton';
-import { SaveResult, StartOverButton } from '../../common/SaveResult';
+import { SaveResult } from '../../common/SaveResult';
 import { formatFileSize } from '../../../lib/pdf/fileName';
 import { bytesToBlob } from '../../../lib/pdf/toBlob';
 import { useResultFile } from '../../../lib/useResultFile';
@@ -350,7 +354,7 @@ export const AudioCutter: React.FC = () => {
         const wav = format === 'wav' ? encodeWav(part, rate) : await encodeAudio(format, output, part, rate);
         const detail = `${formatTime(part[0]!.length / rate)} long, ${formatFileSize(wav.length)}, ${info.label}${format === 'wav' || format === 'flac' ? `, ${output === 'small' ? 'mono 22 kHz' : 'stereo 44.1 kHz'}` : ''}`;
         saved.set(bytesToBlob(wav, info.mime), generateFileName(clips.length > 1 || active.length > 1 ? 'joined-audio' : 'cut-audio', info.extension, { base: clips[0]?.name }), { key: settingsKey, detail });
-      } catch { setMessage('Could not make the audio file. Choose a shorter part, or another file type, and try again.'); } finally { setBusy(false); }
+      } catch (error) { console.error('Audio cutter save failed', error); setMessage('Could not make the audio file. Choose a shorter part, or another file type, and try again.'); } finally { setBusy(false); }
       })();
     }, 20);
   };
@@ -362,179 +366,224 @@ export const AudioCutter: React.FC = () => {
   const usingRegions = active.length > 0;
   viewNow.current = { from: vFrom, to: vTo, total };
 
+  const loadSample = () => {
+    const channels = sampleTune(RATE);
+    saved.clear(); setUndoClips(null); setMessage('');
+    setClips((list) => [...list, { id: nextId.current++, name: 'sample-tune.wav', size: encodeWav(channels, RATE).length, channels, seconds: channels[0]!.length / RATE }]);
+  };
+
+  if (clips.length === 0) {
+    return (
+      <MediaStartCard>
+        <FileDropZone accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.opus,.flac,.amr" multiple readingPdf={reading} disabled={reading} onFiles={(files) => { void addFiles(files); }} onSample={loadSample} sampleLabel="No file handy? Try a sample tune" />
+        {message && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs leading-relaxed text-rose-800">{message}</p>}
+        <UploadNote>Add one or more audio files. Join them, then cut the part you want or cut a part out. Nothing is uploaded.</UploadNote>
+      </MediaStartCard>
+    );
+  }
+
+  let step = 0;
+  const resultKind: PlayKind = usingRegions && mode === 'keep' ? 'parts' : mode === 'remove' ? 'left' : 'selection';
+  const playResult = usingRegions && mode === 'keep' ? playParts : mode === 'remove' ? playLeft : playSelection;
+  const resultOn = now?.kind === resultKind && now.id === null;
+  const actionLabel = clips.length > 1 || active.length > 1 ? 'Join and save audio' : 'Cut audio';
+
   return (
-    <section className="mx-auto min-w-0 space-y-4">
-      {clips.length === 0 && <UploadNote>Add one or more audio files. Join them, then cut the part you want or cut a part out. Nothing is uploaded.</UploadNote>}
-      {clips.length === 0 ? (
-        <FileDropZone accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.opus,.flac,.amr" multiple readingPdf={reading} disabled={reading} onFiles={(files) => { void addFiles(files); }} />
-      ) : (
-        <div className="space-y-2">
-          <ol className="space-y-1">
-            {clips.map((clip, index) => (
-              <li key={clip.id} className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-xs text-stone-700 ${now?.kind === 'file' && now.id === clip.id ? 'border-stone-900 bg-orange-50' : 'border-stone-200 bg-white'}`}>
-                <span className="min-w-0 flex-1 break-all">{index + 1}. {clip.name} <span className="text-stone-400">({clip.edited ? 'edited, ' : ''}{formatTime(clip.seconds)}{clip.size > 0 ? `, ${formatFileSize(clip.size)}` : ''})</span></span>
-                {clips.length > 1 && joined && <button type="button" onClick={() => playFile(index)} aria-label={now?.kind === 'file' && now.id === clip.id ? `Stop ${clip.name}` : `Play ${clip.name}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100">{now?.kind === 'file' && now.id === clip.id ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}</button>}
-                {clips.length > 1 && joined && <button type="button" onClick={() => { const [from, to] = fileRange(index); setView({ from, to }); }} aria-label={`Show ${clip.name} on the wave`} className="inline-flex min-h-9 items-center justify-center rounded-lg px-2 text-[11px] font-semibold hover:bg-stone-100">Show</button>}
-                <button type="button" onClick={() => move(index, -1)} disabled={index === 0} aria-label={`Move ${clip.name} up`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowUp className="h-4 w-4" aria-hidden="true" /></button>
-                <button type="button" onClick={() => move(index, 1)} disabled={index === clips.length - 1} aria-label={`Move ${clip.name} down`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowDown className="h-4 w-4" aria-hidden="true" /></button>
-                <button type="button" onClick={() => { saved.clear(); setUndoClips(null); setClips((list) => list.filter((item) => item.id !== clip.id)); }} aria-label={`Remove ${clip.name}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg text-red-700 hover:bg-stone-100"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
-              </li>
-            ))}
-          </ol>
-          <div className="flex flex-wrap gap-2">
-            <input ref={more} type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.opus,.flac,.amr" multiple className="hidden" onChange={(event) => { const list = Array.from(event.target.files ?? []); event.target.value = ''; if (list.length) void addFiles(list); }} />
-            <button type="button" disabled={reading} onClick={() => more.current?.click()} className={smallButton}><Plus className="h-4 w-4" aria-hidden="true" />{reading ? 'Reading…' : 'Add more audio'}</button>
-            <button type="button" onClick={startOver} className={smallButton}>Change files</button>
-            {undoClips && <button type="button" onClick={undo} className={smallButton}><Undo2 className="h-4 w-4" aria-hidden="true" />Undo last apply</button>}
-          </div>
-        </div>
-      )}
-
-      {joined && clips.length > 1 && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>How the files join</h2>
-          <ChoiceButtons label="Between files" value={joinStyle} onChange={(value) => { saved.clear(); setJoinStyle(value as JoinStyle); }} options={[{ value: 'straight', label: 'Straight' }, { value: 'crossfade', label: 'Crossfade' }, { value: 'gap', label: 'Silent gap' }]} />
-          {joinStyle !== 'straight' && <ChoiceButtons label={joinStyle === 'crossfade' ? 'Overlap length' : 'Gap length'} value={joinSeconds} onChange={(value) => { saved.clear(); setJoinSeconds(value); }} options={[{ value: '0.5', label: '0.5 s' }, { value: '1', label: '1 s' }, { value: '2', label: '2 s' }, { value: '3', label: '3 s' }]} />}
-          <p className="text-xs text-slate-600">{joinStyle === 'straight' ? 'The next file starts the moment the last one ends.' : joinStyle === 'crossfade' ? 'The end of one file fades out while the next fades in, so there is no jump. Very short files use a shorter overlap.' : 'A short silence is put between the files.'} Dashed blue lines on the wave show where each file starts.</p>
-        </div>
-      )}
-
-      {joined && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>Choose the part</h2>
-          <ChoiceButtons label="What to do" value={mode} onChange={(value) => { saved.clear(); setMode(value as Mode); }} options={[{ value: 'keep', label: 'Keep the part' }, { value: 'remove', label: 'Cut the part out' }]} />
-          <div ref={strip} className="relative select-none rounded-lg bg-stone-50" style={{ touchAction: 'pan-y' }}
-            onPointerUp={(event) => { if (dragging.current) return; setMarker(timeAt(event.clientX)); }}>
-            <canvas ref={canvas} role="img" aria-label={`Sound wave. The part you ${label} is highlighted.`} className="block h-28 w-full rounded-lg" />
-            {marker !== null && inView(marker) && <div aria-hidden="true" className="pointer-events-none absolute top-0 h-full w-0.5 bg-blue-700" style={{ left: percent(marker) }} />}
-            {playhead !== null && inView(playhead) && <div aria-hidden="true" data-testid="playhead" className="pointer-events-none absolute top-0 h-full w-0.5 bg-stone-900" style={{ left: percent(playhead) }} />}
-            {([['start', start], ['end', end]] as const).filter(([, value]) => inView(value)).map(([which, value]) => (
-              <div key={which} role="slider" tabIndex={0} aria-label={which === 'start' ? 'Start handle' : 'End handle'} aria-valuemin={0} aria-valuemax={Math.round(total * 10) / 10} aria-valuenow={Math.round(value * 10) / 10} aria-valuetext={formatTime(value)}
-                className={handleClass} style={{ left: `calc(${percent(value)} - ${HANDLE / 2}px)`, width: HANDLE, touchAction: 'pan-y' }}
-                onPointerDown={(event) => { event.stopPropagation(); dragging.current = which; event.currentTarget.setPointerCapture(event.pointerId); }}
-                onPointerMove={(event) => { if (dragging.current === which) dragTo(event.clientX); }}
-                onPointerUp={(event) => { event.stopPropagation(); dragging.current = null; try { event.currentTarget.releasePointerCapture(event.pointerId); } catch { /* not captured */ } }}
-                onPointerCancel={() => { dragging.current = null; }}
-                onKeyDown={(event) => nudge(which, event)}>
-                <span aria-hidden="true" className="pointer-events-none flex h-full w-1 items-center bg-orange-700"><span className="-ml-2 h-8 w-5 rounded-md border-2 border-orange-700 bg-white" /></span>
-              </div>
-            ))}
-          </div>
-          <div className="space-y-2" role="group" aria-label="Listen">
+    <MediaLayout
+      options={<>
+        <MakerSection step={++step} title={clips.length > 1 ? 'Your files' : 'Your file'} summary={`${clips.length} ${clips.length === 1 ? 'file' : 'files'} · ${formatTime(clips.reduce((sum, clip) => sum + clip.seconds, 0))}`} openAlways rememberAs="cutter-files">
+          <div className="space-y-2">
+            <ol className="space-y-1">
+              {clips.map((clip, index) => (
+                <li key={clip.id} className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-xs text-stone-700 ${now?.kind === 'file' && now.id === clip.id ? 'border-stone-900 bg-orange-50' : 'border-stone-200 bg-white'}`}>
+                  <span className="min-w-0 flex-1 break-all">{index + 1}. {clip.name} <span className="text-stone-400">({clip.edited ? 'edited, ' : ''}{formatTime(clip.seconds)}{clip.size > 0 ? `, ${formatFileSize(clip.size)}` : ''})</span></span>
+                  {clips.length > 1 && joined && <button type="button" onClick={() => playFile(index)} aria-label={now?.kind === 'file' && now.id === clip.id ? `Stop ${clip.name}` : `Play ${clip.name}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100">{now?.kind === 'file' && now.id === clip.id ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}</button>}
+                  {clips.length > 1 && joined && <button type="button" onClick={() => { const [from, to] = fileRange(index); setView({ from, to }); }} aria-label={`Show ${clip.name} on the wave`} className="inline-flex min-h-9 items-center justify-center rounded-lg px-2 text-[11px] font-semibold hover:bg-stone-100">Show</button>}
+                  <button type="button" onClick={() => move(index, -1)} disabled={index === 0} aria-label={`Move ${clip.name} up`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowUp className="h-4 w-4" aria-hidden="true" /></button>
+                  <button type="button" onClick={() => move(index, 1)} disabled={index === clips.length - 1} aria-label={`Move ${clip.name} down`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowDown className="h-4 w-4" aria-hidden="true" /></button>
+                  <button type="button" onClick={() => { saved.clear(); setUndoClips(null); setClips((list) => list.filter((item) => item.id !== clip.id)); }} aria-label={`Remove ${clip.name}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg text-red-700 hover:bg-stone-100"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+                </li>
+              ))}
+            </ol>
             <div className="flex flex-wrap gap-2">
-              {([
-                ['all', 'Play everything', playAll, true],
-                ['selection', 'Play selection', playSelection, end - start >= 0.05],
-                ...(usingRegions && mode === 'keep' ? [['parts', 'Play my parts', playParts, true]] : mode === 'remove' ? [['left', 'Play what is left', playLeft, active.length > 0 || end - start >= 0.05]] : []),
-              ] as [PlayKind, string, () => void, boolean][]).map(([kind, text, action, enabled]) => {
-                const on = now?.kind === kind && now.id === null;
-                return (
-                  <button key={kind} type="button" onClick={action} disabled={!enabled && !on} aria-pressed={on}
-                    className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-bold disabled:opacity-40 ${on ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'}`}>
-                    {on ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}{on ? 'Stop' : text}
-                  </button>
-                );
-              })}
+              <input ref={more} type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.opus,.flac,.amr" multiple className="hidden" onChange={(event) => { const list = Array.from(event.target.files ?? []); event.target.value = ''; if (list.length) void addFiles(list); }} />
+              <button type="button" disabled={reading} onClick={() => more.current?.click()} className={smallButton}><Plus className="h-4 w-4" aria-hidden="true" />{reading ? 'Reading…' : 'Add more audio'}</button>
+              {undoClips && <button type="button" onClick={undo} className={smallButton}><Undo2 className="h-4 w-4" aria-hidden="true" />Undo last apply</button>}
             </div>
-            <p aria-live="polite" className={`rounded-lg px-3 py-2 text-xs ${now ? 'bg-stone-900 font-semibold text-white' : 'bg-stone-100 text-stone-600'}`}>
-              {now ? <>Playing {now.text} <span className="tabular-nums opacity-80">at {formatTime(playhead ?? 0)} of {formatTime(total)}</span></> : 'Tap a play button to listen. A black line moves along the wave, and what is playing is written here.'}
-            </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => zoomBy(0.5)} disabled={span <= Math.min(total, 0.5) + 0.001} className={smallButton}><ZoomIn className="h-4 w-4" aria-hidden="true" />Zoom in</button>
-            <button type="button" onClick={() => zoomBy(2)} disabled={!zoomed} className={smallButton}><ZoomOut className="h-4 w-4" aria-hidden="true" />Zoom out</button>
-            <button type="button" onClick={zoomToSelection} disabled={end - start < 0.05} className={smallButton}>Zoom to selection</button>
-            <button type="button" onClick={() => setView({ from: 0, to: total })} disabled={!zoomed} className={smallButton}>Show all</button>
-          </div>
-          <p className="text-xs text-slate-600" aria-live="polite">Showing {formatTime(vFrom)} to {formatTime(vTo)} of {formatTime(total)}{zoomed ? '. Zoomed in, so the handles move in smaller steps.' : '.'}</p>
-          {zoomed && (
-            <label className="block text-xs font-semibold text-slate-700">Move along the wave
-              <input type="range" min={0} max={Math.max(0.1, total - span)} step={Math.max(0.01, span / 100)} value={vFrom} onChange={(event) => { const from = Number(event.target.value); setView({ from, to: from + span }); }} className="mt-1 w-full accent-orange-700" />
-            </label>
-          )}
-          <p className="text-xs text-slate-600">Drag the two handles, or tap the wave to put a marker and use the buttons below. Play, stop where you want, then use the marker. To take several parts from one recording, set a part and tap Add this part, then pick the next.</p>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" disabled={marker === null} onClick={() => marker !== null && setRange(marker, Math.max(marker, end))} className={smallButton}>Start here</button>
-            <button type="button" disabled={marker === null} onClick={() => marker !== null && setRange(Math.min(start, marker), marker)} className={smallButton}>End here</button>
-            <button type="button" onClick={() => setRange(0, total)} className={smallButton}>Select all</button>
-            <button type="button" onClick={trimSilence} className={smallButton}><Scissors className="h-4 w-4" aria-hidden="true" />Trim silence</button>
-            <button type="button" onClick={addRegion} disabled={end - start < 0.05} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-orange-700 px-3 text-xs font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Plus className="h-4 w-4" aria-hidden="true" />{mode === 'keep' ? 'Add this part to the list' : 'Add this part to cut out'}</button>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <label className="text-xs font-semibold text-slate-700">Start<input value={startText} onChange={(event) => setStartText(event.target.value)} onBlur={(event) => commitText(event.target.value, 'start')} onKeyDown={(event) => { if (event.key === 'Enter') commitText(startText, 'start'); }} inputMode="text" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="1:23.5" className={fieldClass} /></label>
-            <label className="text-xs font-semibold text-slate-700">End<input value={endText} onChange={(event) => setEndText(event.target.value)} onBlur={(event) => commitText(event.target.value, 'end')} onKeyDown={(event) => { if (event.key === 'Enter') commitText(endText, 'end'); }} inputMode="text" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="2:10" className={fieldClass} /></label>
-          </div>
-          <p className="text-xs text-slate-700">
-            {usingRegions
-              ? <>{mode === 'keep' ? 'Keeping' : 'Cutting out'} <span className="font-bold text-slate-900">{active.length}</span> {active.length === 1 ? 'part' : 'parts'} from the list below, {mode === 'keep' ? 'giving' : 'leaving'} <span className="font-bold text-slate-900">{formatTime(keptSeconds)}</span>. The handles above are only for choosing the next part.</>
-              : mode === 'keep'
-              ? <>Keeping <span className="font-bold text-slate-900">{formatTime(Math.max(0, end - start))}</span> of {formatTime(total)}.</>
-              : <>Cutting out <span className="font-bold text-slate-900">{formatTime(Math.max(0, end - start))}</span>, leaving <span className="font-bold text-slate-900">{formatTime(keptSeconds)}</span> of {formatTime(total)}.</>}
-          </p>
-          <ChoiceButtons label="Fade in and out" value={fade} onChange={setFade} options={[{ value: '0', label: 'No fade' }, { value: '0.5', label: '0.5 s' }, { value: '1', label: '1 s' }, { value: '2', label: '2 s' }, { value: '3', label: '3 s' }]} />
-          <Toggle label="Make it as loud as possible without distortion" checked={loud} onChange={setLoud} />
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={applyEdit} className={smallButton}><Check className="h-4 w-4" aria-hidden="true" />Apply and keep editing</button>
-          </div>
-        </div>
-      )}
+        </MakerSection>
 
-      {joined && regions.length > 0 && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>{mode === 'keep' ? 'Parts to keep' : 'Parts to cut out'}</h2>
-          <p className="text-xs text-slate-600">{mode === 'keep' ? 'Tick the parts you want and put them in the order you want them. The file is made from the ticked parts only.' : 'Everything ticked here is cut out of the recording. Parts that overlap are cut once.'}</p>
-          <ol className="space-y-1">
-            {regions.map((region, index) => (
-              <li key={region.id} className={`flex flex-wrap items-center gap-1 rounded-lg border px-2 py-1 text-xs text-stone-700 ${now?.id === region.id ? 'border-stone-900 bg-orange-50 ring-2 ring-stone-900' : 'border-stone-200 bg-white'}`}>
-                <label className="flex min-h-9 min-w-0 flex-1 items-center gap-2">
-                  <input type="checkbox" checked={region.on} onChange={(event) => changeRegions((list) => list.map((item) => (item.id === region.id ? { ...item, on: event.target.checked } : item)))} className="h-4 w-4 accent-orange-700" />
-                  <span className="h-3 w-3 shrink-0 rounded-sm" style={{ background: mode === 'keep' ? REGION_COLOURS[index % REGION_COLOURS.length] : '#b91c1c' }} aria-hidden="true" />
-                  <span className="min-w-0">{index + 1}. {formatTime(region.start)} to {formatTime(region.end)} <span className="text-stone-400">({formatTime(region.end - region.start)}{clips.length > 1 ? `, ${fileAt(region.start) === fileAt(region.end - 0.01) ? `file ${fileAt(region.start) + 1}` : `files ${fileAt(region.start) + 1} to ${fileAt(region.end - 0.01) + 1}`}` : ''})</span>{now?.id === region.id && <span className="ml-1 font-bold text-stone-900">playing</span>}</span>
+        {joined && clips.length > 1 && (
+          <MakerSection step={++step} title="How the files join" summary={joinStyle === 'straight' ? 'Straight' : `${joinStyle === 'crossfade' ? 'Crossfade' : 'Silent gap'} · ${joinSeconds} s`} openOnDesktop rememberAs="cutter-join">
+            <div className="space-y-3">
+              <ChoiceButtons label="Between files" value={joinStyle} onChange={(value) => setJoinStyle(value as JoinStyle)} options={[{ value: 'straight', label: 'Straight' }, { value: 'crossfade', label: 'Crossfade' }, { value: 'gap', label: 'Silent gap' }]} />
+              {joinStyle !== 'straight' && <ChoiceButtons label={joinStyle === 'crossfade' ? 'Overlap length' : 'Gap length'} value={joinSeconds} onChange={setJoinSeconds} options={[{ value: '0.5', label: '0.5 s' }, { value: '1', label: '1 s' }, { value: '2', label: '2 s' }, { value: '3', label: '3 s' }]} />}
+              <p className="text-xs text-slate-600">{joinStyle === 'straight' ? 'The next file starts the moment the last one ends.' : joinStyle === 'crossfade' ? 'The end of one file fades out while the next fades in, so there is no jump. Very short files use a shorter overlap.' : 'A short silence is put between the files.'} Dashed blue lines on the wave show where each file starts.</p>
+            </div>
+          </MakerSection>
+        )}
+
+        {joined && (
+          <MakerSection step={++step} title="Choose the part" summary={`${mode === 'keep' ? 'Keep' : 'Cut out'} ${usingRegions ? `${active.length} ${active.length === 1 ? 'part' : 'parts'}` : `${formatTime(start)} to ${formatTime(end)}`}`} openAlways rememberAs="cutter-part">
+            <div className="space-y-3">
+              <ChoiceButtons label="What to do" value={mode} onChange={(value) => setMode(value as Mode)} options={[{ value: 'keep', label: 'Keep the part' }, { value: 'remove', label: 'Cut the part out' }]} />
+              <div ref={strip} className="relative select-none rounded-lg bg-stone-50" style={{ touchAction: 'pan-y' }}
+                onPointerUp={(event) => { if (dragging.current) return; setMarker(timeAt(event.clientX)); }}>
+                <canvas ref={canvas} role="img" aria-label={`Sound wave. The part you ${label} is highlighted.`} className="block h-28 w-full rounded-lg" />
+                {marker !== null && inView(marker) && <div aria-hidden="true" className="pointer-events-none absolute top-0 h-full w-0.5 bg-blue-700" style={{ left: percent(marker) }} />}
+                {playhead !== null && inView(playhead) && <div aria-hidden="true" data-testid="playhead" className="pointer-events-none absolute top-0 h-full w-0.5 bg-stone-900" style={{ left: percent(playhead) }} />}
+                {([['start', start], ['end', end]] as const).filter(([, value]) => inView(value)).map(([which, value]) => (
+                  <div key={which} role="slider" tabIndex={0} aria-label={which === 'start' ? 'Start handle' : 'End handle'} aria-valuemin={0} aria-valuemax={Math.round(total * 10) / 10} aria-valuenow={Math.round(value * 10) / 10} aria-valuetext={formatTime(value)}
+                    className={handleClass} style={{ left: `calc(${percent(value)} - ${HANDLE / 2}px)`, width: HANDLE, touchAction: 'pan-y' }}
+                    onPointerDown={(event) => { event.stopPropagation(); dragging.current = which; event.currentTarget.setPointerCapture(event.pointerId); }}
+                    onPointerMove={(event) => { if (dragging.current === which) dragTo(event.clientX); }}
+                    onPointerUp={(event) => { event.stopPropagation(); dragging.current = null; try { event.currentTarget.releasePointerCapture(event.pointerId); } catch { /* not captured */ } }}
+                    onPointerCancel={() => { dragging.current = null; }}
+                    onKeyDown={(event) => nudge(which, event)}>
+                    <span aria-hidden="true" className="pointer-events-none flex h-full w-1 items-center bg-orange-700"><span className="-ml-2 h-8 w-5 rounded-md border-2 border-orange-700 bg-white" /></span>
+                  </div>
+                ))}
+              </div>
+              <div className="space-y-2" role="group" aria-label="Listen">
+                <div className="flex flex-wrap gap-2">
+                  {([
+                    ['all', 'Play everything', playAll, true],
+                    ['selection', 'Play selection', playSelection, end - start >= 0.05],
+                    ...(usingRegions && mode === 'keep' ? [['parts', 'Play my parts', playParts, true]] : mode === 'remove' ? [['left', 'Play what is left', playLeft, active.length > 0 || end - start >= 0.05]] : []),
+                  ] as [PlayKind, string, () => void, boolean][]).map(([kind, text, action, enabled]) => {
+                    const on = now?.kind === kind && now.id === null;
+                    return (
+                      <button key={kind} type="button" onClick={action} disabled={!enabled && !on} aria-pressed={on}
+                        className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-bold disabled:opacity-40 ${on ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'}`}>
+                        {on ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}{on ? 'Stop' : text}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p aria-live="polite" className={`rounded-lg px-3 py-2 text-xs ${now ? 'bg-stone-900 font-semibold text-white' : 'bg-stone-100 text-stone-600'}`}>
+                  {now ? <>Playing {now.text} <span className="tabular-nums opacity-80">at {formatTime(playhead ?? 0)} of {formatTime(total)}</span></> : 'Tap a play button to listen. A black line moves along the wave, and what is playing is written here.'}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button type="button" onClick={() => zoomBy(0.5)} disabled={span <= Math.min(total, 0.5) + 0.001} className={smallButton}><ZoomIn className="h-4 w-4" aria-hidden="true" />Zoom in</button>
+                <button type="button" onClick={() => zoomBy(2)} disabled={!zoomed} className={smallButton}><ZoomOut className="h-4 w-4" aria-hidden="true" />Zoom out</button>
+                <button type="button" onClick={zoomToSelection} disabled={end - start < 0.05} className={smallButton}>Zoom to selection</button>
+                <button type="button" onClick={() => setView({ from: 0, to: total })} disabled={!zoomed} className={smallButton}>Show all</button>
+              </div>
+              <p className="text-xs text-slate-600" aria-live="polite">Showing {formatTime(vFrom)} to {formatTime(vTo)} of {formatTime(total)}{zoomed ? '. Zoomed in, so the handles move in smaller steps.' : '.'}</p>
+              {zoomed && (
+                <label className="block text-xs font-semibold text-slate-700">Move along the wave
+                  <input type="range" min={0} max={Math.max(0.1, total - span)} step={Math.max(0.01, span / 100)} value={vFrom} onChange={(event) => { const from = Number(event.target.value); setView({ from, to: from + span }); }} className="mt-1 w-full accent-orange-700" />
                 </label>
-                <button type="button" onClick={() => playRegion(region)} aria-label={now?.kind === 'region' && now.id === region.id ? `Stop part ${index + 1}` : `Play part ${index + 1}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100">{now?.kind === 'region' && now.id === region.id ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}</button>
-                <button type="button" onClick={() => editRegion(region)} aria-label={`Change part ${index + 1}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100"><Pencil className="h-4 w-4" aria-hidden="true" /></button>
-                {mode === 'keep' && <button type="button" onClick={() => moveRegion(index, -1)} disabled={index === 0} aria-label={`Move part ${index + 1} up`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowUp className="h-4 w-4" aria-hidden="true" /></button>}
-                {mode === 'keep' && <button type="button" onClick={() => moveRegion(index, 1)} disabled={index === regions.length - 1} aria-label={`Move part ${index + 1} down`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowDown className="h-4 w-4" aria-hidden="true" /></button>}
-                <button type="button" onClick={() => changeRegions((list) => list.filter((item) => item.id !== region.id))} aria-label={`Remove part ${index + 1}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg text-red-700 hover:bg-stone-100"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
-              </li>
-            ))}
-          </ol>
-          {mode === 'keep' && active.length > 1 && (
-            <>
-              <ChoiceButtons label="Between the parts" value={regionJoin} onChange={(value) => { saved.clear(); setRegionJoin(value as JoinStyle); }} options={[{ value: 'straight', label: 'Straight' }, { value: 'crossfade', label: 'Crossfade' }, { value: 'gap', label: 'Silent gap' }]} />
-              {regionJoin !== 'straight' && <ChoiceButtons label={regionJoin === 'crossfade' ? 'Overlap length' : 'Gap length'} value={regionSeconds} onChange={(value) => { saved.clear(); setRegionSeconds(value); }} options={[{ value: '0.25', label: '0.25 s' }, { value: '0.5', label: '0.5 s' }, { value: '1', label: '1 s' }, { value: '2', label: '2 s' }]} />}
-              <p className="text-xs text-slate-600">{regionJoin === 'straight' ? 'Each part starts the moment the one before it ends.' : regionJoin === 'crossfade' ? 'The end of one part fades out while the next fades in. Very short parts use a shorter overlap.' : 'A short silence is put between the parts.'}</p>
-            </>
-          )}
-          <p className="text-xs text-slate-700">{active.length} of {regions.length} ticked, {mode === 'keep' ? 'giving' : 'leaving'} <span className="font-bold text-slate-900">{formatTime(keptSeconds)}</span>.</p>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => changeRegions(() => [])} className={smallButton}>Clear the list</button>
+              )}
+              <p className="text-xs text-slate-600">Drag the two handles, or tap the wave to put a marker and use the buttons below. Play, stop where you want, then use the marker. To take several parts from one recording, set a part and tap Add this part, then pick the next.</p>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" disabled={marker === null} onClick={() => marker !== null && setRange(marker, Math.max(marker, end))} className={smallButton}>Start here</button>
+                <button type="button" disabled={marker === null} onClick={() => marker !== null && setRange(Math.min(start, marker), marker)} className={smallButton}>End here</button>
+                <button type="button" onClick={() => setRange(0, total)} className={smallButton}>Select all</button>
+                <button type="button" onClick={trimSilence} className={smallButton}><Scissors className="h-4 w-4" aria-hidden="true" />Trim silence</button>
+                <button type="button" onClick={applyEdit} className={smallButton}><Check className="h-4 w-4" aria-hidden="true" />Apply and keep editing</button>
+                <button type="button" onClick={addRegion} disabled={end - start < 0.05} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-orange-700 px-3 text-xs font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Plus className="h-4 w-4" aria-hidden="true" />{mode === 'keep' ? 'Add this part to the list' : 'Add this part to cut out'}</button>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <label className="text-xs font-semibold text-slate-700">Start<input value={startText} onChange={(event) => setStartText(event.target.value)} onBlur={(event) => commitText(event.target.value, 'start')} onKeyDown={(event) => { if (event.key === 'Enter') commitText(startText, 'start'); }} inputMode="text" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="1:23.5" className={fieldClass} /></label>
+                <label className="text-xs font-semibold text-slate-700">End<input value={endText} onChange={(event) => setEndText(event.target.value)} onBlur={(event) => commitText(event.target.value, 'end')} onKeyDown={(event) => { if (event.key === 'Enter') commitText(endText, 'end'); }} inputMode="text" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="2:10" className={fieldClass} /></label>
+              </div>
+            </div>
+          </MakerSection>
+        )}
+
+        {joined && regions.length > 0 && (
+          <MakerSection step={++step} title={mode === 'keep' ? 'Parts to keep' : 'Parts to cut out'} summary={`${active.length} of ${regions.length} ticked`} openAlways rememberAs="cutter-regions">
+            <div className="space-y-3">
+              <p className="text-xs text-slate-600">{mode === 'keep' ? 'Tick the parts you want and put them in the order you want them. The file is made from the ticked parts only.' : 'Everything ticked here is cut out of the recording. Parts that overlap are cut once.'}</p>
+              <ol className="space-y-1">
+                {regions.map((region, index) => (
+                  <li key={region.id} className={`flex flex-wrap items-center gap-1 rounded-lg border px-2 py-1 text-xs text-stone-700 ${now?.id === region.id ? 'border-stone-900 bg-orange-50 ring-2 ring-stone-900' : 'border-stone-200 bg-white'}`}>
+                    <label className="flex min-h-9 min-w-0 flex-1 items-center gap-2">
+                      <input type="checkbox" checked={region.on} onChange={(event) => changeRegions((list) => list.map((item) => (item.id === region.id ? { ...item, on: event.target.checked } : item)))} className="h-4 w-4 accent-orange-700" />
+                      <span className="h-3 w-3 shrink-0 rounded-sm" style={{ background: mode === 'keep' ? REGION_COLOURS[index % REGION_COLOURS.length] : '#b91c1c' }} aria-hidden="true" />
+                      <span className="min-w-0">{index + 1}. {formatTime(region.start)} to {formatTime(region.end)} <span className="text-stone-400">({formatTime(region.end - region.start)}{clips.length > 1 ? `, ${fileAt(region.start) === fileAt(region.end - 0.01) ? `file ${fileAt(region.start) + 1}` : `files ${fileAt(region.start) + 1} to ${fileAt(region.end - 0.01) + 1}`}` : ''})</span>{now?.id === region.id && <span className="ml-1 font-bold text-stone-900">playing</span>}</span>
+                    </label>
+                    <button type="button" onClick={() => playRegion(region)} aria-label={now?.kind === 'region' && now.id === region.id ? `Stop part ${index + 1}` : `Play part ${index + 1}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100">{now?.kind === 'region' && now.id === region.id ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}</button>
+                    <button type="button" onClick={() => editRegion(region)} aria-label={`Change part ${index + 1}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100"><Pencil className="h-4 w-4" aria-hidden="true" /></button>
+                    {mode === 'keep' && <button type="button" onClick={() => moveRegion(index, -1)} disabled={index === 0} aria-label={`Move part ${index + 1} up`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowUp className="h-4 w-4" aria-hidden="true" /></button>}
+                    {mode === 'keep' && <button type="button" onClick={() => moveRegion(index, 1)} disabled={index === regions.length - 1} aria-label={`Move part ${index + 1} down`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowDown className="h-4 w-4" aria-hidden="true" /></button>}
+                    <button type="button" onClick={() => changeRegions((list) => list.filter((item) => item.id !== region.id))} aria-label={`Remove part ${index + 1}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg text-red-700 hover:bg-stone-100"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+                  </li>
+                ))}
+              </ol>
+              {mode === 'keep' && active.length > 1 && (
+                <>
+                  <ChoiceButtons label="Between the parts" value={regionJoin} onChange={(value) => setRegionJoin(value as JoinStyle)} options={[{ value: 'straight', label: 'Straight' }, { value: 'crossfade', label: 'Crossfade' }, { value: 'gap', label: 'Silent gap' }]} />
+                  {regionJoin !== 'straight' && <ChoiceButtons label={regionJoin === 'crossfade' ? 'Overlap length' : 'Gap length'} value={regionSeconds} onChange={setRegionSeconds} options={[{ value: '0.25', label: '0.25 s' }, { value: '0.5', label: '0.5 s' }, { value: '1', label: '1 s' }, { value: '2', label: '2 s' }]} />}
+                  <p className="text-xs text-slate-600">{regionJoin === 'straight' ? 'Each part starts the moment the one before it ends.' : regionJoin === 'crossfade' ? 'The end of one part fades out while the next fades in. Very short parts use a shorter overlap.' : 'A short silence is put between the parts.'}</p>
+                </>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => changeRegions(() => [])} className={smallButton}>Clear the list</button>
+              </div>
+            </div>
+          </MakerSection>
+        )}
+
+        {joined && (
+          <MakerSection step={++step} title="Fade and loudness" summary={[fade === '0' ? 'No fade' : `${fade} s fade`, loud ? 'as loud as possible' : ''].filter(Boolean).join(' · ')} openOnDesktop rememberAs="cutter-finish">
+            <div className="space-y-3">
+              <ChoiceButtons label="Fade in and out" value={fade} onChange={setFade} options={[{ value: '0', label: 'No fade' }, { value: '0.5', label: '0.5 s' }, { value: '1', label: '1 s' }, { value: '2', label: '2 s' }, { value: '3', label: '3 s' }]} />
+              <Toggle label="Make it as loud as possible without distortion" checked={loud} onChange={setLoud} />
+            </div>
+          </MakerSection>
+        )}
+
+        {joined && (
+          <MakerSection step={++step} title="File type and size" summary={`${info.label} · ${format === 'm4r' ? 'ringtone' : output === 'full' ? 'best quality' : 'smaller file'} · about ${formatFileSize(estimate)}`} openOnDesktop rememberAs="cutter-output">
+            <div className="space-y-3">
+              <ChoiceButtons label="File type" value={format} onChange={(value) => setFormat(value as AudioFormat)} options={formats.map((id) => ({ value: id, label: `${FORMATS.find((item) => item.id === id)?.label ?? id} · ${formatFileSize(estimateBytes(id, output, keptSeconds))}` }))} />
+              <p className="text-xs text-slate-600">{info.about}</p>
+              {format !== 'm4r' && <ChoiceButtons label="Quality" value={output} onChange={(value) => setOutput(value as 'full' | 'small')} options={[{ value: 'full', label: 'Best quality' }, { value: 'small', label: 'Smaller file' }]} />}
+              {format !== 'm4r' && <p className="text-xs text-slate-600">{format === 'm4a' || format === 'opus' ? (output === 'full' ? 'Music quality.' : 'Voice quality in one channel, the smallest file. Fine for speech, voice notes and WhatsApp.') : output === 'full' ? 'Stereo, 44.1 kHz, like a CD.' : 'Mono, 22 kHz. About a quarter of the size, fine for speech, voice notes and WhatsApp.'}</p>}
+              {tooLongForRingtone && <p className="text-xs font-semibold text-red-700">This part is {formatTime(keptSeconds)} long. An iPhone ringtone can be up to {RINGTONE_SECONDS} seconds, so choose a shorter part.</p>}
+            </div>
+          </MakerSection>
+        )}
+        <ToolNotes folded items={['Everything happens in this browser. Your files are not uploaded.', 'Up to 30 minutes of audio in total can be opened at once; longer files may be too big for a phone’s memory.', 'Apply and keep editing makes the cut the new starting point, so you can make another cut on top. Undo last apply takes it back.']} />
+      </>}
+      panel={(
+        <MediaPanel
+          title="Your result"
+          status={`${formatTime(keptSeconds)} long`}
+          error={message.startsWith('Could not') ? message : undefined}
+          action={<MainActionButton onClick={save} busy={busy} busyLabel="Making the file...">{actionLabel}</MainActionButton>}
+          extras={<>
+            {saved.result && (
+              <div className="space-y-2">
+                <SaveResult href={saved.result.url} name={saved.result.name} label="Your audio is ready" saveLabel={`Save ${info.extension.toUpperCase()}`} detail={saved.result.detail} outdated={outdated} />
+                {!outdated && <audio controls src={saved.result.url} className="w-full" aria-label="The finished audio" />}
+              </div>
+            )}
+            <ConfirmButton label="Start again" onConfirm={startOver} />
+          </>}
+        >
+          <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <p className="text-xs text-slate-700">
+              {usingRegions
+                ? <>{mode === 'keep' ? 'Keeping' : 'Cutting out'} <span className="font-bold text-slate-900">{active.length}</span> {active.length === 1 ? 'part' : 'parts'}, {mode === 'keep' ? 'giving' : 'leaving'} <span className="font-bold text-slate-900">{formatTime(keptSeconds)}</span>.</>
+                : mode === 'keep'
+                ? <>Keeping <span className="font-bold text-slate-900">{formatTime(Math.max(0, end - start))}</span> of {formatTime(total)}{clips.length > 1 ? `, from ${clips.length} files joined` : ''}.</>
+                : <>Cutting out <span className="font-bold text-slate-900">{formatTime(Math.max(0, end - start))}</span>, leaving <span className="font-bold text-slate-900">{formatTime(keptSeconds)}</span> of {formatTime(total)}.</>}
+              {fade !== '0' ? ` ${fade} s fade in and out.` : ''}{loud ? ' Made as loud as possible.' : ''}
+            </p>
+            <button type="button" onClick={playResult} disabled={keptSeconds < 0.05 && !resultOn} aria-pressed={resultOn}
+              className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border px-4 text-sm font-bold disabled:opacity-40 ${resultOn ? 'border-stone-900 bg-stone-900 text-white' : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'}`}>
+              {resultOn ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}{resultOn ? 'Stop' : 'Play the result'}
+            </button>
+            {message && !message.startsWith('Could not') && <p className="text-[11px] text-slate-600" role="status">{message}</p>}
           </div>
-        </div>
+          <p className="text-xs text-slate-600">You will get {info.label}, about <span className="font-bold text-slate-900">{formatFileSize(estimate)}</span>.</p>
+        </MediaPanel>
       )}
-
-      {joined && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>File type and size</h2>
-          <ChoiceButtons label="File type" value={format} onChange={(value) => { saved.clear(); setFormat(value as AudioFormat); }} options={formats.map((id) => ({ value: id, label: `${FORMATS.find((item) => item.id === id)?.label ?? id} · ${formatFileSize(estimateBytes(id, output, keptSeconds))}` }))} />
-          <p className="text-xs text-slate-600">{info.about}</p>
-          {format !== 'm4r' && <ChoiceButtons label="Quality" value={output} onChange={(value) => { saved.clear(); setOutput(value as 'full' | 'small'); }} options={[{ value: 'full', label: 'Best quality' }, { value: 'small', label: 'Smaller file' }]} />}
-          {format !== 'm4r' && <p className="text-xs text-slate-600">{format === 'm4a' || format === 'opus' ? (output === 'full' ? 'Music quality.' : 'Voice quality in one channel, the smallest file. Fine for speech, voice notes and WhatsApp.') : output === 'full' ? 'Stereo, 44.1 kHz, like a CD.' : 'Mono, 22 kHz. About a quarter of the size, fine for speech, voice notes and WhatsApp.'}</p>}
-          {tooLongForRingtone && <p className="text-xs font-semibold text-red-700">This part is {formatTime(keptSeconds)} long. An iPhone ringtone can be up to {RINGTONE_SECONDS} seconds, so choose a shorter part.</p>}
-          <p className="text-xs text-slate-600">The file will be about <span className="font-bold text-slate-900">{formatFileSize(estimate)}</span>.</p>
-        </div>
-      )}
-
-      {joined && (!saved.result || outdated) && <MainActionButton onClick={save} busy={busy} busyLabel="Making the file...">{clips.length > 1 || active.length > 1 ? 'Join and save audio' : 'Cut audio'}</MainActionButton>}
-      {saved.result && (
-        <div className="space-y-3">
-          <SaveResult href={saved.result.url} name={saved.result.name} label="Your audio is ready" saveLabel={`Save ${info.extension.toUpperCase()}`} detail={saved.result.detail} outdated={outdated} />
-          {!outdated && <audio controls src={saved.result.url} className="w-full" />}
-          {!outdated && <StartOverButton onClick={startOver}>Start with other audio</StartOverButton>}
-        </div>
-      )}
-      {message && <Note>{message}</Note>}
-    </section>
+    />
   );
 };
 

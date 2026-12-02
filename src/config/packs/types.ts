@@ -35,10 +35,19 @@ interface PackToolSpec {
 
 /**
  * Kinds drawn by the shared printable makers (paper, planner and meal planner, care sheets, record sheets and their
- * families) and the big-screen display tools (screen... and classroom..., but not screenRec, the screen recorder) and the developer tools (dev...). They get the wide page
- * and the wide guide, the same look as the calendar maker. The prefixes match exactly the kinds in those registries.
+ * families) and the big-screen display tools (screen... and classroom..., but not screenRec, the screen recorder) and the developer tools (dev...).
+ * They get the wide page and the wide guide, the same look as the calendar maker. The prefixes match exactly the kinds in those registries.
  */
 const MAKER_KIND = /^(paper|planner|meal|care|rec|sh|mk|classroom|dev|screen(?!Rec))[A-Z]/;
+
+/** The audio and video tools, all drawn with MediaLayout (options on the left, a sticky preview and Save on the right), so they get the wide page too. */
+const MEDIA_KINDS = new Set([
+  'audioCutter', 'audioConverter', 'audioCompress', 'audioExtract', 'audioVideoMp3', 'audioSpeed', 'audioPitch', 'audioReverse', 'audioLooper', 'audioVolume',
+  'audioBass', 'audioEqualizer', 'audioEcho', 'audioReverb', 'audioBitrate', 'audioRecorder', 'audioMetronome', 'audioNoise', 'audioBinaural',
+  'globeVideo', 'writingVideo', 'sequenceVideo', 'slidesVideo', 'regionMapVideo', 'chartVideo', 'photoStory', 'tapCaptions', 'audioClip', 'appDemo',
+  'speakCaptions', 'videoCompress', 'subtitleBurn', 'voiceClean', 'screenRec', 'teleprompter', 'whiteboardRec', 'beforeAfter', 'videoBlur',
+]);
+const isWideKind = (kind: string): boolean => MAKER_KIND.test(kind) || MEDIA_KINDS.has(kind);
 
 /** Builds a PackTool whose title and description come from the pack's text file, so the wording lives in one place. */
 export function definePackTool(spec: PackToolSpec, catalog: Record<string, string[]>): PackTool {
@@ -47,8 +56,8 @@ export function definePackTool(spec: PackToolSpec, catalog: Record<string, strin
     kind: spec.kind,
     guideKey: spec.guideKey,
     shareable: spec.shareable ?? false,
-    wide: spec.wide ?? MAKER_KIND.test(spec.kind),
-    wideGuide: spec.wideGuide ?? MAKER_KIND.test(spec.kind),
+    wide: spec.wide ?? isWideKind(spec.kind),
+    wideGuide: spec.wideGuide ?? isWideKind(spec.kind),
     tool: { id: spec.id, title, description, category: spec.category, path: `/${spec.id}`, icon: spec.icon, isAvailable: true, tier: spec.tier, keywords: spec.keywords },
   };
 }

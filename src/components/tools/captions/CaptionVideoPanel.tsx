@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
-import { Image as ImageIcon, Pause, Play, Video } from 'lucide-react';
+import { Image as ImageIcon, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel, PreviewScrubber } from '../media/MediaLayout';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
 import { formatBytes } from '../../../lib/browserTools';
@@ -16,6 +17,7 @@ import { paddedVoice, playVoice, renderVoice, type Voice } from '../../../lib/se
 import { canEncodeAac, encodeAac } from '../../../lib/globe/audio';
 import { canEncodeOffline, encodeOffline } from '../../../lib/globe/encode';
 import { recordCanvas, recordSupport, videoSize } from '../../../lib/globe/record';
+import { ToolNotes } from '../../common/ToolNotes';
 import { fitBox } from '../../../lib/previewBox';
 
 type Shape = 'reel' | 'wide' | 'square' | 'portrait';
@@ -52,10 +54,18 @@ interface Props {
   disabled?: boolean;
   /** When the id changes, these look options are applied, for the quick starters of the page that uses this panel. */
   preset?: { id: number; options: Partial<CaptionOptions> };
+  /** The page's own numbered sections (the words and their timing), shown before the look and subtitle sections. */
+  options: React.ReactNode;
+  /** The number of the first section this panel adds after the page's own. */
+  nextStep: number;
+  /** Shown at the end of the right-hand panel, for example Start again. */
+  extras?: React.ReactNode;
+  /** The page's own small print, added to the Good to know box. */
+  notes?: React.ReactNode[];
 }
 
 /** Preview, look, subtitle files and the video itself for a list of captions. Shared by the tools that make captions. Drawn and recorded on your device. */
-export const CaptionVideoPanel: React.FC<Props> = ({ storageKey, cues, voice, duration, fileBase, disabled, preset }) => {
+export const CaptionVideoPanel: React.FC<Props> = ({ storageKey, cues, voice, duration, fileBase, disabled, preset, options: pageOptions, nextStep, extras, notes = [] }) => {
   const [saved, setSaved] = useState<Saved>(() => load(storageKey));
   const { options, shape, quality } = saved;
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -158,84 +168,84 @@ export const CaptionVideoPanel: React.FC<Props> = ({ storageKey, cues, voice, du
   const ratio = `${full.width} / ${full.height}`;
   const secs = (value: number) => value.toFixed(1);
   return (
-    <div className="space-y-4">
-      <section className={card}>
-        <h2 className={heading}>{ui.preview}</h2>
-        <div className="mt-3 flex justify-center rounded-xl bg-slate-900 p-2">
-          <canvas ref={canvas} width={previewW} height={previewH} style={fitBox(ratio)} className="rounded-lg" role="img" aria-label={ui.preview} />
-        </div>
-        {!preview && <p className="mt-2 text-xs text-slate-600">{ui.empty}</p>}
-        <div className="mt-3 flex items-center gap-3">
-          <button type="button" onClick={togglePlay} disabled={recording || !preview || disabled} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40">
-            {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}{playing ? ui.pause : ui.play}
-          </button>
-          <input type="range" min={0} max={total} step={0.05} value={Math.min(time, total)} disabled={recording || !preview || disabled} aria-label={ui.preview} onChange={(event) => { setPlaying(false); setTime(Number(event.target.value)); }} className="w-full accent-orange-700" />
-          <span className="w-12 text-right text-xs font-semibold text-slate-700">{secs(Math.min(time, total))}s</span>
-        </div>
-        {preview && <p className="mt-1 text-[11px] text-slate-500">{ui.lengthNote.replace('{seconds}', secs(total)).replace('{count}', String(cues.length))}</p>}
-      </section>
-
-      <section className={`${card} space-y-4`}>
-        <h2 className={heading}>{ui.subtitles}</h2>
-        <p className="text-[11px] text-slate-500">{ui.subtitlesHint}</p>
-        {files ? (
-          <div className="space-y-2">
-            <SaveResult href={files.srt} name={`${fileBase}.srt`} label={ui.srtReady} saveLabel={ui.saveSrt} />
-            <SaveResult href={files.vtt} name={`${fileBase}.vtt`} label={ui.vttReady} saveLabel={ui.saveVtt} />
-          </div>
-        ) : <p className="text-xs text-slate-600">{ui.empty}</p>}
-      </section>
-
-      <section className={`${card} space-y-4`}>
-        <h2 className={heading}>{ui.videoTitle}</h2>
-        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
-          <div className="mt-3 space-y-4">
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.look}</p>
-              <ChoiceButtons label={ui.look} value={options.look} onChange={(value) => update({ look: value as CaptionLookId, font: CAPTION_LOOKS[value as CaptionLookId].font })} options={names(ui.looks)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.position}</p>
-              <ChoiceButtons label={ui.position} value={options.position} onChange={(value) => update({ position: value as PositionId })} options={names(ui.positions)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p>
-              <ChoiceButtons label={ui.size} value={options.size} onChange={(value) => update({ size: value as SizeId })} options={names(ui.sizes)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.font}</p>
-              <ChoiceButtons label={ui.font} value={options.font} onChange={(value) => update({ font: value as FontId })} options={names(ui.fonts)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.animation}</p>
-              <ChoiceButtons label={ui.animation} value={options.animation} onChange={(value) => update({ animation: value as AnimationId })} options={names(ui.animations)} /></div>
-            <Toggle label={ui.highlight} checked={options.highlight} onChange={(value) => update({ highlight: value })} />
-            <Toggle label={ui.boxed} checked={options.boxed} onChange={(value) => update({ boxed: value })} />
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.background}</p>
-              <div className="flex flex-wrap gap-2">
-                <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.backgroundAdd}
-                  <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addBackground(file); }} /></label>
-                {background && <button type="button" onClick={() => { setBackground(null); reset(); }} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.backgroundRemove}</button>}
+    <MediaLayout
+      panelFirst
+      options={<>
+        {pageOptions}
+        <MakerSection step={nextStep} title={ui.videoTitle} openOnDesktop rememberAs={`${storageKey}-look`}>
+          <div className="space-y-4">
+            <div>
+              <div className="mt-3 space-y-4">
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.look}</p>
+                  <ChoiceButtons label={ui.look} value={options.look} onChange={(value) => update({ look: value as CaptionLookId, font: CAPTION_LOOKS[value as CaptionLookId].font })} options={names(ui.looks)} /></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.position}</p>
+                  <ChoiceButtons label={ui.position} value={options.position} onChange={(value) => update({ position: value as PositionId })} options={names(ui.positions)} /></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p>
+                  <ChoiceButtons label={ui.size} value={options.size} onChange={(value) => update({ size: value as SizeId })} options={names(ui.sizes)} /></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.font}</p>
+                  <ChoiceButtons label={ui.font} value={options.font} onChange={(value) => update({ font: value as FontId })} options={names(ui.fonts)} /></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.animation}</p>
+                  <ChoiceButtons label={ui.animation} value={options.animation} onChange={(value) => update({ animation: value as AnimationId })} options={names(ui.animations)} /></div>
+                <Toggle label={ui.highlight} checked={options.highlight} onChange={(value) => update({ highlight: value })} />
+                <Toggle label={ui.boxed} checked={options.boxed} onChange={(value) => update({ boxed: value })} />
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.background}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.backgroundAdd}
+                      <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addBackground(file); }} /></label>
+                    {background && <button type="button" onClick={() => { setBackground(null); reset(); }} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.backgroundRemove}</button>}
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-500">{ui.backgroundHint}</p>
+                  {backgroundNote && <Note>{backgroundNote}</Note>}</div>
               </div>
-              <p className="mt-1 text-[11px] text-slate-500">{ui.backgroundHint}</p>
-              {backgroundNote && <Note>{backgroundNote}</Note>}</div>
+            </div>
+            <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
+              <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { setSaved({ ...saved, quality: value === '2160' ? 2160 : value === '1080' ? 1080 : 720 }); reset(); }} options={names(ui.qualities).filter((item) => item.value !== '2160' || fourK || quality === 2160)} />
+              {quality === 2160 && <p className="mt-1 text-[11px] text-slate-500">{ui.fourKHint}</p>}</div>
           </div>
-        </AdvancedOptions>
-        <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
-          <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { setSaved({ ...saved, quality: value === '2160' ? 2160 : value === '1080' ? 1080 : 720 }); reset(); }} options={names(ui.qualities).filter((item) => item.value !== '2160' || fourK || quality === 2160)} />
-          {quality === 2160 && <p className="mt-1 text-[11px] text-slate-500">{ui.fourKHint}</p>}</div>
-        <p className="text-[11px] text-slate-500">{ui.tip}</p>
-        {!canMake && preview && !disabled && <Note>{ui.noRecord}</Note>}
-        {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.03 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
-        {recording
-          ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
-          : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
-        {message && <Note>{message}</Note>}
-        {result && (
-          <div className="space-y-3 rounded-xl border border-green-200 bg-green-50 p-3">
-            <video src={result.url} controls playsInline className="mx-auto max-h-[70vh] w-full max-w-md rounded-lg bg-black" style={{ aspectRatio: ratio }} />
-            <p className="text-xs text-slate-700">{result.extension === 'mp4' ? (wasSmooth ? ui.smoothNote : ui.mp4Note) : ui.webmNote}</p>
-            <SaveResult href={result.url} name={result.name} label={ui.ready} saveLabel={ui.saveVideo} detail={formatBytes(result.size)} />
+        </MakerSection>
+        <MakerSection step={nextStep + 1} title={ui.subtitles} summary={files ? 'SRT and VTT ready' : undefined} openOnDesktop rememberAs={`${storageKey}-files`}>
+          <div className="space-y-4">
+            <p className="text-[11px] text-slate-500">{ui.subtitlesHint}</p>
+            {files ? (
+              <div className="space-y-2">
+                <SaveResult href={files.srt} name={`${fileBase}.srt`} label={ui.srtReady} saveLabel={ui.saveSrt} />
+                <SaveResult href={files.vtt} name={`${fileBase}.vtt`} label={ui.vttReady} saveLabel={ui.saveVtt} />
+              </div>
+            ) : <p className="text-xs text-slate-600">{ui.empty}</p>}
           </div>
-        )}
-        <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={savePicture} disabled={recording || !preview} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
-          {picture && <div className="w-full"><SaveResult href={picture.url} name={picture.name} label={ui.pictureReady} saveLabel={ui.savePicture} /></div>}
-        </div>
-      </section>
-    </div>
+        </MakerSection>
+        <ToolNotes folded items={[ui.tip, ...notes]} />
+      </>}
+      panel={(
+        <MediaPanel>
+          <div className="flex justify-center rounded-lg bg-slate-900 p-2">
+            <canvas ref={canvas} width={previewW} height={previewH} style={fitBox(ratio, 46, 26)} className="rounded-lg" role="img" aria-label={ui.preview} />
+          </div>
+          {!preview && <p className="text-xs text-slate-600">{ui.empty}</p>}
+          <PreviewScrubber playing={playing} onToggle={togglePlay} disabled={recording || !preview || disabled} max={total} value={Math.min(time, total)} onSeek={(seconds) => { setPlaying(false); setTime(seconds); }} playLabel={ui.play} pauseLabel={ui.pause} label={ui.preview} />
+          {preview && <p className="text-[11px] text-slate-500">{ui.lengthNote.replace('{seconds}', secs(total)).replace('{count}', String(cues.length))}</p>}
+          {!canMake && preview && !disabled && <Note>{ui.noRecord}</Note>}
+          {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.03 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
+          {recording
+            ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
+            : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
+          {message && <Note>{message}</Note>}
+          {result && (
+            <div className="space-y-3 rounded-xl border border-green-200 bg-green-50 p-3">
+              <details className="rounded-lg border border-slate-200 bg-white p-2"><summary className="cursor-pointer text-xs font-semibold text-slate-700">Watch the saved video</summary><video src={result.url} controls playsInline className="mx-auto mt-2 max-h-[50vh] w-full max-w-md rounded-lg bg-black" style={{ aspectRatio: ratio }} /></details>
+              <p className="text-xs text-slate-700">{result.extension === 'mp4' ? (wasSmooth ? ui.smoothNote : ui.mp4Note) : ui.webmNote}</p>
+              <SaveResult href={result.url} name={result.name} label={ui.ready} saveLabel={ui.saveVideo} detail={formatBytes(result.size)} />
+            </div>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={savePicture} disabled={recording || !preview} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
+            {picture && <div className="w-full"><SaveResult href={picture.url} name={picture.name} label={ui.pictureReady} saveLabel={ui.savePicture} /></div>}
+          </div>
+          {extras}
+        </MediaPanel>
+      )}
+    />
   );
 };
 

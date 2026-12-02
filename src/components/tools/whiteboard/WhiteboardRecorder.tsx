@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Pause, Play, Square, Undo2, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle, heading } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
@@ -14,6 +13,9 @@ import ui from '../../../locales/packs/whiteboardrec.ui.en.json';
 import starters from '../../../locales/packs/whiteboardrec.examples.en.json';
 import { Board, BOARD_SIZE, PEN_ROLES, PEN_WIDTH, penColor, sampleStrokes, type BoardId, type PenRole, type ShapeId, type ToolId, type WidthId } from '../../../lib/whiteboard/board';
 import { pickRecorderMime, startTake, stopStream, type Take } from '../../../lib/teleprompter/session';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel } from '../media/MediaLayout';
+import { ToolNotes } from '../../common/ToolNotes';
 import { buttonClass } from '../../common/styles';
 
 const STORAGE_KEY = 'mdu_whiteboard_rec_v1';
@@ -115,68 +117,72 @@ export const WhiteboardRecorder: React.FC = () => {
   const swatch = (role: PenRole) => penColor(look, role);
   const aspect = size.width / size.height;
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      {!supported && <Note>{ui.unsupported}</Note>}
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.start}</h2>
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
-          <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
-        <button type="button" onClick={addSample} disabled={recording} className={buttonClass}>{ui.sample}</button>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.board}</h2>
-        <p className="text-[11px] text-slate-500">{ui.boardHint}</p>
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={ui.pen}>
-          {PEN_ROLES.map((role) => (
-            <button key={role} type="button" aria-pressed={tool === role} aria-label={ui.pens[role]} title={ui.pens[role]} onClick={() => setTool(role)}
-              className={`h-11 w-11 rounded-full border-2 ${tool === role ? 'border-orange-600 ring-2 ring-orange-200' : dark ? 'border-slate-300' : 'border-slate-200'}`} style={{ background: swatch(role) }} />
-          ))}
-          <button type="button" aria-pressed={tool === 'eraser'} onClick={() => setTool('eraser')} className={`min-h-11 rounded-xl border px-3 text-xs font-bold ${tool === 'eraser' ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{ui.eraser}</button>
-        </div>
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.thickness}</p>
-          <ChoiceButtons label={ui.thickness} value={width} onChange={(value) => change({ width: value as WidthId })} options={names(ui.widths)} /></div>
-        <div className="mx-auto" style={{ width: `min(100%, ${70 * aspect}vh)` }}>
-          <canvas ref={canvas} width={size.width} height={size.height} role="img" aria-label={ui.boardLabel} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-            className="block h-auto w-full touch-none rounded-xl border border-slate-300" style={{ aspectRatio: `${size.width} / ${size.height}`, cursor: 'crosshair', touchAction: 'none' }} />
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={undo} disabled={strokes === 0} className={buttonClass}><Undo2 className="h-4 w-4" aria-hidden="true" />{ui.undo}</button>
-          <ConfirmButton label={ui.clear} confirmLabel={ui.clearConfirm} onConfirm={clear} disabled={strokes === 0} />
-        </div>
-        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
-          <div className="mt-3 space-y-3">
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.background}</p>
-              <ChoiceButtons label={ui.background} value={look} onChange={(value) => change({ board: value as BoardId })} options={names(ui.boards)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shape}</p>
-              <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { if (recording || value === shape) return; board.clear(); setStrokes(0); change({ shape: value as ShapeId }); }} options={names(ui.shapes)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.shapeHint}</p></div>
-            <Toggle label={ui.voice} hint={ui.voiceHint} checked={voice} onChange={(value) => { if (!recording) change({ voice: value }); }} />
+    <MediaLayout
+      options={<>
+        {!supported && <Note>{ui.unsupported}</Note>}
+        <MakerSection step={1} title={ui.start} openAlways rememberAs="whiteboard-1">
+          <div className="space-y-3">
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
+              <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
+              <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
+            <button type="button" onClick={addSample} disabled={recording} className={buttonClass}>{ui.sample}</button>
           </div>
-        </AdvancedOptions>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.record}</h2>
-        <p className="text-[11px] text-slate-500">{ui.recordHint}</p>
-        {message && <Note>{message}</Note>}
-        {recording && <p className="flex items-center gap-2 text-sm font-bold text-slate-900"><span className={`h-2.5 w-2.5 rounded-full bg-red-500 ${paused ? '' : 'animate-pulse'}`} />{paused ? ui.paused : ui.recording} {clock(seconds)}</p>}
-        {recording
-          ? <div className="space-y-2"><button type="button" onClick={pause} className={`${buttonClass} w-full`}>{paused ? <><Play className="h-4 w-4" aria-hidden="true" />{ui.resume}</> : <><Pause className="h-4 w-4" aria-hidden="true" />{ui.pause}</>}</button>
-            <MainActionButton onClick={() => void stop()}><Square className="h-5 w-5" aria-hidden="true" />{ui.stopSave}</MainActionButton></div>
-          : <MainActionButton onClick={() => void begin()} disabled={!supported}><Video className="h-5 w-5" aria-hidden="true" />{ui.begin}</MainActionButton>}
-        {output.result && (
-          <div className="space-y-2 rounded-xl border border-green-200 bg-green-50 p-3">
-            <video src={output.result.url} controls playsInline className="mx-auto max-h-[70vh] w-full max-w-md rounded-lg bg-black" style={{ aspectRatio: `${size.width} / ${size.height}` }} />
-            <p className="text-xs text-slate-700">{output.result.key === 'mp4' ? ui.mp4Note : ui.webmNote}</p>
-            <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={ui.saveVideo} detail={output.result.detail} />
+        </MakerSection>
+        <MakerSection step={2} title={ui.board} openAlways rememberAs="whiteboard-2">
+          <div className="space-y-3">
+            <p className="text-[11px] text-slate-500">{ui.boardHint}</p>
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label={ui.pen}>
+              {PEN_ROLES.map((role) => (
+                <button key={role} type="button" aria-pressed={tool === role} aria-label={ui.pens[role]} title={ui.pens[role]} onClick={() => setTool(role)}
+                  className={`h-11 w-11 rounded-full border-2 ${tool === role ? 'border-orange-600 ring-2 ring-orange-200' : dark ? 'border-slate-300' : 'border-slate-200'}`} style={{ background: swatch(role) }} />
+              ))}
+              <button type="button" aria-pressed={tool === 'eraser'} onClick={() => setTool('eraser')} className={`min-h-11 rounded-xl border px-3 text-xs font-bold ${tool === 'eraser' ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{ui.eraser}</button>
+            </div>
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.thickness}</p>
+              <ChoiceButtons label={ui.thickness} value={width} onChange={(value) => change({ width: value as WidthId })} options={names(ui.widths)} /></div>
+            <div className="mx-auto" style={{ width: `min(100%, ${70 * aspect}vh)` }}>
+              <canvas ref={canvas} width={size.width} height={size.height} role="img" aria-label={ui.boardLabel} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+                className="block h-auto w-full touch-none rounded-xl border border-slate-300" style={{ aspectRatio: `${size.width} / ${size.height}`, cursor: 'crosshair', touchAction: 'none' }} />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={undo} disabled={strokes === 0} className={buttonClass}><Undo2 className="h-4 w-4" aria-hidden="true" />{ui.undo}</button>
+              <ConfirmButton label={ui.clear} confirmLabel={ui.clearConfirm} onConfirm={clear} disabled={strokes === 0} />
+            </div>
+            <div>
+              <div className="mt-3 space-y-3">
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.background}</p>
+                  <ChoiceButtons label={ui.background} value={look} onChange={(value) => change({ board: value as BoardId })} options={names(ui.boards)} /></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shape}</p>
+                  <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { if (recording || value === shape) return; board.clear(); setStrokes(0); change({ shape: value as ShapeId }); }} options={names(ui.shapes)} />
+                  <p className="mt-1 text-[11px] text-slate-500">{ui.shapeHint}</p></div>
+                <Toggle label={ui.voice} hint={ui.voiceHint} checked={voice} onChange={(value) => { if (!recording) change({ voice: value }); }} />
+              </div>
+            </div>
           </div>
-        )}
-        <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={recording} /></div>
-        <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
-      </section>
-    </div>
+        </MakerSection>
+        <ToolNotes folded items={[ui.notSaved]} />
+      </>}
+      panel={(
+        <MediaPanel title="Recorder">
+            <h2 className={heading}>{ui.record}</h2>
+            <p className="text-[11px] text-slate-500">{ui.recordHint}</p>
+            {message && <Note>{message}</Note>}
+            {recording && <p className="flex items-center gap-2 text-sm font-bold text-slate-900"><span className={`h-2.5 w-2.5 rounded-full bg-red-500 ${paused ? '' : 'animate-pulse'}`} />{paused ? ui.paused : ui.recording} {clock(seconds)}</p>}
+            {recording
+              ? <div className="space-y-2"><button type="button" onClick={pause} className={`${buttonClass} w-full`}>{paused ? <><Play className="h-4 w-4" aria-hidden="true" />{ui.resume}</> : <><Pause className="h-4 w-4" aria-hidden="true" />{ui.pause}</>}</button>
+                <MainActionButton onClick={() => void stop()}><Square className="h-5 w-5" aria-hidden="true" />{ui.stopSave}</MainActionButton></div>
+              : <MainActionButton onClick={() => void begin()} disabled={!supported}><Video className="h-5 w-5" aria-hidden="true" />{ui.begin}</MainActionButton>}
+            {output.result && (
+              <div className="space-y-2 rounded-xl border border-green-200 bg-green-50 p-3">
+                <details className="rounded-lg border border-slate-200 bg-white p-2"><summary className="cursor-pointer text-xs font-semibold text-slate-700">Watch the saved video</summary><video src={output.result.url} controls playsInline className="mx-auto mt-2 max-h-[50vh] w-full max-w-md rounded-lg bg-black" style={{ aspectRatio: `${size.width} / ${size.height}` }} /></details>
+                <p className="text-xs text-slate-700">{output.result.key === 'mp4' ? ui.mp4Note : ui.webmNote}</p>
+                <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={ui.saveVideo} detail={output.result.detail} />
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={recording} /></div>
+        </MediaPanel>
+      )}
+    />
   );
 };
 

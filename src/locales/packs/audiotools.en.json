@@ -87,7 +87,7 @@
       ],
       [
         "Listen, then save",
-        "Make a 15-second sample to check, then tap Change the speed and save the file as MP3, M4A, Opus, FLAC or WAV."
+        "The 15-second sample on the right follows the speed as you change it, and you can switch to Original to compare. Then tap Change the speed and save the file as MP3, M4A, Opus, FLAC or WAV."
       ]
     ],
     "audio-pitch-changer": [
@@ -115,7 +115,7 @@
       ],
       [
         "Hear a sample",
-        "Tap Make a sample to hear 15 seconds played backwards before you commit."
+        "The sample on the right plays 15 seconds backwards straight away, before you make the whole file."
       ],
       [
         "Choose the file type",
@@ -159,7 +159,7 @@
       ],
       [
         "Listen and save",
-        "Make a sample, check it with headphones, and save the louder file."
+        "Listen to the live sample with headphones, compare it with Original, and save the louder file."
       ]
     ],
     "bass-booster": [
@@ -177,7 +177,7 @@
       ],
       [
         "Hear it and save",
-        "Make a sample, adjust, then save the full file."
+        "The live sample updates as you move a slider; adjust, then save the full file."
       ]
     ],
     "audio-equalizer": [
@@ -195,7 +195,7 @@
       ],
       [
         "Listen and save",
-        "Make a sample, adjust, and save the full file."
+        "The live sample updates as you move a slider; adjust, and save the full file."
       ]
     ],
     "audio-echo-effect": [
@@ -496,7 +496,7 @@
         ],
         [
           "Can I hide a message by reversing it?",
-          "You can say a phrase backwards in sounds, reverse the recording, and the person hears it forward. It is a fun party trick, and the sample button lets you check it first."
+          "You can say a phrase backwards in sounds, reverse the recording, and the person hears it forward. It is a fun party trick, and the live sample lets you check it first."
         ],
         [
           "Is there a length limit?",
@@ -886,7 +886,7 @@
         {
           "heading": "Matching a song to your voice",
           "paragraphs": [
-            "Singers lose a lot of songs because the key is a few notes out of their range. Moving a track by 2 or 3 notes down or up often fixes it, and the sample button lets you test the result without making the whole file. A karaoke backing track with no singing is the best case: it comes out sounding like it was recorded in the new key.",
+            "Singers lose a lot of songs because the key is a few notes out of their range. Moving a track by 2 or 3 notes down or up often fixes it, and the live sample lets you hear the result without making the whole file. A karaoke backing track with no singing is the best case: it comes out sounding like it was recorded in the new key.",
             "For a pitch change of an instrument recording, such as a harmonium or guitar, the change is usually clean up to 4 notes."
           ]
         },

@@ -24,6 +24,8 @@ export const RINGTONE_SECONDS = 40;
 
 /** Bits a second for the sound formats that squeeze the sound. */
 const BITRATE: Record<'mp3' | 'm4a' | 'opus', Record<AudioQuality, number>> = { mp3: { full: 192000, small: 64000 }, m4a: { full: 192000, small: 64000 }, opus: { full: 128000, small: 32000 } };
+/** The smaller-file AAC bitrate this browser really makes, found by supportedFormats, so the size shown matches the saved file. */
+let aacSmall = BITRATE.m4a.small;
 
 /** About how many bytes the file will be, so the person sees the size of each type before saving. */
 export function estimateBytes(format: AudioFormat, quality: AudioQuality, seconds: number): number {
@@ -33,14 +35,15 @@ export function estimateBytes(format: AudioFormat, quality: AudioQuality, second
   if (format === 'wav') return wav;
   if (format === 'flac') return Math.round(wav * 0.6);
   const kind = format === 'opus' ? 'opus' : format === 'mp3' ? 'mp3' : 'm4a';
-  return Math.round((BITRATE[kind][quality] / 8) * seconds * 1.02) + 2000;
+  const bitrate = kind === 'm4a' && quality === 'small' ? aacSmall : BITRATE[kind][quality];
+  return Math.round((bitrate / 8) * seconds * 1.02) + 2000;
 }
 
 /** The types this browser can make. WAV and FLAC always work; the others need the browser's own encoder. */
 export async function supportedFormats(): Promise<AudioFormat[]> {
   const found: AudioFormat[] = ['wav', 'mp3', 'flac'];
   const w = window as unknown as { AudioEncoder?: typeof AudioEncoder; AudioData?: unknown };
-  if (await canEncodeAac()) found.push('m4a', 'm4r');
+  if (await canEncodeAac()) { found.push('m4a', 'm4r'); aacSmall = await aacBitrate(BITRATE.m4a.small); }
   if (w.AudioEncoder && w.AudioData) {
     try { if ((await AudioEncoder.isConfigSupported({ codec: 'opus', sampleRate: 48000, numberOfChannels: 2, bitrate: 64000 })).supported) found.push('opus'); } catch { /* not supported */ }
   }
@@ -140,9 +143,23 @@ async function encodeOpusOgg(channels: Channels, rate: number, bitrate: number):
   return out;
 }
 
+/** Common AAC bitrates. Some browsers (Chrome on Windows) only make 96 to 192 kbps, so a smaller wish uses the nearest one they accept. */
+const AAC_BITRATES = [64000, 96000, 128000, 160000, 192000];
+
+async function aacBitrate(wanted: number): Promise<number> {
+  const supported = async (bitrate: number) => {
+    try { return !!(await AudioEncoder.isConfigSupported({ codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate })).supported; } catch { return false; }
+  };
+  if (await supported(wanted)) return wanted;
+  const others = AAC_BITRATES.filter((bitrate) => bitrate !== wanted).sort((a, b) => Math.abs(a - wanted) - Math.abs(b - wanted) || a - b);
+  for (const bitrate of others) if (await supported(bitrate)) return bitrate;
+  return wanted;
+}
+
 async function encodeM4aFile(channels: Channels, rate: number, bitrate: number): Promise<Uint8Array> {
-  const track = await encodeAac(await to48k(channels, rate), bitrate);
-  return writeM4a(track, bitrate);
+  const usable = await aacBitrate(bitrate);
+  const track = await encodeAac(await to48k(channels, rate), usable);
+  return writeM4a(track, usable);
 }
 
 /** The MP3 maker, loaded only when someone chooses MP3, so it adds nothing to pages that never save one. */

@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
-import { ImagePlus, Music, Pause, Play, Video } from 'lucide-react';
+import { ImagePlus, Music, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
@@ -17,6 +16,9 @@ import { makeRenderer, samplePics, totalSeconds, type AccentId, type BeforeAfter
 import { canEncodeAac, encodeAac, readMusic, renderMusic, type Music as MusicTrack } from '../../../lib/globe/audio';
 import { canEncodeOffline, encodeOffline } from '../../../lib/globe/encode';
 import { recordCanvas, recordSupport, videoSize } from '../../../lib/globe/record';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel, PreviewScrubber } from '../media/MediaLayout';
+import { ToolNotes } from '../../common/ToolNotes';
 import { buttonClass, inputClass } from '../../common/styles';
 
 const STORAGE_KEY = 'mdu_before_after_v1';
@@ -140,83 +142,82 @@ export const BeforeAfterMaker: React.FC = () => {
   );
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.start}</h2>
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
-          <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.photos}</h2>
-        <p className="text-[11px] text-slate-500">{ui.photosHint}</p>
-        <div className="grid grid-cols-2 gap-3">{picker('before', before)}{picker('after', after)}</div>
-        <button type="button" onClick={addSample} disabled={making} className={buttonClass}>{ui.sampleButton}</button>
-        {photoMessage && <Note>{photoMessage}</Note>}
-        <label className="block text-xs font-semibold text-slate-700">{ui.titleLabel}
-          <input type="text" value={options.title} maxLength={50} placeholder={ui.titlePlaceholder} onChange={(event) => change({ title: event.target.value })} className={inputClass} /></label>
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.reveal}</p>
-          <ChoiceButtons label={ui.reveal} value={options.reveal} onChange={(value) => change({ reveal: value as RevealId })} options={names(ui.reveals)} /></div>
-      </section>
-
-      <section className={card}>
-        <h2 className={heading}>{ui.preview}</h2>
-        {!renderer && <p className="mt-2 text-xs text-slate-600">{ui.previewEmpty}</p>}
-        <div className={renderer ? 'mt-3 space-y-2' : 'hidden'}>
-          <div className="flex justify-center rounded-xl bg-slate-900 p-2"><canvas ref={canvas} role="img" aria-label={ui.photoCanvas} className="h-auto max-h-[70vh] w-auto max-w-full rounded" style={{ aspectRatio: `${previewW} / ${previewH}` }} /></div>
-          <div className="flex items-center gap-3">
-            <button type="button" onClick={() => { if (playing) setPlaying(false); else { if (time >= duration - 0.05) setTime(0); setPlaying(true); } }} className={buttonClass}>{playing ? <><Pause className="h-4 w-4" aria-hidden="true" />{ui.pause}</> : <><Play className="h-4 w-4" aria-hidden="true" />{ui.play}</>}</button>
-            <input type="range" min={0} max={duration} step={0.05} value={Math.min(time, duration)} onChange={(event) => { setPlaying(false); setTime(Number(event.target.value)); }} className="w-full accent-orange-700" aria-label={ui.scrub} />
+    <MediaLayout
+      panelFirst
+      options={<>
+        <MakerSection step={1} title={ui.start} openAlways rememberAs="beforeafter-1">
+          <div className="space-y-3">
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
+              <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
+              <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
           </div>
-        </div>
-      </section>
-
-      <section className={card}>
-        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
-          <div className="mt-3 space-y-3">
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.length}</p>
-              <ChoiceButtons label={ui.length} value={options.length} onChange={(value) => change({ length: value as LengthId })} options={names(ui.lengths)} /></div>
-            <Toggle label={ui.tags} checked={options.labels} onChange={(value) => change({ labels: value })} />
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.accent}</p>
-              <ChoiceButtons label={ui.accent} value={options.accent} onChange={(value) => change({ accent: value as AccentId })} options={names(ui.accents)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.fit}</p>
-              <ChoiceButtons label={ui.fit} value={options.fit} onChange={(value) => change({ fit: value as FitId })} options={names(ui.fits)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shape}</p>
-              <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => change({ shape: value as ShapeId })} options={names(ui.shapes)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
-              <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => change({ quality: value === '720' ? 720 : 1080 })} options={names(ui.qualities)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.music}</p>
-              <p className="mb-2 text-[11px] text-slate-500">{ui.musicHint}</p>
-              <div className="flex flex-wrap gap-2">
-                <label className={`${buttonClass} cursor-pointer`}><Music className="h-4 w-4" aria-hidden="true" />{ui.addMusic}
-                  <input type="file" accept="audio/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addMusic(file); }} /></label>
-                {music && <button type="button" onClick={() => { setMusic(null); output.clear(); }} className={buttonClass}>{ui.removeMusic}</button>}
+        </MakerSection>
+        <MakerSection step={2} title={ui.photos} openOnDesktop rememberAs="beforeafter-2">
+          <div className="space-y-3">
+            <p className="text-[11px] text-slate-500">{ui.photosHint}</p>
+            <div className="grid grid-cols-2 gap-3">{picker('before', before)}{picker('after', after)}</div>
+            <button type="button" onClick={addSample} disabled={making} className={buttonClass}>{ui.sampleButton}</button>
+            {photoMessage && <Note>{photoMessage}</Note>}
+            <label className="block text-xs font-semibold text-slate-700">{ui.titleLabel}
+              <input type="text" value={options.title} maxLength={50} placeholder={ui.titlePlaceholder} onChange={(event) => change({ title: event.target.value })} className={inputClass} /></label>
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.reveal}</p>
+              <ChoiceButtons label={ui.reveal} value={options.reveal} onChange={(value) => change({ reveal: value as RevealId })} options={names(ui.reveals)} /></div>
+          </div>
+        </MakerSection>
+        <MakerSection step={3} title={ui.more} openOnDesktop rememberAs="beforeafter-3">
+          <div className="space-y-3">
+            <div>
+              <div className="mt-3 space-y-3">
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.length}</p>
+                  <ChoiceButtons label={ui.length} value={options.length} onChange={(value) => change({ length: value as LengthId })} options={names(ui.lengths)} /></div>
+                <Toggle label={ui.tags} checked={options.labels} onChange={(value) => change({ labels: value })} />
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.accent}</p>
+                  <ChoiceButtons label={ui.accent} value={options.accent} onChange={(value) => change({ accent: value as AccentId })} options={names(ui.accents)} /></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.fit}</p>
+                  <ChoiceButtons label={ui.fit} value={options.fit} onChange={(value) => change({ fit: value as FitId })} options={names(ui.fits)} /></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shape}</p>
+                  <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => change({ shape: value as ShapeId })} options={names(ui.shapes)} /></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
+                  <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => change({ quality: value === '720' ? 720 : 1080 })} options={names(ui.qualities)} /></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.music}</p>
+                  <p className="mb-2 text-[11px] text-slate-500">{ui.musicHint}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <label className={`${buttonClass} cursor-pointer`}><Music className="h-4 w-4" aria-hidden="true" />{ui.addMusic}
+                      <input type="file" accept="audio/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addMusic(file); }} /></label>
+                    {music && <button type="button" onClick={() => { setMusic(null); output.clear(); }} className={buttonClass}>{ui.removeMusic}</button>}
+                  </div>
+                  {music && <p className="mt-1 text-xs text-slate-800">{ui.musicAdded.replace('{name}', music.name)}</p>}
+                  {musicMessage && <Note>{musicMessage}</Note>}</div>
               </div>
-              {music && <p className="mt-1 text-xs text-slate-800">{ui.musicAdded.replace('{name}', music.name)}</p>}
-              {musicMessage && <Note>{musicMessage}</Note>}</div>
+            </div>
           </div>
-        </AdvancedOptions>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        {!canMake && !!before && !!after && <Note>{ui.noRecord}</Note>}
-        {making && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{ui.making.replace('{done}', String(Math.round(progress * 100)))} {ui.keepOpen}</p></>}
-        {making
-          ? <button type="button" onClick={() => abort.current?.abort()} className={`${buttonClass} w-full`}>{ui.cancel}</button>
-          : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
-        {message && <Note>{message}</Note>}
-        {output.result && (
-          <div className="space-y-2 rounded-xl border border-green-200 bg-green-50 p-3">
-            <video src={output.result.url} controls playsInline className="mx-auto max-h-[70vh] w-full max-w-md rounded-lg bg-black" style={{ aspectRatio: `${full.width} / ${full.height}` }} />
-            <p className="text-xs text-slate-700">{output.result.key === 'mp4' ? ui.mp4Note : ui.webmNote}</p>
-            <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={ui.saveVideo} detail={output.result.detail} />
-          </div>
-        )}
-        <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={making} /></div>
-        <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
-      </section>
-    </div>
+        </MakerSection>
+        <ToolNotes folded items={[ui.notSaved]} />
+      </>}
+      panel={(
+        <MediaPanel>
+            {!renderer && <p className="mt-2 text-xs text-slate-600">{ui.previewEmpty}</p>}
+            <div className={renderer ? 'mt-3 space-y-2' : 'hidden'}>
+              <div className="flex justify-center rounded-xl bg-slate-900 p-2"><canvas ref={canvas} role="img" aria-label={ui.photoCanvas} className="h-auto max-h-[46vh] w-auto max-w-full rounded" style={{ aspectRatio: `${previewW} / ${previewH}` }} /></div>
+              <PreviewScrubber playing={playing} onToggle={() => { if (playing) setPlaying(false); else { if (time >= duration - 0.05) setTime(0); setPlaying(true); } }} max={duration} value={time} onSeek={(seconds) => { setPlaying(false); setTime(seconds); }} playLabel={ui.play} pauseLabel={ui.pause} label={ui.scrub} />
+            </div>
+            {!canMake && !!before && !!after && <Note>{ui.noRecord}</Note>}
+            {making && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{ui.making.replace('{done}', String(Math.round(progress * 100)))} {ui.keepOpen}</p></>}
+            {making
+              ? <button type="button" onClick={() => abort.current?.abort()} className={`${buttonClass} w-full`}>{ui.cancel}</button>
+              : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
+            {message && <Note>{message}</Note>}
+            {output.result && (
+              <div className="space-y-2 rounded-xl border border-green-200 bg-green-50 p-3">
+                <details className="rounded-lg border border-slate-200 bg-white p-2"><summary className="cursor-pointer text-xs font-semibold text-slate-700">Watch the saved video</summary><video src={output.result.url} controls playsInline className="mx-auto mt-2 max-h-[50vh] w-full max-w-md rounded-lg bg-black" style={{ aspectRatio: `${full.width} / ${full.height}` }} /></details>
+                <p className="text-xs text-slate-700">{output.result.key === 'mp4' ? ui.mp4Note : ui.webmNote}</p>
+                <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={ui.saveVideo} detail={output.result.detail} />
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={making} /></div>
+        </MediaPanel>
+      )}
+    />
   );
 };
 
