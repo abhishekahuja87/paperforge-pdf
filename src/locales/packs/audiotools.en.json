@@ -1,0 +1,1106 @@
+{
+  "guideSteps": {
+    "audio-converter": [
+      [
+        "Choose your audio file",
+        "Tap the box and pick a voice note, song or recording: MP3, M4A, WAV, OGG, Opus, FLAC, AAC or AMR."
+      ],
+      [
+        "Pick the new file type",
+        "Choose MP3 for the widest support, M4A for small files, Opus for tiny voice files, FLAC to keep every detail or WAV for editing."
+      ],
+      [
+        "Choose the quality and see the size",
+        "Pick a quality for MP3, M4A or Opus. The size shown under it is about what you will get. Tick Mono to halve it."
+      ],
+      [
+        "Convert and save",
+        "Tap Convert audio, play the result to check it, and save. You can rename the file before saving."
+      ]
+    ],
+    "compress-audio": [
+      [
+        "Choose the recording",
+        "Pick the audio file that is too big to send."
+      ],
+      [
+        "Say how big it may be",
+        "Choose 1, 2, 5, 10, 16 or 25 MB. 16 MB is the WhatsApp limit and 25 MB suits most email."
+      ],
+      [
+        "Read the quality note",
+        "The page shows the quality it had to use. Under 24 kilobits sounds poor, so it warns you before you save."
+      ],
+      [
+        "Compress and save",
+        "Tap Make it smaller, listen, and save. Tick Mono for speech to get more quality in the same size."
+      ]
+    ],
+    "extract-audio-from-video": [
+      [
+        "Choose the video",
+        "Pick a video from your phone or computer, such as MP4, MOV, WebM or 3GP. It must have sound."
+      ],
+      [
+        "Choose the audio type",
+        "M4A is the default: small and clear. Choose MP3 for old players, or FLAC or WAV to keep every detail."
+      ],
+      [
+        "Check the quality and size",
+        "The size is shown before you save. Tick Mono for a lecture or a call to halve it."
+      ],
+      [
+        "Get the audio",
+        "Tap Get the audio, play it to check, and save. The video itself is never changed."
+      ]
+    ],
+    "video-to-mp3-converter": [
+      [
+        "Choose the video",
+        "Pick an MP4, MOV, WebM or 3GP video that is on your phone or computer."
+      ],
+      [
+        "Choose the MP3 quality",
+        "128 is normal for music and 64 is enough for speech. 192 and above is for careful listening."
+      ],
+      [
+        "See the size",
+        "The page shows about how big the MP3 will be, so you can change the quality before saving."
+      ],
+      [
+        "Make the MP3",
+        "Tap Make MP3, listen to it, and save the file with a name you choose."
+      ]
+    ],
+    "audio-speed-changer": [
+      [
+        "Choose the audio",
+        "Pick a lecture, voice note, podcast or song."
+      ],
+      [
+        "Pick the speed",
+        "Tap a quick speed from 0.5x to 2x, or drag the slider from 0.25x to 4x."
+      ],
+      [
+        "Keep the pitch or not",
+        "Leave Keep the voice pitch the same ticked so people sound normal. Untick it for the tape-speed effect."
+      ],
+      [
+        "Listen, then save",
+        "Make a 15-second sample to check, then tap Change the speed and save the file as MP3, M4A, Opus, FLAC or WAV."
+      ]
+    ],
+    "audio-pitch-changer": [
+      [
+        "Choose the song or voice",
+        "Pick the audio file you want to change."
+      ],
+      [
+        "Pick the change in notes",
+        "Tap Octave down to Octave up, or drag the slider from -12 to +12 notes. One note is one piano key."
+      ],
+      [
+        "Keep the length or not",
+        "Leave Keep the same length ticked to change only the pitch. Untick it to speed up and slow down with the pitch."
+      ],
+      [
+        "Listen and save",
+        "Hear a sample from the middle, adjust, then save the full file."
+      ]
+    ],
+    "reverse-audio": [
+      [
+        "Choose the audio",
+        "Pick a voice note, a song or a short sound."
+      ],
+      [
+        "Hear a sample",
+        "Tap Make a sample to hear 15 seconds played backwards before you commit."
+      ],
+      [
+        "Choose the file type",
+        "Pick MP3 for sharing, or WAV or FLAC to keep it exact."
+      ],
+      [
+        "Reverse and save",
+        "Tap Reverse the audio, listen to the result, and save."
+      ]
+    ],
+    "audio-looper": [
+      [
+        "Choose a short clip",
+        "Pick a beat, a phrase, a sound or a song section. Cut it first with the audio cutter if it is part of a longer file."
+      ],
+      [
+        "Choose the repeats",
+        "Drag the slider from 2 to 50 times. The page tells you how long the result will last."
+      ],
+      [
+        "Choose the soft join",
+        "None is exact for beats that already loop. Short, medium or long blends the end into the start to hide a click."
+      ],
+      [
+        "Make and save",
+        "Hear a sample, then tap Make the loop and save the long file."
+      ]
+    ],
+    "audio-volume-booster": [
+      [
+        "Choose the quiet recording",
+        "Pick a lecture, call recording, voice note or song that is too quiet."
+      ],
+      [
+        "Set the boost",
+        "Drag the boost in decibels. +6 is about twice as loud and +12 about four times."
+      ],
+      [
+        "Keep the peaks soft",
+        "Leave Round off the peaks softly ticked so loud parts do not crackle. Tick the first-level box for a very quiet file."
+      ],
+      [
+        "Listen and save",
+        "Make a sample, check it with headphones, and save the louder file."
+      ]
+    ],
+    "bass-booster": [
+      [
+        "Choose the song",
+        "Pick a track or recording that sounds thin."
+      ],
+      [
+        "Set the amount",
+        "Drag the bass boost from 0 to 100 percent. 40 to 60 is a good start."
+      ],
+      [
+        "Choose how deep",
+        "Deep rumble centres on 80 Hz, Warm on 120 and Punchy on 200, which small speakers can play."
+      ],
+      [
+        "Hear it and save",
+        "Make a sample, adjust, then save the full file."
+      ]
+    ],
+    "audio-equalizer": [
+      [
+        "Choose the audio",
+        "Pick a song, recording or voice note."
+      ],
+      [
+        "Start from a preset",
+        "Choose Flat, More bass, More treble, Clear voice, Warm or Bright, or begin from Flat."
+      ],
+      [
+        "Move the sliders",
+        "Five sliders cover 60 Hz, 230 Hz, 910 Hz, 3.6 kHz and 12 kHz, from -12 to +12 decibels."
+      ],
+      [
+        "Listen and save",
+        "Make a sample, adjust, and save the full file."
+      ]
+    ],
+    "audio-echo-effect": [
+      [
+        "Choose the sound",
+        "Pick a voice note, a song or a short sound."
+      ],
+      [
+        "Choose the time between echoes",
+        "Slap is 0.1 second, Medium 0.35 and Canyon a full second."
+      ],
+      [
+        "Set repeats and volume",
+        "More repeats make the echo last longer. Echo volume sets how loud each repeat is."
+      ],
+      [
+        "Listen and save",
+        "Hear a sample, then add the echo and save. The file is a little longer so the last echo fades away."
+      ]
+    ],
+    "audio-reverb-effect": [
+      [
+        "Choose the voice or instrument",
+        "Pick a dry recording, such as a voice note or a close-miked instrument."
+      ],
+      [
+        "Pick a place",
+        "Small room, Hall or Church set the size, softness and amount for you."
+      ],
+      [
+        "Fine tune",
+        "Change the room size, the softness of the echo and the amount of room until it sounds right."
+      ],
+      [
+        "Listen and save",
+        "Hear a sample, then add the room sound and save the file. The file is a little longer for the tail."
+      ]
+    ],
+    "mp3-bitrate-changer": [
+      [
+        "Choose the MP3",
+        "Pick an MP3, or any audio file, that you want to save again."
+      ],
+      [
+        "Choose the bitrate",
+        "Choose 64, 96, 128, 192, 256 or 320 kilobits a second. The size under it changes as you choose."
+      ],
+      [
+        "Tick Mono if it is a voice",
+        "One channel halves the size and is fine for speech."
+      ],
+      [
+        "Save the MP3",
+        "Tap Save as MP3, play it to check, and save. Your original file is left as it was."
+      ]
+    ],
+    "voice-recorder": [
+      [
+        "Allow the microphone",
+        "Tap Start recording and allow the microphone when your browser asks."
+      ],
+      [
+        "Speak, pause and stop",
+        "Use Pause to take a break without ending the file. Tap Stop when you are done."
+      ],
+      [
+        "Polish it",
+        "Tick Even out the loudness, or add a music file to play softly under your voice and set its volume."
+      ],
+      [
+        "Choose the type and save",
+        "Pick M4A, MP3, Opus, FLAC or WAV, check the size and save the recording."
+      ]
+    ],
+    "online-metronome": [
+      [
+        "Set the tempo",
+        "Drag the tempo slider, or use the plus and minus buttons to step by 1 or 5 beats a minute."
+      ],
+      [
+        "Choose the beats in a bar",
+        "Pick 2 to 7. 4 is common time, 3 is a waltz, 6 and 7 suit other rhythms."
+      ],
+      [
+        "Choose the accent and length",
+        "Keep the higher click on the first beat, and set how many bars the saved file should last."
+      ],
+      [
+        "Play or save",
+        "Tap Play it to hear it repeating, then make the file and save it for your practice."
+      ]
+    ],
+    "white-noise-generator": [
+      [
+        "Choose the kind of noise",
+        "White is hiss, pink is like rain and brown is deep like a waterfall."
+      ],
+      [
+        "Choose how long",
+        "From 1 to 30 minutes. Set your player to repeat it for the whole night."
+      ],
+      [
+        "Play it",
+        "Tap Play it to listen on repeat before you make the file."
+      ],
+      [
+        "Save it",
+        "Choose MP3 or M4A, check the size and tap Make the file."
+      ]
+    ],
+    "binaural-beats-generator": [
+      [
+        "Pick a goal",
+        "Sleep, Meditate, Relax or Focus set a beat and a base tone for you."
+      ],
+      [
+        "Fine tune",
+        "Move the beat from 1 to 40 Hz and the base tone from 100 to 500 Hz if you want your own."
+      ],
+      [
+        "Choose the length and listen",
+        "Pick 1 to 30 minutes and tap Play it. Put headphones on and keep the volume low."
+      ],
+      [
+        "Save",
+        "Choose MP3 or M4A and tap Make the file to keep a session on your phone."
+      ]
+    ]
+  },
+  "pageGuides": {
+    "audioConverterGuide": {
+      "title": "Audio Converter: MP3, M4A, Opus, FLAC and WAV, Free",
+      "subtitle": "Convert any audio or voice note to MP3, M4A, Opus, FLAC or WAV in your browser. Pick the quality, see the size first and listen after. Free, private, no upload.",
+      "faq": [
+        [
+          "Which file types can I convert?",
+          "You can open MP3, M4A, AAC, WAV, OGG, Opus, FLAC and AMR, which are the common ones from phones, WhatsApp and recorders. What your own browser can read decides the rest. The result can be saved as MP3, M4A, Opus, FLAC or WAV."
+        ],
+        [
+          "Which type should I pick?",
+          "MP3 plays on everything, including old car stereos and TVs, so it is the safe choice. M4A gives better sound than MP3 at the same size and plays on every phone. Opus is the smallest for voice. FLAC keeps the sound exactly as it was, and WAV is the plain uncompressed type that editing programs like."
+        ],
+        [
+          "Will converting lose quality?",
+          "Converting from MP3 to another squeezed type, or to MP3 again, loses a little each time, because both throw away sound. Converting to FLAC or WAV from any file does not lose more, but it cannot bring back what the first file already lost. Choose 192 or higher when sound matters."
+        ],
+        [
+          "Why does the size shown change?",
+          "The size comes from the quality you choose and the length of the sound, so you can pick a smaller file before you wait for it. It is within a few percent of the saved file."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "compressAudioGuide": {
+      "title": "Compress Audio: Make an MP3 or Voice Note Smaller, Free",
+      "subtitle": "Make an audio file fit under 1, 2, 5, 10 or 16 MB for WhatsApp or email. The quality is worked out for you. Works in your browser, nothing uploaded.",
+      "faq": [
+        [
+          "How do I make an audio file smaller than 16 MB for WhatsApp?",
+          "Choose 16 MB as the limit. The page works out the quality that fits your recording and tells you what it chose. A one-hour lecture fits at about 32 kilobits in mono, which is clear for speech."
+        ],
+        [
+          "How is the quality chosen?",
+          "Size is quality multiplied by length, so the page divides the size you allow by the length of the recording. A short clip fits at the best quality; a long one is squeezed. A small safety margin is kept so the file lands under your limit."
+        ],
+        [
+          "What if the recording is very long?",
+          "If the size you chose would need less than 24 kilobits a second, the page tells you and suggests a bigger limit or Mono. Below that, speech turns thin and watery. Cutting the recording first with the audio cutter is another way."
+        ],
+        [
+          "Which type should I choose?",
+          "MP3 plays everywhere. M4A sounds better at the same size and is the best choice for phones. Opus is the smallest for pure speech but some older apps cannot play it."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "extractAudioFromVideoGuide": {
+      "title": "Extract Audio from Video: Save the Sound as MP3 or M4A, Free",
+      "subtitle": "Take the sound out of any video, such as a lecture, a call recording or a song clip, and save it as MP3, M4A, Opus, FLAC or WAV. Private, in your browser.",
+      "faq": [
+        [
+          "Which videos can I take the sound from?",
+          "Most MP4, MOV, M4V, WebM and 3GP videos from phones and cameras. What your browser can read decides it. A video with no sound track gives an error, since there is nothing to take."
+        ],
+        [
+          "Is the sound changed when it is extracted?",
+          "The sound is read from the video and saved again in the type you choose, so a squeezed type such as MP3 or M4A is a fresh encode. Choose FLAC or WAV if you want no further loss, or 192 kilobits or more if you choose a squeezed type."
+        ],
+        [
+          "How big a video can I use?",
+          "Up to 600 MB and 30 minutes of sound, because the whole sound has to fit in your device memory. For longer videos, cut the video into parts first."
+        ],
+        [
+          "Why save a lecture as audio?",
+          "Audio is a tenth of the size of the video, uses little battery, and plays with the screen off, so you can listen on a walk or a commute."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "videoToMp3ConverterGuide": {
+      "title": "Video to MP3 Converter: Turn Any Video into MP3, Free",
+      "subtitle": "Turn an MP4, MOV or WebM video into an MP3 file in your browser. Pick the quality, see the size first and listen before saving. No upload, no watermark.",
+      "faq": [
+        [
+          "Is this the same as extracting audio from video?",
+          "It does the same job with one file type only: MP3. The Extract audio tool lets you pick M4A, Opus, FLAC or WAV as well. Choose this page if all you want is an MP3 that plays on everything."
+        ],
+        [
+          "What quality should I choose?",
+          "Choose 128 kilobits for music you listen to on a phone speaker or earphones and 192 or 256 for good headphones. For a lecture, a call or a speech, 64 is clear and makes the file small. Tick Mono for speech."
+        ],
+        [
+          "Can I use a video from YouTube?",
+          "Only a video file that you already have on your device and are allowed to use. The tool does not download anything from the internet, and it never uploads your file."
+        ],
+        [
+          "Why is there no watermark or limit?",
+          "Everything runs on your own device, so there is no server cost to cover. You can convert as many as you like, up to 600 MB and 30 minutes of sound each."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "audioSpeedChangerGuide": {
+      "title": "Audio Speed Changer: Speed Up or Slow Down, Keep the Voice",
+      "subtitle": "Play a voice note, lecture or song faster or slower, from 0.25x to 4x, with or without changing the pitch. Listen to a sample first. Free, in your browser.",
+      "faq": [
+        [
+          "How do I speed up a voice note without making it sound squeaky?",
+          "Keep the box Keep the voice pitch the same ticked. The page then stretches the sound in time and leaves the pitch alone, so a voice note at 1.5x still sounds like the same person, just quicker."
+        ],
+        [
+          "What does unticking the pitch box do?",
+          "The pitch moves with the speed, like a record on a faster turntable: faster is higher and slower is lower. It is the right choice for a funny voice, or to match the speed and key of a song to another one."
+        ],
+        [
+          "How fast can I go?",
+          "From 0.25x to 4x. With the pitch kept, the sound is clearest between 0.6x and 2x. Outside that, voices start to sound slightly watery, which is normal for any speed changer."
+        ],
+        [
+          "Is there a limit on the length?",
+          "Changing speed with the pitch kept is heavy work, so it is limited to 12 minutes of audio. For a longer file, cut it into parts first with the audio cutter and joiner."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "audioPitchChangerGuide": {
+      "title": "Audio Pitch Changer: Raise or Lower the Key of a Song, Free",
+      "subtitle": "Change the pitch of a song or voice by up to 12 notes without changing its speed, to match your voice or key. Hear a sample first. Free, private.",
+      "faq": [
+        [
+          "How do I change the key of a song to suit my voice?",
+          "Listen to the song and sing along. If it is too high, lower it 2 or 3 notes; if too low, raise it. Each note is one piano key. Keep the same length ticked so it still plays at the right speed."
+        ],
+        [
+          "What is a note, or semitone?",
+          "It is the smallest step on a piano, from one key to the next, including the black ones. Twelve notes make an octave, where the pitch is exactly double or half. A change of 2 is a whole step, like C to D."
+        ],
+        [
+          "Will the voice sound strange?",
+          "A change of 1 to 3 notes sounds natural. Beyond about 5, voices begin to sound different or robotic, because the shape of the voice also moves. That is normal for any pitch shifter."
+        ],
+        [
+          "Can I make a chipmunk or deep voice?",
+          "Yes. Octave up gives a chipmunk effect and Octave down a deep one. Untick Keep the same length for the classic version where speed changes too."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "reverseAudioGuide": {
+      "title": "Reverse Audio: Play a Sound or Voice Backwards, Free",
+      "subtitle": "Reverse any audio file so it plays backwards, for sound effects, puzzles and funny voice messages. Save as MP3, M4A and more. Private, in your browser.",
+      "faq": [
+        [
+          "What is reversed audio used for?",
+          "Reversed sounds are used for sound effects in videos, such as a rising whoosh made from a crash; for puzzles and games where friends guess the phrase; for funny voice messages; and in music, where reversed cymbals and vocals build tension."
+        ],
+        [
+          "How do I make a rising effect?",
+          "Record or cut a short crash, clap or splash, reverse it, and the sound grows towards a hit instead of fading away. Place it just before the beat in your video editor."
+        ],
+        [
+          "Can I hide a message by reversing it?",
+          "You can say a phrase backwards in sounds, reverse the recording, and the person hears it forward. It is a fun party trick, and the sample button lets you check it first."
+        ],
+        [
+          "Is there a length limit?",
+          "You can reverse up to 30 minutes of sound. It is a simple change and takes only a moment."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "audioLooperGuide": {
+      "title": "Audio Looper: Repeat a Sound or Beat as Many Times as You Like",
+      "subtitle": "Repeat an audio clip 2 to 50 times with a soft join, to make a loop, a long beat, a practice track or a sleep sound. Free, in your browser.",
+      "faq": [
+        [
+          "How do I make a loop with no click at the join?",
+          "Choose Short or Medium for the soft join. The end of each copy fades down while the start of the next fades up and they overlap, so there is no jump in the sound. Use None for a beat that was already cut to loop exactly."
+        ],
+        [
+          "How long can the result be?",
+          "Up to 40 minutes. If you ask for more, the page tells you and you can choose fewer repeats. Cut the clip shorter or make fewer copies for a longer total."
+        ],
+        [
+          "What can I use a loop for?",
+          "Practice tracks for dance, music or language drills, a sleep sound, a gym beat, a meditation bell or a hold-music clip. Anything you would otherwise play on repeat can be a single long file."
+        ],
+        [
+          "Does the soft join make the file shorter?",
+          "Yes, a little. Each join overlaps by the time you choose, so a 10-second clip with a 1-second blend repeated 5 times lasts 46 seconds, not 50."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "audioVolumeBoosterGuide": {
+      "title": "Audio Volume Booster: Make a Quiet Recording Louder, Free",
+      "subtitle": "Make a quiet voice note, lecture or call recording louder by up to 30 dB without crackling. Hear a sample first. Free, private, in your browser.",
+      "faq": [
+        [
+          "How much louder is 6 dB?",
+          "Six decibels is about twice the sound pressure, and most people hear 10 dB as roughly twice as loud. Start with +6 for a slightly quiet file and +12 for a very quiet one. Beyond +20 the hiss in the background becomes loud too."
+        ],
+        [
+          "Why does a louder file sometimes crackle?",
+          "A sound cannot be louder than the top of the scale. If you push a loud part past it, it is cut flat, and that is the crackle. The soft rounding option bends the loudest peaks gently instead of cutting them, so it stays clean."
+        ],
+        [
+          "What does the first-level box do?",
+          "It first brings the average loudness of the whole recording to a normal listening level, then adds your boost. Use it for a recording made far from the microphone where even the loud parts are quiet."
+        ],
+        [
+          "Will it boost the noise too?",
+          "Yes. A volume change lifts everything, including the hiss and the hum. If the background is noisy, use the Voice noise remover first and boost afterwards."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "bassBoosterGuide": {
+      "title": "Bass Booster: Add Deep Bass to a Song or Recording, Free",
+      "subtitle": "Add more bass to a song or voice, or take it out, with a deep, warm or punchy choice and a sample to hear first. Free, private, in your browser.",
+      "faq": [
+        [
+          "How much bass should I add?",
+          "Start at 40 to 60 percent. At 100 percent the boost is 15 decibels, which is a lot. If it starts to sound muddy or the voice goes boomy, lower the amount or choose Punchy."
+        ],
+        [
+          "Why can I not hear the deep bass on my phone?",
+          "Small speakers cannot move enough air for sound below about 150 Hz, so Deep rumble is only heard on headphones or a bigger speaker. Choose Punchy at 200 Hz to feel the difference on a phone."
+        ],
+        [
+          "Will it distort the sound?",
+          "When the boost makes the sound louder than the top of the scale, the whole file is turned down slightly so it does not clip. That means the song may be a bit quieter overall; use the volume booster after if you want it louder."
+        ],
+        [
+          "Can I use it to reduce bass?",
+          "The slider starts at zero, which changes nothing. To reduce the boom in a voice recording, use the equalizer and pull the 60 Hz slider down."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "audioEqualizerGuide": {
+      "title": "Audio Equalizer: Five-Band Sound Control for Any File, Free",
+      "subtitle": "Shape the sound of a song or voice with five sliders from bass to treble and six presets, then save it. Hear a sample first. Free, private.",
+      "faq": [
+        [
+          "What does each slider change?",
+          "60 Hz is the thump of a kick drum, 230 Hz the warmth and body of a voice, 910 Hz the middle that makes it sound boxy when too high, 3.6 kHz the clarity and sharpness of consonants, and 12 kHz the air and sparkle."
+        ],
+        [
+          "How do I make a voice clearer?",
+          "Choose the Clear voice preset: it cuts the 60 Hz rumble and lifts 910 Hz and 3.6 kHz, which are the sounds that make words easier to understand. If a recording is muffled, add 3.6 kHz; if it is harsh, lower it."
+        ],
+        [
+          "Is it better to cut or to boost?",
+          "Cutting what you do not like usually sounds more natural than boosting what you want. If a voice is boomy, lower 230 Hz instead of lifting everything else. The file is turned down slightly if boosts would clip it."
+        ],
+        [
+          "Can I save my own preset?",
+          "Not yet. The sliders reset when you choose another file, but the presets give you a quick start for the six most common needs."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "audioEchoEffectGuide": {
+      "title": "Add Echo to Audio: Echo Effect for Voice and Music, Free",
+      "subtitle": "Add an echo to a voice, song or sound, from a small slap to a canyon, with repeats and volume you choose. Hear a sample first. Free, in your browser.",
+      "faq": [
+        [
+          "How do I add echo to my voice?",
+          "Choose a voice recording, pick Medium for the time, set the repeats to about 0.4 and the volume to 0.5, and listen to the sample. Raise the repeats for more echoes and the volume for louder ones."
+        ],
+        [
+          "What is the difference between an echo and reverb?",
+          "An echo is a clear repeat of the sound that you can count, like shouting in a canyon. Reverb is a thick wash of thousands of tiny repeats, like a hall. The Reverb effect page makes the second kind."
+        ],
+        [
+          "Why is the result longer than my file?",
+          "The echoes continue after the sound ends and fade slowly, so the file is extended to let the last one die away instead of cutting it. It adds at most 12 seconds."
+        ],
+        [
+          "Can echo help a song or a drum loop?",
+          "A short echo of 0.2 to 0.35 seconds on a vocal or a snare drum makes it feel bigger. Very long echoes on busy music blur it, so use a lower volume."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "audioReverbEffectGuide": {
+      "title": "Add Reverb to Audio: Room, Hall and Church Sound, Free",
+      "subtitle": "Add room, hall or church reverb to a voice or instrument, with room size, softness and amount sliders. Hear a sample first. Free, in your browser.",
+      "faq": [
+        [
+          "What is reverb?",
+          "It is the sound of the room around a voice: the thousands of fast reflections off the walls that tell your ear if you are in a bathroom, a hall or a cathedral. A dry recording made in a quiet room has none, so adding reverb makes it sound fuller."
+        ],
+        [
+          "Which place should I choose?",
+          "Small room adds a little life to a voice. Hall suits singing and instruments. Church is long and washy, good for chants, prayers and slow music, and it can make fast speech hard to follow."
+        ],
+        [
+          "What does the softness slider do?",
+          "It removes the high sounds from the reflections as they fade, like real walls and curtains do. Higher softness sounds warmer and more natural; low softness sounds bright and metallic."
+        ],
+        [
+          "Why is the file longer?",
+          "Reverb continues after the sound stops. The page adds a tail of up to four seconds depending on the room size so the sound dies away smoothly."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "mp3BitrateChangerGuide": {
+      "title": "MP3 Bitrate Changer: Save an MP3 at 64 to 320 kbps, Free",
+      "subtitle": "Change the bitrate of an MP3 or any audio file, from 64 to 320 kbps, with the new size shown first. Smaller for sharing or better for listening. Free.",
+      "faq": [
+        [
+          "What does the bitrate mean?",
+          "It is the number of kilobits of sound kept for each second. A higher number keeps more detail and makes a bigger file. 128 kbps is the usual size for music, 64 kbps is for speech, and 320 kbps is the highest an MP3 can be."
+        ],
+        [
+          "Can I make an MP3 sound better by raising the bitrate?",
+          "No. Detail already thrown away cannot be brought back, so a 128 kbps file saved at 320 is only a bigger file. Raising the bitrate helps only if you plan to edit and save again, since each save loses a little."
+        ],
+        [
+          "How do I make an MP3 smaller?",
+          "Choose a lower bitrate and tick Mono for a voice. 128 kbps is about one third of 320 kbps. The size is shown before you convert, so you can try a few."
+        ],
+        [
+          "What bitrate is best for a ringtone or WhatsApp?",
+          "64 or 96 kbps mono is clear for a voice note and small. A ringtone of 30 seconds is below 1 MB even at 192 kbps."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "voiceRecorderGuide": {
+      "title": "Online Voice Recorder: Record, Add Music, Save as MP3 or M4A",
+      "subtitle": "Record your voice with the microphone, pause and carry on, add soft music under it and save as MP3, M4A, Opus or WAV. Nothing is uploaded. Free.",
+      "faq": [
+        [
+          "Is my recording uploaded?",
+          "No. The microphone sound stays on your device while it is recorded, mixed and saved. It is never sent to a server, and the microphone is switched off as soon as you tap Stop."
+        ],
+        [
+          "Why does it say the microphone is blocked?",
+          "Your browser or phone has the microphone turned off for this site. Open the site settings from the lock icon near the address, allow the microphone, and try again. On an iPhone, also check Settings, then Safari."
+        ],
+        [
+          "Can I put music under my voice?",
+          "Yes. After recording, add any music file and set its volume. The music repeats if it is shorter than your voice and fades out in the last two seconds. 10 to 20 percent keeps the words clear."
+        ],
+        [
+          "How long can I record?",
+          "There is no fixed limit while you record, but the whole recording has to fit in your device memory, so keep it under 30 minutes for the best result."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "onlineMetronomeGuide": {
+      "title": "Online Metronome: Click Track from 30 to 240 BPM, Free",
+      "subtitle": "Make a metronome click track at any tempo from 30 to 240 BPM with 2 to 7 beats a bar and an accented first beat. Play it or save it as MP3. Free.",
+      "faq": [
+        [
+          "What is BPM?",
+          "It stands for beats per minute, the speed of the pulse. 60 is one beat a second, a slow walking pace is about 100, and 120 is the usual speed of pop and dance music."
+        ],
+        [
+          "How do I practise with a metronome?",
+          "Start slower than you can play comfortably, perhaps 60 to 70 percent of the final speed, play it cleanly, then add 4 or 5 BPM at a time. Use the saved file so that you can practise on a phone without opening this page."
+        ],
+        [
+          "Why does it play from a file, not live?",
+          "The page makes a short audio file of the clicks and plays it on repeat, which keeps perfect time even on a slow phone. After you change the tempo, tap Play it again to hear the new speed."
+        ],
+        [
+          "Which tempo name is mine?",
+          "The page shows a name under the number, from Largo for slow to Presto for very fast, so you can match the Italian words on sheet music."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "whiteNoiseGeneratorGuide": {
+      "title": "White Noise Generator: White, Pink and Brown Noise, Free",
+      "subtitle": "Make white, pink or brown noise for sleep, study or a baby, from 1 to 30 minutes, and save it as MP3 to play all night. Free, in your browser.",
+      "faq": [
+        [
+          "What is the difference between white, pink and brown noise?",
+          "White noise has the same energy at every pitch, so it hisses like a fan. Pink noise has more energy at the low sounds, like steady rain. Brown noise has even more, so it rumbles like a distant waterfall. Brown is the softest to listen to for long."
+        ],
+        [
+          "Which noise is best for sleep?",
+          "It is a personal choice. Many people prefer pink or brown noise because the high hiss of white noise can feel sharp. Try each for a night. A low volume is enough to cover small sounds."
+        ],
+        [
+          "Is white noise safe for babies?",
+          "Pediatric advice is to keep a noise machine low, about as loud as a soft shower, and some distance from the cot. If in doubt, ask your child's doctor."
+        ],
+        [
+          "How can I play it all night?",
+          "Make a 30-minute file, save it as MP3, and set your music app to repeat one track. The file blends its ends, so the repeat does not click."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    },
+    "binauralBeatsGeneratorGuide": {
+      "title": "Binaural Beats Generator: Sleep, Relax and Focus Tones, Free",
+      "subtitle": "Make binaural beats for sleep, meditation, relaxing or focus, with your own beat and base tone, up to 30 minutes. Use headphones. Free, private.",
+      "faq": [
+        [
+          "What are binaural beats?",
+          "They are two pure tones, one in each ear, that differ slightly. Your brain hears the difference between them as a slow pulse. For example, 200 Hz in one ear and 210 Hz in the other give a 10 Hz beat."
+        ],
+        [
+          "Do I need headphones?",
+          "Yes. The effect needs each ear to hear its own tone. On a speaker the two tones mix in the air and you only hear a plain, steady hum."
+        ],
+        [
+          "Do binaural beats really work?",
+          "Research is mixed. Some small studies report a calmer mood or better focus, others find no effect. Treat them as a relaxing sound, not a treatment, and do not use them as a substitute for medical advice for sleep or anxiety."
+        ],
+        [
+          "Who should not use them?",
+          "People with epilepsy or a seizure condition should check with their doctor first, and nobody should listen while driving or operating machinery. Keep the volume low."
+        ],
+        [
+          "Is my audio uploaded anywhere?",
+          "No. The file is opened and changed on your own phone or computer, and nothing is sent to a server. You can switch off the internet after the page has loaded and it still works."
+        ]
+      ]
+    }
+  },
+  "toolArticles": {
+    "audio-converter": {
+      "sections": [
+        {
+          "heading": "Choosing the right file type for the job",
+          "paragraphs": [
+            "A converter is only useful if you pick the right target. For a voice note you want to send on WhatsApp or email, MP3 at 64 or 96 kilobits with Mono ticked is small and clear. For a song you want to keep on your phone, MP3 at 192 or M4A at 128 sounds the same to most ears and takes a third of the space of a WAV file. For an old car stereo or a school PA system, choose MP3; those players often cannot read M4A or Opus.",
+            "If you plan to edit the sound later in a program such as Audacity, save a WAV or FLAC copy now. Every time a squeezed file such as MP3 is saved again, a little more detail is thrown away, so keep one lossless master and make the small copies from it."
+          ]
+        },
+        {
+          "heading": "What happens inside the converter",
+          "paragraphs": [
+            "The page asks your browser to decode the file into raw sound, then the encoder for the type you chose writes it again. MP3 uses a small encoder loaded only when you pick it. M4A and Opus use the encoder already built into your browser, which is why a few older browsers show fewer choices. FLAC and WAV are written by the page itself."
+          ]
+        }
+      ]
+    },
+    "compress-audio": {
+      "sections": [
+        {
+          "heading": "How small can speech really go?",
+          "paragraphs": [
+            "Speech does not need much. A clear mono voice at 32 kilobits a second takes about 14 MB an hour, and 64 kilobits takes 28 MB an hour. Music needs more: below 96 kilobits the cymbals and strings start to sound swirly. That is why this tool shows the quality it picked, so you can see whether your chosen size is comfortable for what you are saving.",
+            "For the WhatsApp limit of 16 MB, a 30-minute voice recording is easy at 64 kilobits, a one-hour one needs about 32, and anything over two hours should be cut into two parts."
+          ]
+        },
+        {
+          "heading": "Ways to get a smaller file",
+          "paragraphs": [
+            "There are three levers: the length, the number of channels and the quality. Cut silent starts and ends first. Tick Mono if it is a voice, since the two ears hear the same thing and you save half the size. Only then lower the quality. Opus gives the clearest speech at very low quality, so try it if M4A or MP3 sounds thin and the person receiving it uses a recent phone."
+          ]
+        }
+      ]
+    },
+    "extract-audio-from-video": {
+      "sections": [
+        {
+          "heading": "Good uses for the sound of a video",
+          "paragraphs": [
+            "A recorded lecture or class is the most common reason: the slides add little, but the voice is what you want, and an audio file is ten times smaller to carry and keeps playing with the screen locked. Meeting recordings, interviews, a song from a concert clip you filmed, or the sound of a video call you want to transcribe all work the same way.",
+            "For speech, choose M4A at 64 kilobits and tick Mono; an hour then takes about 28 MB. For a song, choose M4A at 192 or MP3 at 192."
+          ]
+        },
+        {
+          "heading": "What this tool does not do",
+          "paragraphs": [
+            "It does not cut the video or remove the picture from the original file; it makes a new audio file and leaves your video untouched. It does not copy the original audio data without change, since a browser cannot do that, so the sound is encoded again. If you only need MP3, the Video to MP3 converter does the same with fewer choices."
+          ]
+        }
+      ]
+    },
+    "video-to-mp3-converter": {
+      "sections": [
+        {
+          "heading": "Getting a good MP3 from a video",
+          "paragraphs": [
+            "The sound in a phone video is usually already squeezed to AAC at around 128 kilobits. Making an MP3 from it at 320 will not add anything; it only makes a bigger file. Match the quality to the source: 128 or 192 is plenty for a phone video, and 64 for speech in mono.",
+            "If the video is a music clip and the sound is quiet, make the MP3 here and then use the volume booster on it."
+          ]
+        },
+        {
+          "heading": "MP3 length and file size",
+          "paragraphs": [
+            "One minute of MP3 at 128 kilobits is about 1 MB, so a 4-minute song is about 4 MB and a one-hour recording is 58 MB. At 64 kilobits mono, the same hour is 29 MB. The size shown under the quality choice is calculated from the length of your video, so you can see it before you save."
+          ]
+        }
+      ]
+    },
+    "audio-speed-changer": {
+      "sections": [
+        {
+          "heading": "Listening faster, kindly",
+          "paragraphs": [
+            "Most people understand speech at 1.25x to 1.5x with no loss, and a 60-minute lecture at 1.5x takes 40 minutes. Many people go back to normal speed after a week of this, so it is worth testing on the 15-second sample before you convert a whole file. If the speaker already talks quickly, 1.25x is the comfortable limit.",
+            "Slowing down helps in the opposite direction: 0.75x makes a fast speaker or a foreign language much easier to follow, and 0.5x is useful for working out a guitar or tabla phrase."
+          ]
+        },
+        {
+          "heading": "Two ways to change speed",
+          "paragraphs": [
+            "A tape-speed change reads the sound faster, so the pitch rises with it; doubling the speed raises it an octave. The pitch-kept change cuts the sound into overlapping pieces, lines them up by their shape and lays them closer or further apart, which keeps the pitch. The first is exact and quick; the second is cleverer and slower, which is why it carries a length limit."
+          ]
+        }
+      ]
+    },
+    "audio-pitch-changer": {
+      "sections": [
+        {
+          "heading": "Matching a song to your voice",
+          "paragraphs": [
+            "Singers lose a lot of songs because the key is a few notes out of their range. Moving a track by 2 or 3 notes down or up often fixes it, and the sample button lets you test the result without making the whole file. A karaoke backing track with no singing is the best case: it comes out sounding like it was recorded in the new key.",
+            "For a pitch change of an instrument recording, such as a harmonium or guitar, the change is usually clean up to 4 notes."
+          ]
+        },
+        {
+          "heading": "How the pitch moves without moving the time",
+          "paragraphs": [
+            "To lift the pitch by 2 notes and keep the length, the sound is first stretched longer by the same ratio, then read faster to bring the length back. Reading faster raises the pitch, and the stretch step puts back the time lost. The 12-minute limit exists because the stretch step is heavy."
+          ]
+        }
+      ]
+    },
+    "reverse-audio": {
+      "sections": [
+        {
+          "heading": "Fun and useful things to reverse",
+          "paragraphs": [
+            "A voice note played backwards is nearly always funny, and a good game is to reverse a short phrase, send it to a friend, and let them guess. For video makers, reversing a crash cymbal or a clap gives a rising swell that builds into a cut, a trick used in almost every trailer.",
+            "Reversing a short piece of music, then adding it before the original starts, also makes a smooth lead-in without needing any special program."
+          ]
+        },
+        {
+          "heading": "How the reverse works",
+          "paragraphs": [
+            "The sound is a long list of numbers, one for each moment. Reversing writes that list from the last number to the first, for each ear separately. Nothing else changes, so the pitch of each sound stays the same and only the order is flipped. That is why a reversed word sounds like a different language: the quiet ends of sounds come first and the attack comes last."
+          ]
+        }
+      ]
+    },
+    "audio-looper": {
+      "sections": [
+        {
+          "heading": "Making a loop that does not sound like a loop",
+          "paragraphs": [
+            "A loop sounds wrong when you can hear where it restarts. The cause is usually a click, a clipped note or a different level at the join. The soft join solves the click; the cut solves the rest. Cut the clip to end just as the beat or phrase repeats, and set the soft join to Short.",
+            "For a drum beat, cut exactly one or two bars. For ambient sound such as rain, a Long blend hides the join completely."
+          ]
+        },
+        {
+          "heading": "A long file instead of a repeat button",
+          "paragraphs": [
+            "Many players repeat one track, but they leave a short gap and cannot repeat a section. A single long file of 10 or 20 minutes plays without a gap on a car stereo, a speaker or a baby monitor. It also works as a bed of sound under a recording."
+          ]
+        }
+      ]
+    },
+    "audio-volume-booster": {
+      "sections": [
+        {
+          "heading": "Fixing a recording you can barely hear",
+          "paragraphs": [
+            "The common causes are a phone held far from the speaker, a lecture recorded from the back of a hall, or a call recorded in speaker mode. The speech is there but at a tiny fraction of the full scale. The first-level box measures the average loudness and lifts it to a comfortable one, and the boost slider then lets you add more on top.",
+            "If the file is still hard to follow after +20 dB, the speech is buried in noise and more volume will not help; clean it first."
+          ]
+        },
+        {
+          "heading": "Why a limiter, not a cut",
+          "paragraphs": [
+            "Every sample in a digital file must lie between minus one and plus one. A plain boost multiplies everything and flattens what goes past the edge. The soft limiter leaves everything below 80% of the scale alone and eases the top into the limit with a smooth curve, so a loud shout is bent rather than broken."
+          ]
+        }
+      ]
+    },
+    "bass-booster": {
+      "sections": [
+        {
+          "heading": "What bass boosting really does",
+          "paragraphs": [
+            "A bass boost lifts the sounds below a chosen pitch with a shelf filter, which raises everything under that pitch by the same amount and leaves the rest alone. At 100 percent it adds 15 decibels, which is about five times the energy of the original low sounds.",
+            "It works best on music with a clear low end, such as hip hop, dance and film scores, and badly on a voice recorded close to the microphone, which already has too much bass."
+          ]
+        },
+        {
+          "heading": "Picking the right depth for your speakers",
+          "paragraphs": [
+            "Headphones and car stereos play down to 40 or 50 Hz, so Deep rumble sounds powerful there. A laptop speaker starts at about 200 Hz, and a phone at about 150. For those, boost 200 Hz so the bass is actually in the range they can reproduce, and keep the amount lower than you would with headphones."
+          ]
+        }
+      ]
+    },
+    "audio-equalizer": {
+      "sections": [
+        {
+          "heading": "A quick guide to the five bands",
+          "paragraphs": [
+            "Think of the sliders as five zones from low to high. 60 Hz is felt more than heard. 230 Hz carries the body of a voice and the warmth of a guitar. 910 Hz is the honky middle: too much sounds like a telephone. 3.6 kHz is where the letters s, t and k live, so it decides how easy speech is to follow. 12 kHz adds brightness to cymbals and breath.",
+            "A few decibels are enough; a change of 3 is clearly heard and 6 is strong."
+          ]
+        },
+        {
+          "heading": "Presets you can start from",
+          "paragraphs": [
+            "More bass lifts 60 and 230 Hz. More treble lifts the top two bands. Clear voice cuts the lows and lifts the speech bands, good for lectures. Warm lifts the lows and softens the highs, good for harsh recordings. Bright is the opposite, good for dull sound from a muffled microphone or a phone in a pocket."
+          ]
+        }
+      ]
+    },
+    "audio-echo-effect": {
+      "sections": [
+        {
+          "heading": "Choosing the time between echoes",
+          "paragraphs": [
+            "A time under 0.1 second blends with the original and sounds like a thicker voice. Between 0.1 and 0.25 second you hear a slapback, like old rock and roll records. At 0.35 second the echoes sound like a medium room, and from 0.6 to 1 second they sound like an open space, with each repeat clearly separate.",
+            "Speech works best at 0.2 to 0.35; slow music and chants can take longer times."
+          ]
+        },
+        {
+          "heading": "Repeats and volume work together",
+          "paragraphs": [
+            "Each repeat is a copy of the last one at lower volume. With repeats at 0.45 each copy is 45 percent of the one before, so it dies out after about 6 echoes. At 0.8 it takes about 20, and the sound turns into a wash. Echo volume decides how loud the first repeat is against the original voice."
+          ]
+        }
+      ]
+    },
+    "audio-reverb-effect": {
+      "sections": [
+        {
+          "heading": "Dry and wet",
+          "paragraphs": [
+            "Producers talk about the dry sound, the original, and the wet sound, the reverb. The Amount of room slider mixes the two. A voice recorded at home often needs about 20 to 30 percent to sound natural; a singing voice can take 40 or more, and spoken instructions or a podcast should stay under 15 percent to remain clear.",
+            "If your recording already has room noise, adding more will only make it muddy."
+          ]
+        },
+        {
+          "heading": "The sound inside a reverb",
+          "paragraphs": [
+            "The reverb is built from eight parallel echo lines of different lengths, which build the dense reflections, and four short smoothing stages that turn those into a smooth wash. The left and right sides use slightly different lengths, which gives a wide stereo sound even from a mono recording. The size slider sets how long the reflections last, from half a second to four."
+          ]
+        }
+      ]
+    },
+    "mp3-bitrate-changer": {
+      "sections": [
+        {
+          "heading": "Bitrate and size at a glance",
+          "paragraphs": [
+            "At 64 kilobits a second, one minute is about 0.5 MB. At 128 it is 1 MB, at 192 it is 1.4 MB and at 320 it is 2.4 MB. A 4-minute song is therefore about 4 MB at 128 and 9.6 MB at 320. Most people cannot tell 192 from 320 on phone speakers or earphones, which is why 192 or 256 is the sensible top choice.",
+            "A voice-only podcast sounds fine at 64 kilobits in mono, and the file is one tenth the size of a 320 one."
+          ]
+        },
+        {
+          "heading": "Constant bitrate",
+          "paragraphs": [
+            "This tool saves a constant bitrate MP3, where every second uses the same amount of data, so the size is easy to predict and every player can handle it, including old car stereos and phones. The saved file has no album art or tags, so use it for the sound and add the details in your music app."
+          ]
+        }
+      ]
+    },
+    "voice-recorder": {
+      "sections": [
+        {
+          "heading": "Getting a clean recording",
+          "paragraphs": [
+            "Hold the phone about a hand span from your mouth, a little to the side to avoid pops on p and b, and record in a room with soft things such as curtains and sofas, which absorb echo. Switch off fans and air conditioners. The browser removes some noise and echo for you, but a quiet room does more than any setting.",
+            "Say a short test, stop, and play it back before the real one."
+          ]
+        },
+        {
+          "heading": "Music under a voice",
+          "paragraphs": [
+            "A voice with soft music behind it sounds like a finished clip. Choose music without singing, set it to about 10 to 15 percent so that the voice stays clear, and let it fade out at the end, which the page does for you. This works for a birthday message, a poem, a class announcement or a short story you send in a group."
+          ]
+        }
+      ]
+    },
+    "online-metronome": {
+      "sections": [
+        {
+          "heading": "Tempo names and numbers",
+          "paragraphs": [
+            "Largo is under 60 BPM and very slow. Adagio is 60 to 75, a slow, relaxed song. Andante, 76 to 107, is a walking pace and a common speed for bhajans and ballads. Moderato, 108 to 119, is moderate. Allegro, 120 to 167, covers fast pop, dance and most film songs. Presto is over 168.",
+            "Matching the tempo name to your piece helps you pick a starting point."
+          ]
+        },
+        {
+          "heading": "A click track for recording",
+          "paragraphs": [
+            "Musicians who record a voice or an instrument often play along to a click so that the parts can be joined later. Set the tempo of your song, choose 8 or 16 bars, save an MP3 and play it in your ears while you record with the voice recorder. The accent on the first beat tells you where each bar starts."
+          ]
+        }
+      ]
+    },
+    "white-noise-generator": {
+      "sections": [
+        {
+          "heading": "Three colours of noise",
+          "paragraphs": [
+            "Noise is named by how its energy is spread over pitch. White noise is flat. Pink noise falls by three decibels for each doubling of pitch, which matches the way we hear, so it sounds balanced. Brown noise falls twice as fast and is almost all low rumble. This tool makes each one from random numbers, so every file is different and none is a recording of a fan.",
+            "Use white to cover speech, pink for sleep, brown for deep focus."
+          ]
+        },
+        {
+          "heading": "Covering a noisy room",
+          "paragraphs": [
+            "A steady sound at a low level hides sudden sounds, such as a door or a horn, because the ear is startled less by a change from a steady background. Keep the volume about as loud as a quiet conversation, and play it from a speaker across the room, not near the ear."
+          ]
+        }
+      ]
+    },
+    "binaural-beats-generator": {
+      "sections": [
+        {
+          "heading": "The bands behind the presets",
+          "paragraphs": [
+            "Brain activity is described by its speed. Delta, 0.5 to 4 Hz, is the slow activity of deep sleep. Theta, 4 to 8 Hz, belongs to drowsiness and deep relaxation. Alpha, 8 to 13 Hz, is a calm and awake state. Beta, 13 to 30 Hz, is alert thinking. The presets set a beat in each band: 2, 6, 10 and 18 Hz, with a base tone that is easy on the ears.",
+            "You can choose any beat from 1 to 40 Hz to try your own."
+          ]
+        },
+        {
+          "heading": "A gentle session",
+          "paragraphs": [
+            "Each file starts and ends with a three-second fade so that the tone does not startle you. The tones are pure sine waves at a low level. Use comfortable headphones at low volume, try a 10 or 15 minute session first, and stop if it feels uncomfortable."
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,17 +1,19 @@
 import type { Channels } from './audio';
 import { toMono } from './audio';
+import { changeRate } from './audioFx';
 import { encodeFlac } from './flac';
 import { canEncodeAac, encodeAac } from '../globe/audio';
 import { writeM4a } from '../globe/mp4';
 
 /** The file types the audio cutter can save, with what each is good for. */
-export type AudioFormat = 'wav' | 'm4a' | 'opus' | 'flac' | 'm4r';
+export type AudioFormat = 'wav' | 'mp3' | 'm4a' | 'opus' | 'flac' | 'm4r';
 export type AudioQuality = 'full' | 'small';
 
 export interface FormatInfo { id: AudioFormat; label: string; extension: string; mime: string; about: string }
 
 export const FORMATS: FormatInfo[] = [
   { id: 'wav', label: 'WAV', extension: 'wav', mime: 'audio/wav', about: 'Plays everywhere and is the biggest.' },
+  { id: 'mp3', label: 'MP3', extension: 'mp3', mime: 'audio/mpeg', about: 'The file type everything plays: phones, cars, TVs, WhatsApp and old players.' },
   { id: 'm4a', label: 'M4A (AAC)', extension: 'm4a', mime: 'audio/mp4', about: 'Small, and plays on iPhone, Android, WhatsApp and computers. The best everyday choice.' },
   { id: 'opus', label: 'Opus (OGG)', extension: 'ogg', mime: 'audio/ogg', about: 'The smallest for the sound, made for voice. Plays on Android, Chrome, Firefox and VLC, but not in older iPhone apps.' },
   { id: 'flac', label: 'FLAC', extension: 'flac', mime: 'audio/flac', about: 'Exactly the same sound as WAV in about half the size. For music you want to keep perfect.' },
@@ -21,7 +23,7 @@ export const FORMATS: FormatInfo[] = [
 export const RINGTONE_SECONDS = 40;
 
 /** Bits a second for the sound formats that squeeze the sound. */
-const BITRATE: Record<'m4a' | 'opus', Record<AudioQuality, number>> = { m4a: { full: 192000, small: 64000 }, opus: { full: 128000, small: 32000 } };
+const BITRATE: Record<'mp3' | 'm4a' | 'opus', Record<AudioQuality, number>> = { mp3: { full: 192000, small: 64000 }, m4a: { full: 192000, small: 64000 }, opus: { full: 128000, small: 32000 } };
 
 /** About how many bytes the file will be, so the person sees the size of each type before saving. */
 export function estimateBytes(format: AudioFormat, quality: AudioQuality, seconds: number): number {
@@ -30,19 +32,19 @@ export function estimateBytes(format: AudioFormat, quality: AudioQuality, second
   const wav = 44 + Math.round(seconds * wavRate) * wavChannels * 2;
   if (format === 'wav') return wav;
   if (format === 'flac') return Math.round(wav * 0.6);
-  const kind = format === 'opus' ? 'opus' : 'm4a';
+  const kind = format === 'opus' ? 'opus' : format === 'mp3' ? 'mp3' : 'm4a';
   return Math.round((BITRATE[kind][quality] / 8) * seconds * 1.02) + 2000;
 }
 
 /** The types this browser can make. WAV and FLAC always work; the others need the browser's own encoder. */
 export async function supportedFormats(): Promise<AudioFormat[]> {
-  const found: AudioFormat[] = ['wav', 'flac'];
+  const found: AudioFormat[] = ['wav', 'mp3', 'flac'];
   const w = window as unknown as { AudioEncoder?: typeof AudioEncoder; AudioData?: unknown };
   if (await canEncodeAac()) found.push('m4a', 'm4r');
   if (w.AudioEncoder && w.AudioData) {
     try { if ((await AudioEncoder.isConfigSupported({ codec: 'opus', sampleRate: 48000, numberOfChannels: 2, bitrate: 64000 })).supported) found.push('opus'); } catch { /* not supported */ }
   }
-  const order: AudioFormat[] = ['wav', 'm4a', 'opus', 'flac', 'm4r'];
+  const order: AudioFormat[] = ['wav', 'mp3', 'm4a', 'opus', 'flac', 'm4r'];
   return order.filter((id) => found.includes(id));
 }
 
@@ -143,11 +145,49 @@ async function encodeM4aFile(channels: Channels, rate: number, bitrate: number):
   return writeM4a(track, bitrate);
 }
 
-/** Makes the file in the chosen type. `channels` is the sound at `rate`; the quality picks the size. */
-export async function encodeAudio(format: AudioFormat, quality: AudioQuality, channels: Channels, rate: number): Promise<Uint8Array> {
-  const sound = quality === 'small' && (format === 'm4a' || format === 'm4r' || format === 'opus') ? [toMono(channels)[0]!] : channels;
+/** The MP3 maker, loaded only when someone chooses MP3, so it adds nothing to pages that never save one. */
+interface Mp3Encoder { encodeBuffer(left: Int16Array, right?: Int16Array): Int8Array | Uint8Array; flush(): Int8Array | Uint8Array }
+interface Mp3Library { Mp3Encoder: new (channels: number, sampleRate: number, kbps: number) => Mp3Encoder }
+
+/** MP3 sample rates the encoder accepts; other rates are converted to the nearest one above. */
+const MP3_RATES = [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000];
+
+const toInt16 = (channel: Float32Array): Int16Array => {
+  const out = new Int16Array(channel.length);
+  for (let i = 0; i < channel.length; i += 1) { const value = Math.max(-1, Math.min(1, channel[i]!)); out[i] = value < 0 ? value * 32768 : value * 32767; }
+  return out;
+};
+
+export async function encodeMp3(channels: Channels, rate: number, kbps: number): Promise<Uint8Array> {
+  // @ts-ignore The package is added with `pnpm add @breezystack/lamejs`; it has no types we rely on.
+  const library = (await import('@breezystack/lamejs')) as unknown as Mp3Library & { default?: Mp3Library };
+  const Encoder = (library.Mp3Encoder ?? library.default?.Mp3Encoder) as Mp3Library['Mp3Encoder'];
+  const wanted = MP3_RATES.find((candidate) => candidate >= rate) ?? 48000;
+  let sound = channels;
+  if (wanted !== rate) sound = changeRate(channels, rate, wanted);
+  const stereo = sound.length > 1;
+  const encoder = new Encoder(stereo ? 2 : 1, wanted, kbps);
+  const left = toInt16(sound[0]!); const right = stereo ? toInt16(sound[1]!) : undefined;
+  const block = 1152 * 8; const parts: Uint8Array[] = []; let size = 0;
+  for (let at = 0; at < left.length; at += block) {
+    const chunk = stereo ? encoder.encodeBuffer(left.subarray(at, at + block), right!.subarray(at, at + block)) : encoder.encodeBuffer(left.subarray(at, at + block));
+    if (chunk.length) { const copy = new Uint8Array(chunk.buffer.slice(chunk.byteOffset, chunk.byteOffset + chunk.length)); parts.push(copy); size += copy.length; }
+    if ((at / block) % 40 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
+  }
+  const end = encoder.flush();
+  if (end.length) { parts.push(new Uint8Array(end.buffer.slice(end.byteOffset, end.byteOffset + end.length))); size += end.length; }
+  const out = new Uint8Array(size); let offset = 0;
+  for (const part of parts) { out.set(part, offset); offset += part.length; }
+  return out;
+}
+
+/** Makes the file in the chosen type. `channels` is the sound at `rate`; the quality picks the size, or `kbps` sets it exactly. */
+export async function encodeAudio(format: AudioFormat, quality: AudioQuality, channels: Channels, rate: number, kbps?: number): Promise<Uint8Array> {
+  const mono = quality === 'small' && (format === 'm4a' || format === 'm4r' || format === 'opus' || format === 'mp3');
+  const sound = mono ? [toMono(channels)[0]!] : channels;
   if (format === 'flac') return encodeFlac(sound, rate);
-  if (format === 'opus') return encodeOpusOgg(sound, rate, BITRATE.opus[quality]);
-  if (format === 'm4a' || format === 'm4r') return encodeM4aFile(sound, rate, BITRATE.m4a[quality]);
+  if (format === 'mp3') return encodeMp3(sound, rate, kbps ?? BITRATE.mp3[quality] / 1000);
+  if (format === 'opus') return encodeOpusOgg(sound, rate, kbps ? kbps * 1000 : BITRATE.opus[quality]);
+  if (format === 'm4a' || format === 'm4r') return encodeM4aFile(sound, rate, kbps ? kbps * 1000 : BITRATE.m4a[quality]);
   throw new Error('Use encodeWav for WAV.');
 }

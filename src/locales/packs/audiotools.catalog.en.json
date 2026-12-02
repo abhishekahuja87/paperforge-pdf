@@ -1,0 +1,76 @@
+{
+  "toolCatalog": {
+    "audio-converter": [
+      "Audio Converter: MP3, M4A, Opus, FLAC and WAV, Free",
+      "Convert any audio or voice note to MP3, M4A, Opus, FLAC or WAV in your browser. Pick the quality, see the size first and listen after. Free, private, no upload."
+    ],
+    "compress-audio": [
+      "Compress Audio: Make an MP3 or Voice Note Smaller, Free",
+      "Make an audio file fit under 1, 2, 5, 10 or 16 MB for WhatsApp or email. The quality is worked out for you. Works in your browser, nothing uploaded."
+    ],
+    "extract-audio-from-video": [
+      "Extract Audio from Video: Save the Sound as MP3 or M4A, Free",
+      "Take the sound out of any video, such as a lecture, a call recording or a song clip, and save it as MP3, M4A, Opus, FLAC or WAV. Private, in your browser."
+    ],
+    "video-to-mp3-converter": [
+      "Video to MP3 Converter: Turn Any Video into MP3, Free",
+      "Turn an MP4, MOV or WebM video into an MP3 file in your browser. Pick the quality, see the size first and listen before saving. No upload, no watermark."
+    ],
+    "audio-speed-changer": [
+      "Audio Speed Changer: Speed Up or Slow Down, Keep the Voice",
+      "Play a voice note, lecture or song faster or slower, from 0.25x to 4x, with or without changing the pitch. Listen to a sample first. Free, in your browser."
+    ],
+    "audio-pitch-changer": [
+      "Audio Pitch Changer: Raise or Lower the Key of a Song, Free",
+      "Change the pitch of a song or voice by up to 12 notes without changing its speed, to match your voice or key. Hear a sample first. Free, private."
+    ],
+    "reverse-audio": [
+      "Reverse Audio: Play a Sound or Voice Backwards, Free",
+      "Reverse any audio file so it plays backwards, for sound effects, puzzles and funny voice messages. Save as MP3, M4A and more. Private, in your browser."
+    ],
+    "audio-looper": [
+      "Audio Looper: Repeat a Sound or Beat as Many Times as You Like",
+      "Repeat an audio clip 2 to 50 times with a soft join, to make a loop, a long beat, a practice track or a sleep sound. Free, in your browser."
+    ],
+    "audio-volume-booster": [
+      "Audio Volume Booster: Make a Quiet Recording Louder, Free",
+      "Make a quiet voice note, lecture or call recording louder by up to 30 dB without crackling. Hear a sample first. Free, private, in your browser."
+    ],
+    "bass-booster": [
+      "Bass Booster: Add Deep Bass to a Song or Recording, Free",
+      "Add more bass to a song or voice, or take it out, with a deep, warm or punchy choice and a sample to hear first. Free, private, in your browser."
+    ],
+    "audio-equalizer": [
+      "Audio Equalizer: Five-Band Sound Control for Any File, Free",
+      "Shape the sound of a song or voice with five sliders from bass to treble and six presets, then save it. Hear a sample first. Free, private."
+    ],
+    "audio-echo-effect": [
+      "Add Echo to Audio: Echo Effect for Voice and Music, Free",
+      "Add an echo to a voice, song or sound, from a small slap to a canyon, with repeats and volume you choose. Hear a sample first. Free, in your browser."
+    ],
+    "audio-reverb-effect": [
+      "Add Reverb to Audio: Room, Hall and Church Sound, Free",
+      "Add room, hall or church reverb to a voice or instrument, with room size, softness and amount sliders. Hear a sample first. Free, in your browser."
+    ],
+    "mp3-bitrate-changer": [
+      "MP3 Bitrate Changer: Save an MP3 at 64 to 320 kbps, Free",
+      "Change the bitrate of an MP3 or any audio file, from 64 to 320 kbps, with the new size shown first. Smaller for sharing or better for listening. Free."
+    ],
+    "voice-recorder": [
+      "Online Voice Recorder: Record, Add Music, Save as MP3 or M4A",
+      "Record your voice with the microphone, pause and carry on, add soft music under it and save as MP3, M4A, Opus or WAV. Nothing is uploaded. Free."
+    ],
+    "online-metronome": [
+      "Online Metronome: Click Track from 30 to 240 BPM, Free",
+      "Make a metronome click track at any tempo from 30 to 240 BPM with 2 to 7 beats a bar and an accented first beat. Play it or save it as MP3. Free."
+    ],
+    "white-noise-generator": [
+      "White Noise Generator: White, Pink and Brown Noise, Free",
+      "Make white, pink or brown noise for sleep, study or a baby, from 1 to 30 minutes, and save it as MP3 to play all night. Free, in your browser."
+    ],
+    "binaural-beats-generator": [
+      "Binaural Beats Generator: Sleep, Relax and Focus Tones, Free",
+      "Make binaural beats for sleep, meditation, relaxing or focus, with your own beat and base tone, up to 30 minutes. Use headphones. Free, private."
+    ]
+  }
+}

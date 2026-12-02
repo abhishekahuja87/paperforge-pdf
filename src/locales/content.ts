@@ -27,6 +27,7 @@ import chartvideo from './packs/chartvideo.en.json';
 import photostory from './packs/photostory.en.json';
 import tapcaptions from './packs/tapcaptions.en.json';
 import audioclip from './packs/audioclip.en.json';
+import audiotools from './packs/audiotools.en.json';
 import appdemo from './packs/appdemo.en.json';
 import speakcaptions from './packs/speakcaptions.en.json';
 import qr from './packs/qr.en.json';
@@ -76,7 +77,7 @@ import featuresDepth from './depth/features.en.json';
  * sections keyed by tool id or guide key, so adding a pack never touches the base file.
  * To add a pack: create ./packs/<name>.en.json (and its catalog file, see core.ts), import it here and add it to PACKS.
  */
-const PACKS = [careers, students, freelancers, stationery, planners, care, records, secure, qr, vcard, flashcards, privacy, shops, household, sports, fitness, screens, classroom, explainers, bizcards, hiring, kids, teach, clean, sheets, makers, docs, toolkit, safeshare, unlimited, devtools, more, globe, globePages, writing, sequence, slides, regionmap, chartvideo, photostory, tapcaptions, audioclip, appdemo, speakcaptions, videocompress, subtitleburn, voiceclean, bgremove, screenrec, whatsappchat, teleprompter, whiteboardrec, beforeafter, bulkcertificates, reportcards, pdftable, omrgrader, videoblur, reviewsign, bulkletters, workbooks, worddocs, ppt, invites, catalogue];
+const PACKS = [careers, students, freelancers, stationery, planners, care, records, secure, qr, vcard, flashcards, privacy, shops, household, sports, fitness, screens, classroom, explainers, bizcards, hiring, kids, teach, clean, sheets, makers, docs, toolkit, safeshare, unlimited, devtools, more, globe, globePages, writing, sequence, slides, regionmap, chartvideo, photostory, tapcaptions, audioclip, audiotools, appdemo, speakcaptions, videocompress, subtitleburn, voiceclean, bgremove, screenrec, whatsappchat, teleprompter, whiteboardrec, beforeafter, bulkcertificates, reportcards, pdftable, omrgrader, videoblur, reviewsign, bulkletters, workbooks, worddocs, ppt, invites, catalogue];
 type Pack = (typeof PACKS)[number];
 
 type UnionToIntersection<U> = (U extends unknown ? (value: U) => void : never) extends (value: infer I) => void ? I : never;
