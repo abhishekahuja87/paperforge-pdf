@@ -79,7 +79,7 @@
       ],
       [
         "Choose the part",
-        "Move the start and end sliders or type exact times. The wave shows what you keep."
+        "Move the start and end handles or type exact times. Tap Zoom to selection for fine control. To take several parts, tap Add this part to the list after each one."
       ],
       [
         "Add fades",
@@ -87,7 +87,7 @@
       ],
       [
         "Save",
-        "Tap Cut audio, then Save WAV."
+        "Choose the file type, then tap Cut audio (or Join and save audio) and save."
       ]
     ]
   },
@@ -277,8 +277,8 @@
           "Most audio files your browser can play, such as MP3, M4A, WAV, OGG, AAC and voice notes. If a file cannot be read, try another format."
         ],
         [
-          "Why is the result a WAV file?",
-          "WAV plays everywhere and keeps full quality, but it is larger than MP3: about 10 MB for each minute in Best quality. Choose Smaller file (mono, 22 kHz) for about a quarter of the size, which suits speech and voice notes. This browser tool cannot make MP3 files without extra software."
+          "Which file types can I save?",
+          "WAV, MP3, M4A, Opus (OGG), FLAC or an iPhone ringtone (M4R), with the size of each shown before you save. WAV is the biggest and plays everywhere; MP3 plays everywhere in a small file."
         ],
         [
           "How do I set the start and end exactly?",
@@ -287,6 +287,14 @@
         [
           "How do I cut a part out of the middle?",
           "Choose Cut the part out, select the part you do not want and save. The rest is joined together. Use Apply and keep editing to make several cuts one after another, and Undo last apply if you change your mind."
+        ],
+        [
+          "How do I zoom in to choose the start and end exactly?",
+          "Under the wave, tap Zoom in, or Zoom to selection to fill the screen with the part you chose. Drag the Move along the wave slider to scroll. The handles move in smaller steps when zoomed, so you can place them on the exact word or beat. Show all returns to the whole recording."
+        ],
+        [
+          "Can I pick several parts from one recording?",
+          "Yes. Set a start and end, tap Add this part to the list, then pick the next one. Each part appears as a coloured, numbered band on the wave and in a list where you can tick, untick, play, change, reorder or remove it. Choose the join between parts (straight, crossfade or a silent gap). In Cut the part out mode, every ticked part is removed instead."
         ],
         [
           "Can I use the result as a phone ringtone?",
@@ -438,7 +446,8 @@
           "heading": "What the audio cutter does",
           "paragraphs": [
             "Audio Cutter and Joiner lets you keep the part of a recording you want, or cut a part out of it, and join several recordings one after another. A picture of the sound wave shows what you are keeping, with handles you drag and dashed lines where each file starts.",
-            "Join with a crossfade so one file blends into the next, or leave a silent gap between them. Trim silence at the start and end with one button, add a fade in and fade out, or raise the volume as far as it can go without distortion."
+            "Join with a crossfade so one file blends into the next, or leave a silent gap between them. Trim silence at the start and end with one button, add a fade in and fade out, or raise the volume as far as it can go without distortion.",
+            "For long recordings, zoom in on a part to place the handles exactly, then add it to the list. A lecture, interview or voice message can be turned into one file of just the good moments, in any order, with a short fade or gap between them."
           ]
         },
         {
