@@ -25,6 +25,10 @@ type AudioContextClass = typeof AudioContext;
 const contextClass = (): AudioContextClass | undefined => (window.AudioContext ?? (window as unknown as { webkitAudioContext?: AudioContextClass }).webkitAudioContext);
 interface Clip { id: number; name: string; size: number; channels: Channels; seconds: number; edited?: boolean }
 type Mode = 'keep' | 'remove';
+type PlayKind = 'all' | 'selection' | 'parts' | 'left' | 'region' | 'file';
+/** What is playing now, shown in words under the wave and highlighted in the lists. */
+interface Now { kind: PlayKind; id: number | null; text: string }
+interface Spot { at: number; id?: number; text: string }
 /** A part picked one at a time. Several can be kept and joined, or cut out together. */
 interface Region { id: number; start: number; end: number; on: boolean }
 const REGION_COLOURS = ['#ea580c', '#0d9488', '#7c3aed', '#be123c', '#0369a1', '#a16207'];
@@ -52,12 +56,14 @@ export const AudioCutter: React.FC = () => {
   const [endText, setEndText] = useState('0:00.0');
   const [marker, setMarker] = useState<number | null>(null);
   const [playhead, setPlayhead] = useState<number | null>(null);
+  const [now, setNow] = useState<Now | null>(null);
+  const viewNow = useRef({ from: 0, to: 0, total: 0 });
   const [fade, setFade] = useState('0');
   const [loud, setLoud] = useState(false);
   const [output, setOutput] = useState<'full' | 'small'>('full');
   const [format, setFormat] = useState<AudioFormat>('wav');
   const [formats, setFormats] = useState<AudioFormat[]>(['wav', 'flac']);
-  const [playing, setPlaying] = useState(false);
+  const [, setPlaying] = useState(false);
   const [busy, setBusy] = useState(false);
   const [wide, setWide] = useState(0);
   const [regions, setRegions] = useState<Region[]>([]);
@@ -98,7 +104,7 @@ export const AudioCutter: React.FC = () => {
   const stop = () => {
     cancelAnimationFrame(frame.current);
     try { player.current?.source.stop(); void player.current?.context.close(); } catch { /* already stopped */ }
-    player.current = null; setPlaying(false); setPlayhead(null);
+    player.current = null; setPlaying(false); setPlayhead(null); setNow(null);
   };
   useEffect(() => stop, []);
 
@@ -192,24 +198,42 @@ export const AudioCutter: React.FC = () => {
       context.globalAlpha = region.on ? 0.28 : 0.1; context.fillStyle = colour; context.fillRect(left, 0, Math.max(2, right - left), height);
       context.globalAlpha = 1; context.fillStyle = colour; context.fillRect(left, 0, Math.max(2, right - left), 4);
       context.font = 'bold 11px sans-serif'; context.fillText(String(index + 1), Math.max(2, left + 3), 16);
+      if (now && now.id === region.id) { context.strokeStyle = '#111827'; context.lineWidth = 2; context.strokeRect(left + 1, 1, Math.max(2, right - left) - 2, height - 2); }
     });
+    if (clips.length > 1) {
+      context.font = '10px sans-serif'; context.fillStyle = '#1d4ed8';
+      (joinedInfo?.starts ?? []).forEach((at, index) => { const left = x(at); if (left < -4 || left > width) return; context.fillText(`${index + 1}. ${clips[index]?.name ?? ''}`.slice(0, 16), Math.max(3, left + 3), height - 5); });
+    }
     context.strokeStyle = '#1d4ed8'; context.lineWidth = 1; context.setLineDash([4, 3]);
     (joinedInfo?.starts ?? []).slice(1).forEach((at) => { if (!total) return; const line = Math.round(x(at)) + 0.5; if (line < 0 || line > width) return; context.beginPath(); context.moveTo(line, 0); context.lineTo(line, height); context.stroke(); });
-  }, [joined, viewEnvelope, joinedInfo, start, end, total, mode, wide, vFrom, span, regions]);
+  }, [joined, viewEnvelope, joinedInfo, start, end, total, mode, wide, vFrom, span, regions, now?.id, clips]);
+
+  // Which uploaded file a moment of the wave belongs to.
+  const fileAt = (seconds: number): number => { let found = 0; (joinedInfo?.starts ?? [0]).forEach((at, index) => { if (seconds >= at - 0.001) found = index; }); return found; };
+  const fileName = (index: number): string => clips[index]?.name ?? '';
+  const fileText = (seconds: number): string => (clips.length > 1 ? `file ${fileAt(seconds) + 1}, ${fileName(fileAt(seconds))}` : '');
+  const partNumber = (id: number): number => regions.findIndex((region) => region.id === id) + 1;
+
+  /** The ticked parts joined as the person chose, with where each one starts in the result. */
+  const joinParts = () => joinWithStyle(active.map((region) => sliceChannels(joined!, RATE, region.start, region.end)), RATE, regionJoin, Number(regionSeconds));
+  const finish = (part: Channels): Channels => {
+    const faded = Number(fade) > 0 ? applyFades(part, RATE, Number(fade), Number(fade)) : part;
+    return loud ? normalise(faded) : faded;
+  };
+  const withoutCuts = (): Channels => { let part = joined!; for (const [from, to] of [...cuts].reverse()) part = removeRange(part, RATE, from, to); return part; };
 
   // What will be saved, before choosing the file size.
   const result = (): Channels | null => {
     if (!joined) return null;
     let part: Channels;
     if (active.length === 0) part = mode === 'keep' ? sliceChannels(joined, RATE, start, end) : removeRange(joined, RATE, start, end);
-    else if (mode === 'keep') part = joinWithStyle(active.map((region) => sliceChannels(joined, RATE, region.start, region.end)), RATE, regionJoin, Number(regionSeconds)).channels;
-    else { part = joined; for (const [from, to] of [...cuts].reverse()) part = removeRange(part, RATE, from, to); }
-    if (Number(fade) > 0) part = applyFades(part, RATE, Number(fade), Number(fade));
-    return loud ? normalise(part) : part;
+    else if (mode === 'keep') part = joinParts().channels;
+    else part = withoutCuts();
+    return finish(part);
   };
 
-  /** Plays `part`. `where` turns the seconds played into a place on the wave (none: no moving line). */
-  const playPart = (part: Channels | null, where: ((elapsed: number) => number) | null) => {
+  /** Plays `part`. `where` says, for the seconds played so far, where on the wave that is and what to tell the person. */
+  const playPart = (kind: PlayKind, id: number | null, part: Channels | null, where: (elapsed: number) => Spot) => {
     const Context = contextClass();
     if (!Context || !part || part[0]!.length === 0) return;
     const context = new Context({ sampleRate: RATE });
@@ -220,29 +244,56 @@ export const AudioCutter: React.FC = () => {
     source.onended = () => { if (player.current?.source === source) stop(); };
     const began = context.currentTime;
     source.start();
-    player.current = { context, source }; setPlaying(true);
+    player.current = { context, source }; setPlaying(true); setNow({ kind, id, text: where(0).text });
     const tick = () => {
       if (player.current?.source !== source) return;
-      if (where) setPlayhead(where(context.currentTime - began));
+      const spot = where(context.currentTime - began);
+      setPlayhead(spot.at);
+      setNow((current) => (current && current.text === spot.text && current.id === (spot.id ?? id) ? current : { kind, id: spot.id ?? id, text: spot.text }));
+      // Zoomed in: carry the view along so the moving line never leaves the screen.
+      const seen = viewNow.current; const size = seen.to - seen.from;
+      if (size < seen.total - 0.05 && (spot.at < seen.from || spot.at > seen.to)) { const from = Math.max(0, Math.min(seen.total - size, spot.at - size * 0.1)); setView({ from, to: from + size }); }
       frame.current = requestAnimationFrame(tick);
     };
     frame.current = requestAnimationFrame(tick);
   };
-  const togglePlay = () => {
-    if (playing) { const at = playhead; stop(); if (at !== null) setMarker(Math.round(at * 100) / 100); return; }
-    const plan = { mode, start, end };
-    playPart(result(), active.length ? null : plan.mode === 'keep' ? (elapsed) => plan.start + elapsed : (elapsed) => (elapsed < plan.start ? elapsed : elapsed + (plan.end - plan.start)));
+
+  /** One tap starts a play button; tapping the one that is playing stops it and leaves a marker there. */
+  const play = (kind: PlayKind, id: number | null, build: () => { part: Channels | null; where: (elapsed: number) => Spot }) => {
+    if (now && now.kind === kind && now.id === id) { const at = playhead; stop(); if (at !== null) setMarker(Math.round(at * 100) / 100); return; }
+    stop(); setMessage('');
+    const made = build();
+    playPart(kind, id, made.part, made.where);
   };
-  const playRegion = (region: Region) => {
-    if (!joined) return;
-    const was = playing; stop();
-    if (was) return;
-    playPart(sliceChannels(joined, RATE, region.start, region.end), (elapsed) => region.start + elapsed);
-  };
+  const playAll = () => play('all', null, () => ({ part: joined, where: (elapsed) => ({ at: elapsed, text: clips.length > 1 ? `everything, now in ${fileText(elapsed)}` : 'everything' }) }));
+  const playSelection = () => play('selection', null, () => ({ part: joined ? finish(sliceChannels(joined, RATE, start, end)) : null, where: (elapsed) => ({ at: start + elapsed, text: `the selection, ${formatTime(start)} to ${formatTime(end)}` }) }));
+  const playLeft = () => play('left', null, () => {
+    const gone = active.length ? cuts : ([[start, end]] as [number, number][]);
+    return { part: result(), where: (elapsed) => { let at = elapsed; for (const [from, to] of gone) if (at >= from) at += to - from; return { at, text: 'what is left after the cuts' }; } };
+  });
+  const playParts = () => play('parts', null, () => {
+    if (!joined) return { part: null, where: () => ({ at: 0, text: '' }) };
+    const joinedParts = joinParts();
+    return {
+      part: finish(joinedParts.channels),
+      where: (elapsed) => {
+        let index = 0; joinedParts.starts.forEach((at, position) => { if (elapsed >= at - 0.001) index = position; });
+        const region = active[index]!; const local = elapsed - (joinedParts.starts[index] ?? 0);
+        return { at: Math.min(region.start + local, region.end), id: region.id, text: `part ${partNumber(region.id)} of ${regions.length}, ${formatTime(region.start)} to ${formatTime(region.end)}${clips.length > 1 ? `, ${fileText(region.start)}` : ''}` };
+      },
+    };
+  });
+  const playRegion = (region: Region) => play('region', region.id, () => ({ part: joined ? sliceChannels(joined, RATE, region.start, region.end) : null, where: (elapsed) => ({ at: region.start + elapsed, text: `part ${partNumber(region.id)}, ${formatTime(region.start)} to ${formatTime(region.end)}` }) }));
+  const fileRange = (index: number): [number, number] => { const starts = joinedInfo?.starts ?? [0]; return [starts[index] ?? 0, index + 1 < starts.length ? starts[index + 1]! : total]; };
+  const playFile = (index: number) => play('file', clips[index]!.id, () => {
+    const [from, to] = fileRange(index);
+    return { part: joined ? sliceChannels(joined, RATE, from, to) : null, where: (elapsed) => ({ at: from + elapsed, text: `file ${index + 1}, ${fileName(index)}` }) };
+  });
 
   const addRegion = () => {
     if (end - start < 0.05) { setMessage('Choose a part longer than a fraction of a second, then add it.'); return; }
-    stop(); saved.clear(); setMessage('');
+    stop(); saved.clear();
+    setMessage(`Added as part ${regions.length + 1} (${formatTime(start)} to ${formatTime(end)}). Pick the next part, or play your parts.`);
     setRegions((list) => [...list, { id: nextRegion.current++, start, end, on: true }]);
   };
   const changeRegions = (change: (list: Region[]) => Region[]) => { stop(); saved.clear(); setRegions(change); };
@@ -309,6 +360,7 @@ export const AudioCutter: React.FC = () => {
   const handleClass = 'absolute top-0 flex h-full cursor-ew-resize items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500';
   const label = mode === 'keep' ? 'keep' : 'remove';
   const usingRegions = active.length > 0;
+  viewNow.current = { from: vFrom, to: vTo, total };
 
   return (
     <section className="mx-auto min-w-0 space-y-4">
@@ -319,8 +371,10 @@ export const AudioCutter: React.FC = () => {
         <div className="space-y-2">
           <ol className="space-y-1">
             {clips.map((clip, index) => (
-              <li key={clip.id} className="flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2 py-1 text-xs text-stone-700">
+              <li key={clip.id} className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-xs text-stone-700 ${now?.kind === 'file' && now.id === clip.id ? 'border-stone-900 bg-orange-50' : 'border-stone-200 bg-white'}`}>
                 <span className="min-w-0 flex-1 break-all">{index + 1}. {clip.name} <span className="text-stone-400">({clip.edited ? 'edited, ' : ''}{formatTime(clip.seconds)}{clip.size > 0 ? `, ${formatFileSize(clip.size)}` : ''})</span></span>
+                {clips.length > 1 && joined && <button type="button" onClick={() => playFile(index)} aria-label={now?.kind === 'file' && now.id === clip.id ? `Stop ${clip.name}` : `Play ${clip.name}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100">{now?.kind === 'file' && now.id === clip.id ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}</button>}
+                {clips.length > 1 && joined && <button type="button" onClick={() => { const [from, to] = fileRange(index); setView({ from, to }); }} aria-label={`Show ${clip.name} on the wave`} className="inline-flex min-h-9 items-center justify-center rounded-lg px-2 text-[11px] font-semibold hover:bg-stone-100">Show</button>}
                 <button type="button" onClick={() => move(index, -1)} disabled={index === 0} aria-label={`Move ${clip.name} up`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowUp className="h-4 w-4" aria-hidden="true" /></button>
                 <button type="button" onClick={() => move(index, 1)} disabled={index === clips.length - 1} aria-label={`Move ${clip.name} down`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowDown className="h-4 w-4" aria-hidden="true" /></button>
                 <button type="button" onClick={() => { saved.clear(); setUndoClips(null); setClips((list) => list.filter((item) => item.id !== clip.id)); }} aria-label={`Remove ${clip.name}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg text-red-700 hover:bg-stone-100"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
@@ -366,6 +420,26 @@ export const AudioCutter: React.FC = () => {
               </div>
             ))}
           </div>
+          <div className="space-y-2" role="group" aria-label="Listen">
+            <div className="flex flex-wrap gap-2">
+              {([
+                ['all', 'Play everything', playAll, true],
+                ['selection', 'Play selection', playSelection, end - start >= 0.05],
+                ...(usingRegions && mode === 'keep' ? [['parts', 'Play my parts', playParts, true]] : mode === 'remove' ? [['left', 'Play what is left', playLeft, active.length > 0 || end - start >= 0.05]] : []),
+              ] as [PlayKind, string, () => void, boolean][]).map(([kind, text, action, enabled]) => {
+                const on = now?.kind === kind && now.id === null;
+                return (
+                  <button key={kind} type="button" onClick={action} disabled={!enabled && !on} aria-pressed={on}
+                    className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-bold disabled:opacity-40 ${on ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'}`}>
+                    {on ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}{on ? 'Stop' : text}
+                  </button>
+                );
+              })}
+            </div>
+            <p aria-live="polite" className={`rounded-lg px-3 py-2 text-xs ${now ? 'bg-stone-900 font-semibold text-white' : 'bg-stone-100 text-stone-600'}`}>
+              {now ? <>Playing {now.text} <span className="tabular-nums opacity-80">at {formatTime(playhead ?? 0)} of {formatTime(total)}</span></> : 'Tap a play button to listen. A black line moves along the wave, and what is playing is written here.'}
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => zoomBy(0.5)} disabled={span <= Math.min(total, 0.5) + 0.001} className={smallButton}><ZoomIn className="h-4 w-4" aria-hidden="true" />Zoom in</button>
             <button type="button" onClick={() => zoomBy(2)} disabled={!zoomed} className={smallButton}><ZoomOut className="h-4 w-4" aria-hidden="true" />Zoom out</button>
@@ -390,8 +464,6 @@ export const AudioCutter: React.FC = () => {
             <label className="text-xs font-semibold text-slate-700">Start<input value={startText} onChange={(event) => setStartText(event.target.value)} onBlur={(event) => commitText(event.target.value, 'start')} onKeyDown={(event) => { if (event.key === 'Enter') commitText(startText, 'start'); }} inputMode="text" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="1:23.5" className={fieldClass} /></label>
             <label className="text-xs font-semibold text-slate-700">End<input value={endText} onChange={(event) => setEndText(event.target.value)} onBlur={(event) => commitText(event.target.value, 'end')} onKeyDown={(event) => { if (event.key === 'Enter') commitText(endText, 'end'); }} inputMode="text" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="2:10" className={fieldClass} /></label>
           </div>
-          <label className="block text-xs font-semibold text-slate-700">Start point<input type="range" min={0} max={total} step={0.1} value={start} onChange={(event) => setRange(Number(event.target.value), Math.max(Number(event.target.value), end))} className="mt-1 w-full accent-orange-700" /></label>
-          <label className="block text-xs font-semibold text-slate-700">End point<input type="range" min={0} max={total} step={0.1} value={end} onChange={(event) => setRange(Math.min(start, Number(event.target.value)), Number(event.target.value))} className="mt-1 w-full accent-orange-700" /></label>
           <p className="text-xs text-slate-700">
             {usingRegions
               ? <>{mode === 'keep' ? 'Keeping' : 'Cutting out'} <span className="font-bold text-slate-900">{active.length}</span> {active.length === 1 ? 'part' : 'parts'} from the list below, {mode === 'keep' ? 'giving' : 'leaving'} <span className="font-bold text-slate-900">{formatTime(keptSeconds)}</span>. The handles above are only for choosing the next part.</>
@@ -402,7 +474,6 @@ export const AudioCutter: React.FC = () => {
           <ChoiceButtons label="Fade in and out" value={fade} onChange={setFade} options={[{ value: '0', label: 'No fade' }, { value: '0.5', label: '0.5 s' }, { value: '1', label: '1 s' }, { value: '2', label: '2 s' }, { value: '3', label: '3 s' }]} />
           <Toggle label="Make it as loud as possible without distortion" checked={loud} onChange={setLoud} />
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={togglePlay} className={smallButton}>{playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}{playing ? 'Stop' : usingRegions ? (mode === 'keep' ? 'Play all the parts' : 'Play what is left') : mode === 'keep' ? 'Play the part you keep' : 'Play what is left'}</button>
             <button type="button" onClick={applyEdit} className={smallButton}><Check className="h-4 w-4" aria-hidden="true" />Apply and keep editing</button>
           </div>
         </div>
@@ -414,13 +485,13 @@ export const AudioCutter: React.FC = () => {
           <p className="text-xs text-slate-600">{mode === 'keep' ? 'Tick the parts you want and put them in the order you want them. The file is made from the ticked parts only.' : 'Everything ticked here is cut out of the recording. Parts that overlap are cut once.'}</p>
           <ol className="space-y-1">
             {regions.map((region, index) => (
-              <li key={region.id} className="flex flex-wrap items-center gap-1 rounded-lg border border-stone-200 bg-white px-2 py-1 text-xs text-stone-700">
+              <li key={region.id} className={`flex flex-wrap items-center gap-1 rounded-lg border px-2 py-1 text-xs text-stone-700 ${now?.id === region.id ? 'border-stone-900 bg-orange-50 ring-2 ring-stone-900' : 'border-stone-200 bg-white'}`}>
                 <label className="flex min-h-9 min-w-0 flex-1 items-center gap-2">
                   <input type="checkbox" checked={region.on} onChange={(event) => changeRegions((list) => list.map((item) => (item.id === region.id ? { ...item, on: event.target.checked } : item)))} className="h-4 w-4 accent-orange-700" />
                   <span className="h-3 w-3 shrink-0 rounded-sm" style={{ background: mode === 'keep' ? REGION_COLOURS[index % REGION_COLOURS.length] : '#b91c1c' }} aria-hidden="true" />
-                  <span className="min-w-0">{index + 1}. {formatTime(region.start)} to {formatTime(region.end)} <span className="text-stone-400">({formatTime(region.end - region.start)})</span></span>
+                  <span className="min-w-0">{index + 1}. {formatTime(region.start)} to {formatTime(region.end)} <span className="text-stone-400">({formatTime(region.end - region.start)}{clips.length > 1 ? `, ${fileAt(region.start) === fileAt(region.end - 0.01) ? `file ${fileAt(region.start) + 1}` : `files ${fileAt(region.start) + 1} to ${fileAt(region.end - 0.01) + 1}`}` : ''})</span>{now?.id === region.id && <span className="ml-1 font-bold text-stone-900">playing</span>}</span>
                 </label>
-                <button type="button" onClick={() => playRegion(region)} aria-label={`Play part ${index + 1}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100"><Play className="h-4 w-4" aria-hidden="true" /></button>
+                <button type="button" onClick={() => playRegion(region)} aria-label={now?.kind === 'region' && now.id === region.id ? `Stop part ${index + 1}` : `Play part ${index + 1}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100">{now?.kind === 'region' && now.id === region.id ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}</button>
                 <button type="button" onClick={() => editRegion(region)} aria-label={`Change part ${index + 1}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100"><Pencil className="h-4 w-4" aria-hidden="true" /></button>
                 {mode === 'keep' && <button type="button" onClick={() => moveRegion(index, -1)} disabled={index === 0} aria-label={`Move part ${index + 1} up`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowUp className="h-4 w-4" aria-hidden="true" /></button>}
                 {mode === 'keep' && <button type="button" onClick={() => moveRegion(index, 1)} disabled={index === regions.length - 1} aria-label={`Move part ${index + 1} down`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowDown className="h-4 w-4" aria-hidden="true" /></button>}
