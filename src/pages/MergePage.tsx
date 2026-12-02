@@ -38,6 +38,8 @@ export const MergePage: React.FC = () => {
 
   return (
     <ToolLayout
+      wide
+      wideGuide
       title={t('title')}
       subtitle={t('subtitle')}
       contentLanguage={i18n.language}

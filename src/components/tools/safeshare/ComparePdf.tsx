@@ -54,7 +54,7 @@ export const ComparePdf: React.FC = () => {
   }, [before.text, after.text, unit]);
 
   return (
-    <section className="mx-auto min-w-0 space-y-4">
+    <section className="mx-auto min-w-0 space-y-4 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
       {passwordDialog}
       <div className={`${card} space-y-3`}>
         <h2 className={heading}>What do you want to compare?</h2>

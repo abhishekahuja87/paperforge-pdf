@@ -19,6 +19,8 @@ import {
 import { sanitizePdf, type SanitizeResult } from '../../lib/pdf/sanitize';
 import { getPdfPageCount } from '../../lib/pdf/split';
 import { generatePdfFilename } from '../../lib/pdf/naming';
+import { MakerSection } from '../common/MakerSection';
+import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const SanitizePdf: React.FC = () => {
   const { prepare, dialog: passwordDialog } = useProtectedPdf();
@@ -126,118 +128,101 @@ export const SanitizePdf: React.FC = () => {
     setLastGeneratedKey('');
   };
 
-  return (
-    <div className="min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6 space-y-4">
+  if (file) return (
+    <>
       {passwordDialog}
-      
-
-      {!file && (
-        <FileDropZone
-          accept=".pdf,application/pdf"
-          disabled={status === 'loading'}
-          readingPdf={status === 'loading'}
-          onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void handleFile(prepared); }); }}
-        />
-      )}
-      {!file && errorMessage && (
-        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs leading-relaxed text-rose-800">{errorMessage}</p>
-      )}
-
-      {!file && <UploadNote>Not every kind of hidden data can be removed. Check the saved file before you share it.</UploadNote>}
-
-
-      {file && (
-        <div className="space-y-5">
-          {/* File Card */}
-          <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-
-          {/* Sanitization Options Checklist */}
-          <div className="space-y-2">
-            <label className="block text-xs font-semibold text-slate-700">Select Metadata & Artifacts to Purge</label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <MediaLayout narrow
+        options={<>
+        <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
+          <MakerSection step={1} title="What to remove" openAlways>
+            <div className="space-y-2">
+              <label className="block text-xs font-semibold text-slate-700">Select Metadata & Artifacts to Purge</label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               
-              <label className="flex items-start space-x-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
-                <input
-                  type="checkbox"
-                  checked={stripDocumentInfo}
-                  onChange={(e) => setStripDocumentInfo(e.target.checked)}
-                  className="rounded text-indigo-600 w-4 h-4 accent-indigo-600 mt-0.5"
-                />
-                <div>
-                  <span className="text-xs font-semibold text-slate-800 block">Document Info Fields</span>
-                  <p className="text-[11px] text-slate-400">Purges Author, Title, Subject, Keywords, Creator tool, and Producer library.</p>
-                </div>
-              </label>
+                <label className="flex items-start space-x-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
+                  <input
+                    type="checkbox"
+                    checked={stripDocumentInfo}
+                    onChange={(e) => setStripDocumentInfo(e.target.checked)}
+                    className="rounded text-indigo-600 w-4 h-4 accent-indigo-600 mt-0.5"
+                  />
+                  <div>
+                    <span className="text-xs font-semibold text-slate-800 block">Document Info Fields</span>
+                    <p className="text-[11px] text-slate-400">Purges Author, Title, Subject, Keywords, Creator tool, and Producer library.</p>
+                  </div>
+                </label>
 
-              <label className="flex items-start space-x-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
-                <input
-                  type="checkbox"
-                  checked={stripXmpMetadata}
-                  onChange={(e) => setStripXmpMetadata(e.target.checked)}
-                  className="rounded text-indigo-600 w-4 h-4 accent-indigo-600 mt-0.5"
-                />
-                <div>
-                  <span className="text-xs font-semibold text-slate-800 block">XMP Stream & Revision History</span>
-                  <p className="text-[11px] text-slate-400">Purges raw XML streams containing edit history, revision IDs, and timestamps.</p>
-                </div>
-              </label>
+                <label className="flex items-start space-x-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
+                  <input
+                    type="checkbox"
+                    checked={stripXmpMetadata}
+                    onChange={(e) => setStripXmpMetadata(e.target.checked)}
+                    className="rounded text-indigo-600 w-4 h-4 accent-indigo-600 mt-0.5"
+                  />
+                  <div>
+                    <span className="text-xs font-semibold text-slate-800 block">XMP Stream & Revision History</span>
+                    <p className="text-[11px] text-slate-400">Purges raw XML streams containing edit history, revision IDs, and timestamps.</p>
+                  </div>
+                </label>
 
-              <label className="flex items-start space-x-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
-                <input
-                  type="checkbox"
-                  checked={stripPieceInfo}
-                  onChange={(e) => setStripPieceInfo(e.target.checked)}
-                  className="rounded text-indigo-600 w-4 h-4 accent-indigo-600 mt-0.5"
-                />
-                <div>
-                  <span className="text-xs font-semibold text-slate-800 block">Application Fingerprints (PieceInfo)</span>
-                  <p className="text-[11px] text-slate-400">Removes hidden Illustrator, InDesign, Word, and Acrobat workspace states.</p>
-                </div>
-              </label>
+                <label className="flex items-start space-x-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
+                  <input
+                    type="checkbox"
+                    checked={stripPieceInfo}
+                    onChange={(e) => setStripPieceInfo(e.target.checked)}
+                    className="rounded text-indigo-600 w-4 h-4 accent-indigo-600 mt-0.5"
+                  />
+                  <div>
+                    <span className="text-xs font-semibold text-slate-800 block">Application Fingerprints (PieceInfo)</span>
+                    <p className="text-[11px] text-slate-400">Removes hidden Illustrator, InDesign, Word, and Acrobat workspace states.</p>
+                  </div>
+                </label>
 
-              <label className="flex items-start space-x-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
-                <input
-                  type="checkbox"
-                  checked={stripThumbnails}
-                  onChange={(e) => setStripThumbnails(e.target.checked)}
-                  className="rounded text-indigo-600 w-4 h-4 accent-indigo-600 mt-0.5"
-                />
-                <div>
-                  <span className="text-xs font-semibold text-slate-800 block">Embedded Page Thumbnails</span>
-                  <p className="text-[11px] text-slate-400">Deletes embedded thumbnail streams that may retain unredacted previews.</p>
-                </div>
-              </label>
+                <label className="flex items-start space-x-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
+                  <input
+                    type="checkbox"
+                    checked={stripThumbnails}
+                    onChange={(e) => setStripThumbnails(e.target.checked)}
+                    className="rounded text-indigo-600 w-4 h-4 accent-indigo-600 mt-0.5"
+                  />
+                  <div>
+                    <span className="text-xs font-semibold text-slate-800 block">Embedded Page Thumbnails</span>
+                    <p className="text-[11px] text-slate-400">Deletes embedded thumbnail streams that may retain unredacted previews.</p>
+                  </div>
+                </label>
 
-              <label className="flex items-start space-x-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
-                <input
-                  type="checkbox"
-                  checked={stripFormScripts}
-                  onChange={(e) => setStripFormScripts(e.target.checked)}
-                  className="rounded text-indigo-600 w-4 h-4 accent-indigo-600 mt-0.5"
-                />
-                <div>
-                  <span className="text-xs font-semibold text-slate-800 block">JavaScript & Auto-Actions</span>
-                  <p className="text-[11px] text-slate-400">Neutralizes document JavaScript, OpenAction hooks, and button scripts.</p>
-                </div>
-              </label>
+                <label className="flex items-start space-x-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
+                  <input
+                    type="checkbox"
+                    checked={stripFormScripts}
+                    onChange={(e) => setStripFormScripts(e.target.checked)}
+                    className="rounded text-indigo-600 w-4 h-4 accent-indigo-600 mt-0.5"
+                  />
+                  <div>
+                    <span className="text-xs font-semibold text-slate-800 block">JavaScript & Auto-Actions</span>
+                    <p className="text-[11px] text-slate-400">Neutralizes document JavaScript, OpenAction hooks, and button scripts.</p>
+                  </div>
+                </label>
 
-              <label className="flex items-start space-x-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
-                <input
-                  type="checkbox"
-                  checked={stripEmbeddedFiles}
-                  onChange={(e) => setStripEmbeddedFiles(e.target.checked)}
-                  className="rounded text-indigo-600 w-4 h-4 accent-indigo-600 mt-0.5"
-                />
-                <div>
-                  <span className="text-xs font-semibold text-slate-800 block">Embedded File Attachments</span>
-                  <p className="text-[11px] text-slate-400">Strips invisible files and packages bundled inside the PDF structure.</p>
-                </div>
-              </label>
+                <label className="flex items-start space-x-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
+                  <input
+                    type="checkbox"
+                    checked={stripEmbeddedFiles}
+                    onChange={(e) => setStripEmbeddedFiles(e.target.checked)}
+                    className="rounded text-indigo-600 w-4 h-4 accent-indigo-600 mt-0.5"
+                  />
+                  <div>
+                    <span className="text-xs font-semibold text-slate-800 block">Embedded File Attachments</span>
+                    <p className="text-[11px] text-slate-400">Strips invisible files and packages bundled inside the PDF structure.</p>
+                  </div>
+                </label>
 
+              </div>
             </div>
-          </div>
-
-          {/* Results Summary Box */}
+          </MakerSection>
+        </>}
+        panel={(
+          <MediaPanel title="Your result">
           {result && (
             <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-2">
               <div className="flex items-center justify-between">
@@ -259,18 +244,12 @@ export const SanitizePdf: React.FC = () => {
               </div>
             </div>
           )}
-
-          {/* Error Message */}
           {errorMessage && (
             <div className="p-3 bg-red-50 text-red-700 rounded-lg text-xs flex items-center space-x-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
           )}
-
-
-          {/* Action Buttons */}
-          {downloadUrl && <SaveResult href={downloadUrl} name={downloadName} label="Your cleaned PDF is ready" saveLabel="Save PDF" outdated={isOutOfSync} />}
           <div className="pt-2 flex flex-col gap-3">
             {(!downloadUrl || isOutOfSync) && (
               <button
@@ -294,11 +273,35 @@ export const SanitizePdf: React.FC = () => {
                 </span>
               </button>
             )}
+            {downloadUrl && <SaveResult href={downloadUrl} name={downloadName} label="Your cleaned PDF is ready" saveLabel="Save PDF" outdated={isOutOfSync} />}
             {downloadUrl && !isOutOfSync && <StartOverButton onClick={handleReset}>Clean another PDF</StartOverButton>}
 
           </div>
-        </div>
+          </MediaPanel>
+        )}
+      />
+    </>
+  );
+
+  return (
+    <div className="min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6 space-y-4">
+      {passwordDialog}
+      
+
+      {!file && (
+        <FileDropZone
+          accept=".pdf,application/pdf"
+          disabled={status === 'loading'}
+          readingPdf={status === 'loading'}
+          onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void handleFile(prepared); }); }}
+        />
       )}
+      {!file && errorMessage && (
+        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs leading-relaxed text-rose-800">{errorMessage}</p>
+      )}
+
+      {!file && <UploadNote>Not every kind of hidden data can be removed. Check the saved file before you share it.</UploadNote>}
+
     </div>
   );
 };

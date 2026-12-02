@@ -13,6 +13,8 @@ import { useProtectedPdf } from '../../common/ProtectedPdfGate';
 import { useResultFile } from '../../../lib/useResultFile';
 import { rangeLabel, rangesBySize, rangesEvery, rangesFromStarts, type PageRange } from '../../../lib/unlimited/split';
 import { PDFJS_ASSETS } from '../../../lib/pdf/pdfjsAssets';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 type Mode = 'every' | 'blank' | 'bookmarks' | 'size';
@@ -146,48 +148,59 @@ export const SmartSplitPdf: React.FC = () => {
     finally { setBusy(false); setProgress(''); }
   };
 
+  if (bytes) return (
+    <>
+      {passwordDialog}
+      <MediaLayout narrow
+        options={<>
+          <PdfFileBar name={`${name}.pdf`} size={size} pages={pages} onChange={startOver} />
+          <MakerSection step={1} title="How to split" openAlways>
+            <div className="space-y-3">
+            <ChoiceButtons label="Split" value={mode} onChange={(value) => { setMode(value as Mode); setParts([]); setMessage(''); saved.clear(); }} options={[{ value: 'every', label: 'Every N pages' }, { value: 'blank', label: 'At blank pages' }, { value: 'bookmarks', label: 'At bookmarks' }, { value: 'size', label: 'By file size' }]} />
+            {mode === 'every' && <label className="block text-xs font-semibold text-slate-700">Pages in each part<input type="number" min={1} value={every} onChange={(event) => setEvery(event.target.value)} className={`${fieldClass} w-28`} /></label>}
+            {mode === 'blank' && (
+              <>
+                <p className="text-xs text-slate-600">A new part starts after each blank page, and the blank pages are left out. Good for batches scanned with a blank sheet between documents.</p>
+                <ChoiceButtons label="Blank means" value={sensitivity} onChange={setSensitivity} options={[{ value: 'strict', label: 'Completely empty' }, { value: 'normal', label: 'Almost empty' }, { value: 'loose', label: 'Faint marks allowed' }]} />
+              </>
+            )}
+            {mode === 'bookmarks' && <p className="text-xs text-slate-600">A new part starts at each top-level bookmark, and each file is named after its bookmark.</p>}
+            {mode === 'size' && <label className="block text-xs font-semibold text-slate-700">Largest part (MB)<input type="number" min={0.05} step={0.5} value={megabytes} onChange={(event) => setMegabytes(event.target.value)} className={`${fieldClass} w-28`} /></label>}
+            </div>
+          </MakerSection>
+        </>}
+        panel={(
+          <MediaPanel title="Your result">
+            {bytes && parts.length === 0 && <MainActionButton onClick={() => void plan()} busy={busy} busyLabel={progress || 'Working...'}>Show the parts</MainActionButton>}
+
+            {parts.length > 0 && (
+              <div className={`${card} space-y-3`}>
+                <h2 className={heading}>{parts.length} parts</h2>
+                <ol className="max-h-72 space-y-1 overflow-auto text-xs text-slate-700">
+                  {parts.map((part, index) => <li key={`${part.from}-${part.to}`} className="rounded-lg border border-slate-200 px-3 py-1.5">Part {index + 1}: {part.title ? `${part.title} (${rangeLabel(part)})` : rangeLabel(part)}</li>)}
+                </ol>
+              </div>
+            )}
+            {parts.length > 0 && !saved.result && <MainActionButton onClick={() => void download()} busy={busy} busyLabel={progress || 'Working...'}>Split PDF into {parts.length} files</MainActionButton>}
+            {saved.result && (
+              <div className="space-y-3">
+                <SaveResult href={saved.result.url} name={saved.result.name} label={`Your ${parts.length} PDFs are ready (ZIP)`} saveLabel="Save ZIP" />
+                <StartOverButton onClick={startOver}>Split another PDF</StartOverButton>
+              </div>
+            )}
+            {message && <Note>{message}</Note>}
+          </MediaPanel>
+        )}
+      />
+    </>
+  );
+
   return (
-    <section className="mx-auto min-w-0 space-y-4">
+    <section className="mx-auto min-w-0 space-y-4 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
       {passwordDialog}
       {!bytes && <UploadNote>Pick how to cut the PDF, check the parts, then save them as one ZIP.</UploadNote>}
-      {!bytes ? (
-        <FileDropZone accept=".pdf,application/pdf" readingPdf={reading} disabled={reading} onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void openFile(prepared); }); }} />
-      ) : (
-        <PdfFileBar name={`${name}.pdf`} size={size} pages={pages} onChange={startOver} />
-      )}
+      <FileDropZone accept=".pdf,application/pdf" readingPdf={reading} disabled={reading} onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void openFile(prepared); }); }} />
 
-      {bytes && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>How to split</h2>
-          <ChoiceButtons label="Split" value={mode} onChange={(value) => { setMode(value as Mode); setParts([]); setMessage(''); saved.clear(); }} options={[{ value: 'every', label: 'Every N pages' }, { value: 'blank', label: 'At blank pages' }, { value: 'bookmarks', label: 'At bookmarks' }, { value: 'size', label: 'By file size' }]} />
-          {mode === 'every' && <label className="block text-xs font-semibold text-slate-700">Pages in each part<input type="number" min={1} value={every} onChange={(event) => setEvery(event.target.value)} className={`${fieldClass} w-28`} /></label>}
-          {mode === 'blank' && (
-            <>
-              <p className="text-xs text-slate-600">A new part starts after each blank page, and the blank pages are left out. Good for batches scanned with a blank sheet between documents.</p>
-              <ChoiceButtons label="Blank means" value={sensitivity} onChange={setSensitivity} options={[{ value: 'strict', label: 'Completely empty' }, { value: 'normal', label: 'Almost empty' }, { value: 'loose', label: 'Faint marks allowed' }]} />
-            </>
-          )}
-          {mode === 'bookmarks' && <p className="text-xs text-slate-600">A new part starts at each top-level bookmark, and each file is named after its bookmark.</p>}
-          {mode === 'size' && <label className="block text-xs font-semibold text-slate-700">Largest part (MB)<input type="number" min={0.05} step={0.5} value={megabytes} onChange={(event) => setMegabytes(event.target.value)} className={`${fieldClass} w-28`} /></label>}
-        </div>
-      )}
-      {bytes && parts.length === 0 && <MainActionButton onClick={() => void plan()} busy={busy} busyLabel={progress || 'Working...'}>Show the parts</MainActionButton>}
-
-      {parts.length > 0 && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>{parts.length} parts</h2>
-          <ol className="max-h-72 space-y-1 overflow-auto text-xs text-slate-700">
-            {parts.map((part, index) => <li key={`${part.from}-${part.to}`} className="rounded-lg border border-slate-200 px-3 py-1.5">Part {index + 1}: {part.title ? `${part.title} (${rangeLabel(part)})` : rangeLabel(part)}</li>)}
-          </ol>
-        </div>
-      )}
-      {parts.length > 0 && !saved.result && <MainActionButton onClick={() => void download()} busy={busy} busyLabel={progress || 'Working...'}>Split PDF into {parts.length} files</MainActionButton>}
-      {saved.result && (
-        <div className="space-y-3">
-          <SaveResult href={saved.result.url} name={saved.result.name} label={`Your ${parts.length} PDFs are ready (ZIP)`} saveLabel="Save ZIP" />
-          <StartOverButton onClick={startOver}>Split another PDF</StartOverButton>
-        </div>
-      )}
       {message && <Note>{message}</Note>}
     </section>
   );

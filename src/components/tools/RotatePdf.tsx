@@ -15,6 +15,8 @@ import { rotatePdf, type RotationAngle, type RotationScope } from '../../lib/pdf
 import { generatePdfFilename } from '../../lib/pdf/naming';
 import { useTranslation } from 'react-i18next';
 import { useProtectedPdf } from '../common/ProtectedPdfGate';
+import { MakerSection } from '../common/MakerSection';
+import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const RotatePdf: React.FC = () => {
   const { prepare, dialog: passwordDialog } = useProtectedPdf();
@@ -110,6 +112,136 @@ export const RotatePdf: React.FC = () => {
     setLastGeneratedKey('');
   };
 
+  if (file) return (
+    <>
+      {passwordDialog}
+      <MediaLayout narrow
+        options={<>
+          <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
+          <MakerSection step={1} title="Rotation" openAlways>
+            <div className="space-y-5">
+              {/* Rotation Angle Selection */}
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-slate-700">{t('rotateControls.angle')}</label>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {[
+                    { deg: 90 as RotationAngle, label: t('rotateControls.clockwise'), desc: t('rotateControls.right') },
+                    { deg: 180 as RotationAngle, label: t('rotateControls.flip'), desc: t('rotateControls.upsideDown') },
+                    { deg: 270 as RotationAngle, label: t('rotateControls.counterclockwise'), desc: t('rotateControls.left') },
+                  ].map((item) => (
+                    <button
+                      key={item.deg}
+                      type="button"
+                      onClick={() => setAngle(item.deg)}
+                      className={`min-w-0 break-words p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                        angle === item.deg
+                          ? 'border-indigo-600 bg-indigo-50/60 text-indigo-950 ring-1 ring-indigo-600'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                      }`}
+                    >
+                      <div className="text-xs font-semibold flex items-center gap-1.5">
+                        <RotateCw className="w-3.5 h-3.5 text-indigo-600" />
+                        {item.label}
+                      </div>
+                      <div className="text-[10px] text-slate-400 mt-0.5">{item.desc}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Scope Selection */}
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-slate-700">{t('rotateControls.scope')}</label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {[
+                    { id: 'all' as RotationScope, label: t('rotateControls.all') },
+                    { id: 'odd' as RotationScope, label: t('rotateControls.odd') },
+                    { id: 'even' as RotationScope, label: t('rotateControls.even') },
+                    { id: 'custom' as RotationScope, label: t('rotateControls.custom') },
+                  ].map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setScope(item.id)}
+                      className={`p-2 rounded-lg border text-center transition cursor-pointer text-xs ${
+                        scope === item.id
+                          ? 'border-indigo-600 bg-indigo-50/60 text-indigo-950 font-semibold ring-1 ring-indigo-600'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Custom Range Input (shown when scope === 'custom') */}
+              {scope === 'custom' && (
+                <div className="space-y-1.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <label className="block text-xs font-semibold text-slate-700" htmlFor="RotatePdf-211">
+                    {t('rotateControls.range')}
+                  </label>
+                  <input id="RotatePdf-211"
+                    type="text"
+                    value={rangeInput}
+                    onChange={(e) => setRangeInput(e.target.value)}
+                    placeholder={t('rotateControls.placeholder', { count: pageCount })}
+                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500 bg-white"
+                  />
+                  <p className="text-[11px] text-slate-500">
+                    {t('rotateControls.rangeHint', { count: pageCount })}
+                  </p>
+                </div>
+              )}
+            </div>
+          </MakerSection>
+        </>}
+        panel={(
+          <MediaPanel title="Your result">
+            {/* Error Message */}
+            {errorMessage && (
+              <div className="p-3 bg-red-50 text-red-700 rounded-lg text-xs flex items-center space-x-2">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{t(`rotateControls.${errorMessage}`)}</span>
+              </div>
+            )}
+
+
+
+            {/* Action Buttons */}
+            <div className="pt-2 flex flex-col gap-3">
+              {(!downloadUrl || isOutOfSync) && (
+                <button
+                  onClick={handleRotate}
+                  disabled={status === 'processing'}
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500 disabled:shadow-none bg-orange-700 hover:bg-orange-800 text-white"
+                >
+                  {status === 'processing' ? (
+                    <Sparkles className="w-4 h-4 animate-spin" />
+                  ) : isOutOfSync ? (
+                    <RefreshCw className="w-4 h-4" />
+                  ) : (
+                    <RotateCw className="w-4 h-4" />
+                  )}
+                  <span>
+                    {status === 'processing'
+                      ? t('rotateControls.rotating')
+                      : isOutOfSync
+                      ? t('rotateControls.rerotate')
+                      : t('rotateControls.rotate')}
+                  </span>
+                </button>
+              )}
+              {downloadUrl && <SaveResult href={downloadUrl} name={downloadName || 'rotated_document.pdf'} label="Your rotated PDF is ready" saveLabel="Save PDF" outdated={isOutOfSync} />}
+              {downloadUrl && !isOutOfSync && <StartOverButton onClick={handleReset}>Rotate another PDF</StartOverButton>}
+
+            </div>
+          </MediaPanel>
+        )}
+      />
+    </>
+  );
+
   return (
     <div className="min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6 space-y-4">
       {passwordDialog}
@@ -125,125 +257,6 @@ export const RotatePdf: React.FC = () => {
         <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs leading-relaxed text-rose-800">{t(`rotateControls.${errorMessage}`)}</p>
       )}
 
-      {file && (
-        <div className="space-y-5">
-          {/* File Card */}
-          <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-
-          {/* Rotation Angle Selection */}
-          <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">{t('rotateControls.angle')}</label>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              {[
-                { deg: 90 as RotationAngle, label: t('rotateControls.clockwise'), desc: t('rotateControls.right') },
-                { deg: 180 as RotationAngle, label: t('rotateControls.flip'), desc: t('rotateControls.upsideDown') },
-                { deg: 270 as RotationAngle, label: t('rotateControls.counterclockwise'), desc: t('rotateControls.left') },
-              ].map((item) => (
-                <button
-                  key={item.deg}
-                  type="button"
-                  onClick={() => setAngle(item.deg)}
-                  className={`min-w-0 break-words p-2.5 rounded-xl border text-left transition cursor-pointer ${
-                    angle === item.deg
-                      ? 'border-indigo-600 bg-indigo-50/60 text-indigo-950 ring-1 ring-indigo-600'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
-                  }`}
-                >
-                  <div className="text-xs font-semibold flex items-center gap-1.5">
-                    <RotateCw className="w-3.5 h-3.5 text-indigo-600" />
-                    {item.label}
-                  </div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">{item.desc}</div>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Scope Selection */}
-          <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">{t('rotateControls.scope')}</label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {[
-                { id: 'all' as RotationScope, label: t('rotateControls.all') },
-                { id: 'odd' as RotationScope, label: t('rotateControls.odd') },
-                { id: 'even' as RotationScope, label: t('rotateControls.even') },
-                { id: 'custom' as RotationScope, label: t('rotateControls.custom') },
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setScope(item.id)}
-                  className={`p-2 rounded-lg border text-center transition cursor-pointer text-xs ${
-                    scope === item.id
-                      ? 'border-indigo-600 bg-indigo-50/60 text-indigo-950 font-semibold ring-1 ring-indigo-600'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Custom Range Input (shown when scope === 'custom') */}
-          {scope === 'custom' && (
-            <div className="space-y-1.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <label className="block text-xs font-semibold text-slate-700" htmlFor="RotatePdf-211">
-                {t('rotateControls.range')}
-              </label>
-              <input id="RotatePdf-211"
-                type="text"
-                value={rangeInput}
-                onChange={(e) => setRangeInput(e.target.value)}
-                placeholder={t('rotateControls.placeholder', { count: pageCount })}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500 bg-white"
-              />
-              <p className="text-[11px] text-slate-500">
-                {t('rotateControls.rangeHint', { count: pageCount })}
-              </p>
-            </div>
-          )}
-
-          {/* Error Message */}
-          {errorMessage && (
-            <div className="p-3 bg-red-50 text-red-700 rounded-lg text-xs flex items-center space-x-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{t(`rotateControls.${errorMessage}`)}</span>
-            </div>
-          )}
-
-
-
-          {/* Action Buttons */}
-          {downloadUrl && <SaveResult href={downloadUrl} name={downloadName || 'rotated_document.pdf'} label="Your rotated PDF is ready" saveLabel="Save PDF" outdated={isOutOfSync} />}
-          <div className="pt-2 flex flex-col gap-3">
-            {(!downloadUrl || isOutOfSync) && (
-              <button
-                onClick={handleRotate}
-                disabled={status === 'processing'}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500 disabled:shadow-none bg-orange-700 hover:bg-orange-800 text-white"
-              >
-                {status === 'processing' ? (
-                  <Sparkles className="w-4 h-4 animate-spin" />
-                ) : isOutOfSync ? (
-                  <RefreshCw className="w-4 h-4" />
-                ) : (
-                  <RotateCw className="w-4 h-4" />
-                )}
-                <span>
-                  {status === 'processing'
-                    ? t('rotateControls.rotating')
-                    : isOutOfSync
-                    ? t('rotateControls.rerotate')
-                    : t('rotateControls.rotate')}
-                </span>
-              </button>
-            )}
-            {downloadUrl && !isOutOfSync && <StartOverButton onClick={handleReset}>Rotate another PDF</StartOverButton>}
-
-          </div>
-        </div>
-      )}
     </div>
   );
 };

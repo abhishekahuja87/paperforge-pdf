@@ -7,6 +7,8 @@ import { Loader2, CheckCircle2 } from 'lucide-react';
 import { unlockPdf } from '../../lib/pdf/unlock';
 import { SaveResult, StartOverButton } from '../common/SaveResult';
 import { UploadNote } from '../common/UploadNote';
+import { MakerSection } from '../common/MakerSection';
+import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const UnlockPdf: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -74,45 +76,83 @@ export const UnlockPdf: React.FC = () => {
     }
   };
 
-  return (
-    <div className="mx-auto min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
-
-      {/* Upload Drop Zone matching MergePdf identically */}
-      {!file ? (
-        <FileDropZone
-          accept=".pdf,application/pdf"
-          showSample={false}
-          onFiles={(files) => { void handleFileChange(files[0]); }}
-        />
-      ) : (
-        <div className="space-y-4">
-          {/* Selected File Card */}
-          <PdfFileBar name={file.name} size={file.size} pages={pageTotal} onChange={resetState} />
-
-          {/* Password Input Field */}
-          {!isUnlocked && (
-            <div className="space-y-1.5 pt-2">
-              <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider px-1" htmlFor="UnlockPdf-107">
-                Document Password
-              </label>
-              <input id="UnlockPdf-107"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password to unlock..."
-                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
-            </div>
-          )}
-
-          {/* Success Banner */}
+  if (file) return (
+    <MediaLayout narrow
+      options={<>
+        <PdfFileBar name={file.name} size={file.size} pages={pageTotal} onChange={resetState} />
+        <MakerSection step={1} title="Password" openAlways>
+          <div className="space-y-4">
+            {!isUnlocked && (
+              <div className="space-y-1.5 pt-2">
+                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider px-1" htmlFor="UnlockPdf-107">
+                  Document Password
+                </label>
+                <input id="UnlockPdf-107"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter password to unlock..."
+                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+            )}
+            {file && <div className="mt-4"><UploadNote tone="warning">The unlocked copy is rebuilt from page images, so its text can no longer be selected or searched and links and form fields are lost.</UploadNote></div>}
+          </div>
+        </MakerSection>
+      </>}
+      panel={(
+        <MediaPanel title="Your result">
           {isUnlocked && (
             <div className="p-3.5 bg-emerald-50 border border-emerald-100 rounded-xl flex items-center space-x-2 text-emerald-800 text-sm">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
               <span>Password removed successfully! You can now download the unlocked document.</span>
             </div>
           )}
-        </div>
+          {error && (
+            <div className="mt-4 p-3 text-sm text-red-600 bg-red-50 rounded-lg border border-red-100">
+              {error}
+            </div>
+          )}
+          <div className="flex flex-col gap-3 items-stretch">
+            {!downloadUrl ? (
+              <button
+                type="button"
+                onClick={handleUnlock}
+                disabled={isProcessing}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-orange-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500 disabled:shadow-none"
+              >
+                {isProcessing ? (
+                  <>
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <span>Unlocking...</span>
+                  </>
+                ) : (
+                  <span>Unlock PDF</span>
+                )}
+              </button>
+            ) : (
+              <SaveResult href={downloadUrl} name={downloadName || generatePdfFilename(file.name, 'unlocked')} label="Your unlocked PDF is ready" saveLabel="Save PDF" />
+            )}
+
+            {downloadUrl && (
+              <StartOverButton onClick={resetState}>Unlock another PDF</StartOverButton>
+            )}
+          </div>
+        </MediaPanel>
+      )}
+    />
+  );
+
+  return (
+    <div className="mx-auto min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
+
+      {/* Upload Drop Zone matching MergePdf identically */}
+      {!file && (
+        <FileDropZone
+          accept=".pdf,application/pdf"
+          showSample={false}
+          onFiles={(files) => { void handleFileChange(files[0]); }}
+        />
       )}
 
       {/* Error Message */}
@@ -122,36 +162,6 @@ export const UnlockPdf: React.FC = () => {
         </div>
       )}
 
-      {file && <div className="mt-4"><UploadNote tone="warning">The unlocked copy is rebuilt from page images, so its text can no longer be selected or searched and links and form fields are lost.</UploadNote></div>}
-
-      {/* Action Buttons */}
-      {file && (
-        <div className="mt-8 flex flex-col gap-3 items-stretch">
-          {!downloadUrl ? (
-            <button
-              type="button"
-              onClick={handleUnlock}
-              disabled={isProcessing}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-orange-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500 disabled:shadow-none"
-            >
-              {isProcessing ? (
-                <>
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                  <span>Unlocking...</span>
-                </>
-              ) : (
-                <span>Unlock PDF</span>
-              )}
-            </button>
-          ) : (
-            <SaveResult href={downloadUrl} name={downloadName || generatePdfFilename(file.name, 'unlocked')} label="Your unlocked PDF is ready" saveLabel="Save PDF" />
-          )}
-
-          {downloadUrl && (
-            <StartOverButton onClick={resetState}>Unlock another PDF</StartOverButton>
-          )}
-        </div>
-      )}
     </div>
   );
 };

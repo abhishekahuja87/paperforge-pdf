@@ -10,6 +10,8 @@ export const InspectPage: React.FC = () => {
 
   return (
     <ToolLayout
+      wide
+      wideGuide
       title={guide.title}
       subtitle={guide.subtitle}
       contentLanguage={guide.language}

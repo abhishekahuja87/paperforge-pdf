@@ -18,6 +18,8 @@ export const SplitPage: React.FC = () => {
 
   return (
     <ToolLayout
+      wide
+      wideGuide
       title={t('splitGuide.title')}
       subtitle={t('splitGuide.subtitle')}
       contentLanguage={i18n.language}

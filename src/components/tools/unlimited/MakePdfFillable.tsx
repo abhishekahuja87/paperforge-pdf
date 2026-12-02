@@ -11,11 +11,13 @@ import * as pdfjsLib from 'pdfjs-dist';
 import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { displayRectToPage, displaySize, normRotation } from '../../../lib/unlimited/geometry';
 import { PDFJS_ASSETS } from '../../../lib/pdf/pdfjsAssets';
 import { detectFields } from '../../../lib/unlimited/detectFields';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -185,70 +187,81 @@ export const MakePdfFillable: React.FC = () => {
   const settingsKey = JSON.stringify(fields);
   const outdated = saved.isOutdated(settingsKey);
 
-  return (
-    <section className="mx-auto min-w-0 space-y-4">
+  if (bytes) return (
+    <>
       {passwordDialog}
-      {!bytes ? (
-        <FileDropZone accept=".pdf,application/pdf" readingPdf={reading} disabled={reading} onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void openFile(prepared); }); }} />
-      ) : (
-        <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
-      )}
+      <MediaLayout narrow
+        options={<>
+          <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
+          <MakerSection step={1} title="Draw the fields" openAlways fullScreen>
+            <div className="space-y-3">
+            <button type="button" onClick={() => void findFields()} disabled={finding} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-orange-300 bg-orange-50 px-4 text-sm font-bold text-orange-900 transition hover:bg-orange-100 disabled:opacity-60">
+              <Wand2 className="h-4 w-4" aria-hidden="true" />{finding ? 'Looking at every page...' : 'Find fields automatically'}
+            </button>
+            <p className="text-[11px] text-slate-500">Finds blank lines such as Name: ______, dotted lines, empty boxes and small squares for ticks, and names each field from the label beside it. You can then remove, rename or add fields.</p>
+            <ChoiceButtons label="Add a" value={kind} onChange={(value) => setKind(value as Kind)} options={(['text', 'check', 'choice'] as Kind[]).map((value) => ({ value, label: KIND_LABEL[value] }))} />
+            <p className="text-xs text-slate-600">{kind === 'check' ? 'Tap the page where the tick box should go.' : 'Drag across the page to draw the box.'}</p>
+            <label className="text-xs font-semibold text-slate-700">Page
+              <select value={page} onChange={(event) => setPage(Number(event.target.value))} className="ml-2 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs">
+                {Array.from({ length: pages }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
+              </select>
+            </label>
+            <div className="relative mx-auto w-full max-w-xl cursor-crosshair touch-none select-none overflow-hidden rounded-lg border border-slate-300 bg-white" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDraft(null)}>
+              <canvas ref={canvas} className="block h-auto w-full" />
+              {here.map((field) => <div key={field.id} className="absolute border border-sky-700 bg-sky-100/60" style={{ left: `${field.x * 100}%`, top: `${field.y * 100}%`, width: `${field.w * 100}%`, height: `${field.h * 100}%` }} />)}
+              {shown && <div className="absolute border-2 border-orange-600 bg-orange-200/40" style={{ left: `${shown.x * 100}%`, top: `${shown.y * 100}%`, width: `${shown.w * 100}%`, height: `${shown.h * 100}%` }} />}
+            </div>
+            </div>
+          </MakerSection>
+          {fields.length > 0 && (
+            <MakerSection step={2} title="Name the fields" openAlways>
+              <div className="space-y-3">
+              <ul className="space-y-2">
+                {fields.map((field) => (
+                  <li key={field.id} className="space-y-2 rounded-lg border border-slate-200 p-3">
+                    <div className="flex items-end gap-2">
+                      <label className="min-w-0 flex-1 text-xs font-semibold text-slate-700">{KIND_LABEL[field.kind]} on page {field.page}
+                        <input value={field.name} maxLength={60} onChange={(event) => patch(field.id, { name: event.target.value })} className={fieldClass} />
+                      </label>
+                      <button type="button" onClick={() => setFields((list) => list.filter((item) => item.id !== field.id))} aria-label={`Remove ${field.name}`} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+                    </div>
+                    {field.kind === 'text' && <Toggle label="Allow several lines" checked={field.multiline} onChange={(multiline) => patch(field.id, { multiline })} />}
+                    {field.kind === 'choice' && (
+                      <label className="block text-xs font-semibold text-slate-700">Choices, separated by commas
+                        <input value={field.options} onChange={(event) => patch(field.id, { options: event.target.value })} className={fieldClass} />
+                      </label>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-[11px] text-slate-500">Then fill it in with <Link to="/fill-pdf" className="font-semibold text-orange-800 underline">Fill PDF</Link>, or send it to someone to fill in.</p>
+              </div>
+            </MakerSection>
+          )}
+        </>}
+        panel={(
+          <MediaPanel title="Your result">
+            {bytes && (fields.length > 0) && (!saved.result || outdated) && (
+              <MainActionButton onClick={() => void save()} busy={busy} busyLabel="Creating...">Create fillable PDF</MainActionButton>
+            )}
+            {saved.result && (
+              <div className="space-y-3">
+                <SaveResult href={saved.result.url} name={saved.result.name} label="Your fillable PDF is ready" saveLabel="Save PDF" outdated={outdated} />
+                {!outdated && <StartOverButton onClick={startOver}>Make another fillable PDF</StartOverButton>}
+              </div>
+            )}
+            {message && <Note>{message}</Note>}
+          </MediaPanel>
+        )}
+      />
+    </>
+  );
 
-      {bytes && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>Draw the fields</h2>
-          <button type="button" onClick={() => void findFields()} disabled={finding} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-orange-300 bg-orange-50 px-4 text-sm font-bold text-orange-900 transition hover:bg-orange-100 disabled:opacity-60">
-            <Wand2 className="h-4 w-4" aria-hidden="true" />{finding ? 'Looking at every page...' : 'Find fields automatically'}
-          </button>
-          <p className="text-[11px] text-slate-500">Finds blank lines such as Name: ______, dotted lines, empty boxes and small squares for ticks, and names each field from the label beside it. You can then remove, rename or add fields.</p>
-          <ChoiceButtons label="Add a" value={kind} onChange={(value) => setKind(value as Kind)} options={(['text', 'check', 'choice'] as Kind[]).map((value) => ({ value, label: KIND_LABEL[value] }))} />
-          <p className="text-xs text-slate-600">{kind === 'check' ? 'Tap the page where the tick box should go.' : 'Drag across the page to draw the box.'}</p>
-          <label className="text-xs font-semibold text-slate-700">Page
-            <select value={page} onChange={(event) => setPage(Number(event.target.value))} className="ml-2 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs">
-              {Array.from({ length: pages }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
-            </select>
-          </label>
-          <div className="relative mx-auto w-full max-w-xl cursor-crosshair touch-none select-none overflow-hidden rounded-lg border border-slate-300 bg-white" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDraft(null)}>
-            <canvas ref={canvas} className="block h-auto w-full" />
-            {here.map((field) => <div key={field.id} className="absolute border border-sky-700 bg-sky-100/60" style={{ left: `${field.x * 100}%`, top: `${field.y * 100}%`, width: `${field.w * 100}%`, height: `${field.h * 100}%` }} />)}
-            {shown && <div className="absolute border-2 border-orange-600 bg-orange-200/40" style={{ left: `${shown.x * 100}%`, top: `${shown.y * 100}%`, width: `${shown.w * 100}%`, height: `${shown.h * 100}%` }} />}
-          </div>
-        </div>
-      )}
+  return (
+    <section className="mx-auto min-w-0 space-y-4 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
+      {passwordDialog}
+      <FileDropZone accept=".pdf,application/pdf" readingPdf={reading} disabled={reading} onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void openFile(prepared); }); }} />
 
-      {fields.length > 0 && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>Name the fields</h2>
-          <ul className="space-y-2">
-            {fields.map((field) => (
-              <li key={field.id} className="space-y-2 rounded-lg border border-slate-200 p-3">
-                <div className="flex items-end gap-2">
-                  <label className="min-w-0 flex-1 text-xs font-semibold text-slate-700">{KIND_LABEL[field.kind]} on page {field.page}
-                    <input value={field.name} maxLength={60} onChange={(event) => patch(field.id, { name: event.target.value })} className={fieldClass} />
-                  </label>
-                  <button type="button" onClick={() => setFields((list) => list.filter((item) => item.id !== field.id))} aria-label={`Remove ${field.name}`} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
-                </div>
-                {field.kind === 'text' && <Toggle label="Allow several lines" checked={field.multiline} onChange={(multiline) => patch(field.id, { multiline })} />}
-                {field.kind === 'choice' && (
-                  <label className="block text-xs font-semibold text-slate-700">Choices, separated by commas
-                    <input value={field.options} onChange={(event) => patch(field.id, { options: event.target.value })} className={fieldClass} />
-                  </label>
-                )}
-              </li>
-            ))}
-          </ul>
-          <p className="text-[11px] text-slate-500">Then fill it in with <Link to="/fill-pdf" className="font-semibold text-orange-800 underline">Fill PDF</Link>, or send it to someone to fill in.</p>
-        </div>
-      )}
-      {bytes && (fields.length > 0) && (!saved.result || outdated) && (
-        <MainActionButton onClick={() => void save()} busy={busy} busyLabel="Creating...">Create fillable PDF</MainActionButton>
-      )}
-      {saved.result && (
-        <div className="space-y-3">
-          <SaveResult href={saved.result.url} name={saved.result.name} label="Your fillable PDF is ready" saveLabel="Save PDF" outdated={outdated} />
-          {!outdated && <StartOverButton onClick={startOver}>Make another fillable PDF</StartOverButton>}
-        </div>
-      )}
       {message && <Note>{message}</Note>}
     </section>
   );

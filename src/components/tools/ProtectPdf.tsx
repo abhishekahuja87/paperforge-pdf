@@ -14,6 +14,8 @@ import {
 import { protectPdf } from '../../lib/pdf/protect';
 import { SaveResult, StartOverButton } from '../common/SaveResult';
 import { UploadNote } from '../common/UploadNote';
+import { MakerSection } from '../common/MakerSection';
+import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const ProtectPdf: React.FC = () => {
   const { prepare, dialog: passwordDialog } = useProtectedPdf();
@@ -106,96 +108,88 @@ export const ProtectPdf: React.FC = () => {
     }
   };
 
-  return (
-    <div className="mx-auto w-full space-y-4">
+  if (file) return (
+    <>
       {passwordDialog}
-      <div className="min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
-        {!file && error && <p role="alert" className="mb-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs text-rose-800">{error}</p>}
+      <MediaLayout narrow
+        options={<>
+        <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={resetState} />
+          <MakerSection step={1} title="Password and permissions" openAlways>
+            <div className="space-y-5">
+              <UploadNote tone="warning">To add the password, each page is turned into an image. The protected file looks the same, but its text cannot be selected or searched and links and form fields are lost. Keep your original.</UploadNote>
 
-        {/* Upload Drop Zone matching MergePdf identically */}
-        {!file ? (
-          <FileDropZone
-          accept=".pdf,application/pdf"
-          onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void handleFileSelect(prepared); }); }}
-        />
-        ) : (
-          <div className="space-y-5">
-            {/* File Info Card */}
-            <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={resetState} />
-
-            <UploadNote tone="warning">To add the password, each page is turned into an image. The protected file looks the same, but its text cannot be selected or searched and links and form fields are lost. Keep your original.</UploadNote>
-
-            {/* Security Options */}
-            <div className="space-y-4 pt-2">
-              <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5 px-1" htmlFor="ProtectPdf-148">
-                  Document Open Password (User Password)
-                </label>
-                <input id="ProtectPdf-148"
-                  type="password"
-                  value={userPassword}
-                  onChange={(e) => setUserPassword(e.target.value)}
-                  placeholder="Password required to view the PDF..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5 px-1" htmlFor="ProtectPdf-161">
-                  Owner Password (Optional)
-                </label>
-                <input id="ProtectPdf-161"
-                  type="password"
-                  value={ownerPassword}
-                  onChange={(e) => setOwnerPassword(e.target.value)}
-                  placeholder="Password required to edit permissions..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-
-              <div className="pt-2 border-t border-slate-100">
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2.5 px-1">
-                  Allowed Permissions
-                </p>
-                <div className="grid grid-cols-2 gap-3">
-                  <label className="flex items-center space-x-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
-                    <input
-                      type="checkbox"
-                      checked={allowPrinting}
-                      onChange={(e) => setAllowPrinting(e.target.checked)}
-                      className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
-                    />
-                    <div className="flex items-center space-x-2 text-sm text-slate-700">
-                      <Printer className="w-4 h-4 text-slate-500" />
-                      <span>Allow Printing</span>
-                    </div>
+              {/* Security Options */}
+              <div className="space-y-4 pt-2">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5 px-1" htmlFor="ProtectPdf-148">
+                    Document Open Password (User Password)
                   </label>
+                  <input id="ProtectPdf-148"
+                    type="password"
+                    value={userPassword}
+                    onChange={(e) => setUserPassword(e.target.value)}
+                    placeholder="Password required to view the PDF..."
+                    className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
 
-                  <label className="flex items-center space-x-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
-                    <input
-                      type="checkbox"
-                      checked={allowCopying}
-                      onChange={(e) => setAllowCopying(e.target.checked)}
-                      className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
-                    />
-                    <div className="flex items-center space-x-2 text-sm text-slate-700">
-                      <Copy className="w-4 h-4 text-slate-500" />
-                      <span>Allow Copying</span>
-                    </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5 px-1" htmlFor="ProtectPdf-161">
+                    Owner Password (Optional)
                   </label>
+                  <input id="ProtectPdf-161"
+                    type="password"
+                    value={ownerPassword}
+                    onChange={(e) => setOwnerPassword(e.target.value)}
+                    placeholder="Password required to edit permissions..."
+                    className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+
+                <div className="pt-2 border-t border-slate-100">
+                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2.5 px-1">
+                    Allowed Permissions
+                  </p>
+                  <div className="grid grid-cols-2 gap-3">
+                    <label className="flex items-center space-x-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+                      <input
+                        type="checkbox"
+                        checked={allowPrinting}
+                        onChange={(e) => setAllowPrinting(e.target.checked)}
+                        className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
+                      />
+                      <div className="flex items-center space-x-2 text-sm text-slate-700">
+                        <Printer className="w-4 h-4 text-slate-500" />
+                        <span>Allow Printing</span>
+                      </div>
+                    </label>
+
+                    <label className="flex items-center space-x-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+                      <input
+                        type="checkbox"
+                        checked={allowCopying}
+                        onChange={(e) => setAllowCopying(e.target.checked)}
+                        className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
+                      />
+                      <div className="flex items-center space-x-2 text-sm text-slate-700">
+                        <Copy className="w-4 h-4 text-slate-500" />
+                        <span>Allow Copying</span>
+                      </div>
+                    </label>
+                  </div>
                 </div>
               </div>
             </div>
-
-            {/* Error Message */}
+          </MakerSection>
+        </>}
+        panel={(
+          <MediaPanel title="Your result">
             {error && (
               <div className="p-3 text-sm text-red-600 bg-red-50 rounded-lg border border-red-100 flex items-center space-x-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
-
-            {/* Action Buttons */}
             <div className="pt-2 flex flex-col gap-3 items-stretch">
               {!downloadUrl ? (
                 <button
@@ -224,7 +218,24 @@ export const ProtectPdf: React.FC = () => {
                 <StartOverButton onClick={resetState}>Protect another PDF</StartOverButton>
               )}
             </div>
-          </div>
+          </MediaPanel>
+        )}
+      />
+    </>
+  );
+
+  return (
+    <div className="mx-auto w-full space-y-4">
+      {passwordDialog}
+      <div className="min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
+        {!file && error && <p role="alert" className="mb-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs text-rose-800">{error}</p>}
+
+        {/* Upload Drop Zone matching MergePdf identically */}
+        {!file && (
+          <FileDropZone
+          accept=".pdf,application/pdf"
+          onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void handleFileSelect(prepared); }); }}
+        />
         )}
       </div>
     </div>
