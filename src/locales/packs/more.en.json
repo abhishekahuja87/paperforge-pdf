@@ -75,7 +75,7 @@
     "audio-cutter-and-joiner": [
       [
         "Add your audio",
-        "Choose one or more files: MP3, M4A, WAV, OGG or a voice note. Put them in the order you want."
+        "Choose one or more files: MP3, M4A, WAV, OGG or a voice note, or tap Try a sample tune. Put them in the order you want."
       ],
       [
         "Choose the part",
@@ -83,7 +83,7 @@
       ],
       [
         "Listen",
-        "Use Play everything, Play selection or Play my parts. The line on the wave moves and a bar tells you what is playing, such as part 2 of 3 in file 2."
+        "Use Play everything, Play selection or Play my parts. The line on the wave moves and a bar tells you what is playing, such as part 2 of 3 in file 2. Play the result in the panel on the right plays what will be saved."
       ],
       [
         "Save",

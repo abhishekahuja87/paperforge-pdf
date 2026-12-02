@@ -21,7 +21,7 @@ const SIZES = ['1', '2', '5', '10', '16', '25'];
 const fitKbps = (mb: number, seconds: number): number => Math.floor((mb * 1024 * 1024 * 8 * 0.97 - 16000) / Math.max(1, seconds) / 1000);
 export const CompressAudio = tool({
   noSample: true,
-  fileBase: 'smaller', intro: 'Choose a recording and say how big the file may be. The quality is worked out for you.',
+  fileBase: 'smaller', controlsTitle: 'Size limit', intro: 'Choose a recording and say how big the file may be. The quality is worked out for you.',
   initial: { target: '5' }, formats: ['mp3', 'm4a', 'opus'], defaultFormat: 'mp3', run: (sound) => sound, actionLabel: 'Make it smaller',
   controls: (s, set) => (
     <>
@@ -29,6 +29,7 @@ export const CompressAudio = tool({
       <p className="text-xs text-slate-600">16 MB is the WhatsApp limit for a shared file. 25 MB is what most email accounts allow.</p>
     </>
   ),
+  summary: (s) => `under ${s.target} MB`,
   kbps: (s, seconds, source) => Math.max(8, Math.min(320, fitKbps(num(s.target), seconds), source > 0 ? Math.max(24, source) : 320)),
   sizeNote: (s, seconds, source) => {
     const wanted = fitKbps(num(s.target), seconds);
@@ -53,7 +54,7 @@ export const VideoToMp3 = tool({
 
 const SPEEDS = ['0.5', '0.75', '1', '1.25', '1.5', '1.75', '2'];
 export const SpeedChanger = tool({
-  fileBase: 'speed', intro: 'Choose a recording, then play it faster or slower. People can keep their normal voice, or the pitch can move with the speed.', maxMinutes: 12,
+  fileBase: 'speed', controlsTitle: 'Speed', intro: 'Choose a recording, then play it faster or slower. People can keep their normal voice, or the pitch can move with the speed.', maxMinutes: 12,
   initial: { speed: 1.25, keepPitch: true }, formats: ALL, defaultFormat: 'mp3', actionLabel: 'Change the speed',
   run: (sound, rate, s) => changeSpeed(sound, rate, num(s.speed), Boolean(s.keepPitch)),
   controls: (s, set) => (
@@ -64,12 +65,12 @@ export const SpeedChanger = tool({
       <p className="text-xs text-slate-600">1.25x to 1.5x is comfortable for lectures and podcasts. Going below 0.5x or above 2x with the pitch kept can sound watery.</p>
     </>
   ),
-  summary: (s) => `${s.speed}x speed`,
+  summary: (s) => `${s.speed}x speed${s.keepPitch ? ', same pitch' : ''}`,
 });
 
 const STEPS = [['-12', 'Octave down'], ['-5', '5 down'], ['-2', '2 down'], ['2', '2 up'], ['5', '5 up'], ['12', 'Octave up']];
 export const PitchChanger = tool({
-  fileBase: 'pitch', intro: 'Choose a song or recording and make it higher or lower, in steps of one note, to match your voice or a different key.', maxMinutes: 12,
+  fileBase: 'pitch', controlsTitle: 'Pitch', intro: 'Choose a song or recording and make it higher or lower, in steps of one note, to match your voice or a different key.', maxMinutes: 12,
   initial: { semitones: 2, keepLength: true }, formats: ALL, defaultFormat: 'mp3', actionLabel: 'Change the pitch',
   run: (sound, rate, s) => (num(s.semitones) === 0 ? sound : shiftPitch(sound, rate, num(s.semitones), Boolean(s.keepLength))),
   controls: (s, set) => (
@@ -89,7 +90,7 @@ export const ReverseAudio = tool({
 });
 
 export const AudioLooper = tool({
-  fileBase: 'looped', intro: 'Choose a short sound or beat and repeat it as many times as you like, with a soft join so there is no click.', maxMinutes: 10,
+  fileBase: 'looped', controlsTitle: 'Repeats', previewSettings: (s, pieceSeconds) => ({ ...s, times: Math.min(Number(s.times), Math.ceil(20 / Math.max(0.5, pieceSeconds)) + 1) }), intro: 'Choose a short sound or beat and repeat it as many times as you like, with a soft join so there is no click.', maxMinutes: 10,
   initial: { times: 4, fade: '0.05' }, formats: ALL, defaultFormat: 'mp3', actionLabel: 'Make the loop',
   run: (sound, rate, s) => loop(sound, rate, num(s.times), num(s.fade)),
   controls: (s, set, info) => (
@@ -103,7 +104,7 @@ export const AudioLooper = tool({
 });
 
 export const VolumeBooster = tool({
-  fileBase: 'louder', intro: 'Choose a quiet recording, such as a lecture, a call or a voice note, and make it louder without harsh crackling.',
+  fileBase: 'louder', controlsTitle: 'Loudness', intro: 'Choose a quiet recording, such as a lecture, a call or a voice note, and make it louder without harsh crackling.',
   initial: { db: 9, limit: true, even: false }, formats: ALL, defaultFormat: 'mp3', actionLabel: 'Make it louder',
   run: (sound, _rate, s) => {
     const base = s.even ? matchLoudness(sound) : sound;
@@ -121,7 +122,7 @@ export const VolumeBooster = tool({
 });
 
 export const BassBooster = tool({
-  fileBase: 'bass', intro: 'Choose a song or recording and add more bass, or take it away, and hear the difference before you save.',
+  fileBase: 'bass', controlsTitle: 'Bass', intro: 'Choose a song or recording and add more bass, or take it away, and hear the difference before you save.',
   initial: { amount: 50, frequency: '120' }, formats: ALL, defaultFormat: 'mp3', actionLabel: 'Boost the bass',
   run: (sound, rate, s) => boostBass(sound, rate, num(s.amount), num(s.frequency)),
   controls: (s, set) => (
@@ -136,7 +137,7 @@ export const BassBooster = tool({
 
 const EQ_PRESETS: Record<string, number[]> = { flat: [0, 0, 0, 0, 0], bass: [8, 3, 0, 0, 0], treble: [0, 0, 0, 4, 8], voice: [-6, 0, 4, 5, 0], warm: [4, 3, 0, -2, -4], bright: [-2, 0, 2, 4, 6] };
 export const Equalizer = tool({
-  fileBase: 'equalized', intro: 'Choose a recording, then raise or lower the low, middle and high sounds with five sliders, or start from a preset.',
+  fileBase: 'equalized', controlsTitle: 'Equalizer', intro: 'Choose a recording, then raise or lower the low, middle and high sounds with five sliders, or start from a preset.',
   initial: { b0: 0, b1: 0, b2: 0, b3: 0, b4: 0, preset: 'flat' }, formats: ALL, defaultFormat: 'mp3', actionLabel: 'Apply the equalizer',
   run: (sound, rate, s) => equalize(sound, rate, [0, 1, 2, 3, 4].map((index) => num(s[`b${index}`]))),
   controls: (s, set) => (
@@ -155,7 +156,7 @@ export const Equalizer = tool({
 });
 
 export const EchoEffect = tool({
-  fileBase: 'echo', intro: 'Choose a voice or a sound and add an echo that repeats and fades, from a small slap to a canyon.', maxMinutes: 15,
+  fileBase: 'echo', controlsTitle: 'Echo', intro: 'Choose a voice or a sound and add an echo that repeats and fades, from a small slap to a canyon.', maxMinutes: 15,
   initial: { delay: '0.35', feedback: 0.45, mix: 0.6 }, formats: ALL, defaultFormat: 'mp3', actionLabel: 'Add the echo',
   run: (sound, rate, s) => echo(sound, rate, num(s.delay), num(s.feedback), num(s.mix)),
   controls: (s, set) => (
@@ -171,7 +172,7 @@ export const EchoEffect = tool({
 
 const ROOMS: Record<string, [number, number, number]> = { small: [0.25, 0.5, 0.3], hall: [0.6, 0.4, 0.4], church: [0.9, 0.3, 0.5] };
 export const ReverbEffect = tool({
-  fileBase: 'reverb', intro: 'Choose a voice or an instrument and place it in a room, a hall or a church. Hear it before you save.', maxMinutes: 12,
+  fileBase: 'reverb', controlsTitle: 'Room', intro: 'Choose a voice or an instrument and place it in a room, a hall or a church. Hear it before you save.', maxMinutes: 12,
   initial: { room: 'hall', size: 0.6, damping: 0.4, mix: 0.4 }, formats: ALL, defaultFormat: 'mp3', actionLabel: 'Add the room sound',
   run: (sound, rate, s) => reverb(sound, rate, num(s.size), num(s.damping), num(s.mix)),
   controls: (s, set) => (
@@ -182,12 +183,12 @@ export const ReverbEffect = tool({
       <Slider label="Amount of room" value={num(s.mix)} min={0.05} max={1} step={0.05} unit="" onChange={(mix) => set({ mix, room: '' })} />
     </>
   ),
-  summary: (s) => `room size ${s.size}`,
+  summary: (s) => ({ small: 'small room', hall: 'hall', church: 'church' } as Record<string, string>)[String(s.room)] ?? `room size ${s.size}`,
 });
 
 export const Mp3BitrateChanger = tool({
   noSample: true,
-  fileBase: 'bitrate', intro: 'Choose an MP3 or any audio file and save it again as an MP3 at the bitrate you want, smaller for sharing or better for listening.',
+  fileBase: 'bitrate', controlsTitle: 'About bitrate', intro: 'Choose an MP3 or any audio file and save it again as an MP3 at the bitrate you want, smaller for sharing or better for listening.',
   initial: {}, formats: ['mp3'], defaultFormat: 'mp3', lockFormat: true, run: (sound) => sound, actionLabel: 'Save as MP3',
   controls: () => (
     <p className="text-xs text-slate-600">Bitrate is how many kilobits of sound are kept each second. 64 is for speech, 128 is the normal size of music, 192 and above is for careful listening, and 320 is the best an MP3 can be. Pick it under File type and size.</p>

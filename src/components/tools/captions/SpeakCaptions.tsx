@@ -1,9 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Mic, Square } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { card, heading } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import ui from '../../../locales/packs/speakcaptions.ui.en.json';
 import starters from '../../../locales/packs/speakcaptions.examples.en.json';
@@ -11,6 +9,7 @@ import { cuesFromSpeech } from '../../../lib/captions/cues';
 import type { CaptionOptions } from '../../../lib/captions/scene';
 import { LANGUAGES, speechSupported, startListening, type Heard, type Listening, type SpeechProblem } from '../../../lib/speech/recognize';
 import { startVoiceRecording, type Voice, type VoiceRecorder } from '../../../lib/sequence/voice';
+import { MakerSection } from '../../common/MakerSection';
 import { CaptionVideoPanel } from './CaptionVideoPanel';
 
 const STORAGE_KEY = 'mdu_speak_captions_v1';
@@ -85,74 +84,75 @@ export const SpeakCaptions: React.FC = () => {
   const secs = (value: number) => value.toFixed(1);
   const lastWords = segments.slice(-3);
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.start}</h2>
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
-          <ChoiceButtons label={ui.starters} value="" onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{ui.startersHint}</p></div>
-        <label className="block text-xs font-semibold text-slate-700">{ui.language}
-          <select value={lang} disabled={listening} onChange={(event) => setSaved({ ...saved, lang: event.target.value })} className={rowInput}>{names(LANGUAGES).map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
-        <p className="text-[11px] text-slate-500">{ui.languageHint}</p>
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.wordsPer}</p>
-          <ChoiceButtons label={ui.wordsPer} value={String(words)} onChange={(value) => setSaved({ ...saved, words: Number(value) })} options={names(ui.wordsPers)} />
-          <p className="mt-1 text-[11px] text-slate-500">{ui.wordsHint}</p></div>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.speak}</h2>
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-3" role="note">
-          <p className="text-sm font-bold text-amber-900">{ui.privacyTitle}</p>
-          <p className="mt-1 text-xs leading-relaxed text-amber-900">{ui.privacy.replace('{siteName}', 'this site')}</p>
-        </div>
-        {!supported && <Note>{ui.unsupported}</Note>}
-        {listening ? (
-          <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-3" role="group" aria-label={ui.speak}>
-            <p className="text-sm font-bold text-slate-900" role="status">{ui.listening.replace('{seconds}', secs(now))}</p>
-            <p className="text-[11px] text-slate-600">{ui.listeningHint}</p>
-            {lastWords.map((item, k) => <p key={`${segments.length - lastWords.length + k}`} className="rounded-lg bg-white p-2 text-sm text-slate-900">{item.text}</p>)}
-            <button type="button" onClick={() => void stop()} className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-base font-bold text-white hover:bg-orange-800"><Square className="h-5 w-5" aria-hidden="true" />{ui.stop}</button>
+    <CaptionVideoPanel storageKey="mdu_speak_captions_style_v1" cues={cues} voice={voice} duration={duration} fileBase="speak-captions" disabled={listening} preset={preset}
+      nextStep={3 + (segments.length > 0 && !listening ? 1 : 0)}
+      options={<>
+        <MakerSection step={1} title={ui.start} openAlways rememberAs="speakcaptions-1">
+          <div className="space-y-3">
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
+              <ChoiceButtons label={ui.starters} value="" onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
+              <p className="mt-1 text-[11px] text-slate-500">{ui.startersHint}</p></div>
+            <label className="block text-xs font-semibold text-slate-700">{ui.language}
+              <select value={lang} disabled={listening} onChange={(event) => setSaved({ ...saved, lang: event.target.value })} className={rowInput}>{names(LANGUAGES).map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
+            <p className="text-[11px] text-slate-500">{ui.languageHint}</p>
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.wordsPer}</p>
+              <ChoiceButtons label={ui.wordsPer} value={String(words)} onChange={(value) => setSaved({ ...saved, words: Number(value) })} options={names(ui.wordsPers)} />
+              <p className="mt-1 text-[11px] text-slate-500">{ui.wordsHint}</p></div>
           </div>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => void start()} disabled={!supported} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.begin}</button>
-            <button type="button" onClick={trySample} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.trySample}</button>
+        </MakerSection>
+        <MakerSection step={2} title={ui.speak} openAlways rememberAs="speakcaptions-2">
+          <div className="space-y-3">
+            <div className="rounded-xl border border-amber-200 bg-amber-50 p-3" role="note">
+              <p className="text-sm font-bold text-amber-900">{ui.privacyTitle}</p>
+              <p className="mt-1 text-xs leading-relaxed text-amber-900">{ui.privacy.replace('{siteName}', 'this site')}</p>
+            </div>
+            {!supported && <Note>{ui.unsupported}</Note>}
+            {listening ? (
+              <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-3" role="group" aria-label={ui.speak}>
+                <p className="text-sm font-bold text-slate-900" role="status">{ui.listening.replace('{seconds}', secs(now))}</p>
+                <p className="text-[11px] text-slate-600">{ui.listeningHint}</p>
+                {lastWords.map((item, k) => <p key={`${segments.length - lastWords.length + k}`} className="rounded-lg bg-white p-2 text-sm text-slate-900">{item.text}</p>)}
+                <button type="button" onClick={() => void stop()} className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-base font-bold text-white hover:bg-orange-800"><Square className="h-5 w-5" aria-hidden="true" />{ui.stop}</button>
+              </div>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => void start()} disabled={!supported} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.begin}</button>
+                <button type="button" onClick={trySample} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.trySample}</button>
+              </div>
+            )}
+            {!listening && <p className="text-[11px] text-slate-500">{ui.sampleHint}</p>}
+            {problem && <Note>{problem}</Note>}
           </div>
+        </MakerSection>
+        {segments.length > 0 && !listening && (
+        <MakerSection step={3} title={ui.check} openAlways rememberAs="speakcaptions-3">
+          <div className="space-y-3">
+            <p className="text-[11px] text-slate-500">{ui.checkHint}</p>
+            <p className="text-xs text-slate-700">{ui.heardCount.replace('{count}', String(segments.length)).replace('{seconds}', secs(duration))}</p>
+            <ul className="space-y-2">
+              {segments.map((item, k) => (
+                <li key={k} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                  <label className="block text-xs font-semibold text-slate-700">{ui.rowLabel.replace('{n}', String(k + 1))} ({secs(item.start)}–{secs(item.end)} s)
+                    <input type="text" value={item.text} onChange={(event) => edit(k, event.target.value)} className={rowInput} /></label>
+                  <button type="button" onClick={() => removeRow(k)} className={`${smallButton} mt-2`} aria-label={ui.removeRow.replace('{n}', String(k + 1))}>{ui.removeRow.replace('{n}', String(k + 1))}</button>
+                </li>
+              ))}
+            </ul>
+            <div>
+              <div className="mt-3 space-y-2"><p className="text-xs font-semibold text-slate-700">{ui.nudge}</p>
+                <ChoiceButtons label={ui.nudge} value={String(nudge)} onChange={(value) => setSaved({ ...saved, nudge: Number(value) })} options={names(ui.nudges)} />
+                <p className="text-[11px] text-slate-500">{ui.nudgeHint}</p></div>
+            </div>
+            <p className="text-[11px] text-slate-500">{ui.scripts}</p>
+          </div>
+        </MakerSection>
         )}
-        {!listening && <p className="text-[11px] text-slate-500">{ui.sampleHint}</p>}
-        {problem && <Note>{problem}</Note>}
-      </section>
-
-      {segments.length > 0 && !listening && (
-        <section className={`${card} space-y-3`}>
-          <h2 className={heading}>{ui.check}</h2>
-          <p className="text-[11px] text-slate-500">{ui.checkHint}</p>
-          <p className="text-xs text-slate-700">{ui.heardCount.replace('{count}', String(segments.length)).replace('{seconds}', secs(duration))}</p>
-          <ul className="space-y-2">
-            {segments.map((item, k) => (
-              <li key={k} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-                <label className="block text-xs font-semibold text-slate-700">{ui.rowLabel.replace('{n}', String(k + 1))} ({secs(item.start)}–{secs(item.end)} s)
-                  <input type="text" value={item.text} onChange={(event) => edit(k, event.target.value)} className={rowInput} /></label>
-                <button type="button" onClick={() => removeRow(k)} className={`${smallButton} mt-2`} aria-label={ui.removeRow.replace('{n}', String(k + 1))}>{ui.removeRow.replace('{n}', String(k + 1))}</button>
-              </li>
-            ))}
-          </ul>
-          <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
-            <div className="mt-3 space-y-2"><p className="text-xs font-semibold text-slate-700">{ui.nudge}</p>
-              <ChoiceButtons label={ui.nudge} value={String(nudge)} onChange={(value) => setSaved({ ...saved, nudge: Number(value) })} options={names(ui.nudges)} />
-              <p className="text-[11px] text-slate-500">{ui.nudgeHint}</p></div>
-          </AdvancedOptions>
-          <p className="text-[11px] text-slate-500">{ui.scripts}</p>
-        </section>
-      )}
-
-      <CaptionVideoPanel storageKey="mdu_speak_captions_style_v1" cues={cues} voice={voice} duration={duration} fileBase="speak-captions" disabled={listening} preset={preset} />
-
-      <section className={`${card} space-y-3`}>
-        <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={listening} />
-        <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
-      </section>
-    </div>
+      </>}
+      notes={[ui.notSaved]}
+      extras={<>
+            <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={listening} />
+      </>}
+    />
   );
 };
 

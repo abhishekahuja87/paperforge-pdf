@@ -69,7 +69,7 @@
   "text": "Your numbers",
   "textLabel": "Type your numbers, one line per step",
   "textHint": "Each line is one step that appears in order. Write a label, a colon and a number, like Jan: 40. Add a note after a bar sign to show it on the card. Up to 50 steps.",
-  "empty": "Write a first line above, for example: Jan: 40",
+  "empty": "Write a first line under Your numbers, for example: Jan: 40",
   "chart": "Chart and look",
   "type": "Chart type",
   "types": {
@@ -170,5 +170,7 @@
       "note": "Stays at the top of the video.",
       "code": "title: Our sales this year"
     }
-  ]
+  ],
+  "savedNote": "Your numbers and choices are kept in this browser, so a refresh does not lose them. Start again clears them.",
+  "watchSaved": "Watch the saved video"
 }

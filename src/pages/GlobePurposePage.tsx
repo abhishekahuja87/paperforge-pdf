@@ -13,7 +13,7 @@ export const GlobePurposePage: React.FC<{ page: GlobePage }> = ({ page }) => {
   const guide = usePageGuide(page.guideKey);
   const others = GLOBE_PAGES.filter((item) => item.path !== page.path);
   return (
-    <ToolLayout title={guide.title} subtitle={guide.subtitle} contentLanguage={i18n.language} seoContent={<ToolGuide toolName={guide.title} faqs={guide.faqs} contentLanguage={guide.language} />}>
+    <ToolLayout wide wideGuide title={guide.title} subtitle={guide.subtitle} contentLanguage={i18n.language} seoContent={<ToolGuide toolName={guide.title} faqs={guide.faqs} contentLanguage={guide.language} />}>
       <GlobeVideoMaker key={page.path} preset={page.preset} />
       <nav aria-label="More globe videos" className="mx-auto mt-4 w-full max-w-3xl space-y-1 text-sm text-slate-700">
         <p>More globe videos: {others.map((item, index) => (

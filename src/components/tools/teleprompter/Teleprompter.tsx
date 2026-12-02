@@ -1,9 +1,8 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Camera, Pause, Play, Square, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle, heading } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
@@ -13,6 +12,9 @@ import { useResultFile } from '../../../lib/useResultFile';
 import ui from '../../../locales/packs/teleprompter.ui.en.json';
 import starters from '../../../locales/packs/teleprompter.examples.en.json';
 import { canUseCamera, countWords, openCamera, pickRecorderMime, startTake, stopStream, type Take } from '../../../lib/teleprompter/session';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel } from '../media/MediaLayout';
+import { ToolNotes } from '../../common/ToolNotes';
 import { buttonClass } from '../../common/styles';
 
 const STORAGE_KEY = 'mdu_teleprompter_v1';
@@ -136,89 +138,94 @@ export const Teleprompter: React.FC = () => {
   const busy = phase !== 'idle';
   const fade = DIM_ALPHA[dim];
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      {!supported && <Note>{ui.unsupported}</Note>}
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.start}</h2>
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
-          <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.script}</h2>
-        <textarea value={script} onChange={(event) => update({ script: event.target.value })} rows={8} maxLength={20000} disabled={busy} placeholder={ui.scriptPlaceholder} aria-label={ui.script}
-          className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
-        <p className="text-[11px] text-slate-500">{ui.scriptHint}</p>
-        {words > 0 ? <p className="text-xs font-semibold text-slate-800">{ui.words.replace('{words}', String(words)).replace('{time}', readTime)}</p> : <p className="text-xs text-slate-600">{ui.scriptEmpty}</p>}
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.options}</h2>
-        <div><label className="block text-xs font-semibold text-slate-700">{ui.speed}: {speed}
-            <input type="range" min={10} max={100} step={5} value={speed} onChange={(event) => update({ speed: Number(event.target.value) })} className="mt-1 w-full accent-orange-700" aria-label={ui.speed} /></label>
-          <div className="flex justify-between text-[11px] text-slate-500"><span>{ui.slow}</span><span>{ui.fast}</span></div>
-          <p className="text-[11px] text-slate-500">{ui.speedHint}</p></div>
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p>
-          <ChoiceButtons label={ui.size} value={size} onChange={(value) => update({ size: value as SizeId })} options={names(ui.sizes)} /></div>
-        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
-          <div className="mt-3 space-y-3">
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.camera}</p>
-              <ChoiceButtons label={ui.camera} value={camera} onChange={(value) => { update({ camera: value as Saved['camera'] }); if (stream && !busy) cameraOff(); }} options={names(ui.cameras)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
-              <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { update({ quality: value === '1080' ? 1080 : 720 }); if (stream && !busy) cameraOff(); }} options={names(ui.qualities)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.dim}</p>
-              <ChoiceButtons label={ui.dim} value={dim} onChange={(value) => update({ dim: value as DimId })} options={names(ui.dims)} /></div>
-            <Toggle label={ui.voice} hint={ui.voiceHint} checked={voice} onChange={(value) => { update({ voice: value }); if (stream && !busy) cameraOff(); }} />
-            <Toggle label={ui.countdown} checked={countdown} onChange={(value) => update({ countdown: value })} />
-            <Toggle label={ui.mirror} hint={ui.mirrorHint} checked={mirror} onChange={(value) => update({ mirror: value })} />
+    <MediaLayout
+      panelFirst
+      options={<>
+        {!supported && <Note>{ui.unsupported}</Note>}
+        <MakerSection step={1} title={ui.start} openAlways rememberAs="teleprompter-1">
+          <div className="space-y-3">
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
+              <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
+              <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
           </div>
-        </AdvancedOptions>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.stage}</h2>
-        <p className="text-[11px] text-slate-500">{ui.stageHint}</p>
-        <div ref={stage} className="relative mx-auto overflow-hidden rounded-xl bg-slate-900" style={{ aspectRatio: String(aspect), width: `min(100%, ${75 * aspect}vh)` }}>
-          <video ref={video} autoPlay muted playsInline onLoadedMetadata={(event) => { const v = event.currentTarget; if (v.videoWidth && v.videoHeight) setAspect(v.videoWidth / v.videoHeight); }}
-            className={`absolute inset-0 h-full w-full object-cover ${stream ? '' : 'hidden'}`} style={{ transform: camera === 'user' ? 'scaleX(-1)' : undefined }} />
-          <div className="absolute inset-0" style={{ background: `rgba(0,0,0,${stream ? fade : 0.2})` }} />
-          <div className="absolute inset-x-0 overflow-hidden" style={{ top: 0, bottom: 0 }} onClick={() => { if (recording || scrolling) setScrolling((on) => !on); }}>
-            <div style={{ transform: mirror ? 'scaleX(-1)' : undefined }}>
-              <div ref={inner} className="whitespace-pre-wrap break-words px-[6%] text-center font-semibold text-white" style={{ fontSize: fontPx, lineHeight: 1.35, paddingTop: Math.round(stageHeight * 0.3), paddingBottom: Math.round(stageHeight * 0.7), textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>{script || ' '}</div>
+        </MakerSection>
+        <MakerSection step={2} title={ui.script} openOnDesktop rememberAs="teleprompter-2">
+          <div className="space-y-3">
+            <textarea value={script} onChange={(event) => update({ script: event.target.value })} rows={8} maxLength={20000} disabled={busy} placeholder={ui.scriptPlaceholder} aria-label={ui.script}
+              className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
+            <p className="text-[11px] text-slate-500">{ui.scriptHint}</p>
+            {words > 0 ? <p className="text-xs font-semibold text-slate-800">{ui.words.replace('{words}', String(words)).replace('{time}', readTime)}</p> : <p className="text-xs text-slate-600">{ui.scriptEmpty}</p>}
+          </div>
+        </MakerSection>
+        <MakerSection step={3} title={ui.options} openOnDesktop rememberAs="teleprompter-3">
+          <div className="space-y-3">
+            <div><label className="block text-xs font-semibold text-slate-700">{ui.speed}: {speed}
+                <input type="range" min={10} max={100} step={5} value={speed} onChange={(event) => update({ speed: Number(event.target.value) })} className="mt-1 w-full accent-orange-700" aria-label={ui.speed} /></label>
+              <div className="flex justify-between text-[11px] text-slate-500"><span>{ui.slow}</span><span>{ui.fast}</span></div>
+              <p className="text-[11px] text-slate-500">{ui.speedHint}</p></div>
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p>
+              <ChoiceButtons label={ui.size} value={size} onChange={(value) => update({ size: value as SizeId })} options={names(ui.sizes)} /></div>
+            <div>
+              <div className="mt-3 space-y-3">
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.camera}</p>
+                  <ChoiceButtons label={ui.camera} value={camera} onChange={(value) => { update({ camera: value as Saved['camera'] }); if (stream && !busy) cameraOff(); }} options={names(ui.cameras)} /></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
+                  <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { update({ quality: value === '1080' ? 1080 : 720 }); if (stream && !busy) cameraOff(); }} options={names(ui.qualities)} /></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.dim}</p>
+                  <ChoiceButtons label={ui.dim} value={dim} onChange={(value) => update({ dim: value as DimId })} options={names(ui.dims)} /></div>
+                <Toggle label={ui.voice} hint={ui.voiceHint} checked={voice} onChange={(value) => { update({ voice: value }); if (stream && !busy) cameraOff(); }} />
+                <Toggle label={ui.countdown} checked={countdown} onChange={(value) => update({ countdown: value })} />
+                <Toggle label={ui.mirror} hint={ui.mirrorHint} checked={mirror} onChange={(value) => update({ mirror: value })} />
+              </div>
             </div>
           </div>
-          <div className="pointer-events-none absolute inset-x-0 border-y-2 border-orange-400/70" style={{ top: Math.round(stageHeight * 0.3 - fontPx * 0.15), height: Math.round(fontPx * 1.6) }} aria-hidden="true" />
-          {recording && <div className="absolute left-2 top-2 flex items-center gap-1.5 rounded-full bg-black/60 px-2 py-1 text-[11px] font-bold text-white"><span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />{ui.recordingNow}</div>}
-          {phase === 'counting' && <div className="absolute inset-0 flex items-center justify-center bg-black/50 text-7xl font-bold text-white" aria-live="assertive">{count}</div>}
-          {atEnd && <div className="absolute inset-x-0 bottom-2 text-center text-xs font-bold text-orange-200">{ui.endOfScript}</div>}
-        </div>
-        {message && <Note>{message}</Note>}
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {!stream && !scrolling && <button type="button" onClick={() => void startCamera()} disabled={!supported || busy} className={buttonClass}><Camera className="h-4 w-4" aria-hidden="true" />{ui.startCamera}</button>}
-          {stream && !busy && <button type="button" onClick={cameraOff} className={buttonClass}>{ui.cameraOff}</button>}
-          {!busy && <button type="button" onClick={() => { rewind(); setScrolling((on) => !on); }} disabled={!script.trim()} className={buttonClass}>{scrolling ? <><Square className="h-4 w-4" aria-hidden="true" />{ui.stopPractice}</> : <><Play className="h-4 w-4" aria-hidden="true" />{ui.practice}</>}</button>}
-          {(recording || scrolling) && <>
-            <button type="button" onClick={() => setScrolling((on) => !on)} className={buttonClass}>{scrolling ? <><Pause className="h-4 w-4" aria-hidden="true" />{ui.pauseScroll}</> : <><Play className="h-4 w-4" aria-hidden="true" />{ui.resumeScroll}</>}</button>
-            <button type="button" onClick={() => { offset.current = Math.max(0, offset.current - fontPx * 4); place(); setAtEnd(false); }} className={buttonClass}>{ui.back}</button>
-            <button type="button" onClick={() => update({ speed: Math.max(10, speed - 5) })} className={buttonClass}>{ui.slowerButton}</button>
-            <button type="button" onClick={() => update({ speed: Math.min(100, speed + 5) })} className={buttonClass}>{ui.fasterButton}</button>
-          </>}
-        </div>
-        {recording
-          ? <MainActionButton onClick={() => void stopRecording()}><Square className="h-5 w-5" aria-hidden="true" />{ui.stopSave}</MainActionButton>
-          : <MainActionButton onClick={() => void beginRecording()} disabled={!stream || !script.trim() || busy || scrolling}><Video className="h-5 w-5" aria-hidden="true" />{ui.record}</MainActionButton>}
-        {output.result && (
-          <div className="space-y-2 rounded-xl border border-green-200 bg-green-50 p-3">
-            <video src={output.result.url} controls playsInline className="mx-auto max-h-[70vh] w-full max-w-sm rounded-lg bg-black" />
-            <p className="text-xs text-slate-700">{output.result.key === 'mp4' ? ui.mp4Note : ui.webmNote}</p>
-            <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={ui.saveVideo} detail={output.result.detail} />
-          </div>
-        )}
-        <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} /></div>
-        <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
-      </section>
-    </div>
+        </MakerSection>
+        <ToolNotes folded items={[ui.notSaved]} />
+      </>}
+      panel={(
+        <MediaPanel title="Camera">
+            <h2 className={heading}>{ui.stage}</h2>
+            <p className="text-[11px] text-slate-500">{ui.stageHint}</p>
+            <div ref={stage} className="relative mx-auto overflow-hidden rounded-xl bg-slate-900" style={{ aspectRatio: String(aspect), width: `min(100%, ${75 * aspect}vh)` }}>
+              <video ref={video} autoPlay muted playsInline onLoadedMetadata={(event) => { const v = event.currentTarget; if (v.videoWidth && v.videoHeight) setAspect(v.videoWidth / v.videoHeight); }}
+                className={`absolute inset-0 h-full w-full object-cover ${stream ? '' : 'hidden'}`} style={{ transform: camera === 'user' ? 'scaleX(-1)' : undefined }} />
+              <div className="absolute inset-0" style={{ background: `rgba(0,0,0,${stream ? fade : 0.2})` }} />
+              <div className="absolute inset-x-0 overflow-hidden" style={{ top: 0, bottom: 0 }} onClick={() => { if (recording || scrolling) setScrolling((on) => !on); }}>
+                <div style={{ transform: mirror ? 'scaleX(-1)' : undefined }}>
+                  <div ref={inner} className="whitespace-pre-wrap break-words px-[6%] text-center font-semibold text-white" style={{ fontSize: fontPx, lineHeight: 1.35, paddingTop: Math.round(stageHeight * 0.3), paddingBottom: Math.round(stageHeight * 0.7), textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>{script || ' '}</div>
+                </div>
+              </div>
+              <div className="pointer-events-none absolute inset-x-0 border-y-2 border-orange-400/70" style={{ top: Math.round(stageHeight * 0.3 - fontPx * 0.15), height: Math.round(fontPx * 1.6) }} aria-hidden="true" />
+              {recording && <div className="absolute left-2 top-2 flex items-center gap-1.5 rounded-full bg-black/60 px-2 py-1 text-[11px] font-bold text-white"><span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />{ui.recordingNow}</div>}
+              {phase === 'counting' && <div className="absolute inset-0 flex items-center justify-center bg-black/50 text-7xl font-bold text-white" aria-live="assertive">{count}</div>}
+              {atEnd && <div className="absolute inset-x-0 bottom-2 text-center text-xs font-bold text-orange-200">{ui.endOfScript}</div>}
+            </div>
+            {message && <Note>{message}</Note>}
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {!stream && !scrolling && <button type="button" onClick={() => void startCamera()} disabled={!supported || busy} className={buttonClass}><Camera className="h-4 w-4" aria-hidden="true" />{ui.startCamera}</button>}
+              {stream && !busy && <button type="button" onClick={cameraOff} className={buttonClass}>{ui.cameraOff}</button>}
+              {!busy && <button type="button" onClick={() => { rewind(); setScrolling((on) => !on); }} disabled={!script.trim()} className={buttonClass}>{scrolling ? <><Square className="h-4 w-4" aria-hidden="true" />{ui.stopPractice}</> : <><Play className="h-4 w-4" aria-hidden="true" />{ui.practice}</>}</button>}
+              {(recording || scrolling) && <>
+                <button type="button" onClick={() => setScrolling((on) => !on)} className={buttonClass}>{scrolling ? <><Pause className="h-4 w-4" aria-hidden="true" />{ui.pauseScroll}</> : <><Play className="h-4 w-4" aria-hidden="true" />{ui.resumeScroll}</>}</button>
+                <button type="button" onClick={() => { offset.current = Math.max(0, offset.current - fontPx * 4); place(); setAtEnd(false); }} className={buttonClass}>{ui.back}</button>
+                <button type="button" onClick={() => update({ speed: Math.max(10, speed - 5) })} className={buttonClass}>{ui.slowerButton}</button>
+                <button type="button" onClick={() => update({ speed: Math.min(100, speed + 5) })} className={buttonClass}>{ui.fasterButton}</button>
+              </>}
+            </div>
+            {recording
+              ? <MainActionButton onClick={() => void stopRecording()}><Square className="h-5 w-5" aria-hidden="true" />{ui.stopSave}</MainActionButton>
+              : <MainActionButton onClick={() => void beginRecording()} disabled={!stream || !script.trim() || busy || scrolling}><Video className="h-5 w-5" aria-hidden="true" />{ui.record}</MainActionButton>}
+            {output.result && (
+              <div className="space-y-2 rounded-xl border border-green-200 bg-green-50 p-3">
+                <details className="rounded-lg border border-slate-200 bg-white p-2"><summary className="cursor-pointer text-xs font-semibold text-slate-700">Watch the saved video</summary><video src={output.result.url} controls playsInline className="mx-auto mt-2 max-h-[50vh] w-full max-w-sm rounded-lg bg-black" /></details>
+                <p className="text-xs text-slate-700">{output.result.key === 'mp4' ? ui.mp4Note : ui.webmNote}</p>
+                <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={ui.saveVideo} detail={output.result.detail} />
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} /></div>
+        </MediaPanel>
+      )}
+    />
   );
 };
 

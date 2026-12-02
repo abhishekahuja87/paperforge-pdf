@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
-import { Mic, Music, Sparkles, Square } from 'lucide-react';
+import { Mic, Music, Play, Sparkles, Square } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
@@ -12,6 +11,9 @@ import ui from '../../../locales/packs/voiceclean.ui.en.json';
 import starters from '../../../locales/packs/voiceclean.examples.en.json';
 import { cleanVoice, encodeWav, recordSmallFile, smallAudioType, type CleanResult, type CleanSettings, type SilenceMode } from '../../../lib/voiceclean/process';
 import type { NoiseLevel } from '../../../lib/voiceclean/denoise';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel, mediaSecond } from '../media/MediaLayout';
+import { ToolNotes } from '../../common/ToolNotes';
 import { canRecordVoice, playVoice, readVoiceFile, startVoiceRecording, type Voice, type VoiceRecorder } from '../../../lib/sequence/voice';
 
 const STORAGE_KEY = 'mdu_voice_clean_v1';
@@ -120,81 +122,84 @@ export const VoiceCleaner: React.FC = () => {
   const clearer = result ? Math.round((result.after.voiceDb - result.after.floorDb) - (result.before.voiceDb - result.before.floorDb)) : 0;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.start}</h2>
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
-          <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.sound}</h2>
-        <p className="text-[11px] text-slate-500">{ui.soundHint.replace('{max}', String(MAX_SECONDS / 60))}</p>
-        <div className="flex flex-wrap gap-2">
-          <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${working || recording ? 'pointer-events-none opacity-40' : ''}`}><Music className="h-4 w-4" aria-hidden="true" />{voice ? ui.changeAudio : ui.addAudio}
-            <input type="file" accept="audio/*,video/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addFile(file); }} /></label>
-          {canRecord && (recording
-            ? <button type="button" onClick={() => void stopRecord()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-4 text-sm font-bold text-red-800 hover:bg-red-100"><Square className="h-4 w-4" aria-hidden="true" />{ui.stopRecord.replace('{seconds}', String(Math.floor(elapsed)))}</button>
-            : <button type="button" onClick={() => void startRecord()} disabled={working} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.record}</button>)}
-          <button type="button" onClick={() => void addSample()} disabled={working || !!recording} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.useSample}</button>
-        </div>
-        {message && <Note>{message}</Note>}
-        {voice && <p className="text-xs text-slate-800">{ui.added.replace('{name}', voice.name).replace('{seconds}', secs(voice.seconds)).replace('{channels}', voice.buffer.numberOfChannels === 1 ? ui.mono : ui.stereo)}</p>}
-        {voice && <button type="button" onClick={() => (playing === 'original' ? stopPlaying() : play('original'))} disabled={working} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{playing === 'original' ? ui.stop : ui.playOriginal}</button>}
-      </section>
-
-      <section className={`${card} space-y-4`}>
-        <h2 className={heading}>{ui.finish}</h2>
-        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
-          <div className="mt-3 space-y-4">
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.noise}</p>
-              <ChoiceButtons label={ui.noise} value={settings.noise} onChange={(value) => change({ noise: value as NoiseLevel })} options={names(ui.noises)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.noiseHint}</p></div>
-            <Toggle label={ui.rumble} checked={settings.rumble} onChange={(value) => change({ rumble: value })} hint={ui.rumbleHint} />
-            <Toggle label={ui.level} checked={settings.level} onChange={(value) => change({ level: value })} hint={ui.levelHint} />
-            <Toggle label={ui.louder} checked={settings.louder} onChange={(value) => change({ louder: value })} hint={ui.louderHint} />
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.silence}</p>
-              <ChoiceButtons label={ui.silence} value={settings.silence} onChange={(value) => change({ silence: value as SilenceMode })} options={names(ui.silences)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.silenceHint}</p></div>
+    <MediaLayout
+      options={<>
+        <MakerSection step={1} title={ui.start} openAlways rememberAs="voiceclean-1">
+          <div className="space-y-3">
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
+              <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
+              <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
           </div>
-        </AdvancedOptions>
-        <p className="text-[11px] text-slate-500">{ui.tip}</p>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        {working && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{ui.working.replace('{done}', String(Math.round(progress * 100)))}</p></>}
-        {working
-          ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
-          : <MainActionButton onClick={() => void clean()} disabled={!voice || !!recording}><Sparkles className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
-        {failed && <Note>{failed}</Note>}
-        {result && (
-          <div className="space-y-3 rounded-xl border border-green-200 bg-green-50 p-3">
-            <p className="text-sm font-bold text-slate-900">{ui.ready}</p>
-            <ul className="space-y-1 text-xs text-slate-800">
-              <li>{ui.noiseResult.replace('{from}', String(Math.round(result.before.voiceDb - result.before.floorDb))).replace('{to}', String(Math.round(result.after.voiceDb - result.after.floorDb)))}</li>
-              <li>{ui.lengthResult.replace('{from}', secs(result.before.seconds)).replace('{to}', secs(result.after.seconds))}</li>
-              <li>{ui.peakResult.replace('{from}', db(result.before.peakDb)).replace('{to}', db(result.after.peakDb))}</li>
-            </ul>
-            {clearer < 3 && settings.noise !== 'off' && <Note>{ui.littleChange}</Note>}
+        </MakerSection>
+        <MakerSection step={2} title={ui.sound} openOnDesktop rememberAs="voiceclean-2">
+          <div className="space-y-3">
+            <p className="text-[11px] text-slate-500">{ui.soundHint.replace('{max}', String(MAX_SECONDS / 60))}</p>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => (playing === 'original' ? stopPlaying() : play('original'))} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{playing === 'original' ? ui.stop : ui.playOriginal}</button>
-              <button type="button" onClick={() => (playing === 'cleaned' ? stopPlaying() : play('cleaned'))} className="min-h-11 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800">{playing === 'cleaned' ? ui.stop : ui.playCleaned}</button>
+              <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${working || recording ? 'pointer-events-none opacity-40' : ''}`}><Music className="h-4 w-4" aria-hidden="true" />{voice ? ui.changeAudio : ui.addAudio}
+                <input type="file" accept="audio/*,video/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addFile(file); }} /></label>
+              {canRecord && (recording
+                ? <button type="button" onClick={() => void stopRecord()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-4 text-sm font-bold text-red-800 hover:bg-red-100"><Square className="h-4 w-4" aria-hidden="true" />{ui.stopRecord.replace('{seconds}', String(Math.floor(elapsed)))}</button>
+                : <button type="button" onClick={() => void startRecord()} disabled={working} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.record}</button>)}
+              <button type="button" onClick={() => void addSample()} disabled={working || !!recording} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.useSample}</button>
             </div>
-            <p className="text-[11px] text-slate-600">{ui.headphones}</p>
-            <SaveResult href={result.wav.url} name={`${fileBase}-clean.wav`} label={ui.wavReady} saveLabel={ui.saveWav} detail={formatBytes(result.wav.size)} />
-            <p className="text-[11px] text-slate-600">{ui.wavNote}</p>
-            {smallType && (small
-              ? <SaveResult href={small.url} name={small.name} label={ui.smallReady} saveLabel={ui.saveSmall} detail={formatBytes(small.size)} />
-              : smallBusy
-                ? <div className="space-y-1"><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(smallProgress * 100)}%` }} /></div><p className="text-xs text-slate-700">{ui.smallWorking}</p><button type="button" onClick={() => abort.current?.abort()} className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button></div>
-                : <div><button type="button" onClick={() => void makeSmall()} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.makeSmall}</button><p className="mt-1 text-[11px] text-slate-600">{ui.smallNote}</p></div>)}
+            {message && <Note>{message}</Note>}
+            {voice && <p className="text-xs text-slate-800">{ui.added.replace('{name}', voice.name).replace('{seconds}', secs(voice.seconds)).replace('{channels}', voice.buffer.numberOfChannels === 1 ? ui.mono : ui.stereo)}</p>}
+            {voice && <button type="button" onClick={() => (playing === 'original' ? stopPlaying() : play('original'))} disabled={working} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{playing === 'original' ? ui.stop : ui.playOriginal}</button>}
           </div>
-        )}
-        <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={working} /></div>
-        <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
-      </section>
-    </div>
+        </MakerSection>
+        <MakerSection step={3} title={ui.finish} openOnDesktop rememberAs="voiceclean-3">
+          <div className="space-y-4">
+            <div>
+              <div className="mt-3 space-y-4">
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.noise}</p>
+                  <ChoiceButtons label={ui.noise} value={settings.noise} onChange={(value) => change({ noise: value as NoiseLevel })} options={names(ui.noises)} />
+                  <p className="mt-1 text-[11px] text-slate-500">{ui.noiseHint}</p></div>
+                <Toggle label={ui.rumble} checked={settings.rumble} onChange={(value) => change({ rumble: value })} hint={ui.rumbleHint} />
+                <Toggle label={ui.level} checked={settings.level} onChange={(value) => change({ level: value })} hint={ui.levelHint} />
+                <Toggle label={ui.louder} checked={settings.louder} onChange={(value) => change({ louder: value })} hint={ui.louderHint} />
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.silence}</p>
+                  <ChoiceButtons label={ui.silence} value={settings.silence} onChange={(value) => change({ silence: value as SilenceMode })} options={names(ui.silences)} />
+                  <p className="mt-1 text-[11px] text-slate-500">{ui.silenceHint}</p></div>
+              </div>
+            </div>
+          </div>
+        </MakerSection>
+        <ToolNotes folded items={[ui.tip, ui.notSaved]} />
+      </>}
+      panel={(
+        <MediaPanel title="Your result">
+            {working && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{ui.working.replace('{done}', String(Math.round(progress * 100)))}</p></>}
+            {working
+              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
+              : <MainActionButton onClick={() => void clean()} disabled={!voice || !!recording}><Sparkles className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
+            {failed && <Note>{failed}</Note>}
+            {result && (
+              <div className="space-y-3 rounded-xl border border-green-200 bg-green-50 p-3">
+                <p className="text-sm font-bold text-slate-900">{ui.ready}</p>
+                <ul className="space-y-1 text-xs text-slate-800">
+                  <li>{ui.noiseResult.replace('{from}', String(Math.round(result.before.voiceDb - result.before.floorDb))).replace('{to}', String(Math.round(result.after.voiceDb - result.after.floorDb)))}</li>
+                  <li>{ui.lengthResult.replace('{from}', secs(result.before.seconds)).replace('{to}', secs(result.after.seconds))}</li>
+                  <li>{ui.peakResult.replace('{from}', db(result.before.peakDb)).replace('{to}', db(result.after.peakDb))}</li>
+                </ul>
+                {clearer < 3 && settings.noise !== 'off' && <Note>{ui.littleChange}</Note>}
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => (playing === 'original' ? stopPlaying() : play('original'))} className={mediaSecond}>{playing === 'original' ? <Square className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}{playing === 'original' ? ui.stop : ui.playOriginal}</button>
+                  <button type="button" onClick={() => (playing === 'cleaned' ? stopPlaying() : play('cleaned'))} className={mediaSecond}>{playing === 'cleaned' ? <Square className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}{playing === 'cleaned' ? ui.stop : ui.playCleaned}</button>
+                </div>
+                <p className="text-[11px] text-slate-600">{ui.headphones}</p>
+                <SaveResult href={result.wav.url} name={`${fileBase}-clean.wav`} label={ui.wavReady} saveLabel={ui.saveWav} detail={formatBytes(result.wav.size)} />
+                <p className="text-[11px] text-slate-600">{ui.wavNote}</p>
+                {smallType && (small
+                  ? <SaveResult href={small.url} name={small.name} label={ui.smallReady} saveLabel={ui.saveSmall} detail={formatBytes(small.size)} />
+                  : smallBusy
+                    ? <div className="space-y-1"><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(smallProgress * 100)}%` }} /></div><p className="text-xs text-slate-700">{ui.smallWorking}</p><button type="button" onClick={() => abort.current?.abort()} className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button></div>
+                    : <div><button type="button" onClick={() => void makeSmall()} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.makeSmall}</button><p className="mt-1 text-[11px] text-slate-600">{ui.smallNote}</p></div>)}
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={working} /></div>
+        </MediaPanel>
+      )}
+    />
   );
 };
 

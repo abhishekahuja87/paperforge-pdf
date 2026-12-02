@@ -1,14 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Mic, Play, Square } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { card, heading } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import ui from '../../../locales/packs/tapcaptions.ui.en.json';
 import starters from '../../../locales/packs/tapcaptions.examples.en.json';
 import { cuesFromTimes, splitLines } from '../../../lib/captions/cues';
 import { playVoice, readVoiceFile, type Voice } from '../../../lib/sequence/voice';
+import { MakerSection } from '../../common/MakerSection';
 import { CaptionVideoPanel } from './CaptionVideoPanel';
 
 const STORAGE_KEY = 'mdu_tap_captions_v1';
@@ -96,93 +95,94 @@ export const TapCaptions: React.FC = () => {
   const secs = (value: number) => value.toFixed(1);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.start}</h2>
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
-          <ChoiceButtons label={ui.starters} value={(Object.keys(starters) as StarterId[]).find((id) => starters[id].script === script) ?? ''} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{ui.startersHint}</p></div>
-        <label className="block text-xs font-semibold text-slate-700">{ui.scriptLabel}
-          <textarea value={script} rows={8} spellCheck={false} disabled={running} placeholder={ui.scriptPlaceholder} onChange={(event) => setScript(event.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm font-normal leading-6 text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
-        </label>
-        <p className="text-[11px] text-slate-500">{ui.scriptHint} {ui.lineCount.replace('{count}', String(lines.length))}</p>
-        <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.help}</summary>
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs leading-relaxed text-slate-700">{ui.helpItems.map((item) => <li key={item}>{item}</li>)}</ol>
-        </details>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.sound}</h2>
-        <p className="text-[11px] text-slate-500">{ui.soundHint}</p>
-        <div className="flex flex-wrap gap-2">
-          <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${running ? 'pointer-events-none opacity-40' : ''}`}><Mic className="h-4 w-4" aria-hidden="true" />{ui.addAudio}
-            <input type="file" accept="audio/*,video/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addSound(file); }} /></label>
-          <button type="button" disabled={running} onClick={() => { setVoice(null); setTimerOnly(true); setTimes([]); }} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.noAudio}</button>
-          {ready && <button type="button" disabled={running} onClick={removeSound} className={smallButton}>{ui.removeSound}</button>}
-        </div>
-        {soundMessage && <Note>{soundMessage}</Note>}
-        {voice && <p className="text-xs text-slate-800">{ui.soundAdded.replace('{name}', voice.name).replace('{seconds}', secs(voice.seconds))}</p>}
-        {timerOnly && <p className="text-xs text-slate-800">{ui.soundNone}</p>}
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.tap}</h2>
-        {lines.length === 0 ? <Note>{ui.needLines}</Note> : (
-          <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-3">
-            <p className="text-xs text-slate-700" role="status">{!running ? (times.length >= lines.length ? ui.tapDone : ui.tapReady) : times.length >= lines.length ? ui.tapDone : `${secs(now)} s`}</p>
-            {current && <p className="rounded-lg bg-white p-2 text-xs text-slate-800">{ui.tapNow.replace('{line}', current)}</p>}
-            {upNext && <p className="rounded-lg bg-white p-2 text-sm font-semibold text-slate-900">{ui.tapUp.replace('{line}', upNext)}</p>}
+    <CaptionVideoPanel storageKey="mdu_tap_captions_style_v1" cues={cues} voice={voice} duration={total} fileBase={fileBase} disabled={running}
+      nextStep={4 + (lines.length > 0 ? 1 : 0)}
+      options={<>
+        <MakerSection step={1} title={ui.start} openAlways rememberAs="tapcaptions-1">
+          <div className="space-y-3">
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
+              <ChoiceButtons label={ui.starters} value={(Object.keys(starters) as StarterId[]).find((id) => starters[id].script === script) ?? ''} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
+              <p className="mt-1 text-[11px] text-slate-500">{ui.startersHint}</p></div>
+            <label className="block text-xs font-semibold text-slate-700">{ui.scriptLabel}
+              <textarea value={script} rows={8} spellCheck={false} disabled={running} placeholder={ui.scriptPlaceholder} onChange={(event) => setScript(event.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm font-normal leading-6 text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
+            </label>
+            <p className="text-[11px] text-slate-500">{ui.scriptHint} {ui.lineCount.replace('{count}', String(lines.length))}</p>
+            <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.help}</summary>
+              <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs leading-relaxed text-slate-700">{ui.helpItems.map((item) => <li key={item}>{item}</li>)}</ol>
+            </details>
+          </div>
+        </MakerSection>
+        <MakerSection step={2} title={ui.sound} openOnDesktop rememberAs="tapcaptions-2">
+          <div className="space-y-3">
+            <p className="text-[11px] text-slate-500">{ui.soundHint}</p>
             <div className="flex flex-wrap gap-2">
-              {!running
-                ? <button type="button" disabled={!ready} onClick={() => startFrom(times.length > 0 ? Math.max(0, (times[times.length - 1] ?? 0) - 0.5) : 0)} className="inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-base font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Play className="h-5 w-5" aria-hidden="true" />{ui.begin}</button>
-                : <button type="button" onClick={tap} disabled={times.length >= lines.length} className="min-h-14 flex-1 rounded-xl bg-orange-700 px-4 text-base font-bold text-white hover:bg-orange-800 disabled:opacity-40">{ui.tapNext}</button>}
-              {running && <button type="button" onClick={stopRun} className="inline-flex min-h-14 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50"><Square className="h-4 w-4" aria-hidden="true" />{ui.stop}</button>}
-              <button type="button" onClick={undo} disabled={times.length === 0} className="min-h-14 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.undo}</button>
-              <button type="button" onClick={() => { stopRun(); setTimes([]); }} disabled={times.length === 0 && !running} className="min-h-14 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.again}</button>
+              <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${running ? 'pointer-events-none opacity-40' : ''}`}><Mic className="h-4 w-4" aria-hidden="true" />{ui.addAudio}
+                <input type="file" accept="audio/*,video/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addSound(file); }} /></label>
+              <button type="button" disabled={running} onClick={() => { setVoice(null); setTimerOnly(true); setTimes([]); }} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.noAudio}</button>
+              {ready && <button type="button" disabled={running} onClick={removeSound} className={smallButton}>{ui.removeSound}</button>}
+            </div>
+            {soundMessage && <Note>{soundMessage}</Note>}
+            {voice && <p className="text-xs text-slate-800">{ui.soundAdded.replace('{name}', voice.name).replace('{seconds}', secs(voice.seconds))}</p>}
+            {timerOnly && <p className="text-xs text-slate-800">{ui.soundNone}</p>}
+          </div>
+        </MakerSection>
+        <MakerSection step={3} title={ui.tap} openAlways rememberAs="tapcaptions-3">
+          <div className="space-y-3">
+            {lines.length === 0 ? <Note>{ui.needLines}</Note> : (
+              <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-3">
+                <p className="text-xs text-slate-700" role="status">{!running ? (times.length >= lines.length ? ui.tapDone : ui.tapReady) : times.length >= lines.length ? ui.tapDone : `${secs(now)} s`}</p>
+                {current && <p className="rounded-lg bg-white p-2 text-xs text-slate-800">{ui.tapNow.replace('{line}', current)}</p>}
+                {upNext && <p className="rounded-lg bg-white p-2 text-sm font-semibold text-slate-900">{ui.tapUp.replace('{line}', upNext)}</p>}
+                <div className="flex flex-wrap gap-2">
+                  {!running
+                    ? <button type="button" disabled={!ready} onClick={() => startFrom(times.length > 0 ? Math.max(0, (times[times.length - 1] ?? 0) - 0.5) : 0)} className="inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-base font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Play className="h-5 w-5" aria-hidden="true" />{ui.begin}</button>
+                    : <button type="button" onClick={tap} disabled={times.length >= lines.length} className="min-h-14 flex-1 rounded-xl bg-orange-700 px-4 text-base font-bold text-white hover:bg-orange-800 disabled:opacity-40">{ui.tapNext}</button>}
+                  {running && <button type="button" onClick={stopRun} className="inline-flex min-h-14 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50"><Square className="h-4 w-4" aria-hidden="true" />{ui.stop}</button>}
+                  <button type="button" onClick={undo} disabled={times.length === 0} className="min-h-14 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.undo}</button>
+                  <button type="button" onClick={() => { stopRun(); setTimes([]); }} disabled={times.length === 0 && !running} className="min-h-14 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.again}</button>
+                </div>
+              </div>
+            )}
+            <div>
+              <div className="mt-3 space-y-4">
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shift}</p>
+                  <ChoiceButtons label={ui.shift} value={String(shift)} onChange={(value) => setSaved({ ...saved, shift: Number(value) })} options={names(ui.shifts)} />
+                  <p className="mt-1 text-[11px] text-slate-500">{ui.shiftHint}</p></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.hold}</p>
+                  <ChoiceButtons label={ui.hold} value={String(hold)} onChange={(value) => setSaved({ ...saved, hold: Number(value) })} options={names(ui.holds)} />
+                  <p className="mt-1 text-[11px] text-slate-500">{ui.holdHint}</p></div>
+              </div>
             </div>
           </div>
-        )}
-        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
-          <div className="mt-3 space-y-4">
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shift}</p>
-              <ChoiceButtons label={ui.shift} value={String(shift)} onChange={(value) => setSaved({ ...saved, shift: Number(value) })} options={names(ui.shifts)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.shiftHint}</p></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.hold}</p>
-              <ChoiceButtons label={ui.hold} value={String(hold)} onChange={(value) => setSaved({ ...saved, hold: Number(value) })} options={names(ui.holds)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.holdHint}</p></div>
+        </MakerSection>
+        {lines.length > 0 && (
+        <MakerSection step={4} title={ui.timesTitle} openAlways rememberAs="tapcaptions-4">
+          <div className="space-y-3">
+            <p className="text-[11px] text-slate-500">{ui.timesHint}</p>
+            <ul className="space-y-2">
+              {lines.map((line, k) => (
+                <li key={`${k}-${line}`} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                  <p className="text-sm text-slate-900">{k + 1}. {line}</p>
+                  {k < times.length ? (
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <button type="button" onClick={() => nudge(k, -0.1)} disabled={running} className={smallButton} aria-label={`${ui.earlier} ${k + 1}`}>− 0.1</button>
+                      <input type="number" step={0.1} min={0} value={Math.round((times[k] ?? 0) * 10) / 10} disabled={running} aria-label={ui.timeOf.replace('{n}', String(k + 1))} onChange={(event) => { const value = Number(event.target.value); if (Number.isFinite(value)) setTime(k, value); }} className={inputClass} />
+                      <button type="button" onClick={() => nudge(k, 0.1)} disabled={running} className={smallButton} aria-label={`${ui.later} ${k + 1}`}>+ 0.1</button>
+                    </div>
+                  ) : <p className="mt-1 text-[11px] text-slate-500">{ui.notTapped}</p>}
+                </li>
+              ))}
+            </ul>
           </div>
-        </AdvancedOptions>
-      </section>
-
-      {lines.length > 0 && (
-        <section className={`${card} space-y-3`}>
-          <h2 className={heading}>{ui.timesTitle}</h2>
-          <p className="text-[11px] text-slate-500">{ui.timesHint}</p>
-          <ul className="space-y-2">
-            {lines.map((line, k) => (
-              <li key={`${k}-${line}`} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-                <p className="text-sm text-slate-900">{k + 1}. {line}</p>
-                {k < times.length ? (
-                  <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <button type="button" onClick={() => nudge(k, -0.1)} disabled={running} className={smallButton} aria-label={`${ui.earlier} ${k + 1}`}>− 0.1</button>
-                    <input type="number" step={0.1} min={0} value={Math.round((times[k] ?? 0) * 10) / 10} disabled={running} aria-label={ui.timeOf.replace('{n}', String(k + 1))} onChange={(event) => { const value = Number(event.target.value); if (Number.isFinite(value)) setTime(k, value); }} className={inputClass} />
-                    <button type="button" onClick={() => nudge(k, 0.1)} disabled={running} className={smallButton} aria-label={`${ui.later} ${k + 1}`}>+ 0.1</button>
-                  </div>
-                ) : <p className="mt-1 text-[11px] text-slate-500">{ui.notTapped}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <CaptionVideoPanel storageKey="mdu_tap_captions_style_v1" cues={cues} voice={voice} duration={total} fileBase={fileBase} disabled={running} />
-
-      <section className={`${card} space-y-3`}>
-        <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={running} />
-        <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
-      </section>
-    </div>
+        </MakerSection>
+        )}
+      </>}
+      notes={[ui.notSaved]}
+      extras={<>
+            <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={running} />
+      </>}
+    />
   );
 };
 

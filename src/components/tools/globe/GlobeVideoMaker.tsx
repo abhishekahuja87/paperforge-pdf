@@ -1,9 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
-import { ArrowDown, ArrowUp, Image as ImageIcon, Music as MusicIcon, Pause, Play, Plus, Trash2, Video } from 'lucide-react';
+import { ArrowDown, ArrowUp, Image as ImageIcon, Music as MusicIcon, Plus, Trash2, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
 import { formatBytes } from '../../../lib/browserTools';
@@ -26,6 +25,9 @@ import { recordCanvas, recordSupport, videoSize } from '../../../lib/globe/recor
 import { canEncodeAac, encodeAac, readMusic, renderMusic, type Music } from '../../../lib/globe/audio';
 import { canEncodeOffline, encodeOffline } from '../../../lib/globe/encode';
 import type { GlobeOptions, ShapeId, Stop } from '../../../lib/globe/types';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel, PreviewScrubber } from '../media/MediaLayout';
+import { ToolNotes } from '../../common/ToolNotes';
 import { fitBox } from '../../../lib/previewBox';
 
 const STORAGE_KEY = 'mdu_globe_video_v1';
@@ -385,184 +387,179 @@ export const GlobeVideoMaker: React.FC<{ preset?: string }> = ({ preset }) => {
   const ratio = `${full.width} / ${full.height}`;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={card}>
-        <h2 className={heading}>{ui.preview}</h2>
-        <div className="mt-3 flex justify-center rounded-xl bg-slate-900 p-2">
-          <canvas ref={canvas} width={previewW} height={previewH} style={fitBox(ratio)} className="rounded-lg" role="img" aria-label={`${stops[0]!.label} to ${stops[stops.length - 1]!.label}`} />
-        </div>
-        <div className="mt-3 flex items-center gap-3">
-          <button type="button" onClick={togglePlay} disabled={recording} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40">
-            {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}{playing ? ui.pause : ui.play}
-          </button>
-          <input type="range" min={0} max={timeline.duration} step={0.05} value={time} disabled={recording} aria-label={ui.preview} onChange={(event) => { setPlaying(false); setTime(Number(event.target.value)); }} className="w-full accent-orange-700" />
-          <span className="w-12 text-right text-xs font-semibold text-slate-700">{time.toFixed(1)}s</span>
-        </div>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.startFrom}</p>
-          <div role="group" aria-label={ui.startFrom} className="flex flex-wrap gap-2">
-            {GLOBE_PRESETS.map((item) => {
-              const page = GLOBE_PAGES.find((entry) => entry.preset === item.id);
-              const selected = preset === item.id;
-              const look = `inline-flex min-h-10 items-center rounded-lg border px-3 py-2 text-xs font-semibold transition ${selected ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
-              const name = (ui.presets as Record<string, string>)[item.id];
-              return page ? <Link key={item.id} to={page.path} aria-current={selected ? 'page' : undefined} className={look}>{name}</Link> : <button key={item.id} type="button" aria-pressed={selected} onClick={() => applyPreset(item.id)} className={look}>{name}</button>;
-            })}
-          </div></div>
-        <h2 className={heading}>{ui.places}</h2>
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.layout}</p>
-          <ChoiceButtons label={ui.layout} value={layout} onChange={(value) => changeLayout(value as GlobeOptions['layout'])} options={names(ui.layouts)} />
-          <p className="mt-1 text-[11px] text-slate-500">{(ui.layoutHints as Record<string, string>)[layout]}</p></div>
-        <p className="text-xs text-slate-600">{layout === 'chain' ? ui.placesHint : ui.placesHintMany}</p>
-        {stops.map((stop, index) => (
-          <StopEditor key={index} title={titleFor(index)} stop={stop} onChange={(next) => setStop(index, next)} onRemove={removable(index) ? () => setStops(stops.filter((_, i) => i !== index)) : undefined} photo={photoOf(stop)} onPhoto={(file) => void setPhoto(index, file)} onPlace={() => void fillPlace(index)} placeBusy={placeBusy === index} credit={stop.photoId ? creditStore.current.get(stop.photoId) ?? null : null} />
-        ))}
-        <div className="flex flex-wrap gap-2">
-          {layout === 'chain' && (
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50">
-              {ui.gpx}<input type="file" accept=".gpx,application/gpx+xml,text/xml" className="sr-only" onChange={(event) => { void importGpx(event.target.files?.[0] ?? null); event.target.value = ''; }} />
-            </label>
-          )}
-          {layout === 'chain' && <button type="button" onClick={swap} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50"><ArrowUp className="h-4 w-4" aria-hidden="true" /><ArrowDown className="-ml-3 h-4 w-4" aria-hidden="true" />{ui.swap}</button>}
-          {stops.length < maxStops && <button type="button" onClick={addStop} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50"><Plus className="h-4 w-4" aria-hidden="true" />{layout === 'chain' ? ui.addStop : ui.addPlace}</button>}
-        </div>
-        <button type="button" onClick={() => void fillEmpty()} disabled={placeBusy >= 0} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-50">{placeBusy >= 0 ? ui.placeLoading : ui.placeFill}</button>
-        {same && <Note>{ui.sameStops}</Note>}
-        {notice && <Note>{notice}</Note>}
-      </section>
-
-      <section className={`${card} space-y-4`}>
-        <h2 className={heading}>{ui.look}</h2>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-          {GLOBE_STYLES.map((style) => <StyleThumb key={style.id} id={style.id} chosen={options.styleId === style.id} onPick={() => update({ styleId: style.id })} />)}
-        </div>
-        <AdvancedOptions>
-        <div className="space-y-3">
-          {layout === 'chain' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.motion}</p><ChoiceButtons label={ui.motion} value={options.motion} onChange={(value) => update({ motion: value as GlobeOptions['motion'] })} options={names(ui.motions)} /></div>}
-          {layout !== 'visited' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.line}</p><ChoiceButtons label={ui.line} value={options.line} onChange={(value) => update({ line: value as GlobeOptions['line'] })} options={names(ui.lines)} /></div>}
-          {layout !== 'visited' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.arc}</p><ChoiceButtons label={ui.arc} value={options.arc} onChange={(value) => update({ arc: value as GlobeOptions['arc'] })} options={names(ui.arcs)} /></div>}
-          {layout !== 'visited' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.mover}</p><ChoiceButtons label={ui.mover} value={options.mover} onChange={(value) => update({ mover: value as GlobeOptions['mover'], ...(value === 'plane' || value === 'face' ? { arc: 'lifted' as const } : value === 'dot' || value === 'none' ? {} : { arc: 'flat' as const }) })} options={names(ui.movers)} />{['train', 'car', 'bus', 'ship'].includes(options.mover) && <p className="mt-1 text-[11px] text-slate-500">{ui.moverNote}</p>}
-            {(options.mover === 'face' || options.legMovers.includes('face')) && (
-              <div className="mt-2 space-y-2 rounded-xl border border-slate-200 bg-white p-3">
+    <MediaLayout
+      panelFirst
+      options={<>
+        <MakerSection step={1} title={ui.places} openAlways rememberAs="globe-1">
+          <div className="space-y-3">
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.startFrom}</p>
+              <div role="group" aria-label={ui.startFrom} className="flex flex-wrap gap-2">
+                {GLOBE_PRESETS.map((item) => {
+                  const page = GLOBE_PAGES.find((entry) => entry.preset === item.id);
+                  const selected = preset === item.id;
+                  const look = `inline-flex min-h-10 items-center rounded-lg border px-3 py-2 text-xs font-semibold transition ${selected ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
+                  const name = (ui.presets as Record<string, string>)[item.id];
+                  return page ? <Link key={item.id} to={page.path} aria-current={selected ? 'page' : undefined} className={look}>{name}</Link> : <button key={item.id} type="button" aria-pressed={selected} onClick={() => applyPreset(item.id)} className={look}>{name}</button>;
+                })}
+              </div></div>
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.layout}</p>
+              <ChoiceButtons label={ui.layout} value={layout} onChange={(value) => changeLayout(value as GlobeOptions['layout'])} options={names(ui.layouts)} />
+              <p className="mt-1 text-[11px] text-slate-500">{(ui.layoutHints as Record<string, string>)[layout]}</p></div>
+            <p className="text-xs text-slate-600">{layout === 'chain' ? ui.placesHint : ui.placesHintMany}</p>
+            {stops.map((stop, index) => (
+              <StopEditor key={index} title={titleFor(index)} stop={stop} onChange={(next) => setStop(index, next)} onRemove={removable(index) ? () => setStops(stops.filter((_, i) => i !== index)) : undefined} photo={photoOf(stop)} onPhoto={(file) => void setPhoto(index, file)} onPlace={() => void fillPlace(index)} placeBusy={placeBusy === index} credit={stop.photoId ? creditStore.current.get(stop.photoId) ?? null : null} />
+            ))}
+            <div className="flex flex-wrap gap-2">
+              {layout === 'chain' && (
                 <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50">
-                  <ImageIcon className="h-4 w-4" aria-hidden="true" />{face ? ui.faceChange : ui.faceAdd}
-                  <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addFace(file); }} />
+                  {ui.gpx}<input type="file" accept=".gpx,application/gpx+xml,text/xml" className="sr-only" onChange={(event) => { void importGpx(event.target.files?.[0] ?? null); event.target.value = ''; }} />
                 </label>
-                {!face && <p className="text-[11px] text-slate-500">{ui.faceNeeded}</p>}
-                {face && faceBadge && <div className="flex items-center gap-3">
-                  <img src={faceBadge.toDataURL('image/jpeg', 0.8)} alt="" className="h-16 w-16 rounded-full border-2 border-white object-cover shadow" />
-                  <div className="flex-1 space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700">{ui.faceZoom}<input type="range" min={1} max={3} step={0.05} value={face.zoom} onChange={(event) => setFace({ ...face, zoom: Number(event.target.value) })} className="w-full accent-orange-700" /></label>
-                    <label className="block text-[11px] font-semibold text-slate-700">{ui.faceLeftRight}<input type="range" min={-1} max={1} step={0.05} value={face.x} onChange={(event) => setFace({ ...face, x: Number(event.target.value) })} className="w-full accent-orange-700" /></label>
-                    <label className="block text-[11px] font-semibold text-slate-700">{ui.faceUpDown}<input type="range" min={-1} max={1} step={0.05} value={face.y} onChange={(event) => setFace({ ...face, y: Number(event.target.value) })} className="w-full accent-orange-700" /></label>
+              )}
+              {layout === 'chain' && <button type="button" onClick={swap} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50"><ArrowUp className="h-4 w-4" aria-hidden="true" /><ArrowDown className="-ml-3 h-4 w-4" aria-hidden="true" />{ui.swap}</button>}
+              {stops.length < maxStops && <button type="button" onClick={addStop} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50"><Plus className="h-4 w-4" aria-hidden="true" />{layout === 'chain' ? ui.addStop : ui.addPlace}</button>}
+            </div>
+            <button type="button" onClick={() => void fillEmpty()} disabled={placeBusy >= 0} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-50">{placeBusy >= 0 ? ui.placeLoading : ui.placeFill}</button>
+            {same && <Note>{ui.sameStops}</Note>}
+            {notice && <Note>{notice}</Note>}
+          </div>
+        </MakerSection>
+        <MakerSection step={2} title={ui.look} openOnDesktop rememberAs="globe-2">
+          <div className="space-y-4">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+              {GLOBE_STYLES.map((style) => <StyleThumb key={style.id} id={style.id} chosen={options.styleId === style.id} onPick={() => update({ styleId: style.id })} />)}
+            </div>
+            <div>
+            <div className="space-y-3">
+              {layout === 'chain' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.motion}</p><ChoiceButtons label={ui.motion} value={options.motion} onChange={(value) => update({ motion: value as GlobeOptions['motion'] })} options={names(ui.motions)} /></div>}
+              {layout !== 'visited' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.line}</p><ChoiceButtons label={ui.line} value={options.line} onChange={(value) => update({ line: value as GlobeOptions['line'] })} options={names(ui.lines)} /></div>}
+              {layout !== 'visited' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.arc}</p><ChoiceButtons label={ui.arc} value={options.arc} onChange={(value) => update({ arc: value as GlobeOptions['arc'] })} options={names(ui.arcs)} /></div>}
+              {layout !== 'visited' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.mover}</p><ChoiceButtons label={ui.mover} value={options.mover} onChange={(value) => update({ mover: value as GlobeOptions['mover'], ...(value === 'plane' || value === 'face' ? { arc: 'lifted' as const } : value === 'dot' || value === 'none' ? {} : { arc: 'flat' as const }) })} options={names(ui.movers)} />{['train', 'car', 'bus', 'ship'].includes(options.mover) && <p className="mt-1 text-[11px] text-slate-500">{ui.moverNote}</p>}
+                {(options.mover === 'face' || options.legMovers.includes('face')) && (
+                  <div className="mt-2 space-y-2 rounded-xl border border-slate-200 bg-white p-3">
+                    <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50">
+                      <ImageIcon className="h-4 w-4" aria-hidden="true" />{face ? ui.faceChange : ui.faceAdd}
+                      <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addFace(file); }} />
+                    </label>
+                    {!face && <p className="text-[11px] text-slate-500">{ui.faceNeeded}</p>}
+                    {face && faceBadge && <div className="flex items-center gap-3">
+                      <img src={faceBadge.toDataURL('image/jpeg', 0.8)} alt="" className="h-16 w-16 rounded-full border-2 border-white object-cover shadow" />
+                      <div className="flex-1 space-y-1">
+                        <label className="block text-[11px] font-semibold text-slate-700">{ui.faceZoom}<input type="range" min={1} max={3} step={0.05} value={face.zoom} onChange={(event) => setFace({ ...face, zoom: Number(event.target.value) })} className="w-full accent-orange-700" /></label>
+                        <label className="block text-[11px] font-semibold text-slate-700">{ui.faceLeftRight}<input type="range" min={-1} max={1} step={0.05} value={face.x} onChange={(event) => setFace({ ...face, x: Number(event.target.value) })} className="w-full accent-orange-700" /></label>
+                        <label className="block text-[11px] font-semibold text-slate-700">{ui.faceUpDown}<input type="range" min={-1} max={1} step={0.05} value={face.y} onChange={(event) => setFace({ ...face, y: Number(event.target.value) })} className="w-full accent-orange-700" /></label>
+                      </div>
+                      <button type="button" onClick={() => void addFace(null)} className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50">{ui.faceRemove}</button>
+                    </div>}
                   </div>
-                  <button type="button" onClick={() => void addFace(null)} className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50">{ui.faceRemove}</button>
-                </div>}
+                )}</div>}
+              <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.pin}</p><ChoiceButtons label={ui.pin} value={options.pin} onChange={(value) => update({ pin: value as GlobeOptions['pin'] })} options={names(ui.pins)} /></div>
+              {layout === 'chain' && stops.length > 2 && (
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.perLeg}</p>
+                  <div className="space-y-2">{legMovers.map((leg, i) => (
+                    <div key={i}><p className="text-[11px] font-semibold text-slate-600">{stops[i]!.label} → {stops[i + 1]!.label}</p>
+                      <ChoiceButtons label={`${ui.perLeg} ${i + 1}`} value={leg} onChange={(value) => setLeg(i, value)} options={[{ value: 'same', label: ui.sameVehicle }, ...names(ui.movers).filter((item) => item.value !== 'none')]} /></div>
+                  ))}</div></div>
+              )}
+              <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.routeColour}</p>
+                <div role="group" aria-label={ui.routeColour} className="flex flex-wrap gap-2">
+                  <button type="button" aria-pressed={!options.routeColor} onClick={() => update({ routeColor: '' })} className={`min-h-10 rounded-lg border px-3 text-xs font-semibold ${!options.routeColor ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{ui.lookColour}</button>
+                  {ROUTE_COLOURS.map((colour) => <button key={colour} type="button" aria-label={colour} aria-pressed={options.routeColor === colour} onClick={() => update({ routeColor: colour })} style={{ background: colour }} className={`h-10 w-10 rounded-full border-2 ${options.routeColor === colour ? 'border-slate-900' : 'border-slate-200'}`} />)}
+                </div></div>
+              {layout !== 'visited' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.distance}</p><ChoiceButtons label={ui.distance} value={options.distance} onChange={(value) => update({ distance: value as GlobeOptions['distance'] })} options={names(ui.distances)} /></div>}
+              <Toggle label={ui.night} hint={ui.nightHint} checked={options.night} onChange={(value) => update({ night: value })} />
+              <Toggle label={ui.highlight} hint={ui.highlightHint} checked={options.highlight} onChange={(value) => update({ highlight: value })} />
+              <Toggle label={ui.labels} checked={options.labels} onChange={(value) => update({ labels: value })} />
+              <label className="block text-xs font-semibold text-slate-700">{ui.caption}
+                <input value={options.caption} maxLength={60} placeholder={ui.captionPlaceholder} onChange={(event) => update({ caption: event.target.value })} className={fieldClass} />
+              </label>
+              <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-3">
+                <p className="text-xs font-bold text-slate-800">{ui.cardsTitle}</p>
+                <p className="text-[11px] text-slate-500">{ui.cardsHint.replace('{intro}', String(INTRO_SECONDS)).replace('{outro}', String(OUTRO_SECONDS))}</p>
+                <label className="block text-xs font-semibold text-slate-700">{ui.introTitle}<input value={options.introTitle} maxLength={60} placeholder={ui.introTitlePlaceholder} onChange={(event) => update({ introTitle: event.target.value })} className={fieldClass} /></label>
+                <label className="block text-xs font-semibold text-slate-700">{ui.introSub}<input value={options.introSub} maxLength={80} onChange={(event) => update({ introSub: event.target.value })} className={fieldClass} /></label>
+                <label className="block text-xs font-semibold text-slate-700">{ui.outroTitle}<input value={options.outroTitle} maxLength={60} placeholder={ui.outroTitlePlaceholder} onChange={(event) => update({ outroTitle: event.target.value })} className={fieldClass} /></label>
+                <label className="block text-xs font-semibold text-slate-700">{ui.outroSub}<input value={options.outroSub} maxLength={80} placeholder={ui.outroSubPlaceholder} onChange={(event) => update({ outroSub: event.target.value })} className={fieldClass} /></label>
+                <Toggle label={ui.facts} hint={ui.factsHint} checked={options.facts} onChange={(value) => update({ facts: value })} />
               </div>
-            )}</div>}
-          <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.pin}</p><ChoiceButtons label={ui.pin} value={options.pin} onChange={(value) => update({ pin: value as GlobeOptions['pin'] })} options={names(ui.pins)} /></div>
-          {layout === 'chain' && stops.length > 2 && (
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.perLeg}</p>
-              <div className="space-y-2">{legMovers.map((leg, i) => (
-                <div key={i}><p className="text-[11px] font-semibold text-slate-600">{stops[i]!.label} → {stops[i + 1]!.label}</p>
-                  <ChoiceButtons label={`${ui.perLeg} ${i + 1}`} value={leg} onChange={(value) => setLeg(i, value)} options={[{ value: 'same', label: ui.sameVehicle }, ...names(ui.movers).filter((item) => item.value !== 'none')]} /></div>
-              ))}</div></div>
-          )}
-          <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.routeColour}</p>
-            <div role="group" aria-label={ui.routeColour} className="flex flex-wrap gap-2">
-              <button type="button" aria-pressed={!options.routeColor} onClick={() => update({ routeColor: '' })} className={`min-h-10 rounded-lg border px-3 text-xs font-semibold ${!options.routeColor ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{ui.lookColour}</button>
-              {ROUTE_COLOURS.map((colour) => <button key={colour} type="button" aria-label={colour} aria-pressed={options.routeColor === colour} onClick={() => update({ routeColor: colour })} style={{ background: colour }} className={`h-10 w-10 rounded-full border-2 ${options.routeColor === colour ? 'border-slate-900' : 'border-slate-200'}`} />)}
-            </div></div>
-          {layout !== 'visited' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.distance}</p><ChoiceButtons label={ui.distance} value={options.distance} onChange={(value) => update({ distance: value as GlobeOptions['distance'] })} options={names(ui.distances)} /></div>}
-          <Toggle label={ui.night} hint={ui.nightHint} checked={options.night} onChange={(value) => update({ night: value })} />
-          <Toggle label={ui.highlight} hint={ui.highlightHint} checked={options.highlight} onChange={(value) => update({ highlight: value })} />
-          <Toggle label={ui.labels} checked={options.labels} onChange={(value) => update({ labels: value })} />
-          <label className="block text-xs font-semibold text-slate-700">{ui.caption}
-            <input value={options.caption} maxLength={60} placeholder={ui.captionPlaceholder} onChange={(event) => update({ caption: event.target.value })} className={fieldClass} />
-          </label>
-          <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-3">
-            <p className="text-xs font-bold text-slate-800">{ui.cardsTitle}</p>
-            <p className="text-[11px] text-slate-500">{ui.cardsHint.replace('{intro}', String(INTRO_SECONDS)).replace('{outro}', String(OUTRO_SECONDS))}</p>
-            <label className="block text-xs font-semibold text-slate-700">{ui.introTitle}<input value={options.introTitle} maxLength={60} placeholder={ui.introTitlePlaceholder} onChange={(event) => update({ introTitle: event.target.value })} className={fieldClass} /></label>
-            <label className="block text-xs font-semibold text-slate-700">{ui.introSub}<input value={options.introSub} maxLength={80} onChange={(event) => update({ introSub: event.target.value })} className={fieldClass} /></label>
-            <label className="block text-xs font-semibold text-slate-700">{ui.outroTitle}<input value={options.outroTitle} maxLength={60} placeholder={ui.outroTitlePlaceholder} onChange={(event) => update({ outroTitle: event.target.value })} className={fieldClass} /></label>
-            <label className="block text-xs font-semibold text-slate-700">{ui.outroSub}<input value={options.outroSub} maxLength={80} placeholder={ui.outroSubPlaceholder} onChange={(event) => update({ outroSub: event.target.value })} className={fieldClass} /></label>
-            <Toggle label={ui.facts} hint={ui.factsHint} checked={options.facts} onChange={(value) => update({ facts: value })} />
+            </div>
+            </div>
           </div>
-        </div>
-        </AdvancedOptions>
-      </section>
-
-      <section className={`${card} space-y-4`}>
-        <h2 className={heading}>{ui.brandMusic}</h2>
-        <div>
-          <p className="mb-1 text-xs font-semibold text-slate-700">{ui.logo}</p>
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50"><ImageIcon className="h-4 w-4" aria-hidden="true" />{logo ? ui.changeLogo : ui.addLogo}
-              <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addLogo(file); }} /></label>
-            {logo && <><img src={logoThumb} alt="" className="h-11 max-w-[5rem] rounded-lg border border-slate-200 bg-slate-100 object-contain" /><button type="button" onClick={() => void addLogo(null)} className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50">{ui.removeLogo}</button></>}
+        </MakerSection>
+        <MakerSection step={3} title={ui.brandMusic} openOnDesktop rememberAs="globe-3">
+          <div className="space-y-4">
+            <div>
+              <p className="mb-1 text-xs font-semibold text-slate-700">{ui.logo}</p>
+              <div className="flex flex-wrap items-center gap-2">
+                <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50"><ImageIcon className="h-4 w-4" aria-hidden="true" />{logo ? ui.changeLogo : ui.addLogo}
+                  <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addLogo(file); }} /></label>
+                {logo && <><img src={logoThumb} alt="" className="h-11 max-w-[5rem] rounded-lg border border-slate-200 bg-slate-100 object-contain" /><button type="button" onClick={() => void addLogo(null)} className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50">{ui.removeLogo}</button></>}
+              </div>
+              {logo && <div className="mt-2 space-y-2"><ChoiceButtons label={ui.logoCorner} value={options.logoCorner} onChange={(value) => update({ logoCorner: value as GlobeOptions['logoCorner'] })} options={names(ui.corners)} /><ChoiceButtons label={ui.logoSize} value={options.logoSize} onChange={(value) => update({ logoSize: value as GlobeOptions['logoSize'] })} options={names(ui.logoSizes)} /></div>}
+            </div>
+            <div>
+              <p className="mb-1 text-xs font-semibold text-slate-700">{ui.music}</p>
+              <div className="flex flex-wrap items-center gap-2">
+                <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50"><MusicIcon className="h-4 w-4" aria-hidden="true" />{music ? ui.changeMusic : ui.addMusic}
+                  <input type="file" accept="audio/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addMusic(file); }} /></label>
+                {music && <><span className="max-w-[12rem] truncate text-xs text-slate-700" title={music.name}>{music.name}</span><button type="button" onClick={() => void addMusic(null)} className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50">{ui.removeMusic}</button></>}
+              </div>
+              {music && <label className="mt-2 block text-xs font-semibold text-slate-700"><span className="flex justify-between"><span>{ui.volume}</span><span className="font-bold text-slate-900">{volume}%</span></span><input type="range" min={0} max={100} step={5} value={volume} onChange={(event) => { setVolume(Number(event.target.value)); setResult(null); }} className="mt-1 w-full accent-orange-700" /></label>}
+              <p className="mt-1 text-[11px] text-slate-500">{ui.musicHint}</p>
+              {musicFallsBack && <Note>{ui.musicQuick}</Note>}
+            </div>
           </div>
-          {logo && <div className="mt-2 space-y-2"><ChoiceButtons label={ui.logoCorner} value={options.logoCorner} onChange={(value) => update({ logoCorner: value as GlobeOptions['logoCorner'] })} options={names(ui.corners)} /><ChoiceButtons label={ui.logoSize} value={options.logoSize} onChange={(value) => update({ logoSize: value as GlobeOptions['logoSize'] })} options={names(ui.logoSizes)} /></div>}
-        </div>
-        <div>
-          <p className="mb-1 text-xs font-semibold text-slate-700">{ui.music}</p>
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50"><MusicIcon className="h-4 w-4" aria-hidden="true" />{music ? ui.changeMusic : ui.addMusic}
-              <input type="file" accept="audio/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addMusic(file); }} /></label>
-            {music && <><span className="max-w-[12rem] truncate text-xs text-slate-700" title={music.name}>{music.name}</span><button type="button" onClick={() => void addMusic(null)} className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50">{ui.removeMusic}</button></>}
+        </MakerSection>
+        <MakerSection step={4} title={ui.shape} openOnDesktop rememberAs="globe-4">
+          <div className="space-y-4">
+            <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as ShapeId }); setResult(null); setPicture(null); }} options={names(ui.shapes)} />
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
+              <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { setSaved({ ...saved, quality: value === '2160' ? 2160 : value === '1080' ? 1080 : 720 }); setResult(null); setPicture(null); }} options={names(ui.qualities).filter((item) => item.value !== '2160' || fourK.ok || quality === 2160)} />
+              {quality === 2160 && <p className="mt-1 text-[11px] text-slate-500">{ui.fourKHint}</p>}</div>
+            {smooth.ok && (
+              <>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.mode}</p>
+                  <ChoiceButtons label={ui.mode} value={mode} onChange={(value) => { setSaved({ ...saved, mode: value === 'quick' ? 'quick' : 'smooth' }); setResult(null); }} options={names(ui.modes)} />
+                  <p className="mt-1 text-[11px] text-slate-500">{mode === 'smooth' ? ui.smoothHint : ui.quickHint}</p></div>
+                {mode === 'smooth' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.frameRate}</p>
+                  <ChoiceButtons label={ui.frameRate} value={String(fps)} onChange={(value) => { setSaved({ ...saved, fps: value === '60' ? 60 : 30 }); setResult(null); }} options={names(ui.frameRates)} /></div>}
+              </>
+            )}
+            <label className="block text-xs font-semibold text-slate-700"><span className="flex justify-between"><span>{ui.seconds}</span><span className="font-bold text-slate-900">{seconds} s{(hasIntro(options) || hasOutro(options)) ? ` + ${((hasIntro(options) ? INTRO_SECONDS : 0) + (hasOutro(options) ? OUTRO_SECONDS : 0)).toFixed(1).replace('.0', '')} s cards` : ''}</span></span>
+              <input type="range" min={minSeconds} max={30} step={1} value={seconds} onChange={(event) => update({ seconds: Number(event.target.value) })} className="mt-1 w-full accent-orange-700" />
+            </label>
+            <p className="text-[11px] text-slate-500">{useSmooth ? ui.fpsSmooth.replace('{fps}', String(fps)) : ui.fps}</p>
           </div>
-          {music && <label className="mt-2 block text-xs font-semibold text-slate-700"><span className="flex justify-between"><span>{ui.volume}</span><span className="font-bold text-slate-900">{volume}%</span></span><input type="range" min={0} max={100} step={5} value={volume} onChange={(event) => { setVolume(Number(event.target.value)); setResult(null); }} className="mt-1 w-full accent-orange-700" /></label>}
-          <p className="mt-1 text-[11px] text-slate-500">{ui.musicHint}</p>
-          {musicFallsBack && <Note>{ui.musicQuick}</Note>}
-        </div>
-      </section>
-
-      <section className={`${card} space-y-4`}>
-        <h2 className={heading}>{ui.shape}</h2>
-        <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as ShapeId }); setResult(null); setPicture(null); }} options={names(ui.shapes)} />
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
-          <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { setSaved({ ...saved, quality: value === '2160' ? 2160 : value === '1080' ? 1080 : 720 }); setResult(null); setPicture(null); }} options={names(ui.qualities).filter((item) => item.value !== '2160' || fourK.ok || quality === 2160)} />
-          {quality === 2160 && <p className="mt-1 text-[11px] text-slate-500">{ui.fourKHint}</p>}</div>
-        {smooth.ok && (
-          <>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.mode}</p>
-              <ChoiceButtons label={ui.mode} value={mode} onChange={(value) => { setSaved({ ...saved, mode: value === 'quick' ? 'quick' : 'smooth' }); setResult(null); }} options={names(ui.modes)} />
-              <p className="mt-1 text-[11px] text-slate-500">{mode === 'smooth' ? ui.smoothHint : ui.quickHint}</p></div>
-            {mode === 'smooth' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.frameRate}</p>
-              <ChoiceButtons label={ui.frameRate} value={String(fps)} onChange={(value) => { setSaved({ ...saved, fps: value === '60' ? 60 : 30 }); setResult(null); }} options={names(ui.frameRates)} /></div>}
-          </>
-        )}
-        <label className="block text-xs font-semibold text-slate-700"><span className="flex justify-between"><span>{ui.seconds}</span><span className="font-bold text-slate-900">{seconds} s{(hasIntro(options) || hasOutro(options)) ? ` + ${((hasIntro(options) ? INTRO_SECONDS : 0) + (hasOutro(options) ? OUTRO_SECONDS : 0)).toFixed(1).replace('.0', '')} s cards` : ''}</span></span>
-          <input type="range" min={minSeconds} max={30} step={1} value={seconds} onChange={(event) => update({ seconds: Number(event.target.value) })} className="mt-1 w-full accent-orange-700" />
-        </label>
-        <p className="text-[11px] text-slate-500">{useSmooth ? ui.fpsSmooth.replace('{fps}', String(fps)) : ui.fps}</p>
-        <p className="text-[11px] text-slate-500">{ui.credit}</p>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        {!canMake && <Note>{ui.noRecord}</Note>}
-        {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.05 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
-        {recording
-          ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
-          : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake || same}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
-        {message && <Note>{message}</Note>}
-        {result && (
-          <div className="space-y-3 rounded-xl border border-green-200 bg-green-50 p-3">
-            <video src={result.url} controls playsInline className="mx-auto max-h-[70vh] w-full max-w-md rounded-lg bg-black" style={{ aspectRatio: ratio }} />
-            <p className="text-xs text-slate-700">{result.extension === 'mp4' ? (wasSmooth ? ui.smoothNote.replace('{fps}', String(fps)) : ui.mp4Note) : ui.webmNote}</p>
-            {result.slow > 0 && <Note>{ui.slowNote.replace('{fps}', String(result.slow))}</Note>}
-            <SaveResult href={result.url} name={result.name} label={ui.ready} saveLabel={ui.saveVideo} detail={formatBytes(result.size)} />
-          </div>
-        )}
-        <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={savePicture} disabled={recording} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
-          {picture && <div className="w-full"><SaveResult href={picture.url} name={picture.name} label={ui.pictureReady} saveLabel={ui.savePicture} /></div>}
-          <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={reset} disabled={recording} />
-        </div>
-      </section>
-    </div>
+        </MakerSection>
+        <ToolNotes folded items={[ui.credit]} />
+      </>}
+      panel={(
+        <MediaPanel>
+            <div className="flex justify-center rounded-lg bg-slate-900 p-2">
+              <canvas ref={canvas} width={previewW} height={previewH} style={fitBox(ratio, 46, 26)} className="rounded-lg" role="img" aria-label={`${stops[0]!.label} to ${stops[stops.length - 1]!.label}`} />
+            </div>
+            <PreviewScrubber playing={playing} onToggle={togglePlay} disabled={recording} max={timeline.duration} value={time} onSeek={(seconds) => { setPlaying(false); setTime(seconds); }} playLabel={ui.play} pauseLabel={ui.pause} label={ui.preview} />
+            {!canMake && <Note>{ui.noRecord}</Note>}
+            {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.05 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
+            {recording
+              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
+              : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake || same}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
+            {message && <Note>{message}</Note>}
+            {result && (
+              <div className="space-y-3 rounded-xl border border-green-200 bg-green-50 p-3">
+                <details className="rounded-lg border border-slate-200 bg-white p-2"><summary className="cursor-pointer text-xs font-semibold text-slate-700">Watch the saved video</summary><video src={result.url} controls playsInline className="mx-auto mt-2 max-h-[50vh] w-full max-w-md rounded-lg bg-black" style={{ aspectRatio: ratio }} /></details>
+                <p className="text-xs text-slate-700">{result.extension === 'mp4' ? (wasSmooth ? ui.smoothNote.replace('{fps}', String(fps)) : ui.mp4Note) : ui.webmNote}</p>
+                {result.slow > 0 && <Note>{ui.slowNote.replace('{fps}', String(result.slow))}</Note>}
+                <SaveResult href={result.url} name={result.name} label={ui.ready} saveLabel={ui.saveVideo} detail={formatBytes(result.size)} />
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={savePicture} disabled={recording} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
+              {picture && <div className="w-full"><SaveResult href={picture.url} name={picture.name} label={ui.pictureReady} saveLabel={ui.savePicture} /></div>}
+              <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={reset} disabled={recording} />
+            </div>
+        </MediaPanel>
+      )}
+    />
   );
 };
 

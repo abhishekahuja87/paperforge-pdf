@@ -52,7 +52,7 @@ export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesk
         >
           <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${open ? 'bg-orange-700 text-white' : 'bg-slate-100 text-slate-700'}`}>{step}</span>
           <span className="min-w-0 flex-1">
-            <span className="block text-sm font-bold text-slate-900">{title}</span>
+            <span className="block text-sm font-bold text-slate-900">{title.replace(/^\d+[.)]\s+/, '')}</span>
             {summary && !open && <span className="block truncate text-[11px] font-normal text-slate-500">{summary}</span>}
           </span>
           <ChevronDown className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />

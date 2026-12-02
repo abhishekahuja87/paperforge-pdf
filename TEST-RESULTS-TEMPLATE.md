@@ -506,3 +506,6 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L163 | Voice recorder records, pauses, mixes music under the voice and saves | | |
 | L164 | Audio cutter: zoom in/out/to selection; several parts listed, reordered, ticked and joined; saved length matches | | |
 | L165 | Audio cutter: three play buttons, 'now playing' bar, highlighted part and file, per-file Play and Show | | |
+| L166 | Audio and video pages: wide page with a sticky panel on the right; numbered sections; Good to know closed at the end; Start again needs two taps | | |
+| L167 | Audio cutter and the audio file tools: "Try a sample tune" loads; the speed changer's sample updates as the slider moves | | |
+| L168 | White noise, binaural beats, metronome: the preview plays on repeat and changes with each choice | | |
