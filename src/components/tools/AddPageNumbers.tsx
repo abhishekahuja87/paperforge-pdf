@@ -20,6 +20,8 @@ import {
 } from '../../lib/pdf/pageNumbers';
 import { generatePdfFilename } from '../../lib/pdf/naming';
 import { useProtectedPdf } from '../common/ProtectedPdfGate';
+import { MakerSection } from '../common/MakerSection';
+import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const AddPageNumbers: React.FC = () => {
   const { prepare, dialog: passwordDialog } = useProtectedPdf();
@@ -154,6 +156,202 @@ export const AddPageNumbers: React.FC = () => {
     { id: 'hyphen', label: 'Hyphenated', preview: '- 1 -' },
   ];
 
+  if (file) return (
+    <>
+      {passwordDialog}
+      <MediaLayout narrow
+        options={<>
+          <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
+          <MakerSection step={1} title="Page numbers" openAlways>
+            <div className="space-y-5">
+              {/* Position Selector (Visual Grid) */}
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-slate-700">Placement Position</label>
+                <div className="grid grid-cols-3 gap-2">
+                  {positions.map((pos) => (
+                    <button
+                      key={pos.id}
+                      type="button"
+                      onClick={() => setPosition(pos.id)}
+                      className={`p-2.5 rounded-lg border text-center transition cursor-pointer text-xs ${
+                        position === pos.id
+                          ? 'border-indigo-600 bg-indigo-50 text-indigo-950 font-bold ring-1 ring-indigo-600'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                      }`}
+                    >
+                      {pos.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Format Selector */}
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-slate-700">Numbering Format</label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {formats.map((fmt) => (
+                    <button
+                      key={fmt.id}
+                      type="button"
+                      onClick={() => setFormat(fmt.id)}
+                      className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                        format === fmt.id
+                          ? 'border-indigo-600 bg-indigo-50/60 text-indigo-950 ring-1 ring-indigo-600'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                      }`}
+                    >
+                      <div className="text-xs font-semibold">{fmt.label}</div>
+                      <div className="text-[10px] text-indigo-600 font-mono mt-0.5">{fmt.preview}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Granular Adjustments */}
+              <AdvancedOptions>
+              <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="space-y-1">
+                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="AddPageNumbers-239">Typography Font</label>
+                    <select id="AddPageNumbers-239"
+                      value={fontChoice}
+                      onChange={(e) => setFontChoice(e.target.value as NumberingFont)}
+                      className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500"
+                    >
+                      <option value="helvetica">Standard Helvetica</option>
+                      <option value="helvetica-bold">Helvetica Bold</option>
+                      <option value="courier">Courier Monospace</option>
+                    </select>
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="AddPageNumbers-254">
+                      Font Size: <span className="text-indigo-600 font-bold">{fontSize}pt</span>
+                    </label>
+                    <input id="AddPageNumbers-254"
+                      type="range"
+                      min={8}
+                      max={16}
+                      value={fontSize}
+                      onChange={(e) => setFontSize(parseInt(e.target.value, 10))}
+                      className="w-full accent-indigo-600 cursor-pointer"
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="AddPageNumbers-268">
+                      Page Margin: <span className="text-indigo-600 font-bold">{margin}pt</span>
+                    </label>
+                    <input id="AddPageNumbers-268"
+                      type="range"
+                      min={15}
+                      max={60}
+                      value={margin}
+                      onChange={(e) => setMargin(parseInt(e.target.value, 10))}
+                      className="w-full accent-indigo-600 cursor-pointer"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid gap-3 pt-2 sm:grid-cols-2 border-t border-slate-200/60">
+                  <label className="block text-xs font-medium text-slate-700">
+                    Pages to number
+                    <select
+                      value={scope}
+                      onChange={(e) => setScope(e.target.value === 'custom' ? 'custom' : 'all')}
+                      className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+                    >
+                      <option value="all">All pages</option>
+                      <option value="custom">Selected pages only</option>
+                    </select>
+                  </label>
+                  {scope === 'custom' && (
+                    <label className="block text-xs font-medium text-slate-700">
+                      Page range
+                      <input
+                        type="text"
+                        value={rangeString}
+                        onChange={(e) => setRangeString(e.target.value)}
+                        placeholder="e.g. 2-5, 8"
+                        className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+                      />
+                    </label>
+                  )}
+                </div>
+
+                <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-slate-200/60">
+                  <label className="flex items-center space-x-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={skipFirstPage}
+                      onChange={(e) => setSkipFirstPage(e.target.checked)}
+                      className="rounded text-indigo-600 w-3.5 h-3.5 accent-indigo-600"
+                    />
+                    <span className="text-xs text-slate-700 font-medium">Skip first page (Cover page)</span>
+                  </label>
+
+                  <div className="flex items-center space-x-2">
+                    <span className="text-xs text-slate-600">Start count from:</span>
+                    <input id="AddPageNumbers-318" aria-label="Start page numbering from"
+                      type="number"
+                      min={1}
+                      max={9999}
+                      value={startNumber}
+                      onChange={(e) => setStartNumber(Math.max(1, parseInt(e.target.value, 10) || 1))}
+                      className="w-16 px-2 py-1 text-xs border border-slate-300 rounded-lg text-center bg-white"
+                    />
+                  </div>
+                </div>
+              </div>
+              </AdvancedOptions>
+            </div>
+          </MakerSection>
+        </>}
+        panel={(
+          <MediaPanel title="Your result">
+            {/* Error Message */}
+            {errorMessage && (
+              <div className="p-3 bg-red-50 text-red-700 rounded-lg text-xs flex items-center space-x-2">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{errorMessage}</span>
+              </div>
+            )}
+
+
+            {/* Action Buttons */}
+            <div className="pt-2 flex flex-col gap-3">
+              {(!downloadUrl || isOutOfSync) && (
+                <button
+                  onClick={handleApply}
+                  disabled={status === 'processing'}
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500 disabled:shadow-none bg-orange-700 hover:bg-orange-800 text-white"
+                >
+                  {status === 'processing' ? (
+                    <Sparkles className="w-4 h-4 animate-spin" />
+                  ) : isOutOfSync ? (
+                    <RefreshCw className="w-4 h-4" />
+                  ) : (
+                    <Hash className="w-4 h-4" />
+                  )}
+                  <span>
+                    {status === 'processing'
+                      ? 'Stamping Numbers...'
+                      : isOutOfSync
+                      ? 'Re-Stamp with New Settings'
+                      : 'Add Page Numbers'}
+                  </span>
+                </button>
+              )}
+              {downloadUrl && <SaveResult href={downloadUrl} name={downloadName} label="Your numbered PDF is ready" saveLabel="Save PDF" outdated={isOutOfSync} />}
+              {downloadUrl && !isOutOfSync && <StartOverButton onClick={handleReset}>Add numbers to another PDF</StartOverButton>}
+
+            </div>
+          </MediaPanel>
+        )}
+      />
+    </>
+  );
+
   return (
     <div className="min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6 space-y-4">
       {passwordDialog}
@@ -169,191 +367,6 @@ export const AddPageNumbers: React.FC = () => {
         <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs leading-relaxed text-rose-800">{errorMessage}</p>
       )}
 
-      {file && (
-        <div className="space-y-5">
-          {/* File Card */}
-          <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-
-          {/* Position Selector (Visual Grid) */}
-          <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">Placement Position</label>
-            <div className="grid grid-cols-3 gap-2">
-              {positions.map((pos) => (
-                <button
-                  key={pos.id}
-                  type="button"
-                  onClick={() => setPosition(pos.id)}
-                  className={`p-2.5 rounded-lg border text-center transition cursor-pointer text-xs ${
-                    position === pos.id
-                      ? 'border-indigo-600 bg-indigo-50 text-indigo-950 font-bold ring-1 ring-indigo-600'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
-                  }`}
-                >
-                  {pos.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Format Selector */}
-          <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">Numbering Format</label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {formats.map((fmt) => (
-                <button
-                  key={fmt.id}
-                  type="button"
-                  onClick={() => setFormat(fmt.id)}
-                  className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
-                    format === fmt.id
-                      ? 'border-indigo-600 bg-indigo-50/60 text-indigo-950 ring-1 ring-indigo-600'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
-                  }`}
-                >
-                  <div className="text-xs font-semibold">{fmt.label}</div>
-                  <div className="text-[10px] text-indigo-600 font-mono mt-0.5">{fmt.preview}</div>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Granular Adjustments */}
-          <AdvancedOptions>
-          <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-3">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="space-y-1">
-                <label className="block text-[11px] font-semibold text-slate-700" htmlFor="AddPageNumbers-239">Typography Font</label>
-                <select id="AddPageNumbers-239"
-                  value={fontChoice}
-                  onChange={(e) => setFontChoice(e.target.value as NumberingFont)}
-                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500"
-                >
-                  <option value="helvetica">Standard Helvetica</option>
-                  <option value="helvetica-bold">Helvetica Bold</option>
-                  <option value="courier">Courier Monospace</option>
-                </select>
-              </div>
-
-              <div className="space-y-1">
-                <label className="block text-[11px] font-semibold text-slate-700" htmlFor="AddPageNumbers-254">
-                  Font Size: <span className="text-indigo-600 font-bold">{fontSize}pt</span>
-                </label>
-                <input id="AddPageNumbers-254"
-                  type="range"
-                  min={8}
-                  max={16}
-                  value={fontSize}
-                  onChange={(e) => setFontSize(parseInt(e.target.value, 10))}
-                  className="w-full accent-indigo-600 cursor-pointer"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="block text-[11px] font-semibold text-slate-700" htmlFor="AddPageNumbers-268">
-                  Page Margin: <span className="text-indigo-600 font-bold">{margin}pt</span>
-                </label>
-                <input id="AddPageNumbers-268"
-                  type="range"
-                  min={15}
-                  max={60}
-                  value={margin}
-                  onChange={(e) => setMargin(parseInt(e.target.value, 10))}
-                  className="w-full accent-indigo-600 cursor-pointer"
-                />
-              </div>
-            </div>
-
-            <div className="grid gap-3 pt-2 sm:grid-cols-2 border-t border-slate-200/60">
-              <label className="block text-xs font-medium text-slate-700">
-                Pages to number
-                <select
-                  value={scope}
-                  onChange={(e) => setScope(e.target.value === 'custom' ? 'custom' : 'all')}
-                  className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
-                >
-                  <option value="all">All pages</option>
-                  <option value="custom">Selected pages only</option>
-                </select>
-              </label>
-              {scope === 'custom' && (
-                <label className="block text-xs font-medium text-slate-700">
-                  Page range
-                  <input
-                    type="text"
-                    value={rangeString}
-                    onChange={(e) => setRangeString(e.target.value)}
-                    placeholder="e.g. 2-5, 8"
-                    className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
-                  />
-                </label>
-              )}
-            </div>
-
-            <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-slate-200/60">
-              <label className="flex items-center space-x-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={skipFirstPage}
-                  onChange={(e) => setSkipFirstPage(e.target.checked)}
-                  className="rounded text-indigo-600 w-3.5 h-3.5 accent-indigo-600"
-                />
-                <span className="text-xs text-slate-700 font-medium">Skip first page (Cover page)</span>
-              </label>
-
-              <div className="flex items-center space-x-2">
-                <span className="text-xs text-slate-600">Start count from:</span>
-                <input id="AddPageNumbers-318" aria-label="Start page numbering from"
-                  type="number"
-                  min={1}
-                  max={9999}
-                  value={startNumber}
-                  onChange={(e) => setStartNumber(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                  className="w-16 px-2 py-1 text-xs border border-slate-300 rounded-lg text-center bg-white"
-                />
-              </div>
-            </div>
-          </div>
-          </AdvancedOptions>
-
-          {/* Error Message */}
-          {errorMessage && (
-            <div className="p-3 bg-red-50 text-red-700 rounded-lg text-xs flex items-center space-x-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{errorMessage}</span>
-            </div>
-          )}
-
-
-          {/* Action Buttons */}
-          {downloadUrl && <SaveResult href={downloadUrl} name={downloadName} label="Your numbered PDF is ready" saveLabel="Save PDF" outdated={isOutOfSync} />}
-          <div className="pt-2 flex flex-col gap-3">
-            {(!downloadUrl || isOutOfSync) && (
-              <button
-                onClick={handleApply}
-                disabled={status === 'processing'}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500 disabled:shadow-none bg-orange-700 hover:bg-orange-800 text-white"
-              >
-                {status === 'processing' ? (
-                  <Sparkles className="w-4 h-4 animate-spin" />
-                ) : isOutOfSync ? (
-                  <RefreshCw className="w-4 h-4" />
-                ) : (
-                  <Hash className="w-4 h-4" />
-                )}
-                <span>
-                  {status === 'processing'
-                    ? 'Stamping Numbers...'
-                    : isOutOfSync
-                    ? 'Re-Stamp with New Settings'
-                    : 'Add Page Numbers'}
-                </span>
-              </button>
-            )}
-            {downloadUrl && !isOutOfSync && <StartOverButton onClick={handleReset}>Add numbers to another PDF</StartOverButton>}
-
-          </div>
-        </div>
-      )}
     </div>
   );
 };

@@ -19,6 +19,20 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-02',
+    path: '/organize-pdf',
+    tool: 'Organize PDF',
+    title: 'Full screen pages, more room for options',
+    summary: 'Organize, Sign, Redact, Fill and Make fillable have a Full screen button, so you can work on the pages large. Across the PDF tools the options and pages get more width, with Save in a slimmer panel.',
+  },
+  {
+    date: '2026-12-02',
+    path: '/compress-pdf',
+    tool: 'Compress PDF',
+    title: 'Choices on the left, result on the right',
+    summary: 'Once a PDF is chosen, the settings sit on the left and the sizes, the main button and Save stay together in a panel on the right. The same layout now runs through every PDF tool, from Merge, Split and Organize to Sign, Redact and Protect.',
+  },
+  {
+    date: '2026-12-02',
     path: '/audio-cutter-and-joiner',
     tool: 'Audio Cutter and Joiner',
     title: 'Try it with a sample tune, result panel beside the wave',

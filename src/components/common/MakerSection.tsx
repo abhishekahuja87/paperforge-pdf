@@ -1,5 +1,5 @@
-import React, { useId, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import React, { useEffect, useId, useState } from 'react';
+import { ChevronDown, Maximize2, Minimize2 } from 'lucide-react';
 
 /** True on screens of 1024 px and wider (the two-column layout), read once when the section first appears. */
 const isWide = (): boolean => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 1024px)').matches;
@@ -21,6 +21,11 @@ interface Props {
   rememberAs?: string;
   /** Extra classes for the outer box, for example to span both option columns on a wide screen. */
   className?: string;
+  /**
+   * Adds a Full screen button beside the heading, for sections that show the pages (a page grid, or a page to draw
+   * or tap on), so they can be worked on large. Escape or Close full screen goes back.
+   */
+  fullScreen?: boolean;
   children: React.ReactNode;
 }
 
@@ -32,33 +37,74 @@ const remembered = new Map<string, boolean>();
  * shows a summary of the current choice while closed, and keeps its fields mounted, so values never reset.
  * Shared by the printable makers: change the look here, not in each tool.
  */
-export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesktop = false, openAlways = false, rememberAs, className = '', children }) => {
+export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesktop = false, openAlways = false, rememberAs, className = '', fullScreen = false, children }) => {
   const [open, setOpenState] = useState(() => (rememberAs !== undefined ? remembered.get(rememberAs) : undefined) ?? (openAlways || (openOnDesktop && isWide())));
   const setOpen = (value: boolean) => {
     setOpenState(value);
     if (rememberAs !== undefined) remembered.set(rememberAs, value);
   };
   const panel = useId();
+  const [big, setBig] = useState(false);
+  // Full screen covers the page, so the page behind must not scroll, and Escape closes it.
+  useEffect(() => {
+    if (!big) return undefined;
+    const before = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setBig(false); };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = before; window.removeEventListener('keydown', onKey); };
+  }, [big]);
+  const shown = open || big;
+  const name = title.replace(/^\d+[.)]\s+/, '');
+
+  const heading = (
+    <h2 className={fullScreen ? 'min-w-0 flex-1' : undefined}>
+      <button
+        type="button"
+        aria-expanded={shown}
+        aria-controls={panel}
+        onClick={() => { if (big) setBig(false); else setOpen(!open); }}
+        className="flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left transition hover:bg-slate-50"
+      >
+        <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${shown ? 'bg-orange-700 text-white' : 'bg-slate-100 text-slate-700'}`}>{step}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-bold text-slate-900">{name}</span>
+          {summary && !shown && <span className="block truncate text-[11px] font-normal text-slate-500">{summary}</span>}
+        </span>
+        {!big && <ChevronDown className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />}
+      </button>
+    </h2>
+  );
+
   return (
     // Open: fills the grid row, so two sections side by side end at the same line. Closed: only as tall as its heading.
-    <section className={`overflow-hidden rounded-xl border border-slate-200 bg-white ${open ? '' : 'lg:self-start'} ${className}`}>
-      <h2>
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={panel}
-          onClick={() => setOpen(!open)}
-          className="flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left transition hover:bg-slate-50"
-        >
-          <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${open ? 'bg-orange-700 text-white' : 'bg-slate-100 text-slate-700'}`}>{step}</span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-bold text-slate-900">{title.replace(/^\d+[.)]\s+/, '')}</span>
-            {summary && !open && <span className="block truncate text-[11px] font-normal text-slate-500">{summary}</span>}
-          </span>
-          <ChevronDown className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
-        </button>
-      </h2>
-      <div id={panel} hidden={!open} className="border-t border-slate-100 px-4 pb-4 pt-3">{children}</div>
+    // Full screen: the same section fixed over the whole window, and the page holders inside may grow.
+    <section
+      role={big ? 'dialog' : undefined}
+      aria-modal={big ? true : undefined}
+      aria-label={big ? name : undefined}
+      className={big
+        ? 'fixed inset-0 z-[70] overflow-auto bg-white'
+        : `overflow-hidden rounded-xl border border-slate-200 bg-white ${open ? '' : 'lg:self-start'} ${className}`}
+    >
+      {fullScreen ? (
+        <div className={`flex items-center gap-2 pr-3 ${big ? 'sticky top-0 z-10 border-b border-slate-200 bg-white' : ''}`}>
+          {heading}
+          {shown && (
+            <button type="button" onClick={() => setBig(!big)} aria-pressed={big} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+              {big ? <Minimize2 className="h-4 w-4" aria-hidden="true" /> : <Maximize2 className="h-4 w-4" aria-hidden="true" />}
+              {big ? 'Close full screen' : 'Full screen'}
+            </button>
+          )}
+        </div>
+      ) : heading}
+      <div
+        id={panel}
+        hidden={!shown}
+        className={big ? 'mx-auto max-w-5xl px-4 pb-8 pt-3 [&_div]:!max-w-none' : 'border-t border-slate-100 px-4 pb-4 pt-3'}
+      >
+        {children}
+      </div>
     </section>
   );
 };

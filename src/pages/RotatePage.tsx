@@ -16,6 +16,8 @@ export const RotatePage: React.FC = () => {
 
   return (
     <ToolLayout
+      wide
+      wideGuide
       title={t('rotateGuide.title')}
       subtitle={t('rotateGuide.subtitle')}
       contentLanguage={i18n.language}

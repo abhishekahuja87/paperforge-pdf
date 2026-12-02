@@ -47,7 +47,9 @@ const MEDIA_KINDS = new Set([
   'globeVideo', 'writingVideo', 'sequenceVideo', 'slidesVideo', 'regionMapVideo', 'chartVideo', 'photoStory', 'tapCaptions', 'audioClip', 'appDemo',
   'speakCaptions', 'videoCompress', 'subtitleBurn', 'voiceClean', 'screenRec', 'teleprompter', 'whiteboardRec', 'beforeAfter', 'videoBlur',
 ]);
-const isWideKind = (kind: string): boolean => MAKER_KIND.test(kind) || MEDIA_KINDS.has(kind);
+/** PDF tools moved to the same layout (options left, a sticky result panel right). */
+const PDF_KINDS = new Set(['grayscalePdf', 'extractPdfImages', 'pdfTable', 'whatsappChat', 'signPdf', 'docScanner', 'bookletMaker', 'resizePdf', 'redactPdf', 'fillPdf', 'makeFillable', 'smartSplit', 'batesNumber']);
+const isWideKind = (kind: string): boolean => MAKER_KIND.test(kind) || MEDIA_KINDS.has(kind) || PDF_KINDS.has(kind);
 
 /** Builds a PackTool whose title and description come from the pack's text file, so the wording lives in one place. */
 export function definePackTool(spec: PackToolSpec, catalog: Record<string, string[]>): PackTool {

@@ -9,8 +9,9 @@ import { formatFileSize } from '../../../lib/pdf/fileName';
  * of the video, a sample to listen to) and the main button. The panel column is the same width on every media tool.
  * `panelFirst` puts the panel above the options on a phone, for tools where the preview is the point (video makers).
  */
-export const MediaLayout: React.FC<{ options: React.ReactNode; panel: React.ReactNode; panelFirst?: boolean }> = ({ options, panel, panelFirst = false }) => (
-  <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
+export const MediaLayout: React.FC<{ options: React.ReactNode; panel: React.ReactNode; panelFirst?: boolean; narrow?: boolean }> = ({ options, panel, panelFirst = false, narrow = false }) => (
+  // `narrow`: for tools whose panel only holds the main button and the saved file (most PDF tools), so the options and page previews get the room.
+  <div className={`grid grid-cols-[minmax(0,1fr)] gap-4 ${narrow ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]'}`}>
     <div className={`min-w-0 space-y-2.5 ${panelFirst ? 'order-2 lg:order-1' : ''}`}>{options}</div>
     <div className={`min-w-0 ${panelFirst ? 'order-1 lg:order-2' : ''}`}>{panel}</div>
   </div>

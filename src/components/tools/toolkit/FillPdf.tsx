@@ -10,11 +10,13 @@ import * as pdfjsLib from 'pdfjs-dist';
 import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
-import { Slider, Toggle, card, heading } from '../../common/PanelKit';
+import { Slider, Toggle } from '../../common/PanelKit';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { pdfBlob } from '../../../lib/pdf/toBlob';
 import { applyFormFields, readFormFields, type FieldEntry, type FormFieldInfo } from '../../../lib/toolkit/formFields';
 import { PDFJS_ASSETS } from '../../../lib/pdf/pdfjsAssets';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -159,124 +161,134 @@ export const FillPdf: React.FC = () => {
   const settingsKey = JSON.stringify([items, entries, flatten]);
   const outdated = saved.isOutdated(settingsKey);
 
-  return (
-    <section className="mx-auto min-w-0 space-y-4">
+  if (bytes) return (
+    <>
       {passwordDialog}
-      {!bytes ? (
-        <FileDropZone accept=".pdf,application/pdf" readingPdf={reading} disabled={reading} onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void openFile(prepared); }); }} />
-      ) : (
-        <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
-      )}
-
-      {bytes && fields.length > 0 && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>Fill the form fields in this PDF</h2>
-          <p className="text-[11px] text-slate-500">This PDF has {fields.length} fillable field{fields.length === 1 ? '' : 's'}. Type into them here. You can still add text and marks anywhere with the steps below.</p>
-          <div className="max-h-96 space-y-2 overflow-auto pr-1">
-            {fields.map((field) => {
-              const entry = entries[field.name] ?? { value: field.value, checked: field.checked };
-              return field.kind === 'check' ? (
-                <Toggle key={field.name} label={field.name} checked={entry.checked} onChange={(checked) => setEntry(field.name, { checked })} />
-              ) : field.kind === 'choice' ? (
-                <label key={field.name} className="block text-xs font-semibold text-slate-700">{field.name}
-                  <select value={entry.value} onChange={(event) => setEntry(field.name, { value: event.target.value })} className={fieldClass}>
-                    <option value="">Choose…</option>
-                    {field.options.map((option) => <option key={option} value={option}>{option}</option>)}
-                  </select>
-                </label>
-              ) : (
-                <label key={field.name} className="block text-xs font-semibold text-slate-700">{field.name}
-                  <input value={entry.value} maxLength={field.maxLength ?? 300} onChange={(event) => setEntry(field.name, { value: event.target.value })} className={fieldClass} />
-                </label>
-              );
-            })}
-          </div>
-          <Toggle label="Lock the filled fields into the page" hint="Recommended: every phone and computer viewer then shows what you typed. Turn off to keep the fields editable." checked={flatten} onChange={setFlatten} />
-        </div>
-      )}
-
-      {bytes && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>{fields.length > 0 ? 'Add text or marks anywhere' : 'What to add'}</h2>
-          <ChoiceButtons label="Add" value={mode} onChange={(v) => setMode(v as Mode)} options={[{ value: 'text', label: 'Text' }, { value: 'tick', label: 'Tick' }, { value: 'cross', label: 'Cross' }]} />
-          {mode === 'text' && (
-            <div className="flex flex-wrap items-end gap-2">
-              <label className="min-w-0 flex-1 text-xs font-semibold text-slate-700">Text
-                <input value={text} maxLength={120} onChange={(event) => setText(event.target.value)} placeholder="Asha Verma" className={fieldClass} />
-              </label>
-              <button type="button" onClick={() => setText(todayText())} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"><CalendarDays className="h-4 w-4" aria-hidden="true" />Today's date</button>
-            </div>
-          )}
-          <Slider label={mode === 'text' ? 'Text size' : 'Mark size'} value={size} min={6} max={40} step={1} unit=" pt" onChange={setSize} />
-          <ChoiceButtons label="Colour" value={color} onChange={(v) => setColor(v as keyof typeof COLORS)} options={[{ value: 'black', label: 'Black' }, { value: 'blue', label: 'Blue' }, { value: 'red', label: 'Red' }]} />
-        </div>
-      )}
-
-      {bytes && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>Tap the page to place it</h2>
-          <p className="text-[11px] text-slate-500">Tap a spot to add. The text is centred on the spot you tap, so tap on the line or in the box. Drag something you added to move it, and swipe to scroll. Use Zoom for small boxes.</p>
-          <label className="text-xs font-semibold text-slate-700">Page
-            <select value={page} onChange={(event) => setPage(Number(event.target.value))} className="ml-2 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs">
-              {Array.from({ length: pages }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
-            </select>
-          </label>
-          <ChoiceButtons label="Zoom the page" value={zoom} onChange={setZoom} options={[{ value: '1', label: 'Fit' }, { value: '1.6', label: 'Larger' }, { value: '2.4', label: 'Largest' }]} />
-          <div className={zoom === '1' ? '' : 'max-h-[70vh] overflow-auto rounded-lg border border-slate-200'}>
-          <div
-            className="relative mx-auto cursor-crosshair select-none overflow-hidden rounded-lg border border-slate-300 bg-white"
-            style={{ width: zoom === '1' ? '100%' : `${Number(zoom) * 100}%`, maxWidth: zoom === '1' ? '36rem' : undefined, touchAction: 'pan-x pan-y' }}
-            onPointerDown={(event) => { tapStart.current = { x: event.clientX, y: event.clientY }; }}
-            onPointerMove={(event) => { if (drag.current !== null) move(event); }}
-            onPointerUp={(event) => {
-              const begun = tapStart.current; tapStart.current = null;
-              const wasDragging = drag.current !== null; drag.current = null;
-              // A tap places something; a swipe that scrolls the page does not.
-              if (!wasDragging && begun && Math.hypot(event.clientX - begun.x, event.clientY - begun.y) < 10) addAt(event);
-            }}
-            onPointerCancel={() => { tapStart.current = null; drag.current = null; }}
-            onPointerLeave={() => { drag.current = null; }}
-          >
-            <canvas ref={canvas} className="block h-auto w-full" />
-            {here.map((item) => (
-              <div
-                key={item.id}
-                onPointerDown={(event) => { event.stopPropagation(); drag.current = item.id; }}
-                className="absolute cursor-move whitespace-nowrap outline outline-1 outline-dashed outline-orange-400"
-                style={item.kind === 'text'
-                  ? { left: `${item.x * 100}%`, top: `${item.y * 100}%`, transform: 'translateY(-50%)', fontSize: item.size * scale, lineHeight: 1, color: item.color, fontFamily: 'Helvetica, Arial, sans-serif', touchAction: 'none' }
-                  : { left: `${item.x * 100}%`, top: `${item.y * 100}%`, width: item.size * scale, height: item.size * scale, transform: 'translate(-50%, -50%)', color: item.color, touchAction: 'none' }}
-              >
-                {item.kind === 'text' ? item.text : (
-                  <svg viewBox="0 0 10 10" className="h-full w-full" fill="none" stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    {item.kind === 'tick' ? <polyline points="0.8,4.5 3.8,9 9.5,1" /> : <><line x1="1" y1="1" x2="9" y2="9" /><line x1="9" y1="1" x2="1" y2="9" /></>}
-                  </svg>
-                )}
+      <MediaLayout narrow
+        options={<>
+          <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
+          {fields.length > 0 && (
+            <MakerSection step={1} title="Fill the form fields in this PDF" openAlways>
+              <div className="space-y-3">
+              <p className="text-[11px] text-slate-500">This PDF has {fields.length} fillable field{fields.length === 1 ? '' : 's'}. Type into them here. You can still add text and marks anywhere with the steps below.</p>
+              <div className="max-h-96 space-y-2 overflow-auto pr-1">
+                {fields.map((field) => {
+                  const entry = entries[field.name] ?? { value: field.value, checked: field.checked };
+                  return field.kind === 'check' ? (
+                    <Toggle key={field.name} label={field.name} checked={entry.checked} onChange={(checked) => setEntry(field.name, { checked })} />
+                  ) : field.kind === 'choice' ? (
+                    <label key={field.name} className="block text-xs font-semibold text-slate-700">{field.name}
+                      <select value={entry.value} onChange={(event) => setEntry(field.name, { value: event.target.value })} className={fieldClass}>
+                        <option value="">Choose…</option>
+                        {field.options.map((option) => <option key={option} value={option}>{option}</option>)}
+                      </select>
+                    </label>
+                  ) : (
+                    <label key={field.name} className="block text-xs font-semibold text-slate-700">{field.name}
+                      <input value={entry.value} maxLength={field.maxLength ?? 300} onChange={(event) => setEntry(field.name, { value: event.target.value })} className={fieldClass} />
+                    </label>
+                  );
+                })}
               </div>
-            ))}
-          </div>
-          </div>
-          {items.length > 0 && (
-            <ul className="space-y-1">
-              {items.map((item) => (
-                <li key={item.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-700">
-                  <span className="min-w-0 truncate">Page {item.page}: {item.kind === 'text' ? item.text : item.kind === 'tick' ? 'Tick' : 'Cross'}</span>
-                  <button type="button" onClick={() => setItems((list) => list.filter((entry) => entry.id !== item.id))} aria-label="Remove this item" className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
-                </li>
-              ))}
-            </ul>
+              <Toggle label="Lock the filled fields into the page" hint="Recommended: every phone and computer viewer then shows what you typed. Turn off to keep the fields editable." checked={flatten} onChange={setFlatten} />
+              </div>
+            </MakerSection>
           )}
-        </div>
-      )}
-      {bytes && (items.length > 0 || fieldsChanged) && (!saved.result || outdated) && (
-        <MainActionButton onClick={() => void save()} busy={busy} busyLabel="Filling...">Fill PDF</MainActionButton>
-      )}
-      {saved.result && (
-        <div className="space-y-3">
-          <SaveResult href={saved.result.url} name={saved.result.name} label="Your filled PDF is ready" saveLabel="Save PDF" outdated={outdated} />
-          {!outdated && <StartOverButton onClick={startOver}>Fill another PDF</StartOverButton>}
-        </div>
-      )}
+          <MakerSection step={fields.length > 0 ? 2 : 1} title={fields.length > 0 ? 'Add text or marks anywhere' : 'What to add'} openAlways>
+            <div className="space-y-3">
+            <ChoiceButtons label="Add" value={mode} onChange={(v) => setMode(v as Mode)} options={[{ value: 'text', label: 'Text' }, { value: 'tick', label: 'Tick' }, { value: 'cross', label: 'Cross' }]} />
+            {mode === 'text' && (
+              <div className="flex flex-wrap items-end gap-2">
+                <label className="min-w-0 flex-1 text-xs font-semibold text-slate-700">Text
+                  <input value={text} maxLength={120} onChange={(event) => setText(event.target.value)} placeholder="Asha Verma" className={fieldClass} />
+                </label>
+                <button type="button" onClick={() => setText(todayText())} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"><CalendarDays className="h-4 w-4" aria-hidden="true" />Today's date</button>
+              </div>
+            )}
+            <Slider label={mode === 'text' ? 'Text size' : 'Mark size'} value={size} min={6} max={40} step={1} unit=" pt" onChange={setSize} />
+            <ChoiceButtons label="Colour" value={color} onChange={(v) => setColor(v as keyof typeof COLORS)} options={[{ value: 'black', label: 'Black' }, { value: 'blue', label: 'Blue' }, { value: 'red', label: 'Red' }]} />
+            </div>
+          </MakerSection>
+          <MakerSection step={fields.length > 0 ? 3 : 2} title="Tap the page to place it" openAlways fullScreen>
+            <div className="space-y-3">
+            <p className="text-[11px] text-slate-500">Tap a spot to add. The text is centred on the spot you tap, so tap on the line or in the box. Drag something you added to move it, and swipe to scroll. Use Zoom for small boxes.</p>
+            <label className="text-xs font-semibold text-slate-700">Page
+              <select value={page} onChange={(event) => setPage(Number(event.target.value))} className="ml-2 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs">
+                {Array.from({ length: pages }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
+              </select>
+            </label>
+            <ChoiceButtons label="Zoom the page" value={zoom} onChange={setZoom} options={[{ value: '1', label: 'Fit' }, { value: '1.6', label: 'Larger' }, { value: '2.4', label: 'Largest' }]} />
+            <div className={zoom === '1' ? '' : 'max-h-[70vh] overflow-auto rounded-lg border border-slate-200'}>
+            <div
+              className="relative mx-auto cursor-crosshair select-none overflow-hidden rounded-lg border border-slate-300 bg-white"
+              style={{ width: zoom === '1' ? '100%' : `${Number(zoom) * 100}%`, maxWidth: zoom === '1' ? '36rem' : undefined, touchAction: 'pan-x pan-y' }}
+              onPointerDown={(event) => { tapStart.current = { x: event.clientX, y: event.clientY }; }}
+              onPointerMove={(event) => { if (drag.current !== null) move(event); }}
+              onPointerUp={(event) => {
+                const begun = tapStart.current; tapStart.current = null;
+                const wasDragging = drag.current !== null; drag.current = null;
+                // A tap places something; a swipe that scrolls the page does not.
+                if (!wasDragging && begun && Math.hypot(event.clientX - begun.x, event.clientY - begun.y) < 10) addAt(event);
+              }}
+              onPointerCancel={() => { tapStart.current = null; drag.current = null; }}
+              onPointerLeave={() => { drag.current = null; }}
+            >
+              <canvas ref={canvas} className="block h-auto w-full" />
+              {here.map((item) => (
+                <div
+                  key={item.id}
+                  onPointerDown={(event) => { event.stopPropagation(); drag.current = item.id; }}
+                  className="absolute cursor-move whitespace-nowrap outline outline-1 outline-dashed outline-orange-400"
+                  style={item.kind === 'text'
+                    ? { left: `${item.x * 100}%`, top: `${item.y * 100}%`, transform: 'translateY(-50%)', fontSize: item.size * scale, lineHeight: 1, color: item.color, fontFamily: 'Helvetica, Arial, sans-serif', touchAction: 'none' }
+                    : { left: `${item.x * 100}%`, top: `${item.y * 100}%`, width: item.size * scale, height: item.size * scale, transform: 'translate(-50%, -50%)', color: item.color, touchAction: 'none' }}
+                >
+                  {item.kind === 'text' ? item.text : (
+                    <svg viewBox="0 0 10 10" className="h-full w-full" fill="none" stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {item.kind === 'tick' ? <polyline points="0.8,4.5 3.8,9 9.5,1" /> : <><line x1="1" y1="1" x2="9" y2="9" /><line x1="9" y1="1" x2="1" y2="9" /></>}
+                    </svg>
+                  )}
+                </div>
+              ))}
+            </div>
+            </div>
+            {items.length > 0 && (
+              <ul className="space-y-1">
+                {items.map((item) => (
+                  <li key={item.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-700">
+                    <span className="min-w-0 truncate">Page {item.page}: {item.kind === 'text' ? item.text : item.kind === 'tick' ? 'Tick' : 'Cross'}</span>
+                    <button type="button" onClick={() => setItems((list) => list.filter((entry) => entry.id !== item.id))} aria-label="Remove this item" className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            </div>
+          </MakerSection>
+        </>}
+        panel={(
+          <MediaPanel title="Your result">
+            {bytes && (items.length > 0 || fieldsChanged) && (!saved.result || outdated) && (
+              <MainActionButton onClick={() => void save()} busy={busy} busyLabel="Filling...">Fill PDF</MainActionButton>
+            )}
+            {saved.result && (
+              <div className="space-y-3">
+                <SaveResult href={saved.result.url} name={saved.result.name} label="Your filled PDF is ready" saveLabel="Save PDF" outdated={outdated} />
+                {!outdated && <StartOverButton onClick={startOver}>Fill another PDF</StartOverButton>}
+              </div>
+            )}
+            {message && <p role="status" className="text-xs text-red-700">{message}</p>}
+            <Note>It fills the form's own fields when the PDF has them, and can also write plain text and marks on the page. It is not a certified signature. Check the downloaded file before you send it.</Note>
+          </MediaPanel>
+        )}
+      />
+    </>
+  );
+
+  return (
+    <section className="mx-auto min-w-0 space-y-4 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
+      {passwordDialog}
+      <FileDropZone accept=".pdf,application/pdf" readingPdf={reading} disabled={reading} onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void openFile(prepared); }); }} />
+
       {message && <p role="status" className="text-xs text-red-700">{message}</p>}
       <Note>It fills the form's own fields when the PDF has them, and can also write plain text and marks on the page. It is not a certified signature. Check the downloaded file before you send it.</Note>
     </section>

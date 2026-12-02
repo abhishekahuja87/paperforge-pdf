@@ -16,6 +16,8 @@ import { UploadNote } from '../common/UploadNote';
 import { FileDropZone } from '../common/FileDropZone';
 import { useTranslation } from 'react-i18next';
 import { useProtectedPdf } from '../common/ProtectedPdfGate';
+import { MakerSection } from '../common/MakerSection';
+import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const MergePdf: React.FC = () => {
   const { prepare, dialog: passwordDialog } = useProtectedPdf();
@@ -123,26 +125,19 @@ export const MergePdf: React.FC = () => {
     }
   };
 
-  return (
+  if (files.length > 0) return (
     <>
       {passwordDialog}
-      <section className="min-w-0 overflow-hidden rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)]">
-        <div className="space-y-4 p-4 sm:p-6">
-          <FileDropZone
-            accept=".pdf,application/pdf"
-            multiple
-            disabled={isProcessing}
-            onFiles={(selected) => { void (async () => { const ready: File[] = []; for (const file of selected) { const prepared = await prepare(file); if (prepared) ready.push(prepared); } if (ready.length > 0) addPreparedFiles(ready); })(); }}
-          />
-
-          {error && (
-            <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs leading-relaxed text-rose-800">
-              {t(error.key)} {error.reason && <span lang="en">{error.reason}</span>}
-            </p>
-          )}
-
-          {files.length > 0 ? (
+      <MediaLayout narrow
+        options={<>
+          <MakerSection step={1} title={t('order')} openAlways>
             <div className="space-y-2" aria-label={t('order')}>
+              <FileDropZone
+                accept=".pdf,application/pdf"
+                multiple
+                disabled={isProcessing}
+                onFiles={(selected) => { void (async () => { const ready: File[] = []; for (const file of selected) { const prepared = await prepare(file); if (prepared) ready.push(prepared); } if (ready.length > 0) addPreparedFiles(ready); })(); }}
+              />
               <div className="flex items-center justify-between px-1">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-stone-600" aria-live="polite">
                   {t('orderCount', { count: files.length })}
@@ -224,30 +219,60 @@ export const MergePdf: React.FC = () => {
                 ))}
               </ol>
             </div>
-          ) : (
-            <UploadNote>{t('empty')}</UploadNote>
-          )}
-          {downloadUrl && <SaveResult href={downloadUrl} name={downloadName} label={t('ready')} saveLabel={t('save')} />}
-
-          {files.length > 0 && !downloadUrl && <button
-            type="button"
-            onClick={handleMerge}
-            disabled={files.length < 2 || isProcessing}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-orange-800 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500 disabled:shadow-none"
-          >
-            {isProcessing ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                <span>{t('merging')}</span>
-              </>
-            ) : (
-              <>
-                <Files className="h-4 w-4" aria-hidden="true" />
-                <span>{files.length < 2 ? t('addMore') : t('action')}</span>
-              </>
+          </MakerSection>
+        </>}
+        panel={(
+          <MediaPanel title="Your result">
+            {error && (
+              <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs leading-relaxed text-rose-800">
+                {t(error.key)} {error.reason && <span lang="en">{error.reason}</span>}
+              </p>
             )}
-          </button>}
-          {downloadUrl && <StartOverButton onClick={startOver}>Merge other files</StartOverButton>}
+            {files.length > 0 && !downloadUrl && <button
+              type="button"
+              onClick={handleMerge}
+              disabled={files.length < 2 || isProcessing}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-orange-800 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500 disabled:shadow-none"
+            >
+              {isProcessing ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <span>{t('merging')}</span>
+                </>
+              ) : (
+                <>
+                  <Files className="h-4 w-4" aria-hidden="true" />
+                  <span>{files.length < 2 ? t('addMore') : t('action')}</span>
+                </>
+              )}
+            </button>}
+            {downloadUrl && <SaveResult href={downloadUrl} name={downloadName} label={t('ready')} saveLabel={t('save')} />}
+            {downloadUrl && <StartOverButton onClick={startOver}>Merge other files</StartOverButton>}
+          </MediaPanel>
+        )}
+      />
+    </>
+  );
+
+  return (
+    <>
+      {passwordDialog}
+      <section className="min-w-0 overflow-hidden rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)]">
+        <div className="space-y-4 p-4 sm:p-6">
+          <FileDropZone
+            accept=".pdf,application/pdf"
+            multiple
+            disabled={isProcessing}
+            onFiles={(selected) => { void (async () => { const ready: File[] = []; for (const file of selected) { const prepared = await prepare(file); if (prepared) ready.push(prepared); } if (ready.length > 0) addPreparedFiles(ready); })(); }}
+          />
+
+          {error && (
+            <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs leading-relaxed text-rose-800">
+              {t(error.key)} {error.reason && <span lang="en">{error.reason}</span>}
+            </p>
+          )}
+
+          <UploadNote>{t('empty')}</UploadNote>
         </div>
       </section>
     </>

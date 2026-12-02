@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, RotateCcw, RotateCw, Trash2 } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Slider, card, heading } from '../../common/PanelKit';
+import { Slider, card } from '../../common/PanelKit';
 import { FileDropZone } from '../../common/FileDropZone';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult, StartOverButton } from '../../common/SaveResult';
@@ -12,6 +12,8 @@ import { FILTERS, renderScan, type ScanFilter, type ScanPage } from '../../../li
 import { generateFileName } from '../../../lib/pdf/naming';
 import { toFile } from '../../../lib/share/shareFile';
 import { ShareFileButton } from '../../common/ShareFileButton';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 
 const MAX_PAGES = 30;
 const A4 = { w: 595.28, h: 841.89 };
@@ -78,8 +80,72 @@ export const DocumentScanner: React.FC = () => {
     } finally { setBusy(false); }
   };
 
+  if (pages.length > 0) return (
+    <MediaLayout narrow
+      options={<>
+        <MakerSection step={1} title="Pages" openAlways>
+          <div className="space-y-3">
+            <FileDropZone accept="image/*" multiple onFiles={(files) => { void add(files); }} />
+            <p className="text-[11px] text-slate-500">Lay the page flat in good light and fill the frame. Take one photo per page; add more at any time.</p>
+            {pages.length > 0 && (
+              <ul className="flex gap-2 overflow-x-auto pb-1" aria-label="Pages">
+                {pages.map((item, i) => (
+                  <li key={item.id}><button type="button" aria-pressed={i === current} aria-label={`Page ${i + 1}`} onClick={() => setCurrent(i)} className={`block rounded-lg border-2 p-0.5 ${i === current ? 'border-orange-500' : 'border-slate-200'}`}><img src={thumbs[i]} alt="" className="h-20 w-auto rounded" /><span className="block text-center text-[10px] text-slate-600">{i + 1}</span></button></li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </MakerSection>
+        {page && (
+          <MakerSection step={2} title={`Clean up page ${Math.min(current, pages.length - 1) + 1}`} openAlways fullScreen>
+            <div className="space-y-3">
+              <div className="mx-auto max-w-xl overflow-hidden rounded-lg border border-slate-300 bg-slate-100"><canvas ref={preview} className="block h-auto max-h-[60vh] w-full object-contain" /></div>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => update({ rotate: (((page.rotate + 270) % 360) as ScanPage['rotate']) })} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold"><RotateCcw className="h-4 w-4" aria-hidden="true" />Turn left</button>
+                <button type="button" onClick={() => update({ rotate: (((page.rotate + 90) % 360) as ScanPage['rotate']) })} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold"><RotateCw className="h-4 w-4" aria-hidden="true" />Turn right</button>
+                <button type="button" disabled={current === 0} onClick={() => { setPages((all) => { const next = [...all]; const [m] = next.splice(current, 1); next.splice(current - 1, 0, m!); return next; }); setCurrent(current - 1); }} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold disabled:opacity-40"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Earlier</button>
+                <button type="button" disabled={current >= pages.length - 1} onClick={() => { setPages((all) => { const next = [...all]; const [m] = next.splice(current, 1); next.splice(current + 1, 0, m!); return next; }); setCurrent(current + 1); }} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold disabled:opacity-40"><ArrowRight className="h-4 w-4" aria-hidden="true" />Later</button>
+                <button type="button" onClick={() => { setPages((all) => all.filter((_, i) => i !== current)); setCurrent((c) => Math.max(0, c - 1)); }} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 text-xs font-semibold text-red-800"><Trash2 className="h-4 w-4" aria-hidden="true" />Remove</button>
+              </div>
+              <ChoiceButtons label="Look" value={page.filter} onChange={(value) => update({ filter: value as ScanFilter })} options={FILTERS.map((f) => ({ value: f.value, label: f.label }))} />
+              <p className="text-[11px] text-slate-500">{FILTERS.find((f) => f.value === page.filter)?.hint}. Black and white is best for text pages; keep colour for photos and stamps.</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Slider label="Trim top" value={page.crop.top} min={0} max={40} step={1} unit="%" onChange={(top) => update({ crop: { ...page.crop, top } })} />
+                <Slider label="Trim bottom" value={page.crop.bottom} min={0} max={40} step={1} unit="%" onChange={(bottom) => update({ crop: { ...page.crop, bottom } })} />
+                <Slider label="Trim left" value={page.crop.left} min={0} max={40} step={1} unit="%" onChange={(left) => update({ crop: { ...page.crop, left } })} />
+                <Slider label="Trim right" value={page.crop.right} min={0} max={40} step={1} unit="%" onChange={(right) => update({ crop: { ...page.crop, right } })} />
+              </div>
+              <button type="button" onClick={async () => { saveBlob(await canvasToBlob(renderScan(page, 2400), 'image/jpeg', 0.88), generateFileName('scan-page', 'jpg')); }} className="inline-flex min-h-10 items-center rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50">Save this page as a picture</button>
+              <ShareFileButton className="inline-flex min-h-10 items-center rounded-lg border border-orange-300 bg-white px-3 text-xs font-semibold text-orange-800 hover:bg-orange-50" getFile={async () => toFile(await canvasToBlob(renderScan(page, 2400), 'image/jpeg', 0.88), generateFileName('scan-page', 'jpg'))} />
+            </div>
+          </MakerSection>
+        )}
+        <MakerSection step={3} title="PDF settings" openAlways>
+          <div className="space-y-3">
+            <ChoiceButtons label="Page size" value={size} onChange={(v) => setSize(v as 'a4' | 'fit')} options={[{ value: 'a4', label: 'A4 pages' }, { value: 'fit', label: 'Same size as the picture' }]} />
+          </div>
+        </MakerSection>
+      </>}
+      panel={(
+        <MediaPanel title="Your result">
+          {pages.length > 0 && (!saved.result || outdated) && (
+            <MainActionButton onClick={() => void savePdf()} busy={busy} busyLabel="Creating PDF...">{`Create PDF (${pages.length} page${pages.length === 1 ? '' : 's'})`}</MainActionButton>
+          )}
+          {saved.result && (
+            <div className="space-y-3">
+              <SaveResult href={saved.result.url} name={saved.result.name} label="Your scanned PDF is ready" saveLabel="Save PDF" outdated={outdated} />
+              {!outdated && <StartOverButton onClick={startOver}>Scan another document</StartOverButton>}
+            </div>
+          )}
+          {message && <p role="status" className="text-xs text-slate-700">{message}</p>}
+          <Note>The clean-up lifts shadows and whitens paper; it does not read the text (use Scan to Searchable PDF for that). Check the result before you send an important document.</Note>
+        </MediaPanel>
+      )}
+    />
+  );
+
   return (
-    <section className="mx-auto min-w-0 space-y-4">
+    <section className="mx-auto min-w-0 space-y-4 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
       <FileDropZone accept="image/*" multiple onFiles={(files) => { void add(files); }} />
       <div className={`${card} space-y-3`}>
         <p className="text-[11px] text-slate-500">Lay the page flat in good light and fill the frame. Take one photo per page; add more at any time.</p>
@@ -92,45 +158,6 @@ export const DocumentScanner: React.FC = () => {
         )}
       </div>
 
-      {page && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>Clean up page {Math.min(current, pages.length - 1) + 1}</h2>
-          <div className="mx-auto max-w-xl overflow-hidden rounded-lg border border-slate-300 bg-slate-100"><canvas ref={preview} className="block h-auto max-h-[60vh] w-full object-contain" /></div>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => update({ rotate: (((page.rotate + 270) % 360) as ScanPage['rotate']) })} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold"><RotateCcw className="h-4 w-4" aria-hidden="true" />Turn left</button>
-            <button type="button" onClick={() => update({ rotate: (((page.rotate + 90) % 360) as ScanPage['rotate']) })} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold"><RotateCw className="h-4 w-4" aria-hidden="true" />Turn right</button>
-            <button type="button" disabled={current === 0} onClick={() => { setPages((all) => { const next = [...all]; const [m] = next.splice(current, 1); next.splice(current - 1, 0, m!); return next; }); setCurrent(current - 1); }} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold disabled:opacity-40"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Earlier</button>
-            <button type="button" disabled={current >= pages.length - 1} onClick={() => { setPages((all) => { const next = [...all]; const [m] = next.splice(current, 1); next.splice(current + 1, 0, m!); return next; }); setCurrent(current + 1); }} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold disabled:opacity-40"><ArrowRight className="h-4 w-4" aria-hidden="true" />Later</button>
-            <button type="button" onClick={() => { setPages((all) => all.filter((_, i) => i !== current)); setCurrent((c) => Math.max(0, c - 1)); }} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 text-xs font-semibold text-red-800"><Trash2 className="h-4 w-4" aria-hidden="true" />Remove</button>
-          </div>
-          <ChoiceButtons label="Look" value={page.filter} onChange={(value) => update({ filter: value as ScanFilter })} options={FILTERS.map((f) => ({ value: f.value, label: f.label }))} />
-          <p className="text-[11px] text-slate-500">{FILTERS.find((f) => f.value === page.filter)?.hint}. Black and white is best for text pages; keep colour for photos and stamps.</p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Slider label="Trim top" value={page.crop.top} min={0} max={40} step={1} unit="%" onChange={(top) => update({ crop: { ...page.crop, top } })} />
-            <Slider label="Trim bottom" value={page.crop.bottom} min={0} max={40} step={1} unit="%" onChange={(bottom) => update({ crop: { ...page.crop, bottom } })} />
-            <Slider label="Trim left" value={page.crop.left} min={0} max={40} step={1} unit="%" onChange={(left) => update({ crop: { ...page.crop, left } })} />
-            <Slider label="Trim right" value={page.crop.right} min={0} max={40} step={1} unit="%" onChange={(right) => update({ crop: { ...page.crop, right } })} />
-          </div>
-          <button type="button" onClick={async () => { saveBlob(await canvasToBlob(renderScan(page, 2400), 'image/jpeg', 0.88), generateFileName('scan-page', 'jpg')); }} className="inline-flex min-h-10 items-center rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50">Save this page as a picture</button>
-          <ShareFileButton className="inline-flex min-h-10 items-center rounded-lg border border-orange-300 bg-white px-3 text-xs font-semibold text-orange-800 hover:bg-orange-50" getFile={async () => toFile(await canvasToBlob(renderScan(page, 2400), 'image/jpeg', 0.88), generateFileName('scan-page', 'jpg'))} />
-        </div>
-      )}
-
-      {pages.length > 0 && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>PDF settings</h2>
-          <ChoiceButtons label="Page size" value={size} onChange={(v) => setSize(v as 'a4' | 'fit')} options={[{ value: 'a4', label: 'A4 pages' }, { value: 'fit', label: 'Same size as the picture' }]} />
-        </div>
-      )}
-      {pages.length > 0 && (!saved.result || outdated) && (
-        <MainActionButton onClick={() => void savePdf()} busy={busy} busyLabel="Creating PDF...">{`Create PDF (${pages.length} page${pages.length === 1 ? '' : 's'})`}</MainActionButton>
-      )}
-      {saved.result && (
-        <div className="space-y-3">
-          <SaveResult href={saved.result.url} name={saved.result.name} label="Your scanned PDF is ready" saveLabel="Save PDF" outdated={outdated} />
-          {!outdated && <StartOverButton onClick={startOver}>Scan another document</StartOverButton>}
-        </div>
-      )}
       {message && <p role="status" className="text-xs text-slate-700">{message}</p>}
       <Note>The clean-up lifts shadows and whitens paper; it does not read the text (use Scan to Searchable PDF for that). Check the result before you send an important document.</Note>
     </section>

@@ -16,6 +16,8 @@ import { whiteToTransparent } from '../../../lib/images/canvas';
 import { fileToLogo, type Logo } from '../../../lib/paper/image';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { PDFJS_ASSETS } from '../../../lib/pdf/pdfjsAssets';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -109,14 +111,71 @@ export const SignPdf: React.FC = () => {
   const settingsKey = JSON.stringify([pos, size, where, page, active?.src.length ?? 0]);
   const outdated = saved.isOutdated(settingsKey);
 
-  return (
-    <section className="mx-auto min-w-0 space-y-4">
+  if (bytes) return (
+    <>
       {passwordDialog}
-      {!bytes ? (
-        <FileDropZone accept=".pdf,application/pdf" readingPdf={reading} disabled={reading} onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void openFile(prepared); }); }} />
-      ) : (
-        <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
-      )}
+      <MediaLayout narrow
+        options={<>
+          <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
+          <MakerSection step={1} title="Your signature" openAlways>
+            <div className="space-y-3">
+            <ChoiceButtons label="Signature" value={source} onChange={(v) => setSource(v as 'draw' | 'upload')} options={[{ value: 'draw', label: 'Draw or type' }, { value: 'upload', label: 'Use a picture' }]} />
+            {source === 'draw' ? <SignaturePad onChange={setSig} /> : (
+              <div className="space-y-2">
+                <input type="file" accept="image/*" aria-label="Choose a picture of your signature" className="block w-full text-xs" onChange={(event) => {
+                  const file = event.target.files?.[0]; event.target.value = '';
+                  if (!file) return;
+                  fileToLogo(file).then((logo) => (clean ? whiteToTransparent(logo.src) : logo)).then(setUploaded).catch(() => setMessage('Could not use that picture.'));
+                }} />
+                <Toggle label="Make the white paper see-through" checked={clean} onChange={setClean} hint="Turn on for a signature written on white paper and photographed. Choose the picture again after changing this." />
+                {uploaded && <img src={uploaded.src} alt="Your signature" className="max-h-20 rounded border border-slate-200 bg-white p-1" />}
+              </div>
+            )}
+            </div>
+          </MakerSection>
+          <MakerSection step={2} title="Place it" openAlways fullScreen>
+            <div className="space-y-3">
+            <p className="text-[11px] text-slate-500">Tap or click on the page where the signature should go.</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="text-xs font-semibold text-slate-700">Page
+                <select value={page} onChange={(event) => setPage(Number(event.target.value))} className="ml-2 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs">
+                  {Array.from({ length: pages }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
+                </select>
+              </label>
+              <ChoiceButtons label="Sign" value={where} onChange={(v) => setWhere(v as 'this' | 'all' | 'last')} options={[{ value: 'this', label: 'This page' }, { value: 'last', label: 'Last page' }, { value: 'all', label: 'Every page' }]} />
+            </div>
+            <Slider label="Signature size (share of page width)" value={size} min={8} max={60} step={1} unit="%" onChange={setSize} />
+            <div className="relative mx-auto w-full max-w-xl cursor-crosshair touch-none overflow-hidden rounded-lg border border-slate-300 bg-white" onPointerDown={place} onPointerMove={(event) => { if (event.buttons === 1) place(event); }}>
+              <canvas ref={canvas} className="block h-auto w-full" />
+              {active && <img src={active.src} alt="" aria-hidden="true" className="pointer-events-none absolute" style={{ width: `${size}%`, left: `${pos.x * 100}%`, top: `${pos.y * 100}%`, transform: 'translate(-50%, -50%)', opacity: 0.95, maxWidth: sigW ? undefined : '100%' }} />}
+            </div>
+            {!active && <p className="text-[11px] text-slate-500">Add your signature above first.</p>}
+            </div>
+          </MakerSection>
+        </>}
+        panel={(
+          <MediaPanel title="Your result">
+            {bytes && (Boolean(active)) && (!saved.result || outdated) && (
+              <MainActionButton onClick={() => void apply()} busy={busy} busyLabel="Signing...">Sign PDF</MainActionButton>
+            )}
+            {saved.result && (
+              <div className="space-y-3">
+                <SaveResult href={saved.result.url} name={saved.result.name} label="Your signed PDF is ready" saveLabel="Save PDF" outdated={outdated} />
+                {!outdated && <StartOverButton onClick={startOver}>Sign another PDF</StartOverButton>}
+              </div>
+            )}
+            {message && <p role="status" className="text-xs text-red-700">{message}</p>}
+            <Note>This places a picture of your signature on the page; it is not a certified digital signature, so use it only where a plain signature image is accepted.</Note>
+          </MediaPanel>
+        )}
+      />
+    </>
+  );
+
+  return (
+    <section className="mx-auto min-w-0 space-y-4 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
+      {passwordDialog}
+      <FileDropZone accept=".pdf,application/pdf" readingPdf={reading} disabled={reading} onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void openFile(prepared); }); }} />
 
       <div className={`${card} space-y-3`}>
         <h2 className={heading}>Your signature</h2>
@@ -134,35 +193,6 @@ export const SignPdf: React.FC = () => {
         )}
       </div>
 
-      {bytes && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>Place it</h2>
-          <p className="text-[11px] text-slate-500">Tap or click on the page where the signature should go.</p>
-          <div className="flex flex-wrap items-center gap-3">
-            <label className="text-xs font-semibold text-slate-700">Page
-              <select value={page} onChange={(event) => setPage(Number(event.target.value))} className="ml-2 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs">
-                {Array.from({ length: pages }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
-              </select>
-            </label>
-            <ChoiceButtons label="Sign" value={where} onChange={(v) => setWhere(v as 'this' | 'all' | 'last')} options={[{ value: 'this', label: 'This page' }, { value: 'last', label: 'Last page' }, { value: 'all', label: 'Every page' }]} />
-          </div>
-          <Slider label="Signature size (share of page width)" value={size} min={8} max={60} step={1} unit="%" onChange={setSize} />
-          <div className="relative mx-auto w-full max-w-xl cursor-crosshair touch-none overflow-hidden rounded-lg border border-slate-300 bg-white" onPointerDown={place} onPointerMove={(event) => { if (event.buttons === 1) place(event); }}>
-            <canvas ref={canvas} className="block h-auto w-full" />
-            {active && <img src={active.src} alt="" aria-hidden="true" className="pointer-events-none absolute" style={{ width: `${size}%`, left: `${pos.x * 100}%`, top: `${pos.y * 100}%`, transform: 'translate(-50%, -50%)', opacity: 0.95, maxWidth: sigW ? undefined : '100%' }} />}
-          </div>
-          {!active && <p className="text-[11px] text-slate-500">Add your signature above first.</p>}
-        </div>
-      )}
-      {bytes && (Boolean(active)) && (!saved.result || outdated) && (
-        <MainActionButton onClick={() => void apply()} busy={busy} busyLabel="Signing...">Sign PDF</MainActionButton>
-      )}
-      {saved.result && (
-        <div className="space-y-3">
-          <SaveResult href={saved.result.url} name={saved.result.name} label="Your signed PDF is ready" saveLabel="Save PDF" outdated={outdated} />
-          {!outdated && <StartOverButton onClick={startOver}>Sign another PDF</StartOverButton>}
-        </div>
-      )}
       {message && <p role="status" className="text-xs text-red-700">{message}</p>}
       <Note>This places a picture of your signature on the page; it is not a certified digital signature, so use it only where a plain signature image is accepted.</Note>
     </section>

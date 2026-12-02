@@ -4,7 +4,6 @@ import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { AdvancedOptions } from '../../common/AdvancedOptions';
-import { card, heading } from '../../common/PanelKit';
 import { FileDropZone } from '../../common/FileDropZone';
 import { UploadNote } from '../../common/UploadNote';
 import { PdfFileBar } from '../../common/PdfFileBar';
@@ -18,6 +17,8 @@ import { safeRenderScale } from '../../../lib/pdf/renderScale';
 import { toGray, type GrayMode } from '../../../lib/more/grayscale';
 import { usePdfSource } from './usePdfSource';
 import { PDFJS_ASSETS } from '../../../lib/pdf/pdfjsAssets';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 const tick = () => new Promise<void>((resolve) => window.setTimeout(resolve, 0));
@@ -112,34 +113,48 @@ export const GrayscalePdf: React.FC = () => {
     finally { void task.destroy(); setBusy(false); setProgress(''); }
   };
 
+  if (pdf.source) return (
+    <>
+      {pdf.dialog}
+      <MediaLayout
+        options={<>
+          <PdfFileBar name={pdf.source.name} size={pdf.source.size} pages={pdf.source.pages} onChange={startOver} />
+          <MakerSection step={1} title="Colour settings" openAlways>
+            <div className="space-y-3">
+              <ChoiceButtons label="Convert to" value={mode} onChange={(value) => setMode(value as GrayMode)} options={[{ value: 'gray', label: 'Shades of grey' }, { value: 'blackwhite', label: 'Black and white only' }]} />
+              <AdvancedOptions><div className="space-y-3">
+              <ChoiceButtons label="Quality" value={quality} onChange={setQuality} options={[{ value: '100', label: 'Smaller file' }, { value: '150', label: 'Balanced' }, { value: '220', label: 'Sharper' }]} />
+              {mode === 'blackwhite' && <ChoiceButtons label="Black and white cut-off" value={cutoff} onChange={setCutoff} options={[{ value: '120', label: 'Clean (drops grey)' }, { value: '160', label: 'Normal' }, { value: '200', label: 'Keeps faint marks' }]} />}
+              </div></AdvancedOptions>
+              <p className="text-xs text-slate-600">Each page is redrawn as a picture, so text can no longer be selected or searched. Keep your original if you need that. Black and white only suits text pages and drawings, not photos.</p>
+            </div>
+          </MakerSection>
+        </>}
+        panel={(
+          <MediaPanel title="Live preview">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-2">
+              <p className="mb-1 text-[11px] font-semibold text-slate-700">Page 1 as it will look{!previewReady ? ' (loading…)' : ''}</p>
+              <canvas ref={preview} role="img" aria-label="Preview of page 1 after conversion" className="mx-auto block max-h-80 w-auto max-w-full rounded border border-slate-200 bg-white" />
+            </div>
+          {pdf.source && (!saved.result || outdated) && <MainActionButton onClick={() => void run()} busy={busy} busyLabel={progress || 'Working...'}>Convert to {mode === 'gray' ? 'grey' : 'black and white'}</MainActionButton>}
+          {saved.result && (
+            <div className="space-y-3">
+              <SaveResult href={saved.result.url} name={saved.result.name} label="Your PDF is ready" saveLabel="Save PDF" detail={saved.result.detail} outdated={outdated} />
+              {!outdated && <StartOverButton onClick={startOver}>Convert another PDF</StartOverButton>}
+            </div>
+          )}
+          {pdf.message && <Note>{pdf.message}</Note>}
+          </MediaPanel>
+        )}
+      />
+    </>
+  );
+
   return (
-    <section className="mx-auto min-w-0 space-y-4">
+    <section className="mx-auto min-w-0 space-y-4 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
       {pdf.dialog}
       {!pdf.source && <UploadNote>Choose greys or black and white, then save a PDF that prints without colour.</UploadNote>}
-      {!pdf.source ? <FileDropZone accept=".pdf,application/pdf" readingPdf={pdf.reading} disabled={pdf.reading} onFiles={(files) => { void pdf.open(files); }} /> : <PdfFileBar name={pdf.source.name} size={pdf.source.size} pages={pdf.source.pages} onChange={startOver} />}
-
-      {pdf.source && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>Colour settings</h2>
-          <ChoiceButtons label="Convert to" value={mode} onChange={(value) => setMode(value as GrayMode)} options={[{ value: 'gray', label: 'Shades of grey' }, { value: 'blackwhite', label: 'Black and white only' }]} />
-          <AdvancedOptions><div className="space-y-3">
-          <ChoiceButtons label="Quality" value={quality} onChange={setQuality} options={[{ value: '100', label: 'Smaller file' }, { value: '150', label: 'Balanced' }, { value: '220', label: 'Sharper' }]} />
-          {mode === 'blackwhite' && <ChoiceButtons label="Black and white cut-off" value={cutoff} onChange={setCutoff} options={[{ value: '120', label: 'Clean (drops grey)' }, { value: '160', label: 'Normal' }, { value: '200', label: 'Keeps faint marks' }]} />}
-          </div></AdvancedOptions>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-2">
-            <p className="mb-1 text-[11px] font-semibold text-slate-700">Page 1 as it will look{!previewReady ? ' (loading…)' : ''}</p>
-            <canvas ref={preview} role="img" aria-label="Preview of page 1 after conversion" className="mx-auto block max-h-80 w-auto max-w-full rounded border border-slate-200 bg-white" />
-          </div>
-          <p className="text-xs text-slate-600">Each page is redrawn as a picture, so text can no longer be selected or searched. Keep your original if you need that. Black and white only suits text pages and drawings, not photos.</p>
-        </div>
-      )}
-      {pdf.source && (!saved.result || outdated) && <MainActionButton onClick={() => void run()} busy={busy} busyLabel={progress || 'Working...'}>Convert to {mode === 'gray' ? 'grey' : 'black and white'}</MainActionButton>}
-      {saved.result && (
-        <div className="space-y-3">
-          <SaveResult href={saved.result.url} name={saved.result.name} label="Your PDF is ready" saveLabel="Save PDF" detail={saved.result.detail} outdated={outdated} />
-          {!outdated && <StartOverButton onClick={startOver}>Convert another PDF</StartOverButton>}
-        </div>
-      )}
+      {!pdf.source && <FileDropZone accept=".pdf,application/pdf" readingPdf={pdf.reading} disabled={pdf.reading} onFiles={(files) => { void pdf.open(files); }} />}
       {pdf.message && <Note>{pdf.message}</Note>}
     </section>
   );

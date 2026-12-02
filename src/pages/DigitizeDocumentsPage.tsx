@@ -17,7 +17,7 @@ export const DigitizeDocumentsPage: React.FC = () => {
   }));
 
   return (
-    <ToolLayout title={t('digitize.title')} subtitle={t('digitize.subtitle')} contentLanguage={i18n.language}
+    <ToolLayout wide wideGuide title={t('digitize.title')} subtitle={t('digitize.subtitle')} contentLanguage={i18n.language}
       seoContent={<ToolGuide toolName={t('digitize.title')} steps={steps} faqs={faqs} contentLanguage={i18n.language} />}>
       <div className="space-y-4">
         <div lang={i18n.language}><UploadNote>{t('digitize.note')}</UploadNote></div>

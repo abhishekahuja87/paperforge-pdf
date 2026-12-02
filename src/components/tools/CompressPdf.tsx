@@ -19,6 +19,8 @@ import { compressToTarget, type TargetCompressResult } from '../../lib/pdf/compr
 import { getPdfPageCount } from '../../lib/pdf/split';
 import { generatePdfFilename } from '../../lib/pdf/naming';
 import { useProtectedPdf } from '../common/ProtectedPdfGate';
+import { MakerSection } from '../common/MakerSection';
+import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const CompressPdf: React.FC = () => {
   const { prepare, dialog: passwordDialog } = useProtectedPdf();
@@ -153,6 +155,202 @@ export const CompressPdf: React.FC = () => {
     return `${(bytes / Math.pow(k, i)).toFixed(2)} ${sizes[i]}`;
   };
 
+  if (file) return (
+    <>
+      {passwordDialog}
+      <MediaLayout narrow
+        options={<>
+          <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
+          <MakerSection step={1} title="Compression goal" openAlways>
+            <div className="space-y-5">
+              <div role="group" aria-label="Compression goal" className="grid grid-cols-2 gap-2">
+                {([['clean', 'Clean up only', 'Keeps text selectable'], ['target', 'Reduce to a size', 'Fit a limit like 200 KB']] as const).map(([value, title, hint]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={mode === value}
+                    onClick={() => setMode(value)}
+                    className={`rounded-xl border p-3 text-left text-xs transition ${mode === value ? 'border-indigo-600 bg-indigo-50/60 ring-1 ring-indigo-600' : 'border-slate-200 bg-white hover:border-slate-300'}`}
+                  >
+                    <span className="block font-semibold text-slate-800">{title}</span>
+                    <span className="block text-[11px] text-slate-500">{hint}</span>
+                  </button>
+                ))}
+              </div>
+
+              {mode === 'target' && (
+                <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-3">
+                  <div className="flex flex-wrap items-end gap-2">
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Largest size allowed
+                      <input
+                        type="number"
+                        inputMode="decimal"
+                        min="1"
+                        value={targetValue}
+                        onChange={(event) => setTargetValue(event.target.value)}
+                        className="mt-1 block w-28 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                      />
+                    </label>
+                    <select
+                      aria-label="Unit"
+                      value={targetUnit}
+                      onChange={(event) => setTargetUnit(event.target.value as 'KB' | 'MB')}
+                      className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    >
+                      <option value="KB">KB</option>
+                      <option value="MB">MB</option>
+                    </select>
+                  </div>
+                  <div className="flex flex-wrap gap-2" role="group" aria-label="Common size limits">
+                    {([['100', 'KB'], ['200', 'KB'], ['500', 'KB'], ['1', 'MB'], ['2', 'MB']] as const).map(([value, unit]) => (
+                      <button
+                        key={`${value}${unit}`}
+                        type="button"
+                        onClick={() => { setTargetValue(value); setTargetUnit(unit); }}
+                        className={`min-h-9 rounded-lg border px-3 text-xs font-semibold ${targetValue === value && targetUnit === unit ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
+                      >
+                        {value} {unit}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="text-[11px] leading-relaxed text-slate-500">
+                    The tool first tries a lossless clean-up. If the file is still too big, it turns each page into a picture and picks the sharpest quality that fits. Pictures cannot be selected or searched as text, so keep the original if you need the text.
+                  </p>
+                </div>
+              )}
+
+              {/* Compression Level Selector */}
+              {mode === 'clean' && (
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-slate-700">Select Optimization Level</label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setLevel('basic')}
+                    className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                      level === 'basic'
+                        ? 'border-indigo-600 bg-indigo-50/60 text-indigo-950 ring-1 ring-indigo-600'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 text-xs font-semibold">
+                      <ShieldCheck className="w-4 h-4 text-indigo-600" />
+                      Basic Optimization (Lossless)
+                    </div>
+                    <p className="text-[11px] text-slate-500 mt-1">
+                      Compresses object streams and purges dead dictionary pointers without touching metadata.
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setLevel('strong')}
+                    className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                      level === 'strong'
+                        ? 'border-indigo-600 bg-indigo-50/60 text-indigo-950 ring-1 ring-indigo-600'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 text-xs font-semibold">
+                      <Zap className="w-4 h-4 text-amber-600" />
+                      Strong Optimization (Recommended)
+                    </div>
+                    <p className="text-[11px] text-slate-500 mt-1">
+                      Purges bulky XMP metadata, creator footprints, embedded thumbnail caches, and compacts cross-reference tables.
+                    </p>
+                  </button>
+                </div>
+              </div>
+              )}
+            </div>
+          </MakerSection>
+        </>}
+        panel={(
+          <MediaPanel title="Your result">
+            {targetResult && (
+              <p role="status" className={`rounded-xl border px-3 py-2.5 text-xs leading-relaxed ${targetResult.met ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-amber-200 bg-amber-50 text-amber-900'}`}>
+                {targetResult.met
+                  ? `Under your limit: ${formatBytes(targetResult.compressedSize)} (limit ${formatBytes(targetResult.targetSize)}). `
+                  : `Could not reach ${formatBytes(targetResult.targetSize)}. This is the smallest result: ${formatBytes(targetResult.compressedSize)}. Try a larger limit, or split the PDF into parts. `}
+                {targetResult.method === 'text'
+                  ? 'Text is still selectable.'
+                  : `Pages were turned into pictures at about ${targetResult.dpi} dpi and quality ${targetResult.quality}; text is no longer selectable. Check that small print is still readable.`}
+              </p>
+            )}
+
+            {/* Results Summary Metrics */}
+            {result && (
+              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold flex items-center gap-1.5 text-emerald-800">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    Optimization Complete
+                  </span>
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                    {result.reductionPercentage > 0 ? `-${result.reductionPercentage}%` : 'Cleaned & Optimized'}
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
+                  <div className="p-2 bg-white/70 rounded-lg border border-emerald-100">
+                    <span className="block text-[10px] text-slate-500">Original</span>
+                    <strong className="text-slate-800">{formatBytes(result.originalSize)}</strong>
+                  </div>
+                  <div className="p-2 bg-white/70 rounded-lg border border-emerald-100">
+                    <span className="block text-[10px] text-slate-500">Optimized</span>
+                    <strong className="text-emerald-700">{formatBytes(result.compressedSize)}</strong>
+                  </div>
+                  <div className="p-2 bg-white/70 rounded-lg border border-emerald-100">
+                    <span className="block text-[10px] text-slate-500">Saved</span>
+                    <strong className="text-emerald-700">{formatBytes(result.savedBytes)}</strong>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Error Message */}
+            {errorMessage && (
+              <div className="p-3 bg-red-50 text-red-700 rounded-lg text-xs flex items-center space-x-2">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{errorMessage}</span>
+              </div>
+            )}
+
+
+            {/* Action Buttons */}
+            <div className="pt-2 flex flex-col gap-3">
+              {(!downloadUrl || isOutOfSync) && (
+                <button
+                  onClick={handleCompress}
+                  disabled={status === 'processing'}
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500 disabled:shadow-none bg-orange-700 hover:bg-orange-800 text-white"
+                >
+                  {status === 'processing' ? (
+                    <Sparkles className="w-4 h-4 animate-spin" />
+                  ) : isOutOfSync ? (
+                    <RefreshCw className="w-4 h-4" />
+                  ) : (
+                    <Minimize2 className="w-4 h-4" />
+                  )}
+                  <span>
+                    {status === 'processing'
+                      ? (progress || 'Optimizing PDF...')
+                      : isOutOfSync
+                      ? 'Re-Compress with New Settings'
+                      : mode === 'target' ? 'Reduce to this size' : 'Compress PDF'}
+                  </span>
+                </button>
+              )}
+              {downloadUrl && <SaveResult href={downloadUrl} name={downloadName} label="Your compressed PDF is ready" saveLabel="Save PDF" outdated={isOutOfSync} />}
+              {downloadUrl && !isOutOfSync && <StartOverButton onClick={handleReset}>Compress another PDF</StartOverButton>}
+
+            </div>
+          </MediaPanel>
+        )}
+      />
+    </>
+  );
+
   return (
     <div className="min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6 space-y-4">
       {passwordDialog}
@@ -180,191 +378,6 @@ export const CompressPdf: React.FC = () => {
         <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs leading-relaxed text-rose-800">{errorMessage}</p>
       )}
 
-      {file && (
-        <div className="space-y-5">
-          {/* File Card */}
-          <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-
-          <div role="group" aria-label="Compression goal" className="grid grid-cols-2 gap-2">
-            {([['clean', 'Clean up only', 'Keeps text selectable'], ['target', 'Reduce to a size', 'Fit a limit like 200 KB']] as const).map(([value, title, hint]) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={mode === value}
-                onClick={() => setMode(value)}
-                className={`rounded-xl border p-3 text-left text-xs transition ${mode === value ? 'border-indigo-600 bg-indigo-50/60 ring-1 ring-indigo-600' : 'border-slate-200 bg-white hover:border-slate-300'}`}
-              >
-                <span className="block font-semibold text-slate-800">{title}</span>
-                <span className="block text-[11px] text-slate-500">{hint}</span>
-              </button>
-            ))}
-          </div>
-
-          {mode === 'target' && (
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-3">
-              <div className="flex flex-wrap items-end gap-2">
-                <label className="block text-xs font-semibold text-slate-700">
-                  Largest size allowed
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    min="1"
-                    value={targetValue}
-                    onChange={(event) => setTargetValue(event.target.value)}
-                    className="mt-1 block w-28 rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                  />
-                </label>
-                <select
-                  aria-label="Unit"
-                  value={targetUnit}
-                  onChange={(event) => setTargetUnit(event.target.value as 'KB' | 'MB')}
-                  className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                >
-                  <option value="KB">KB</option>
-                  <option value="MB">MB</option>
-                </select>
-              </div>
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Common size limits">
-                {([['100', 'KB'], ['200', 'KB'], ['500', 'KB'], ['1', 'MB'], ['2', 'MB']] as const).map(([value, unit]) => (
-                  <button
-                    key={`${value}${unit}`}
-                    type="button"
-                    onClick={() => { setTargetValue(value); setTargetUnit(unit); }}
-                    className={`min-h-9 rounded-lg border px-3 text-xs font-semibold ${targetValue === value && targetUnit === unit ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
-                  >
-                    {value} {unit}
-                  </button>
-                ))}
-              </div>
-              <p className="text-[11px] leading-relaxed text-slate-500">
-                The tool first tries a lossless clean-up. If the file is still too big, it turns each page into a picture and picks the sharpest quality that fits. Pictures cannot be selected or searched as text, so keep the original if you need the text.
-              </p>
-            </div>
-          )}
-
-          {/* Compression Level Selector */}
-          {mode === 'clean' && (
-          <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">Select Optimization Level</label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setLevel('basic')}
-                className={`p-3 rounded-xl border text-left transition cursor-pointer ${
-                  level === 'basic'
-                    ? 'border-indigo-600 bg-indigo-50/60 text-indigo-950 ring-1 ring-indigo-600'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
-                }`}
-              >
-                <div className="flex items-center gap-1.5 text-xs font-semibold">
-                  <ShieldCheck className="w-4 h-4 text-indigo-600" />
-                  Basic Optimization (Lossless)
-                </div>
-                <p className="text-[11px] text-slate-500 mt-1">
-                  Compresses object streams and purges dead dictionary pointers without touching metadata.
-                </p>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setLevel('strong')}
-                className={`p-3 rounded-xl border text-left transition cursor-pointer ${
-                  level === 'strong'
-                    ? 'border-indigo-600 bg-indigo-50/60 text-indigo-950 ring-1 ring-indigo-600'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
-                }`}
-              >
-                <div className="flex items-center gap-1.5 text-xs font-semibold">
-                  <Zap className="w-4 h-4 text-amber-600" />
-                  Strong Optimization (Recommended)
-                </div>
-                <p className="text-[11px] text-slate-500 mt-1">
-                  Purges bulky XMP metadata, creator footprints, embedded thumbnail caches, and compacts cross-reference tables.
-                </p>
-              </button>
-            </div>
-          </div>
-          )}
-
-          {targetResult && (
-            <p role="status" className={`rounded-xl border px-3 py-2.5 text-xs leading-relaxed ${targetResult.met ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-amber-200 bg-amber-50 text-amber-900'}`}>
-              {targetResult.met
-                ? `Under your limit: ${formatBytes(targetResult.compressedSize)} (limit ${formatBytes(targetResult.targetSize)}). `
-                : `Could not reach ${formatBytes(targetResult.targetSize)}. This is the smallest result: ${formatBytes(targetResult.compressedSize)}. Try a larger limit, or split the PDF into parts. `}
-              {targetResult.method === 'text'
-                ? 'Text is still selectable.'
-                : `Pages were turned into pictures at about ${targetResult.dpi} dpi and quality ${targetResult.quality}; text is no longer selectable. Check that small print is still readable.`}
-            </p>
-          )}
-
-          {/* Results Summary Metrics */}
-          {result && (
-            <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold flex items-center gap-1.5 text-emerald-800">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  Optimization Complete
-                </span>
-                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
-                  {result.reductionPercentage > 0 ? `-${result.reductionPercentage}%` : 'Cleaned & Optimized'}
-                </span>
-              </div>
-              <div className="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
-                <div className="p-2 bg-white/70 rounded-lg border border-emerald-100">
-                  <span className="block text-[10px] text-slate-500">Original</span>
-                  <strong className="text-slate-800">{formatBytes(result.originalSize)}</strong>
-                </div>
-                <div className="p-2 bg-white/70 rounded-lg border border-emerald-100">
-                  <span className="block text-[10px] text-slate-500">Optimized</span>
-                  <strong className="text-emerald-700">{formatBytes(result.compressedSize)}</strong>
-                </div>
-                <div className="p-2 bg-white/70 rounded-lg border border-emerald-100">
-                  <span className="block text-[10px] text-slate-500">Saved</span>
-                  <strong className="text-emerald-700">{formatBytes(result.savedBytes)}</strong>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Error Message */}
-          {errorMessage && (
-            <div className="p-3 bg-red-50 text-red-700 rounded-lg text-xs flex items-center space-x-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{errorMessage}</span>
-            </div>
-          )}
-
-
-          {/* Action Buttons */}
-          {downloadUrl && <SaveResult href={downloadUrl} name={downloadName} label="Your compressed PDF is ready" saveLabel="Save PDF" outdated={isOutOfSync} />}
-          <div className="pt-2 flex flex-col gap-3">
-            {(!downloadUrl || isOutOfSync) && (
-              <button
-                onClick={handleCompress}
-                disabled={status === 'processing'}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500 disabled:shadow-none bg-orange-700 hover:bg-orange-800 text-white"
-              >
-                {status === 'processing' ? (
-                  <Sparkles className="w-4 h-4 animate-spin" />
-                ) : isOutOfSync ? (
-                  <RefreshCw className="w-4 h-4" />
-                ) : (
-                  <Minimize2 className="w-4 h-4" />
-                )}
-                <span>
-                  {status === 'processing'
-                    ? (progress || 'Optimizing PDF...')
-                    : isOutOfSync
-                    ? 'Re-Compress with New Settings'
-                    : mode === 'target' ? 'Reduce to this size' : 'Compress PDF'}
-                </span>
-              </button>
-            )}
-            {downloadUrl && !isOutOfSync && <StartOverButton onClick={handleReset}>Compress another PDF</StartOverButton>}
-
-          </div>
-        </div>
-      )}
     </div>
   );
 };

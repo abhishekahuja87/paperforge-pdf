@@ -10,11 +10,13 @@ import * as pdfjsLib from 'pdfjs-dist';
 import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
 import { canvasToBlob, makeCanvas } from '../../../lib/images/canvas';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { safeRenderScale } from '../../../lib/pdf/renderScale';
 import { PDFJS_ASSETS } from '../../../lib/pdf/pdfjsAssets';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -180,19 +182,14 @@ export const RedactPdf: React.FC = () => {
   const settingsKey = JSON.stringify([boxes, keepText]);
   const outdated = saved.isOutdated(settingsKey);
 
-  return (
-    <section className="mx-auto min-w-0 space-y-4">
+  if (bytes) return (
+    <>
       {passwordDialog}
-      {!bytes ? (
-        <FileDropZone accept=".pdf,application/pdf" readingPdf={reading} disabled={reading} onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void openFile(prepared); }); }} />
-      ) : (
-        <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
-      )}
-
-      {bytes && (
-        <>
-          <div className={`${card} space-y-3`}>
-            <h2 className={heading}>Black out what must stay private</h2>
+      <MediaLayout narrow
+        options={<>
+          <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
+          <MakerSection step={1} title="Black out what must stay private" openAlways fullScreen>
+            <div className="space-y-3">
             <label className="block text-xs font-semibold text-slate-700">Find a word or number on every page
               <span className="mt-1.5 flex gap-2">
                 <input value={term} onChange={(event) => setTerm(event.target.value)} placeholder="for example an account number or a name" className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900" />
@@ -223,24 +220,38 @@ export const RedactPdf: React.FC = () => {
                 ))}
               </ul>
             )}
-          </div>
-
-          <div className={`${card} space-y-3`}>
-            <h2 className={heading}>Download</h2>
+            </div>
+          </MakerSection>
+          <MakerSection step={2} title="Download" openAlways>
+            <div className="space-y-3">
             <Toggle label="Keep other pages as normal text" hint="Pages without black boxes stay searchable and sharp. Turn off to turn every page into a picture." checked={keepText} onChange={setKeepText} />
             <p className="text-xs text-slate-600">{boxes.length} black box{boxes.length === 1 ? '' : 'es'} on {new Set(boxes.map((box) => box.page)).size} page{new Set(boxes.map((box) => box.page)).size === 1 ? '' : 's'}.</p>
-          </div>
-        </>
-      )}
-      {bytes && (boxes.length > 0) && (!saved.result || outdated) && (
-        <MainActionButton onClick={() => void save()} busy={busy} busyLabel="Working...">Redact PDF</MainActionButton>
-      )}
-      {saved.result && (
-        <div className="space-y-3">
-          <SaveResult href={saved.result.url} name={saved.result.name} label="Your redacted PDF is ready" saveLabel="Save PDF" outdated={outdated} />
-          {!outdated && <StartOverButton onClick={startOver}>Redact another PDF</StartOverButton>}
-        </div>
-      )}
+            </div>
+          </MakerSection>
+        </>}
+        panel={(
+          <MediaPanel title="Your result">
+            {bytes && (boxes.length > 0) && (!saved.result || outdated) && (
+              <MainActionButton onClick={() => void save()} busy={busy} busyLabel="Working...">Redact PDF</MainActionButton>
+            )}
+            {saved.result && (
+              <div className="space-y-3">
+                <SaveResult href={saved.result.url} name={saved.result.name} label="Your redacted PDF is ready" saveLabel="Save PDF" outdated={outdated} />
+                {!outdated && <StartOverButton onClick={startOver}>Redact another PDF</StartOverButton>}
+              </div>
+            )}
+            {message && <Note>{message}</Note>}
+          </MediaPanel>
+        )}
+      />
+    </>
+  );
+
+  return (
+    <section className="mx-auto min-w-0 space-y-4 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
+      {passwordDialog}
+      <FileDropZone accept=".pdf,application/pdf" readingPdf={reading} disabled={reading} onFiles={(files) => { void prepare(files[0]).then((prepared) => { if (prepared) void openFile(prepared); }); }} />
+
       {message && <Note>{message}</Note>}
     </section>
   );

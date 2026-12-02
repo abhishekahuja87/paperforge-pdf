@@ -12,6 +12,8 @@ export const ExtractTextPage: React.FC = () => {
 
   return (
     <ToolLayout
+      wide
+      wideGuide
       title={heading.title}
       subtitle={heading.subtitle}
       contentLanguage={heading.language}

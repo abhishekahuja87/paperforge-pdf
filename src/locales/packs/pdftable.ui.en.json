@@ -14,6 +14,7 @@
   "noTable": "No columns were found, so each line of the PDF is one row. If the PDF has a table, try the Marksheet or Invoice starter.",
   "summary": "{rows} rows and {columns} columns from {pages} pages.",
   "preview": "3. Check the table",
+  "previewEmpty": "Your table shows here once the PDF is read.",
   "previewHint": "The first rows are shown. Scroll sideways to see every column. Fix anything small in Excel after you save.",
   "sheetsNote": "Saved as {sheets} sheets, one for each page.",
   "more": "More options",

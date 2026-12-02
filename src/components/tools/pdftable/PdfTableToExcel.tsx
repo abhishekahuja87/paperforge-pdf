@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { FileText } from 'lucide-react';
 import { FileDropZone } from '../../common/FileDropZone';
 import { PdfFileBar } from '../../common/PdfFileBar';
@@ -8,7 +7,7 @@ import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult, StartOverButton } from '../../common/SaveResult';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
 import { usePdfPageCount } from '../../../lib/pdf/pageCount';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { formatBytes } from '../../../lib/browserTools';
@@ -20,6 +19,8 @@ import { makeSamplePdf } from '../../../lib/pdftable/sample';
 import ui from '../../../locales/packs/pdftable.ui.en.json';
 import starters from '../../../locales/packs/pdftable.examples.en.json';
 import { buttonClass } from '../../common/styles';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel, MediaStartCard } from '../media/MediaLayout';
 
 type StarterId = 'bank' | 'marks' | 'invoice' | 'pages';
 const STARTER_IDS: StarterId[] = ['bank', 'marks', 'invoice', 'pages'];
@@ -65,55 +66,39 @@ export const PdfTableToExcel: React.FC = () => {
   };
 
   const firstSheet = table?.sheets[0];
-  return (
-    <div className="mx-auto max-w-3xl space-y-4">
+  if (!file) return (
+    <div className="min-w-0">
       {passwordDialog}
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.start}</h2>
-        <ChoiceButtons label={ui.starters} value={starter} onChange={(value) => pickStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
-        <p className="text-[11px] text-slate-500">{starter ? starters[starter].hint : ui.startersHint}</p>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.file}</h2>
-        {!file ? (
-          <>
-            <p className="text-[11px] text-slate-500">{ui.fileHint}</p>
-            <FileDropZone accept=".pdf,application/pdf" showSample={false} onFiles={(files) => { void openWithPassword(files[0]).then((opened) => { if (opened) void open(opened.file, opened.password); }); }} />
-            <div className="flex flex-wrap items-center gap-2"><button type="button" onClick={() => void trySample()} className={buttonClass}>{ui.trySample}</button><span className="text-[11px] text-slate-500">{ui.sampleNote}</span></div>
-          </>
-        ) : (
-          <PdfFileBar name={file.name} size={file.size} pages={pageTotal} onChange={reset} />
-        )}
-        {reading && (<div className="space-y-1"><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round((reading.page / Math.max(1, reading.total)) * 100)}%` }} /></div><div className="flex items-center justify-between gap-2"><p className="text-xs text-slate-700">{ui.reading.replace('{page}', String(Math.max(1, reading.page))).replace('{total}', String(reading.total))}</p><button type="button" onClick={() => { cancelled.current = true; setReading(null); setFile(null); }} className="text-xs font-bold text-slate-700 underline">{ui.stop}</button></div></div>)}
-        {message && <Note>{message}</Note>}
-        {pieces && !hasText && <Note>{ui.noText}</Note>}
-        {truncated && <Note>{ui.tooLong.replace('{max}', String(MAX_PAGES))}</Note>}
-      </section>
-
-      {table && hasText && (
-        <>
-          <section className={`${card} space-y-3`}>
-            <h2 className={heading}>{ui.preview}</h2>
-            <p className="text-xs font-semibold text-slate-800">{ui.summary.replace('{rows}', String(table.rows)).replace('{columns}', String(table.columns)).replace('{pages}', String(table.pages))}</p>
-            {!table.foundColumns && <Note>{ui.noTable}</Note>}
-            {!options.merge && table.sheets.length > 1 && <p className="text-[11px] text-slate-500">{ui.sheetsNote.replace('{sheets}', String(table.sheets.length))}</p>}
-            <div className="max-h-96 overflow-auto rounded-xl border border-slate-200">
-              <table className="min-w-full text-left text-xs">
-                <tbody>
-                  {(firstSheet?.rows ?? []).slice(0, PREVIEW_ROWS).map((row, r) => (
-                    <tr key={r} className={r === 0 ? 'bg-slate-100 font-bold' : r % 2 ? 'bg-slate-50' : 'bg-white'}>
-                      {row.map((cell, c) => <td key={c} className={`whitespace-nowrap px-2 py-1.5 text-slate-900 ${typeof cell === 'number' ? 'text-right tabular-nums' : ''}`}>{String(cell)}</td>)}
-                    </tr>))}
-                </tbody>
-              </table>
+      <MediaStartCard>
+        <p className="text-[11px] text-slate-500">{ui.fileHint}</p>
+        <FileDropZone accept=".pdf,application/pdf" showSample={false} onFiles={(files) => { void openWithPassword(files[0]).then((opened) => { if (opened) void open(opened.file, opened.password); }); }} />
+        <div className="flex flex-wrap items-center gap-2"><button type="button" onClick={() => void trySample()} className={buttonClass}>{ui.trySample}</button><span className="text-[11px] text-slate-500">{ui.sampleNote}</span></div>
+      </MediaStartCard>
+    </div>
+  );
+  return (
+    <div className="min-w-0">
+      {passwordDialog}
+      <MediaLayout
+        options={<>
+          <MakerSection step={1} title={ui.start} openAlways>
+            <div className="space-y-3">
+            <ChoiceButtons label={ui.starters} value={starter} onChange={(value) => pickStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
+            <p className="text-[11px] text-slate-500">{starter ? starters[starter].hint : ui.startersHint}</p>
             </div>
-            <p className="text-[11px] text-slate-500">{ui.previewHint}</p>
-          </section>
-
-          <section className={card}>
-            <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
-              <div className="mt-3 space-y-3">
+          </MakerSection>
+          <MakerSection step={2} title={ui.file} openAlways>
+            <div className="space-y-3">
+            <PdfFileBar name={file.name} size={file.size} pages={pageTotal} onChange={reset} />
+            {reading && (<div className="space-y-1"><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round((reading.page / Math.max(1, reading.total)) * 100)}%` }} /></div><div className="flex items-center justify-between gap-2"><p className="text-xs text-slate-700">{ui.reading.replace('{page}', String(Math.max(1, reading.page))).replace('{total}', String(reading.total))}</p><button type="button" onClick={() => { cancelled.current = true; setReading(null); setFile(null); }} className="text-xs font-bold text-slate-700 underline">{ui.stop}</button></div></div>)}
+            {message && <Note>{message}</Note>}
+            {pieces && !hasText && <Note>{ui.noText}</Note>}
+            {truncated && <Note>{ui.tooLong.replace('{max}', String(MAX_PAGES))}</Note>}
+            </div>
+          </MakerSection>
+          {table && hasText && (
+            <MakerSection step={3} title={ui.more}>
+              <div className="space-y-3">
                 <Toggle label={ui.merge} hint={ui.mergeHint} checked={options.merge} onChange={(value) => change({ merge: value })} />
                 <Toggle label={ui.dropHeaders} checked={options.dropHeaders} onChange={(value) => change({ dropHeaders: value })} />
                 <Toggle label={ui.joinWrapped} hint={ui.joinHint} checked={options.joinWrapped} onChange={(value) => change({ joinWrapped: value })} />
@@ -121,17 +106,37 @@ export const PdfTableToExcel: React.FC = () => {
                 <Toggle label={ui.numbers} hint={ui.numbersHint} checked={options.numbers} onChange={(value) => change({ numbers: value })} />
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={output} onChange={(value) => { result.clear(); setOutput(value as OutputId); }} options={[{ value: 'xlsx', label: ui.outputs.xlsx }, { value: 'csv', label: ui.outputs.csv }]} /><p className="mt-1 text-[11px] text-slate-500">{ui.outputHint}</p></div>
               </div>
-            </AdvancedOptions>
-          </section>
-
-          <section className={`${card} space-y-3`}>
-            <MainActionButton onClick={() => void save()}><FileText className="h-5 w-5" aria-hidden="true" />{ui.make.replace('{type}', output === 'xlsx' ? 'Excel' : 'CSV')}</MainActionButton>
-            {result.result && <SaveResult href={result.result.url} name={result.result.name} label={ui.ready} saveLabel={result.result.key === 'csv' ? ui.saveCsv : ui.saveXlsx} detail={result.result.detail} />}
-            {result.result && <StartOverButton onClick={reset}>{ui.another}</StartOverButton>}
-            <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
-          </section>
-        </>
-      )}
+            </MakerSection>
+          )}
+        </>}
+        panel={(
+          <MediaPanel title={ui.preview.replace(/^\d+\.\s+/, '')}>
+            {!(table && hasText) && <p className="text-xs text-slate-600">{ui.previewEmpty}</p>}
+            {table && hasText && (
+              <>
+              <p className="text-xs font-semibold text-slate-800">{ui.summary.replace('{rows}', String(table.rows)).replace('{columns}', String(table.columns)).replace('{pages}', String(table.pages))}</p>
+              {!table.foundColumns && <Note>{ui.noTable}</Note>}
+              {!options.merge && table.sheets.length > 1 && <p className="text-[11px] text-slate-500">{ui.sheetsNote.replace('{sheets}', String(table.sheets.length))}</p>}
+              <div className="max-h-96 overflow-auto rounded-xl border border-slate-200">
+                <table className="min-w-full text-left text-xs">
+                  <tbody>
+                    {(firstSheet?.rows ?? []).slice(0, PREVIEW_ROWS).map((row, r) => (
+                      <tr key={r} className={r === 0 ? 'bg-slate-100 font-bold' : r % 2 ? 'bg-slate-50' : 'bg-white'}>
+                        {row.map((cell, c) => <td key={c} className={`whitespace-nowrap px-2 py-1.5 text-slate-900 ${typeof cell === 'number' ? 'text-right tabular-nums' : ''}`}>{String(cell)}</td>)}
+                      </tr>))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[11px] text-slate-500">{ui.previewHint}</p>
+              <MainActionButton onClick={() => void save()}><FileText className="h-5 w-5" aria-hidden="true" />{ui.make.replace('{type}', output === 'xlsx' ? 'Excel' : 'CSV')}</MainActionButton>
+              {result.result && <SaveResult href={result.result.url} name={result.result.name} label={ui.ready} saveLabel={result.result.key === 'csv' ? ui.saveCsv : ui.saveXlsx} detail={result.result.detail} />}
+              {result.result && <StartOverButton onClick={reset}>{ui.another}</StartOverButton>}
+              <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
+              </>
+            )}
+          </MediaPanel>
+        )}
+      />
     </div>
   );
 };

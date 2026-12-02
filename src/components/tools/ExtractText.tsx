@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { extractTextFromPdf } from '../../lib/pdf/extractText';
 import type { ExtractedPageText } from '../../lib/pdf/extractText';
+import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const ExtractText: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -79,22 +80,15 @@ export const ExtractText: React.FC = () => {
     saveBlob(blob, generateFileName('extracted-text', 'txt', { base: file.name }));
   };
 
-  return (
-    <div className="mx-auto min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
+  if (file) return (
+    <>
       {passwordDialog}
-
-      {/* Upload Drop Zone matching MergePdf identically */}
-      {!file ? (
-        <FileDropZone
-          accept=".pdf,application/pdf"
-          onFiles={(files) => { void openWithPassword(files[0]).then((opened) => { if (opened) handleFileChange(opened.file, opened.password); }); }}
-        />
-      ) : (
-        <div className="space-y-5">
-          {/* Selected File Card */}
-          <PdfFileBar name={file.name} size={file.size} pages={pageTotal} onChange={resetState} />
-
-          {/* Action Button before extraction */}
+      <MediaLayout
+        options={(
+        <PdfFileBar name={file.name} size={file.size} pages={pageTotal} onChange={resetState} />
+        )}
+        panel={(
+          <MediaPanel title="Your result">
           {!pages.length && (
             <div className="pt-2 flex justify-center">
               <button
@@ -121,7 +115,7 @@ export const ExtractText: React.FC = () => {
           {/* Rendered Text Box and Actions */}
           {pages.length > 0 && (
             <div className="space-y-4 pt-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                   Extracted Text ({pages.length} Pages)
                 </span>
@@ -157,7 +151,28 @@ export const ExtractText: React.FC = () => {
               </div>
             </div>
           )}
-        </div>
+          {error && (
+            <div className="mt-4 p-3 text-sm text-red-600 bg-red-50 rounded-lg border border-red-100 flex items-center space-x-2">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+          </MediaPanel>
+        )}
+      />
+    </>
+  );
+
+  return (
+    <div className="mx-auto min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
+      {passwordDialog}
+
+      {/* Upload Drop Zone matching MergePdf identically */}
+      {!file && (
+        <FileDropZone
+          accept=".pdf,application/pdf"
+          onFiles={(files) => { void openWithPassword(files[0]).then((opened) => { if (opened) handleFileChange(opened.file, opened.password); }); }}
+        />
       )}
 
       {/* Error Message */}
