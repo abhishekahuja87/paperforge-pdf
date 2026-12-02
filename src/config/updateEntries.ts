@@ -18,6 +18,13 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-02',
+    path: '/audio-cutter-and-joiner',
+    tool: 'Audio cutter and joiner',
+    title: 'Save as M4A, Opus, FLAC or an iPhone ringtone',
+    summary: 'Besides WAV, you can now save a smaller M4A that plays on every phone, a tiny Opus file for voice, a lossless FLAC, or an iPhone ringtone (M4R, up to 40 seconds). Each type shows its file size before you save.',
+  },
+  {
     date: '2026-12-03',
     path: '/json-formatter',
     tool: 'JSON formatter, viewer, JSON to CSV, Base64, URL, timestamp, UUID, colour, password and lorem ipsum tools',

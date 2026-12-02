@@ -12,9 +12,10 @@ import { bytesToBlob } from '../../../lib/pdf/toBlob';
 import { useResultFile } from '../../../lib/useResultFile';
 import { generateFileName } from '../../../lib/pdf/naming';
 import {
-  applyFades, downsample, encodeWav, findSound, formatTime, joinWithStyle, normalise, parseTime, peakEnvelope, removeRange, resamplePeaks, sliceChannels, toMono, toStereo, wavBytes,
+  applyFades, downsample, encodeWav, findSound, formatTime, joinWithStyle, normalise, parseTime, peakEnvelope, removeRange, resamplePeaks, sliceChannels, toMono, toStereo,
   type Channels, type JoinStyle,
 } from '../../../lib/more/audio';
+import { FORMATS, RINGTONE_SECONDS, encodeAudio, estimateBytes, supportedFormats, type AudioFormat } from '../../../lib/more/audioFormats';
 
 const RATE = 44100;
 const SMALL_RATE = 22050;
@@ -26,7 +27,7 @@ interface Clip { id: number; name: string; size: number; channels: Channels; sec
 type Mode = 'keep' | 'remove';
 const smallButton = 'inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 text-xs font-semibold text-stone-700 hover:bg-stone-50 disabled:opacity-40';
 
-/** Join audio files and cut out the part you want (or cut a part out), with fades. Plays and saves in your browser as a WAV file. */
+/** Join audio files and cut out the part you want (or cut a part out), with fades. Plays and saves in your browser as WAV, M4A, Opus, FLAC or an iPhone ringtone. */
 export const AudioCutter: React.FC = () => {
   const saved = useResultFile();
   const [clips, setClips] = useState<Clip[]>([]);
@@ -45,6 +46,8 @@ export const AudioCutter: React.FC = () => {
   const [fade, setFade] = useState('0');
   const [loud, setLoud] = useState(false);
   const [output, setOutput] = useState<'full' | 'small'>('full');
+  const [format, setFormat] = useState<AudioFormat>('wav');
+  const [formats, setFormats] = useState<AudioFormat[]>(['wav', 'flac']);
   const [playing, setPlaying] = useState(false);
   const [busy, setBusy] = useState(false);
   const [wide, setWide] = useState(0);
@@ -60,12 +63,15 @@ export const AudioCutter: React.FC = () => {
   const joined = joinedInfo?.channels ?? null;
   const total = joined ? joined[0]!.length / RATE : 0;
   const envelope = useMemo(() => (joined ? peakEnvelope(joined, 2400) : null), [joined]);
-  const settingsKey = JSON.stringify([clips.map((clip) => clip.id), joinStyle, joinSeconds, mode, start, end, fade, loud, output]);
+  const settingsKey = JSON.stringify([clips.map((clip) => clip.id), joinStyle, joinSeconds, mode, start, end, fade, loud, output, format]);
   const outdated = saved.isOutdated(settingsKey);
   const keptSeconds = mode === 'keep' ? Math.max(0, end - start) : Math.max(0, total - Math.max(0, end - start));
   const outRate = output === 'small' ? SMALL_RATE : RATE;
-  const estimate = wavBytes(keptSeconds, outRate, output === 'small' ? 1 : 2);
+  const estimate = estimateBytes(format, output, keptSeconds);
+  const info = FORMATS.find((item) => item.id === format) ?? FORMATS[0]!;
+  const tooLongForRingtone = format === 'm4r' && keptSeconds > RINGTONE_SECONDS;
 
+  useEffect(() => { let alive = true; void supportedFormats().then((found) => { if (alive) setFormats(found); }); return () => { alive = false; }; }, []);
   const stop = () => {
     cancelAnimationFrame(frame.current);
     try { player.current?.source.stop(); void player.current?.context.close(); } catch { /* already stopped */ }
@@ -213,14 +219,20 @@ export const AudioCutter: React.FC = () => {
   };
 
   const save = () => {
-    const part = finalSound();
+    const lossy = format === 'm4a' || format === 'm4r' || format === 'opus';
+    const part = lossy ? result() : finalSound();
     if (!part || part[0]!.length === 0) { setMessage('Choose a part longer than zero seconds.'); return; }
+    if (tooLongForRingtone) { setMessage(`An iPhone ringtone can be up to ${RINGTONE_SECONDS} seconds. Choose a shorter part, or save as M4A.`); return; }
     setBusy(true); setMessage('');
     window.setTimeout(() => {
+      void (async () => {
       try {
-        const wav = encodeWav(part, outRate);
-        saved.set(bytesToBlob(wav, 'audio/wav'), generateFileName(clips.length > 1 ? 'joined-audio' : 'cut-audio', 'wav', { base: clips[0]?.name }), { key: settingsKey, detail: `${formatTime(part[0]!.length / outRate)} long, ${formatFileSize(wav.length)}, ${output === 'small' ? 'mono 22 kHz' : 'stereo 44.1 kHz'}` });
-      } catch { setMessage('Could not make the audio file. Choose a shorter part and try again.'); } finally { setBusy(false); }
+        const rate = lossy ? RATE : outRate;
+        const wav = format === 'wav' ? encodeWav(part, rate) : await encodeAudio(format, output, part, rate);
+        const detail = `${formatTime(part[0]!.length / rate)} long, ${formatFileSize(wav.length)}, ${info.label}${format === 'wav' || format === 'flac' ? `, ${output === 'small' ? 'mono 22 kHz' : 'stereo 44.1 kHz'}` : ''}`;
+        saved.set(bytesToBlob(wav, info.mime), generateFileName(clips.length > 1 ? 'joined-audio' : 'cut-audio', info.extension, { base: clips[0]?.name }), { key: settingsKey, detail });
+      } catch { setMessage('Could not make the audio file. Choose a shorter part, or another file type, and try again.'); } finally { setBusy(false); }
+      })();
     }, 20);
   };
 
@@ -313,16 +325,20 @@ export const AudioCutter: React.FC = () => {
 
       {joined && (
         <div className={`${card} space-y-3`}>
-          <h2 className={heading}>File size</h2>
-          <ChoiceButtons label="Save as" value={output} onChange={(value) => { saved.clear(); setOutput(value as 'full' | 'small'); }} options={[{ value: 'full', label: 'Best quality' }, { value: 'small', label: 'Smaller file' }]} />
-          <p className="text-xs text-slate-600">{output === 'full' ? 'Stereo, 44.1 kHz, like a CD.' : 'Mono, 22 kHz. About a quarter of the size, fine for speech, voice notes and WhatsApp.'} The file will be about <span className="font-bold text-slate-900">{formatFileSize(estimate)}</span>.</p>
+          <h2 className={heading}>File type and size</h2>
+          <ChoiceButtons label="File type" value={format} onChange={(value) => { saved.clear(); setFormat(value as AudioFormat); }} options={formats.map((id) => ({ value: id, label: `${FORMATS.find((item) => item.id === id)?.label ?? id} · ${formatFileSize(estimateBytes(id, output, keptSeconds))}` }))} />
+          <p className="text-xs text-slate-600">{info.about}</p>
+          {format !== 'm4r' && <ChoiceButtons label="Quality" value={output} onChange={(value) => { saved.clear(); setOutput(value as 'full' | 'small'); }} options={[{ value: 'full', label: 'Best quality' }, { value: 'small', label: 'Smaller file' }]} />}
+          {format !== 'm4r' && <p className="text-xs text-slate-600">{format === 'm4a' || format === 'opus' ? (output === 'full' ? 'Music quality.' : 'Voice quality in one channel, the smallest file. Fine for speech, voice notes and WhatsApp.') : output === 'full' ? 'Stereo, 44.1 kHz, like a CD.' : 'Mono, 22 kHz. About a quarter of the size, fine for speech, voice notes and WhatsApp.'}</p>}
+          {tooLongForRingtone && <p className="text-xs font-semibold text-red-700">This part is {formatTime(keptSeconds)} long. An iPhone ringtone can be up to {RINGTONE_SECONDS} seconds, so choose a shorter part.</p>}
+          <p className="text-xs text-slate-600">The file will be about <span className="font-bold text-slate-900">{formatFileSize(estimate)}</span>.</p>
         </div>
       )}
 
       {joined && (!saved.result || outdated) && <MainActionButton onClick={save} busy={busy} busyLabel="Making the file...">{clips.length > 1 ? 'Join and save audio' : 'Cut audio'}</MainActionButton>}
       {saved.result && (
         <div className="space-y-3">
-          <SaveResult href={saved.result.url} name={saved.result.name} label="Your audio is ready" saveLabel="Save WAV" detail={saved.result.detail} outdated={outdated} />
+          <SaveResult href={saved.result.url} name={saved.result.name} label="Your audio is ready" saveLabel={`Save ${info.extension.toUpperCase()}`} detail={saved.result.detail} outdated={outdated} />
           {!outdated && <audio controls src={saved.result.url} className="w-full" />}
           {!outdated && <StartOverButton onClick={startOver}>Start with other audio</StartOverButton>}
         </div>
