@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-02',
     path: '/audio-cutter-and-joiner',
     tool: 'Audio Cutter and Joiner',
+    title: 'Clearer listening: play everything, a selection or your parts',
+    summary: 'Three play buttons, a bar that says what is playing (part and file), the playing part highlighted, file names on the wave, and play or zoom for each file.',
+  },
+  {
+    date: '2026-12-02',
+    path: '/audio-cutter-and-joiner',
+    tool: 'Audio Cutter and Joiner',
     title: 'New: zoom in, and pick several parts from one recording',
     summary: 'Zoom to the exact word or beat, add parts one by one to a list, tick, reorder and join them with a gap or crossfade, or cut several parts out, then save in any file type.',
   },

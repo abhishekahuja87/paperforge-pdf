@@ -82,8 +82,8 @@
         "Move the start and end handles or type exact times. Tap Zoom to selection for fine control. To take several parts, tap Add this part to the list after each one."
       ],
       [
-        "Add fades",
-        "Choose a fade in and out, or make it as loud as possible. Tap Play to listen."
+        "Listen",
+        "Use Play everything, Play selection or Play my parts. The line on the wave moves and a bar tells you what is playing, such as part 2 of 3 in file 2."
       ],
       [
         "Save",
@@ -306,7 +306,7 @@
         ],
         [
           "Is there a way to listen before I save?",
-          "Yes. Tap Play the part you keep to hear it, including the fades, with a moving line on the wave. Stop where you want and the marker is placed there, so you can tap Start here or End here."
+          "Yes. Play everything plays the whole joined recording, Play selection plays only the part between the handles, and Play my parts plays the parts you ticked in order. Each file and each part in the lists also has its own play button. While it plays, a bar names what you hear (for example part 2 of 3, from file 2) and the part is highlighted in the list and on the wave."
         ],
         [
           "Is my file uploaded anywhere?",
