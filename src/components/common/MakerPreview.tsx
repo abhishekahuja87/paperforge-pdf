@@ -152,14 +152,19 @@ export const actionButton = 'inline-flex min-h-11 min-w-0 flex-1 items-center ju
  * Between 380 and 640 px, where it shares the row, it says just "Download" without the page count, so the word is never cut.
  */
 export const MakerActions: React.FC<{ onDownload: () => void; busy?: boolean; pages?: number; onPrint?: () => void; share?: React.ReactNode; mainLabel?: string; mainIcon?: React.ComponentType<{ className?: string }>; disabled?: boolean; countLabel?: string }> = ({ onDownload, busy = false, pages = 1, onPrint, share, mainLabel, mainIcon: MainIcon = Download, disabled = false, countLabel = 'pages' }) => (
-  <div className="flex flex-nowrap items-stretch gap-2">
+  <div className="flex flex-col gap-2 sm:flex-row sm:flex-nowrap sm:items-stretch">
     <button type="button" onClick={onDownload} disabled={busy || disabled} className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-orange-700 px-3 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60">
       <MainIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-      {/* Print and Share are icons, so Download has the row: its full name and page count fit; below 360 px " PDF" and the count drop out (the pager shows the count). */}
-      <span className="truncate">{busy ? 'Building...' : mainLabel ? mainLabel : <>Download<span className="max-[359px]:hidden"> PDF</span></>}</span>
-      {!busy && pages > 1 && <span className="shrink-0 rounded-full bg-white/20 px-1.5 text-[11px] font-semibold max-[359px]:hidden">{pages} {countLabel}</span>}
+      {/* On phones Download has its own full row, so its whole name and page count always fit. */}
+      <span className="truncate">{busy ? 'Building...' : mainLabel ? mainLabel : <>Download<span> PDF</span></>}</span>
+      {!busy && pages > 1 && <span className="shrink-0 rounded-full bg-white/20 px-1.5 text-[11px] font-semibold">{pages} {countLabel}</span>}
     </button>
-    {onPrint && <button type="button" onClick={onPrint} className={iconButton} title="Print the page shown"><Printer className="h-4 w-4" aria-hidden="true" /><span className="sr-only">Print</span></button>}
-    {share}
+    {/* On a phone the main button has its own full-width row and the small buttons share the row below, equal in width; from sm up they sit beside it. */}
+    {(onPrint || share) && (
+      <div className="flex gap-2 max-sm:[&>*]:h-11 max-sm:[&>*]:min-w-0 max-sm:[&>*]:flex-1 max-sm:[&>*]:w-auto">
+        {onPrint && <button type="button" onClick={onPrint} className={iconButton} title="Print the page shown"><Printer className="h-4 w-4" aria-hidden="true" /><span className="sr-only">Print</span></button>}
+        {share}
+      </div>
+    )}
   </div>
 );

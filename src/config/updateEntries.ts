@@ -20,6 +20,13 @@ export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-03',
     path: '/printable-calendar-maker',
+    tool: 'All page makers',
+    title: 'Download PDF now has its own full row on phones',
+    summary: 'On a phone the Download PDF button spans the whole width with its full name, and Print, Share and Save as picture sit in an equal row below it. The same layout is used in every page maker.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
     tool: 'Printable Calendar Maker',
     title: 'Year pack with a cover, binding margin, two pages per sheet',
     summary: 'Make a cover, twelve months and a year page in one PDF, leave room for punch holes or a spiral with light guide marks, and print two A5 pages side by side on one A4 sheet.',

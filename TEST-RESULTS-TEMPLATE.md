@@ -518,3 +518,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L173 | Printable calendar maker: Save as picture (PNG), own photo in the picture area, Phone screen size, Copy link opens the same calendar | | |
 | L174 | Printable calendar maker: marked dates (add, range, colour, remove), .ics import with repeats, India national days, Days off shading, quick starts | | |
 | L175 | Printable calendar maker: Year pack (cover, 12 months, year page), Binding left/top with margin and hole marks, Two pages on one sheet on A5 | | |
+| L176 | Page makers on a phone (360 px): Download PDF is one full-width row, Print/Share/picture buttons equal width below; from 640 px all sit in one row | | |
