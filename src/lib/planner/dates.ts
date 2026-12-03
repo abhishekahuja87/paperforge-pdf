@@ -32,3 +32,22 @@ export const weekdayName = (weekday: number, locale: string, style: 'long' | 'sh
   cap(formatter(locale, { weekday: style }).format(new Date(Date.UTC(2023, 0, 1 + weekday)))).replace(/\.$/, '');
 export const shortDate = (date: Date, locale: string): string => formatter(locale, { day: 'numeric', month: 'short' }).format(date);
 export const longDate = (date: Date, locale: string): string => cap(formatter(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(date));
+
+/** ISO week number (the week with the year's first Thursday is week 1). */
+export const isoWeek = (date: Date): number => {
+  const day = (date.getUTCDay() + 6) % 7;
+  const thursday = addDays(date, 3 - day);
+  const jan1 = Date.UTC(thursday.getUTCFullYear(), 0, 1);
+  return 1 + Math.floor((thursday.getTime() - jan1) / (7 * 86_400_000));
+};
+
+/** Days since the new moon of 6 Jan 2000 divided by the length of a lunation: the whole part counts moons, the rest is the phase. */
+const moonAge = (time: number): number => (time - Date.UTC(2000, 0, 6, 18, 14)) / 86_400_000 / 29.530588853;
+
+/** 0 new moon, 1 first quarter, 2 full moon, 3 last quarter when one of them falls on this day (UTC), otherwise -1. */
+export const moonEvent = (year: number, month: number, day: number): number => {
+  const start = moonAge(Date.UTC(year, month - 1, day)) * 4;
+  const end = moonAge(Date.UTC(year, month - 1, day + 1)) * 4;
+  if (Math.floor(end) === Math.floor(start)) return -1;
+  return ((Math.floor(end) % 4) + 4) % 4;
+};
