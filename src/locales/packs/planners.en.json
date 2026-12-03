@@ -54,8 +54,8 @@
         "Under Date numbers choose the size (small to extra large), a colour or your own, bold or normal, the position in the box (left, right or centre) and a circle or box behind each date. Turn on Week numbers or Moon phases if you want them."
       ],
       [
-        "Download and print",
-        "Flip through the months in the preview, or tap Full screen to check a page at full size. Then download the PDF and print it at Actual size."
+        "Download, share or print",
+        "Flip through the months in the preview, or tap Full screen to check a page at full size. Download the PDF and print it at Actual size, or tap the picture button to save the page as a PNG to send in a chat. Copy link gives an address that opens this calendar with the same choices."
       ]
     ],
     "daily-planner-printable": [
@@ -291,6 +291,42 @@
         [
           "Can I make a three-month, two-week or school-year page?",
           "Yes. The monthly calendar has a Three months design. Weekly has Two weeks and a Two-page week. Year at a glance has Year starts in, so you can start in June or July for a school year."
+        ],
+        [
+          "Can I save the calendar as a picture or a phone wallpaper?",
+          "Yes. Tap the picture button beside Share to save the page you are looking at as a PNG. Choose Phone screen under Page size first to make it the shape of a phone, so it works as a wallpaper."
+        ],
+        [
+          "Can I put my own photo on the calendar?",
+          "Yes. Designs with a picture area (Photo space, Night sky, Sunset arches, Garden, Coffee break and Lavender) show an Add a photo button. The photo stays on your device, is used only for this page and is not saved when you leave."
+        ],
+        [
+          "Can I send someone my calendar settings?",
+          "Yes. Copy link makes an address that opens the calendar with your design, colours, numbers and dates. Your photo is not part of the link."
+        ],
+        [
+          "Can I print exam dates, holidays or birthdays on the calendar?",
+          "Yes. Under Marked dates add a date or a range with a short label and a colour, import a calendar file (.ics) from your phone or Google Calendar, or add India's national days. They print in the date boxes. Marked dates are kept only while the page is open, because they can contain names."
+        ],
+        [
+          "Can I choose which days are shaded as the weekend?",
+          "Yes. Under Dates, Days off lets you tap the days to shade, for example Friday and Saturday, only Sunday, or none for a shift roster."
+        ],
+        [
+          "What are the quick starts?",
+          "One tap sets up a school term, an exam month, a habit month, a shift roster or a wall calendar, and similar setups for weekly, daily and year pages. They keep your paper, colours, language and title."
+        ],
+        [
+          "Can I make a whole year with a cover page in one PDF?",
+          "Yes. Choose the Year pack quick start, or set 12 months and turn on Cover page and Year page at the end. The cover shows the year, your title and, if you add one, your photo."
+        ],
+        [
+          "Can I leave room for binding or punch holes?",
+          "Yes. Under Page and layout choose Binding: Left adds extra margin with two punch hole marks 80 mm apart, and Top adds extra margin with a row of spiral or wire marks. The marks are light so they do not show once the holes are punched."
+        ],
+        [
+          "Can I print two A5 pages on one A4 sheet?",
+          "Yes. Choose A5 and Portrait, then turn on Two pages on one sheet. Each A4 landscape sheet carries two pages with a light cut line, so you can print and cut it in half."
         ]
       ]
     },

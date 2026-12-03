@@ -1,12 +1,16 @@
 import type { FontId } from '../paper/geometry';
 import type { ThemeId } from '../records/theme';
-import type { PageSizeId, ToneId, Weight } from '../paper/types';
+import { PAGE_SIZES, type PageSizeId, type ToneId, type Weight } from '../paper/types';
+
+/** The paper sizes of the planner: the usual ones and a phone screen, for a calendar to use as a wallpaper or send in a chat. */
+export type PlannerPage = PageSizeId | 'phone';
+export const PLANNER_PAGES: Record<PlannerPage, { label: string; width: number; height: number }> = { ...PAGE_SIZES, phone: { label: 'Phone screen (wallpaper)', width: 90, height: 195 } };
 
 export type PlannerKind = 'month' | 'week' | 'day' | 'year';
 
 export interface PlannerSettings {
   kind: PlannerKind;
-  page: PageSizeId;
+  page: PlannerPage;
   landscape: boolean;
   margin: number;
   tone: ToneId;
@@ -44,6 +48,15 @@ export interface PlannerSettings {
   weekNumbers?: boolean;
   /** Small icons on the days of the new moon, first quarter, full moon and last quarter. */
   moon?: boolean;
+  /** A cover page in front of the months, and the year at a glance page after them. */
+  cover?: boolean;
+  overview?: boolean;
+  /** Extra margin on one side for binding, with light guide marks for the holes. */
+  binding?: 'left' | 'top';
+  /** Two upright A5 pages side by side on each landscape A4 sheet, to print and cut in half. */
+  twoUp?: boolean;
+  /** The weekdays that are shaded as days off (0 = Sunday ... 6 = Saturday). Left out means Saturday and Sunday. */
+  weekOff?: number[];
   /** Year at a glance: the first month, 1 to 12. 6 or 7 gives a school year. */
   yearStart?: number;
 }
@@ -120,6 +133,9 @@ export const DESIGNS: Record<PlannerKind, PlannerDesign[]> = {
   ],
 };
 
+/** Designs with a picture area where the person's own photo can go. */
+export const PHOTO_DESIGNS = new Set(['month:photo', 'month:space', 'month:sunset', 'month:garden', 'month:cafe', 'month:lavender']);
+
 /** Designs that need a landscape page. On a portrait page they print as the classic design. */
 export const LANDSCAPE_ONLY = new Set(['week:hours', 'year:grid']);
 
@@ -145,3 +161,49 @@ export const defaultPlanner = (now: Date = new Date()): PlannerSettings => ({
   notes: true,
   hours: { from: 7, to: 21, step: 60 },
 });
+
+/** A date or a range of dates marked on the calendar with a short label. Kept in memory only: it can hold names, so it is never saved. */
+export interface Mark { start: string; end?: string; label: string; color: string }
+
+export const MARK_COLORS: { id: string; label: string }[] = [
+  { id: '#e53935', label: 'Red' }, { id: '#fb8c00', label: 'Orange' }, { id: '#43a047', label: 'Green' },
+  { id: '#1e88e5', label: 'Blue' }, { id: '#8e24aa', label: 'Purple' }, { id: '#d81b60', label: 'Pink' },
+];
+
+/** The days of the week that are shaded as days off. */
+export const daysOff = (s: Pick<PlannerSettings, 'weekOff'>): number[] => s.weekOff ?? [0, 6];
+export const isOff = (s: Pick<PlannerSettings, 'weekOff'>, weekday: number): boolean => daysOff(s).includes(weekday);
+
+/** One-tap setups. They set the design and the options that go with it, and keep the paper, colours, language and title already chosen. */
+export interface Starter { id: string; label: string; hint: string; patch: Partial<PlannerSettings> }
+
+export const STARTERS: Record<PlannerKind, Starter[]> = {
+  month: [
+    { id: 'term', label: 'School term', hint: '6 months with goals and to-dos, Sunday off', patch: { design: 'sidebar', count: 6, weekOff: [0], weekNumbers: true, notes: true } },
+    { id: 'exam', label: 'Exam month', hint: 'Circled dates and week numbers', patch: { design: 'classic', numShape: 'circle', weekNumbers: true, numSize: 'large', notes: true } },
+    { id: 'habit', label: 'Habit month', hint: 'Tick a habit every day', patch: { design: 'tracker' } },
+    { id: 'roster', label: 'Shift roster', hint: 'Big numbers, no days shaded', patch: { design: 'modern', weekOff: [], numSize: 'large', numBold: true } },
+    { id: 'wall', label: 'Wall calendar', hint: '12 months, big numbers, a space for a photo', patch: { design: 'photo', count: 12, numSize: 'large', landscape: false } },
+    { id: 'pack', label: 'Year pack', hint: 'A cover, 12 months and a year page in one PDF', patch: { count: 12, cover: true, overview: true, notes: true } },
+  ],
+  week: [
+    { id: 'study', label: 'Study timetable', hint: 'Days across, hours down, 6:00 to 22:00', patch: { design: 'hours', landscape: true, hours: { from: 6, to: 22, step: 60 } } },
+    { id: 'goals', label: 'Weekly goals', hint: 'Goals and to-dos beside the days', patch: { design: 'focus' } },
+    { id: 'habits', label: 'Habit week', hint: 'A habit grid for the week', patch: { design: 'habits' } },
+  ],
+  day: [
+    { id: 'busy', label: 'Busy day', hint: 'A schedule in half hours, 6:00 to 22:00', patch: { design: 'classic', hours: { from: 6, to: 22, step: 30 } } },
+    { id: 'checklist', label: 'Simple checklist', hint: 'A big to-do list, gratitude and water', patch: { design: 'checklist' } },
+  ],
+  year: [
+    { id: 'school', label: 'School year', hint: 'June to May, months with coloured bands', patch: { design: 'modern', yearStart: 6 } },
+    { id: 'finance', label: 'Financial year', hint: 'April to March', patch: { design: 'classic', yearStart: 4 } },
+    { id: 'calendar', label: 'Calendar year', hint: 'January to December', patch: { design: 'classic', yearStart: 1 } },
+  ],
+};
+
+/** What a starter clears first, so choosing one never leaves an option from the last one behind. */
+export const STARTER_RESET: Partial<PlannerSettings> = { design: undefined, weekOff: undefined, numSize: undefined, numShape: undefined, numBold: undefined, numPos: undefined, weekNumbers: undefined, moon: undefined, yearStart: undefined, cover: undefined, overview: undefined, count: 1 };
+
+/** Extra margin on the binding side, in mm. */
+export const BINDING_MM = 15;

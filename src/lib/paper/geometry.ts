@@ -10,7 +10,7 @@ export type FontId = 'sans' | 'serif' | 'mono' | 'rounded' | 'elegant' | 'hand';
 export type Item =
   | { t: 'rect'; x: number; y: number; w: number; h: number; c: string }
   /** A picture (a logo) as a PNG data address, drawn inside the box. */
-  | { t: 'image'; x: number; y: number; w: number; h: number; src: string }
+  | { t: 'image'; x: number; y: number; w: number; h: number; src: string; /** Fill the box and crop what spills over (a photo), instead of fitting inside it (a logo). */ cover?: boolean }
   | { t: 'line'; x1: number; y1: number; x2: number; y2: number; w: number; c: string; dash?: [number, number] }
   | { t: 'dot'; x: number; y: number; r: number; c: string }
   | { t: 'ring'; x: number; y: number; r: number; w: number; c: string }
