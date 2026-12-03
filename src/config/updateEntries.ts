@@ -28,6 +28,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-03',
     path: '/printable-calendar-maker',
     tool: 'Printable Calendar Maker',
+    title: 'Quick starts are now part of the Design list',
+    summary: 'One list instead of two: ready-made setups such as School term, Exam month, Shift roster, Wall calendar and Year pack sit in the Design grid, named by what they do, with a preview of each.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
     title: 'Year pack with a cover, binding margin, two pages per sheet',
     summary: 'Make a cover, twelve months and a year page in one PDF, leave room for punch holes or a spiral with light guide marks, and print two A5 pages side by side on one A4 sheet.',
   },
