@@ -84,6 +84,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-02',
     path: '/whiteboard-lesson-recorder',
     tool: 'Whiteboard Lesson Recorder',
+    title: 'New: full screen while you record',
+    summary: 'The board fills the screen when you start, with a small bar for Stop, Pause, the timer and a pen fold-out. Stop brings the page back.',
+  },
+  {
+    date: '2026-12-02',
+    path: '/whiteboard-lesson-recorder',
+    tool: 'Whiteboard Lesson Recorder',
     title: 'New: show your face in a bubble while you draw',
     summary: 'Tick Show my face in a bubble to put your camera in a corner of the video, with your choice of corner, size, shape and mirror. A dashed circle shows where it will be.',
   },
