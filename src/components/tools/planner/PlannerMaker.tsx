@@ -9,7 +9,7 @@ import { buildPdfFromSheets } from '../../../lib/paper/pdf';
 import { PAGE_SIZES, WEIGHTS, type PageSizeId, type Weight } from '../../../lib/paper/types';
 import { buildPlannerPages } from '../../../lib/planner/layout';
 import { monthName } from '../../../lib/planner/dates';
-import { DESIGNS, KINDS, LANDSCAPE_ONLY, LOCALES, MAX_COUNT, NUM_COLORS, PORTRAIT_ONLY, NUM_SIZES, defaultPlanner, designOf, type NumPos, type NumShape, type NumSize, type PlannerKind, type PlannerSettings } from '../../../lib/planner/types';
+import { DESIGNS, KINDS, LANDSCAPE_ONLY, LOCALES, MAX_COUNT, NUM_COLORS, NUM_SIZES, defaultPlanner, designOf, type NumPos, type NumShape, type NumSize, type PlannerKind, type PlannerSettings } from '../../../lib/planner/types';
 import { Slider, Toggle } from '../../common/PanelKit';
 import { MakerSection } from '../../common/MakerSection';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
@@ -151,7 +151,6 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                     );
                   })}
                 </div>
-                {PORTRAIT_ONLY.has(`${settings.kind}:${designOf(settings)}`) && settings.landscape && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">This design is made for an upright page, so it prints portrait.</p>}
                 {LANDSCAPE_ONLY.has(`${settings.kind}:${designOf(settings)}`) && !settings.landscape && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">This design needs a landscape page. Switch to landscape under Page and layout, or this page prints with the classic design.</p>}
               </div>
             )}

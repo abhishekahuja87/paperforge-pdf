@@ -21,8 +21,15 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-03',
     path: '/printable-calendar-maker',
     tool: 'Printable Calendar Maker',
+    title: 'New colourful templates for the calendar',
+    summary: 'Ocean voyage, Night sky, Sunset arches, Garden, Candy pop, Bold mono, Coffee break, Fitness and Lavender. They fit portrait and landscape pages and keep your number choices.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
     title: 'New: colourful templates and date number styles',
-    summary: 'Nine colourful designs, a three-month page, two-week and two-page weekly planners and a school year start. Choose the size, colour, weight, position and shape of the date numbers, and add week numbers or moon phases.',
+    summary: 'Nine colourful designs (portrait and landscape), a three-month page, two-week and two-page weekly planners and a school year start. Choose the size, colour, weight, position and shape of the date numbers, and add week numbers or moon phases.',
   },
   {
     date: '2026-12-02',

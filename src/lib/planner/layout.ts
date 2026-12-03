@@ -770,9 +770,9 @@ function yearGrid(c: Ctx): void {
 // ---------- Colourful templates ----------
 // Each one draws its own background and artwork from plain shapes, then the month grid with the person's number choices.
 
-const FANCY = new Set(['books', 'arcade', 'boho', 'forest', 'sunny', 'editorial', 'kitchen', 'bold', 'blossom']);
+const FANCY = new Set(['ocean', 'space', 'sunset', 'garden', 'candy', 'mono', 'cafe', 'sport', 'lavender']);
 
-const textF = (c: Ctx, x: number, y: number, size: number, value: string, color: string, o: { bold?: boolean; anchor?: 'start' | 'middle' | 'end'; font?: 'serif' | 'elegant' | 'rounded' | 'mono' } = {}) =>
+const textF = (c: Ctx, x: number, y: number, size: number, value: string, color: string, o: { bold?: boolean; anchor?: 'start' | 'middle' | 'end'; font?: 'serif' | 'elegant' | 'rounded' | 'mono' | 'hand' } = {}) =>
   c.items.push({ t: 'text', x: r3(x), y: r3(y), size, text: value, c: color, bold: o.bold ?? false, anchor: o.anchor ?? 'start', ...(o.font ? { font: o.font } : {}) });
 const box = (c: Ctx, x: number, y: number, w: number, h: number, color: string, weight = c.weight) => {
   line(c, x, y, x + w, y, weight, color); line(c, x, y + h, x + w, y + h, weight, color); line(c, x, y, x, y + h, weight, color); line(c, x + w, y, x + w, y + h, weight, color);
@@ -793,7 +793,7 @@ function arch(c: Ctx, cx: number, baseY: number, rOut: number, rIn: number, colo
 const seeded = (seed: number) => { let v = seed; return () => { v = (v * 9301 + 49297) % 233280; return v / 233280; }; };
 
 interface GridLook {
-  number: NumDefault; weekendNumber?: string; tint?: string; cell?: string; band?: string; bandText?: string; weekdayColor?: string; lines?: string; headH?: number; weekendBand?: string; weekdayBold?: boolean;
+  number: NumDefault; weekendNumber?: string; tint?: string; cell?: string; band?: string; bandText?: string; weekdayColor?: string; lines?: string; headH?: number; weekendBand?: string; weekdayBold?: boolean; bandColors?: string[];
 }
 
 /** The month grid for the colourful templates. Date numbers follow the person's size, colour, weight, position and shape. */
@@ -812,6 +812,7 @@ function fancyGrid(c: Ctx, year: number, month: number, area: Box, look: GridLoo
   if (look.cell) rect(c, b.x, top, b.w, rows * cellH, look.cell);
   if (look.tint) for (let d = 0; d < 7; d += 1) if (weekend(d)) rect(c, b.x + d * cellW, top, cellW, rows * cellH, look.tint);
   if (look.band) rect(c, b.x, b.y, b.w, headH, look.band);
+  if (look.bandColors) for (let d = 0; d < 7; d += 1) rect(c, b.x + d * cellW, b.y, cellW, headH, look.bandColors[d] ?? look.band ?? '#999999');
   for (let d = 0; d < 7; d += 1) {
     if (look.weekendBand && weekend(d)) rect(c, b.x + d * cellW, b.y, cellW, headH, look.weekendBand);
     textF(c, b.x + d * cellW + cellW / 2, b.y + headH * 0.68, 7.5, weekdayName((s.weekStart + d) % 7, s.locale, cellW >= 24 ? 'long' : 'short'), look.bandText ?? look.weekdayColor ?? TEXT, { bold: look.weekdayBold ?? true, anchor: 'middle' });
@@ -830,249 +831,180 @@ function fancyGrid(c: Ctx, year: number, month: number, area: Box, look: GridLoo
 }
 
 function fancyPage(c: Ctx, year: number, month: number, id: string): void {
-  // The editorial page is made for week numbers; they stay unless the person has chosen otherwise.
-  if (id === 'editorial' && c.s.weekNumbers === undefined) c.s = { ...c.s, weekNumbers: true };
   const { s } = c;
   const W = c.w + 2 * c.x;
   const H = c.h + 2 * c.y;
-  const x0 = c.x; const x1 = c.x + c.w; const y0 = c.y; const y1 = c.y + c.h;
+  const x0 = c.x; const y0 = c.y; const y1 = c.y + c.h;
   const name = monthName(year, month, s.locale);
-  const k = s.landscape ? 0.5 : 1;
   const typed = s.title.trim();
   const mm = String(month).padStart(2, '0');
   const notes = s.notes;
+  // Wide pages: the artwork, title and notes sit in a panel on the left and the month fills the right. Tall pages stack them.
+  const land = s.landscape;
+  const lw = land ? c.w * 0.38 : c.w;
+  const X1 = x0 + lw;
+  const HW = land ? x0 + lw + 4 : W;
+  const gridBox = (top: number, bottom: number): Box => (land ? { x: X1 + 8, y: y0, w: c.w - lw - 8, h: c.h } : { x: x0, y: top, w: c.w, h: bottom - top });
+  const rnd = seeded(11 * month + id.length);
+  /** A pointing-up triangle from rows of thin rectangles. */
+  const tri = (cx: number, top: number, base: number, half: number, color: string) => { for (let y = top; y < base; y += 0.6) rect(c, cx - (half * (y - top)) / (base - top), y, (2 * half * (y - top)) / (base - top), 0.7, color); };
+  const title = (color: string, yearColor: string, size: number, y: number, font: 'rounded' | 'elegant' | 'serif' | 'hand' | undefined, upper = false) => {
+    textF(c, x0, y, size, upper ? name.toUpperCase() : name, color, { bold: font !== 'hand' && font !== 'elegant', font });
+    textF(c, X1, y, size * 0.62, String(year), yearColor, { bold: true, anchor: 'end', font });
+  };
 
-  if (id === 'books') {
-    const green = '#1f3d36'; const gold = '#d9a21b'; const brown = '#8a5a35';
-    rect(c, 0, 0, W, H, '#f6efe0'); rect(c, 0, 0, W, 5, green);
-    textF(c, x0, y0 + 3, 6.5, `${year}  ·  ${(typed || 'A year of books').toUpperCase()}`, '#9a7b2f', { bold: true });
-    textF(c, x0, y0 + 19, 38, name, green, { bold: true, font: 'elegant' });
-    textF(c, x1, y0 + 19, 38, mm, gold, { bold: true, anchor: 'end', font: 'elegant' });
-    const shelfY = y0 + 24 + 38 * k;
-    const heights = [14, 15, 21, 24, 9, 21, 18, 25, 17, 22, 10];
-    let bx = x0;
-    const bw = (c.w * 0.64) / heights.length;
-    heights.forEach((h, i) => { const hh = h * 1.3 * k + 2; box(c, bx + i * bw, shelfY - hh, bw - 0.5, hh, green, c.weight); });
-    rect(c, x0 - 2, shelfY, c.w * 0.64 + 2, 1.6, brown);
-    textF(c, x1, shelfY - 16 * k, 5.8, 'Colour a spine for every book', GREY, { anchor: 'end' });
-    textF(c, x1, shelfY - 16 * k + 3.6, 5.8, 'you finish this month.', GREY, { anchor: 'end' });
-    bx = 0;
-    const gridTop = shelfY + 8;
-    const footH = notes ? 50 * Math.max(k, 0.6) : 0;
-    fancyGrid(c, year, month, { x: x0, y: gridTop, w: c.w, h: y1 - footH - gridTop - (notes ? 6 : 0) }, { number: { size: 11, bold: true, color: green, pos: 'left' }, weekendNumber: '#9a7b2f', tint: '#f9eed3', cell: '#fffaf0', band: green, bandText: '#ffffff', weekendBand: gold, lines: '#efe5cc' });
-    if (notes) {
-      const fy = y1 - footH + 2;
-      line(c, x0, fy, x1, fy, c.weight * 1.4, green);
-      textF(c, x0, fy + 6, 6.5, 'BOOKS THIS MONTH', '#9a7b2f', { bold: true });
-      textF(c, x0 + c.w * 0.58, fy + 6, 6.5, 'LINES TO KEEP', '#9a7b2f', { bold: true });
-      const tw = c.w * 0.54;
-      rect(c, x0, fy + 9, tw, 6, green);
-      [['TITLE', 0.02], ['AUTHOR', 0.4], ['PAGES', 0.72], ['DONE', 0.87]].forEach(([label, f]) => textF(c, x0 + tw * (f as number), fy + 13.2, 6, String(label), '#ffffff', { bold: true }));
-      rules(c, x0, x0 + tw, fy + 15, y1, 6.5, '#e3d8bb');
-      rules(c, x0 + c.w * 0.58, x1, fy + 9, y1, 6.5, '#cbbd96');
-    }
+  if (id === 'ocean') {
+    const navy = '#0b3a5b'; const teal = '#1d8fa6';
+    rect(c, 0, 0, W, H, '#f2fafc');
+    const ph = y0 + 62;
+    rect(c, 0, 0, HW, ph, navy); rect(c, 0, ph - 14, HW, 14, teal);
+    for (let x = -2; x < HW + 6; x += 9) dot(c, x + 4.5, ph - 14, 4.6, teal);
+    for (let x = 2; x < HW + 6; x += 9) dot(c, x + 4.5, ph, 4.6, '#f2fafc');
+    dot(c, X1 - 16, y0 + 18, 8, '#ffd166');
+    rect(c, x0 + lw * 0.55, ph - 20, 26, 5, '#c8553d'); tri(x0 + lw * 0.55 + 12, ph - 44, ph - 21, 11, '#ffffff'); line(c, x0 + lw * 0.55 + 12, ph - 44, x0 + lw * 0.55 + 12, ph - 20, c.weight * 1.3, '#ffffff');
+    [[0.12, 0.2], [0.2, 0.14], [0.3, 0.24]].forEach(([fx, fy]) => { line(c, x0 + fx * lw, y0 + fy * 50, x0 + fx * lw + 3, y0 + fy * 50 - 1.6, c.weight, '#d6eef3'); line(c, x0 + fx * lw + 3, y0 + fy * 50 - 1.6, x0 + fx * lw + 6, y0 + fy * 50, c.weight, '#d6eef3'); });
+    textF(c, x0, y0 + 22, 30, name, '#ffffff', { bold: true, font: 'rounded' });
+    textF(c, x0, y0 + 30, 9, `${year}${typed ? `  ·  ${typed}` : ''}`, '#a8dce6', { bold: true });
+    const footH = notes ? 40 : 0;
+    fancyGrid(c, year, month, gridBox(ph + 6, (ph + 6) + (y1 - footH - ph - 6)), { number: { size: 11, bold: true, color: navy, pos: 'left' }, weekendNumber: teal, tint: '#e3f4f8', cell: '#ffffff', band: teal, bandText: '#ffffff', lines: '#cfe6ec', headH: 6.5 });
+    if (notes) { const hw = (lw - 8) / 2; textF(c, x0, y1 - footH + 7, 6.5, 'PLACES TO GO', teal, { bold: true }); textF(c, x0 + hw + 8, y1 - footH + 7, 6.5, 'THINGS TO PACK', teal, { bold: true }); rules(c, x0, x0 + hw, y1 - footH + 7, y1, 7, '#bcdde5'); rules(c, x0 + hw + 8, X1, y1 - footH + 7, y1, 7, '#bcdde5'); }
     return;
   }
 
-  if (id === 'arcade') {
-    const ink = '#070714';
-    rect(c, 0, 0, W, H, '#f0e9ff'); rect(c, 0, 0, W, 5 + (y0 + 70 * k + 40), ink);
-    textF(c, x0, y0 + 2, 6, `1UP  ${String(year).padStart(6, '0')}`, '#22d3ee', { bold: true, font: 'mono' });
-    textF(c, x1, y0 + 2, 6, 'CREDIT 01', '#22d3ee', { bold: true, anchor: 'end', font: 'mono' });
-    const sy = y0 + 6; const sh = 62 * k + 8; const sx = x0; const sw = c.w;
-    rect(c, sx - 1.5, sy - 1.5, sw + 3, sh + 3, '#6d28d9'); rect(c, sx, sy, sw, sh, '#1a0b4d');
-    const bands = [['#1a0b4d', 0.0], ['#6d28d9', 0.18], ['#a84fd8', 0.36], ['#f472b6', 0.52]];
-    bands.forEach(([col, f]) => rect(c, sx, sy + (f as number) * sh, sw, sh * 0.2, String(col)));
-    const hz = sy + sh * 0.62; // horizon
-    for (let i = 0; i < 6; i += 1) rect(c, sx, hz + (i * (sy + sh - hz)) / 6, sw, (sy + sh - hz) / 6, i % 2 ? '#15803d' : '#166534');
-    rect(c, sx + sw * 0.4, hz - sh * 0.22, sw * 0.2, sh * 0.22, '#f5ee1f'); rect(c, sx + sw * 0.43, hz - sh * 0.3, sw * 0.14, sh * 0.1, '#f5ee1f');
-    rect(c, sx + sw * 0.07, hz - sh * 0.2, sw * 0.1, sh * 0.2, '#2a1566'); rect(c, sx + sw * 0.8, hz - sh * 0.22, sw * 0.14, sh * 0.22, '#2a1566');
-    const road = (t: number) => { const y = hz + t * (sy + sh - hz); const half = sw * (0.04 + 0.26 * t); return { y, half }; };
-    for (let i = 0; i < 12; i += 1) { const a = road(i / 12); const b2 = road((i + 1) / 12); rect(c, sx + sw / 2 - b2.half, a.y, b2.half * 2, b2.y - a.y + 0.2, '#3b3552'); rect(c, sx + sw / 2 - b2.half - 1.2, a.y, 1.3, b2.y - a.y + 0.2, i % 2 ? '#ffffff' : '#d93a3a'); rect(c, sx + sw / 2 + b2.half - 0.1, a.y, 1.3, b2.y - a.y + 0.2, i % 2 ? '#ffffff' : '#d93a3a'); }
-    rect(c, sx + sw / 2 - 1, hz + (sy + sh - hz) * 0.3, 2, 5, '#f5ee1f'); rect(c, sx + sw / 2 - 1, hz + (sy + sh - hz) * 0.6, 2, 7, '#f5ee1f');
-    const cy = sy + sh - 15;
-    rect(c, sx + sw / 2 - 7, cy, 14, 6, '#f43f9a'); rect(c, sx + sw / 2 - 4, cy - 3, 8, 3.2, '#f43f9a'); rect(c, sx + sw / 2 - 3, cy - 1.5, 6, 1.8, '#0ea5b7');
-    rect(c, sx + sw / 2 - 8, cy + 4.5, 3.5, 4.5, '#1b1330'); rect(c, sx + sw / 2 + 4.5, cy + 4.5, 3.5, 4.5, '#1b1330');
-    const ty = sy + sh + 16;
-    textF(c, x0, ty, 24, name.toUpperCase(), '#f5ee1f', { bold: true, font: 'mono' });
-    textF(c, x1, ty, 24, String(year), '#22d3ee', { bold: true, anchor: 'end', font: 'mono' });
-    textF(c, x0, ty + 8, 7, `WORLD ${month}-1  ·  ${(typed || 'Turbo track').toUpperCase()}`, '#22d3ee', { bold: true, font: 'mono' });
-    rect(c, x1 - c.w * 0.3, ty + 5, c.w * 0.3, 2.6, '#2a1566'); rect(c, x1 - c.w * 0.3, ty + 5, (c.w * 0.3 * month) / 12, 2.6, '#f5ee1f');
-    const gridTop = sy + sh + 31;
-    rect(c, 0, gridTop - 3, W, 1.6, '#6d28d9');
-    const footH = notes ? 14 : 0;
-    fancyGrid(c, year, month, { x: x0, y: gridTop + 1, w: c.w, h: y1 - footH - gridTop - 1 }, { number: { size: 11, bold: true, color: '#1b1330', pos: 'center' }, weekendNumber: '#6d28d9', tint: '#d3f9fd', cell: '#ffffff', band: ink, bandText: '#f5ee1f', weekendBand: ink, lines: '#7c3aed', headH: 6 });
-    if (notes) ['BIG QUEST', 'SIDE QUEST', 'BOSS DAY'].forEach((label, i) => { const w3 = (c.w - 12) / 3; const x = x0 + i * (w3 + 6); textF(c, x, y1 - 8, 5.5, label, i === 2 ? '#d1237a' : '#0e7490', { bold: true, font: 'mono' }); line(c, x, y1 - 1.5, x + w3, y1 - 1.5, c.weight, '#8b5cf6'); });
+  if (id === 'space') {
+    const night = '#0b1030'; const card = '#151b45';
+    rect(c, 0, 0, W, H, night);
+    for (let i = 0; i < 90; i += 1) dot(c, rnd() * HW, rnd() * H * 0.45, 0.25 + rnd() * 0.5, i % 5 === 0 ? '#ffd166' : '#dfe6ff');
+    dot(c, X1 - 22, y0 + 24, 12, '#f4ecd0'); dot(c, X1 - 26, y0 + 20, 2.6, '#e2d8b4'); dot(c, X1 - 18, y0 + 29, 1.8, '#e2d8b4');
+    dot(c, x0 + 28, y0 + 44, 8, '#e0735a'); c.items.push({ t: 'ring', x: x0 + 28, y: y0 + 44, r: 13, w: 1.4, c: '#ffd166' });
+    const rx = x0 + lw * 0.62; const ry = y0 + 40;
+    rect(c, rx - 3.5, ry - 8, 7, 18, '#f1f3ff'); rect(c, rx - 3.5, ry - 8, 7, 3, '#e0435a'); rect(c, rx - 7, ry + 5, 3.5, 6, '#e0435a'); rect(c, rx + 3.5, ry + 5, 3.5, 6, '#e0435a'); tri(rx, ry - 17, ry - 8, 3.5, '#e0435a'); dot(c, rx, ry - 1, 1.8, '#4cc9f0'); dot(c, rx, ry + 14, 2.4, '#ffb703'); dot(c, rx, ry + 17.5, 1.5, '#ff7b00');
+    textF(c, x0, y0 + 75 + 6, 30, name, '#ffffff', { bold: true, font: 'rounded' });
+    textF(c, X1, y0 + 75 + 6, 16, String(year), '#ffd166', { bold: true, anchor: 'end' });
+    textF(c, x0, y0 + 75 + 13, 7.5, (typed || 'Mission log').toUpperCase(), '#8f9bff', { bold: true });
+    const gt = y0 + 75 + 18; const footH = notes ? 38 : 0;
+    { const g = gridBox(gt, y1 - footH); rect(c, g.x - 3, land ? 0 : g.y, g.w + 6, land ? H : g.h, card); }
+    fancyGrid(c, year, month, gridBox(gt + 2, (gt + 2) + (y1 - footH - gt - 4)), { number: { size: 11, bold: true, color: '#e8ecff', pos: 'center' }, weekendNumber: '#ffd166', weekdayColor: '#8f9bff', lines: '#2a3270', headH: 7 });
+    if (notes) { textF(c, x0, y1 - footH + 8, 6.5, 'MISSION LOG', '#ffd166', { bold: true }); rules(c, x0, X1, y1 - footH + 8, y1, 7.5, '#2f3880'); }
     return;
   }
 
-  if (id === 'boho') {
-    const terra = '#c4623c'; const sand = '#f5ece1';
-    rect(c, 0, 0, W, H, sand);
-    const ph = 92 * k + 10;
-    rect(c, x0, y0 + 6, c.w, ph, '#c9886a');
-    const cx = x0 + c.w / 2; const base = y0 + 6 + ph - 6;
-    const R = ph * 0.62;
-    arch(c, cx, base, R, 0, '#f7e3c0');
-    arch(c, cx, base, R * 0.72, R * 0.62, '#e9b873'); arch(c, cx, base, R * 0.62, R * 0.52, '#b4c4a6'); arch(c, cx, base, R * 0.52, R * 0.42, '#c9a8b5');
-    rect(c, x0, base, c.w, 6, '#c9886a');
-    [[cx - R * 1.3, 1], [cx + R * 1.2, 0]].forEach(([px, left]) => { rect(c, px as number - 4, base - 9, 8, 9, left ? '#b5562f' : '#e2b68f'); dot(c, px as number - 3, base - 15, 2.6, '#2f5d3a'); dot(c, px as number + 2.6, base - 17, 2.4, '#3b6e44'); dot(c, px as number, base - 12, 2.2, '#2f5d3a'); });
-    dot(c, cx - R * 1.35, base - 20, 2.4, '#e6a52e');
-    [[cx - R * 1.1, base - R * 0.95, 5], [cx - R * 0.95, base - R * 0.95 + 1.5, 4.2], [cx - R * 1.28, base - R * 0.95 + 1.5, 3.6]].forEach(([x, y, r]) => dot(c, x as number, y as number, r as number, '#ffffff'));
-    const ty = y0 + 6 + ph + 16;
-    textF(c, x0 + 1, ty, 28, name, terra, { bold: true, font: 'elegant' });
-    textF(c, x1, ty, 18, String(year), '#8d8478', { anchor: 'end', font: 'elegant' });
-    line(c, x0, ty + 4, x1, ty + 4, c.weight, '#dccdb8');
-    const footH = notes ? 30 : 0;
-    fancyGrid(c, year, month, { x: x0, y: ty + 7, w: c.w, h: y1 - footH - ty - 7 }, { number: { size: 12, bold: false, color: '#3a3128', pos: 'center' }, weekendNumber: terra, weekdayColor: terra, headH: 7 });
-    if (notes) { textF(c, x0, y1 - footH + 6, 6.5, 'NOTES', terra, { bold: true }); rules(c, x0, x1, y1 - footH + 6, y1, 7, '#dccdb8'); }
-    return;
-  }
-
-  if (id === 'forest') {
-    const green = '#2f5d3a'; const cream = '#f4ecd6'; const deep = '#1f4a2e';
-    rect(c, 0, 0, W, H, green);
-    const rnd = seeded(7 + month);
-    const topArea = H * 0.5;
-    const cardTop = y0 + topArea + 2 * (1 - k);
-    for (let i = 0; i < 44; i += 1) { const x = rnd() * W; const y = 4 + rnd() * (cardTop - 14); const kind = i % 4; if (kind === 0) { dot(c, x, y, 3 + rnd() * 3, '#86a94b'); dot(c, x + 1, y - 1, 1.5, '#6f9a3d'); } else if (kind === 1) { rect(c, x - 1, y, 2.2, 5, '#f3e6c8'); dot(c, x, y, 4, '#f08a3c'); dot(c, x - 1.5, y - 0.8, 0.9, '#fff3dd'); dot(c, x + 1.3, y - 1.4, 0.8, '#fff3dd'); } else if (kind === 2) { dot(c, x, y, 2.6, '#8a5a35'); dot(c, x, y - 2, 2.2, '#6b4226'); } else dot(c, x, y, 1.1, '#f3e6c8'); }
-    // an owl
-    const ox = x1 - 40; const oy = y0 + topArea * 0.32;
-    dot(c, ox, oy, 12, '#9a6b3f'); dot(c, ox, oy + 4, 8, '#e8d4a8'); dot(c, ox - 5, oy - 4, 4.6, '#fff4d6'); dot(c, ox + 5, oy - 4, 4.6, '#fff4d6'); dot(c, ox - 5, oy - 4, 2, '#3a2412'); dot(c, ox + 5, oy - 4, 2, '#3a2412'); dot(c, ox, oy, 1.4, '#e08a2a');
-    const cardH = y1 - cardTop;
-    rect(c, x0, cardTop, c.w, cardH, cream);
-    dot(c, x0 + 1, cardTop, 5, '#e8982e'); textF(c, x0 + 1, cardTop + 1.4, 5, mm, deep, { bold: true, anchor: 'middle' });
-    textF(c, x0 + 6, cardTop + 17, 24, name, deep, { bold: true, font: 'rounded' });
-    textF(c, x1 - 4, cardTop + 25, 9, String(year), '#4f8a3b', { bold: true, anchor: 'end' });
-    for (let i = 0; i < 12; i += 1) { const px = x1 - 4 - (11 - i) * 5.6; if (i < month - 1) dot(c, px, cardTop + 9, 1.9, deep); else if (i === month - 1) dot(c, px, cardTop + 9, 1.9, '#e8982e'); else c.items.push({ t: 'ring', x: r3(px), y: r3(cardTop + 9), r: 1.9, w: c.weight * 0.6, c: '#b9b09a' }); }
-    line(c, x0 + 6, cardTop + 29, x1 - 4, cardTop + 29, c.weight * 0.6, '#cfc7b0');
-    const footH = notes ? 52 * Math.max(k, 0.55) : 0;
-    fancyGrid(c, year, month, { x: x0 + 5, y: cardTop + 31, w: c.w - 10, h: y1 - footH - cardTop - 33 }, { number: { size: 11, bold: true, color: '#243a2a', pos: 'center' }, weekendNumber: '#b9462a', weekdayColor: deep, headH: 6 });
-    if (notes) {
-      const fy = y1 - footH + 3; const hw = (c.w - 14) / 2;
-      textF(c, x0 + 5, fy + 3, 6, 'GOALS', deep, { bold: true }); textF(c, x0 + 9 + hw, fy + 3, 6, 'TO-DO', deep, { bold: true });
-      for (let i = 0; i < 3; i += 1) { const ly = fy + 12 + i * 8; c.items.push({ t: 'ring', x: x0 + 7.5, y: r3(ly - 1.6), r: 1.8, w: c.weight, c: deep }); line(c, x0 + 11, ly, x0 + 5 + hw, ly, c.weight * 0.6, '#cfc7b0'); }
-      for (let i = 0; i < 5; i += 1) { const ly = fy + 12 + i * 7.4; box(c, x0 + 9 + hw, ly - 3.2, 3.2, 3.2, deep, c.weight * 0.8); line(c, x0 + 14.5 + hw, ly, x1 - 5, ly, c.weight * 0.6, '#cfc7b0'); }
-      textF(c, x0 + 5, fy + 40, 6, 'MY REWARD', deep, { bold: true }); line(c, x0 + 5, fy + 46, x0 + 5 + hw, fy + 46, c.weight * 0.6, '#cfc7b0');
-    }
-    return;
-  }
-
-  if (id === 'sunny') {
-    const navy = '#0b3d91'; const sky = '#8fd0ff'; const yel = '#ffd54a';
-    rect(c, 0, 0, W, H, '#ffffff');
-    const ph = 105 * k + 8;
-    rect(c, 0, 0, W, y0 + ph, sky); rect(c, 0, y0 + ph, W, 2.2, yel);
-    dot(c, x1 - 30, y0 + 28 * k + 14, 14 * Math.max(k, 0.6), '#ffe27a');
-    const cloud = (x: number, y: number, r: number) => { [[0, 0, r], [-r * 0.9, r * 0.3, r * 0.7], [r * 0.9, r * 0.3, r * 0.75], [r * 1.8, r * 0.45, r * 0.55]].forEach(([dx, dy, rr]) => dot(c, x + (dx as number), y + (dy as number), rr as number, '#ffffff')); rect(c, x - r * 1.6, y + r * 0.3, r * 3.8, r * 0.7, '#ffffff'); };
-    cloud(x0 + 18, y0 + 20, 8); cloud(x1 - 38, y0 + 14, 6); cloud(x0 + c.w * 0.45, y0 + ph - 18, 7);
-    // umbrella
-    const ux = x0 + c.w * 0.4; const uy = y0 + ph * 0.62;
-    arch(c, ux, uy, 34 * Math.max(k, 0.6), 0, '#ffd54a'); line(c, ux, uy, ux, uy + 30 * Math.max(k, 0.6), c.weight * 3, navy);
-    for (let i = -2; i <= 2; i += 1) line(c, ux, uy - 34 * Math.max(k, 0.6), ux + i * 13 * Math.max(k, 0.6), uy, c.weight, navy);
-    for (let i = 0; i < 14; i += 1) { const rx = ux - 38 + ((i * 37) % 76); const ry = uy + 6 + ((i * 53) % 30); dot(c, rx, ry, 1.1, '#e8f6ff'); }
-    rect(c, ux - 42, y0 + ph - 8, 84, 2.4, '#bfe4ff');
-    const ty = y0 + ph + 17;
-    textF(c, x0, ty, 28, name, navy, { bold: true, font: 'rounded' });
-    textF(c, x1, ty, 28, String(year), '#1565c0', { bold: true, anchor: 'end', font: 'rounded' });
+  if (id === 'sunset') {
+    const plum = '#5b2a5a';
+    rect(c, 0, 0, W, H, '#fff4e6');
+    const ph = 100; const cx = HW / 2; const base = y0 + ph;
+    rect(c, 0, 0, HW, base, '#fbe3b4');
+    [[HW * 0.46, plum], [HW * 0.38, '#c2415d'], [HW * 0.3, '#f2784b'], [HW * 0.22, '#f7b267'], [HW * 0.14, '#fbe3b4']].forEach(([r, col]) => arch(c, cx, base, r as number, 0, String(col)));
+    rect(c, 0, base, HW, 5, plum);
+    arch(c, x0 + 16, y0 + 30, 9, 0, '#f2784b'); arch(c, X1 - 20, y0 + 22, 6, 0, '#c2415d');
+    title(plum, '#c2415d', 30, base + 20, 'elegant');
+    textF(c, x0, base + 27, 7.5, (typed || 'Golden hour').toUpperCase(), '#c2415d', { bold: true });
     const footH = notes ? 34 : 0;
-    fancyGrid(c, year, month, { x: x0, y: ty + 5, w: c.w, h: y1 - footH - ty - 5 }, { number: { size: 11, bold: true, color: navy, pos: 'center' }, weekendNumber: '#1565c0', cell: '#e8f4ff', band: yel, bandText: navy, headH: 6.5 });
-    if (notes) { textF(c, x0, y1 - footH + 6, 6.5, 'NOTES', '#1565c0', { bold: true }); rules(c, x0, x1, y1 - footH + 6, y1, 7.5, '#8fb8e8'); dot(c, x1 - 4, y1 - footH + 5, 2, '#5aa9e6'); [[-4.5, -2.6], [-1.5, -4.4], [1.5, -4.4], [4.5, -2.6]].forEach(([dx, dy]) => dot(c, x1 - 4 + (dx as number), y1 - footH + 5 + (dy as number), 0.9, '#5aa9e6')); }
+    fancyGrid(c, year, month, gridBox(base + 31, (base + 31) + (y1 - footH - base - 31)), { number: { size: 12, bold: false, color: plum, pos: 'center' }, weekendNumber: '#c2415d', weekdayColor: '#f2784b', headH: 7 });
+    if (notes) { textF(c, x0, y1 - footH + 7, 6.5, 'INTENTIONS', '#c2415d', { bold: true }); for (let i = 0; i < 3; i += 1) { const ly = y1 - footH + 15 + i * 8; dot(c, x0 + 2, ly - 1.5, 1.6, '#f2784b'); line(c, x0 + 6, ly, X1, ly, c.weight * 0.7, '#e8c7a8'); } }
     return;
   }
 
-  if (id === 'editorial') {
-    const red = '#c62828';
-    rect(c, 0, 0, W, H, '#ffffff');
-    const ty = y0 + 34 * k + 20;
-    rect(c, x0, ty - 25, 3.4, 25, red);
-    textF(c, x0 + 7, ty - 1, 40, name, '#111111', { bold: true, font: 'elegant' });
-    textF(c, x1, ty - 1, 18, String(year), '#8d8d8d', { anchor: 'end', font: 'elegant' });
-    if (typed) textF(c, x1, ty - 12, 8, typed, red, { bold: true, anchor: 'end' });
-    line(c, x0, ty + 1, x1, ty + 1, c.weight * 2.4, '#111111');
-    const footH = notes ? 58 * Math.max(k, 0.6) : 0;
-    fancyGrid(c, year, month, { x: x0, y: ty + 3, w: c.w, h: y1 - footH - ty - 5 }, { number: { size: 16, bold: true, color: '#111111', pos: 'center' }, weekendNumber: '#7a7a7a', weekdayColor: '#7a7a7a', lines: '#d9d9d9', headH: 7, weekdayBold: true });
-    if (notes) {
-      const fy = y1 - footH + 4;
-      line(c, x0, fy, x1, fy, c.weight * 1.6, '#111111');
-      const hw = (c.w - 12) / 2;
-      textF(c, x0, fy + 8, 6.5, 'EXAMS & DEADLINES', red, { bold: true }); textF(c, x0 + hw + 12, fy + 8, 6.5, 'THIS MONTH I WILL', red, { bold: true });
-      rules(c, x0, x0 + hw, fy + 8, y1, 7.2, '#cfcfcf');
-      for (let i = 0; i < 6; i += 1) { const ly = fy + 15.2 + i * 7.2; if (ly > y1) break; box(c, x0 + hw + 12, ly - 3.4, 3, 3, '#555555', c.weight * 0.8); line(c, x0 + hw + 17, ly, x1, ly, c.weight * 0.7, '#cfcfcf'); }
+  if (id === 'garden') {
+    const green = '#2e6b3a';
+    rect(c, 0, 0, W, H, '#eef6e4');
+    const ph = 70;
+    rect(c, 0, 0, HW, y0 + ph, '#dcefc8');
+    const colors = ['#f48fb1', '#ffb74d', '#ba68c8', '#fff176', '#ef5350'];
+    for (let i = 0; i < 9; i += 1) {
+      const fx = x0 + 8 + i * ((lw - 16) / 8); const top = y0 + 14 + ((i * 7) % 5) * 5; const col = colors[i % 5] ?? '#f48fb1';
+      line(c, fx, top, fx, y0 + ph, c.weight * 1.4, '#3f8a4a');
+      dot(c, fx + 4, y0 + ph - 12, 3, '#6fae55'); dot(c, fx - 4, y0 + ph - 20, 3, '#6fae55');
+      for (let a = 0; a < 5; a += 1) dot(c, fx + Math.cos(a * 1.2566) * 4.2, top + Math.sin(a * 1.2566) * 4.2, 3, col);
+      dot(c, fx, top, 2.2, '#f9a825');
     }
-    return;
-  }
-
-  if (id === 'kitchen') {
-    const green = '#2f6b3f'; const rust = '#b5482a';
-    rect(c, 0, 0, W, H, '#f5f0e1');
-    const ph = 92 * k + 8;
-    rect(c, x0, y0 + 4, c.w, ph, '#fffbe9');
-    const rnd = seeded(31 + month);
-    const slices: Array<[number, number, number]> = [[0.1, 0.25, 8], [0.28, 0.2, 7], [0.14, 0.62, 7], [0.42, 0.72, 7], [0.88, 0.2, 6.5], [0.62, 0.12, 5]];
-    slices.forEach(([fx, fy2, r]) => { const px = x0 + fx * c.w; const py = y0 + 4 + fy2 * ph; dot(c, px, py, r, '#f28a1d'); dot(c, px, py, r * 0.78, '#ffc069'); for (let a = 0; a < 6; a += 1) line(c, px, py, px + Math.cos(a * 1.047) * r * 0.78, py + Math.sin(a * 1.047) * r * 0.78, 0.35, '#f28a1d'); });
-    [[0.48, 0.3, 8, '#3f8a4a'], [0.34, 0.5, 7, '#2f6b3f'], [0.22, 0.46, 6, '#4a9a52']].forEach(([fx, fy2, r, col]) => { for (let i = 0; i < 5; i += 1) dot(c, x0 + (fx as number) * c.w + (rnd() - 0.5) * (r as number) * 1.6, y0 + 4 + (fy2 as number) * ph + (rnd() - 0.5) * (r as number) * 1.6, (r as number) * 0.5, String(col)); });
-    dot(c, x0 + c.w * 0.74, y0 + 4 + ph * 0.28, 7, '#8e1f4a'); dot(c, x0 + c.w * 0.74 + 1.6, y0 + 4 + ph * 0.28 - 1.2, 1.2, '#e9a7bd'); dot(c, x0 + c.w * 0.66, y0 + 4 + ph * 0.48, 5.5, '#6a1737');
-    const bowlY = y0 + 4 + ph * 0.84;
-    rect(c, x0 + c.w * 0.6, bowlY - 12, c.w * 0.32, 12, '#3f8a4a'); rect(c, x0 + c.w * 0.6 + 1.5, bowlY - 14.5, c.w * 0.32 - 3, 3, '#e9d57a'); rect(c, x0 + c.w * 0.6 + 4, bowlY - 14.5, 2, 1.2, '#e08a2a'); rect(c, x0 + c.w * 0.6 + 14, bowlY - 13.8, 2, 1.2, '#e08a2a');
-    const ty = y0 + 4 + ph + 15;
-    textF(c, x0, ty, 28, name, green, { bold: true, font: 'rounded' });
-    textF(c, x1, ty, 28, String(year), '#3f8a4a', { bold: true, anchor: 'end', font: 'rounded' });
+    title(green, '#4f8a3b', 28, y0 + ph + 17, 'rounded');
+    textF(c, x0, y0 + ph + 24, 7.5, (typed || 'In the garden').toUpperCase(), '#6fae55', { bold: true });
     const footH = notes ? 46 : 0;
-    fancyGrid(c, year, month, { x: x0, y: ty + 4, w: c.w, h: y1 - footH - ty - 4 }, { number: { size: 11, bold: true, color: green, pos: 'center' }, weekendNumber: rust, weekdayColor: green, headH: 6 });
-    if (notes) {
-      const fy = y1 - footH + 4;
-      rect(c, x0, fy, c.w, footH - 4, '#ebe2c6');
-      dot(c, x0 + 14, fy + (footH - 4) / 2, 9, '#4a9a52'); line(c, x0 + 14, fy + (footH - 4) / 2 + 4, x0 + 14, fy + (footH - 4) / 2 - 3, c.weight * 1.3, '#ffffff'); dot(c, x0 + 11.5, fy + (footH - 4) / 2 - 2, 2.3, '#ffffff'); dot(c, x0 + 16.8, fy + (footH - 4) / 2 - 3.2, 2.3, '#ffffff');
-      textF(c, x0 + 28, fy + 7, 6, 'RECIPE OF THE MONTH', rust, { bold: true });
-      rules(c, x0 + 28, x1 - 6, fy + 7, y1 - 4, 7, '#cdbf99');
-    }
+    fancyGrid(c, year, month, gridBox(y0 + ph + 28, (y0 + ph + 28) + (y1 - footH - y0 - ph - 28)), { number: { size: 11, bold: true, color: green, pos: 'left' }, weekendNumber: '#b4533a', tint: '#f4fae9', cell: '#ffffff', band: green, bandText: '#ffffff', lines: '#cfe3bd', headH: 6.5 });
+    if (notes) { const tw = (lw - 12) / 3; ['PLANT', 'HARVEST', 'WATER'].forEach((label, i) => { const x = x0 + i * (tw + 6); textF(c, x, y1 - footH + 8, 6.5, label, green, { bold: true }); for (let r = 0; r < 4; r += 1) { const ly = y1 - footH + 15 + r * 7.5; c.items.push({ t: 'ring', x: r3(x + 1.8), y: r3(ly - 1.6), r: 1.5, w: c.weight * 0.8, c: '#6fae55' }); line(c, x + 5, ly, x + tw, ly, c.weight * 0.7, '#cfe3bd'); } }); }
     return;
   }
 
-  if (id === 'bold') {
-    const blue = '#1170b5'; const navy = '#0d2a52';
+  if (id === 'candy') {
+    rect(c, 0, 0, W, H, '#fff7fb');
+    dot(c, -6, -2, 36, '#ffc2dd'); dot(c, HW + 4, 24, 30, '#fff0a6'); dot(c, HW - 20, 70, 14, '#b8f0e0'); dot(c, 6, H - 10, 26, '#b8f0e0'); dot(c, HW - 8, H - 4, 32, '#ffc2dd');
+    for (let i = 0; i < 26; i += 1) dot(c, x0 + rnd() * lw, y0 + 2 + rnd() * 34, 0.9, ['#ff4f9a', '#ffc400', '#19c3a3'][i % 3] ?? '#ff4f9a');
+    textF(c, x0, y0 + 40, 40, name, '#e6177a', { bold: true, font: 'rounded' });
+    textF(c, X1, y0 + 40, 18, String(year), '#19a58a', { bold: true, anchor: 'end', font: 'rounded' });
+    textF(c, x0, y0 + 49, 8, (typed || 'Make it a sweet one').toUpperCase(), '#ff8a3d', { bold: true });
+    const footH = notes ? 40 : 0; const gt = y0 + 56;
+    fancyGrid(c, year, month, gridBox(gt, (gt) + (y1 - footH - gt)), { number: { size: 12, bold: true, color: '#3a2a4a', pos: 'center' }, weekendNumber: '#e6177a', cell: '#ffffff', lines: '#ffd3e6', band: '#ff4f9a', bandText: '#ffffff', bandColors: ['#ff4f9a', '#ff8a3d', '#ffc400', '#19c3a3', '#3aa0ff', '#9b5de5', '#e6177a'], headH: 7 });
+    if (notes) { textF(c, x0, y1 - footH + 8, 6.5, "TODAY I'M HAPPY ABOUT", '#e6177a', { bold: true }); rules(c, x0, X1, y1 - footH + 8, y1, 7.5, '#ffc2dd'); [0, 1, 2].forEach((i) => dot(c, X1 - 4 - i * 6, y1 - footH + 5, 1.8, ['#ff4f9a', '#ffc400', '#19c3a3'][i] ?? '#ff4f9a')); }
+    return;
+  }
+
+  if (id === 'mono') {
+    rect(c, 0, 0, W, H, '#fafafa');
+    textF(c, x0 - 2, y0 + 60, 120, mm, '#ececec', { bold: true });
+    rect(c, X1 - 14, y0, 14, 14, '#ffd400');
+    textF(c, X1, y0 + 30, 22, name.toUpperCase(), '#111111', { bold: true, anchor: 'end' });
+    textF(c, X1, y0 + 40, 11, `${year}${typed ? `  /  ${typed}` : ''}`, '#7a7a7a', { anchor: 'end' });
+    const gt = y0 + 68; const footH = notes ? 40 : 0;
+    line(c, x0, gt, X1, gt, c.weight * 3, '#111111');
+    fancyGrid(c, year, month, gridBox(gt + 1, (gt + 1) + (y1 - footH - gt - 1)), { number: { size: 14, bold: true, color: '#111111', pos: 'left' }, weekendNumber: '#9a9a9a', weekdayColor: '#7a7a7a', lines: '#d8d8d8', headH: 7 });
+    line(c, x0, y1 - footH, X1, y1 - footH, c.weight * 3, '#111111');
+    if (notes) { textF(c, x0, y1 - footH + 8, 6.5, 'TOP 3 THIS MONTH', '#111111', { bold: true }); [1, 2, 3].forEach((n, i) => { const ly = y1 - footH + 16 + i * 8; rect(c, x0, ly - 5, 6, 6, '#ffd400'); textF(c, x0 + 3, ly - 0.6, 6, String(n), '#111111', { bold: true, anchor: 'middle' }); line(c, x0 + 9, ly, X1, ly, c.weight * 0.7, '#cfcfcf'); }); }
+    return;
+  }
+
+  if (id === 'cafe') {
+    const brown = '#5a3825';
+    rect(c, 0, 0, W, H, '#f3e8d9');
+    const cx = x0 + lw * 0.76; const cy = y0 + 40;
+    rect(c, cx - 20, cy + 22, 52, 3, '#c9a57a'); rect(c, cx - 14, cy - 4, 30, 26, brown); rect(c, cx - 14, cy - 4, 30, 4, '#8a5a3b');
+    c.items.push({ t: 'ring', x: r3(cx + 20), y: r3(cy + 8), r: 6, w: 2.2, c: brown });
+    [-8, 0, 8].forEach((dx, i) => { line(c, cx + dx, cy - 8, cx + dx + 2, cy - 14, c.weight * 1.2, '#c9a57a'); line(c, cx + dx + 2, cy - 14, cx + dx, cy - 20 - i, c.weight * 1.2, '#c9a57a'); });
+    for (let i = 0; i < 12; i += 1) dot(c, x0 + 4 + rnd() * lw * 0.4, y0 + 6 + rnd() * 50, 2, i % 2 ? '#6b4226' : '#8a5a3b');
+    title(brown, '#a0522d', 30, y0 + 76, 'elegant');
+    textF(c, x0, y0 + 83, 7.5, (typed || 'Coffee and plans').toUpperCase(), '#a0522d', { bold: true });
+    const footH = notes ? 44 : 0; const gt = y0 + 88;
+    fancyGrid(c, year, month, gridBox(gt, (gt) + (y1 - footH - gt)), { number: { size: 11, bold: true, color: brown, pos: 'left' }, weekendNumber: '#a0522d', tint: '#f6ead7', cell: '#fff8ec', band: brown, bandText: '#f3e8d9', lines: '#e2d2b8', headH: 6.5 });
+    if (notes) { const hw = (lw - 8) / 2; textF(c, x0, y1 - footH + 8, 6.5, 'BUDGET', '#a0522d', { bold: true }); textF(c, x0 + hw + 8, y1 - footH + 8, 6.5, 'TO BUY', '#a0522d', { bold: true }); rules(c, x0, x0 + hw, y1 - footH + 8, y1, 7, '#d8c4a4'); rules(c, x0 + hw + 8, X1, y1 - footH + 8, y1, 7, '#d8c4a4'); line(c, x0 + hw * 0.7, y1 - footH + 10, x0 + hw * 0.7, y1, c.weight * 0.7, '#d8c4a4'); }
+    return;
+  }
+
+  if (id === 'sport') {
+    const char = '#1f2933'; const orange = '#ff6b1a';
     rect(c, 0, 0, W, H, '#ffffff');
-    const hh = 75 * k + y0 + 28;
-    rect(c, 0, 0, W, hh, blue);
-    textF(c, x0, y0 + 20, 32, name, '#ffffff', { bold: true, font: 'rounded' });
-    textF(c, x0, y0 + 30, 9, String(year).split('').join(' '), '#d6ecff', { bold: true });
-    rect(c, x0, y0 + 36, 14, 1.4, '#8fcbff');
-    const words = (typed || 'Small steps still move you forward.').split(/\s+/);
-    const linesOut: string[] = []; let cur = '';
-    words.forEach((w) => { if ((cur + ' ' + w).trim().length > 16 && cur) { linesOut.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
-    if (cur) linesOut.push(cur);
-    linesOut.slice(0, 4).forEach((l, i) => textF(c, x0, y0 + 50 + i * 11, 22, l, '#ffffff', { bold: true, font: 'rounded' }));
-    const gt = hh + 4;
-    const footH = notes ? 26 : 0;
-    const gh = y1 - footH - gt;
-    rect(c, x0 - 2, gt, c.w + 4, gh, '#e6f3fd');
-    fancyGrid(c, year, month, { x: x0 + 2, y: gt + 2, w: c.w - 4, h: gh - 4 }, { number: { size: 12, bold: true, color: navy, pos: 'center' }, weekendNumber: blue, weekdayColor: navy, headH: 7 });
-    if (notes) { textF(c, x0, y1 - footH + 7, 6.5, 'MY FOCUS THIS MONTH', blue, { bold: true }); rules(c, x0, x1, y1 - footH + 7, y1, 8, '#b9d9f0'); }
+    const ph = y0 + 56;
+    rect(c, 0, 0, HW, ph, char); rect(c, 0, ph, HW, 3, orange); rect(c, x0, 0, 22, 8, orange); rect(c, x0 + 26, 0, 10, 8, '#ffb347');
+    const bx = X1 - 52; const by = y0 + 26;
+    rect(c, bx, by - 1, 44, 2.4, '#cfd6dd'); [[0, 5], [4, 8], [36, 5], [32, 8]].forEach(([dx, h], i) => rect(c, bx + (dx as number), by - (h as number) / 2 - 0.1, i % 2 ? 3 : 4, h as number, orange));
+    textF(c, x0, y0 + 32, 34, name.toUpperCase(), '#ffffff', { bold: true });
+    textF(c, x0, y0 + 41, 9, `${year}${typed ? `  ·  ${typed.toUpperCase()}` : ''}`, '#ffb347', { bold: true });
+    const footH = notes ? 46 : 0;
+    fancyGrid(c, year, month, gridBox(ph + 8, (ph + 8) + (y1 - footH - ph - 8)), { number: { size: 12, bold: true, color: char, pos: 'left' }, weekendNumber: orange, tint: '#fff0e6', cell: '#ffffff', band: orange, bandText: '#ffffff', lines: '#e5e9ed', headH: 6.5 });
+    if (notes) { textF(c, x0, y1 - footH + 7, 6.5, 'WORKOUT STREAK', orange, { bold: true }); const per = Math.ceil(daysInMonth(year, month) / 2); const step = lw / per; for (let d = 0; d < daysInMonth(year, month); d += 1) { const row = Math.floor(d / per); const px = x0 + step * (d % per) + step / 2; const py = y1 - footH + 15 + row * 10; c.items.push({ t: 'ring', x: r3(px), y: r3(py), r: Math.min(3.4, step * 0.38), w: c.weight, c: char }); textF(c, px, py + 5.6, 4.6, String(d + 1), GREY, { anchor: 'middle' }); } textF(c, x0, y1 - 1, 5.8, 'GOAL', orange, { bold: true }); line(c, x0 + 9, y1 - 1.4, X1, y1 - 1.4, c.weight * 0.7, '#cfd6dd'); }
     return;
   }
 
-  // blossom
-  const rose = '#9b3a4f';
-  rect(c, 0, 0, W, H, '#ece8ea');
-  const ph = 66 * k + 12;
-  rect(c, x0, y0 + 4, c.w, ph, '#ffffff');
-  const rnd = seeded(91 + month);
-  for (let i = 0; i < 9; i += 1) { const px = x0 + 14 + (i * (c.w - 28)) / 8; const py = y0 + 4 + ph / 2 + Math.sin(i * 1.7) * ph * 0.16; const r = 7 + rnd() * 5; dot(c, px - r * 1.1, py + r * 0.6, r * 0.45, '#9fb1a0'); dot(c, px + r * 1.0, py - r * 0.7, r * 0.4, '#b4c3b5'); dot(c, px, py, r, '#f4b9b0'); dot(c, px, py, r * 0.72, '#f9cfc7'); dot(c, px, py, r * 0.45, '#f2a39a'); dot(c, px, py, r * 0.16, '#d9857b'); }
-  const ty = y0 + 4 + ph + 15;
-  textF(c, x0, ty, 28, name, '#3d3438', { font: 'elegant' });
-  textF(c, x1, ty, 28, String(year), rose, { anchor: 'end', font: 'elegant' });
-  line(c, x0, ty + 4, x1, ty + 4, c.weight, '#c9bdc2');
-  const footH = notes ? 40 : 0;
-  rect(c, x0, ty + 6, c.w, y1 - footH - ty - 6, '#fdfcfc');
-  fancyGrid(c, year, month, { x: x0 + 2, y: ty + 7, w: c.w - 4, h: y1 - footH - ty - 9 }, { number: { size: 11, bold: false, color: '#3d3438', pos: 'center' }, weekendNumber: rose, weekdayColor: '#3d3438', headH: 7 });
-  if (notes) { textF(c, x0, y1 - footH + 7, 6.5, 'NOTES', rose, { bold: true }); rules(c, x0, x1, y1 - footH + 7, y1, 8, '#c9bdc2'); }
+  // lavender
+  const purple = '#4b2a7a';
+  rect(c, 0, 0, W, H, '#f4effa');
+  const ph = 66;
+  rect(c, x0, y0 + 2, lw, ph, '#ffffff');
+  for (let i = 0; i < 17; i += 1) {
+    const fx = x0 + 6 + i * ((lw - 12) / 16); const base = y0 + 2 + ph; const top = base - 26 - ((i * 5) % 4) * 4;
+    line(c, fx, base, fx + ((i % 3) - 1) * 1.5, top, c.weight * 1.1, '#7c9a6b');
+    for (let j = 0; j < 7; j += 1) { dot(c, fx + ((i % 3) - 1) * 1.5 * ((7 - j) / 7) + (j % 2 ? 1.1 : -1.1), top + j * 2.4 - 2, 1.5 - j * 0.07, j % 2 ? '#9b6fd1' : '#b794e8'); }
+  }
+  title(purple, '#8e5fc9', 28, y0 + ph + 20, 'elegant');
+  textF(c, x0, y0 + ph + 27, 7.5, (typed || 'Breathe in, breathe out').toUpperCase(), '#8e5fc9', { bold: true });
+  const footH = notes ? 46 : 0; const gt = y0 + ph + 31;
+  { const g = gridBox(gt, y1 - footH); rect(c, g.x, g.y, g.w, g.h, '#ffffff'); }
+  fancyGrid(c, year, month, gridBox(gt + 1, (gt + 1) + (y1 - footH - gt - 3)), { number: { size: 11, bold: false, color: purple, pos: 'center' }, weekendNumber: '#8e5fc9', weekdayColor: '#8e5fc9', lines: '#e6dcf4', headH: 7 });
+  if (notes) { const hw = (lw - 8) / 2; textF(c, x0, y1 - footH + 8, 6.5, 'SELF-CARE', '#8e5fc9', { bold: true }); textF(c, x0 + hw + 8, y1 - footH + 8, 6.5, 'GRATITUDE', '#8e5fc9', { bold: true }); for (let i = 0; i < 4; i += 1) { const ly = y1 - footH + 16 + i * 7.5; box(c, x0, ly - 3.3, 3.2, 3.2, '#8e5fc9', c.weight * 0.8); line(c, x0 + 5.5, ly, x0 + hw, ly, c.weight * 0.7, '#d9ccee'); } rules(c, x0 + hw + 8, X1, y1 - footH + 8, y1, 7.5, '#d9ccee'); }
 }
 
 /** Builds every page of the planner. */
 export function buildPlannerPages(settings: PlannerSettings): Sheet[] {
-  // The colourful templates are made for an upright page, so they print portrait whatever the orientation says.
-  const s: PlannerSettings = settings.kind === 'month' && FANCY.has(designOf(settings)) ? { ...settings, landscape: false } : settings;
+  const s = settings;
   const size = PAGE_SIZES[s.page];
   const width = s.landscape ? size.height : size.width;
   const height = s.landscape ? size.width : size.height;
