@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-03',
     path: '/printable-calendar-maker',
     tool: 'Printable Calendar Maker',
+    title: 'Overlapping marked dates now show every colour',
+    summary: 'When two marked dates cover the same day, each keeps its own colour bar, stacked in the box, and its caption in the same colour. Before, only the first colour showed. The list design shows side stripes instead.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
     title: 'Year grid now shows on any page, and Hourly grid turns the page sideways',
     summary: 'The Year grid (all months across, dates down) used to show the plain twelve-month page when the page was upright. It now draws on upright and sideways pages, and choosing the Hourly grid week switches to landscape for you.',
   },

@@ -2,7 +2,8 @@ import { addDays, parseIso } from './dates';
 import type { Mark } from './types';
 
 /** What a day carries: a label (only on the first day of a range) and a colour. */
-export interface MarkDay { label: string; color: string }
+/** `lane` keeps one mark on the same line of a stack on every day it covers, so overlapping marks show side by side. */
+export interface MarkDay { label: string; color: string; lane: number }
 
 const iso = (date: Date): string => date.toISOString().slice(0, 10);
 
@@ -15,12 +16,16 @@ export function buildMarkMap(marks: Mark[] | undefined): Map<string, MarkDay[]> 
     if (!start) continue;
     const end = mark.end ? parseIso(mark.end) : null;
     const days = end && end.getTime() >= start.getTime() ? Math.min(400, Math.round((end.getTime() - start.getTime()) / 86_400_000) + 1) : 1;
-    for (let i = 0; i < days; i += 1) {
-      const key = iso(addDays(start, i));
+    const keys = Array.from({ length: days }, (_, i) => iso(addDays(start, i)));
+    // The first lane that is free on every day of this mark.
+    let lane = 0;
+    while (keys.some((key) => map.get(key)?.some((item) => item.lane === lane))) lane += 1;
+    keys.forEach((key, i) => {
       const list = map.get(key) ?? [];
-      list.push({ label: i === 0 ? mark.label : '', color: mark.color });
+      list.push({ label: i === 0 ? mark.label : '', color: mark.color, lane });
+      list.sort((a, b) => a.lane - b.lane);
       map.set(key, list);
-    }
+    });
   }
   return map;
 }
