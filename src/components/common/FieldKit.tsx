@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, Clipboard } from 'lucide-react';
 import { copyText } from '../../lib/browserTools';
 import { acceptDate, useShared } from '../../lib/shareState';
@@ -55,5 +55,41 @@ export const ChoiceButtons: React.FC<{ label: string; value: string; onChange: (
       </button>
     ))}
   </div>
+  );
+};
+
+/**
+ * A whole-number field that can be edited on a phone. The text is kept while it is typed, so a backspace can leave it empty or
+ * part-way (such as "20" on the way to "2027"); the value is passed on as soon as it is inside min and max, and on leaving the
+ * field it is set to the nearest allowed number.
+ */
+export const NumberField: React.FC<{ label: string; value: number; min: number; max: number; onChange: (value: number) => void; className?: string }> = ({ label, value, min, max, onChange, className = fieldClass }) => {
+  const [text, setText] = useState(String(value));
+  const [focused, setFocused] = useState(false);
+  useEffect(() => { if (!focused) setText(String(value)); }, [value, focused]);
+  return (
+    <label className="block text-xs font-semibold text-slate-700">{label}
+      <input
+        type="text"
+        inputMode="numeric"
+        pattern="[0-9]*"
+        value={text}
+        onFocus={() => setFocused(true)}
+        onChange={(event) => {
+          const digits = event.target.value.replace(/[^0-9]/g, '').slice(0, String(max).length);
+          setText(digits);
+          const number = Number(digits);
+          if (digits !== '' && number >= min && number <= max) onChange(number);
+        }}
+        onBlur={() => {
+          setFocused(false);
+          const number = Number(text);
+          const next = text === '' || !Number.isFinite(number) ? value : Math.min(max, Math.max(min, number));
+          setText(String(next));
+          if (next !== value) onChange(next);
+        }}
+        className={className}
+      />
+    </label>
   );
 };
