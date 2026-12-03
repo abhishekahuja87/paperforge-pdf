@@ -20,6 +20,13 @@ export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-03',
     path: '/printable-calendar-maker',
+    tool: 'All page makers',
+    title: 'Download PDF now has its own full row on phones',
+    summary: 'On a phone the Download PDF button spans the whole width with its full name, and Print, Share and Save as picture sit in an equal row below it. The same layout is used in every page maker.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
     tool: 'Printable Calendar Maker',
     title: 'Quick starts are now part of the Design list',
     summary: 'One list instead of two: ready-made setups such as School term, Exam month, Shift roster, Wall calendar and Year pack sit in the Design grid, named by what they do, with a preview of each.',
