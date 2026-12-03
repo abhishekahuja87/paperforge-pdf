@@ -82,6 +82,10 @@ export function sanitizeSettings(raw: unknown): Partial<PlannerSettings> {
   if (typeof r.weekNumbers === 'boolean') out.weekNumbers = r.weekNumbers;
   if (typeof r.moon === 'boolean') out.moon = r.moon;
   if (Array.isArray(r.weekOff) && r.weekOff.length <= 7 && r.weekOff.every((day) => Number.isInteger(day) && day >= 0 && day <= 6)) out.weekOff = [...new Set(r.weekOff as number[])];
+  if (typeof r.cover === 'boolean') out.cover = r.cover;
+  if (typeof r.overview === 'boolean') out.overview = r.overview;
+  if (typeof r.twoUp === 'boolean') out.twoUp = r.twoUp;
+  if (r.binding === 'left' || r.binding === 'top') out.binding = r.binding;
   const yearStart = clamp(r.yearStart, 1, 12); if (yearStart !== undefined) out.yearStart = yearStart;
   return out;
 }

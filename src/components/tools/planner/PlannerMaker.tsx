@@ -372,6 +372,10 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                 {settings.page !== 'phone' && <SelectField label="Orientation" value={settings.landscape ? 'landscape' : 'portrait'} onChange={(value) => update({ landscape: value === 'landscape' })} options={[{ value: 'landscape', label: 'Landscape' }, { value: 'portrait', label: 'Portrait' }]} />}
               </div>
               <Slider label="Margin" value={settings.margin} min={4} max={30} step={1} onChange={(margin) => update({ margin })} />
+              <SelectField label="Binding" value={settings.binding ?? 'none'} onChange={(value) => update({ binding: value === 'none' ? undefined : (value as 'left' | 'top') })} options={[{ value: 'none', label: 'None' }, { value: 'left', label: 'Left, with punch hole marks' }, { value: 'top', label: 'Top, with spiral or wire marks' }]} />
+              {settings.kind === 'month' && <Toggle label="Cover page" checked={Boolean(settings.cover)} onChange={(cover) => update({ cover })} hint="A front page with the year, your title and your photo" />}
+              {settings.kind === 'month' && <Toggle label="Year page at the end" checked={Boolean(settings.overview)} onChange={(overview) => update({ overview })} hint="All twelve months on one page" />}
+              {settings.page === 'a5' && !settings.landscape && <Toggle label="Two pages on one sheet" checked={Boolean(settings.twoUp)} onChange={(twoUp) => update({ twoUp })} hint="Two A5 pages side by side on A4 landscape, to print and cut in half" />}
               {settings.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
               {(settings.kind === 'day' || (settings.kind === 'week' && designOf(settings) === 'hours')) && (
                 <>

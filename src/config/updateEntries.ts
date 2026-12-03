@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-03',
     path: '/printable-calendar-maker',
     tool: 'Printable Calendar Maker',
+    title: 'Year pack with a cover, binding margin, two pages per sheet',
+    summary: 'Make a cover, twelve months and a year page in one PDF, leave room for punch holes or a spiral with light guide marks, and print two A5 pages side by side on one A4 sheet.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
     title: 'Marked dates, days off and quick starts',
     summary: 'Print exams, holidays or birthdays in the date boxes, import a calendar file (.ics), add India\'s national days, choose which days are shaded, and start from a school term, exam month, habit month or shift roster in one tap.',
   },

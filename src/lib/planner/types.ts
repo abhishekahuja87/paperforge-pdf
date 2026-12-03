@@ -48,6 +48,13 @@ export interface PlannerSettings {
   weekNumbers?: boolean;
   /** Small icons on the days of the new moon, first quarter, full moon and last quarter. */
   moon?: boolean;
+  /** A cover page in front of the months, and the year at a glance page after them. */
+  cover?: boolean;
+  overview?: boolean;
+  /** Extra margin on one side for binding, with light guide marks for the holes. */
+  binding?: 'left' | 'top';
+  /** Two upright A5 pages side by side on each landscape A4 sheet, to print and cut in half. */
+  twoUp?: boolean;
   /** The weekdays that are shaded as days off (0 = Sunday ... 6 = Saturday). Left out means Saturday and Sunday. */
   weekOff?: number[];
   /** Year at a glance: the first month, 1 to 12. 6 or 7 gives a school year. */
@@ -177,6 +184,7 @@ export const STARTERS: Record<PlannerKind, Starter[]> = {
     { id: 'habit', label: 'Habit month', hint: 'Tick a habit every day', patch: { design: 'tracker' } },
     { id: 'roster', label: 'Shift roster', hint: 'Big numbers, no days shaded', patch: { design: 'modern', weekOff: [], numSize: 'large', numBold: true } },
     { id: 'wall', label: 'Wall calendar', hint: '12 months, big numbers, a space for a photo', patch: { design: 'photo', count: 12, numSize: 'large', landscape: false } },
+    { id: 'pack', label: 'Year pack', hint: 'A cover, 12 months and a year page in one PDF', patch: { count: 12, cover: true, overview: true, notes: true } },
   ],
   week: [
     { id: 'study', label: 'Study timetable', hint: 'Days across, hours down, 6:00 to 22:00', patch: { design: 'hours', landscape: true, hours: { from: 6, to: 22, step: 60 } } },
@@ -195,4 +203,7 @@ export const STARTERS: Record<PlannerKind, Starter[]> = {
 };
 
 /** What a starter clears first, so choosing one never leaves an option from the last one behind. */
-export const STARTER_RESET: Partial<PlannerSettings> = { design: undefined, weekOff: undefined, numSize: undefined, numShape: undefined, numBold: undefined, numPos: undefined, weekNumbers: undefined, moon: undefined, yearStart: undefined, count: 1 };
+export const STARTER_RESET: Partial<PlannerSettings> = { design: undefined, weekOff: undefined, numSize: undefined, numShape: undefined, numBold: undefined, numPos: undefined, weekNumbers: undefined, moon: undefined, yearStart: undefined, cover: undefined, overview: undefined, count: 1 };
+
+/** Extra margin on the binding side, in mm. */
+export const BINDING_MM = 15;
