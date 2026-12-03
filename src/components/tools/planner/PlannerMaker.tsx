@@ -67,7 +67,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
   useEffect(() => {
     if (!arrivedToShow) return undefined;
     const frame = window.requestAnimationFrame(() => showPreview());
-    return () => window.cancelAnimationFrame(frame);
+  return () => window.cancelAnimationFrame(frame);
   }, [arrivedToShow]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -166,6 +166,9 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
   const layoutSummary = `${short(PLANNER_PAGES[settings.page].label)} ${settings.landscape ? 'landscape' : 'portrait'} · ${settings.margin} mm margin${settings.notes ? ' · notes' : ''}${settings.title ? ` · "${settings.title}"` : ''}`;
   const printDetails = `${settings.kind}-${settings.kind === 'month' ? `${settings.year}-${String(settings.month).padStart(2, '0')}` : settings.kind === 'year' ? settings.year : settings.startDate}`;
 
+    /** The ready-made design whose settings are all in place now, if any. */
+  const activePreset = STARTERS[settings.kind].find((item) => (Object.entries(item.patch) as [keyof PlannerSettings, unknown][]).every(([key, value]) => JSON.stringify(settings[key]) === JSON.stringify(value)) && (item.patch.design !== undefined || item.id === 'pack'))?.id;
+
   return (
     <section className="mx-auto min-w-0">
       <style>{`@media print { html, body { margin: 0 !important; height: ${current.height}mm !important; max-height: ${current.height}mm !important; overflow: hidden !important; } body * { visibility: hidden !important; } #planner-print, #planner-print * { visibility: visible !important; } #planner-print { position: fixed; left: 0; top: 0; width: ${current.width}mm !important; height: ${current.height}mm !important; box-shadow: none !important; border: 0 !important; } #planner-print svg { width: ${current.width}mm !important; height: ${current.height}mm !important; max-height: none !important; } @page { size: ${current.width}mm ${current.height}mm; margin: 0; } }`}</style>
@@ -197,27 +200,28 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                 );
               })}
             </div>
-            <div className="mt-4">
-              <p className="text-xs font-bold text-slate-900">Quick start</p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {STARTERS[settings.kind].map((item) => (
-                  <button key={item.id} type="button" title={item.hint} onClick={() => update({ ...STARTER_RESET, ...item.patch })} className="min-h-10 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-left text-xs font-semibold text-slate-800 hover:bg-slate-50">
-                    {item.label}<span className="block text-[10px] font-normal text-slate-500">{item.hint}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-            {DESIGNS[settings.kind].length > 1 && (
+            {(DESIGNS[settings.kind].length > 1 || STARTERS[settings.kind].length > 0) && (
               <div className="mt-4">
                 <p className="text-xs font-bold text-slate-900">Design</p>
                 <div className="mt-2 grid grid-cols-3 gap-1.5 min-[480px]:grid-cols-4 sm:grid-cols-5 lg:grid-cols-8">
                   {DESIGNS[settings.kind].map((item) => {
                     const thumb = buildPlannerPages({ ...settings, design: item.id, count: 1, landscape: LANDSCAPE_ONLY.has(`${settings.kind}:${item.id}`) ? true : settings.landscape })[0]!;
-                    const active = designOf(settings) === item.id;
+                    const active = !activePreset && designOf(settings) === item.id;
                     return (
                       <button key={item.id} type="button" aria-pressed={active} onClick={() => update({ design: item.id })} title={item.hint} className={`flex flex-col justify-start rounded-lg border p-1 text-left transition ${active ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
                         <span className="flex aspect-[1/1.42] items-center justify-center overflow-hidden rounded border border-slate-200 bg-white" aria-hidden="true"><SheetPreview sheet={thumb} id={`design-${settings.kind}-${item.id}`} pageLabel={null} /></span>
                         <span className="mt-1 line-clamp-2 block min-h-[2.5em] text-[11px] font-semibold leading-tight text-slate-800">{item.label}</span>
+                      </button>
+                    );
+                  })}
+                  {STARTERS[settings.kind].map((item) => {
+                    const preset = { ...settings, ...STARTER_RESET, ...item.patch };
+                    const thumb = buildPlannerPages({ ...preset, count: 1, cover: false, overview: false })[0]!;
+                    const active = activePreset === item.id;
+                    return (
+                      <button key={`preset-${item.id}`} type="button" aria-pressed={active} onClick={() => update({ ...STARTER_RESET, ...item.patch })} title={item.hint} className={`flex flex-col justify-start rounded-lg border p-1 text-left transition ${active ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                        <span className="flex aspect-[1/1.42] items-center justify-center overflow-hidden rounded border border-slate-200 bg-white" aria-hidden="true"><SheetPreview sheet={thumb} id={`design-${settings.kind}-p-${item.id}`} pageLabel={null} /></span>
+                        <span className="mt-1 line-clamp-3 block min-h-[2.5em] text-[11px] font-semibold leading-tight text-slate-800">{item.label}</span>
                       </button>
                     );
                   })}

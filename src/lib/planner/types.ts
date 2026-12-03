@@ -174,31 +174,26 @@ export const MARK_COLORS: { id: string; label: string }[] = [
 export const daysOff = (s: Pick<PlannerSettings, 'weekOff'>): number[] => s.weekOff ?? [0, 6];
 export const isOff = (s: Pick<PlannerSettings, 'weekOff'>, weekday: number): boolean => daysOff(s).includes(weekday);
 
-/** One-tap setups. They set the design and the options that go with it, and keep the paper, colours, language and title already chosen. */
+/** Ready-made designs shown in the design grid beside the plain ones. They set the design and the options that go with it, and keep the paper, colours, language and title already chosen. */
 export interface Starter { id: string; label: string; hint: string; patch: Partial<PlannerSettings> }
 
 export const STARTERS: Record<PlannerKind, Starter[]> = {
   month: [
-    { id: 'term', label: 'School term', hint: '6 months with goals and to-dos, Sunday off', patch: { design: 'sidebar', count: 6, weekOff: [0], weekNumbers: true, notes: true } },
-    { id: 'exam', label: 'Exam month', hint: 'Circled dates and week numbers', patch: { design: 'classic', numShape: 'circle', weekNumbers: true, numSize: 'large', notes: true } },
-    { id: 'habit', label: 'Habit month', hint: 'Tick a habit every day', patch: { design: 'tracker' } },
-    { id: 'roster', label: 'Shift roster', hint: 'Big numbers, no days shaded', patch: { design: 'modern', weekOff: [], numSize: 'large', numBold: true } },
-    { id: 'wall', label: 'Wall calendar', hint: '12 months, big numbers, a space for a photo', patch: { design: 'photo', count: 12, numSize: 'large', landscape: false } },
-    { id: 'pack', label: 'Year pack', hint: 'A cover, 12 months and a year page in one PDF', patch: { count: 12, cover: true, overview: true, notes: true } },
+    { id: 'term', label: 'School term, 6 months', hint: '6 months with goals and to-dos, Sunday off', patch: { design: 'sidebar', count: 6, weekOff: [0], weekNumbers: true, notes: true } },
+    { id: 'exam', label: 'Exam month, circled dates', hint: 'Circled dates and week numbers', patch: { design: 'classic', numShape: 'circle', weekNumbers: true, numSize: 'large', notes: true } },
+    { id: 'roster', label: 'Shift roster, big numbers', hint: 'Big numbers, no days shaded', patch: { design: 'modern', weekOff: [], numSize: 'large', numBold: true } },
+    { id: 'wall', label: 'Wall calendar, 12 months', hint: '12 months, big numbers, a space for a photo', patch: { design: 'photo', count: 12, numSize: 'large', landscape: false } },
+    { id: 'pack', label: 'Year pack, cover + 12 months', hint: 'A cover, 12 months and a year page in one PDF', patch: { count: 12, cover: true, overview: true, notes: true } },
   ],
   week: [
-    { id: 'study', label: 'Study timetable', hint: 'Days across, hours down, 6:00 to 22:00', patch: { design: 'hours', landscape: true, hours: { from: 6, to: 22, step: 60 } } },
-    { id: 'goals', label: 'Weekly goals', hint: 'Goals and to-dos beside the days', patch: { design: 'focus' } },
-    { id: 'habits', label: 'Habit week', hint: 'A habit grid for the week', patch: { design: 'habits' } },
+    { id: 'study', label: 'Study timetable, 6:00 to 22:00', hint: 'Days across, hours down, 6:00 to 22:00', patch: { design: 'hours', landscape: true, hours: { from: 6, to: 22, step: 60 } } },
   ],
   day: [
-    { id: 'busy', label: 'Busy day', hint: 'A schedule in half hours, 6:00 to 22:00', patch: { design: 'classic', hours: { from: 6, to: 22, step: 30 } } },
-    { id: 'checklist', label: 'Simple checklist', hint: 'A big to-do list, gratitude and water', patch: { design: 'checklist' } },
+    { id: 'busy', label: 'Busy day, half hours', hint: 'A schedule in half hours, 6:00 to 22:00', patch: { design: 'classic', hours: { from: 6, to: 22, step: 30 } } },
   ],
   year: [
-    { id: 'school', label: 'School year', hint: 'June to May, months with coloured bands', patch: { design: 'modern', yearStart: 6 } },
-    { id: 'finance', label: 'Financial year', hint: 'April to March', patch: { design: 'classic', yearStart: 4 } },
-    { id: 'calendar', label: 'Calendar year', hint: 'January to December', patch: { design: 'classic', yearStart: 1 } },
+    { id: 'school', label: 'School year, June to May', hint: 'June to May, months with coloured bands', patch: { design: 'modern', yearStart: 6 } },
+    { id: 'finance', label: 'Financial year, April to March', hint: 'April to March', patch: { design: 'classic', yearStart: 4 } },
   ],
 };
 
