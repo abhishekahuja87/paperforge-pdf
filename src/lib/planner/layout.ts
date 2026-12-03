@@ -141,16 +141,20 @@ function monthExtras(c: Ctx, year: number, month: number, cell: { x: number; top
 function drawMarks(c: Ctx, year: number, month: number, day: number, x: number, y: number, w: number, h: number): void {
   const list = c.marks?.get(`${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`);
   if (!list || list.length === 0) return;
-  const first = list[0]!;
-  rect(c, x + 0.5, y + h - 1.7, w - 1, 1.2, first.color);
+  // One bar for each mark, stacked from the bottom, so two marks on one day both show their colour.
+  const bars = list.filter((item) => item.lane < 4);
+  const lanes = bars.reduce((most, item) => Math.max(most, item.lane + 1), 0);
+  const barH = lanes > 2 ? 0.8 : 1.2;
+  bars.forEach((item) => rect(c, x + 0.5, y + h - 1.7 - item.lane * (barH + 0.3), w - 1, barH, item.color));
   if (h < 13) return;
   const chars = Math.max(4, Math.floor((w - 3) / 1.02));
   const labelled = list.filter((item) => item.label);
+  const lift = lanes * (barH + 0.3);
   labelled.slice(0, 2).forEach((item, i) => {
     const label = item.label.length > chars ? `${item.label.slice(0, chars - 1)}…` : item.label;
-    text(c, x + 1.6, y + h - 3.4 - (Math.min(labelled.length, 2) - 1 - i) * 3.6, 5.6, label, true, 'start', item.color);
+    text(c, x + 1.6, y + h - 1.7 - lift - (Math.min(labelled.length, 2) - 1 - i) * 3.6 + 0.6, 5.6, label, true, 'start', item.color);
   });
-  if (labelled.length > 2) text(c, x + w - 1.4, y + h - 3.4, 4.6, `+${labelled.length - 2}`, true, 'end', GREY);
+  if (labelled.length > 2) text(c, x + w - 1.4, y + h - 1.7 - lift + 0.6, 4.6, `+${labelled.length - 2}`, true, 'end', GREY);
 }
 
 /** The weekday names and the day boxes of one month inside a box. */
@@ -421,15 +425,23 @@ function monthList(c: Ctx, year: number, month: number, top: number, bottom: num
     const y = top + row * rowH;
     const weekday = (first + d) % 7;
     if (isOff(s, weekday)) rect(c, x, y, colW, rowH, th.tint);
-    text(c, x + 1.5, y + Math.min(rowH - 1.5, 5.5), 9, String(d + 1), true, 'start', th.fill ? th.accent : TEXT);
-    text(c, x + 8, y + Math.min(rowH - 1.5, 5.5), 7, weekdayName(weekday, s.locale, 'short'), false, 'start', GREY);
+    const dayMarks = c.marks?.get(`${year}-${String(month).padStart(2, '0')}-${String(d + 1).padStart(2, '0')}`);
+    const nudge = dayMarks ? Math.max(0, Math.min(4, dayMarks.reduce((most, item) => Math.max(most, item.lane + 1), 0)) - 1) : 0;
+    text(c, x + 1.5 + nudge, y + Math.min(rowH - 1.5, 5.5), 9, String(d + 1), true, 'start', th.fill ? th.accent : TEXT);
+    text(c, x + 8 + nudge, y + Math.min(rowH - 1.5, 5.5), 7, weekdayName(weekday, s.locale, 'short'), false, 'start', GREY);
     line(c, x, y + rowH, x + colW, y + rowH, c.weight * 0.8);
     if (rowH >= 14) ruled(c, x + 18, x + colW, y + 1, y + rowH - 1, 7);
     const marked = c.marks?.get(`${year}-${String(month).padStart(2, '0')}-${String(d + 1).padStart(2, '0')}`);
     if (marked && marked.length > 0) {
-      rect(c, x, y + 0.4, 1.2, rowH - 0.8, marked[0]!.color);
-      const label = marked.filter((item) => item.label).map((item) => item.label).join(', ');
-      if (label) text(c, x + 19, y + Math.min(rowH - 1.5, 5.5), 7, label.length > 40 ? `${label.slice(0, 39)}…` : label, true, 'start', marked[0]!.color);
+      marked.filter((item) => item.lane < 4).forEach((item) => rect(c, x + item.lane * 1.0, y + 0.4, 0.8, rowH - 0.8, item.color));
+      let cursor = x + 19;
+      for (const item of marked.filter((m) => m.label)) {
+        if (cursor > x + colW - 8) break;
+        const room = Math.max(3, Math.floor((x + colW - cursor) / 1.4));
+        const label = item.label.length > room ? `${item.label.slice(0, room - 1)}…` : item.label;
+        text(c, cursor, y + Math.min(rowH - 1.5, 5.5), 7, label, true, 'start', item.color);
+        cursor += (label.length + 2) * 1.4;
+      }
     }
   }
   line(c, c.x, top, c.x + colW, top, c.weight * 1.4);
