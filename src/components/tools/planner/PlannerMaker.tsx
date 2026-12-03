@@ -4,7 +4,7 @@ import { useSavedSettings } from '../../../lib/persist/useSavedSettings';
 import { Link, useLocation } from 'react-router-dom';
 import { SelectField } from '../../common/CalcKit';
 import { ToolNotes } from '../../common/ToolNotes';
-import { ChoiceButtons, DateField, fieldClass } from '../../common/FieldKit';
+import { ChoiceButtons, DateField, NumberField, fieldClass } from '../../common/FieldKit';
 import { buildPdfFromSheets } from '../../../lib/paper/pdf';
 import { PAGE_SIZES, WEIGHTS, type PageSizeId, type Weight } from '../../../lib/paper/types';
 import { buildPlannerPages } from '../../../lib/planner/layout';
@@ -41,7 +41,6 @@ const showPreview = (): void => {
 /** Plain names for the line thickness choices. */
 const LINE_LABEL: Record<Weight, string> = { hairline: 'Thin', normal: 'Normal', bold: 'Thick' };
 
-const clampInt = (value: number, min: number, max: number) => Math.min(max, Math.max(min, Math.round(Number.isFinite(value) ? value : min)));
 
 /** The address each kind of planner opens on. Week and the year page share the main planner page. */
 const KIND_PAGES: Record<PlannerKind, string> = { week: '/printable-planner-maker', month: '/printable-calendar-maker', day: '/daily-planner-printable', year: '/printable-planner-maker' };
@@ -162,9 +161,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
             {/* One row on a computer: five fields for a calendar, four for week and day, three for the year page. */}
             <div className={`grid grid-cols-1 items-start gap-x-4 gap-y-3 min-[380px]:grid-cols-2 ${settings.kind === 'month' ? 'lg:grid-cols-5' : settings.kind === 'year' ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
               {(settings.kind === 'month' || settings.kind === 'year') && (
-                <label className="block text-xs font-semibold text-slate-700">Year
-                  <input type="number" inputMode="numeric" min={1900} max={2200} value={settings.year} onChange={(event) => update({ year: clampInt(Number(event.target.value), 1900, 2200) })} className={fieldClass} />
-                </label>
+                <NumberField label="Year" value={settings.year} min={1900} max={2200} onChange={(year) => update({ year })} />
               )}
               {settings.kind === 'year' && (
                 <SelectField label="Year starts in" value={String(settings.yearStart ?? 1)} onChange={(value) => update({ yearStart: Number(value) })} options={Array.from({ length: 12 }, (_, m) => ({ value: String(m + 1), label: monthName(2026, m + 1, settings.locale) }))} />
