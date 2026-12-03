@@ -32,7 +32,33 @@ export interface PlannerSettings {
   /** The look of the page. Only the designs listed for the kind are used; anything else falls back to the classic one. */
   design?: string;
   hours: { from: number; to: number; step: 30 | 60 };
+  /** The date numbers of the monthly calendar. Left out means the design's own look. */
+  numSize?: NumSize;
+  /** A colour such as #c62828 for every date number; empty keeps the design's own colours. */
+  numColor?: string;
+  /** true or false forces bold or normal; left out keeps the design's own weight. */
+  numBold?: boolean;
+  numPos?: NumPos;
+  numShape?: NumShape;
+  /** A narrow column of week numbers beside the month grid. */
+  weekNumbers?: boolean;
+  /** Small icons on the days of the new moon, first quarter, full moon and last quarter. */
+  moon?: boolean;
+  /** Year at a glance: the first month, 1 to 12. 6 or 7 gives a school year. */
+  yearStart?: number;
 }
+
+export type NumSize = 'small' | 'medium' | 'large' | 'xlarge';
+export type NumPos = 'left' | 'right' | 'center';
+export type NumShape = 'none' | 'circle' | 'box';
+
+/** How much bigger or smaller than the design's own size each choice is. */
+export const NUM_SCALE: Record<NumSize, number> = { small: 0.8, medium: 1, large: 1.35, xlarge: 1.8 };
+export const NUM_SIZES: { id: NumSize; label: string }[] = [{ id: 'small', label: 'Small' }, { id: 'medium', label: 'Medium' }, { id: 'large', label: 'Large' }, { id: 'xlarge', label: 'Extra large' }];
+export const NUM_COLORS: { id: string; label: string }[] = [
+  { id: '#111111', label: 'Black' }, { id: '#c62828', label: 'Red' }, { id: '#1565c0', label: 'Blue' },
+  { id: '#2e7d32', label: 'Green' }, { id: '#6a1b9a', label: 'Purple' }, { id: '#ef6c00', label: 'Orange' },
+];
 
 export const LOCALES: { id: string; label: string }[] = [
   { id: 'en', label: 'English' }, { id: 'es', label: 'Español' }, { id: 'fr', label: 'Français' }, { id: 'de', label: 'Deutsch' },
@@ -59,6 +85,16 @@ export const DESIGNS: Record<PlannerKind, PlannerDesign[]> = {
     { id: 'sidebar', label: 'Month with goals', hint: 'Calendar with goals, to-dos and dates beside it' },
     { id: 'tracker', label: 'Habit tracker', hint: 'Habits down the side, every day across to tick' },
     { id: 'list', label: 'Month as a list', hint: 'Every date on its own line, for a diary or log' },
+    { id: 'quarter', label: 'Three months', hint: 'Three months on one page' },
+    { id: 'books', label: 'Reading log', hint: 'Cream and green, a bookshelf and a book list' },
+    { id: 'arcade', label: 'Retro arcade', hint: 'A dark pixel scene and quest lines (uses a lot of ink)' },
+    { id: 'boho', label: 'Boho rainbow', hint: 'Terracotta, a rainbow and plants' },
+    { id: 'forest', label: 'Forest friends', hint: 'Green woods, goals and a to-do list (uses a lot of ink)' },
+    { id: 'sunny', label: 'Sunny day', hint: 'Sky blue and yellow, a rainy-day umbrella' },
+    { id: 'editorial', label: 'Editorial', hint: 'Bold serif month, week numbers, deadlines' },
+    { id: 'kitchen', label: 'Recipe month', hint: 'Fresh food and a recipe of the month box' },
+    { id: 'bold', label: 'Bold quote', hint: 'A blue block with a line of your own' },
+    { id: 'blossom', label: 'Blossom', hint: 'Soft roses on a quiet page' },
   ],
   week: [
     { id: 'classic', label: 'Lines for each day', hint: 'Space to write for every day' },
@@ -68,6 +104,8 @@ export const DESIGNS: Record<PlannerKind, PlannerDesign[]> = {
     { id: 'focus', label: 'Weekly focus', hint: 'Goals and to-dos beside the days' },
     { id: 'habits', label: 'Week with habits', hint: 'Days, priorities, a habit grid and notes' },
     { id: 'todo', label: 'Daily to-do lists', hint: 'A tick list for every day of the week' },
+    { id: 'twoweek', label: 'Two weeks', hint: 'Fourteen days on one page' },
+    { id: 'spread', label: 'Two-page week', hint: 'A week over two pages, with room to write' },
   ],
   day: [
     { id: 'classic', label: 'Schedule and to-dos', hint: 'Hours, priorities, to-do list' },
@@ -81,6 +119,9 @@ export const DESIGNS: Record<PlannerKind, PlannerDesign[]> = {
     { id: 'grid', label: 'Year grid', hint: 'Months across, dates down (landscape)' },
   ],
 };
+
+/** The colourful month designs, made for an upright page: they print portrait even when landscape is chosen. */
+export const PORTRAIT_ONLY = new Set(['month:books', 'month:arcade', 'month:boho', 'month:forest', 'month:sunny', 'month:editorial', 'month:kitchen', 'month:bold', 'month:blossom']);
 
 /** Designs that need a landscape page. On a portrait page they print as the classic design. */
 export const LANDSCAPE_ONLY = new Set(['week:hours', 'year:grid']);

@@ -9,7 +9,7 @@ import { buildPdfFromSheets } from '../../../lib/paper/pdf';
 import { PAGE_SIZES, WEIGHTS, type PageSizeId, type Weight } from '../../../lib/paper/types';
 import { buildPlannerPages } from '../../../lib/planner/layout';
 import { monthName } from '../../../lib/planner/dates';
-import { DESIGNS, KINDS, LANDSCAPE_ONLY, LOCALES, MAX_COUNT, defaultPlanner, designOf, type PlannerKind, type PlannerSettings } from '../../../lib/planner/types';
+import { DESIGNS, KINDS, LANDSCAPE_ONLY, LOCALES, MAX_COUNT, NUM_COLORS, PORTRAIT_ONLY, NUM_SIZES, defaultPlanner, designOf, type NumPos, type NumShape, type NumSize, type PlannerKind, type PlannerSettings } from '../../../lib/planner/types';
 import { Slider, Toggle } from '../../common/PanelKit';
 import { MakerSection } from '../../common/MakerSection';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
@@ -95,11 +95,14 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
   const short = (label: string) => label.replace(/\s*\(.*\)\s*$/, '');
   const kindLabel = KINDS.find((item) => item.id === settings.kind)?.label ?? '';
   const designLabel = DESIGNS[settings.kind].find((item) => item.id === designOf(settings))?.label;
-  const dateSummary = settings.kind === 'year' ? String(settings.year)
+  const dateSummary = settings.kind === 'year' ? ((settings.yearStart ?? 1) > 1 ? `${monthName(settings.year, settings.yearStart ?? 1, settings.locale)} ${settings.year} to ${monthName(settings.year + 1, ((settings.yearStart ?? 1) + 10) % 12 + 1, settings.locale)} ${settings.year + 1}` : String(settings.year))
     : settings.kind === 'month' ? `From ${monthName(settings.year, settings.month, settings.locale)} ${settings.year} · ${settings.count} ${settings.count === 1 ? 'month' : 'months'}`
       : `From ${prettyDate(settings.startDate)} · ${settings.count} ${settings.count === 1 ? countLabel.replace(/s$/, '') : countLabel}`;
   const themeId = resolveTheme({ tone: settings.tone, theme: settings.theme, font: settings.font }).id;
   const styleSummary = `${THEMES[themeId]?.label ?? 'Gray'} · ${short(FONTS[settings.font ?? 'sans']?.label ?? 'Sans')} · ${LINE_LABEL[settings.weight].toLowerCase()} lines`;
+  // The date numbers apply to the calendars drawn as a grid; the habit tracker and the list have no day boxes.
+  const numbersShown = settings.kind === 'month' && designOf(settings) !== 'tracker' && designOf(settings) !== 'list';
+  const numbersSummary = `${NUM_SIZES.find((item) => item.id === (settings.numSize ?? 'medium'))?.label ?? 'Medium'}${settings.numColor ? ` · ${NUM_COLORS.find((item) => item.id === settings.numColor)?.label ?? 'your colour'}` : ''}${settings.numShape && settings.numShape !== 'none' ? ` · ${settings.numShape}` : ''}${settings.weekNumbers ? ' · week numbers' : ''}${settings.moon ? ' · moon' : ''}`;
   const layoutSummary = `${short(PAGE_SIZES[settings.page].label)} ${settings.landscape ? 'landscape' : 'portrait'} · ${settings.margin} mm margin${settings.notes ? ' · notes' : ''}${settings.title ? ` · "${settings.title}"` : ''}`;
   const printDetails = `${settings.kind}-${settings.kind === 'month' ? `${settings.year}-${String(settings.month).padStart(2, '0')}` : settings.kind === 'year' ? settings.year : settings.startDate}`;
 
@@ -149,6 +152,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                     );
                   })}
                 </div>
+                {PORTRAIT_ONLY.has(`${settings.kind}:${designOf(settings)}`) && settings.landscape && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">This design is made for an upright page, so it prints portrait.</p>}
                 {LANDSCAPE_ONLY.has(`${settings.kind}:${designOf(settings)}`) && !settings.landscape && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">This design needs a landscape page. Switch to landscape under Page and layout, or this page prints with the classic design.</p>}
               </div>
             )}
@@ -161,6 +165,9 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                 <label className="block text-xs font-semibold text-slate-700">Year
                   <input type="number" inputMode="numeric" min={1900} max={2200} value={settings.year} onChange={(event) => update({ year: clampInt(Number(event.target.value), 1900, 2200) })} className={fieldClass} />
                 </label>
+              )}
+              {settings.kind === 'year' && (
+                <SelectField label="Year starts in" value={String(settings.yearStart ?? 1)} onChange={(value) => update({ yearStart: Number(value) })} options={Array.from({ length: 12 }, (_, m) => ({ value: String(m + 1), label: monthName(2026, m + 1, settings.locale) }))} />
               )}
               {settings.kind === 'month' && (
                 <SelectField label="Starting month" value={String(settings.month)} onChange={(value) => update({ month: Number(value) })} options={Array.from({ length: 12 }, (_, m) => ({ value: String(m + 1), label: monthName(2026, m + 1, settings.locale) }))} />
@@ -191,7 +198,34 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
             )} />
           </MakerSection>
 
-          <MakerSection step={4} title="Page and layout" summary={layoutSummary} openOnDesktop rememberAs="planner-layout">
+          {numbersShown && (
+            <MakerSection step={4} title="Date numbers" summary={numbersSummary} openOnDesktop rememberAs="planner-numbers">
+              <div className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-5 lg:gap-y-3 lg:space-y-0">
+                <div><p className="mb-1.5 text-xs font-semibold text-slate-700">Size</p><ChoiceButtons label="Size" value={settings.numSize ?? 'medium'} onChange={(value) => update({ numSize: value as NumSize })} options={NUM_SIZES.map((item) => ({ value: item.id, label: item.label }))} /></div>
+                <div><p className="mb-1.5 text-xs font-semibold text-slate-700">Weight</p><ChoiceButtons label="Weight" value={settings.numBold === undefined ? 'auto' : settings.numBold ? 'bold' : 'normal'} onChange={(value) => update({ numBold: value === 'auto' ? undefined : value === 'bold' })} options={[{ value: 'auto', label: 'Design' }, { value: 'bold', label: 'Bold' }, { value: 'normal', label: 'Normal' }]} /></div>
+                <div>
+                  <p className="mb-1.5 text-xs font-semibold text-slate-700">Colour</p>
+                  <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Number colour">
+                    <button type="button" aria-pressed={!settings.numColor} onClick={() => update({ numColor: '' })} className={choiceButton(!settings.numColor)}>Design</button>
+                    {NUM_COLORS.map((item) => (
+                      <button key={item.id} type="button" aria-label={item.label} aria-pressed={settings.numColor === item.id} title={item.label} onClick={() => update({ numColor: item.id })} style={{ backgroundColor: item.id }} className={`h-9 w-9 rounded-full border-2 ${settings.numColor === item.id ? 'border-orange-500 ring-2 ring-orange-200' : 'border-white ring-1 ring-slate-300'}`} />
+                    ))}
+                    <label className="flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 text-[11px] font-semibold text-slate-700">Your colour
+                      <input type="color" aria-label="Pick your own number colour" value={settings.numColor || '#111111'} onChange={(event) => update({ numColor: event.target.value })} className="h-6 w-8 cursor-pointer border-0 bg-transparent p-0" />
+                    </label>
+                  </div>
+                </div>
+                <div><p className="mb-1.5 text-xs font-semibold text-slate-700">Position in the box</p><ChoiceButtons label="Position in the box" value={settings.numPos ?? 'auto'} onChange={(value) => update({ numPos: value === 'auto' ? undefined : (value as NumPos) })} options={[{ value: 'auto', label: 'Design' }, { value: 'left', label: 'Left' }, { value: 'right', label: 'Right' }, { value: 'center', label: 'Centre' }]} /></div>
+                <div><p className="mb-1.5 text-xs font-semibold text-slate-700">Shape behind</p><ChoiceButtons label="Shape behind" value={settings.numShape ?? 'none'} onChange={(value) => update({ numShape: value as NumShape })} options={[{ value: 'none', label: 'None' }, { value: 'circle', label: 'Circle' }, { value: 'box', label: 'Box' }]} /></div>
+                <div className="space-y-2">
+                  <Toggle label="Week numbers" checked={Boolean(settings.weekNumbers)} onChange={(weekNumbers) => update({ weekNumbers })} hint="A small Wk column beside the dates" />
+                  <Toggle label="Moon phases" checked={Boolean(settings.moon)} onChange={(moon) => update({ moon })} hint="New, first quarter, full and last quarter" />
+                </div>
+              </div>
+            </MakerSection>
+          )}
+
+          <MakerSection step={numbersShown ? 5 : 4} title="Page and layout" summary={layoutSummary} openOnDesktop rememberAs="planner-layout">
             <div className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-5 lg:gap-y-3 lg:space-y-0">
               <label className="block text-xs font-semibold text-slate-700">Your title on every page (optional)
                 <input type="text" maxLength={40} value={settings.title} placeholder="For example Asha's study plan" onChange={(event) => update({ title: event.target.value })} className={fieldClass} />

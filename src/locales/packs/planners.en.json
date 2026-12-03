@@ -50,6 +50,10 @@
         "Pick a design, such as the classic grid, the month with goals, a habit tracker or the month as a list. Then choose A4, A5, US Letter or Legal in landscape or portrait, the margins, colour and line thickness, and turn the notes lines on or off."
       ],
       [
+        "Style the date numbers",
+        "Under Date numbers choose the size (small to extra large), a colour or your own, bold or normal, the position in the box (left, right or centre) and a circle or box behind each date. Turn on Week numbers or Moon phases if you want them."
+      ],
+      [
         "Download and print",
         "Flip through the months in the preview, or tap Full screen to check a page at full size. Then download the PDF and print it at Actual size."
       ]
@@ -275,6 +279,18 @@
         [
           "Is my information uploaded or stored?",
           "No. The pages are drawn and the PDF is built in your browser, and nothing is sent to {{siteName}}. The page still loads advertising and other resources from the network. Your heading text and dates stay on your device."
+        ],
+        [
+          "Can I change the size and colour of the date numbers?",
+          "Yes. Date numbers has size, colour (or your own), bold or normal, the position in the box, and a circle or box behind each date. It also has week numbers and moon phases."
+        ],
+        [
+          "Are there colourful templates to share on WhatsApp or print?",
+          "Yes. Pick a design such as Reading log, Retro arcade, Boho rainbow, Forest friends, Sunny day, Editorial, Recipe month, Bold quote or Blossom. Download the PDF to share or print it; the dark designs use a lot of ink, so choose a lighter one for printing at home."
+        ],
+        [
+          "Can I make a three-month, two-week or school-year page?",
+          "Yes. The monthly calendar has a Three months design. Weekly has Two weeks and a Two-page week. Year at a glance has Year starts in, so you can start in June or July for a school year."
         ]
       ]
     },
