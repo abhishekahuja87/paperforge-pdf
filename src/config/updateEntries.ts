@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-03',
     path: '/printable-calendar-maker',
     tool: 'Printable Calendar Maker',
+    title: 'Save as a picture, add your photo, phone wallpaper size',
+    summary: 'Save any page as a PNG for WhatsApp, put your own photo in the picture area of six designs, choose a phone-screen size for a wallpaper, and copy a link that opens the calendar with your choices.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
     title: 'New colourful templates for the calendar',
     summary: 'Ocean voyage, Night sky, Sunset arches, Garden, Candy pop, Bold mono, Coffee break, Fitness and Lavender. They fit portrait and landscape pages and keep your number choices.',
   },

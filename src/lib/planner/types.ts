@@ -1,12 +1,16 @@
 import type { FontId } from '../paper/geometry';
 import type { ThemeId } from '../records/theme';
-import type { PageSizeId, ToneId, Weight } from '../paper/types';
+import { PAGE_SIZES, type PageSizeId, type ToneId, type Weight } from '../paper/types';
+
+/** The paper sizes of the planner: the usual ones and a phone screen, for a calendar to use as a wallpaper or send in a chat. */
+export type PlannerPage = PageSizeId | 'phone';
+export const PLANNER_PAGES: Record<PlannerPage, { label: string; width: number; height: number }> = { ...PAGE_SIZES, phone: { label: 'Phone screen (wallpaper)', width: 90, height: 195 } };
 
 export type PlannerKind = 'month' | 'week' | 'day' | 'year';
 
 export interface PlannerSettings {
   kind: PlannerKind;
-  page: PageSizeId;
+  page: PlannerPage;
   landscape: boolean;
   margin: number;
   tone: ToneId;
@@ -119,6 +123,9 @@ export const DESIGNS: Record<PlannerKind, PlannerDesign[]> = {
     { id: 'grid', label: 'Year grid', hint: 'Months across, dates down (landscape)' },
   ],
 };
+
+/** Designs with a picture area where the person's own photo can go. */
+export const PHOTO_DESIGNS = new Set(['month:photo', 'month:space', 'month:sunset', 'month:garden', 'month:cafe', 'month:lavender']);
 
 /** Designs that need a landscape page. On a portrait page they print as the classic design. */
 export const LANDSCAPE_ONLY = new Set(['week:hours', 'year:grid']);

@@ -54,8 +54,8 @@
         "Under Date numbers choose the size (small to extra large), a colour or your own, bold or normal, the position in the box (left, right or centre) and a circle or box behind each date. Turn on Week numbers or Moon phases if you want them."
       ],
       [
-        "Download and print",
-        "Flip through the months in the preview, or tap Full screen to check a page at full size. Then download the PDF and print it at Actual size."
+        "Download, share or print",
+        "Flip through the months in the preview, or tap Full screen to check a page at full size. Download the PDF and print it at Actual size, or tap the picture button to save the page as a PNG to send in a chat. Copy link gives an address that opens this calendar with the same choices."
       ]
     ],
     "daily-planner-printable": [
@@ -291,6 +291,18 @@
         [
           "Can I make a three-month, two-week or school-year page?",
           "Yes. The monthly calendar has a Three months design. Weekly has Two weeks and a Two-page week. Year at a glance has Year starts in, so you can start in June or July for a school year."
+        ],
+        [
+          "Can I save the calendar as a picture or a phone wallpaper?",
+          "Yes. Tap the picture button beside Share to save the page you are looking at as a PNG. Choose Phone screen under Page size first to make it the shape of a phone, so it works as a wallpaper."
+        ],
+        [
+          "Can I put my own photo on the calendar?",
+          "Yes. Designs with a picture area (Photo space, Night sky, Sunset arches, Garden, Coffee break and Lavender) show an Add a photo button. The photo stays on your device, is used only for this page and is not saved when you leave."
+        ],
+        [
+          "Can I send someone my calendar settings?",
+          "Yes. Copy link makes an address that opens the calendar with your design, colours, numbers and dates. Your photo is not part of the link."
         ]
       ]
     },

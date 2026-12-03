@@ -6,13 +6,16 @@ import { SelectField } from '../../common/CalcKit';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ChoiceButtons, DateField, NumberField, fieldClass } from '../../common/FieldKit';
 import { buildPdfFromSheets } from '../../../lib/paper/pdf';
-import { PAGE_SIZES, WEIGHTS, type PageSizeId, type Weight } from '../../../lib/paper/types';
+import { WEIGHTS, type Weight } from '../../../lib/paper/types';
 import { buildPlannerPages } from '../../../lib/planner/layout';
+import { decodeSettings, encodeSettings, photoToPng, svgToPng } from '../../../lib/planner/extras';
+import { copyText } from '../../../lib/browserTools';
 import { monthName } from '../../../lib/planner/dates';
-import { DESIGNS, KINDS, LANDSCAPE_ONLY, LOCALES, MAX_COUNT, NUM_COLORS, NUM_SIZES, defaultPlanner, designOf, type NumPos, type NumShape, type NumSize, type PlannerKind, type PlannerSettings } from '../../../lib/planner/types';
+import { DESIGNS, KINDS, LANDSCAPE_ONLY, LOCALES, MAX_COUNT, NUM_COLORS, PHOTO_DESIGNS, PLANNER_PAGES, NUM_SIZES, defaultPlanner, designOf, type NumPos, type NumShape, type NumSize, type PlannerKind, type PlannerPage, type PlannerSettings } from '../../../lib/planner/types';
+import { Image as ImageIcon, Link2 } from 'lucide-react';
 import { Slider, Toggle } from '../../common/PanelKit';
 import { MakerSection } from '../../common/MakerSection';
-import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
+import { MakerActions, MakerPreview, PREVIEW_HEIGHT, actionButton, iconButton } from '../../common/MakerPreview';
 import { resolveTheme } from '../../../lib/paper/style';
 import { FONTS, THEMES } from '../../../lib/records/theme';
 import { StylePicker, choiceButton } from '../paper/StylePicker';
@@ -66,15 +69,42 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
   }, [arrivedToShow]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  // The person's photo stays in memory only: it is never saved in the browser and never leaves the device.
+  const [photo, setPhoto] = useState<string | undefined>(undefined);
+  // A link made by Copy link carries the choices; apply them once and take them out of the address bar.
+  useEffect(() => {
+    const fromLink = decodeSettings(window.location.search);
+    if (!fromLink) return;
+    setSettings((current) => ({ ...current, ...fromLink }));
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.hash}`);
+  }, [setSettings]);
   const update = (patch: Partial<PlannerSettings>) => { setSettings((current) => ({ ...current, ...patch })); setIndex(0); };
 
-  const pages = useMemo(() => buildPlannerPages(settings), [settings]);
+  const pages = useMemo(() => buildPlannerPages(settings, { photo }), [settings, photo]);
   const current = pages[Math.min(index, pages.length - 1)];
   const maxCount = MAX_COUNT[settings.kind];
   const countLabel = settings.kind === 'month' ? 'months' : settings.kind === 'week' ? 'weeks' : settings.kind === 'day' ? 'days' : 'pages';
 
   /** Builds the PDF and its file name; Save and Share both use it, so they always give the same file. */
   const makePdf = async (): Promise<{ blob: Blob; name: string }> => ({ blob: pdfBlob(await buildPdfFromSheets(pages, `${settings.kind} planner`)), name: generateFileName('planner', 'pdf', { details: `${settings.kind}-${settings.kind === 'month' ? `${settings.year}-${String(settings.month).padStart(2, '0')}` : settings.kind === 'year' ? settings.year : settings.startDate}` }) });
+
+  /** Saves the page shown as a picture (PNG), good for sending in a chat. */
+  const savePicture = async () => {
+    const svg = document.getElementById('planner-svg');
+    if (!(svg instanceof SVGSVGElement)) return;
+    setMessage('');
+    try {
+      saveBlob(await svgToPng(svg, current.width < 100 ? 1170 : 1800), generateFileName('planner', 'png', { details: printDetails }));
+    } catch {
+      setMessage('Could not make the picture. Try again, or download the PDF.');
+    }
+  };
+
+  /** Copies an address that opens this page with the same choices. Only the choices travel in it, not your photo. */
+  const copyLink = async () => {
+    const link = `${window.location.origin}${KIND_PAGES[settings.kind]}?s=${encodeSettings(settings, defaultPlanner())}`;
+    try { await copyText(link); setMessage('Link copied. Anyone who opens it sees the same calendar choices.'); } catch { setMessage('Could not copy the link here. Try again.'); }
+  };
 
   const download = async () => {
     setBusy(true);
@@ -102,7 +132,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
   // The date numbers apply to the calendars drawn as a grid; the habit tracker and the list have no day boxes.
   const numbersShown = settings.kind === 'month' && designOf(settings) !== 'tracker' && designOf(settings) !== 'list';
   const numbersSummary = `${NUM_SIZES.find((item) => item.id === (settings.numSize ?? 'medium'))?.label ?? 'Medium'}${settings.numColor ? ` · ${NUM_COLORS.find((item) => item.id === settings.numColor)?.label ?? 'your colour'}` : ''}${settings.numShape && settings.numShape !== 'none' ? ` · ${settings.numShape}` : ''}${settings.weekNumbers ? ' · week numbers' : ''}${settings.moon ? ' · moon' : ''}`;
-  const layoutSummary = `${short(PAGE_SIZES[settings.page].label)} ${settings.landscape ? 'landscape' : 'portrait'} · ${settings.margin} mm margin${settings.notes ? ' · notes' : ''}${settings.title ? ` · "${settings.title}"` : ''}`;
+  const layoutSummary = `${short(PLANNER_PAGES[settings.page].label)} ${settings.landscape ? 'landscape' : 'portrait'} · ${settings.margin} mm margin${settings.notes ? ' · notes' : ''}${settings.title ? ` · "${settings.title}"` : ''}`;
   const printDetails = `${settings.kind}-${settings.kind === 'month' ? `${settings.year}-${String(settings.month).padStart(2, '0')}` : settings.kind === 'year' ? settings.year : settings.startDate}`;
 
   return (
@@ -152,6 +182,25 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                   })}
                 </div>
                 {LANDSCAPE_ONLY.has(`${settings.kind}:${designOf(settings)}`) && !settings.landscape && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">This design needs a landscape page. Switch to landscape under Page and layout, or this page prints with the classic design.</p>}
+              </div>
+            )}
+            {PHOTO_DESIGNS.has(`${settings.kind}:${designOf(settings)}`) && (
+              <div className="mt-4">
+                <p className="text-xs font-bold text-slate-900">Your photo</p>
+                <p className="mt-1 text-[11px] text-slate-500">Shown in the picture area of this design. It stays on your device and is not saved when you leave.</p>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <label className={`${actionButton} cursor-pointer flex-none`}>
+                    <ImageIcon className="h-4 w-4" aria-hidden="true" />{photo ? 'Change photo' : 'Add a photo'}
+                    <input type="file" accept="image/*" className="sr-only" onChange={(event) => {
+                      const file = event.target.files?.[0];
+                      event.target.value = '';
+                      if (!file) return;
+                      setMessage('');
+                      photoToPng(file).then((png) => { setPhoto(png); setIndex(0); }).catch(() => setMessage('That file could not be read as a picture. Try a JPG or PNG photo.'));
+                    }} />
+                  </label>
+                  {photo && <button type="button" onClick={() => setPhoto(undefined)} className={`${actionButton} flex-none`}>Remove photo</button>}
+                </div>
               </div>
             )}
           </MakerSection>
@@ -229,8 +278,8 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
               </label>
               <Toggle label="Notes area" checked={settings.notes} onChange={(notes) => update({ notes })} hint={settings.kind === 'month' ? 'Ruled lines under the calendar' : settings.kind === 'day' ? 'A box for notes under the to-do list' : 'Ruled lines at the bottom of the page'} />
               <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
-                <SelectField label="Page size" value={settings.page} onChange={(page) => update({ page: page as PageSizeId })} options={Object.entries(PAGE_SIZES).map(([value, item]) => ({ value, label: item.label }))} />
-                <SelectField label="Orientation" value={settings.landscape ? 'landscape' : 'portrait'} onChange={(value) => update({ landscape: value === 'landscape' })} options={[{ value: 'landscape', label: 'Landscape' }, { value: 'portrait', label: 'Portrait' }]} />
+                <SelectField label="Page size" value={settings.page} onChange={(page) => update({ page: page as PlannerPage })} options={Object.entries(PLANNER_PAGES).map(([value, item]) => ({ value, label: item.label }))} />
+                {settings.page !== 'phone' && <SelectField label="Orientation" value={settings.landscape ? 'landscape' : 'portrait'} onChange={(value) => update({ landscape: value === 'landscape' })} options={[{ value: 'landscape', label: 'Landscape' }, { value: 'portrait', label: 'Portrait' }]} />}
               </div>
               <Slider label="Margin" value={settings.margin} min={4} max={30} step={1} onChange={(margin) => update({ margin })} />
               {settings.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
@@ -254,7 +303,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
 
         <div className="order-1 min-w-0 lg:order-2">
           <MakerPreview
-            size={`${short(PAGE_SIZES[settings.page].label)} ${current.width > current.height ? 'landscape' : 'portrait'}`}
+            size={`${short(PLANNER_PAGES[settings.page].label)} ${current.width > current.height ? 'landscape' : 'portrait'}`}
             page={{ index: Math.min(index, pages.length - 1), count: pages.length, onChange: setIndex }}
             actions={(
               <MakerActions
@@ -262,11 +311,16 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                 busy={busy}
                 pages={pages.length}
                 onPrint={() => printAs('planner', { base: settings.title, details: printDetails })}
-                share={<ShareFileButton iconOnly className={iconButton} getFile={async () => { const { blob, name } = await makePdf(); return toFile(blob, name); }} />}
+                share={(
+                  <>
+                    <ShareFileButton iconOnly className={iconButton} getFile={async () => { const { blob, name } = await makePdf(); return toFile(blob, name); }} />
+                    <button type="button" onClick={() => void savePicture()} className={iconButton} aria-label="Save this page as a picture" title="Save this page as a picture (PNG)"><ImageIcon className="h-5 w-5" aria-hidden="true" /></button>
+                  </>
+                )}
               />
             )}
             fullView={<SheetPreview sheet={current} id="planner-full" pageLabel={null} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact label="Start again" onClear={() => { clearSaved(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><button type="button" onClick={() => void copyLink()} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"><Link2 className="h-3.5 w-3.5" aria-hidden="true" />Copy link</button><ClearSavedButton compact label="Start again" onClear={() => { clearSaved(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="planner-print" className="mx-auto w-full max-w-3xl">
               <SheetPreview sheet={current} id="planner-svg" pageLabel={null} desktopHeight={PREVIEW_HEIGHT} />

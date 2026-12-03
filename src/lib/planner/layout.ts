@@ -2,12 +2,12 @@ import type { Item, Sheet } from '../paper/geometry';
 import { PAGE_SIZES, WEIGHTS } from '../paper/types';
 import { inkOf, resolveTheme, restyle } from '../paper/style';
 import { addDays, daysInMonth, firstWeekday, isoWeek, longDate, monthName, moonEvent, parseIso, shortDate, startOfWeek, weekdayName } from './dates';
-import { MAX_COUNT, NUM_SCALE, designOf, type NumPos, type PlannerSettings } from './types';
+import { MAX_COUNT, NUM_SCALE, PLANNER_PAGES, designOf, type NumPos, type PlannerSettings } from './types';
 
 const TEXT = '#444444';
 const r3 = (value: number) => Math.round(value * 1000) / 1000;
 
-interface Ctx { s: PlannerSettings; x: number; y: number; w: number; h: number; color: string; weight: number; items: Item[] }
+interface Ctx { s: PlannerSettings; x: number; y: number; w: number; h: number; color: string; weight: number; items: Item[]; /** The person's photo as a PNG data address, shown in the picture area of the designs that have one. */ photo?: string }
 
 const line = (c: Ctx, x1: number, y1: number, x2: number, y2: number, w = c.weight, color = c.color, dash?: [number, number]) =>
   c.items.push({ t: 'line', x1: r3(x1), y1: r3(y1), x2: r3(x2), y2: r3(y2), w, c: color, dash });
@@ -31,6 +31,8 @@ function ruled(c: Ctx, x1: number, x2: number, y1: number, y2: number, step: num
 
 const theme = (c: Ctx) => resolveTheme(c.s).theme;
 const rect = (c: Ctx, x: number, y: number, w: number, h: number, color: string) => c.items.push({ t: 'rect', x: r3(x), y: r3(y), w: r3(w), h: r3(h), c: color });
+/** The person's photo filling a box (cropped to fit). */
+const picture = (c: Ctx, x: number, y: number, w: number, h: number) => { if (c.photo) c.items.push({ t: 'image', x: r3(x), y: r3(y), w: r3(w), h: r3(h), src: c.photo, cover: true }); };
 const GREY = '#8a8a8a';
 const NOTES_H = 30;
 
@@ -225,6 +227,7 @@ function monthPage(c: Ctx, year: number, month: number): void {
   }
   if (design === 'photo') {
     const frame = (f: Box) => {
+      if (c.photo) { picture(c, f.x, f.y, f.w, f.h); return; }
       const dash: [number, number] = [2, 1.6];
       line(c, f.x, f.y, f.x + f.w, f.y, c.weight, '#b5b5b5', dash); line(c, f.x, f.y + f.h, f.x + f.w, f.y + f.h, c.weight, '#b5b5b5', dash);
       line(c, f.x, f.y, f.x, f.y + f.h, c.weight, '#b5b5b5', dash); line(c, f.x + f.w, f.y, f.x + f.w, f.y + f.h, c.weight, '#b5b5b5', dash);
@@ -874,11 +877,14 @@ function fancyPage(c: Ctx, year: number, month: number, id: string): void {
   if (id === 'space') {
     const night = '#0b1030'; const card = '#151b45';
     rect(c, 0, 0, W, H, night);
-    for (let i = 0; i < 90; i += 1) dot(c, rnd() * HW, rnd() * H * 0.45, 0.25 + rnd() * 0.5, i % 5 === 0 ? '#ffd166' : '#dfe6ff');
-    dot(c, X1 - 22, y0 + 24, 12, '#f4ecd0'); dot(c, X1 - 26, y0 + 20, 2.6, '#e2d8b4'); dot(c, X1 - 18, y0 + 29, 1.8, '#e2d8b4');
-    dot(c, x0 + 28, y0 + 44, 8, '#e0735a'); c.items.push({ t: 'ring', x: x0 + 28, y: y0 + 44, r: 13, w: 1.4, c: '#ffd166' });
-    const rx = x0 + lw * 0.62; const ry = y0 + 40;
-    rect(c, rx - 3.5, ry - 8, 7, 18, '#f1f3ff'); rect(c, rx - 3.5, ry - 8, 7, 3, '#e0435a'); rect(c, rx - 7, ry + 5, 3.5, 6, '#e0435a'); rect(c, rx + 3.5, ry + 5, 3.5, 6, '#e0435a'); tri(rx, ry - 17, ry - 8, 3.5, '#e0435a'); dot(c, rx, ry - 1, 1.8, '#4cc9f0'); dot(c, rx, ry + 14, 2.4, '#ffb703'); dot(c, rx, ry + 17.5, 1.5, '#ff7b00');
+    if (c.photo) picture(c, x0, y0 + 2, lw, 70);
+    else {
+      for (let i = 0; i < 90; i += 1) dot(c, rnd() * HW, rnd() * H * 0.45, 0.25 + rnd() * 0.5, i % 5 === 0 ? '#ffd166' : '#dfe6ff');
+      dot(c, X1 - 22, y0 + 24, 12, '#f4ecd0'); dot(c, X1 - 26, y0 + 20, 2.6, '#e2d8b4'); dot(c, X1 - 18, y0 + 29, 1.8, '#e2d8b4');
+      dot(c, x0 + 28, y0 + 44, 8, '#e0735a'); c.items.push({ t: 'ring', x: x0 + 28, y: y0 + 44, r: 13, w: 1.4, c: '#ffd166' });
+      const rx = x0 + lw * 0.62; const ry = y0 + 40;
+      rect(c, rx - 3.5, ry - 8, 7, 18, '#f1f3ff'); rect(c, rx - 3.5, ry - 8, 7, 3, '#e0435a'); rect(c, rx - 7, ry + 5, 3.5, 6, '#e0435a'); rect(c, rx + 3.5, ry + 5, 3.5, 6, '#e0435a'); tri(rx, ry - 17, ry - 8, 3.5, '#e0435a'); dot(c, rx, ry - 1, 1.8, '#4cc9f0'); dot(c, rx, ry + 14, 2.4, '#ffb703'); dot(c, rx, ry + 17.5, 1.5, '#ff7b00');
+    }
     textF(c, x0, y0 + 75 + 6, 30, name, '#ffffff', { bold: true, font: 'rounded' });
     textF(c, X1, y0 + 75 + 6, 16, String(year), '#ffd166', { bold: true, anchor: 'end' });
     textF(c, x0, y0 + 75 + 13, 7.5, (typed || 'Mission log').toUpperCase(), '#8f9bff', { bold: true });
@@ -894,9 +900,12 @@ function fancyPage(c: Ctx, year: number, month: number, id: string): void {
     rect(c, 0, 0, W, H, '#fff4e6');
     const ph = 100; const cx = HW / 2; const base = y0 + ph;
     rect(c, 0, 0, HW, base, '#fbe3b4');
-    [[HW * 0.46, plum], [HW * 0.38, '#c2415d'], [HW * 0.3, '#f2784b'], [HW * 0.22, '#f7b267'], [HW * 0.14, '#fbe3b4']].forEach(([r, col]) => arch(c, cx, base, r as number, 0, String(col)));
+    if (!c.photo) [[HW * 0.46, plum], [HW * 0.38, '#c2415d'], [HW * 0.3, '#f2784b'], [HW * 0.22, '#f7b267'], [HW * 0.14, '#fbe3b4']].forEach(([r, col]) => arch(c, cx, base, r as number, 0, String(col)));
     rect(c, 0, base, HW, 5, plum);
-    arch(c, x0 + 16, y0 + 30, 9, 0, '#f2784b'); arch(c, X1 - 20, y0 + 22, 6, 0, '#c2415d');
+    if (c.photo) picture(c, x0, y0 + 2, lw, 96);
+    else {
+      arch(c, x0 + 16, y0 + 30, 9, 0, '#f2784b'); arch(c, X1 - 20, y0 + 22, 6, 0, '#c2415d');
+    }
     title(plum, '#c2415d', 30, base + 20, 'elegant');
     textF(c, x0, base + 27, 7.5, (typed || 'Golden hour').toUpperCase(), '#c2415d', { bold: true });
     const footH = notes ? 34 : 0;
@@ -910,13 +919,16 @@ function fancyPage(c: Ctx, year: number, month: number, id: string): void {
     rect(c, 0, 0, W, H, '#eef6e4');
     const ph = 70;
     rect(c, 0, 0, HW, y0 + ph, '#dcefc8');
-    const colors = ['#f48fb1', '#ffb74d', '#ba68c8', '#fff176', '#ef5350'];
-    for (let i = 0; i < 9; i += 1) {
-      const fx = x0 + 8 + i * ((lw - 16) / 8); const top = y0 + 14 + ((i * 7) % 5) * 5; const col = colors[i % 5] ?? '#f48fb1';
-      line(c, fx, top, fx, y0 + ph, c.weight * 1.4, '#3f8a4a');
-      dot(c, fx + 4, y0 + ph - 12, 3, '#6fae55'); dot(c, fx - 4, y0 + ph - 20, 3, '#6fae55');
-      for (let a = 0; a < 5; a += 1) dot(c, fx + Math.cos(a * 1.2566) * 4.2, top + Math.sin(a * 1.2566) * 4.2, 3, col);
-      dot(c, fx, top, 2.2, '#f9a825');
+    if (c.photo) picture(c, x0, y0 + 2, lw, ph - 4);
+    else {
+      const colors = ['#f48fb1', '#ffb74d', '#ba68c8', '#fff176', '#ef5350'];
+      for (let i = 0; i < 9; i += 1) {
+        const fx = x0 + 8 + i * ((lw - 16) / 8); const top = y0 + 14 + ((i * 7) % 5) * 5; const col = colors[i % 5] ?? '#f48fb1';
+        line(c, fx, top, fx, y0 + ph, c.weight * 1.4, '#3f8a4a');
+        dot(c, fx + 4, y0 + ph - 12, 3, '#6fae55'); dot(c, fx - 4, y0 + ph - 20, 3, '#6fae55');
+        for (let a = 0; a < 5; a += 1) dot(c, fx + Math.cos(a * 1.2566) * 4.2, top + Math.sin(a * 1.2566) * 4.2, 3, col);
+        dot(c, fx, top, 2.2, '#f9a825');
+      }
     }
     title(green, '#4f8a3b', 28, y0 + ph + 17, 'rounded');
     textF(c, x0, y0 + ph + 24, 7.5, (typed || 'In the garden').toUpperCase(), '#6fae55', { bold: true });
@@ -956,11 +968,14 @@ function fancyPage(c: Ctx, year: number, month: number, id: string): void {
   if (id === 'cafe') {
     const brown = '#5a3825';
     rect(c, 0, 0, W, H, '#f3e8d9');
-    const cx = x0 + lw * 0.76; const cy = y0 + 40;
-    rect(c, cx - 20, cy + 22, 52, 3, '#c9a57a'); rect(c, cx - 14, cy - 4, 30, 26, brown); rect(c, cx - 14, cy - 4, 30, 4, '#8a5a3b');
-    c.items.push({ t: 'ring', x: r3(cx + 20), y: r3(cy + 8), r: 6, w: 2.2, c: brown });
-    [-8, 0, 8].forEach((dx, i) => { line(c, cx + dx, cy - 8, cx + dx + 2, cy - 14, c.weight * 1.2, '#c9a57a'); line(c, cx + dx + 2, cy - 14, cx + dx, cy - 20 - i, c.weight * 1.2, '#c9a57a'); });
-    for (let i = 0; i < 12; i += 1) dot(c, x0 + 4 + rnd() * lw * 0.4, y0 + 6 + rnd() * 50, 2, i % 2 ? '#6b4226' : '#8a5a3b');
+    if (c.photo) picture(c, x0, y0 + 2, lw, 68);
+    else {
+      const cx = x0 + lw * 0.76; const cy = y0 + 40;
+      rect(c, cx - 20, cy + 22, 52, 3, '#c9a57a'); rect(c, cx - 14, cy - 4, 30, 26, brown); rect(c, cx - 14, cy - 4, 30, 4, '#8a5a3b');
+      c.items.push({ t: 'ring', x: r3(cx + 20), y: r3(cy + 8), r: 6, w: 2.2, c: brown });
+      [-8, 0, 8].forEach((dx, i) => { line(c, cx + dx, cy - 8, cx + dx + 2, cy - 14, c.weight * 1.2, '#c9a57a'); line(c, cx + dx + 2, cy - 14, cx + dx, cy - 20 - i, c.weight * 1.2, '#c9a57a'); });
+      for (let i = 0; i < 12; i += 1) dot(c, x0 + 4 + rnd() * lw * 0.4, y0 + 6 + rnd() * 50, 2, i % 2 ? '#6b4226' : '#8a5a3b');
+    }
     title(brown, '#a0522d', 30, y0 + 76, 'elegant');
     textF(c, x0, y0 + 83, 7.5, (typed || 'Coffee and plans').toUpperCase(), '#a0522d', { bold: true });
     const footH = notes ? 44 : 0; const gt = y0 + 88;
@@ -974,7 +989,7 @@ function fancyPage(c: Ctx, year: number, month: number, id: string): void {
     rect(c, 0, 0, W, H, '#ffffff');
     const ph = y0 + 56;
     rect(c, 0, 0, HW, ph, char); rect(c, 0, ph, HW, 3, orange); rect(c, x0, 0, 22, 8, orange); rect(c, x0 + 26, 0, 10, 8, '#ffb347');
-    const bx = X1 - 52; const by = y0 + 26;
+    const narrow = lw < 110; const bx = narrow ? x0 : X1 - 52; const by = narrow ? y0 + 50 : y0 + 26;
     rect(c, bx, by - 1, 44, 2.4, '#cfd6dd'); [[0, 5], [4, 8], [36, 5], [32, 8]].forEach(([dx, h], i) => rect(c, bx + (dx as number), by - (h as number) / 2 - 0.1, i % 2 ? 3 : 4, h as number, orange));
     textF(c, x0, y0 + 32, 34, name.toUpperCase(), '#ffffff', { bold: true });
     textF(c, x0, y0 + 41, 9, `${year}${typed ? `  ·  ${typed.toUpperCase()}` : ''}`, '#ffb347', { bold: true });
@@ -989,10 +1004,13 @@ function fancyPage(c: Ctx, year: number, month: number, id: string): void {
   rect(c, 0, 0, W, H, '#f4effa');
   const ph = 66;
   rect(c, x0, y0 + 2, lw, ph, '#ffffff');
-  for (let i = 0; i < 17; i += 1) {
-    const fx = x0 + 6 + i * ((lw - 12) / 16); const base = y0 + 2 + ph; const top = base - 26 - ((i * 5) % 4) * 4;
-    line(c, fx, base, fx + ((i % 3) - 1) * 1.5, top, c.weight * 1.1, '#7c9a6b');
-    for (let j = 0; j < 7; j += 1) { dot(c, fx + ((i % 3) - 1) * 1.5 * ((7 - j) / 7) + (j % 2 ? 1.1 : -1.1), top + j * 2.4 - 2, 1.5 - j * 0.07, j % 2 ? '#9b6fd1' : '#b794e8'); }
+  if (c.photo) picture(c, x0, y0 + 2, lw, ph);
+  else {
+    for (let i = 0; i < 17; i += 1) {
+      const fx = x0 + 6 + i * ((lw - 12) / 16); const base = y0 + 2 + ph; const top = base - 26 - ((i * 5) % 4) * 4;
+      line(c, fx, base, fx + ((i % 3) - 1) * 1.5, top, c.weight * 1.1, '#7c9a6b');
+      for (let j = 0; j < 7; j += 1) { dot(c, fx + ((i % 3) - 1) * 1.5 * ((7 - j) / 7) + (j % 2 ? 1.1 : -1.1), top + j * 2.4 - 2, 1.5 - j * 0.07, j % 2 ? '#9b6fd1' : '#b794e8'); }
+    }
   }
   title(purple, '#8e5fc9', 28, y0 + ph + 20, 'elegant');
   textF(c, x0, y0 + ph + 27, 7.5, (typed || 'Breathe in, breathe out').toUpperCase(), '#8e5fc9', { bold: true });
@@ -1003,9 +1021,13 @@ function fancyPage(c: Ctx, year: number, month: number, id: string): void {
 }
 
 /** Builds every page of the planner. */
-export function buildPlannerPages(settings: PlannerSettings): Sheet[] {
-  const s = settings;
-  const size = PAGE_SIZES[s.page];
+/** Extras that are not settings: the person's photo, kept in memory only. */
+export interface PlannerExtras { photo?: string }
+
+export function buildPlannerPages(settings: PlannerSettings, extras: PlannerExtras = {}): Sheet[] {
+  // A phone screen is always upright.
+  const s: PlannerSettings = settings.page === 'phone' && settings.landscape ? { ...settings, landscape: false } : settings;
+  const size = PLANNER_PAGES[s.page] ?? PAGE_SIZES.a4;
   const width = s.landscape ? size.height : size.width;
   const height = s.landscape ? size.width : size.height;
   const margin = Math.min(30, Math.max(4, s.margin));
@@ -1018,7 +1040,7 @@ export function buildPlannerPages(settings: PlannerSettings): Sheet[] {
   // The three-month page, the two-week page and the two-page week change how many pages the count makes.
   const total = s.kind === 'month' && design === 'quarter' ? Math.ceil(count / 3) : s.kind === 'week' && design === 'twoweek' ? Math.ceil(count / 2) : s.kind === 'week' && design === 'spread' ? count * 2 : count;
   for (let i = 0; i < total; i += 1) {
-    const ctx: Ctx = { s, x: margin, y: margin, w: width - 2 * margin, h: height - 2 * margin, color, weight, items: [] };
+    const ctx: Ctx = { s, x: margin, y: margin, w: width - 2 * margin, h: height - 2 * margin, color, weight, items: [], photo: extras.photo };
     if (s.kind === 'month') {
       const index = s.month - 1 + (design === 'quarter' ? i * 3 : i);
       if (FANCY.has(design)) fancyPage(ctx, s.year + Math.floor(index / 12), (index % 12) + 1, design);

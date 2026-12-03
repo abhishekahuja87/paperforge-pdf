@@ -45,7 +45,9 @@ export const SheetPreview: React.FC<Props> = ({ sheet, pageLabel, id, desktopHei
     <svg id={id} role="img" aria-label="Preview of the paper" viewBox={`0 0 ${sheet.width} ${sheet.height}`} className="mx-auto block h-auto bg-white" style={{ aspectRatio: `${sheet.width} / ${sheet.height}`, width: fitHeight ? `min(100%, calc(${fitHeight} * ${ratio.toFixed(4)}))` : `min(100%, ${(ratio * 46).toFixed(2)}vh)`, boxShadow: '0 1px 6px rgba(15, 23, 42, 0.28)' }}>
       <rect width={sheet.width} height={sheet.height} fill="#ffffff" />
       {rects.map((item, index) => <rect key={`r${index}`} x={item.x} y={item.y} width={item.w} height={item.h} fill={item.c} />)}
-      {pictures.map((item, index) => <image key={`i${index}`} href={item.src} x={item.x} y={item.y} width={item.w} height={item.h} preserveAspectRatio="xMidYMid meet" />)}
+      {pictures.map((item, index) => (item.cover
+        ? <svg key={`i${index}`} x={item.x} y={item.y} width={item.w} height={item.h} overflow="hidden"><image href={item.src} width="100%" height="100%" preserveAspectRatio="xMidYMid slice" /></svg>
+        : <image key={`i${index}`} href={item.src} x={item.x} y={item.y} width={item.w} height={item.h} preserveAspectRatio="xMidYMid meet" />))}
       {paths.map((group) => (
         group.kind === 'line' ? (
           <path key={group.key} d={group.d} stroke={group.color} strokeWidth={group.width} strokeLinecap="butt" strokeDasharray={group.dash?.join(' ')} fill="none" />
