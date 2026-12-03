@@ -68,3 +68,58 @@ export function playVoice(voice: Voice, from: number): { stop: () => void } {
   source.buffer = voice.buffer; source.connect(context.destination); source.start(0, Math.max(0, from));
   return { stop: () => { try { source.stop(); } catch { /* already ended */ } void context.close(); } };
 }
+
+export interface FaceRecorder { /** The live camera, for showing yourself while you record. */ video: HTMLVideoElement; stop: () => Promise<FaceClip | null>; cancel: () => void }
+export interface FaceClip { video: HTMLVideoElement; url: string; seconds: number }
+
+/** Starts recording the camera (no sound) to go in a bubble. Rejects when the camera is blocked or missing. */
+export async function startFaceRecording(): Promise<FaceRecorder> {
+  const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 640 } }, audio: false });
+  const video = document.createElement('video');
+  video.muted = true; video.playsInline = true; video.srcObject = stream;
+  await video.play().catch(() => undefined);
+  const recorder = new MediaRecorder(stream, { videoBitsPerSecond: 1_500_000 });
+  const chunks: BlobPart[] = [];
+  recorder.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
+  const finished = new Promise<Blob>((resolve) => { recorder.onstop = () => resolve(new Blob(chunks, { type: recorder.mimeType || 'video/webm' })); });
+  const begin = performance.now();
+  recorder.start(250);
+  const release = () => { stream.getTracks().forEach((track) => track.stop()); video.srcObject = null; };
+  return {
+    video,
+    cancel: () => { try { if (recorder.state !== 'inactive') recorder.stop(); } catch { /* already stopped */ } release(); },
+    stop: async () => {
+      if (recorder.state !== 'inactive') recorder.stop();
+      const blob = await finished; release();
+      const seconds = (performance.now() - begin) / 1000;
+      if (blob.size === 0) return null;
+      return openFaceClip(blob, seconds);
+    },
+  };
+}
+
+/** Opens a recorded camera clip so any moment of it can be drawn. A clip recorded by the browser has no length until it is played to the end once, which is done here. */
+async function openFaceClip(blob: Blob, seconds: number): Promise<FaceClip | null> {
+  const url = URL.createObjectURL(blob);
+  const video = document.createElement('video');
+  video.muted = true; video.playsInline = true; video.preload = 'auto'; video.src = url;
+  try {
+    await new Promise<void>((resolve, reject) => { video.onloadedmetadata = () => resolve(); video.onerror = () => reject(new Error('unreadable')); });
+    if (!Number.isFinite(video.duration)) {
+      await new Promise<void>((resolve) => { video.ontimeupdate = () => { video.ontimeupdate = null; resolve(); }; video.currentTime = 1e7; });
+    }
+    await seekFace(video, 0);
+    return { video, url, seconds: Number.isFinite(video.duration) && video.duration > 0 ? Math.min(seconds, video.duration) : seconds };
+  } catch { URL.revokeObjectURL(url); return null; }
+}
+
+/** Moves a camera clip to this time and resolves when the frame is ready to draw. */
+export function seekFace(video: HTMLVideoElement, seconds: number): Promise<void> {
+  return new Promise((resolve) => {
+    if (Math.abs(video.currentTime - seconds) < 0.002 && video.readyState >= 2) { resolve(); return; }
+    const done = () => { video.removeEventListener('seeked', done); clearTimeout(timer); resolve(); };
+    const timer = setTimeout(done, 1500);
+    video.addEventListener('seeked', done);
+    video.currentTime = seconds;
+  });
+}

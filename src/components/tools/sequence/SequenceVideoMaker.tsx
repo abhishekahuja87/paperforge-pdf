@@ -12,7 +12,8 @@ import examples from '../../../locales/packs/sequence.examples.en.json';
 import '../shops/posterFonts.css';
 import { parseDiagram, type Item } from '../../../lib/sequence/parse';
 import { buildTimeline, countSteps, isStep, makeRenderer, THEMES, type FontId, type Renderer, type SeqOptions, type SpeedId, type ThemeId } from '../../../lib/sequence/scene';
-import { canRecordVoice, paddedVoice, playVoice, readVoiceFile, renderVoice, startVoiceRecording, type Voice, type VoiceRecorder } from '../../../lib/sequence/voice';
+import { canRecordVoice, paddedVoice, playVoice, readVoiceFile, renderVoice, seekFace, startFaceRecording, startVoiceRecording, type FaceClip, type FaceRecorder, type Voice, type VoiceRecorder } from '../../../lib/sequence/voice';
+import { drawBubble, type BubbleOptions } from '../../../lib/screenrec/session';
 import { canEncodeAac, encodeAac } from '../../../lib/globe/audio';
 import { canEncodeOffline, encodeOffline } from '../../../lib/globe/encode';
 import { recordCanvas, recordSupport, videoSize } from '../../../lib/globe/record';
@@ -23,17 +24,17 @@ import { fitBox } from '../../../lib/previewBox';
 
 const STORAGE_KEY = 'mdu_sequence_video_v1';
 type Shape = 'reel' | 'wide' | 'square' | 'portrait';
-interface Saved { code: string; options: SeqOptions; shape: Shape; quality: 720 | 1080 | 2160 }
+interface Saved { code: string; options: SeqOptions; shape: Shape; quality: 720 | 1080 | 2160; face: BubbleOptions }
 type ExampleId = keyof typeof examples;
 
-const DEFAULTS: Saved = { code: examples.order.code, options: { arrows: true, numbers: false, theme: 'light', font: 'clean', speed: 'normal' }, shape: 'reel', quality: 1080 };
+const DEFAULTS: Saved = { code: examples.order.code, options: { arrows: true, numbers: false, theme: 'light', font: 'clean', speed: 'normal' }, shape: 'reel', quality: 1080, face: { show: false, corner: 'br', size: 'medium', shape: 'circle', mirror: true } };
 const names = <T extends Record<string, string>>(map: T) => (Object.keys(map) as (keyof T & string)[]).map((value) => ({ value, label: map[value]! }));
 const MAX_CODE = 6000;
 
 function load(): Saved {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Partial<Saved> | null;
-    if (raw && typeof raw.code === 'string') return { ...DEFAULTS, ...raw, options: { ...DEFAULTS.options, ...raw.options } } as Saved;
+    if (raw && typeof raw.code === 'string') return { ...DEFAULTS, ...raw, options: { ...DEFAULTS.options, ...raw.options }, face: { ...DEFAULTS.face, ...raw.face } } as Saved;
   } catch { /* nothing saved or storage blocked */ }
   return DEFAULTS;
 }
@@ -49,7 +50,7 @@ function describe(item: Item): string {
 /** Type a sequence diagram as text and save a video where it draws itself step by step, with an optional voice-over. Drawn and recorded on your device. */
 export const SequenceVideoMaker: React.FC = () => {
   const [saved, setSaved] = useState<Saved>(load);
-  const { code, options, shape, quality } = saved;
+  const { code, options, shape, quality, face } = saved;
   const canvas = useRef<HTMLCanvasElement>(null);
   const [fontTick, setFontTick] = useState(0);
   // Starts on the finished picture, so every change shows at once. Play starts from the beginning.
@@ -73,6 +74,10 @@ export const SequenceVideoMaker: React.FC = () => {
   const [taps, setTaps] = useState(0);
   const tapTimes = useRef<number[]>([]);
   const recorder = useRef<VoiceRecorder | null>(null);
+  // The camera: live while recording the voice, then the recorded clip. Never saved, never uploaded.
+  const liveFace = useRef<FaceRecorder | null>(null);
+  const [faceClip, setFaceClip] = useState<FaceClip | null>(null);
+  const [faceTick, setFaceTick] = useState(0);
   const heard = useRef<{ stop: () => void } | null>(null);
   const abort = useRef<AbortController | null>(null);
   const support = useMemo(() => recordSupport(false), []);
@@ -80,7 +85,9 @@ export const SequenceVideoMaker: React.FC = () => {
   const full = videoSize(shape, quality);
 
   useEffect(() => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch { /* storage blocked */ } }, [saved]);
-  useEffect(() => () => { abort.current?.abort(); recorder.current?.cancel(); heard.current?.stop(); }, []);
+  useEffect(() => () => { abort.current?.abort(); recorder.current?.cancel(); liveFace.current?.cancel(); heard.current?.stop(); }, []);
+  useEffect(() => () => { if (faceClip) { faceClip.video.pause(); URL.revokeObjectURL(faceClip.url); } }, [faceClip]);
+  useEffect(() => { if (!faceClip) return undefined; const video = faceClip.video; const again = () => setFaceTick((tick) => tick + 1); video.addEventListener('seeked', again); return () => video.removeEventListener('seeked', again); }, [faceClip]);
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
   useEffect(() => () => { if (picture) URL.revokeObjectURL(picture.url); }, [picture]);
   useEffect(() => { let live = true; void canEncodeOffline(full.width, full.height, 30).then((found) => { if (live) setSmooth(found); }); return () => { live = false; }; }, [full.width, full.height]);
@@ -109,7 +116,20 @@ export const SequenceVideoMaker: React.FC = () => {
     const ctx = canvas.current?.getContext('2d');
     if (!ctx) return;
     if (preview) preview.paint(ctx, Math.min(time, duration)); else { ctx.fillStyle = THEMES[options.theme].bg; ctx.fillRect(0, 0, previewW, previewH); }
-  }, [preview, time, duration, options.theme, previewW, previewH]);
+    // The bubble: the live camera while recording the voice, then the recorded clip.
+    if (tapping && liveFace.current) drawBubble(ctx, liveFace.current.video, previewW, previewH, face);
+    else if (faceClip && time <= faceClip.seconds) drawBubble(ctx, faceClip.video, previewW, previewH, face);
+  }, [preview, time, duration, options.theme, previewW, previewH, tapping, faceClip, faceTick, face]);
+
+  // Keep the recorded camera clip in step with the preview: playing runs it, and a pause or a drag of the slider shows the frame for that moment.
+  useEffect(() => {
+    if (!faceClip) return;
+    const video = faceClip.video;
+    if (playing) { void seekFace(video, Math.min(time, faceClip.seconds)).then(() => video.play().catch(() => undefined)); return () => video.pause(); }
+    video.pause(); void seekFace(video, Math.min(time, faceClip.seconds));
+    return undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [faceClip, playing, playing ? 0 : time]);
 
   // Play the preview, with the voice if there is one.
   useEffect(() => {
@@ -150,6 +170,10 @@ export const SequenceVideoMaker: React.FC = () => {
     setVoiceMessage(''); setPlaying(false); reset();
     if (!canRecordVoice()) { setVoiceMessage(ui.voiceUnsupported); return; }
     try { recorder.current = await startVoiceRecording(); } catch { setVoiceMessage(ui.voiceBlocked); return; }
+    setFaceClip(null);
+    if (face.show) {
+      try { liveFace.current = await startFaceRecording(); } catch { liveFace.current = null; setVoiceMessage(ui.faceBlocked); }
+    }
     setVoice(null); setStepTimes(null); tapTimes.current = []; setTaps(0); setTime(0); setTapping(true);
   };
   const nextStep = () => { if (!recorder.current) return; tapTimes.current.push(recorder.current.elapsed()); setTaps(tapTimes.current.length); };
@@ -158,17 +182,19 @@ export const SequenceVideoMaker: React.FC = () => {
     setTapping(false);
     try {
       const recorded = await active.stop(); recorder.current = null;
+      const camera = liveFace.current; liveFace.current = null;
+      if (camera) { const clip = await camera.stop(); if (clip) setFaceClip(clip); else setVoiceMessage(ui.faceFailed); }
       // Steps that were never tapped follow the last tap, a moment apart.
       const times = [...tapTimes.current]; while (times.length < stepCount) times.push((times[times.length - 1] ?? 0.6) + 1.5);
       setVoice(recorded); setStepTimes(times); setTime(0);
     } catch { recorder.current = null; setVoiceMessage(ui.voiceReadFailed); }
   };
-  const cancelTapping = () => { recorder.current?.cancel(); recorder.current = null; setTapping(false); setTime(0); };
+  const cancelTapping = () => { recorder.current?.cancel(); recorder.current = null; liveFace.current?.cancel(); liveFace.current = null; setTapping(false); setTime(0); };
   const addVoiceFile = async (file: File) => {
-    setVoiceMessage(''); reset();
+    setVoiceMessage(''); setFaceClip(null); reset();
     try { const read = await readVoiceFile(file); setVoice(read); setStepTimes(null); setTime(0); } catch { setVoiceMessage(ui.voiceReadFailed); }
   };
-  const removeVoice = () => { setVoice(null); setStepTimes(null); setPlaying(false); reset(); };
+  const removeVoice = () => { setVoice(null); setStepTimes(null); setFaceClip(null); setPlaying(false); reset(); };
 
   const needsSmooth = quality === 2160;
   const useSmooth = smooth.ok && (!voice || aac);
@@ -188,17 +214,29 @@ export const SequenceVideoMaker: React.FC = () => {
     let lock: { release: () => Promise<void> } | null = null;
     try { lock = await (navigator as unknown as { wakeLock?: { request: (type: string) => Promise<{ release: () => Promise<void> }> } }).wakeLock?.request('screen') ?? null; } catch { /* not allowed: carry on */ }
     try {
-      const { renderer, paint } = renderAt(target);
+      const { renderer, paint: drawn } = renderAt(target);
+      // With a camera clip, its frame for this moment goes in the bubble. Offline, each frame waits for the clip to reach it; in real time, the clip plays along.
+      const clip = faceClip;
+      const ctx2 = target.getContext('2d')!;
+      let playedFace = false;
+      const paint = clip ? (seconds: number): void | Promise<void> => {
+        drawn(seconds);
+        if (seconds > clip.seconds) return undefined;
+        if (useSmooth) return seekFace(clip.video, seconds).then(() => drawBubble(ctx2, clip.video, target.width, target.height, face));
+        if (!playedFace) { playedFace = true; clip.video.currentTime = 0; void clip.video.play().catch(() => undefined); }
+        drawBubble(ctx2, clip.video, target.width, target.height, face);
+        return undefined;
+      } : drawn;
       if (useSmooth) {
         const sound = voice ? await encodeAac(await renderVoice(voice, renderer.duration)) : undefined;
         const done = await encodeOffline({ canvas: target, codec: smooth.codec, duration: renderer.duration, fps: 30, paint, onProgress: setProgress, signal: control.signal, audio: sound });
         if (done) setResult({ url: URL.createObjectURL(done.blob), name: `${fileBase}.mp4`, size: done.blob.size, extension: 'mp4', sound: !!sound });
         return;
       }
-      const done = await recordCanvas({ canvas: target, duration: renderer.duration, fps: 30, paint, onProgress: setProgress, signal: control.signal, music: voice ? { buffer: await paddedVoice(voice, renderer.duration), volume: 1 } : undefined });
+      const done = await recordCanvas({ canvas: target, duration: renderer.duration, fps: 30, paint: paint as (seconds: number) => void, onProgress: setProgress, signal: control.signal, music: voice ? { buffer: await paddedVoice(voice, renderer.duration), volume: 1 } : undefined });
       if (done) setResult({ url: URL.createObjectURL(done.blob), name: `${fileBase}.${done.support.extension}`, size: done.blob.size, extension: done.support.extension, sound: !!voice });
     } catch { setMessage(ui.failed); }
-    finally { void lock?.release().catch(() => undefined); setRecording(false); abort.current = null; }
+    finally { faceClip?.video.pause(); void lock?.release().catch(() => undefined); setRecording(false); abort.current = null; }
   };
 
   const savePicture = () => {
@@ -278,15 +316,31 @@ export const SequenceVideoMaker: React.FC = () => {
                 </div>
               </div>
             ) : (
+              <div className="space-y-3">
+              {canRecordVoice() && (
+                <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                  <Toggle label={ui.faceTitle} hint={ui.faceHint} checked={face.show} onChange={(value) => setSaved((current) => ({ ...current, face: { ...current.face, show: value } }))} />
+                  {face.show && (
+                    <div className="space-y-2">
+                      <ChoiceButtons label={ui.faceCorner} value={face.corner} onChange={(value) => setSaved((current) => ({ ...current, face: { ...current.face, corner: value as BubbleOptions['corner'] } }))} options={names(ui.faceCorners)} />
+                      <ChoiceButtons label={ui.faceSize} value={face.size} onChange={(value) => setSaved((current) => ({ ...current, face: { ...current.face, size: value as BubbleOptions['size'] } }))} options={names(ui.faceSizes)} />
+                      <ChoiceButtons label={ui.faceShape} value={face.shape} onChange={(value) => setSaved((current) => ({ ...current, face: { ...current.face, shape: value as BubbleOptions['shape'] } }))} options={names(ui.faceShapes)} />
+                      <Toggle label={ui.faceMirror} checked={face.mirror} onChange={(value) => setSaved((current) => ({ ...current, face: { ...current.face, mirror: value } }))} />
+                    </div>
+                  )}
+                </div>
+              )}
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => void startTapping()} disabled={recording || !preview || stepCount === 0} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.voiceRecord}</button>
                 <label className={`inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 ${recording ? 'pointer-events-none opacity-40' : ''}`}>{ui.voiceFile}
                   <input type="file" accept="audio/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addVoiceFile(file); }} /></label>
               </div>
+              </div>
             )}
             {voiceMessage && <Note>{voiceMessage}</Note>}
             {voice && !tapping && (
               <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                {faceClip && <p className="text-xs text-slate-700">{ui.faceNote}</p>}
                 <p className="text-xs text-slate-800">{voiceNote.replace('{name}', voice.name).replace('{seconds}', secs(voice.seconds))}</p>
                 {!validTimes && <Toggle label={ui.voiceFit} checked={fit} onChange={setFit} />}
                 {!aac && !supportWithSound.ok && <Note>{ui.voiceNoSound}</Note>}

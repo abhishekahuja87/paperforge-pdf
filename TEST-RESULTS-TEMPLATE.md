@@ -522,3 +522,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L177 | Printable calendar maker: no Quick start row; ready-made setups are tiles in the Design grid, one tile highlighted at a time | | |
 | L178 | Printable calendar maker: Year grid design shows months across and dates down in portrait and landscape; Hourly grid switches the page to landscape | | |
 | L179 | Printable calendar maker: two marked dates that overlap (1 to 3 Dec green A, 1 to 10 Dec red B) show both colours and both captions in their own colour; list design shows two side stripes | | |
+| L180 | Sequence diagram video: Show my face in a bubble (permission, live bubble while recording, bubble in the saved video, corner/size/shape/mirror, camera blocked falls back to voice only) | | |

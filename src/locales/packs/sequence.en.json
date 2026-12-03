@@ -55,6 +55,10 @@
         [
           "Is anything uploaded anywhere?",
           "No. The diagram is drawn and the video is made on your own device, and your voice is recorded and mixed there too, so your text, voice and video are not sent to {{siteName}} or anyone else."
+        ],
+        [
+          "Can I show my face in the video?",
+          "Yes. Under Voice, turn on Show my face in a bubble, then record your voice and tap through the steps. Your camera is recorded at the same time and appears in a small bubble in the corner you choose, in the size and shape you choose. The camera picture stays on your device and is not saved when you leave the page."
         ]
       ]
     }

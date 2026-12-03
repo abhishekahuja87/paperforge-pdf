@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-03',
+    path: '/sequence-diagram-video-maker',
+    tool: 'Sequence Diagram Video',
+    title: 'Show your face in a bubble while you explain',
+    summary: 'Turn on Show my face in a bubble, then record your voice and tap through the steps. Your camera is recorded along with it and appears in a small bubble in the video. Choose the corner, size and shape. The camera picture stays on your device.',
+  },
+  {
+    date: '2026-12-03',
     path: '/printable-calendar-maker',
     tool: 'Printable Calendar Maker',
     title: 'Overlapping marked dates now show every colour',
