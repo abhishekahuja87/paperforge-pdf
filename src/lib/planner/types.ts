@@ -86,15 +86,15 @@ export const DESIGNS: Record<PlannerKind, PlannerDesign[]> = {
     { id: 'tracker', label: 'Habit tracker', hint: 'Habits down the side, every day across to tick' },
     { id: 'list', label: 'Month as a list', hint: 'Every date on its own line, for a diary or log' },
     { id: 'quarter', label: 'Three months', hint: 'Three months on one page' },
-    { id: 'books', label: 'Reading log', hint: 'Cream and green, a bookshelf and a book list' },
-    { id: 'arcade', label: 'Retro arcade', hint: 'A dark pixel scene and quest lines (uses a lot of ink)' },
-    { id: 'boho', label: 'Boho rainbow', hint: 'Terracotta, a rainbow and plants' },
-    { id: 'forest', label: 'Forest friends', hint: 'Green woods, goals and a to-do list (uses a lot of ink)' },
-    { id: 'sunny', label: 'Sunny day', hint: 'Sky blue and yellow, a rainy-day umbrella' },
-    { id: 'editorial', label: 'Editorial', hint: 'Bold serif month, week numbers, deadlines' },
-    { id: 'kitchen', label: 'Recipe month', hint: 'Fresh food and a recipe of the month box' },
-    { id: 'bold', label: 'Bold quote', hint: 'A blue block with a line of your own' },
-    { id: 'blossom', label: 'Blossom', hint: 'Soft roses on a quiet page' },
+    { id: 'ocean', label: 'Ocean voyage', hint: 'Waves and a sailboat, places to go and things to pack' },
+    { id: 'space', label: 'Night sky', hint: 'Stars, a moon and a rocket on a dark page (uses a lot of ink)' },
+    { id: 'sunset', label: 'Sunset arches', hint: 'Layered warm arches and a list of intentions' },
+    { id: 'garden', label: 'Garden', hint: 'Flowers, with plant, harvest and water lists' },
+    { id: 'candy', label: 'Candy pop', hint: 'Bright colours, a different colour for every weekday' },
+    { id: 'mono', label: 'Bold mono', hint: 'Black and white with one yellow block and a top 3' },
+    { id: 'cafe', label: 'Coffee break', hint: 'A coffee cup, a budget and a shopping list' },
+    { id: 'sport', label: 'Fitness', hint: 'Charcoal and orange, with a workout streak tracker' },
+    { id: 'lavender', label: 'Lavender', hint: 'Soft purple, self-care checklist and gratitude lines' },
   ],
   week: [
     { id: 'classic', label: 'Lines for each day', hint: 'Space to write for every day' },
@@ -119,9 +119,6 @@ export const DESIGNS: Record<PlannerKind, PlannerDesign[]> = {
     { id: 'grid', label: 'Year grid', hint: 'Months across, dates down (landscape)' },
   ],
 };
-
-/** The colourful month designs, made for an upright page: they print portrait even when landscape is chosen. */
-export const PORTRAIT_ONLY = new Set(['month:books', 'month:arcade', 'month:boho', 'month:forest', 'month:sunny', 'month:editorial', 'month:kitchen', 'month:bold', 'month:blossom']);
 
 /** Designs that need a landscape page. On a portrait page they print as the classic design. */
 export const LANDSCAPE_ONLY = new Set(['week:hours', 'year:grid']);
