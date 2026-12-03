@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-03',
     path: '/printable-calendar-maker',
     tool: 'Printable Calendar Maker',
+    title: 'Marked dates, days off and quick starts',
+    summary: 'Print exams, holidays or birthdays in the date boxes, import a calendar file (.ics), add India\'s national days, choose which days are shaded, and start from a school term, exam month, habit month or shift roster in one tap.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
     title: 'Save as a picture, add your photo, phone wallpaper size',
     summary: 'Save any page as a PNG for WhatsApp, put your own photo in the picture area of six designs, choose a phone-screen size for a wallpaper, and copy a link that opens the calendar with your choices.',
   },

@@ -303,6 +303,18 @@
         [
           "Can I send someone my calendar settings?",
           "Yes. Copy link makes an address that opens the calendar with your design, colours, numbers and dates. Your photo is not part of the link."
+        ],
+        [
+          "Can I print exam dates, holidays or birthdays on the calendar?",
+          "Yes. Under Marked dates add a date or a range with a short label and a colour, import a calendar file (.ics) from your phone or Google Calendar, or add India's national days. They print in the date boxes. Marked dates are kept only while the page is open, because they can contain names."
+        ],
+        [
+          "Can I choose which days are shaded as the weekend?",
+          "Yes. Under Dates, Days off lets you tap the days to shade, for example Friday and Saturday, only Sunday, or none for a shift roster."
+        ],
+        [
+          "What are the quick starts?",
+          "One tap sets up a school term, an exam month, a habit month, a shift roster or a wall calendar, and similar setups for weekly, daily and year pages. They keep your paper, colours, language and title."
         ]
       ]
     },

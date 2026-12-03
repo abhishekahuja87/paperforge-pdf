@@ -81,6 +81,7 @@ export function sanitizeSettings(raw: unknown): Partial<PlannerSettings> {
   const numShape = oneOf<NumShape>(r.numShape, ['none', 'circle', 'box']); if (numShape) out.numShape = numShape;
   if (typeof r.weekNumbers === 'boolean') out.weekNumbers = r.weekNumbers;
   if (typeof r.moon === 'boolean') out.moon = r.moon;
+  if (Array.isArray(r.weekOff) && r.weekOff.length <= 7 && r.weekOff.every((day) => Number.isInteger(day) && day >= 0 && day <= 6)) out.weekOff = [...new Set(r.weekOff as number[])];
   const yearStart = clamp(r.yearStart, 1, 12); if (yearStart !== undefined) out.yearStart = yearStart;
   return out;
 }

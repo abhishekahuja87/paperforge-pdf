@@ -2,12 +2,13 @@ import type { Item, Sheet } from '../paper/geometry';
 import { PAGE_SIZES, WEIGHTS } from '../paper/types';
 import { inkOf, resolveTheme, restyle } from '../paper/style';
 import { addDays, daysInMonth, firstWeekday, isoWeek, longDate, monthName, moonEvent, parseIso, shortDate, startOfWeek, weekdayName } from './dates';
-import { MAX_COUNT, NUM_SCALE, PLANNER_PAGES, designOf, type NumPos, type PlannerSettings } from './types';
+import { buildMarkMap, type MarkDay } from './marks';
+import { MAX_COUNT, NUM_SCALE, PLANNER_PAGES, designOf, isOff, type Mark, type NumPos, type PlannerSettings } from './types';
 
 const TEXT = '#444444';
 const r3 = (value: number) => Math.round(value * 1000) / 1000;
 
-interface Ctx { s: PlannerSettings; x: number; y: number; w: number; h: number; color: string; weight: number; items: Item[]; /** The person's photo as a PNG data address, shown in the picture area of the designs that have one. */ photo?: string }
+interface Ctx { s: PlannerSettings; x: number; y: number; w: number; h: number; color: string; weight: number; items: Item[]; /** The person's photo as a PNG data address, shown in the picture area of the designs that have one. */ photo?: string; /** Marked dates by YYYY-MM-DD. */ marks?: Map<string, MarkDay[]> }
 
 const line = (c: Ctx, x1: number, y1: number, x2: number, y2: number, w = c.weight, color = c.color, dash?: [number, number]) =>
   c.items.push({ t: 'line', x1: r3(x1), y1: r3(y1), x2: r3(x2), y2: r3(y2), w, c: color, dash });
@@ -135,6 +136,23 @@ function monthExtras(c: Ctx, year: number, month: number, cell: { x: number; top
   }
 }
 
+
+/** The colour bar and short labels of the marked dates in one day box. */
+function drawMarks(c: Ctx, year: number, month: number, day: number, x: number, y: number, w: number, h: number): void {
+  const list = c.marks?.get(`${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`);
+  if (!list || list.length === 0) return;
+  const first = list[0]!;
+  rect(c, x + 0.5, y + h - 1.7, w - 1, 1.2, first.color);
+  if (h < 13) return;
+  const chars = Math.max(4, Math.floor((w - 3) / 1.02));
+  const labelled = list.filter((item) => item.label);
+  labelled.slice(0, 2).forEach((item, i) => {
+    const label = item.label.length > chars ? `${item.label.slice(0, chars - 1)}…` : item.label;
+    text(c, x + 1.6, y + h - 3.4 - (Math.min(labelled.length, 2) - 1 - i) * 3.6, 5.6, label, true, 'start', item.color);
+  });
+  if (labelled.length > 2) text(c, x + w - 1.4, y + h - 3.4, 4.6, `+${labelled.length - 2}`, true, 'end', GREY);
+}
+
 /** The weekday names and the day boxes of one month inside a box. */
 function monthGrid(c: Ctx, year: number, month: number, box: Box, look: Look): void {
   const { s } = c;
@@ -148,7 +166,7 @@ function monthGrid(c: Ctx, year: number, month: number, box: Box, look: Look): v
   const cellW = b.w / 7;
   const cellH = (b.h - headH) / rows;
   const gridTop = b.y + headH;
-  const weekend = (d: number) => { const day = (s.weekStart + d) % 7; return day === 0 || day === 6; };
+  const weekend = (d: number) => isOff(s, (s.weekStart + d) % 7);
   const dayName = (d: number) => weekdayName((s.weekStart + d) % 7, s.locale, cellW >= 26 ? 'long' : 'short');
   const gridBottom = gridTop + rows * cellH;
   const extras = () => monthExtras(c, year, month, { x: b.x, top: gridTop, w: cellW, h: cellH, offset, rows, wkX: box.x });
@@ -162,7 +180,7 @@ function monthGrid(c: Ctx, year: number, month: number, box: Box, look: Look): v
     for (let d = 1; d < 7; d += 1) line(c, b.x + d * cellW, gridTop, b.x + d * cellW, gridBottom, c.weight * 0.6);
     for (let day = 1; day <= days; day += 1) {
       const index = offset + day - 1;
-      dayNumber(c, b.x + (index % 7) * cellW, gridTop + Math.floor(index / 7) * cellH, cellW, cellH, day, { size: 11, bold: true, color: weekend(index % 7) ? th.accent : TEXT, pos: 'right' });
+      { const cx = b.x + (index % 7) * cellW; const cy = gridTop + Math.floor(index / 7) * cellH; dayNumber(c, cx, cy, cellW, cellH, day, { size: 11, bold: true, color: weekend(index % 7) ? th.accent : TEXT, pos: 'right' }); drawMarks(c, year, month, day, cx, cy, cellW, cellH); }
     }
     extras();
     return;
@@ -173,7 +191,7 @@ function monthGrid(c: Ctx, year: number, month: number, box: Box, look: Look): v
     for (let r = 1; r <= rows; r += 1) line(c, b.x, gridTop + r * cellH, b.x + b.w, gridTop + r * cellH, r === rows ? c.weight * 1.2 : c.weight * 0.5);
     for (let day = 1; day <= days; day += 1) {
       const index = offset + day - 1;
-      dayNumber(c, b.x + (index % 7) * cellW, gridTop + Math.floor(index / 7) * cellH, cellW, cellH, day, { size: 9, bold: false, color: weekend(index % 7) ? GREY : TEXT, pos: 'left' });
+      { const cx = b.x + (index % 7) * cellW; const cy = gridTop + Math.floor(index / 7) * cellH; dayNumber(c, cx, cy, cellW, cellH, day, { size: 9, bold: false, color: weekend(index % 7) ? GREY : TEXT, pos: 'left' }); drawMarks(c, year, month, day, cx, cy, cellW, cellH); }
     }
     extras();
     return;
@@ -186,7 +204,7 @@ function monthGrid(c: Ctx, year: number, month: number, box: Box, look: Look): v
   for (let d = 0; d <= 7; d += 1) line(c, b.x + d * cellW, b.y, b.x + d * cellW, gridBottom, d === 0 || d === 7 ? c.weight * 1.6 : c.weight);
   for (let day = 1; day <= days; day += 1) {
     const index = offset + day - 1;
-    dayNumber(c, b.x + (index % 7) * cellW, gridTop + Math.floor(index / 7) * cellH, cellW, cellH, day, { size: 10, bold: true, color: TEXT, pos: 'left' });
+    { const cx = b.x + (index % 7) * cellW; const cy = gridTop + Math.floor(index / 7) * cellH; dayNumber(c, cx, cy, cellW, cellH, day, { size: 10, bold: true, color: TEXT, pos: 'left' }); drawMarks(c, year, month, day, cx, cy, cellW, cellH); }
   }
   extras();
 }
@@ -279,7 +297,7 @@ function weekTwoPage(c: Ctx, first: Date): void {
   const bottom = c.y + c.h - (s.notes ? NOTES_H + 4 : 0);
   if (s.notes) notesBlock(c, c.x, c.w, bottom + 4, c.y + c.h);
   const th = theme(c);
-  const dayLabel = (day: Date) => ({ name: weekdayName(day.getUTCDay(), s.locale, s.landscape ? 'short' : 'long'), number: String(day.getUTCDate()), weekend: day.getUTCDay() === 0 || day.getUTCDay() === 6 });
+  const dayLabel = (day: Date) => ({ name: weekdayName(day.getUTCDay(), s.locale, s.landscape ? 'short' : 'long'), number: String(day.getUTCDate()), weekend: isOff(s, day.getUTCDay()) });
   const gap = 5;
   for (let week = 0; week < 2; week += 1) {
     if (s.landscape) {
@@ -333,7 +351,7 @@ function weekSpreadPage(c: Ctx, first: Date, part: 0 | 1): void {
       continue;
     }
     const day = addDays(first, dayIndex);
-    const weekend = day.getUTCDay() === 0 || day.getUTCDay() === 6;
+    const weekend = isOff(s, day.getUTCDay());
     if (weekend) rect(c, c.x, y + 0.4, 28, rowH - 0.4, th.tint);
     text(c, c.x + 2, y + 8, 12, weekdayName(day.getUTCDay(), s.locale, 'long'), true, 'start', weekend ? th.accent : TEXT);
     text(c, c.x + 2, y + 16, 14, String(day.getUTCDate()), false, 'start', GREY);
@@ -375,7 +393,7 @@ function monthTracker(c: Ctx, year: number, month: number, top: number, bottom: 
   for (let d = 0; d < days; d += 1) {
     const weekday = (first + d) % 7;
     const x = c.x + nameW + d * cellW;
-    if (weekday === 0 || weekday === 6) rect(c, x, top, cellW, gridBottom - top, th.tint);
+    if (isOff(s, weekday)) rect(c, x, top, cellW, gridBottom - top, th.tint);
     text(c, x + cellW / 2, top + 4.2, 5.5, weekdayName(weekday, s.locale, 'narrow'), false, 'middle', GREY);
     text(c, x + cellW / 2, top + 9, cellW >= 7 ? 7.5 : 6, String(d + 1), true, 'middle');
   }
@@ -402,11 +420,17 @@ function monthList(c: Ctx, year: number, month: number, top: number, bottom: num
     const x = c.x + col * (colW + gap);
     const y = top + row * rowH;
     const weekday = (first + d) % 7;
-    if (weekday === 0 || weekday === 6) rect(c, x, y, colW, rowH, th.tint);
+    if (isOff(s, weekday)) rect(c, x, y, colW, rowH, th.tint);
     text(c, x + 1.5, y + Math.min(rowH - 1.5, 5.5), 9, String(d + 1), true, 'start', th.fill ? th.accent : TEXT);
     text(c, x + 8, y + Math.min(rowH - 1.5, 5.5), 7, weekdayName(weekday, s.locale, 'short'), false, 'start', GREY);
     line(c, x, y + rowH, x + colW, y + rowH, c.weight * 0.8);
     if (rowH >= 14) ruled(c, x + 18, x + colW, y + 1, y + rowH - 1, 7);
+    const marked = c.marks?.get(`${year}-${String(month).padStart(2, '0')}-${String(d + 1).padStart(2, '0')}`);
+    if (marked && marked.length > 0) {
+      rect(c, x, y + 0.4, 1.2, rowH - 0.8, marked[0]!.color);
+      const label = marked.filter((item) => item.label).map((item) => item.label).join(', ');
+      if (label) text(c, x + 19, y + Math.min(rowH - 1.5, 5.5), 7, label.length > 40 ? `${label.slice(0, 39)}…` : label, true, 'start', marked[0]!.color);
+    }
   }
   line(c, c.x, top, c.x + colW, top, c.weight * 1.4);
   line(c, c.x + colW + gap, top, c.x + c.w, top, c.weight * 1.4);
@@ -542,7 +566,7 @@ function weekPage(c: Ctx, first: Date): void {
   if (s.notes && !ownNotes) notesBlock(c, c.x, c.w, bottom + 4, c.y + c.h);
   const labelFor: DayLabel = (i) => {
     const day = addDays(first, i);
-    return { name: weekdayName(day.getUTCDay(), s.locale, 'long'), number: String(day.getUTCDate()), weekend: day.getUTCDay() === 0 || day.getUTCDay() === 6 };
+    return { name: weekdayName(day.getUTCDay(), s.locale, 'long'), number: String(day.getUTCDate()), weekend: isOff(s, day.getUTCDay()) };
   };
   if (design === 'boxes') return weekBoxes(c, top, labelFor);
   if (design === 'todo') return weekBoxes(c, top, labelFor, 'todo');
@@ -723,7 +747,7 @@ function yearPage(c: Ctx): void {
     const offset = (firstWeekday(my, mm) - s.weekStart + 7) % 7;
     const rowH = Math.min(5.2, (cellH - 14) / 6);
     if (modern) {
-      for (let d = 0; d < 7; d += 1) { const wd = (s.weekStart + d) % 7; if (wd === 0 || wd === 6) rect(c, x + d * dayW, y + 12.5, dayW, cellH - 12.5, th.tint); }
+      for (let d = 0; d < 7; d += 1) { const wd = (s.weekStart + d) % 7; if (isOff(s, wd)) rect(c, x + d * dayW, y + 12.5, dayW, cellH - 12.5, th.tint); }
       rect(c, x, y, cellW, 6.5, th.accent);
       text(c, x + 1.5, y + 4.7, 9.5, monthName(my, mm, s.locale), true, 'start', '#ffffff');
     } else {
@@ -756,7 +780,7 @@ function yearGrid(c: Ctx): void {
       const y = top + headH + (day - 1) * rowH;
       const wd = (first + day - 1) % 7;
       if (day > days) rect(c, x, y, colW - 0.6, rowH, '#f0f0f0');
-      else if (wd === 0 || wd === 6) rect(c, x, y, colW - 0.6, rowH, th.tint);
+      else if (isOff(s, wd)) rect(c, x, y, colW - 0.6, rowH, th.tint);
     }
     rect(c, x, top, colW - 0.6, headH, th.accent);
     text(c, x + (colW - 0.6) / 2, top + 4.9, 7.5, monthName(my, mm, s.locale), true, 'middle', '#ffffff');
@@ -811,7 +835,7 @@ function fancyGrid(c: Ctx, year: number, month: number, area: Box, look: GridLoo
   const cellW = b.w / 7;
   const cellH = (b.h - headH) / rows;
   const top = b.y + headH;
-  const weekend = (d: number) => { const day = (s.weekStart + d) % 7; return day === 0 || day === 6; };
+  const weekend = (d: number) => isOff(s, (s.weekStart + d) % 7);
   if (look.cell) rect(c, b.x, top, b.w, rows * cellH, look.cell);
   if (look.tint) for (let d = 0; d < 7; d += 1) if (weekend(d)) rect(c, b.x + d * cellW, top, cellW, rows * cellH, look.tint);
   if (look.band) rect(c, b.x, b.y, b.w, headH, look.band);
@@ -828,7 +852,7 @@ function fancyGrid(c: Ctx, year: number, month: number, area: Box, look: GridLoo
   for (let day = 1; day <= days; day += 1) {
     const index = offset + day - 1;
     const col = index % 7;
-    dayNumber(c, b.x + col * cellW, top + Math.floor(index / 7) * cellH, cellW, cellH, day, { ...look.number, color: weekend(col) && look.weekendNumber ? look.weekendNumber : look.number.color });
+    { const cx = b.x + col * cellW; const cy = top + Math.floor(index / 7) * cellH; dayNumber(c, cx, cy, cellW, cellH, day, { ...look.number, color: weekend(col) && look.weekendNumber ? look.weekendNumber : look.number.color }); drawMarks(c, year, month, day, cx, cy, cellW, cellH); }
   }
   monthExtras(c, year, month, { x: b.x, top, w: cellW, h: cellH, offset, rows, wkX: area.x });
 }
@@ -1022,7 +1046,7 @@ function fancyPage(c: Ctx, year: number, month: number, id: string): void {
 
 /** Builds every page of the planner. */
 /** Extras that are not settings: the person's photo, kept in memory only. */
-export interface PlannerExtras { photo?: string }
+export interface PlannerExtras { photo?: string; marks?: Mark[] }
 
 export function buildPlannerPages(settings: PlannerSettings, extras: PlannerExtras = {}): Sheet[] {
   // A phone screen is always upright.
@@ -1034,13 +1058,14 @@ export function buildPlannerPages(settings: PlannerSettings, extras: PlannerExtr
   const color = inkOf(s);
   const weight = WEIGHTS[s.weight].mm;
   const count = Math.min(MAX_COUNT[s.kind], Math.max(1, Math.round(s.count)));
+  const marks = buildMarkMap(extras.marks);
   const pages: Sheet[] = [];
   const start = parseIso(s.startDate) ?? new Date(Date.UTC(s.year, s.month - 1, 1));
   const design = designOf(s);
   // The three-month page, the two-week page and the two-page week change how many pages the count makes.
   const total = s.kind === 'month' && design === 'quarter' ? Math.ceil(count / 3) : s.kind === 'week' && design === 'twoweek' ? Math.ceil(count / 2) : s.kind === 'week' && design === 'spread' ? count * 2 : count;
   for (let i = 0; i < total; i += 1) {
-    const ctx: Ctx = { s, x: margin, y: margin, w: width - 2 * margin, h: height - 2 * margin, color, weight, items: [], photo: extras.photo };
+    const ctx: Ctx = { s, x: margin, y: margin, w: width - 2 * margin, h: height - 2 * margin, color, weight, items: [], photo: extras.photo, marks };
     if (s.kind === 'month') {
       const index = s.month - 1 + (design === 'quarter' ? i * 3 : i);
       if (FANCY.has(design)) fancyPage(ctx, s.year + Math.floor(index / 12), (index % 12) + 1, design);
