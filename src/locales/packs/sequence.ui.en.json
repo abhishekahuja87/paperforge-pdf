@@ -174,5 +174,29 @@
       "note": "A title shows at the top, autonumber adds a number to every arrow, and a line starting with # is ignored.",
       "code": "title My diagram\nautonumber\n# This line is a comment"
     }
-  ]
+  ],
+  "faceTitle": "Show my face in a bubble",
+  "faceHint": "Records your camera while you say the steps, and puts it in a small bubble in the video. Your browser will ask for permission. The camera picture stays on this device and is gone when you leave the page.",
+  "faceCorner": "Corner",
+  "faceCorners": {
+    "bl": "Bottom left",
+    "br": "Bottom right",
+    "tl": "Top left",
+    "tr": "Top right"
+  },
+  "faceSize": "Bubble size",
+  "faceSizes": {
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large"
+  },
+  "faceShape": "Bubble shape",
+  "faceShapes": {
+    "circle": "Circle",
+    "rounded": "Rounded square"
+  },
+  "faceMirror": "Mirror my picture",
+  "faceBlocked": "The camera could not be used, so only your voice is being recorded. Allow camera access in your browser to include your face.",
+  "faceNote": "Your face is in the video from your recording. Remove the voice to record again without it.",
+  "faceFailed": "The camera recording could not be read, so the video is made without your face."
 }
