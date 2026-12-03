@@ -728,7 +728,7 @@ const yearTitle = (s: PlannerSettings): string => (yearFirst(s) === 1 ? String(s
 function yearPage(c: Ctx): void {
   const { s } = c;
   const design = designOf(s);
-  if (design === 'grid' && s.landscape) return yearGrid(c);
+  if (design === 'grid') return yearGrid(c);
   const modern = design === 'modern';
   const th = theme(c);
   const top = c.y + heading(c, yearTitle(s));
@@ -762,7 +762,7 @@ function yearPage(c: Ctx): void {
   }
 }
 
-/** Months across and dates down, with the weekday beside each date. Landscape only. */
+/** Months across and dates down, with the weekday beside each date. On an upright page the columns are narrower, so the month names are shortened. */
 function yearGrid(c: Ctx): void {
   const { s } = c;
   const th = theme(c);
@@ -770,7 +770,8 @@ function yearGrid(c: Ctx): void {
   const headH = 7;
   const colW = c.w / 12;
   const rowH = (c.y + c.h - top - headH) / 31;
-  const size = Math.min(6.5, rowH * 1.35);
+  const size = Math.min(6.5, rowH * 1.35, colW * 0.42);
+  const narrow = colW < 20;
   for (let m = 0; m < 12; m += 1) {
     const [my, mm] = shiftMonth(s.year, yearFirst(s), m);
     const x = c.x + m * colW;
@@ -783,7 +784,7 @@ function yearGrid(c: Ctx): void {
       else if (isOff(s, wd)) rect(c, x, y, colW - 0.6, rowH, th.tint);
     }
     rect(c, x, top, colW - 0.6, headH, th.accent);
-    text(c, x + (colW - 0.6) / 2, top + 4.9, 7.5, monthName(my, mm, s.locale), true, 'middle', '#ffffff');
+    text(c, x + (colW - 0.6) / 2, top + 4.9, narrow ? 6.5 : 7.5, narrow ? monthName(my, mm, s.locale).slice(0, 3) : monthName(my, mm, s.locale), true, 'middle', '#ffffff');
     for (let day = 1; day <= days; day += 1) {
       const y = top + headH + (day - 1) * rowH;
       text(c, x + 1.2, y + rowH - 1.3, size, String(day), true);

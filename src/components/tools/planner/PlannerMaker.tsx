@@ -208,7 +208,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                     const thumb = buildPlannerPages({ ...settings, design: item.id, count: 1, landscape: LANDSCAPE_ONLY.has(`${settings.kind}:${item.id}`) ? true : settings.landscape })[0]!;
                     const active = !activePreset && designOf(settings) === item.id;
                     return (
-                      <button key={item.id} type="button" aria-pressed={active} onClick={() => update({ design: item.id })} title={item.hint} className={`flex flex-col justify-start rounded-lg border p-1 text-left transition ${active ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                      <button key={item.id} type="button" aria-pressed={active} onClick={() => update(LANDSCAPE_ONLY.has(`${settings.kind}:${item.id}`) ? { design: item.id, landscape: true } : { design: item.id })} title={item.hint} className={`flex flex-col justify-start rounded-lg border p-1 text-left transition ${active ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
                         <span className="flex aspect-[1/1.42] items-center justify-center overflow-hidden rounded border border-slate-200 bg-white" aria-hidden="true"><SheetPreview sheet={thumb} id={`design-${settings.kind}-${item.id}`} pageLabel={null} /></span>
                         <span className="mt-1 line-clamp-2 block min-h-[2.5em] text-[11px] font-semibold leading-tight text-slate-800">{item.label}</span>
                       </button>

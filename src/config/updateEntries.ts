@@ -20,6 +20,13 @@ export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-03',
     path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
+    title: 'Year grid now shows on any page, and Hourly grid turns the page sideways',
+    summary: 'The Year grid (all months across, dates down) used to show the plain twelve-month page when the page was upright. It now draws on upright and sideways pages, and choosing the Hourly grid week switches to landscape for you.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
     tool: 'All page makers',
     title: 'Download PDF now has its own full row on phones',
     summary: 'On a phone the Download PDF button spans the whole width with its full name, and Print, Share and Save as picture sit in an equal row below it. The same layout is used in every page maker.',

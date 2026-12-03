@@ -520,3 +520,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L175 | Printable calendar maker: Year pack (cover, 12 months, year page), Binding left/top with margin and hole marks, Two pages on one sheet on A5 | | |
 | L176 | Page makers on a phone (360 px): Download PDF is one full-width row, Print/Share/picture buttons equal width below; from 640 px all sit in one row | | |
 | L177 | Printable calendar maker: no Quick start row; ready-made setups are tiles in the Design grid, one tile highlighted at a time | | |
+| L178 | Printable calendar maker: Year grid design shows months across and dates down in portrait and landscape; Hourly grid switches the page to landscape | | |
