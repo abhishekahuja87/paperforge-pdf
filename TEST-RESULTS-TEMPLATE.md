@@ -513,3 +513,9 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L170 | All other PDF tools (merge, split, rotate, organize, sign, redact, fill, booklet and the rest): settings left, button, Save banner and start over in the right panel; same files as before | | |
 | L166 | Whiteboard recorder: face bubble in the saved video, corner/size/shape/mirror, camera off after stop | | |
 | L167 | Whiteboard recorder: full screen while recording, small bar, Esc keeps recording, Stop returns to the page | | |
+| L171 | Whiteboard recorder teaching tools: shapes, maths text, clock/fraction/number line/graph/ruler/protractor, laser, pages, picture | | |
+| L172 | Printable calendar maker: date number size/colour/weight/position/shape, week numbers, moon phases, nine colourful designs, three-month, two-week, two-page week, year start | | |
+| L173 | Printable calendar maker: Save as picture (PNG), own photo in the picture area, Phone screen size, Copy link opens the same calendar | | |
+| L174 | Printable calendar maker: marked dates (add, range, colour, remove), .ics import with repeats, India national days, Days off shading, quick starts | | |
+| L175 | Printable calendar maker: Year pack (cover, 12 months, year page), Binding left/top with margin and hole marks, Two pages on one sheet on A5 | | |
+| L177 | Printable calendar maker: no Quick start row; ready-made setups are tiles in the Design grid, one tile highlighted at a time | | |

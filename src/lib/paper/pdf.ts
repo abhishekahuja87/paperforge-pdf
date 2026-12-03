@@ -41,7 +41,15 @@ export function drawItems(page: PDFPage, items: Item[], height: number, fonts: F
       page.drawRectangle({ x: item.x * PT, y: (height - item.y - item.h) * PT, width: item.w * PT, height: item.h * PT, color: color(item.c) });
     } else if (item.t === 'image') {
       const picture = images?.get(item.src);
-      if (picture) page.drawImage(picture, { x: item.x * PT, y: (height - item.y - item.h) * PT, width: item.w * PT, height: item.h * PT });
+      if (picture && item.cover) {
+        // A photo fills its box: scale to cover it, centre it, and clip what spills over.
+        const boxX = item.x * PT; const boxY = (height - item.y - item.h) * PT; const boxW = item.w * PT; const boxH = item.h * PT;
+        const scale = Math.max(boxW / picture.width, boxH / picture.height);
+        const w = picture.width * scale; const h = picture.height * scale;
+        page.pushOperators(lib.pushGraphicsState(), lib.rectangle(boxX, boxY, boxW, boxH), lib.clip(), lib.endPath());
+        page.drawImage(picture, { x: boxX - (w - boxW) / 2, y: boxY - (h - boxH) / 2, width: w, height: h });
+        page.pushOperators(lib.popGraphicsState());
+      } else if (picture) page.drawImage(picture, { x: item.x * PT, y: (height - item.y - item.h) * PT, width: item.w * PT, height: item.h * PT });
     } else if (item.t === 'line') {
       page.drawLine({ start: { x: item.x1 * PT, y: (height - item.y1) * PT }, end: { x: item.x2 * PT, y: (height - item.y2) * PT }, thickness: item.w * PT, color: color(item.c), dashArray: item.dash ? item.dash.map((v) => v * PT) : undefined });
     } else if (item.t === 'dot') {

@@ -18,6 +18,62 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
+    title: 'Quick starts are now part of the Design list',
+    summary: 'One list instead of two: ready-made setups such as School term, Exam month, Shift roster, Wall calendar and Year pack sit in the Design grid, named by what they do, with a preview of each.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
+    title: 'Year pack with a cover, binding margin, two pages per sheet',
+    summary: 'Make a cover, twelve months and a year page in one PDF, leave room for punch holes or a spiral with light guide marks, and print two A5 pages side by side on one A4 sheet.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
+    title: 'Marked dates, days off and quick starts',
+    summary: 'Print exams, holidays or birthdays in the date boxes, import a calendar file (.ics), add India\'s national days, choose which days are shaded, and start from a school term, exam month, habit month or shift roster in one tap.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
+    title: 'Save as a picture, add your photo, phone wallpaper size',
+    summary: 'Save any page as a PNG for WhatsApp, put your own photo in the picture area of six designs, choose a phone-screen size for a wallpaper, and copy a link that opens the calendar with your choices.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
+    title: 'New colourful templates for the calendar',
+    summary: 'Ocean voyage, Night sky, Sunset arches, Garden, Candy pop, Bold mono, Coffee break, Fitness and Lavender. They fit portrait and landscape pages and keep your number choices.',
+  },
+  {
+    date: '2026-12-03',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
+    title: 'New: colourful templates and date number styles',
+    summary: 'Nine colourful designs (portrait and landscape), a three-month page, two-week and two-page weekly planners and a school year start. Choose the size, colour, weight, position and shape of the date numbers, and add week numbers or moon phases.',
+  },
+  {
+    date: '2026-12-02',
+    path: '/whiteboard-lesson-recorder',
+    tool: 'Whiteboard Lesson Recorder',
+    title: 'New: teaching tools for explaining',
+    summary: 'Neat shapes, typed text with maths symbols, a clock, fractions, number line, graph axes, ruler and protractor, a laser pointer, several pages and a picture to draw over.',
+  },
+  {
+    date: '2026-12-02',
+    path: '/whiteboard-lesson-recorder',
+    tool: 'Whiteboard Lesson Recorder',
+    title: 'New: full screen while you record',
+    summary: 'The board fills the screen when you start, with a small bar for Stop, Pause, the timer and a pen fold-out. Stop brings the page back.',
+  },
+  {
     date: '2026-12-02',
     path: '/whiteboard-lesson-recorder',
     tool: 'Whiteboard Lesson Recorder',
