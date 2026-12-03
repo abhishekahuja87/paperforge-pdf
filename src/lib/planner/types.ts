@@ -129,7 +129,7 @@ export const DESIGNS: Record<PlannerKind, PlannerDesign[]> = {
   year: [
     { id: 'classic', label: 'Twelve months', hint: 'All months on one page' },
     { id: 'modern', label: 'Modern band', hint: 'Coloured month bands, shaded weekends' },
-    { id: 'grid', label: 'Year grid', hint: 'Months across, dates down (landscape)' },
+    { id: 'grid', label: 'Year grid', hint: 'Months across, dates down' },
   ],
 };
 
@@ -137,7 +137,7 @@ export const DESIGNS: Record<PlannerKind, PlannerDesign[]> = {
 export const PHOTO_DESIGNS = new Set(['month:photo', 'month:space', 'month:sunset', 'month:garden', 'month:cafe', 'month:lavender']);
 
 /** Designs that need a landscape page. On a portrait page they print as the classic design. */
-export const LANDSCAPE_ONLY = new Set(['week:hours', 'year:grid']);
+export const LANDSCAPE_ONLY = new Set(['week:hours']);
 
 /** The design in use for the kind, falling back to the classic one. */
 export const designOf = (s: Pick<PlannerSettings, 'kind' | 'design'>): string => (DESIGNS[s.kind].some((item) => item.id === s.design) ? (s.design as string) : 'classic');
