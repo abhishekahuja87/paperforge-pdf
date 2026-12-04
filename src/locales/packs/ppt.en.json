@@ -181,6 +181,10 @@
         [
           "Is my presentation uploaded or saved on a server?",
           "No. What you type and the PowerPoint file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original starter."
+        ],
+        [
+          "Can I present the slides without opening PowerPoint?",
+          "Yes. Tap Present to show the slides full screen in your browser. Use the arrow keys, Page Down and Page Up, Space, a clicker or a Bluetooth pen, or tap and swipe. You can also make the slides move on by themselves after a number of seconds you choose, and start again after the last slide. Nothing is saved or sent."
         ]
       ]
     },
@@ -219,6 +223,10 @@
         [
           "Is my pitch deck uploaded or saved on a server?",
           "No. What you type and the PowerPoint file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original starter."
+        ],
+        [
+          "Can I present the slides without opening PowerPoint?",
+          "Yes. Tap Present to show the slides full screen in your browser. Use the arrow keys, Page Down and Page Up, Space, a clicker or a Bluetooth pen, or tap and swipe. You can also make the slides move on by themselves after a number of seconds you choose, and start again after the last slide. Nothing is saved or sent."
         ]
       ]
     },
@@ -257,6 +265,10 @@
         [
           "Is my business proposal deck uploaded or saved on a server?",
           "No. What you type and the PowerPoint file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original starter."
+        ],
+        [
+          "Can I present the slides without opening PowerPoint?",
+          "Yes. Tap Present to show the slides full screen in your browser. Use the arrow keys, Page Down and Page Up, Space, a clicker or a Bluetooth pen, or tap and swipe. You can also make the slides move on by themselves after a number of seconds you choose, and start again after the last slide. Nothing is saved or sent."
         ]
       ]
     },
@@ -295,6 +307,10 @@
         [
           "Is my lesson presentation uploaded or saved on a server?",
           "No. What you type and the PowerPoint file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original starter."
+        ],
+        [
+          "Can I present the slides without opening PowerPoint?",
+          "Yes. Tap Present to show the slides full screen in your browser. Use the arrow keys, Page Down and Page Up, Space, a clicker or a Bluetooth pen, or tap and swipe. You can also make the slides move on by themselves after a number of seconds you choose, and start again after the last slide. Nothing is saved or sent."
         ]
       ]
     },
@@ -333,6 +349,10 @@
         [
           "Is my status update deck uploaded or saved on a server?",
           "No. What you type and the PowerPoint file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original starter."
+        ],
+        [
+          "Can I present the slides without opening PowerPoint?",
+          "Yes. Tap Present to show the slides full screen in your browser. Use the arrow keys, Page Down and Page Up, Space, a clicker or a Bluetooth pen, or tap and swipe. You can also make the slides move on by themselves after a number of seconds you choose, and start again after the last slide. Nothing is saved or sent."
         ]
       ]
     },
@@ -371,6 +391,10 @@
         [
           "Is my school project presentation uploaded or saved on a server?",
           "No. What you type and the PowerPoint file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original starter."
+        ],
+        [
+          "Can I present the slides without opening PowerPoint?",
+          "Yes. Tap Present to show the slides full screen in your browser. Use the arrow keys, Page Down and Page Up, Space, a clicker or a Bluetooth pen, or tap and swipe. You can also make the slides move on by themselves after a number of seconds you choose, and start again after the last slide. Nothing is saved or sent."
         ]
       ]
     },
@@ -409,6 +433,10 @@
         [
           "Is my quiz presentation uploaded or saved on a server?",
           "No. What you type and the PowerPoint file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original starter."
+        ],
+        [
+          "Can I present the slides without opening PowerPoint?",
+          "Yes. Tap Present to show the slides full screen in your browser. Use the arrow keys, Page Down and Page Up, Space, a clicker or a Bluetooth pen, or tap and swipe. You can also make the slides move on by themselves after a number of seconds you choose, and start again after the last slide. Nothing is saved or sent."
         ]
       ]
     },
@@ -447,6 +475,10 @@
         [
           "Is my an event programme deck uploaded or saved on a server?",
           "No. What you type and the PowerPoint file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original starter."
+        ],
+        [
+          "Can I present the slides without opening PowerPoint?",
+          "Yes. Tap Present to show the slides full screen in your browser. Use the arrow keys, Page Down and Page Up, Space, a clicker or a Bluetooth pen, or tap and swipe. You can also make the slides move on by themselves after a number of seconds you choose, and start again after the last slide. Nothing is saved or sent."
         ]
       ]
     }

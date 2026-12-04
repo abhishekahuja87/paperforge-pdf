@@ -1,6 +1,6 @@
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { AdvancedOptions } from '../../common/AdvancedOptions';
-import { Download } from 'lucide-react';
+import { Download, Presentation } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { MainActionButton } from '../../common/MainActionButton';
@@ -19,6 +19,7 @@ import T from '../../../locales/packs/ppt.text.en.json';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { inputClass, useRegion } from '../workbooks/shared';
 import { DeckPreview, SlideThumb } from './DeckPreview';
+import { DeckPresenter } from './DeckPresenter';
 import type { DeckSpec } from './deckSpec';
 
 const c = T.common;
@@ -38,6 +39,7 @@ export const DeckMaker: React.FC<{ spec: DeckSpec }> = ({ spec }) => {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [notice, setNotice] = useState(false);
+  const [presenting, setPresenting] = useState(false);
   const justReset = useRef(false);
   const output = useResultFile();
   const set = <K extends keyof State>(k: K, v: State[K]) => setState((s) => ({ ...s, [k]: v }));
@@ -64,6 +66,8 @@ export const DeckMaker: React.FC<{ spec: DeckSpec }> = ({ spec }) => {
   const lookName = c.looks.find((l) => l.value === state.look)?.label ?? state.look;
 
   return (
+    <>
+    {presenting && <DeckPresenter deck={built.deck} onClose={() => setPresenting(false)} />}
     <OfficeLayout
       options={(
         <>
@@ -128,6 +132,7 @@ export const DeckMaker: React.FC<{ spec: DeckSpec }> = ({ spec }) => {
         <OfficePanel status={slideCount} large={<DeckPreview deck={built.deck} oneColumn />} action={(
           <>
             <MainActionButton onClick={() => void make()} disabled={busy || !hasSlides} busy={busy} busyLabel={c.preparing}><Download className="h-5 w-5" aria-hidden="true" />{c.download}</MainActionButton>
+            <button type="button" onClick={() => setPresenting(true)} disabled={!hasSlides || built.deck.slides.length === 0} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-900 hover:bg-slate-50 disabled:opacity-50"><Presentation className="h-5 w-5" aria-hidden="true" />{c.present}</button>
             {message && <Note>{message}</Note>}
             {output.result && <SaveResult href={output.result.url} name={output.result.name} label={c.ready} saveLabel={c.save} detail={output.result.detail} />}
             <div className="flex flex-wrap gap-2"><ConfirmButton label={c.startAgain} confirmLabel={c.startAgainConfirm} onConfirm={() => { justReset.current = true; setNotice(true); choose(starterId); window.scrollTo({ top: 0, behavior: 'smooth' }); }} disabled={busy} /></div>
@@ -138,6 +143,7 @@ export const DeckMaker: React.FC<{ spec: DeckSpec }> = ({ spec }) => {
         </OfficePanel>
       )}
     />
+    </>
   );
 };
 
