@@ -36,6 +36,54 @@ Every user-visible improvement to a tool needs an entry at the top of the list i
 - A tool that gives a file to the person builds it in one function (`makePdf`, `build`) used by both Save and Share, saves with `saveBlob` (never its own copy of the create-a-link code) and shows `ShareFileButton` next to the Save button. Tools that show the shared `SaveResult` banner get Share automatically.
 - New print buttons use `printAs()` from `src/lib/pdf/printName.ts`, never a bare `window.print()`. Put `<PrintCreditToggle />` next to every print or download button (the "Made with" tick box). PDFs built with `buildPdfFromSheets`/`buildPaperPdf` add the line themselves; do not pass a credit. A Word file adds `pdfCredit()` as a last small paragraph. `scripts/check-print-credit.mjs` (run by `check-hub-coverage.mjs`) fails when a tool prints or downloads without the toggle; tools meant to stay clean go in its `NO_CREDIT` list with a reason.
 
+## One look for every tool page
+
+Every tool page follows the same design. It was settled through the printables, display, PDF, audio and video, developer, sports and kids, students and writing, and Word, Excel and PowerPoint PRs (#356 to #388). Follow it for every new tool and every change. Never invent a new page layout.
+
+**1. Width: the same wide page everywhere.**
+- Every tool uses the wide page (1120px on a laptop), and the How to use guide, questions and article use the same width (`ToolLayout wide wideGuide`).
+- Pack tools get it from `isWideKind` in `src/config/packs/types.ts`. Add the kind to one of its lists (`MAKER_KIND`, `OFFICE_KIND`, `MEDIA_KINDS`, `PDF_KINDS`, `SPORTS_KINDS`) or set `wide: true, wideGuide: true` on the pack entry. Utility pages go in the `WIDE` set in `src/pages/UtilityPage.tsx`. Hand-made pages pass `wide wideGuide` themselves; `src/pages/CourtSportPage.tsx` is the example.
+- Do not leave a `mx-auto max-w-xl`, `max-w-3xl` or `max-w-4xl` wrapper inside the tool that keeps it narrow on the wide page.
+- A tool with no output to preview (scorers, lessons, a single card) still gets the wide page and wide guide, and its card spans the full width. No tool in a category may be narrower than the others.
+
+**2. Two columns when there is something to show: options left, output right, sticky.**
+- Whenever the tool has a preview, a result, a file to download or a live number, the options go in the left column. The output, the main button, the green `SaveResult` banner and start over go in a sticky right-hand panel (`lg:sticky` with `STICKY_TOP` from `components/common/MakerPreview.tsx`).
+- Use the existing layout for the family; never write a new grid:
+
+  | Family | Layout | Panel width |
+  |---|---|---|
+  | Printables | `MakerPreview` with `optionsColumn` (`common/MakerColumns.tsx`) | 26rem |
+  | Display tools | `ScreenLayout` (`tools/screens/ScreenLayout.tsx`) | 26rem |
+  | Word, Excel, PowerPoint | `OfficeLayout` + `OfficePanel` (`tools/shared/OfficeLayout.tsx`) | 26rem |
+  | Audio, video, PDF | `MediaLayout` + `MediaPanel` (`tools/media/MediaLayout.tsx`) | 28rem; `narrow` (20rem) for PDF tools whose panel only holds the button and the file |
+  | Calculators, developer and text tools | `DevLayout` + `ResultPanel` (`tools/devtools/DevLayout.tsx`) | 28rem |
+
+- **Panel label.** The panel starts with a green label: Live preview, Live result or Your result.
+- **Panel order.** Then always: the preview or result, the main button, `SaveResult`, start over. Nothing jumps when the file is ready.
+- **The preview shows the real result:** the rotated pages, the watermark, the actual sheets or slides. Never show an unchanged page 1 or a decorative picture.
+- **The sticky panel must never be taller than the window,** or it scrolls away and hides its own label. Long previews scroll inside a box (`officePreviewBox`, `PREVIEW_HEIGHT`). Check at 1440x900 after pressing the main button, so the `SaveResult` banner is showing.
+
+**3. Numbered steps: all open on a laptop, only the important ones on a phone.**
+- Every group of options is a numbered `MakerSection` (`components/common/MakerSection.tsx`), never a loose card with its own heading.
+- **On a laptop every section is open.** Give each one `openOnDesktop`.
+- **On a phone only the most important step is open**: usually step 1, plus the one step that holds the main content, such as the text to write, the slide outline or Your details. Give those `openAlways openOnDesktop`. Every other section starts closed and shows its number.
+- **Every closed section shows a `summary` line** that says what it holds, built from its current choices with `labelOf` and `joinSummary` (`src/lib/ui/summary.ts`), for example `Clean · Automatic · Normal`. When nothing has been added, show "Not added yet" (`notAddedYet` in the tool's text pack). A summary must never be empty or hard-coded English.
+- **More options and optional extras** (an invoice's item and customer lists) stay closed on every screen: leave out `openOnDesktop`.
+- A section with a big page grid or canvas gets `fullScreen`. Small print goes in one `ToolNotes folded` at the end of the options column.
+
+**4. Phone order.**
+- Makers whose output is the point (printables, display tools, Word, Excel and PowerPoint, video makers) show the preview panel first on a phone, kept short with an inside scroll. Calculators and file tools show the options first.
+- Reorder only the two whole columns with `order-*`. Never use `order` or `contents` to rearrange pieces inside a column, because the keyboard and screen-reader order would no longer match what people see. Use grid rows and columns instead (see `kids/carry/StepLesson.tsx`).
+- Nothing may scroll sideways at 375px. A grid holding text that must be cut short with `truncate` needs `grid-cols-[minmax(0,1fr)]`.
+
+**5. How to make a layout change.**
+- **One category at a time.** Convert one trial tool first, get it approved on localhost, then do the rest of the category on one branch.
+- **Change the layout only.** Labels, starters, limits, saved settings, file names and file contents stay the same unless the owner asks.
+- **Check before and after on every page of the category:** the same fields and values, the same buttons, and the same saved file name and size. A docx, xlsx or pptx hash changes on every run because the zip stores the time, so compare the sizes.
+- **Check at 375px:** which sections start open, that every closed one has a summary, no sideways scroll, the start card in place, the panel order.
+- **Multi-mode tools** (such as the GPA calculator's modes) are written as hooks that return their parts, so the page is drawn once and the cursor stays in the field being typed in.
+- **Check the whole category, not just one page.** When the owner asks to fix one tool for one of these rules, fix every tool in the category the same way, so the pages stay symmetrical in look, options and width.
+
 ## Tool text is loaded one tool at a time
 
 Guide steps, questions and articles are not one big file. `src/locales/contentIndex.generated.ts` says which text files hold each tool's text, and a tool page loads only those. Never edit that file by hand and never import `locales/content.ts` or `locales/english.ts` from app code. After you add or change a text pack, run `node scripts/build-content-index.mjs` (`pnpm run dev` and `pnpm run build` do it for you). The build runs `scripts/check-content-split.mjs`, which fails when the loader and `content.ts` disagree. Read the text with `useToolContent` or `usePageGuideContent`, which always call React `use()`; do not add an early return that skips it.
