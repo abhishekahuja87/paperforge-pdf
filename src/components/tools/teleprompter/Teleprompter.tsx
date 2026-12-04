@@ -16,6 +16,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { buttonClass } from '../../common/styles';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_teleprompter_v1';
 type SizeId = 'small' | 'medium' | 'large';
@@ -149,7 +150,7 @@ export const Teleprompter: React.FC = () => {
               <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.script} openOnDesktop rememberAs="teleprompter-2">
+        <MakerSection step={2} title={ui.script} summary={words > 0 ? ui.words.replace('{words}', String(words)).replace('{time}', readTime) : ui.notAddedYet} openOnDesktop rememberAs="teleprompter-2">
           <div className="space-y-3">
             <textarea value={script} onChange={(event) => update({ script: event.target.value })} rows={8} maxLength={20000} disabled={busy} placeholder={ui.scriptPlaceholder} aria-label={ui.script}
               className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
@@ -157,7 +158,7 @@ export const Teleprompter: React.FC = () => {
             {words > 0 ? <p className="text-xs font-semibold text-slate-800">{ui.words.replace('{words}', String(words)).replace('{time}', readTime)}</p> : <p className="text-xs text-slate-600">{ui.scriptEmpty}</p>}
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.options} openOnDesktop rememberAs="teleprompter-3">
+        <MakerSection step={3} title={ui.options} summary={joinSummary(labelOf(ui.sizes, size), labelOf(ui.cameras, camera), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="teleprompter-3">
           <div className="space-y-3">
             <div><label className="block text-xs font-semibold text-slate-700">{ui.speed}: {speed}
                 <input type="range" min={10} max={100} step={5} value={speed} onChange={(event) => update({ speed: Number(event.target.value) })} className="mt-1 w-full accent-orange-700" aria-label={ui.speed} /></label>

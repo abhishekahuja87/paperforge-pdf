@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-04',
+    path: '/explainer-video-maker',
+    tool: 'Video makers',
+    title: 'See every step at a glance on a phone',
+    summary: 'Closed steps in the video and audio makers now show what they hold, such as the look, the size and quality, or that no voice is added yet, so you can tell what to open.',
+  },
+  {
+    date: '2026-12-04',
     path: '/addition-with-carrying-for-kids',
     tool: 'Kids maths lessons and Money Shop',
     title: 'A cleaner, roomier look on a big screen',

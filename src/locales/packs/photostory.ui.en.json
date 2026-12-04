@@ -134,5 +134,7 @@
     "zoom": "Zoom",
     "cut": "Cut"
   },
-  "notSaved": "Your photos are not saved between visits, only your settings and words. Make the video before you leave the page."
+  "notSaved": "Your photos are not saved between visits, only your settings and words. Make the video before you leave the page.",
+  "notAddedYet": "Not added yet",
+  "voiceSummary": "Voice added, {seconds} s"
 }

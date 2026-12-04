@@ -151,5 +151,7 @@
     "To point at something, tap the small picture where it is, then choose a tap circle, an arrow or a box. Turn on Zoom to move closer to that spot.",
     "To hide a name, number or address, switch the tap to Sets the spot to hide, tap that part of the picture and turn on Hide private details. It is blurred into blocks in the video.",
     "Write a short sentence for each screen, tap Play to watch it, then tap Make video. Add your voice if you like."
-  ]
+  ],
+  "notAddedYet": "Not added yet",
+  "voiceSummary": "Voice added, {seconds} s"
 }

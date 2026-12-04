@@ -23,6 +23,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel, PreviewScrubber } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { fitBox } from '../../../lib/previewBox';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_slides_video_v1';
 type Shape = 'reel' | 'wide' | 'square' | 'portrait';
@@ -286,7 +287,7 @@ export const ExplainerVideoMaker: React.FC = () => {
             </details>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.look} openOnDesktop rememberAs="explainer-2">
+        <MakerSection step={2} title={ui.look} summary={joinSummary(labelOf(ui.styles, options.style), labelOf(ui.layouts, options.layout), labelOf(ui.speeds, options.speed))} openOnDesktop rememberAs="explainer-2">
           <div className="space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.style}</p>
               <ChoiceButtons label={ui.style} value={options.style} onChange={(value) => update({ style: value as StyleId, font: STYLES[value as StyleId].font })} options={names(ui.styles)} /></div>
@@ -305,7 +306,7 @@ export const ExplainerVideoMaker: React.FC = () => {
             </div></div>
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.icons} openOnDesktop rememberAs="explainer-3">
+        <MakerSection step={3} title={ui.icons} summary={(code.match(/^icon:/gm)?.length ?? 0) > 0 ? ui.iconsUsed.replace('{n}', String(code.match(/^icon:/gm)!.length)) : ui.notAddedYet} openOnDesktop rememberAs="explainer-3">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.iconsHint}</p>
             <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5">
@@ -315,7 +316,7 @@ export const ExplainerVideoMaker: React.FC = () => {
             </ul>
           </div>
         </MakerSection>
-        <MakerSection step={4} title={ui.pictures} openOnDesktop rememberAs="explainer-4">
+        <MakerSection step={4} title={ui.pictures} summary={added.length > 0 ? added.map((item) => item.name).join(', ') : ui.notAddedYet} openOnDesktop rememberAs="explainer-4">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.picturesHint}</p>
             <label className={`inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 ${busy || added.length >= MAX_PICTURES ? 'pointer-events-none opacity-40' : ''}`}>{ui.addPicture}
@@ -333,7 +334,7 @@ export const ExplainerVideoMaker: React.FC = () => {
             </ul>
           </div>
         </MakerSection>
-        <MakerSection step={5} title={ui.voice} openOnDesktop rememberAs="explainer-5">
+        <MakerSection step={5} title={ui.voice} summary={voice ? ui.voiceSummary.replace('{seconds}', secs(voice.seconds)) : ui.notAddedYet} openOnDesktop rememberAs="explainer-5">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.voiceHint}</p>
             {tapping ? (
@@ -367,7 +368,7 @@ export const ExplainerVideoMaker: React.FC = () => {
             )}
           </div>
         </MakerSection>
-        <MakerSection step={6} title={ui.shape} openOnDesktop rememberAs="explainer-6">
+        <MakerSection step={6} title={ui.shape} summary={joinSummary(labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="explainer-6">
           <div className="space-y-4">
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>

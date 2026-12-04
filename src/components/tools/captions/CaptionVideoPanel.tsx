@@ -19,6 +19,7 @@ import { canEncodeOffline, encodeOffline } from '../../../lib/globe/encode';
 import { recordCanvas, recordSupport, videoSize } from '../../../lib/globe/record';
 import { ToolNotes } from '../../common/ToolNotes';
 import { fitBox } from '../../../lib/previewBox';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 type Shape = 'reel' | 'wide' | 'square' | 'portrait';
 interface Saved { options: CaptionOptions; shape: Shape; quality: 720 | 1080 | 2160 }
@@ -172,7 +173,7 @@ export const CaptionVideoPanel: React.FC<Props> = ({ storageKey, cues, voice, du
       panelFirst
       options={<>
         {pageOptions}
-        <MakerSection step={nextStep} title={ui.videoTitle} openOnDesktop rememberAs={`${storageKey}-look`}>
+        <MakerSection step={nextStep} title={ui.videoTitle} summary={joinSummary(labelOf(ui.looks, options.look), labelOf(ui.positions, options.position), labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs={`${storageKey}-look`}>
           <div className="space-y-4">
             <div>
               <div className="mt-3 space-y-4">
@@ -204,7 +205,7 @@ export const CaptionVideoPanel: React.FC<Props> = ({ storageKey, cues, voice, du
               {quality === 2160 && <p className="mt-1 text-[11px] text-slate-500">{ui.fourKHint}</p>}</div>
           </div>
         </MakerSection>
-        <MakerSection step={nextStep + 1} title={ui.subtitles} summary={files ? 'SRT and VTT ready' : undefined} openOnDesktop rememberAs={`${storageKey}-files`}>
+        <MakerSection step={nextStep + 1} title={ui.subtitles} summary={files ? ui.subtitlesReady : ui.subtitlesNotYet} openOnDesktop rememberAs={`${storageKey}-files`}>
           <div className="space-y-4">
             <p className="text-[11px] text-slate-500">{ui.subtitlesHint}</p>
             {files ? (

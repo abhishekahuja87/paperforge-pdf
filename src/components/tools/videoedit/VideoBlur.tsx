@@ -20,6 +20,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { buttonClass, inputClass } from '../../common/styles';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_video_blur_v1';
 const MAX_FILE_MB = 1000, MAX_SECONDS = 600, MAX_BOXES = 10;
@@ -200,7 +201,7 @@ export const VideoBlur: React.FC = () => {
             <p className="text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.pick} openOnDesktop rememberAs="videoblur-2">
+        <MakerSection step={2} title={ui.pick} summary={file ? file.name : ui.notAddedYet} openOnDesktop rememberAs="videoblur-2">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.pickHint.replace('{max}', String(MAX_FILE_MB))}</p>
             <div className="flex flex-wrap items-center gap-2">
@@ -253,7 +254,7 @@ export const VideoBlur: React.FC = () => {
           </div>
         </MakerSection>
         )}
-        <MakerSection step={3 + (opened ? 1 : 0)} title={ui.more} openOnDesktop rememberAs="videoblur-4">
+        <MakerSection step={3 + (opened ? 1 : 0)} title={ui.more} summary={joinSummary(labelOf(ui.styles, saved.style), labelOf(ui.strengths, saved.strength), labelOf(ui.sizes, String(saved.short)))} openOnDesktop rememberAs="videoblur-4">
           <div className="space-y-3">
             <div>
               <div className="mt-3 space-y-3">

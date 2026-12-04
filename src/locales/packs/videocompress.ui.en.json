@@ -77,5 +77,6 @@
   "webmNote": "This browser saves WebM video. It plays in Chrome, Edge and Firefox. If an app does not accept it, open this page in Chrome on a computer or a recent Android phone and save again.",
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to clear everything",
-  "notSaved": "Your video is never uploaded. Only your size and quality choices are remembered on this device, not the video."
+  "notSaved": "Your video is never uploaded. Only your size and quality choices are remembered on this device, not the video.",
+  "notAddedYet": "Not added yet"
 }

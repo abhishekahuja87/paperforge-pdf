@@ -525,3 +525,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L180 | Sequence diagram video: Show my face in a bubble (permission, live bubble while recording, bubble in the saved video, corner/size/shape/mirror, camera blocked falls back to voice only) | | |
 | L181 | Sports, fitness and kids width: sports and fitness pages, court pages, BMI and Solar system explorer on the wide page with a wide guide; kids lessons unchanged apart from the wide guide; no sideways scroll on a phone | | |
 | L182 | Kids lessons and Money Shop layout: lesson card with framed board panel and controls column of equal height (Watch and You try); Money Shop header with level, question, score and progress bar, customer and till side by side; sticky basket in My shop; phone order unchanged | | |
+| L185 | Phone: video and audio makers' closed steps show a summary line; workout planner exercise list stays inside the screen | | |

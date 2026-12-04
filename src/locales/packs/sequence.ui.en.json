@@ -198,5 +198,7 @@
   "faceMirror": "Mirror my picture",
   "faceBlocked": "The camera could not be used, so only your voice is being recorded. Allow camera access in your browser to include your face.",
   "faceNote": "Your face is in the video from your recording. Remove the voice to record again without it.",
-  "faceFailed": "The camera recording could not be read, so the video is made without your face."
+  "faceFailed": "The camera recording could not be read, so the video is made without your face.",
+  "notAddedYet": "Not added yet",
+  "voiceSummary": "Voice added, {seconds} s"
 }

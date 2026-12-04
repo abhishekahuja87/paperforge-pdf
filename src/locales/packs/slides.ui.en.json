@@ -187,5 +187,8 @@
   "icons": "Icons",
   "iconsHint": "Tap an icon to add it as its own line. To put one inside a box, write its name between colons before the text, like left: :truck: Delivery.",
   "iconCaption": "Caption",
-  "addIcon": "Add icon"
+  "addIcon": "Add icon",
+  "notAddedYet": "Not added yet",
+  "voiceSummary": "Voice added, {seconds} s",
+  "iconsUsed": "{n} in your slides"
 }

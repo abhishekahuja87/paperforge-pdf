@@ -58,5 +58,6 @@
   "holdHint": "Choose a time if you want the screen to go empty between captions.",
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to reset everything",
-  "notSaved": "Your audio is not saved between visits, only your words and settings. Save your files before you leave the page."
+  "notSaved": "Your audio is not saved between visits, only your words and settings. Save your files before you leave the page.",
+  "notAddedYet": "Not added yet"
 }

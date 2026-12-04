@@ -23,6 +23,7 @@ import { fitBox } from '../../../lib/previewBox';
 import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { inputClass } from '../../common/styles';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_subtitle_burn_v1';
 const MAX_FILE_MB = 1000;
@@ -159,7 +160,7 @@ export const SubtitleBurner: React.FC = () => {
               <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.pick} openOnDesktop rememberAs="subtitleburn-2">
+        <MakerSection step={2} title={ui.pick} summary={file ? file.name : ui.notAddedYet} openOnDesktop rememberAs="subtitleburn-2">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.pickHint.replace('{max}', String(MAX_FILE_MB))}</p>
             <div className="flex flex-wrap gap-2">
@@ -176,7 +177,7 @@ export const SubtitleBurner: React.FC = () => {
             )}
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.words} openOnDesktop rememberAs="subtitleburn-3">
+        <MakerSection step={3} title={ui.words} summary={srt.trim() ? ui.found.replace('{count}', String(cues.length)) : ui.notAddedYet} openOnDesktop rememberAs="subtitleburn-3">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.wordsHint}</p>
             <div className="flex flex-wrap gap-2">
@@ -192,7 +193,7 @@ export const SubtitleBurner: React.FC = () => {
             {beyond > 0 && <Note>{ui.beyond.replace('{count}', String(beyond))}</Note>}
           </div>
         </MakerSection>
-        <MakerSection step={4} title={ui.finish} openOnDesktop rememberAs="subtitleburn-4">
+        <MakerSection step={4} title={ui.finish} summary={joinSummary(labelOf(ui.looks, options.look), labelOf(ui.positions, options.position), labelOf(ui.qualities, quality))} openOnDesktop rememberAs="subtitleburn-4">
           <div className="space-y-4">
             <div>
               <div className="mt-3 space-y-4">

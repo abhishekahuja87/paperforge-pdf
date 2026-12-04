@@ -21,6 +21,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel, PreviewScrubber } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { fitBox } from '../../../lib/previewBox';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_audio_clip_v1';
 const MAX_CLIP = 180;
@@ -202,7 +203,7 @@ export const AudioClipMaker: React.FC = () => {
             </div>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.sound} openOnDesktop rememberAs="audioclip-2">
+        <MakerSection step={2} title={ui.sound} summary={audio ? joinSummary(audio.name, `${secs(audio.seconds)} s`) : ui.notAddedYet} openOnDesktop rememberAs="audioclip-2">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.soundHint.replace('{max}', String(MAX_CLIP))}</p>
             <div className="flex flex-wrap gap-2">
@@ -216,7 +217,7 @@ export const AudioClipMaker: React.FC = () => {
             {longAudio && <Note>{ui.tooLong.replace('{max}', String(MAX_CLIP))}</Note>}
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.words} openOnDesktop rememberAs="audioclip-3">
+        <MakerSection step={3} title={ui.words} summary={words.trim() ? words.trim().split('\n')[0]! : ui.notAddedYet} openOnDesktop rememberAs="audioclip-3">
           <div className="space-y-3">
             <label className="block text-xs font-semibold text-slate-700">{ui.wordsLabel}
               <textarea value={words} rows={4} spellCheck={false} placeholder={ui.wordsPlaceholder} onChange={(event) => setText({ words: event.target.value.slice(0, 1500) })} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm font-normal leading-6 text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
@@ -224,7 +225,7 @@ export const AudioClipMaker: React.FC = () => {
             <p className="text-[11px] text-slate-500">{ui.wordsHint}</p>
           </div>
         </MakerSection>
-        <MakerSection step={4} title={ui.finish} openOnDesktop rememberAs="audioclip-4">
+        <MakerSection step={4} title={ui.finish} summary={joinSummary(labelOf(ui.looks, options.look), labelOf(ui.visuals, options.visual), labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="audioclip-4">
           <div className="space-y-4">
             <div>
               <div className="mt-3 space-y-4">
