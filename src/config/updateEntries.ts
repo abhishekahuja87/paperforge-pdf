@@ -18,6 +18,13 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-04',
+    path: '/workout-planner',
+    tool: 'Sports and fitness tools',
+    title: 'More room on a big screen',
+    summary: 'The scorers, court sizes, workout plans, exercise library and fitness calculators now use the full width of a laptop or desktop screen, like the PDF and printable tools. Nothing else changes.',
+  },
+  {
     date: '2026-12-03',
     path: '/sequence-diagram-video-maker',
     tool: 'Sequence Diagram Video',
