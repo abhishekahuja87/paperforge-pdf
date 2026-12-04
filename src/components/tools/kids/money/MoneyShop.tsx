@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Minus, Plus, RotateCcw, Trash2, XCircle } from 'lucide-react';
 import { card } from '../../../common/PanelKit';
+import { calcCard } from '../../../common/CalcKit';
+import { STICKY_TOP } from '../../../common/MakerPreview';
 import { DEFAULT_SHOP, MONEY_LEVELS, breakdown, makeChangeQuestion, makePayQuestion, rupees, sum, type ChangeQuestion, type MoneyLevel, type PayQuestion, type ShopItem } from '../../../../lib/kids/rupees';
 import { Money, MoneyPicker, Tray } from './Money';
 
@@ -27,14 +29,26 @@ const useTray = () => {
   };
 };
 
-const LevelPicker: React.FC<{ level: MoneyLevel; onChange: (level: MoneyLevel) => void }> = ({ level, onChange }) => (
-  <div className={card}>
-    <div className="flex flex-wrap gap-2" role="group" aria-label="Level">
-      {MONEY_LEVELS.map((item) => <button key={item.id} type="button" className={chip(level === item.id)} aria-pressed={level === item.id} title={item.hint} onClick={() => onChange(item.id)}>{item.label}</button>)}
+const GameHeader: React.FC<{ level: MoneyLevel; onChange: (level: MoneyLevel) => void; question: number; score: number; done: number }> = ({ level, onChange, question, score, done }) => (
+  <div className="flex flex-col gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Level">
+        {MONEY_LEVELS.map((item) => <button key={item.id} type="button" className={chip(level === item.id)} aria-pressed={level === item.id} title={item.hint} onClick={() => onChange(item.id)}>{item.label}</button>)}
+      </div>
+      <p className="mt-2 text-xs text-slate-600">{MONEY_LEVELS.find((item) => item.id === level)?.hint}. A round has {ROUND} questions.</p>
     </div>
-    <p className="mt-2 text-xs text-slate-600">{MONEY_LEVELS.find((item) => item.id === level)?.hint}. A round has {ROUND} questions.</p>
+    <div className="sm:w-60">
+      <p className="text-center text-sm font-bold text-slate-700 sm:text-right" aria-live="polite">Question {question} of {ROUND} · Score {score}</p>
+      <div aria-hidden="true" className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-orange-600 transition-[width]" style={{ width: `${(Math.min(done, ROUND) / ROUND) * 100}%` }} /></div>
+    </div>
   </div>
 );
+
+/** The game card: header, then the customer (left) and the money (right). */
+const game = `${calcCard} space-y-4`;
+const columns = 'space-y-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-stretch lg:gap-6 lg:space-y-0';
+const counter = 'flex flex-col items-center justify-center gap-4 rounded-2xl border-2 border-orange-200 bg-orange-50 p-5 text-center';
+const till = 'space-y-4 rounded-2xl border border-slate-200 bg-white p-4';
 
 const RoundEnd: React.FC<{ score: number; onAgain: () => void }> = ({ score, onAgain }) => (
   <button type="button" onClick={onAgain} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50">
@@ -63,18 +77,17 @@ const PayExactly: React.FC = () => {
   const skip = () => { setAsked((c) => c + 1); setResult('right'); };
 
   return (
-    <div className="space-y-4">
-      <LevelPicker level={level} onChange={restart} />
-      <div className={`${card} space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8 lg:space-y-0`}>
-        <div className="space-y-4">
-        <p className="text-center text-sm font-bold text-slate-700" aria-live="polite">Question {Math.min(asked + (result === 'right' ? 0 : 1), ROUND)} of {ROUND} · Score {score}</p>
-        <div className="mx-auto flex max-w-xs items-center justify-center gap-4 rounded-2xl border-2 border-orange-200 bg-orange-50 p-4">
+    <section className={game}>
+      <GameHeader level={level} onChange={restart} question={Math.min(asked + (result === 'right' ? 0 : 1), ROUND)} score={score} done={asked} />
+      <div className={columns}>
+        <div className={counter}>
+        <div className="flex w-full max-w-xs items-center justify-center gap-4 rounded-2xl border-2 border-orange-200 bg-white p-4">
           <span className="text-6xl" aria-hidden="true">{question.emoji}</span>
           <div><p className="text-lg font-bold capitalize text-slate-900">{question.name}</p><p className="text-4xl font-black text-orange-800">{rupees(question.price)}</p></div>
         </div>
         <p className="text-center text-base font-bold text-slate-800">Pay exactly {rupees(question.price)}.</p>
         </div>
-        <div className="space-y-4">
+        <div className={till}>
         <MoneyPicker onAdd={tray.add} disabled={result === 'right'} />
         <Tray values={tray.values} onRemove={tray.remove} label="Your payment" disabled={result === 'right'} />
         {result === 'short' && <Message good={false}>Not enough yet. You need {rupees(question.price - total)} more.</Message>}
@@ -91,7 +104,7 @@ const PayExactly: React.FC = () => {
         </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
@@ -117,18 +130,17 @@ const GiveChange: React.FC = () => {
   const next = () => { if (finished) { restart(level); return; } setQuestion(makeChangeQuestion(level, question.price)); tray.clear(); setResult(null); };
 
   return (
-    <div className="space-y-4">
-      <LevelPicker level={level} onChange={restart} />
-      <div className={`${card} space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8 lg:space-y-0`}>
-        <div className="space-y-4">
-        <p className="text-center text-sm font-bold text-slate-700" aria-live="polite">Question {Math.min(asked + (result ? 0 : 1), ROUND)} of {ROUND} · Score {score}</p>
-        <div className="mx-auto max-w-sm rounded-2xl border-2 border-orange-200 bg-orange-50 p-4 text-center">
+    <section className={game}>
+      <GameHeader level={level} onChange={restart} question={Math.min(asked + (result ? 0 : 1), ROUND)} score={score} done={asked} />
+      <div className={columns}>
+        <div className={counter}>
+        <div className="w-full max-w-sm rounded-2xl border-2 border-orange-200 bg-white p-4 text-center">
           <p className="text-base font-bold text-slate-900"><span aria-hidden="true" className="text-3xl">{question.emoji}</span> The {question.name} costs <span className="text-orange-800">{rupees(question.price)}</span>.</p>
           <p className="mt-2 flex flex-wrap items-center justify-center gap-2 text-base font-bold text-slate-900">The customer pays with <Money value={question.paid} />, that is {rupees(question.paid)}.</p>
         </div>
         <p className="text-center text-base font-bold text-slate-800">You are the shopkeeper. Give back the change.</p>
         </div>
-        <div className="space-y-4">
+        <div className={till}>
         <MoneyPicker onAdd={tray.add} disabled={result !== null} />
         <Tray values={tray.values} onRemove={tray.remove} label="Change you give" disabled={result !== null} />
         {result === 'right' && <Message good>Correct! {rupees(question.paid)} − {rupees(question.price)} = {rupees(question.change)}.</Message>}
@@ -143,7 +155,7 @@ const GiveChange: React.FC = () => {
         </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
@@ -180,7 +192,7 @@ const MyShop: React.FC = () => {
   const again = () => { setBasket({}); tray.clear(); setPaid(null); };
 
   return (
-    <div className="space-y-4 lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-start lg:gap-6 lg:space-y-0">
+    <section className={`${calcCard} space-y-4 lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-start lg:gap-6 lg:space-y-0`}>
       <div className={card}>
         <p className="text-sm font-bold text-slate-800">Fill your basket</p>
         <ul className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -213,7 +225,7 @@ const MyShop: React.FC = () => {
         </details>
       </div>
 
-      <div className={`${card} space-y-4`}>
+      <div className={`${card} space-y-4 lg:sticky ${STICKY_TOP}`}>
         <div className="flex items-center justify-between gap-2">
           <p className="text-sm font-bold text-slate-800">Your basket</p>
           <p className="text-3xl font-black tabular-nums text-orange-800">{rupees(due)}</p>
@@ -240,7 +252,7 @@ const MyShop: React.FC = () => {
           </>
         )}
       </div>
-    </div>
+    </section>
   );
 };
 

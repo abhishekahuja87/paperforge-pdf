@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-04',
+    path: '/addition-with-carrying-for-kids',
+    tool: 'Kids maths lessons and Money Shop',
+    title: 'A cleaner, roomier look on a big screen',
+    summary: 'Addition, subtraction, long multiplication and long division now show the sum board in its own panel beside the controls, and the Money Shop shows the level, question number and a progress bar at the top of each game. How they work is unchanged.',
+  },
+  {
+    date: '2026-12-04',
     path: '/workout-planner',
     tool: 'Sports and fitness tools',
     title: 'More room on a big screen',
