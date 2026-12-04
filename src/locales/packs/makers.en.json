@@ -1839,8 +1839,8 @@
       ]
     },
     "societyNoticeTemplateGuide": {
-      "title": "Society Notice Template Printable: Notice Format for Residents",
-      "subtitle": "Print a society notice: name, reference, date, subject, your text and a signature block. A clean format for resident notice boards. Free and private.",
+      "title": "Society Notice Format: Notice Template for Residents, with Samples",
+      "subtitle": "Society notice format with name, reference, date, subject, text and signature, plus a sample notice for residents in English and Hindi to copy. Free.",
       "faq": [
         [
           "What does the general notice include?",
@@ -1867,14 +1867,18 @@
           "A clear subject, the date, what is happening and who to contact. Keep it short."
         ],
         [
+          "Is there a society notice format in Hindi?",
+          "Yes. The article on this page has a sample notice for residents in English and the same notice in Hindi (सूचना). The printed sheet uses English letters, so use the Hindi wording for a handwritten or typed notice. For dues, the maintenance reminder notice page has its own sample."
+        ],
+        [
           "Is my information uploaded or stored?",
           "No. The sheet is drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}} or saved on this device. The page still loads advertising and other resources from the network."
         ]
       ]
     },
     "generalBodyMeetingNoticeGuide": {
-      "title": "General Body Meeting Notice Printable: Society AGM Notice Format",
-      "subtitle": "Print a general body meeting notice: date, time, place and an editable agenda. For societies, associations and clubs. Free and made in your browser.",
+      "title": "General Body Meeting Notice Format: Society AGM and SGM Notice",
+      "subtitle": "Society general body meeting notice format with date, time, place and agenda, plus sample AGM, special meeting and Hindi notice wording to copy. Free.",
       "faq": [
         [
           "What does the meeting notice include?",
@@ -1905,14 +1909,22 @@
           "Yes. Pick the meeting date and type the time and place in the boxes. They are placed into the notice, and a blank line is printed for any box you leave empty. You can also add a second sheet for members to sign that they received the notice."
         ],
         [
+          "Is there a meeting notice format in Hindi?",
+          "Yes. The article on this page has a ready Hindi notice for an annual general body meeting (वार्षिक आम सभा की सूचना) with the usual agenda. The printed sheet uses English letters, so use the Hindi wording for a handwritten or typed notice, or a message to members."
+        ],
+        [
+          "What is the format of a special general body meeting notice?",
+          "The same as an annual one, with the words Special General Body Meeting, the date, time and place, and the one matter to be decided. A sample is in the article on this page. Check your bye-laws for who may call it and how many days of notice members must get."
+        ],
+        [
           "Is my information uploaded or stored?",
           "No. The sheet is drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}} or saved on this device. The page still loads advertising and other resources from the network."
         ]
       ]
     },
     "maintenanceCollectionReminderNoticeGuide": {
-      "title": "Maintenance Collection Reminder Notice Printable: Society Dues Notice",
-      "subtitle": "Print a maintenance reminder notice: the month due, how to pay and a polite request. For societies and associations. Free and private.",
+      "title": "Society Maintenance Reminder Format: Dues Collection Notice to Print",
+      "subtitle": "Print a society maintenance reminder: month, amount, last date and how to pay, plus sample reminder wording in English and Hindi to copy. Free and private.",
       "faq": [
         [
           "What does the maintenance reminder include?",
@@ -1943,14 +1955,18 @@
           "Yes. Type the month and amount, pick the last date, and add a late fee and how to pay if you wish. Lines for boxes you leave empty are left out. You can also add a sheet listing members who owe dues, with the flat numbers printed."
         ],
         [
+          "Is there a maintenance reminder format in Hindi?",
+          "Yes. The article on this page has a sample reminder in English and the same reminder in Hindi (रखरखाव शुल्क का स्मरण पत्र). The printed sheet uses English letters, so use the Hindi wording for a handwritten or typed notice, or a message on the society group."
+        ],
+        [
           "Is my information uploaded or stored?",
           "No. The sheet is drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}} or saved on this device. The page still loads advertising and other resources from the network."
         ]
       ]
     },
     "waterSupplyInterruptionNoticeGuide": {
-      "title": "Water Supply Interruption Notice Printable: Planned Work Notice",
-      "subtitle": "Print a water supply notice: date, time, reason and a request to store water. Also works for planned work notices. Free and made in your browser.",
+      "title": "Water Shut-Off Notice: Water Supply Interruption Notice to Print",
+      "subtitle": "Print a water shut-off notice with date, time, reason and a request to store water, plus sample wording to copy. Also for planned work. Free and private.",
       "faq": [
         [
           "What does the water supply notice include?",
@@ -1975,6 +1991,10 @@
         [
           "Does it include official rules?",
           "No. It is a plain notice. For public works, follow the authority's own notices."
+        ],
+        [
+          "Is there sample wording for a water shut-off notice?",
+          "Yes. The article on this page has a ready water shut-off notice for tank cleaning, a pipeline repair or pump work, with the date, hours and a request to store water. Copy it into the notice text and fill in the brackets."
         ],
         [
           "Is my information uploaded or stored?",
@@ -2017,8 +2037,8 @@
       ]
     },
     "officeCircularTemplateGuide": {
-      "title": "Office Circular Template Printable: Circular Format for Staff",
-      "subtitle": "Print an office circular: reference, date, To line, subject, text and signature. A clean format for staff announcements. Free and made in your browser.",
+      "title": "Office Circular Format: Staff Circular Template to Print",
+      "subtitle": "Office circular format for staff: reference, date, To line, subject, text and signature, plus a sample staff circular to copy. Free and made in your browser.",
       "faq": [
         [
           "What does the office circular include?",
@@ -2043,6 +2063,10 @@
         [
           "Does it follow a legal format?",
           "No. Follow your company's own format if it has one."
+        ],
+        [
+          "What should a staff circular say?",
+          "Its number and date, who it is for, a one-line subject, what changes and from when, what staff must do, and who signed it. A sample circular to all staff about office timings is in the article on this page."
         ],
         [
           "Is my information uploaded or stored?",
@@ -3138,6 +3162,32 @@
           ]
         },
         {
+          "heading": "Sample society notice for residents",
+          "paragraphs": [
+            "A good notice says what is happening, from when, and what residents should do, in a few short lines. Replace the words in square brackets.",
+            "NOTICE",
+            "Ref. No.: [number]   Date: [date]",
+            "Subject: Parking of vehicles in the society premises",
+            "All residents are informed that from [date], vehicles must be parked only in the allotted parking slots. Vehicles parked in the driveway or in front of the gates block the way for others and for emergency vehicles.",
+            "Visitors' vehicles may be parked in the visitors' area near [gate or block]. Residents are requested to tell their guests and drivers.",
+            "We request everyone's cooperation.",
+            "Secretary, [society name]"
+          ]
+        },
+        {
+          "heading": "Hindi sample: सूचना",
+          "paragraphs": [
+            "The same notice in Hindi. The printed sheet uses English letters only, so use the Hindi wording for a handwritten notice, a typed notice or a message to members.",
+            "सूचना",
+            "संदर्भ संख्या: [संख्या]   दिनांक: [तारीख]",
+            "विषय: सोसाइटी परिसर में वाहनों की पार्किंग",
+            "सभी निवासियों को सूचित किया जाता है कि [तारीख] से वाहन केवल अपने निर्धारित पार्किंग स्थान पर ही खड़े करें। रास्ते में या गेट के सामने खड़े वाहन दूसरों और आपातकालीन वाहनों का रास्ता रोकते हैं।",
+            "मेहमानों के वाहन [गेट या ब्लॉक] के पास मेहमान पार्किंग में खड़े किए जा सकते हैं। कृपया अपने मेहमानों और ड्राइवरों को बता दें।",
+            "सभी से सहयोग की अपेक्षा है।",
+            "सचिव, [संस्था का नाम]"
+          ]
+        },
+        {
           "heading": "Why it helps",
           "paragraphs": [
             "A clean notice is read; a messy one is ignored. A standard format makes official messages look consistent."
@@ -3159,6 +3209,64 @@
             "It is a notice of a general body meeting with a date, time, place, an agenda and a signature.",
             "It is drawn in your browser, and nothing you type is uploaded.",
             "Pick the meeting date and type the time and place in boxes instead of editing the text, and switch on a second sheet where each member signs that the notice was received."
+          ]
+        },
+        {
+          "heading": "Sample notice of an annual general body meeting",
+          "paragraphs": [
+            "Copy this wording into the notice text and replace the words in square brackets. Keep only the agenda items your meeting will really take up.",
+            "[Society name], [address]",
+            "NOTICE OF ANNUAL GENERAL BODY MEETING",
+            "Date of notice: [date]",
+            "Notice is hereby given that the Annual General Body Meeting of the members of [society name] will be held on [day, date] at [time] at [place] to transact the following business:",
+            "1. To read and confirm the minutes of the last general body meeting held on [date].",
+            "2. To receive and adopt the audited accounts for the year [year] with the auditor's report.",
+            "3. To approve the budget and the maintenance charges for the year [year].",
+            "4. To appoint the auditor for the year [year] and fix the fee.",
+            "5. Any other matter with the permission of the chair.",
+            "Copies of the accounts can be seen in the society office from [date]. If there is no quorum at the stated time, the meeting will be adjourned as provided in the bye-laws.",
+            "Members are requested to attend on time.",
+            "By order of the Managing Committee, Secretary, [society name]"
+          ]
+        },
+        {
+          "heading": "Sample notice of a special general body meeting",
+          "paragraphs": [
+            "A special (or extraordinary) general body meeting is called between annual meetings for one urgent matter. Its notice names that matter, and only that matter is taken up.",
+            "NOTICE OF SPECIAL GENERAL BODY MEETING",
+            "Notice is hereby given that a Special General Body Meeting of the members of [society name] will be held on [day, date] at [time] at [place] to consider the following matter:",
+            "1. [The matter, for example: approval of repairs to the overhead water tanks at an estimated cost of Rs [amount]].",
+            "This meeting has been called [by the Managing Committee / on the written request of members dated [date]]. No other business will be taken up.",
+            "Secretary, for and on behalf of the Managing Committee, [society name]"
+          ]
+        },
+        {
+          "heading": "General body meeting agenda: the usual items, in order",
+          "paragraphs": [
+            "Most societies follow the same order, so members know what to expect. Pick the items that apply:",
+            "Confirmation of the minutes of the last general body meeting.",
+            "Action taken on the decisions of the last meeting.",
+            "Audited accounts and the auditor's report (at the annual meeting).",
+            "Budget and maintenance charges for the coming year.",
+            "Repairs, works and the quotations received.",
+            "Election of the managing committee, when it is due.",
+            "Any other matter with the permission of the chair. Members who want a matter discussed should give it to the secretary in writing before the meeting, as your bye-laws allow."
+          ]
+        },
+        {
+          "heading": "Hindi sample: वार्षिक आम सभा की सूचना",
+          "paragraphs": [
+            "Many societies put up the same notice in Hindi. Replace the words in square brackets. The printed sheet uses English letters only, so use the Hindi wording for a handwritten notice, a typed notice or a message to members.",
+            "[संस्था का नाम], [पता]",
+            "वार्षिक आम सभा की सूचना",
+            "दिनांक: [सूचना की तारीख]",
+            "सभी सदस्यों को सूचित किया जाता है कि [संस्था का नाम] की वार्षिक आम सभा [दिन, तारीख] को [समय] बजे [स्थान] पर होगी। सभा में इन विषयों पर विचार होगा:",
+            "1. पिछली आम सभा की कार्यवाही पढ़ना और उसकी पुष्टि करना।",
+            "2. वर्ष [वर्ष] के लेखा-परीक्षित हिसाब और लेखा परीक्षक की रिपोर्ट स्वीकार करना।",
+            "3. आने वाले वर्ष का बजट और रखरखाव शुल्क तय करना।",
+            "4. अध्यक्ष की अनुमति से कोई अन्य विषय।",
+            "सभी सदस्यों से अनुरोध है कि समय पर उपस्थित हों।",
+            "प्रबंध समिति के आदेश से, सचिव, [संस्था का नाम]"
           ]
         },
         {
@@ -3186,6 +3294,32 @@
           ]
         },
         {
+          "heading": "Sample maintenance reminder for society members",
+          "paragraphs": [
+            "A reminder works best when it is polite, names the month and the amount, and makes paying easy. Replace the words in square brackets.",
+            "REMINDER: MAINTENANCE CHARGES",
+            "Date: [date]",
+            "Dear Members,",
+            "This is a gentle reminder that maintenance charges of Rs [amount] per flat for [month and year] are due. Members who have not yet paid are requested to pay by [last date].",
+            "You can pay by [cheque in favour of society name / bank transfer to account details / UPI ID] or at the society office between [time] and [time]. Please write your flat number with the payment.",
+            "Members who have already paid may ignore this reminder. Thank you for your cooperation.",
+            "Treasurer, [society name]"
+          ]
+        },
+        {
+          "heading": "Hindi sample: रखरखाव शुल्क का स्मरण पत्र",
+          "paragraphs": [
+            "The same reminder in Hindi. The printed sheet uses English letters only, so use the Hindi wording for a handwritten notice, a typed notice or a message to members.",
+            "स्मरण पत्र: रखरखाव शुल्क",
+            "दिनांक: [तारीख]",
+            "प्रिय सदस्यगण,",
+            "आपको याद दिलाया जाता है कि [महीना और वर्ष] का रखरखाव शुल्क Rs [राशि] प्रति फ्लैट देय है। जिन सदस्यों ने अभी तक भुगतान नहीं किया है, उनसे अनुरोध है कि [अंतिम तारीख] तक भुगतान कर दें।",
+            "भुगतान [चेक / बैंक ट्रांसफर / UPI] से या सोसाइटी कार्यालय में [समय] से [समय] के बीच किया जा सकता है। कृपया भुगतान के साथ अपना फ्लैट नंबर लिखें।",
+            "जिन सदस्यों ने भुगतान कर दिया है, वे इस सूचना पर ध्यान न दें। सहयोग के लिए धन्यवाद।",
+            "कोषाध्यक्ष, [संस्था का नाम]"
+          ]
+        },
+        {
           "heading": "Why it helps",
           "paragraphs": [
             "Most members pay when reminded kindly. A clear notice with the month and the method saves repeated calls."
@@ -3206,6 +3340,19 @@
           "paragraphs": [
             "It is a notice about a planned interruption, with the date, the hours, the reason and an apology.",
             "It is drawn in your browser, and nothing you type is uploaded."
+          ]
+        },
+        {
+          "heading": "Sample water shut-off notice",
+          "paragraphs": [
+            "Say when the water will be off, for how long, why, and what residents should do. Replace the words in square brackets.",
+            "NOTICE",
+            "Date: [date]",
+            "Subject: Water supply shut-off on [day, date]",
+            "All residents are informed that water supply to [all blocks / block name] will be shut off on [day, date] from [time] to [time] for [cleaning of the overhead tanks / repair of the main pipeline / pump maintenance].",
+            "Please store enough water for this period and keep taps closed, so that water is not wasted when the supply comes back.",
+            "If the work finishes early, supply will be restored sooner. We regret the inconvenience.",
+            "Secretary, [society name]"
           ]
         },
         {
@@ -3252,6 +3399,20 @@
           "paragraphs": [
             "It is a circular with a heading, a reference and date, a To line, a subject, text and a signature.",
             "It is drawn in your browser, and nothing you type is uploaded."
+          ]
+        },
+        {
+          "heading": "Sample circular to all staff",
+          "paragraphs": [
+            "A circular is numbered, dated and short. Say what changes, from when, and what staff must do. Replace the words in square brackets.",
+            "CIRCULAR",
+            "Circular No.: [number]/[year]   Date: [date]",
+            "To: All staff",
+            "Subject: Revised office timings from [date]",
+            "All staff are informed that from [date], office hours will be [start time] to [end time], Monday to [day]. The lunch break will be from [time] to [time].",
+            "Heads of departments are requested to plan work and meetings within these hours. Questions may be sent to [name or department].",
+            "Please read this circular and sign the acknowledgement sheet by [date].",
+            "[Name], [Designation]"
           ]
         },
         {

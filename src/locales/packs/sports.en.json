@@ -793,8 +793,8 @@
       ]
     },
     "sportsKhoKhoCourt": {
-      "title": "Kho Kho Court Size: Ground Measurements and Marking Plan",
-      "subtitle": "Kho kho ground size in metres and feet, drawn to scale, with lane widths, pole height, a marking plan, how to play and the playing rules. Free and private.",
+      "title": "Kho Kho Court Size in Feet and Metres: Ground Measurement, Diagonal",
+      "subtitle": "Kho kho court: 27 × 16 m (88 ft 7 in × 52 ft 5.9 in), 432 sq m (about 4,650 sq ft), diagonal 31.38 m, poles 1.2 m high. Drawn to scale with a marking plan.",
       "faq": [
         [
           "What is the size of a kho kho ground?",
@@ -803,6 +803,10 @@
         [
           "What is the kho kho ground size in square feet?",
           "The 27 m by 16 m ground covers 432 square metres, which is about 4,650 square feet. In feet that is 88 ft 7 in long and 52 ft 5.9 in wide, so a plot of about 90 ft by 55 ft is enough for the playing area alone."
+        ],
+        [
+          "What is the diagonal of a kho kho court?",
+          "The diagonal of a 27 m by 16 m kho kho court is 31.38 m, which is 102 ft 11.6 in. When you mark the ground, measure both diagonals from corner to corner: if both are 31.38 m, the corners are square."
         ],
         [
           "How wide are the central lane and the cross lanes?",
@@ -835,8 +839,8 @@
       ]
     },
     "sportsKabaddiCourt": {
-      "title": "Kabaddi Court Size: Men, Women and Sub-Junior Measurements",
-      "subtitle": "Kabaddi court size in metres and feet for men, women and sub-junior courts, drawn to scale, with baulk and bonus lines, a marking plan and rules. Free.",
+      "title": "Kabaddi Court Size in Feet and Metres: Men, Women and Sub-Junior",
+      "subtitle": "Kabaddi court size: men 13 × 10 m (42 ft 7.8 in × 32 ft 9.7 in), women 12 × 8 m, sub-junior 11 × 8 m, with diagonals, baulk and bonus lines, to scale.",
       "faq": [
         [
           "What is the size of a kabaddi court?",
@@ -845,6 +849,10 @@
         [
           "What is the kabaddi court size in square feet?",
           "A men's court of 13 m by 10 m covers 130 square metres, about 1,399 square feet. A women's court of 12 m by 8 m covers 96 square metres, about 1,033 square feet, and a sub-junior court of 11 m by 8 m covers 88 square metres, about 947 square feet."
+        ],
+        [
+          "What is the diagonal of a kabaddi court?",
+          "The diagonal of a men's court (13 m by 10 m) is 16.40 m, or 53 ft 9.7 in. A women's court (12 m by 8 m) has a diagonal of 14.42 m, or 47 ft 3.8 in, and a sub-junior court (11 m by 8 m) 13.60 m, or 44 ft 7.5 in. Both diagonals must match for square corners."
         ],
         [
           "Where are the baulk line and the bonus line?",
@@ -1219,8 +1227,8 @@
       ]
     },
     "sportsSquashCourt": {
-      "title": "Squash Court Size: Singles and Doubles Dimensions and Wall Heights",
-      "subtitle": "Squash court size in metres and feet for singles and doubles courts, drawn to scale, with wall heights, tin height and the service line. Free and private.",
+      "title": "Squash Court Dimensions: Singles and Doubles Size, Wall Heights",
+      "subtitle": "Squash court dimensions: singles 9.75 × 6.4 m (about 32 × 21 ft), doubles 13.72 × 7.62 m (about 45 × 25 ft), with front wall, tin and service line heights.",
       "faq": [
         [
           "What is the size of a squash court?",
@@ -1561,8 +1569,8 @@
       ]
     },
     "fixturesKnockout6": {
-      "title": "Knockout Bracket for 6 Teams: Draw, Byes and Match List",
-      "subtitle": "Knockout bracket for 6 teams: 5 matches in 3 rounds, with 2 byes. Seeded so the top teams meet late. Copy it and pick the winners.",
+      "title": "Knockout Fixture for 6 Teams: Bracket, Byes and Match List",
+      "subtitle": "Knockout fixture and bracket for 6 teams: 5 matches in 3 rounds, with 2 byes. Seeded so the top teams meet late. Copy it and pick the winners.",
       "faq": [
         [
           "How many matches are there in a knockout with 6 teams?",
@@ -1599,8 +1607,8 @@
       ]
     },
     "fixturesKnockout8": {
-      "title": "Knockout Bracket for 8 Teams: Draw, Byes and Match List",
-      "subtitle": "Knockout bracket for 8 teams: 7 matches in 3 rounds. Seeded so the top teams meet late. Copy it and pick the winners.",
+      "title": "Knockout Fixture for 8 Teams: Bracket, Byes and Match List",
+      "subtitle": "Knockout fixture and bracket for 8 teams: 7 matches in 3 rounds. Seeded so the top teams meet late. Copy it and pick the winners.",
       "faq": [
         [
           "How many matches are there in a knockout with 8 teams?",
@@ -1637,8 +1645,8 @@
       ]
     },
     "fixturesKnockout10": {
-      "title": "Knockout Bracket for 10 Teams: Draw, Byes and Match List",
-      "subtitle": "Knockout bracket for 10 teams: 9 matches in 4 rounds, with 6 byes. Seeded so the top teams meet late. Copy it and pick the winners.",
+      "title": "Knockout Fixture for 10 Teams: Bracket, Byes and Match List",
+      "subtitle": "Knockout fixture and bracket for 10 teams: 9 matches in 4 rounds, with 6 byes. Seeded so the top teams meet late. Copy it and pick the winners.",
       "faq": [
         [
           "How many matches are there in a knockout with 10 teams?",
@@ -1675,8 +1683,8 @@
       ]
     },
     "fixturesKnockout12": {
-      "title": "Knockout Bracket for 12 Teams: Draw, Byes and Match List",
-      "subtitle": "Knockout bracket for 12 teams: 11 matches in 4 rounds, with 4 byes. Seeded so the top teams meet late. Copy it and pick the winners.",
+      "title": "Knockout Fixture for 12 Teams: Bracket, Byes and Match List",
+      "subtitle": "Knockout fixture and bracket for 12 teams: 11 matches in 4 rounds, with 4 byes. Seeded so the top teams meet late. Copy it and pick the winners.",
       "faq": [
         [
           "How many matches are there in a knockout with 12 teams?",
@@ -1713,8 +1721,8 @@
       ]
     },
     "fixturesKnockout16": {
-      "title": "Knockout Bracket for 16 Teams: Draw, Byes and Match List",
-      "subtitle": "Knockout bracket for 16 teams: 15 matches in 4 rounds. Seeded so the top teams meet late. Copy it and pick the winners.",
+      "title": "Knockout Fixture for 16 Teams: Bracket, Byes and Match List",
+      "subtitle": "Knockout fixture and bracket for 16 teams: 15 matches in 4 rounds. Seeded so the top teams meet late. Copy it and pick the winners.",
       "faq": [
         [
           "How many matches are there in a knockout with 16 teams?",

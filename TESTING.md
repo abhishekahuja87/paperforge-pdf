@@ -1679,3 +1679,11 @@ Needs `pnpm add @breezystack/lamejs` first (MP3). Use a 20-second MP3 and a shor
 - [ ] Excel maker: Full screen shows the sheet with its tabs; switching tabs works inside it.
 - [ ] WhatsApp chat to PDF (after loading the sample) and Grayscale PDF (after choosing a PDF): Full screen shows the page as drawn.
 - [ ] PDF table to Excel and JSON to CSV: Full screen shows the table with more rows.
+
+## Search wording and sample notices (2026-12-04)
+
+- Checked: every new description is 160 characters or fewer; the browser tab title and description of the meeting notice page show the new wording; the Hindi sample opens and reads correctly at 536 px; the sample text is in the pre-rendered build; check-page-text passes (no society page pair near the limit).
+- [ ] Kho kho, kabaddi, squash, knockout 6 to 16, audio cutter and joiner, planner maker, office circular, meeting notice, society notice, maintenance reminder and water notice: the tab title and the line under the heading show the new wording.
+- [ ] Kho kho and kabaddi: the diagonal question gives 31.38 m (102 ft 11.6 in) and 16.40, 14.42 and 13.60 m.
+- [ ] Meeting notice page: the article has the annual meeting sample, the special meeting sample, the usual agenda and the Hindi sample; the two new questions are above the privacy question.
+- [ ] Society notice, maintenance reminder, office circular and water notice pages: each sample reads well and can be pasted into the notice text box; Hindi letters pasted into the printable come out as question marks in the PDF, which is why the page says to use the Hindi wording elsewhere.
