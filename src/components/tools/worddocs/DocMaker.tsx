@@ -11,13 +11,14 @@ import { formatBytes } from '../../../lib/browserTools';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { useResultFile } from '../../../lib/useResultFile';
 import { buildDocx } from '../../../lib/docx/write';
-import { plain } from '../../../lib/docx/model';
+import { plain, type DocImage } from '../../../lib/docx/model';
 import { hasBrackets, resolveDate, type DocInput } from '../../../lib/docs/kit';
 import T from '../../../locales/packs/worddocs.text.en.json';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { buttonClass, inputClass, useRegion } from '../workbooks/shared';
 import { DesignPicker } from './DesignPicker';
 import { DocLarge, DocPreview } from './DocPreview';
+import { PhotoField } from './PhotoField';
 import type { DocField, DocSpec, DocStarter } from './docSpec';
 
 const c = T.common;
@@ -43,21 +44,23 @@ export const DocMaker: React.FC<{ spec: DocSpec }> = ({ spec }) => {
   const starterIds = Object.keys(spec.starters);
   const [starterId, setStarterId] = useState(starterIds[0]!);
   const [state, setState] = useState(() => resolve(spec.starters[starterIds[0]!]!));
-  const [look, setLook] = useState('classic');
+  const [look, setLook] = useState(spec.look ?? 'classic');
+  const [photos, setPhotos] = useState<Record<string, DocImage>>({});
+  const setPhoto = (key: string, img: DocImage | undefined) => setPhotos((p) => { if (p[key]) URL.revokeObjectURL(p[key]!.url); const n = { ...p }; if (img) n[key] = img; else delete n[key]; return n; });
   const [region] = useRegion();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [notice, setNotice] = useState(false);
   const justReset = useRef(false);
   const output = useResultFile();
-  const input: DocInput = useMemo(() => ({ values: state.values, lists: state.lists, look, region }), [state, look, region]);
+  const input: DocInput = useMemo(() => ({ values: state.values, lists: state.lists, look, region, photos }), [state, look, region, photos]);
   const deferred = useDeferredValue(input);
   const doc = useMemo(() => spec.build(deferred), [spec, deferred]);
-  const version = JSON.stringify([state, look, region.date, region.paper]);
+  const version = JSON.stringify([state, look, region.date, region.paper, Object.entries(photos).map(([k, p]) => [k, p.url])]);
   useEffect(() => { output.clear(); setMessage(''); setNotice(justReset.current); justReset.current = false; }, [version]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const chooseStarter = (id: string) => { setStarterId(id); setState(resolve(spec.starters[id]!)); };
-  const startAgain = () => { justReset.current = true; setLook('classic'); setNotice(true); chooseStarter(starterId); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const startAgain = () => { justReset.current = true; setLook(spec.look ?? 'classic'); Object.keys(photos).forEach((k) => setPhoto(k, undefined)); setNotice(true); chooseStarter(starterId); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const setValue = (key: string, v: string) => setState((s) => ({ ...s, values: { ...s.values, [key]: v } }));
   const setCell = (list: string, row: number, key: string, v: string) => setState((s) => ({ ...s, lists: { ...s.lists, [list]: (s.lists[list] ?? []).map((r, i) => (i === row ? { ...r, [key]: v } : r)) } }));
   const addRow = (list: string, max: number) => setState((s) => ((s.lists[list] ?? []).length >= max ? s : { ...s, lists: { ...s.lists, [list]: [...(s.lists[list] ?? []), {}] } }));
@@ -99,7 +102,7 @@ export const DocMaker: React.FC<{ spec: DocSpec }> = ({ spec }) => {
           {spec.form.groups.map((g, index) => (
             <MakerSection key={g.title} step={step++} title={g.title} summary={short(g.fields.map((f) => state.values[f.key] ?? ''))} openAlways={index === 0} openOnDesktop>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {g.fields.map((f) => <div key={f.key} className={f.kind === 'textarea' ? 'sm:col-span-2' : ''}><Field f={f} value={state.values[f.key] ?? ''} onChange={(v) => setValue(f.key, v)} /></div>)}
+                {g.fields.map((f) => <div key={f.key} className={f.kind === 'textarea' || f.kind === 'photo' ? 'sm:col-span-2' : ''}>{f.kind === 'photo' ? <PhotoField label={f.label} hint={f.hint} ratio={f.ratio} image={photos[f.key]} onChange={(img) => setPhoto(f.key, img)} /> : <Field f={f} value={state.values[f.key] ?? ''} onChange={(v) => setValue(f.key, v)} />}</div>)}
               </div>
             </MakerSection>
           ))}

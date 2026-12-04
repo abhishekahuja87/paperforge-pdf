@@ -1,8 +1,9 @@
 /** Builds a long document skeleton (cover page, contents, numbered headings, prompts and tables) for the Word templates. */
-import type { Block, Cell, DocModel, Para } from '../docx/model';
+import type { Block, Cell, DocImage, DocModel, Para } from '../docx/model';
 import type { Region } from '../workbooks/region';
 import { clean, longDate, P } from './kit';
 import { designOf, headingPara, titleBlocks } from './designs';
+import { sized } from './photo';
 
 export interface TplTable { headers: string[]; rows: number; widths?: number[] }
 export interface TplSection { id: string; h: string; text: string; level: 1 | 2; table?: TplTable }
@@ -11,6 +12,8 @@ export interface TplInput {
   title: string; subtitle: string; org: string; author: string; date: string; version: string;
   cover: boolean; contents: boolean; pageNumbers: boolean; numbered: boolean; contentsHeading: string; preparedBy: string; versionLabel: string;
   font: string; design: string; picks: TplPick[]; custom: { h: string; text: string }[]; region: Region;
+  /** A logo for the title page, or above the title when there is no title page. */
+  logo?: DocImage;
 }
 
 /** Lines of a box as paragraphs. A line that starts with a dash or a bullet becomes a bullet. */
@@ -47,9 +50,10 @@ export function buildTemplate(i: TplInput): DocModel {
   const when = longDate(i.date, i.region);
   if (i.cover) {
     const facts = [clean(i.org), clean(i.author) ? `${i.preparedBy} ${clean(i.author)}` : '', when, clean(i.version) ? `${i.versionLabel} ${clean(i.version)}` : ''].filter(Boolean);
-    blocks.push(...titleBlocks(d, title, clean(i.subtitle), facts));
+    blocks.push(...titleBlocks(d, title, clean(i.subtitle), facts, i.logo));
     blocks.push({ type: 'break' });
   } else {
+    if (i.logo) blocks.push(P([{ text: '', image: sized(i.logo, 26) }], { after: 8 }));
     blocks.push(P(title, { size: 24, bold: true, color: accent, after: 4, ...(d.cover === 'side' ? { bar: d.accent2 } : {}) }));
     if (clean(i.subtitle)) blocks.push(P(clean(i.subtitle), { size: 13, color: '595959', after: 4 }));
     const meta = [clean(i.org), clean(i.author), when, clean(i.version) ? `${i.versionLabel} ${clean(i.version)}` : ''].filter(Boolean).join('  |  ');
@@ -66,5 +70,5 @@ export function buildTemplate(i: TplInput): DocModel {
     blocks.push(...body(s.text));
     if (s.table) { blocks.push(tableOf(s.table, accent)); blocks.push(P('', { after: 6 })); }
   });
-  return { title, blocks, paper: i.region.paper === 'letter' ? 'letter' : 'a4', font: i.font || d.font, size: 11, margin: 22, pageNumbers: i.pageNumbers, coverPage: i.cover };
+  return { title, blocks, paper: i.region.paper === 'letter' ? 'letter' : 'a4', font: i.font || d.font, size: 11, margin: 22, pageNumbers: i.pageNumbers, coverPage: i.cover, background: d.page };
 }

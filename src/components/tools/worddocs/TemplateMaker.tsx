@@ -19,14 +19,20 @@ import { buttonClass, inputClass, useRegion } from '../workbooks/shared';
 import { designOf } from '../../../lib/docs/designs';
 import { DesignPicker } from './DesignPicker';
 import { DocLarge, DocPreview } from './DocPreview';
+import { PhotoField } from './PhotoField';
+import type { DocImage } from '../../../lib/docx/model';
 
 const c = T.common;
 export interface TemplateDef { id: string; file: string; title: string; subtitle: string; sections: TplSection[] }
 type Custom = { h: string; text: string };
 interface State { title: string; subtitle: string; org: string; author: string; date: string; version: string; cover: boolean; contents: boolean; pageNumbers: boolean; numbered: boolean; font: string; design: string; on: Record<string, boolean>; text: Record<string, string>; custom: Custom[] }
 
+/** The design each template starts with, so every document has its own look before anyone changes it. */
+const LOOKS: Record<string, string> = {'project-proposal': 'executive', 'project-report': 'paper', 'business-plan': 'midnight', sop: 'sky', 'job-description': 'columnist', 'company-policy': 'board', 'case-study': 'botanic', 'internship-report': 'ocean', 'event-plan': 'terracotta', 'status-report': 'teal', 'marketing-plan': 'sunset', 'lesson-plan': 'sage', 'seminar-report': 'lavender', 'product-requirements': 'modern', 'training-manual': 'forest', 'grant-proposal': 'heritage'};
+const lookOf = (t: TemplateDef): string => LOOKS[t.id] ?? 'classic';
+
 const initial = (t: TemplateDef): State => ({
-  title: t.title, subtitle: t.subtitle, org: '', author: '', date: isoFrom(new Date(), 0), version: '1.0', cover: true, contents: true, pageNumbers: true, numbered: true, font: 'Calibri', design: 'classic',
+  title: t.title, subtitle: t.subtitle, org: '', author: '', date: isoFrom(new Date(), 0), version: '1.0', cover: true, contents: true, pageNumbers: true, numbered: true, font: designOf(lookOf(t)).font, design: lookOf(t),
   on: Object.fromEntries(t.sections.map((s) => [s.id, true])), text: Object.fromEntries(t.sections.map((s) => [s.id, s.text])), custom: [],
 });
 
@@ -40,6 +46,8 @@ const Tick: React.FC<{ label: string; hint?: string; checked: boolean; onChange:
 /** One page for every long Word template: set the title page, tick the sections, edit the prompts, check the preview, make the .docx. */
 export const TemplateMaker: React.FC<{ template: TemplateDef }> = ({ template }) => {
   const [state, setState] = useState(() => initial(template));
+  const [logo, setLogoImage] = useState<DocImage | undefined>();
+  const setLogo = (img: DocImage | undefined) => setLogoImage((old) => { if (old && old !== img) URL.revokeObjectURL(old.url); return img; });
   const [open, setOpen] = useState<string>('');
   const [region] = useRegion();
   const [busy, setBusy] = useState(false);
@@ -51,11 +59,11 @@ export const TemplateMaker: React.FC<{ template: TemplateDef }> = ({ template })
   const input = useMemo(() => ({
     title: state.title, subtitle: state.subtitle, org: state.org, author: state.author, date: state.date, version: state.version, cover: state.cover, contents: state.contents, pageNumbers: state.pageNumbers, numbered: state.numbered,
     contentsHeading: c.contentsHeading, preparedBy: c.preparedBy, versionLabel: c.versionLabel, font: state.font, design: state.design, region,
-    picks: template.sections.map((section) => ({ section, on: state.on[section.id] ?? false, text: state.text[section.id] ?? '' })), custom: state.custom,
-  }), [state, template, region]);
+    picks: template.sections.map((section) => ({ section, on: state.on[section.id] ?? false, text: state.text[section.id] ?? '' })), custom: state.custom, logo,
+  }), [state, template, region, logo]);
   const deferred = useDeferredValue(input);
   const doc = useMemo(() => buildTemplate(deferred), [deferred]);
-  const version = JSON.stringify([state, region.date, region.paper]);
+  const version = JSON.stringify([state, region.date, region.paper, logo?.url]);
   useEffect(() => { output.clear(); setMessage(''); setNotice(justReset.current); justReset.current = false; }, [version]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const picked = Object.values(state.on).filter(Boolean).length + state.custom.filter((x) => x.h.trim() || x.text.trim()).length;
@@ -85,6 +93,7 @@ export const TemplateMaker: React.FC<{ template: TemplateDef }> = ({ template })
                 <label key={k} className="block text-xs font-semibold text-slate-700">{label}<input type="text" value={state[k]} maxLength={120} onChange={(e) => set(k, e.target.value)} className={inputClass} /></label>
               ))}
               <label className="block text-xs font-semibold text-slate-700">{c.date}<input type="date" value={state.date} onChange={(e) => set('date', e.target.value)} className={inputClass} /></label>
+              <div className="sm:col-span-2"><PhotoField label={c.logo} hint={c.logoHint} ratio={1} image={logo} onChange={setLogo} /></div>
             </div>
           </MakerSection>
 
@@ -142,7 +151,7 @@ export const TemplateMaker: React.FC<{ template: TemplateDef }> = ({ template })
             <MainActionButton onClick={() => void make()} disabled={busy || picked === 0} busy={busy} busyLabel={c.preparing}><Download className="h-5 w-5" aria-hidden="true" />{c.download}</MainActionButton>
             {message && <Note>{message}</Note>}
             {output.result && <SaveResult href={output.result.url} name={output.result.name} label={c.ready} saveLabel={c.save} detail={output.result.detail} />}
-            <div className="flex flex-wrap gap-2"><ConfirmButton label={c.startAgain} confirmLabel={c.startAgainConfirm} onConfirm={() => { justReset.current = true; setNotice(true); setState(initial(template)); setOpen(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }} disabled={busy} /></div>
+            <div className="flex flex-wrap gap-2"><ConfirmButton label={c.startAgain} confirmLabel={c.startAgainConfirm} onConfirm={() => { justReset.current = true; setNotice(true); setState(initial(template)); setLogo(undefined); setOpen(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }} disabled={busy} /></div>
             {notice && <p role="status" className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700">{c.startedAgain}</p>}
           </>
         )}>

@@ -1,8 +1,8 @@
 /** Small helpers the Word document makers share. */
-import type { Para, Run } from '../docx/model';
+import type { DocImage, Para, Run } from '../docx/model';
 import type { Region } from '../workbooks/region';
 
-export interface DocInput { values: Record<string, string>; lists: Record<string, Record<string, string>[]>; look: string; region: Region }
+export interface DocInput { values: Record<string, string>; lists: Record<string, Record<string, string>[]>; look: string; region: Region; /** Pictures from the photo fields, by field key. */ photos?: Record<string, DocImage> }
 
 export const P = (runs: string | Run[], o: Partial<Para> = {}): Para => ({ type: 'p', runs, ...o });
 export const clean = (s: string | undefined): string => (s ?? '').trim();

@@ -24,6 +24,10 @@ export const WORDDOCS_TOOLS: PackTool[] = [
     keywords: ['notice format word', 'school circular format', 'notice writing format', 'office notice template', 'society notice format', 'circular format in word', 'notice for residents', 'notice board notice template', 'parents notice format', 'notice docx', 'official notice sample', 'notice for staff'],
   }, worddocs.toolCatalog),
   definePackTool({
+    id: 'trip-planner-word-template', kind: 'docTrip', guideKey: 'tripWordGuide', category: 'business', icon: 'file-text', tier: 'popular',
+    keywords: ['trip planner template word', 'travel itinerary word format', 'day by day itinerary template', 'trip plan with photos', 'holiday planner docx', 'family trip planner', 'travel planner with budget', 'packing list and itinerary', 'tour plan format', 'travel itinerary download', 'editable trip planner', 'vacation planner word'],
+  }, worddocs.toolCatalog),
+  definePackTool({
     id: 'project-proposal-word-template', kind: 'tplProjectProposal', guideKey: 'projectProposalWordTemplateGuide', category: 'business', icon: 'file-text', tier: 'popular',
     keywords: ['project proposal format in word', 'project proposal sample', 'proposal for client template', 'project proposal docx', 'project proposal template', 'project proposal word template', 'project proposal format', 'project proposal download', 'free project proposal template', 'editable project proposal', 'project proposal with headings', 'project proposal with contents page'],
   }, worddocs.toolCatalog),
