@@ -1,12 +1,12 @@
 import React from 'react';
 
 /** A plain table of text cells for previews: sticky header, long cells cut short (the full text shows on hover). */
-export const DataTable: React.FC<{ caption: string; columns: string[]; rows: string[][]; maxRows?: number; maxColumns?: number }> = ({ caption, columns, rows, maxRows = 25, maxColumns = 14 }) => {
+export const DataTable: React.FC<{ caption: string; columns: string[]; rows: string[][]; maxRows?: number; maxColumns?: number; tall?: boolean }> = ({ caption, columns, rows, maxRows = 25, maxColumns = 14, tall = false }) => {
   const shownColumns = columns.slice(0, maxColumns);
   const shownRows = rows.slice(0, maxRows);
   return (
     <div>
-      <div className="max-h-80 overflow-auto rounded-xl border border-slate-200">
+      <div className={`${tall ? '' : 'max-h-80 '}overflow-auto rounded-xl border border-slate-200`}>
         <table className="w-full min-w-[28rem] border-collapse text-left text-xs">
           <caption className="sr-only">{caption}</caption>
           <thead className="sticky top-0 bg-slate-100 text-slate-700">

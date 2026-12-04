@@ -130,7 +130,7 @@ export const JsonToCsv: React.FC = () => {
         ]} />
       </>}
       panel={(
-        <ResultPanel title="CSV preview" status={`${table.rows.length.toLocaleString('en-IN')} rows · ${kept.length} columns`} error={kept.length === 0 ? 'Select at least one column.' : undefined}>
+        <ResultPanel title="CSV preview" large={kept.length > 0 ? <div className="rounded-xl bg-white p-2"><DataTable caption="The first rows of the CSV" columns={previewIndexes.map((column) => column.name)} rows={table.rows.map((row) => previewIndexes.map((column) => row[column.index] ?? ''))} maxRows={200} maxColumns={60} tall /></div> : undefined} status={`${table.rows.length.toLocaleString('en-IN')} rows · ${kept.length} columns`} error={kept.length === 0 ? 'Select at least one column.' : undefined}>
           {kept.length > 0 && <DataTable caption="The first rows of the CSV" columns={previewIndexes.map((column) => column.name)} rows={table.rows.map((row) => previewIndexes.map((column) => row[column.index] ?? ''))} />}
           {(!saved.result || outdated) && <MainActionButton onClick={convert} disabled={kept.length === 0} busy={busy} busyLabel="Converting...">Convert to CSV</MainActionButton>}
           {saved.result && (

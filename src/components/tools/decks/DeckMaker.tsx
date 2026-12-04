@@ -125,7 +125,7 @@ export const DeckMaker: React.FC<{ spec: DeckSpec }> = ({ spec }) => {
         </>
       )}
       panel={(
-        <OfficePanel status={slideCount} action={(
+        <OfficePanel status={slideCount} large={<DeckPreview deck={built.deck} oneColumn />} action={(
           <>
             <MainActionButton onClick={() => void make()} disabled={busy || !hasSlides} busy={busy} busyLabel={c.preparing}><Download className="h-5 w-5" aria-hidden="true" />{c.download}</MainActionButton>
             {message && <Note>{message}</Note>}

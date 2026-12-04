@@ -1,7 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Maximize2, X } from 'lucide-react';
-import T from '../../../locales/packs/worddocs.text.en.json';
-import { buttonClass } from '../workbooks/shared';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { PAPER, runsOf, type Block, type DocModel, type Para, type Run } from '../../../lib/docx/model';
 
 const PAGE_PX = 600;
@@ -56,27 +53,12 @@ const FitPage: React.FC<{ doc: DocModel; max: number; minScale?: number }> = ({ 
   );
 };
 
-const c = T.common;
-/** The document drawn as a page that fits the screen, from the same description that is saved as the Word file. A button opens a larger view. Line breaks can differ a little in Word. */
-export const DocPreview: React.FC<{ doc: DocModel; box?: string }> = ({ doc, box = 'rounded-xl bg-slate-100 p-2 sm:p-4' }) => {
-  const [big, setBig] = useState(false);
-  useEffect(() => {
-    if (!big) return undefined;
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setBig(false); };
-    window.addEventListener('keydown', key);
-    const before = document.body.style.overflow; document.body.style.overflow = 'hidden';
-    return () => { window.removeEventListener('keydown', key); document.body.style.overflow = before; };
-  }, [big]);
-  return (
-    <div className="space-y-2">
-      <div className={box}><FitPage doc={doc} max={1} /></div>
-      <button type="button" onClick={() => setBig(true)} className={`${buttonClass} gap-2`}><Maximize2 className="h-4 w-4" aria-hidden="true" />{c.zoom}</button>
-      {big && (
-        <div role="dialog" aria-modal="true" aria-label={c.zoom} className="fixed inset-0 z-50 flex flex-col bg-slate-900/80">
-          <div className="flex items-center justify-between px-3 py-2 text-white"><span className="text-sm font-semibold">{c.zoomHint}</span><button type="button" onClick={() => setBig(false)} className="inline-flex min-h-10 items-center gap-1 rounded-lg bg-white px-3 text-sm font-bold text-slate-900"><X className="h-4 w-4" aria-hidden="true" />{c.zoomClose}</button></div>
-          <div className="flex-1 overflow-auto p-2" style={{ touchAction: 'pan-x pan-y pinch-zoom' }}><div className="mx-auto" style={{ width: 'min(100%, 1000px)', minWidth: 'min(100%, 720px)' }}><FitPage doc={doc} max={1.7} minScale={1.2} /></div></div>
-        </div>
-      )}
-    </div>
-  );
-};
+/** The document drawn as a page that fits the panel, from the same description that is saved as the Word file. Line breaks can differ a little in Word. */
+export const DocPreview: React.FC<{ doc: DocModel; box?: string }> = ({ doc, box = 'rounded-xl bg-slate-100 p-2 sm:p-4' }) => (
+  <div className={box}><FitPage doc={doc} max={1} /></div>
+);
+
+/** The same page as large as the screen allows, for the Full screen view (pinch to zoom on a phone). */
+export const DocLarge: React.FC<{ doc: DocModel }> = ({ doc }) => (
+  <div className="mx-auto" style={{ width: 'min(100%, 1000px)' }}><FitPage doc={doc} max={1.7} /></div>
+);

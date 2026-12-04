@@ -17,7 +17,7 @@ import T from '../../../locales/packs/worddocs.text.en.json';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { buttonClass, inputClass, useRegion } from '../workbooks/shared';
 import { DesignPicker } from './DesignPicker';
-import { DocPreview } from './DocPreview';
+import { DocLarge, DocPreview } from './DocPreview';
 import type { DocField, DocSpec, DocStarter } from './docSpec';
 
 const c = T.common;
@@ -130,7 +130,7 @@ export const DocMaker: React.FC<{ spec: DocSpec }> = ({ spec }) => {
         </>
       )}
       panel={(
-        <OfficePanel action={(
+        <OfficePanel large={<DocLarge doc={doc} />} action={(
           <>
             <MainActionButton onClick={() => void make()} disabled={busy || empty} busy={busy} busyLabel={c.preparing}><Download className="h-5 w-5" aria-hidden="true" />{c.download}</MainActionButton>
             {message && <Note>{message}</Note>}

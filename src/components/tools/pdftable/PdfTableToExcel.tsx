@@ -66,6 +66,16 @@ export const PdfTableToExcel: React.FC = () => {
   };
 
   const firstSheet = table?.sheets[0];
+  const previewTable = (
+    <table className="min-w-full text-left text-xs">
+      <tbody>
+        {(firstSheet?.rows ?? []).slice(0, PREVIEW_ROWS).map((row, r) => (
+          <tr key={r} className={r === 0 ? 'bg-slate-100 font-bold' : r % 2 ? 'bg-slate-50' : 'bg-white'}>
+            {row.map((cell, c) => <td key={c} className={`whitespace-nowrap px-2 py-1.5 text-slate-900 ${typeof cell === 'number' ? 'text-right tabular-nums' : ''}`}>{String(cell)}</td>)}
+          </tr>))}
+      </tbody>
+    </table>
+  );
   if (!file) return (
     <div className="min-w-0">
       {passwordDialog}
@@ -110,23 +120,14 @@ export const PdfTableToExcel: React.FC = () => {
           )}
         </>}
         panel={(
-          <MediaPanel title={ui.preview.replace(/^\d+\.\s+/, '')}>
+          <MediaPanel title={ui.preview.replace(/^\d+\.\s+/, '')} large={table && hasText ? <div className="overflow-auto rounded-xl border border-slate-200 bg-white">{previewTable}</div> : undefined}>
             {!(table && hasText) && <p className="text-xs text-slate-600">{ui.previewEmpty}</p>}
             {table && hasText && (
               <>
               <p className="text-xs font-semibold text-slate-800">{ui.summary.replace('{rows}', String(table.rows)).replace('{columns}', String(table.columns)).replace('{pages}', String(table.pages))}</p>
               {!table.foundColumns && <Note>{ui.noTable}</Note>}
               {!options.merge && table.sheets.length > 1 && <p className="text-[11px] text-slate-500">{ui.sheetsNote.replace('{sheets}', String(table.sheets.length))}</p>}
-              <div className="max-h-96 overflow-auto rounded-xl border border-slate-200">
-                <table className="min-w-full text-left text-xs">
-                  <tbody>
-                    {(firstSheet?.rows ?? []).slice(0, PREVIEW_ROWS).map((row, r) => (
-                      <tr key={r} className={r === 0 ? 'bg-slate-100 font-bold' : r % 2 ? 'bg-slate-50' : 'bg-white'}>
-                        {row.map((cell, c) => <td key={c} className={`whitespace-nowrap px-2 py-1.5 text-slate-900 ${typeof cell === 'number' ? 'text-right tabular-nums' : ''}`}>{String(cell)}</td>)}
-                      </tr>))}
-                  </tbody>
-                </table>
-              </div>
+              <div className="max-h-96 overflow-auto rounded-xl border border-slate-200">{previewTable}</div>
               <p className="text-[11px] text-slate-500">{ui.previewHint}</p>
               <MainActionButton onClick={() => void save()}><FileText className="h-5 w-5" aria-hidden="true" />{ui.make.replace('{type}', output === 'xlsx' ? 'Excel' : 'CSV')}</MainActionButton>
               {result.result && <SaveResult href={result.result.url} name={result.result.name} label={ui.ready} saveLabel={result.result.key === 'csv' ? ui.saveCsv : ui.saveXlsx} detail={result.result.detail} />}
