@@ -1,13 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { ScanLine } from 'lucide-react';
 import { FileDropZone } from '../../common/FileDropZone';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 import { formatBytes } from '../../../lib/browserTools';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { useResultFile } from '../../../lib/useResultFile';
@@ -184,15 +185,19 @@ export const OmrGrader: React.FC = () => {
   );
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.start}</h2>
+    // The printable makers' layout: the steps as numbered sections on the left (the sheet keeps its own preview and
+    // Save PDF in step 2), and on the right a sticky panel with the marks summary, Save results and Start again.
+    <MediaLayout
+      options={<>
+      <MakerSection step={1} title={ui.start} summary={activeStarter ? starters[activeStarter].label : undefined} openOnDesktop rememberAs="omr-start">
+      <div className="space-y-3">
         <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => pickStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
         <p className="text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p>
-      </section>
+      </div>
+      </MakerSection>
 
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.printTitle}</h2>
+      <MakerSection step={2} title={ui.printTitle} summary={saved.title || undefined} openOnDesktop rememberAs="omr-print">
+      <div className="space-y-3">
         <p className="text-[11px] text-slate-500">{ui.printHint}</p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="block text-xs font-semibold text-slate-700">{ui.sheetTitle}<input type="text" maxLength={40} value={saved.title} onChange={(event) => change({ title: event.target.value })} className={inputClass} /></label>
@@ -201,17 +206,19 @@ export const OmrGrader: React.FC = () => {
         <div className="flex justify-center rounded-xl bg-slate-200 p-2"><canvas ref={preview} role="img" aria-label={ui.previewLabel} className="h-auto w-full max-w-xs rounded bg-white shadow" style={{ aspectRatio: '210 / 297' }} /></div>
         <MainActionButton onClick={() => void savePdf()} disabled={making > 0}><ScanLine className="h-5 w-5" aria-hidden="true" />{making > 0 ? ui.makingPdf.replace('{done}', String(making)).replace('{total}', String(clamp(saved.copies, 1, 200))) : ui.savePdf}</MainActionButton>
         {sheetPdf.result && <SaveResult href={sheetPdf.result.url} name={sheetPdf.result.name} label={ui.pdfReady} saveLabel={ui.savePdfButton} detail={sheetPdf.result.detail} />}
-      </section>
+      </div>
+      </MakerSection>
 
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.keyTitle}</h2>
+      <MakerSection step={3} title={ui.keyTitle} summary={`${keyCount} / ${layout.questions}`} openAlways rememberAs="omr-key">
+      <div className="space-y-3">
         <p className="text-[11px] text-slate-500">{ui.keyHint}</p>
         <textarea value={keyText} onChange={(event) => { results.clear(); setKeyText(event.target.value); }} rows={3} spellCheck={false} aria-label={ui.keyTitle} placeholder={ui.keyPlaceholder} className="w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-sm uppercase text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
         <p className="text-xs font-semibold text-slate-800">{ui.keyCount.replace('{count}', String(keyCount)).replace('{total}', String(layout.questions))}</p>
-      </section>
+      </div>
+      </MakerSection>
 
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.photosTitle}</h2>
+      <MakerSection step={4} title={ui.photosTitle} summary={entries.length > 0 ? String(entries.length) : undefined} openAlways rememberAs="omr-photos">
+      <div className="space-y-3">
         <p className="text-[11px] text-slate-500">{ui.photosHint}</p>
         <FileDropZone accept="image/*" multiple onFiles={(files) => void readFiles(files)} />
         <div className="flex flex-wrap items-center gap-2"><button type="button" onClick={() => void trySample()} disabled={!!reading} className={buttonClass}>{ui.trySample}</button><span className="text-[11px] text-slate-500">{ui.sampleNote}</span></div>
@@ -246,11 +253,11 @@ export const OmrGrader: React.FC = () => {
             );
           })}
         </ul>
-      </section>
+      </div>
+      </MakerSection>
 
-      <section className={card}>
-        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
-          <div className="mt-3 space-y-3">
+      <MakerSection step={5} title={ui.more} rememberAs="omr-more">
+          <div className="space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {numberField(ui.questions, saved.questions, (value) => change({ questions: Math.round(value) }, true), 1, 100)}
               {numberField(ui.digits, saved.digits, (value) => change({ digits: Math.round(value) }, true), 2, 5)}
@@ -266,17 +273,20 @@ export const OmrGrader: React.FC = () => {
             <Toggle label={ui.includeAnswers} checked={saved.includeAnswers} onChange={(value) => change({ includeAnswers: value })} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(value) => change({ output: value as OutputId })} options={[{ value: 'xlsx', label: ui.outputs.xlsx }, { value: 'csv', label: ui.outputs.csv }]} /></div>
           </div>
-        </AdvancedOptions>
-      </section>
-
-      <section className={`${card} space-y-3`}>
+      </MakerSection>
+      </>}
+      panel={
+      <MediaPanel title="Your results">
+      <div className="space-y-3">
         {read.length > 0 && graded.length > 0 && <p className="text-xs font-semibold text-slate-800">{ui.summary.replace('{sheets}', String(read.length)).replace('{average}', String(average))}</p>}
         <MainActionButton onClick={() => void saveResults()} disabled={read.length === 0}>{ui.saveResults.replace('{type}', saved.output === 'xlsx' ? 'Excel' : 'CSV')}</MainActionButton>
         {results.result && <SaveResult href={results.result.url} name={results.result.name} label={ui.resultsReady} saveLabel={results.result.key === 'csv' ? ui.saveCsv : ui.saveXlsx} detail={results.result.detail} />}
         <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} />
         <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
-      </section>
-    </div>
+      </div>
+      </MediaPanel>
+      }
+    />
   );
 };
 

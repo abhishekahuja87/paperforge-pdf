@@ -1,7 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { CalcFooter, Note, SelectField, calcCard } from '../../common/CalcKit';
+import { CalcFooter, SelectField } from '../../common/CalcKit';
 import { ChoiceButtons, CopyButton, fieldClass } from '../../common/FieldKit';
 import { buildCitation, emptyCitation, toHtml, toPlainText, type CitationInput, type CitationStyle, type SourceType } from '../../../lib/students/citation';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { DevLayout, ResultPanel } from '../devtools/DevLayout';
 import { RowButton, nextRowId } from '../shared/rows';
 import { printAs } from '../../../lib/pdf/printName';
 
@@ -47,7 +50,10 @@ export const CitationGenerator: React.FC = () => {
   };
 
   return (
-    <section className={calcCard}>
+    // Same layout as the developer tools: style and source details on the left, the citation and the reference list on the right.
+    <DevLayout
+      options={<>
+      <MakerSection step={1} title="Style and source type" summary={`${STYLES.find((item) => item.value === input.style)?.label ?? ''} · ${input.type === 'journal' ? 'Journal article' : isBook ? 'Book' : 'Website'}`} openOnDesktop rememberAs="citation-style">
       <div className="grid gap-4 sm:grid-cols-2">
         <SelectField label="Citation style" value={input.style} onChange={(value) => set('style')(value)} options={STYLES} />
         <div>
@@ -57,8 +63,10 @@ export const CitationGenerator: React.FC = () => {
           </div>
         </div>
       </div>
+      </MakerSection>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <MakerSection step={2} title="Source details" summary={input.title.trim() || 'No title yet'} openAlways rememberAs="citation-details">
+      <div className="grid gap-3 sm:grid-cols-2">
         <label className="block text-xs font-semibold text-slate-700 sm:col-span-2">
           Authors (one per line)
           <textarea value={input.authors} onChange={(event) => set('authors')(event.target.value)} rows={3} placeholder={'Jane Doe\nPatel, Raj'} className={fieldClass} />
@@ -79,12 +87,15 @@ export const CitationGenerator: React.FC = () => {
         {input.type !== 'journal' && <Field label="Web address (URL)" value={input.url} onChange={set('url')} placeholder="https://" />}
         {input.type === 'website' && <Field label="Date you read it" type="date" value={input.accessed} onChange={set('accessed')} />}
       </div>
-
-      <div className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Your citation</p>
+      </MakerSection>
+      <ToolNotes folded items={["Style guides differ between editions and between teachers. This follows the common rules for each style; check your assignment brief or your library's style guide for special cases, such as many authors, missing dates or online-only sources. Nothing you type leaves this page."]} />
+      </>}
+      panel={
+      <ResultPanel title="Your citation" status={sorted.length > 0 ? `${sorted.length} in your list` : undefined} extras={<CalcFooter />}>
+      <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
         {ready ? (
-          <p className="mt-2 text-sm leading-relaxed text-slate-900" data-testid="citation-output"><Rendered segments={result.segments} /></p>
-        ) : <p className="mt-2 text-sm text-slate-500">Type a title to see the citation.</p>}
+          <p className="text-sm leading-relaxed text-slate-900" data-testid="citation-output"><Rendered segments={result.segments} /></p>
+        ) : <p className="text-sm text-slate-500">Type a title to see the citation.</p>}
         {ready && result.missing.filter((item) => item !== 'title').length > 0 && (
           <p role="status" className="mt-2 text-xs text-amber-800">Missing: {result.missing.filter((item) => item !== 'title').join(', ')}. The citation is still shown, but most styles expect these details.</p>
         )}
@@ -97,7 +108,7 @@ export const CitationGenerator: React.FC = () => {
       </div>
 
       {sorted.length > 0 && (
-        <div className="mt-5">
+        <div className="border-t border-slate-100 pt-3">
           <h3 className="text-sm font-semibold text-slate-900">Reference list ({sorted.length})</h3>
           <p className="mt-1 text-xs text-slate-600">Sorted A to Z, as most styles require. Check that each entry is in the same style.</p>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm text-slate-900">
@@ -115,9 +126,9 @@ export const CitationGenerator: React.FC = () => {
           </div>
         </div>
       )}
-      <Note>Style guides differ between editions and between teachers. This follows the common rules for each style; check your assignment brief or your library's style guide for special cases, such as many authors, missing dates or online-only sources. Nothing you type leaves this page.</Note>
-      <CalcFooter />
-    </section>
+      </ResultPanel>
+      }
+    />
   );
 };
 

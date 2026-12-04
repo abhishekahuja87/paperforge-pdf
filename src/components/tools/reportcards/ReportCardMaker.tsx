@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
@@ -96,16 +97,20 @@ export const ReportCardMaker: React.FC = () => {
 
   const unreadable = table.trim() !== '' && parsed === null;
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.start}</h2>
+    // The printable makers' layout: numbered sections on the left, and on the right a sticky panel with the page
+    // preview, Make, the saved file and Start again.
+    <MediaLayout
+      options={<>
+      <MakerSection step={1} title={ui.start} summary={activeStarter ? starters[activeStarter].label : undefined} openAlways rememberAs="report-start">
+      <div className="space-y-3">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
           <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
           <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
-      </section>
+      </div>
+      </MakerSection>
 
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.marks}</h2>
+      <MakerSection step={2} title={ui.marks} summary={parsed ? `${students.length} · ${parsed.subjects.length}` : undefined} openAlways rememberAs="report-marks">
+      <div className="space-y-3">
         <p className="text-[11px] text-slate-500">{ui.marksHint}</p>
         <textarea value={table} onChange={(event) => { output.clear(); sheet.clear(); setIndex(0); setTable(event.target.value); }} rows={8} disabled={busy} placeholder={ui.marksPlaceholder} aria-label={ui.marks} spellCheck={false}
           className="w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-xs text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
@@ -123,32 +128,18 @@ export const ReportCardMaker: React.FC = () => {
             <p className="mt-1 text-[11px] text-slate-500">{ui.maxHint}</p></div>
         )}
         {tooMany && <Note>{ui.tooMany.replace('{max}', String(MAX_STUDENTS))}</Note>}
-      </section>
+      </div>
+      </MakerSection>
 
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.wording}</h2>
+      <MakerSection step={3} title={ui.wording} summary={saved.school || undefined} openOnDesktop rememberAs="report-wording">
+      <div className="space-y-3">
         {textField(ui.school, 'school', ui.schoolPlaceholder, 70)}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{textField(ui.exam, 'exam', '', 60)}{textField(ui.classLabel, 'classLabel', ui.classPlaceholder, 30)}</div>
-      </section>
+      </div>
+      </MakerSection>
 
-      <section className={card}>
-        <h2 className={heading}>{ui.preview}</h2>
-        <div className="mt-3 space-y-2">
-          <ChoiceButtons label={ui.preview} value={page} onChange={(value) => setPage(value as 'card' | 'rank')} options={names(ui.previewPages)} />
-          {page === 'card' && students.length > 1 && (
-            <div className="flex items-center justify-between gap-2">
-              <button type="button" aria-label={ui.previous} onClick={() => setIndex(Math.max(0, shown - 1))} disabled={shown === 0} className={`${buttonClass} !px-3`}><ChevronLeft className="h-4 w-4" aria-hidden="true" /></button>
-              <p className="text-xs font-semibold text-slate-700">{ui.student.replace('{n}', String(shown + 1)).replace('{total}', String(students.length))}</p>
-              <button type="button" aria-label={ui.next} onClick={() => setIndex(Math.min(students.length - 1, shown + 1))} disabled={shown >= students.length - 1} className={`${buttonClass} !px-3`}><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
-            </div>
-          )}
-          <div className="flex justify-center rounded-xl bg-slate-200 p-2"><canvas ref={canvas} role="img" aria-label={ui.previewLabel} className="h-auto w-full max-w-md rounded bg-white shadow" style={{ aspectRatio: `${PAGE.width} / ${PAGE.height}` }} /></div>
-        </div>
-      </section>
-
-      <section className={card}>
-        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
-          <div className="mt-3 space-y-3">
+      <MakerSection step={4} title={ui.more} rememberAs="report-more">
+          <div className="space-y-3">
             <div><label className="block text-xs font-semibold text-slate-700">{ui.bands}
               <textarea value={saved.bands} onChange={(event) => change({ bands: event.target.value })} rows={7} spellCheck={false} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-xs text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" /></label>
               <p className="mt-1 text-[11px] text-slate-500">{ui.bandsHint}</p></div>
@@ -160,10 +151,11 @@ export const ReportCardMaker: React.FC = () => {
             <Toggle label={ui.cardsOn} checked={saved.cards} onChange={(value) => change({ cards: value })} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(value) => change({ output: value as OutputId })} options={names(ui.outputs)} /><p className="mt-1 text-[11px] text-slate-500">{ui.outputHint}</p></div>
           </div>
-        </AdvancedOptions>
-      </section>
-
-      <section className={`${card} space-y-3`}>
+      </MakerSection>
+      </>}
+      panel={
+      <MediaPanel title={ui.preview.replace(/^\d+[.)]\s+/, '')}
+        action={<div className="space-y-3">
         {pages === 0 && <Note>{ui.nothing}</Note>}
         {busy && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round((done / Math.max(1, saved.output === 'zip' ? students.length : pages)) * 100)}%` }} /></div><p className="text-xs text-slate-700">{ui.making.replace('{done}', String(done)).replace('{total}', String(saved.output === 'zip' ? students.length : pages))} {ui.keepOpen}</p></>}
         {busy
@@ -173,12 +165,25 @@ export const ReportCardMaker: React.FC = () => {
         {output.result && (<div className="space-y-2"><SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={output.result.key === 'zip' ? ui.saveZip : ui.savePdf} detail={output.result.detail} /><p className="text-[11px] text-slate-500">{ui.notSelectable}</p></div>)}
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={makeCsv} disabled={busy || students.length === 0} className={buttonClass}>{ui.csv}</button>
-          <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} />
         </div>
         {sheet.result && <SaveResult href={sheet.result.url} name={sheet.result.name} label={ui.csv} saveLabel={ui.saveCsv} />}
+        <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} />
         <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
-      </section>
-    </div>
+        </div>}>
+        <div className="space-y-2">
+          <ChoiceButtons label={ui.preview} value={page} onChange={(value) => setPage(value as 'card' | 'rank')} options={names(ui.previewPages)} />
+          {page === 'card' && students.length > 1 && (
+            <div className="flex items-center justify-between gap-2">
+              <button type="button" aria-label={ui.previous} onClick={() => setIndex(Math.max(0, shown - 1))} disabled={shown === 0} className={`${buttonClass} !px-3`}><ChevronLeft className="h-4 w-4" aria-hidden="true" /></button>
+              <p className="text-xs font-semibold text-slate-700">{ui.student.replace('{n}', String(shown + 1)).replace('{total}', String(students.length))}</p>
+              <button type="button" aria-label={ui.next} onClick={() => setIndex(Math.min(students.length - 1, shown + 1))} disabled={shown >= students.length - 1} className={`${buttonClass} !px-3`}><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
+            </div>
+          )}
+          <div className="flex justify-center rounded-xl bg-slate-200 p-2"><canvas ref={canvas} role="img" aria-label={ui.previewLabel} className="h-auto w-full max-w-md rounded bg-white shadow" style={{ aspectRatio: `${PAGE.width} / ${PAGE.height}` }} /></div>
+        </div>
+      </MediaPanel>
+      }
+    />
   );
 };
 
