@@ -13,6 +13,7 @@ import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 import { MainActionButton } from '../../common/MainActionButton';
 import { ToolNotes } from '../../common/ToolNotes';
 import { prepareSession, screenRecordingSupported, StartError, type BubbleShapeId, type BubbleSizeId, type CornerId, type Session, type SessionOptions } from '../../../lib/screenrec/session';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_screen_rec_v1';
 type StarterId = keyof typeof starters;
@@ -92,7 +93,7 @@ export const ScreenRecorder: React.FC = () => {
               <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.options} openOnDesktop rememberAs="screenrec-2">
+        <MakerSection step={2} title={ui.options} summary={joinSummary(mic && ui.mic, bubble.show && ui.face, labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="screenrec-2">
           <div className="space-y-4">
             <Toggle label={ui.mic} checked={mic} onChange={(value) => setOptions({ mic: value })} hint={ui.micHint} />
             <div>

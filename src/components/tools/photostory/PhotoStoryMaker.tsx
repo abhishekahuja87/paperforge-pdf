@@ -21,6 +21,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel, PreviewScrubber } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { fitBox } from '../../../lib/previewBox';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_photo_story_v1';
 const MAX_PHOTOS = 10;
@@ -319,7 +320,7 @@ export const PhotoStoryMaker: React.FC = () => {
             <p className="text-[11px] text-slate-500">{ui.cardsHint}</p>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.look} openOnDesktop rememberAs="photostory-2">
+        <MakerSection step={2} title={ui.look} summary={joinSummary(labelOf(ui.looks, options.look), labelOf(ui.transitions, options.transition), labelOf(ui.speeds, options.speed))} openOnDesktop rememberAs="photostory-2">
           <div className="space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.lookLabel}</p>
               <ChoiceButtons label={ui.lookLabel} value={options.look} onChange={(value) => update({ look: value as LookId, font: LOOKS[value as LookId].font })} options={names(ui.looks)} /></div>
@@ -341,7 +342,7 @@ export const PhotoStoryMaker: React.FC = () => {
             </div></div>
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.voice} openOnDesktop rememberAs="photostory-3">
+        <MakerSection step={3} title={ui.voice} summary={voice ? ui.voiceSummary.replace('{seconds}', secs(voice.seconds)) : ui.notAddedYet} openOnDesktop rememberAs="photostory-3">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.voiceHint}</p>
             {tapping ? (
@@ -375,7 +376,7 @@ export const PhotoStoryMaker: React.FC = () => {
             )}
           </div>
         </MakerSection>
-        <MakerSection step={4} title={ui.shape} openOnDesktop rememberAs="photostory-4">
+        <MakerSection step={4} title={ui.shape} summary={joinSummary(labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="photostory-4">
           <div className="space-y-4">
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>

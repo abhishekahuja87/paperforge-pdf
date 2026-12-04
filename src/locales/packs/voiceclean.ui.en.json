@@ -64,5 +64,6 @@
   "smallFailed": "The small file could not be made. You can still save the WAV file.",
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to clear everything",
-  "notSaved": "Your audio is never uploaded. Only your settings are remembered on this device, not the sound."
+  "notSaved": "Your audio is never uploaded. Only your settings are remembered on this device, not the sound.",
+  "notAddedYet": "Not added yet"
 }

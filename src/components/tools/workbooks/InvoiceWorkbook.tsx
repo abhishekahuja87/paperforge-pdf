@@ -2,13 +2,14 @@ import React, { useDeferredValue, useMemo, useState } from 'react';
 import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
 import { TableInput, type TableValue } from '../shared/TableInput';
 import { buildInvoice, SAMPLE_CUSTOMERS, SAMPLE_ITEMS, type InvoiceCustomer, type InvoiceItem, type TaxLine } from '../../../lib/workbooks/invoice';
 import { parseAmount } from '../../../lib/workbooks/dates';
 import ui from '../../../locales/packs/workbooks.ui.en.json';
 import ex from '../../../locales/packs/workbooks.examples.en.json';
-import { BookPreview, ContentPanel, FilePanel, RegionPanel, TextField, usePersisted, useRegion } from './shared';
+import { ContentPanel, RegionPanel, TextField, usePersisted, useRegion, WorkbookPage } from './shared';
 
 type StarterId = keyof typeof ex.invoice.starters;
 const STARTERS = Object.keys(ex.invoice.starters) as StarterId[];
@@ -61,26 +62,28 @@ export const InvoiceWorkbook: React.FC = () => {
   const setTax = (i: number, key: 'taxLabels' | 'taxRates', v: string) => change({ [key]: saved[key].map((x, k) => (k === i ? v : x)) } as Partial<Saved>);
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{t.start}</h2>
+    <WorkbookPage book={previewBook} region={region} note={hasList || saved.sample ? t.previewYours : t.previewSample} file={{ getBook: () => make(false), base: 'invoice', version, onStartAgain: startAgain, blank: !hasList && !saved.sample }}>
+      <MakerSection step={1} title={t.start} summary={starter.label} openAlways openOnDesktop>
+        <div className="space-y-3">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{t.starters}</p>
           <ChoiceButtons label={t.starters} value={saved.starter} onChange={(v) => { const s = ex.invoice.starters[v as StarterId]; change({ starter: v as StarterId, title: s.title, discount: s.discount, lines: s.lines, notes: s.notes }); }} options={STARTERS.map((id) => ({ value: id, label: ex.invoice.starters[id].label }))} />
           <p className="mt-1 text-[11px] text-slate-500">{starter.hint}</p></div>
-      </section>
+        </div>
+      </MakerSection>
 
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{t.you}</h2>
+      <MakerSection step={2} title={t.you} summary={[saved.name, saved.contact].map((x) => x.trim()).filter(Boolean).join(' · ')} openAlways openOnDesktop>
+        <div className="space-y-3">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <TextField label={t.name} value={saved.name} onChange={(v) => change({ name: v })} placeholder={t.sampleSeller} max={70} />
           <TextField label={t.contact} value={saved.contact} onChange={(v) => change({ contact: v })} placeholder={t.sampleContact} max={90} />
           <TextField label={t.address} value={saved.address} onChange={(v) => change({ address: v })} placeholder={t.sampleAddress} max={140} />
           <TextField label={t.taxId} value={saved.taxId} onChange={(v) => change({ taxId: v })} placeholder={t.taxIdPlaceholder} max={60} hint={t.taxIdHint} />
         </div>
-      </section>
+        </div>
+      </MakerSection>
 
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{t.taxes}</h2>
+      <MakerSection step={3} title={t.taxes} summary={saved.taxLabels.map((x, i) => (x.trim() && saved.taxRates[i]?.trim() ? `${x.trim()} ${saved.taxRates[i]!.trim()}%` : '')).filter(Boolean).join(' · ') || t.taxesNone} openOnDesktop>
+        <div className="space-y-3">
         <p className="text-[11px] text-slate-500">{t.taxesHint}</p>
         <div className="space-y-2">{[0, 1, 2].map((i) => (
           <div key={i} className="grid grid-cols-3 gap-3">
@@ -98,24 +101,17 @@ export const InvoiceWorkbook: React.FC = () => {
           </div>
           <div className="mt-3"><TextField label={t.notes} value={saved.notes} onChange={(v) => change({ notes: v })} max={400} multiline={3} /></div>
         </AdvancedOptions>
-      </section>
+        </div>
+      </MakerSection>
 
-      <RegionPanel region={region} onPreset={setPreset} onPatch={patchRegion} tax />
+      <RegionPanel step={4} region={region} onPreset={setPreset} onPatch={patchRegion} tax />
 
-      <details className="rounded-2xl border border-slate-200 bg-white p-3" open={false}>
-        <summary className="cursor-pointer text-sm font-bold text-slate-900">{t.itemsList}</summary>
-        <div className="mt-3"><TableInput key={`i${resetKey}`} name="items" sampleHeaders={ex.invoice.itemHeaders} sampleRows={ex.invoice.itemRows} fields={ITEM_FIELDS} intro={t.itemsIntro} onChange={setItemsTable} /></div>
-      </details>
-      <details className="rounded-2xl border border-slate-200 bg-white p-3" open={false}>
-        <summary className="cursor-pointer text-sm font-bold text-slate-900">{t.customersList}</summary>
-        <div className="mt-3"><TableInput key={`c${resetKey}`} name="customers" sampleHeaders={ex.invoice.customerHeaders} sampleRows={ex.invoice.customerRows} fields={CUSTOMER_FIELDS} intro={t.customersIntro} onChange={setCustomersTable} /></div>
-      </details>
+      <TableInput step={5} title={t.itemsList} openOnDesktop={false} key={`i${resetKey}`} name="items" sampleHeaders={ex.invoice.itemHeaders} sampleRows={ex.invoice.itemRows} fields={ITEM_FIELDS} intro={t.itemsIntro} onChange={setItemsTable} />
+      <TableInput step={6} title={t.customersList} openOnDesktop={false} key={`c${resetKey}`} name="customers" sampleHeaders={ex.invoice.customerHeaders} sampleRows={ex.invoice.customerRows} fields={CUSTOMER_FIELDS} intro={t.customersIntro} onChange={setCustomersTable} />
       {(items.length > MAX_LIST || customers.length > MAX_LIST) && <Note>{t.tooMany.replace('{n}', String(MAX_LIST))}</Note>}
 
-      <ContentPanel sample={saved.sample} onSample={(v) => change({ sample: v })} hinglish={saved.hinglish} onHinglish={(v) => change({ hinglish: v })} hasList={hasList} />
-      <BookPreview book={previewBook} region={region} note={hasList || saved.sample ? t.previewYours : t.previewSample} />
-      <FilePanel getBook={() => make(false)} base="invoice" version={version} onStartAgain={startAgain} blank={!hasList && !saved.sample} />
-    </div>
+      <ContentPanel step={7} sample={saved.sample} onSample={(v) => change({ sample: v })} hinglish={saved.hinglish} onHinglish={(v) => change({ hinglish: v })} hasList={hasList} />
+    </WorkbookPage>
   );
 };
 

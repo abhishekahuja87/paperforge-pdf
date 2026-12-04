@@ -19,6 +19,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { inputClass } from '../../common/styles';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_video_compress_v1';
 const MAX_FILE_MB = 1000;
@@ -141,7 +142,7 @@ export const VideoCompressor: React.FC = () => {
               <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.pick} openOnDesktop rememberAs="videocompress-2">
+        <MakerSection step={2} title={ui.pick} summary={file ? file.name : ui.notAddedYet} openOnDesktop rememberAs="videocompress-2">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.pickHint.replace('{max}', String(MAX_FILE_MB))}</p>
             <div className="flex flex-wrap gap-2">
@@ -173,7 +174,7 @@ export const VideoCompressor: React.FC = () => {
             )}
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.finish} openOnDesktop rememberAs="videocompress-3">
+        <MakerSection step={3} title={ui.finish} summary={joinSummary(labelOf(ui.limits, String(limitMb)), labelOf(ui.sizes, String(short)), labelOf(ui.qualities, quality))} openOnDesktop rememberAs="videocompress-3">
           <div className="space-y-4">
             <div>
               <div className="mt-3 space-y-4">

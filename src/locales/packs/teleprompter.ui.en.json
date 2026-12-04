@@ -65,5 +65,6 @@
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to start over",
   "notSaved": "Your recording is kept in memory until you save it and is never uploaded. Only your script and settings are remembered in this browser.",
-  "scriptEmpty": "Add a script to start."
+  "scriptEmpty": "Add a script to start.",
+  "notAddedYet": "Not added yet"
 }

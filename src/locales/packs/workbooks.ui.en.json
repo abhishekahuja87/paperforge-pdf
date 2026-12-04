@@ -58,6 +58,8 @@
  ],
  "previewTitle": "Preview of the sheets",
  "previewScroll": "Scroll to see more. Colours for status, bars and weekends are shown here as they will appear in Excel.",
+ "sheetOne": "sheet",
+ "sheetMany": "sheets",
  "gantt": {
   "start": "Start here",
   "starters": "What is the project?",
@@ -120,6 +122,7 @@
   "sampleAddress": "1 Main Street, Sample City",
   "taxes": "Taxes",
   "taxesHint": "Name up to three taxes and type each rate. Leave empty if you do not charge tax.",
+  "taxesNone": "No tax",
   "taxName": "Tax",
   "taxRate": "Rate (%)",
   "taxNote": "We do not know your tax rules. The names and rates are only what you type here, so check them yourself.",

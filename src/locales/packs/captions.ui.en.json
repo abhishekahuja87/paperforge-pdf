@@ -78,5 +78,7 @@
   "backgroundRemove": "Remove picture",
   "backgroundHint": "A photo behind the words, darkened so the words are easy to read. Words turn white on a photo.",
   "backgroundFailed": "That picture could not be read. Try a JPG, PNG or WebP file.",
-  "videoTitle": "Make a video"
+  "videoTitle": "Make a video",
+  "subtitlesReady": "SRT and VTT ready",
+  "subtitlesNotYet": "Not made yet"
 }

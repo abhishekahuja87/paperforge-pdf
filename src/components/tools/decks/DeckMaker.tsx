@@ -4,7 +4,9 @@ import { Download } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { MainActionButton } from '../../common/MainActionButton';
-import { card, heading } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { OfficeLayout, OfficePanel, officePreviewBox } from '../shared/OfficeLayout';
 import { SaveResult } from '../../common/SaveResult';
 import { formatBytes } from '../../../lib/browserTools';
 import { generateFileName } from '../../../lib/pdf/naming';
@@ -58,81 +60,84 @@ export const DeckMaker: React.FC<{ spec: DeckSpec }> = ({ spec }) => {
     setBusy(false);
   };
 
+  const slideCount = c.slides.replace('{n}', String(built.deck.slides.length));
+  const lookName = c.looks.find((l) => l.value === state.look)?.label ?? state.look;
+
   return (
-    <div className="mx-auto max-w-4xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{c.start}</h2>
-        <div>
-          <p className="mb-1 text-xs font-semibold text-slate-700">{c.starters}</p>
-          <ChoiceButtons label={c.starters} value={starterId} onChange={choose} options={ids.map((id) => ({ value: id, label: spec.starters[id]!.label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{spec.starters[starterId]!.hint} {c.startersNote}</p>
-        </div>
-      </section>
+    <OfficeLayout
+      options={(
+        <>
+          <MakerSection step={1} title={c.start} summary={spec.starters[starterId]!.label} openAlways openOnDesktop>
+            <p className="mb-1 text-xs font-semibold text-slate-700">{c.starters}</p>
+            <ChoiceButtons label={c.starters} value={starterId} onChange={choose} options={ids.map((id) => ({ value: id, label: spec.starters[id]!.label }))} />
+            <p className="mt-1 text-[11px] text-slate-500">{spec.starters[starterId]!.hint} {c.startersNote}</p>
+          </MakerSection>
 
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{c.fields}</h2>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {([['title', c.title], ['subtitle', c.subtitle], ['author', c.author], ['closing', c.closing], ['contact', c.contact]] as const).map(([k, label]) => (
-            <label key={k} className="block text-xs font-semibold text-slate-700">{label}<input type="text" value={state[k]} maxLength={150} onChange={(e) => set(k, e.target.value)} className={inputClass} /></label>
-          ))}
-          <label className="block text-xs font-semibold text-slate-700">{c.date}<input type="date" value={state.date} onChange={(e) => set('date', e.target.value)} className={inputClass} /></label>
-        </div>
-      </section>
+          <MakerSection step={2} title={c.fields} summary={[state.title, state.author].filter((x) => x.trim()).join(' · ')} openOnDesktop>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {([['title', c.title], ['subtitle', c.subtitle], ['author', c.author], ['closing', c.closing], ['contact', c.contact]] as const).map(([k, label]) => (
+                <label key={k} className="block text-xs font-semibold text-slate-700">{label}<input type="text" value={state[k]} maxLength={150} onChange={(e) => set(k, e.target.value)} className={inputClass} /></label>
+              ))}
+              <label className="block text-xs font-semibold text-slate-700">{c.date}<input type="date" value={state.date} onChange={(e) => set('date', e.target.value)} className={inputClass} /></label>
+            </div>
+          </MakerSection>
 
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{c.outlineTitle}</h2>
-        <p className="text-[11px] text-slate-500">{c.outlineIntro}</p>
-        <textarea value={state.outline} rows={16} maxLength={20000} spellCheck onChange={(e) => set('outline', e.target.value)} className={`${inputClass} py-2 font-mono text-[13px] leading-5`} aria-label={c.outlineTitle} />
-        <ul className="list-disc space-y-0.5 pl-5 text-[11px] text-slate-500">{[...c.outlineHelp, ...(spec.quiz ? c.quizHelp : [])].map((h) => <li key={h}>{h}</li>)}</ul>
-      </section>
+          <MakerSection step={3} title={c.outlineTitle} summary={slideCount} openAlways openOnDesktop>
+            <div className="space-y-3">
+              <p className="text-[11px] text-slate-500">{c.outlineIntro}</p>
+              <textarea value={state.outline} rows={16} maxLength={20000} spellCheck onChange={(e) => set('outline', e.target.value)} className={`${inputClass} py-2 font-mono text-[13px] leading-5`} aria-label={c.outlineTitle} />
+              <ul className="list-disc space-y-0.5 pl-5 text-[11px] text-slate-500">{[...c.outlineHelp, ...(spec.quiz ? c.quizHelp : [])].map((h) => <li key={h}>{h}</li>)}</ul>
+            </div>
+          </MakerSection>
 
-      <section className={`${card} space-y-3`}>
-        <div>
-          <p className="mb-1 text-xs font-semibold text-slate-700">{c.look}</p>
-          <div role="radiogroup" aria-label={c.look} className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-            {c.looks.map((l) => {
-              const d = LOOKS[l.value]!, on = state.look === l.value;
-              return (
-                <button key={l.value} type="button" role="radio" aria-checked={on} onClick={() => setState((s) => ({ ...s, look: l.value, font: d.font }))} className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs font-semibold ${on ? 'border-orange-600 bg-orange-50 text-orange-900 ring-1 ring-orange-600' : 'border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
-                  <span className="flex shrink-0 overflow-hidden rounded-md border border-slate-300" aria-hidden="true"><span className="h-7 w-5" style={{ background: `#${d.accent}` }} /><span className="h-7 w-3" style={{ background: `#${d.accent2}` }} /><span className="h-7 w-5" style={{ background: `#${d.bg}` }} /></span>
-                  {l.label}
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-1 text-[11px] text-slate-500">{c.designHint}</p>
-        </div>
-        <AdvancedOptions><div className="space-y-3">
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{c.font}</p><ChoiceButtons label={c.font} value={state.font} onChange={(v) => set('font', v)} options={c.fonts} /></div>
-        {!spec.quiz && (
-          <label className="flex items-start gap-2 text-xs font-semibold text-slate-700">
-            <input type="checkbox" checked={state.agenda} onChange={(e) => set('agenda', e.target.checked)} className="mt-0.5 h-4 w-4 accent-orange-600" />
-            <span>{c.agenda}<span className="block text-[11px] font-normal text-slate-500">{c.agendaHint}</span></span>
-          </label>
-        )}
-        {spec.quiz && <div><p className="mb-1 text-xs font-semibold text-slate-700">{c.answers}</p><ChoiceButtons label={c.answers} value={state.answers} onChange={(v) => set('answers', v as State['answers'])} options={c.answerOptions} /></div>}
-        </div></AdvancedOptions>
-      </section>
+          <MakerSection step={4} title={c.look} summary={`${lookName} · ${state.font}`} openOnDesktop>
+            <div className="space-y-3">
+              <div>
+                <div role="radiogroup" aria-label={c.look} className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
+                  {c.looks.map((l) => {
+                    const d = LOOKS[l.value]!, on = state.look === l.value;
+                    return (
+                      <button key={l.value} type="button" role="radio" aria-checked={on} onClick={() => setState((s) => ({ ...s, look: l.value, font: d.font }))} className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs font-semibold ${on ? 'border-orange-600 bg-orange-50 text-orange-900 ring-1 ring-orange-600' : 'border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
+                        <span className="flex shrink-0 overflow-hidden rounded-md border border-slate-300" aria-hidden="true"><span className="h-7 w-5" style={{ background: `#${d.accent}` }} /><span className="h-7 w-3" style={{ background: `#${d.accent2}` }} /><span className="h-7 w-5" style={{ background: `#${d.bg}` }} /></span>
+                        {l.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="mt-1 text-[11px] text-slate-500">{c.designHint}</p>
+              </div>
+              <AdvancedOptions><div className="space-y-3">
+              <div><p className="mb-1 text-xs font-semibold text-slate-700">{c.font}</p><ChoiceButtons label={c.font} value={state.font} onChange={(v) => set('font', v)} options={c.fonts} /></div>
+              {!spec.quiz && (
+                <label className="flex items-start gap-2 text-xs font-semibold text-slate-700">
+                  <input type="checkbox" checked={state.agenda} onChange={(e) => set('agenda', e.target.checked)} className="mt-0.5 h-4 w-4 accent-orange-600" />
+                  <span>{c.agenda}<span className="block text-[11px] font-normal text-slate-500">{c.agendaHint}</span></span>
+                </label>
+              )}
+              {spec.quiz && <div><p className="mb-1 text-xs font-semibold text-slate-700">{c.answers}</p><ChoiceButtons label={c.answers} value={state.answers} onChange={(v) => set('answers', v as State['answers'])} options={c.answerOptions} /></div>}
+              </div></AdvancedOptions>
+            </div>
+          </MakerSection>
 
-      {brackets && <Note>{c.bracket}</Note>}
-      {built.cut && <Note>{c.tooMany.replace('{max}', String(MAX_SLIDES))}</Note>}
-
-      <section className={`${card} space-y-2`}>
-        <h2 className={heading}>{c.previewTitle} ({c.slides.replace('{n}', String(built.deck.slides.length))})</h2>
-        <p className="text-[11px] text-slate-500">{c.previewNote}</p>
-        <DeckPreview deck={built.deck} />
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <MainActionButton onClick={() => void make()} disabled={busy || !hasSlides} busy={busy} busyLabel={c.preparing}><Download className="h-5 w-5" aria-hidden="true" />{c.download}</MainActionButton>
-        {message && <Note>{message}</Note>}
-        {output.result && <SaveResult href={output.result.url} name={output.result.name} label={c.ready} saveLabel={c.save} detail={output.result.detail} />}
-        <div className="flex flex-wrap gap-2"><ConfirmButton label={c.startAgain} confirmLabel={c.startAgainConfirm} onConfirm={() => { justReset.current = true; setNotice(true); choose(starterId); window.scrollTo({ top: 0, behavior: 'smooth' }); }} disabled={busy} /></div>
-        {notice && <p role="status" className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700">{c.startedAgain}</p>}
-        <p className="text-[11px] text-slate-500">{c.notSaved}</p>
-        <ul className="list-disc space-y-1 pl-5 text-[11px] text-slate-500">{c.fileNotes.map((n) => <li key={n}>{n}</li>)}</ul>
-      </section>
-    </div>
+          {brackets && <Note>{c.bracket}</Note>}
+          {built.cut && <Note>{c.tooMany.replace('{max}', String(MAX_SLIDES))}</Note>}
+          <ToolNotes folded items={[c.previewNote, c.notSaved, ...c.fileNotes]} />
+        </>
+      )}
+      panel={(
+        <OfficePanel status={slideCount} large={<DeckPreview deck={built.deck} oneColumn />} action={(
+          <>
+            <MainActionButton onClick={() => void make()} disabled={busy || !hasSlides} busy={busy} busyLabel={c.preparing}><Download className="h-5 w-5" aria-hidden="true" />{c.download}</MainActionButton>
+            {message && <Note>{message}</Note>}
+            {output.result && <SaveResult href={output.result.url} name={output.result.name} label={c.ready} saveLabel={c.save} detail={output.result.detail} />}
+            <div className="flex flex-wrap gap-2"><ConfirmButton label={c.startAgain} confirmLabel={c.startAgainConfirm} onConfirm={() => { justReset.current = true; setNotice(true); choose(starterId); window.scrollTo({ top: 0, behavior: 'smooth' }); }} disabled={busy} /></div>
+            {notice && <p role="status" className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700">{c.startedAgain}</p>}
+          </>
+        )}>
+          <div className={officePreviewBox}><DeckPreview deck={built.deck} oneColumn /></div>
+        </OfficePanel>
+      )}
+    />
   );
 };
 

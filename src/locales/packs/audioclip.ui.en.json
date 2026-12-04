@@ -101,5 +101,6 @@
   "startAgainConfirm": "Tap again to reset everything",
   "notSaved": "Your audio and picture are not saved between visits, only your words and settings. Save your video before you leave the page.",
   "noSound": "This browser cannot put sound into the video, so the video would be silent. Try a recent Chrome, Edge or Safari.",
-  "finish": "4. Look, shape and save"
+  "finish": "4. Look, shape and save",
+  "notAddedYet": "Not added yet"
 }

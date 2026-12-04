@@ -3,7 +3,10 @@ import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Download } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { OfficeLayout, OfficePanel, officePreviewBox } from '../shared/OfficeLayout';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
@@ -58,9 +61,9 @@ export const NumberField: React.FC<{ label: string; value: number; onChange: (v:
 );
 
 /** Where you are: currency, number style, dates, paper and what the tax is called. */
-export const RegionPanel: React.FC<{ region: Region; onPreset: (id: RegionId) => void; onPatch: (patch: Partial<Region>) => void; tax?: boolean; code?: boolean; word?: boolean }> = ({ region, onPreset, onPatch, tax, code, word }) => (
-  <section className={`${card} space-y-3`}>
-    <h2 className={heading}>{ui.regionTitle}</h2>
+export const RegionPanel: React.FC<{ step: number; region: Region; onPreset: (id: RegionId) => void; onPatch: (patch: Partial<Region>) => void; tax?: boolean; code?: boolean; word?: boolean }> = ({ step, region, onPreset, onPatch, tax, code, word }) => (
+  <MakerSection step={step} title={ui.regionTitle} summary={[ui.regionNames[region.id], region.symbol.trim(), region.paper === 'a4' ? 'A4' : 'Letter'].filter(Boolean).join(' · ')} openOnDesktop>
+    <div className="space-y-3">
     <p className="text-[11px] text-slate-500">{ui.regionHint}</p>
     <ChoiceButtons label={ui.regionTitle} value={region.id} onChange={(v) => onPreset(v as RegionId)} options={REGION_IDS.map((id) => ({ value: id, label: ui.regionNames[id] }))} />
     <AdvancedOptions showLabel={ui.regionMore} hideLabel={ui.regionMore}>
@@ -76,13 +79,14 @@ export const RegionPanel: React.FC<{ region: Region; onPreset: (id: RegionId) =>
       </div>
       <div className="mt-3"><Toggle label={ui.lakh} hint={ui.lakhHint} checked={region.lakh} onChange={(v) => onPatch({ lakh: v })} /></div>
     </AdvancedOptions>
-  </section>
+    </div>
+  </MakerSection>
 );
 
 /** Blank or sample, and the language of the guide sheet. */
-export const ContentPanel: React.FC<{ sample: boolean; onSample: (v: boolean) => void; hinglish: boolean; onHinglish: (v: boolean) => void; hasList: boolean }> = ({ sample, onSample, hinglish, onHinglish, hasList }) => (
-  <section className={`${card} space-y-3`}>
-    <h2 className={heading}>{ui.contentTitle}</h2>
+export const ContentPanel: React.FC<{ step: number; sample: boolean; onSample: (v: boolean) => void; hinglish: boolean; onHinglish: (v: boolean) => void; hasList: boolean }> = ({ step, sample, onSample, hinglish, onHinglish, hasList }) => (
+  <MakerSection step={step} title={ui.contentTitle} summary={[hasList ? '' : sample ? ui.withSample : ui.blank, hinglish ? ui.hinglish : ui.english].filter(Boolean).join(' · ')} openOnDesktop>
+    <div className="space-y-3">
     {hasList ? <p className="text-xs text-slate-700">{ui.contentList}</p> : (
       <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.contentLabel}</p>
         <ChoiceButtons label={ui.contentLabel} value={sample ? 'sample' : 'blank'} onChange={(v) => onSample(v === 'sample')} options={[{ value: 'blank', label: ui.blank }, { value: 'sample', label: ui.withSample }]} />
@@ -91,7 +95,8 @@ export const ContentPanel: React.FC<{ sample: boolean; onSample: (v: boolean) =>
     <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.guideLanguage}</p>
       <ChoiceButtons label={ui.guideLanguage} value={hinglish ? 'hi' : 'en'} onChange={(v) => onHinglish(v === 'hi')} options={[{ value: 'en', label: ui.english }, { value: 'hi', label: ui.hinglish }]} />
       <p className="mt-1 text-[11px] text-slate-500">{ui.guideLanguageHint}</p></div>
-  </section>
+    </div>
+  </MakerSection>
 );
 
 /** Makes the .xlsx and offers it for saving. The file is built in the browser and goes nowhere else. */
@@ -111,17 +116,28 @@ export const FilePanel: React.FC<{ getBook: () => Book; base: string; version: s
     setBusy(false);
   };
   return (
-    <section className={`${card} space-y-3`}>
+    <>
       <MainActionButton onClick={() => void make()} disabled={disabled || busy} busy={busy} busyLabel={ui.preparing}><Download className="h-5 w-5" aria-hidden="true" />{ui.download}</MainActionButton>
       {blank && <p className="text-[11px] text-slate-500">{ui.blankDownload}</p>}
       {message && <Note>{message}</Note>}
       {output.result && <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={ui.save} detail={output.result.detail} />}
       <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={onStartAgain} disabled={busy} /></div>
-      <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
-      <ul className="list-disc space-y-1 pl-5 text-[11px] text-slate-500">{ui.fileNotes.map((n) => <li key={n}>{n}</li>)}</ul>
-    </section>
+    </>
   );
 };
+
+type FileProps = React.ComponentProps<typeof FilePanel>;
+
+/**
+ * The page of every Excel maker: the numbered sections on the left, then Good to know; on the right the sticky live
+ * preview of the sheets with the download button under it. On a phone the preview comes first.
+ */
+export const WorkbookPage: React.FC<{ children: React.ReactNode; book: Book; region: Region; note: string; file: FileProps }> = ({ children, book, region, note, file }) => (
+  <OfficeLayout
+    options={<>{children}<ToolNotes folded items={[ui.previewScroll, ui.notSaved, ...ui.fileNotes]} /></>}
+    panel={<OfficePanel status={`${book.sheets.length} ${book.sheets.length === 1 ? ui.sheetOne : ui.sheetMany}`} action={<FilePanel {...file} />} large={<div className="rounded-xl bg-slate-50 p-3"><BookPreview book={book} region={region} note={note} tall /></div>}><BookPreview book={book} region={region} note={note} /></OfficePanel>}
+  />
+);
 
 // ---------- preview ----------
 const MAX_ROWS = 46, MAX_COLS = 56;
@@ -147,7 +163,7 @@ export function showValue(v: Val | undefined, numFmt: string | undefined, region
 }
 
 /** Shows the sheets of the workbook, with its colour rules applied, so people see what they will get before they download. */
-export const BookPreview: React.FC<{ book: Book; region: Region; note: string }> = ({ book, region, note }) => {
+export const BookPreview: React.FC<{ book: Book; region: Region; note: string; tall?: boolean }> = ({ book, region, note, tall = false }) => {
   const [index, setIndex] = useState(0);
   const computed = useMemo(() => computeBook(book), [book]);
   const sheet: SheetDef = book.sheets[Math.min(index, book.sheets.length - 1)]!;
@@ -170,14 +186,13 @@ export const BookPreview: React.FC<{ book: Book; region: Region; note: string }>
   }, [sheet, computed]);
   const widths = Array.from({ length: view.cols }, (_, c) => (sheet.hiddenCols.includes(c) ? 0 : Math.round((sheet.widths[c] ?? 8.43) * 7 + 5)));
   return (
-    <section className={`${card} space-y-3`}>
-      <h2 className={heading}>{ui.previewTitle}</h2>
+    <div className="space-y-2">
       <p className="text-[11px] text-slate-500">{note}</p>
-      <div role="tablist" aria-label={ui.previewTitle} className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label={ui.previewTitle} className="flex flex-wrap gap-1.5">
         {book.sheets.slice(0, 16).map((s, i) => <button key={s.name} type="button" role="tab" aria-selected={i === index} onClick={() => setIndex(i)} className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-semibold ${i === index ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>{s.name}</button>)}
         {book.sheets.length > 16 && <span className="self-center text-[11px] text-slate-500">+{book.sheets.length - 16}</span>}
       </div>
-      <div className="max-h-[28rem] overflow-auto rounded-xl border border-slate-200 bg-white" tabIndex={0} aria-label={sheet.name}>
+      <div className={tall ? 'overflow-auto rounded-xl border border-slate-200 bg-white' : `${officePreviewBox} !bg-white !p-0 lg:!max-h-[calc(100vh-34rem)]`} tabIndex={0} aria-label={sheet.name}>
         <table className="border-collapse text-[11px]" style={{ tableLayout: 'fixed', width: widths.reduce((a, b) => a + b, 0) }}>
           <colgroup>{widths.map((w, c) => <col key={c} style={{ width: w }} />)}</colgroup>
           <tbody>
@@ -201,7 +216,6 @@ export const BookPreview: React.FC<{ book: Book; region: Region; note: string }>
           </tbody>
         </table>
       </div>
-      <p className="text-[11px] text-slate-500">{ui.previewScroll}</p>
-    </section>
+    </div>
   );
 };

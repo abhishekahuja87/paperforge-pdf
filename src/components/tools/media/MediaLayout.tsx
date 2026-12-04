@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Film, Music, Pause, Play } from 'lucide-react';
+import { FullScreenButton, LargeView } from '../../common/LargeView';
 import { STICKY_TOP } from '../../common/MakerPreview';
 import { formatFileSize } from '../../../lib/pdf/fileName';
 
@@ -29,10 +30,15 @@ interface PanelProps {
   action?: React.ReactNode;
   /** The result and anything after the main button (Start again). */
   extras?: React.ReactNode;
+  /** The preview again, drawn large for the Full screen view (a button appears beside the label when it is given). */
+  large?: React.ReactNode;
+  largeTitle?: string;
 }
 
 /** The right-hand panel of a media tool: "Live preview", the preview, the main button, then the result. */
-export const MediaPanel: React.FC<PanelProps> = ({ title = 'Live preview', status, error, children, action, extras }) => (
+export const MediaPanel: React.FC<PanelProps> = ({ title = 'Live preview', status, error, children, action, extras, large, largeTitle }) => {
+  const [big, setBig] = useState(false);
+  return (
   <div className="lg:h-full">
     <div className={`space-y-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky ${STICKY_TOP} lg:z-10`}>
       <div className="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-600">
@@ -40,15 +46,17 @@ export const MediaPanel: React.FC<PanelProps> = ({ title = 'Live preview', statu
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600 motion-safe:animate-pulse" />
           {title}
         </span>
-        {status && <span role="status" aria-live="polite" className="ml-auto text-right">{status}</span>}
+        <span className="ml-auto flex items-center gap-2">{status && <span role="status" aria-live="polite" className="text-right">{status}</span>}{large && <FullScreenButton onClick={() => setBig(true)} />}</span>
       </div>
       {error && <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs leading-relaxed text-rose-800">{error}</p>}
       {children}
       {action}
       {extras}
     </div>
+    {big && large && <LargeView title={largeTitle ?? title} onClose={() => setBig(false)}>{large}</LargeView>}
   </div>
-);
+  );
+};
 
 /** The white card that holds the start screen (choose a file), the same card as the PDF and developer tools. */
 export const MediaStartCard: React.FC<{ children: React.ReactNode }> = ({ children }) => (

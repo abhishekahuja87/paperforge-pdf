@@ -134,5 +134,7 @@
   "endCard": "Show a card with the total at the end",
   "counterText": "Your words for the running count",
   "endText": "Your words for the end card",
-  "textOptionsHint": "Write {n} where the number should go, for example: {n} countries visited. Leave a box empty for the standard words."
+  "textOptionsHint": "Write {n} where the number should go, for example: {n} countries visited. Leave a box empty for the standard words.",
+  "notAddedYet": "Not added yet",
+  "voiceSummary": "Voice added, {seconds} s"
 }

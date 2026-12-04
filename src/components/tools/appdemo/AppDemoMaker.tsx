@@ -22,6 +22,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel, PreviewScrubber } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { fitBox } from '../../../lib/previewBox';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_app_demo_v1';
 const MAX_SCREENS = 8;
@@ -315,7 +316,7 @@ export const AppDemoMaker: React.FC = () => {
             </div>
           </MakerSection>
         )}
-        <MakerSection step={items.length > 0 ? 3 : 2} title={ui.voice} openOnDesktop rememberAs="appdemo-2">
+        <MakerSection step={items.length > 0 ? 3 : 2} title={ui.voice} summary={voice ? ui.voiceSummary.replace('{seconds}', secs(voice.seconds)) : ui.notAddedYet} openOnDesktop rememberAs="appdemo-2">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.voiceHint}</p>
             {tapping ? (
@@ -349,7 +350,7 @@ export const AppDemoMaker: React.FC = () => {
             )}
           </div>
         </MakerSection>
-        <MakerSection step={items.length > 0 ? 4 : 3} title={ui.finish} openOnDesktop rememberAs="appdemo-3">
+        <MakerSection step={items.length > 0 ? 4 : 3} title={ui.finish} summary={joinSummary(labelOf(ui.looks, options.look), labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="appdemo-3">
           <div className="space-y-4">
             <div>
               <div className="mt-3 space-y-4">

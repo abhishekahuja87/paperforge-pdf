@@ -8,6 +8,7 @@ import { MAX_ROWS, TableReadError, readFile, readText, type RawTable } from '../
 import { shape, suggestMapping, type Field, type Shaped } from '../../../lib/table/shape';
 import ui from '../../../locales/packs/tableinput.ui.en.json';
 import { buttonClass } from '../../common/styles';
+import { MakerSection } from '../../common/MakerSection';
 
 export type { Field } from '../../../lib/table/shape';
 export interface TableValue { headers: string[]; rows: string[][]; mapping: Record<string, number>; shaped: Shaped; raw: RawTable }
@@ -22,6 +23,11 @@ interface Props {
   onChange: (value: TableValue | null) => void;
   /** What to say about the headings, for example which columns are needed. */
   intro?: string;
+  /** Show the list as a numbered section (the Excel makers). Without it, it is a card of its own. */
+  step?: number;
+  /** With step: the section title (defaults to Your list) and whether it starts open on a computer. */
+  title?: string;
+  openOnDesktop?: boolean;
 }
 
 const selectClass = 'mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
@@ -29,7 +35,7 @@ const NO_FIELDS: Field[] = [];
 const fill = (text: string, values: Record<string, string | number>) => Object.entries(values).reduce((out, [k, v]) => out.replace(`{${k}}`, String(v)), text);
 
 /** One place to bring a list into a tool: paste it, or upload a CSV or Excel file. Shows how to arrange the sheet and what was read, so people can check it. */
-export const TableInput: React.FC<Props> = ({ name, sampleHeaders, sampleRows, fields = NO_FIELDS, disabled, onChange, intro }) => {
+export const TableInput: React.FC<Props> = ({ name, sampleHeaders, sampleRows, fields = NO_FIELDS, disabled, onChange, intro, step, title, openOnDesktop = true }) => {
   const [mode, setMode] = useState<'paste' | 'file'>('paste');
   const [text, setText] = useState('');
   const [raw, setRaw] = useState<RawTable | null>(null);
@@ -81,9 +87,8 @@ export const TableInput: React.FC<Props> = ({ name, sampleHeaders, sampleRows, f
   const previewRows = shaped ? (shaped.rows.length <= 8 ? shaped.rows.map((r, i) => ({ r, n: i + 1 })) : [...shaped.rows.slice(0, 5).map((r, i) => ({ r, n: i + 1 })), ...shaped.rows.slice(-2).map((r, i) => ({ r, n: shaped.rows.length - 1 + i }))]) : [];
   const gap = shaped && shaped.rows.length > 8 ? shaped.rows.length - 7 : 0;
 
-  return (
-    <section className={`${card} space-y-3`}>
-      <h2 className={heading}>{ui.title}</h2>
+  const body = (
+    <>
       {intro && <p className="text-[11px] text-slate-500">{intro}</p>}
       <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.mode}</p>
         <ChoiceButtons label={ui.mode} value={mode} onChange={(v) => { setMode(v as 'paste' | 'file'); clear(); }} options={[{ value: 'paste', label: ui.paste }, { value: 'file', label: ui.upload }]} /></div>
@@ -167,6 +172,16 @@ export const TableInput: React.FC<Props> = ({ name, sampleHeaders, sampleRows, f
           ) : <p className="text-[11px] font-semibold text-green-800">{ui.allGood}</p>}
         </div>
       )}
+    </>
+  );
+  if (step !== undefined) {
+    const summary = shaped ? fill(ui.readLine, { rows: shaped.rows.length, columns: shaped.headers.length }) : mode === 'paste' ? ui.paste : ui.upload;
+    return <MakerSection step={step} title={title ?? ui.title} summary={summary} openOnDesktop={openOnDesktop}><div className="space-y-3">{body}</div></MakerSection>;
+  }
+  return (
+    <section className={`${card} space-y-3`}>
+      <h2 className={heading}>{ui.title}</h2>
+      {body}
     </section>
   );
 };

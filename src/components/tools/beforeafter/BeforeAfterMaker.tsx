@@ -20,6 +20,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel, PreviewScrubber } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { buttonClass, inputClass } from '../../common/styles';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_before_after_v1';
 type ShapeId = 'reel' | 'square' | 'portrait' | 'wide';
@@ -152,7 +153,7 @@ export const BeforeAfterMaker: React.FC = () => {
               <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.photos} openOnDesktop rememberAs="beforeafter-2">
+        <MakerSection step={2} title={ui.photos} summary={labelOf(ui.reveals, options.reveal)} openOnDesktop rememberAs="beforeafter-2">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.photosHint}</p>
             <div className="grid grid-cols-2 gap-3">{picker('before', before)}{picker('after', after)}</div>
@@ -164,7 +165,7 @@ export const BeforeAfterMaker: React.FC = () => {
               <ChoiceButtons label={ui.reveal} value={options.reveal} onChange={(value) => change({ reveal: value as RevealId })} options={names(ui.reveals)} /></div>
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.more} openOnDesktop rememberAs="beforeafter-3">
+        <MakerSection step={3} title={ui.more} summary={joinSummary(labelOf(ui.lengths, options.length), labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="beforeafter-3">
           <div className="space-y-3">
             <div>
               <div className="mt-3 space-y-3">

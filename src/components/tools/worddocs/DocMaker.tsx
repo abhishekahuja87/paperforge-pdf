@@ -3,7 +3,9 @@ import { Download } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { MainActionButton } from '../../common/MainActionButton';
-import { card, heading } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { OfficeLayout, OfficePanel, officePreviewBox } from '../shared/OfficeLayout';
 import { SaveResult } from '../../common/SaveResult';
 import { formatBytes } from '../../../lib/browserTools';
 import { generateFileName } from '../../../lib/pdf/naming';
@@ -15,7 +17,7 @@ import T from '../../../locales/packs/worddocs.text.en.json';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { buttonClass, inputClass, useRegion } from '../workbooks/shared';
 import { DesignPicker } from './DesignPicker';
-import { DocPreview } from './DocPreview';
+import { DocLarge, DocPreview } from './DocPreview';
 import type { DocField, DocSpec, DocStarter } from './docSpec';
 
 const c = T.common;
@@ -75,65 +77,72 @@ export const DocMaker: React.FC<{ spec: DocSpec }> = ({ spec }) => {
   };
   const empty = doc.blocks.map(plain).join('').trim() === '';
 
+  const designName = (c.designs as Record<string, string>)[look] ?? look;
+  const short = (values: string[]) => values.map((v) => v.trim().split('\n')[0]!).filter(Boolean).slice(0, 2).join(' · ');
+  let step = 1;
+
   return (
-    <div className="mx-auto max-w-4xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{c.start}</h2>
-        <div>
-          <p className="mb-1 text-xs font-semibold text-slate-700">{c.starters}</p>
-          <ChoiceButtons label={c.starters} value={starterId} onChange={chooseStarter} options={starterIds.map((id) => ({ value: id, label: spec.starters[id]!.label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{spec.starters[starterId]!.hint} {c.startersNote}</p>
-        </div>
-        <DesignPicker label={c.design} hint={c.designHint} value={look} names={c.designs} onChange={setLook} />
-      </section>
-
-      {spec.form.groups.map((g) => (
-        <section key={g.title} className={`${card} space-y-3`}>
-          <h2 className={heading}>{g.title}</h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {g.fields.map((f) => <div key={f.key} className={f.kind === 'textarea' ? 'sm:col-span-2' : ''}><Field f={f} value={state.values[f.key] ?? ''} onChange={(v) => setValue(f.key, v)} /></div>)}
-          </div>
-        </section>
-      ))}
-
-      {spec.form.lists.map((l) => {
-        const rows = state.lists[l.key] ?? [];
-        return (
-          <section key={l.key} className={`${card} space-y-3`}>
-            <h2 className={heading}>{l.title}</h2>
-            {rows.length === 0 && <p className="text-xs text-slate-500">{c.empty}</p>}
-            {rows.map((row, i) => (
-              <div key={i} className="space-y-2 rounded-xl border border-slate-200 p-3">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {l.columns.map((f) => <div key={f.key} className={f.kind === 'textarea' ? 'sm:col-span-2' : ''}><Field f={f} value={row[f.key] ?? ''} onChange={(v) => setCell(l.key, i, f.key, v)} /></div>)}
-                </div>
-                <button type="button" onClick={() => removeRow(l.key, i)} className="text-xs font-semibold text-red-700 underline">{c.remove} ({c.entry} {i + 1})</button>
+    <OfficeLayout
+      options={(
+        <>
+          <MakerSection step={step++} title={c.start} summary={`${spec.starters[starterId]!.label} · ${designName}`} openAlways openOnDesktop>
+            <div className="space-y-3">
+              <div>
+                <p className="mb-1 text-xs font-semibold text-slate-700">{c.starters}</p>
+                <ChoiceButtons label={c.starters} value={starterId} onChange={chooseStarter} options={starterIds.map((id) => ({ value: id, label: spec.starters[id]!.label }))} />
+                <p className="mt-1 text-[11px] text-slate-500">{spec.starters[starterId]!.hint} {c.startersNote}</p>
               </div>
-            ))}
-            <button type="button" onClick={() => addRow(l.key, l.max)} disabled={rows.length >= l.max} className={buttonClass}>{l.add}</button>
-          </section>
-        );
-      })}
+              <DesignPicker label={c.design} hint={c.designHint} value={look} names={c.designs} onChange={setLook} />
+            </div>
+          </MakerSection>
 
-      {notes.map((n) => <Note key={n}>{n}</Note>)}
-      {brackets && <Note>{c.bracket}</Note>}
+          {spec.form.groups.map((g, index) => (
+            <MakerSection key={g.title} step={step++} title={g.title} summary={short(g.fields.map((f) => state.values[f.key] ?? ''))} openAlways={index === 0} openOnDesktop>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {g.fields.map((f) => <div key={f.key} className={f.kind === 'textarea' ? 'sm:col-span-2' : ''}><Field f={f} value={state.values[f.key] ?? ''} onChange={(v) => setValue(f.key, v)} /></div>)}
+              </div>
+            </MakerSection>
+          ))}
 
-      <section className={`${card} space-y-2`}>
-        <h2 className={heading}>{c.previewTitle}</h2>
-        <p className="text-[11px] text-slate-500">{c.previewNote}</p>
-        <DocPreview doc={doc} />
-      </section>
+          {spec.form.lists.map((l) => {
+            const rows = state.lists[l.key] ?? [];
+            return (
+              <MakerSection key={l.key} step={step++} title={l.title} summary={rows.length === 0 ? c.empty : short(rows.map((r) => Object.values(r)[0] ?? ''))} openOnDesktop>
+                <div className="space-y-3">
+                  {rows.length === 0 && <p className="text-xs text-slate-500">{c.empty}</p>}
+                  {rows.map((row, i) => (
+                    <div key={i} className="space-y-2 rounded-xl border border-slate-200 p-3">
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        {l.columns.map((f) => <div key={f.key} className={f.kind === 'textarea' ? 'sm:col-span-2' : ''}><Field f={f} value={row[f.key] ?? ''} onChange={(v) => setCell(l.key, i, f.key, v)} /></div>)}
+                      </div>
+                      <button type="button" onClick={() => removeRow(l.key, i)} className="text-xs font-semibold text-red-700 underline">{c.remove} ({c.entry} {i + 1})</button>
+                    </div>
+                  ))}
+                  <button type="button" onClick={() => addRow(l.key, l.max)} disabled={rows.length >= l.max} className={buttonClass}>{l.add}</button>
+                </div>
+              </MakerSection>
+            );
+          })}
 
-      <section className={`${card} space-y-3`}>
-        <MainActionButton onClick={() => void make()} disabled={busy || empty} busy={busy} busyLabel={c.preparing}><Download className="h-5 w-5" aria-hidden="true" />{c.download}</MainActionButton>
-        {message && <Note>{message}</Note>}
-        {output.result && <SaveResult href={output.result.url} name={output.result.name} label={c.ready} saveLabel={c.save} detail={output.result.detail} />}
-        <div className="flex flex-wrap gap-2"><ConfirmButton label={c.startAgain} confirmLabel={c.startAgainConfirm} onConfirm={startAgain} disabled={busy} /></div>
-        {notice && <p role="status" className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700">{c.startedAgain}</p>}
-        <p className="text-[11px] text-slate-500">{c.notSaved}</p>
-        <ul className="list-disc space-y-1 pl-5 text-[11px] text-slate-500">{c.fileNotes.map((n) => <li key={n}>{n}</li>)}</ul>
-      </section>
-    </div>
+          {notes.map((n) => <Note key={n}>{n}</Note>)}
+          {brackets && <Note>{c.bracket}</Note>}
+          <ToolNotes folded items={[c.previewNote, c.notSaved, ...c.fileNotes]} />
+        </>
+      )}
+      panel={(
+        <OfficePanel large={<DocLarge doc={doc} />} action={(
+          <>
+            <MainActionButton onClick={() => void make()} disabled={busy || empty} busy={busy} busyLabel={c.preparing}><Download className="h-5 w-5" aria-hidden="true" />{c.download}</MainActionButton>
+            {message && <Note>{message}</Note>}
+            {output.result && <SaveResult href={output.result.url} name={output.result.name} label={c.ready} saveLabel={c.save} detail={output.result.detail} />}
+            <div className="flex flex-wrap gap-2"><ConfirmButton label={c.startAgain} confirmLabel={c.startAgainConfirm} onConfirm={startAgain} disabled={busy} /></div>
+            {notice && <p role="status" className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700">{c.startedAgain}</p>}
+          </>
+        )}>
+          <DocPreview doc={doc} box={officePreviewBox} />
+        </OfficePanel>
+      )}
+    />
   );
 };
 

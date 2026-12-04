@@ -26,6 +26,27 @@ export const ENTRIES: SiteUpdate[] = [
   },
   {
     date: '2026-12-04',
+    path: '/word-document-makers',
+    tool: 'Word, Excel and PowerPoint makers',
+    title: 'Full screen preview with a Close button',
+    summary: 'Tap Full screen beside Live preview to see the whole document, every slide or the sheet as large as your screen allows, then Close or Esc to go back. The same view is on the PDF table, WhatsApp chat and Grayscale PDF previews.',
+  },
+  {
+    date: '2026-12-04',
+    path: '/explainer-video-maker',
+    tool: 'Video makers',
+    title: 'See every step at a glance on a phone',
+    summary: 'Closed steps in the video and audio makers now show what they hold, such as the look, the size and quality, or that no voice is added yet, so you can tell what to open.',
+  },
+  {
+    date: '2026-12-04',
+    path: '/word-document-makers',
+    tool: 'Word, Excel and PowerPoint makers',
+    title: 'Live preview beside your choices',
+    summary: 'Every Word, Excel and PowerPoint maker now keeps the live page, sheets or slides in view on the right with the download button under it, while the numbered steps sit on the left. On a phone the preview comes first and only the main steps start open.',
+  },
+  {
+    date: '2026-12-04',
     path: '/addition-with-carrying-for-kids',
     tool: 'Kids maths lessons and Money Shop',
     title: 'A cleaner, roomier look on a big screen',

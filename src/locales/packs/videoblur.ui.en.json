@@ -57,5 +57,6 @@
   "checkResult": "Play the whole video once and watch that every box stays on its target before you share it.",
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to clear everything",
-  "notSaved": "The video and the boxes are not saved or uploaded. Only the look you chose is remembered on this device."
+  "notSaved": "The video and the boxes are not saved or uploaded. Only the look you chose is remembered on this device.",
+  "notAddedYet": "Not added yet"
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Clipboard } from 'lucide-react';
 import { copyText } from '../../../lib/browserTools';
+import { FullScreenButton, LargeView } from '../../common/LargeView';
 import { STICKY_TOP } from '../../common/MakerPreview';
 
 /**
@@ -27,10 +28,15 @@ interface PanelProps {
   actions?: React.ReactNode;
   /** Anything after them, usually Start again. */
   extras?: React.ReactNode;
+  /** The result again, drawn large for the Full screen view (a button appears beside the label when it is given). */
+  large?: React.ReactNode;
+  largeTitle?: string;
 }
 
 /** The right-hand panel of a developer tool: "Live result", the output, then its buttons. */
-export const ResultPanel: React.FC<PanelProps> = ({ title = 'Live result', status, error, children, actions, extras }) => (
+export const ResultPanel: React.FC<PanelProps> = ({ title = 'Live result', status, error, children, actions, extras, large, largeTitle }) => {
+  const [big, setBig] = useState(false);
+  return (
   <div className="lg:h-full">
     <div className={`space-y-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky ${STICKY_TOP} lg:z-10`}>
       <div className="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-600">
@@ -38,15 +44,17 @@ export const ResultPanel: React.FC<PanelProps> = ({ title = 'Live result', statu
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600 motion-safe:animate-pulse" />
           {title}
         </span>
-        {status && <span role="status" aria-live="polite" className="ml-auto text-right">{status}</span>}
+        <span className="ml-auto flex items-center gap-2">{status && <span role="status" aria-live="polite" className="text-right">{status}</span>}{large && <FullScreenButton onClick={() => setBig(true)} />}</span>
       </div>
       {error && <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs leading-relaxed text-rose-800">{error}</p>}
       {children}
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
       {extras}
     </div>
+    {big && large && <LargeView title={largeTitle ?? title} onClose={() => setBig(false)}>{large}</LargeView>}
   </div>
-);
+  );
+};
 
 /** A read-only block of output text that scrolls inside the panel. */
 export const OutputBox: React.FC<{ value: string; placeholder?: string; label: string; mono?: boolean; tall?: boolean }> = ({ value, placeholder = 'The result will appear here.', label, mono = true, tall = false }) => (

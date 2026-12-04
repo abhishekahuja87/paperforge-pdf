@@ -25,6 +25,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel, PreviewScrubber } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { fitBox } from '../../../lib/previewBox';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_map_video_v1';
 const atlas = buildAtlas(world as unknown as RawWorld, places as unknown as RawPlaces);
@@ -271,7 +272,7 @@ export const RegionMapVideoMaker: React.FC = () => {
             </details>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.look} openOnDesktop rememberAs="regionmap-2">
+        <MakerSection step={2} title={ui.look} summary={joinSummary(labelOf(ui.styles, options.style), labelOf(ui.fonts, options.font), labelOf(ui.speeds, options.speed))} openOnDesktop rememberAs="regionmap-2">
           <div className="space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.style}</p>
               <ChoiceButtons label={ui.style} value={options.style} onChange={(value) => update({ style: value as StyleId, font: STYLES[value as StyleId].font })} options={names(ui.styles)} /></div>
@@ -293,7 +294,7 @@ export const RegionMapVideoMaker: React.FC = () => {
             </div></div>
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.voice} openOnDesktop rememberAs="regionmap-3">
+        <MakerSection step={3} title={ui.voice} summary={voice ? ui.voiceSummary.replace('{seconds}', secs(voice.seconds)) : ui.notAddedYet} openOnDesktop rememberAs="regionmap-3">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.voiceHint}</p>
             {tapping ? (
@@ -327,7 +328,7 @@ export const RegionMapVideoMaker: React.FC = () => {
             )}
           </div>
         </MakerSection>
-        <MakerSection step={4} title={ui.shape} openOnDesktop rememberAs="regionmap-4">
+        <MakerSection step={4} title={ui.shape} summary={joinSummary(labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="regionmap-4">
           <div className="space-y-4">
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>

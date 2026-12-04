@@ -17,6 +17,7 @@ import { loadPhotos, makePdf, MAX_PHOTOS, type SharpnessId } from '../../../lib/
 import { looksLikeZip, openZip, type ZipArchive } from '../../../lib/whatsapp/zip';
 import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel, MediaStartCard } from '../media/MediaLayout';
+import { CanvasCopy } from '../../common/LargeView';
 import { inputClass } from '../../common/styles';
 
 const STORAGE_KEY = 'mdu_whatsapp_pdf_v1';
@@ -243,7 +244,7 @@ export const WhatsAppChatPdf: React.FC = () => {
         </MakerSection>
       </>}
       panel={(
-        <MediaPanel>
+        <MediaPanel large={built ? <CanvasCopy source={canvas} label={ui.preview} /> : undefined} largeTitle={ui.pageOf.replace('{n}', String(shown + 1)).replace('{total}', tooLong ? `${MAX_PAGES}+` : String(pages))}>
             {!chat && <p className="mt-2 text-xs text-slate-600">{ui.previewEmpty}</p>}
             {chat && !built && <Note>{ui.noMatch}</Note>}
             <div className={built ? 'mt-3' : 'hidden'}>
