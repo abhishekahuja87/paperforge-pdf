@@ -19,6 +19,20 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-04',
+    path: '/general-body-meeting-notice-printable',
+    tool: 'Society notices',
+    title: 'Ready notice wording to copy, in English and Hindi',
+    summary: 'The meeting notice, society notice, maintenance reminder, water shut-off notice and office circular pages now have sample wording to copy: an annual and a special general body meeting notice with the usual agenda, and Hindi versions of the meeting notice, resident notice and maintenance reminder.',
+  },
+  {
+    date: '2026-12-04',
+    path: '/kho-kho-court-size',
+    tool: 'Kho Kho and Kabaddi Court Size pages',
+    title: 'Diagonals in metres and feet',
+    summary: 'The kho kho and kabaddi pages now give the diagonal of each court in metres and feet, so you can check the corners are square when marking the ground.',
+  },
+  {
+    date: '2026-12-04',
     path: '/powerpoint-makers',
     tool: 'PowerPoint makers',
     title: 'Ten new slide designs, shown on your own title',
