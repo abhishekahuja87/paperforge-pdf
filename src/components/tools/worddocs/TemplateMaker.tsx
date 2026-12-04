@@ -16,8 +16,8 @@ import { isoFrom } from '../../../lib/docs/kit';
 import T from '../../../locales/packs/worddocs.templates.text.en.json';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { buttonClass, inputClass, useRegion } from '../workbooks/shared';
-import { designOf } from '../../../lib/docs/designs';
-import { DesignPicker } from './DesignPicker';
+import { designOf, splitLook } from '../../../lib/docs/designs';
+import { DesignPicker, lookName } from './DesignPicker';
 import { DocLarge, DocPreview } from './DocPreview';
 import { PhotoField } from './PhotoField';
 import type { DocImage } from '../../../lib/docx/model';
@@ -79,7 +79,7 @@ export const TemplateMaker: React.FC<{ template: TemplateDef }> = ({ template })
   const setAll = (v: boolean) => setState((s) => ({ ...s, on: Object.fromEntries(template.sections.map((x) => [x.id, v])) }));
   const setCustom = (i: number, k: keyof Custom, v: string) => setState((s) => ({ ...s, custom: s.custom.map((x, n) => (n === i ? { ...x, [k]: v } : x)) }));
 
-  const designName = (c.designs as Record<string, string>)[state.design] ?? state.design;
+  const designName = lookName(state.design);
   const ticked = template.sections.filter((x) => state.on[x.id]).length;
   const ownCount = state.custom.filter((x) => x.h.trim() || x.text.trim()).length;
 
@@ -105,7 +105,7 @@ export const TemplateMaker: React.FC<{ template: TemplateDef }> = ({ template })
                 <Tick label={c.pageNumbers} checked={state.pageNumbers} onChange={(v) => set('pageNumbers', v)} />
                 <Tick label={c.numbered} checked={state.numbered} onChange={(v) => set('numbered', v)} />
               </div>
-              <DesignPicker label={c.design} hint={c.designHint} value={state.design} names={c.designs} onChange={(id) => setState((s) => ({ ...s, design: id, font: designOf(id).font }))} />
+              <div><p className="mb-2 text-xs font-bold text-slate-800">{c.design}</p><DesignPicker value={state.design} onChange={(id) => setState((s) => ({ ...s, design: id, font: splitLook(id).colours === splitLook(s.design).colours ? s.font : designOf(id).font }))} /></div>
               <div><p className="mb-1 text-xs font-semibold text-slate-700">{c.font}</p><ChoiceButtons label={c.font} value={state.font} onChange={(v) => set('font', v)} options={c.fonts} /></div>
             </div>
           </MakerSection>

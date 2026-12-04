@@ -37,7 +37,28 @@ export const WORD_DESIGNS: WordDesign[] = [
   { id: 'heritage', accent: '0F4C5C', accent2: 'B08D57', font: 'Georgia', cover: 'frame', head: 'caps', page: 'FAF7F0' },
 ];
 
-export const designOf = (id: string | undefined): WordDesign => WORD_DESIGNS.find((d) => d.id === id) ?? WORD_DESIGNS[0]!;
+/** The title-page layouts, in the order the picker shows them. */
+export const LAYOUTS: CoverStyle[] = ['centre', 'band', 'side', 'line', 'poster', 'masthead', 'sidebar', 'frame'];
+/** The page colour used when warm paper is ticked for a colour scheme that has none of its own. */
+const PAPER = 'FAF7F0';
+
+/** A look is a layout, a colour scheme and whether the page is warm paper, written as "frame.board.1". The names of the older designs, such as "board", still work and mean that design's own layout and page. */
+export interface LookParts { layout: CoverStyle; colours: string; paper: boolean }
+export const lookOf = (p: LookParts): string => `${p.layout}.${p.colours}.${p.paper ? 1 : 0}`;
+export function splitLook(look: string | undefined): LookParts {
+  const [a, b, c] = (look ?? '').split('.');
+  if (b !== undefined) {
+    const scheme = WORD_DESIGNS.find((d) => d.id === b) ?? WORD_DESIGNS[0]!;
+    return { layout: LAYOUTS.includes(a as CoverStyle) ? (a as CoverStyle) : scheme.cover, colours: scheme.id, paper: c === '1' };
+  }
+  const d = WORD_DESIGNS.find((x) => x.id === a) ?? WORD_DESIGNS[0]!;
+  return { layout: d.cover, colours: d.id, paper: Boolean(d.page) };
+}
+/** The design for a look: the colours, font and headings of the colour scheme, with the chosen layout and page. */
+export function designOf(look: string | undefined): WordDesign {
+  const p = splitLook(look), scheme = WORD_DESIGNS.find((d) => d.id === p.colours) ?? WORD_DESIGNS[0]!;
+  return { ...scheme, cover: p.layout, page: p.paper ? (scheme.page ?? PAPER) : undefined };
+}
 
 /** A pale version of a colour, for the shaded headings. */
 export function tint(hex: string, amount = 0.88): string {

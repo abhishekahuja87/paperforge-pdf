@@ -16,7 +16,7 @@ import { hasBrackets, resolveDate, type DocInput } from '../../../lib/docs/kit';
 import T from '../../../locales/packs/worddocs.text.en.json';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { buttonClass, inputClass, useRegion } from '../workbooks/shared';
-import { DesignPicker } from './DesignPicker';
+import { DesignPicker, lookName } from './DesignPicker';
 import { DocLarge, DocPreview } from './DocPreview';
 import { PhotoField } from './PhotoField';
 import type { DocField, DocSpec, DocStarter } from './docSpec';
@@ -80,7 +80,7 @@ export const DocMaker: React.FC<{ spec: DocSpec }> = ({ spec }) => {
   };
   const empty = doc.blocks.map(plain).join('').trim() === '';
 
-  const designName = (c.designs as Record<string, string>)[look] ?? look;
+  const designName = lookName(look);
   const short = (values: string[]) => values.map((v) => v.trim().split('\n')[0]!).filter(Boolean).slice(0, 2).join(' · ');
   let step = 1;
 
@@ -95,7 +95,7 @@ export const DocMaker: React.FC<{ spec: DocSpec }> = ({ spec }) => {
                 <ChoiceButtons label={c.starters} value={starterId} onChange={chooseStarter} options={starterIds.map((id) => ({ value: id, label: spec.starters[id]!.label }))} />
                 <p className="mt-1 text-[11px] text-slate-500">{spec.starters[starterId]!.hint} {c.startersNote}</p>
               </div>
-              <DesignPicker label={c.design} hint={c.designHint} value={look} names={c.designs} onChange={setLook} />
+              <div><p className="mb-2 text-xs font-bold text-slate-800">{c.design}</p><DesignPicker value={look} onChange={setLook} /></div>
             </div>
           </MakerSection>
 

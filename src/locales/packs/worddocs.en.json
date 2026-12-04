@@ -105,7 +105,7 @@
       ],
       [
         "Add the extras and make the file",
-        "Tick through the packing list, the budget and your bookings, pick a design, then tap Make Word file and save the .docx."
+        "Tick through the packing list, the budget and your bookings, pick the colours, then tap Make Word file and save the .docx."
       ]
     ],
     "project-proposal-word-template": [
@@ -291,7 +291,7 @@
     "marketing-plan-word-template": [
       [
         "Fill in the title page",
-        "Type the title, your name or organisation, the date and a version. Pick a design, and turn the cover page, contents list and page numbers on or off."
+        "Type the title, your name or organisation, the date and a version. Pick a layout and colours, and turn the cover page, contents list and page numbers on or off."
       ],
       [
         "Tick the sections you need",
@@ -309,7 +309,7 @@
     "lesson-plan-word-template": [
       [
         "Fill in the title page",
-        "Type the title, your name or organisation, the date and a version. Pick a design, and turn the cover page, contents list and page numbers on or off."
+        "Type the title, your name or organisation, the date and a version. Pick a layout and colours, and turn the cover page, contents list and page numbers on or off."
       ],
       [
         "Tick the sections you need",
@@ -327,7 +327,7 @@
     "seminar-report-word-template": [
       [
         "Fill in the title page",
-        "Type the title, your name or organisation, the date and a version. Pick a design, and turn the cover page, contents list and page numbers on or off."
+        "Type the title, your name or organisation, the date and a version. Pick a layout and colours, and turn the cover page, contents list and page numbers on or off."
       ],
       [
         "Tick the sections you need",
@@ -345,7 +345,7 @@
     "product-requirements-word-template": [
       [
         "Fill in the title page",
-        "Type the title, your name or organisation, the date and a version. Pick a design, and turn the cover page, contents list and page numbers on or off."
+        "Type the title, your name or organisation, the date and a version. Pick a layout and colours, and turn the cover page, contents list and page numbers on or off."
       ],
       [
         "Tick the sections you need",
@@ -363,7 +363,7 @@
     "training-manual-word-template": [
       [
         "Fill in the title page",
-        "Type the title, your name or organisation, the date and a version. Pick a design, and turn the cover page, contents list and page numbers on or off."
+        "Type the title, your name or organisation, the date and a version. Pick a layout and colours, and turn the cover page, contents list and page numbers on or off."
       ],
       [
         "Tick the sections you need",
@@ -381,7 +381,7 @@
     "grant-proposal-word-template": [
       [
         "Fill in the title page",
-        "Type the title, your name or organisation, the date and a version. Pick a design, and turn the cover page, contents list and page numbers on or off."
+        "Type the title, your name or organisation, the date and a version. Pick a layout and colours, and turn the cover page, contents list and page numbers on or off."
       ],
       [
         "Tick the sections you need",
@@ -432,7 +432,7 @@
         ],
         [
           "Can I add my photo and key skills?",
-          "Yes. Add a photo and up to six key skills, one per line. With the Columnist or Sage design they go in a coloured column on the left with your phone, email and address, and the letter sits beside it. Other designs add a Key skills line before the sign-off. The photo is cut to size on your device and is not uploaded."
+          "Yes. Add a photo and up to six key skills, one per line. With the Side column layout they go in a coloured column on the left with your phone, email and address, and the letter sits beside it. Other layouts add a Key skills line before the sign-off. The photo is cut to size on your device and is not uploaded."
         ],
         [
           "Is my letter uploaded or saved on a server?",
@@ -1072,7 +1072,7 @@
     },
     "marketingPlanWordTemplateGuide": {
       "title": "Marketing Plan Word Template: Headings, Contents and Tables (.docx)",
-      "subtitle": "No Word needed. Start a marketing plan with a cover, contents, headings and tables, in 12 designs. Pick sections, then finish it in Word.",
+      "subtitle": "No Word needed. Start a marketing plan with a cover, contents, headings and tables, in any layout and colours. Pick sections, then finish it in Word.",
       "faq": [
         [
           "Is the Marketing Plan Word Template free?",
@@ -1095,8 +1095,8 @@
           "Yes. Anything in [square brackets] is a prompt that tells you what to write. Replace it in Word before you send the document, and delete the brackets."
         ],
         [
-          "Can I change the colours, design and font?",
-          "Yes. Choose one of 12 designs and each one changes the colours, the title page and the heading style. Then pick a font. The preview changes straight away."
+          "Can I change the layout, colours and font?",
+          "Yes. Pick one of 8 layouts for the title page, such as a colour band, a side column or a framed page, and any of 22 colour schemes, which also set the headings. Then pick a font. The preview changes straight away."
         ],
         [
           "Do I need Word to make this?",
@@ -1114,7 +1114,7 @@
     },
     "lessonPlanWordTemplateGuide": {
       "title": "Lesson Plan Word Template: Headings, Contents and Tables (.docx)",
-      "subtitle": "No Word needed. Start a lesson plan with a cover, contents, headings and tables, in 12 designs. Pick sections, then finish it in Word.",
+      "subtitle": "No Word needed. Start a lesson plan with a cover, contents, headings and tables, in any layout and colours. Pick sections, then finish it in Word.",
       "faq": [
         [
           "Is the Lesson Plan Word Template free?",
@@ -1137,8 +1137,8 @@
           "Yes. Anything in [square brackets] is a prompt that tells you what to write. Replace it in Word before you send the document, and delete the brackets."
         ],
         [
-          "Can I change the colours, design and font?",
-          "Yes. Choose one of 12 designs and each one changes the colours, the title page and the heading style. Then pick a font. The preview changes straight away."
+          "Can I change the layout, colours and font?",
+          "Yes. Pick one of 8 layouts for the title page, such as a colour band, a side column or a framed page, and any of 22 colour schemes, which also set the headings. Then pick a font. The preview changes straight away."
         ],
         [
           "Do I need Word to make this?",
@@ -1156,7 +1156,7 @@
     },
     "seminarReportWordTemplateGuide": {
       "title": "Seminar Report Word Template: Headings, Contents and Tables (.docx)",
-      "subtitle": "No Word needed. Start a seminar report with a cover, contents, headings and tables, in 12 designs. Pick sections, then finish it in Word.",
+      "subtitle": "No Word needed. Start a seminar report with a cover, contents, headings and tables, in any layout and colours. Pick sections, then finish it in Word.",
       "faq": [
         [
           "Is the Seminar Report Word Template free?",
@@ -1179,8 +1179,8 @@
           "Yes. Anything in [square brackets] is a prompt that tells you what to write. Replace it in Word before you send the document, and delete the brackets."
         ],
         [
-          "Can I change the colours, design and font?",
-          "Yes. Choose one of 12 designs and each one changes the colours, the title page and the heading style. Then pick a font. The preview changes straight away."
+          "Can I change the layout, colours and font?",
+          "Yes. Pick one of 8 layouts for the title page, such as a colour band, a side column or a framed page, and any of 22 colour schemes, which also set the headings. Then pick a font. The preview changes straight away."
         ],
         [
           "Do I need Word to make this?",
@@ -1198,7 +1198,7 @@
     },
     "productRequirementsWordTemplateGuide": {
       "title": "Product Requirements Word Template: Headings, Contents and Tables (.docx)",
-      "subtitle": "No Word needed. Start a product requirements document (PRD) with a cover, contents, headings and tables, in 12 designs. Pick sections, then finish it in Word.",
+      "subtitle": "No Word needed. Start a product requirements document (PRD) with a cover, contents, headings and tables, in any layout and colours. Pick sections, then finish it in Word.",
       "faq": [
         [
           "Is the Product Requirements Word Template free?",
@@ -1221,8 +1221,8 @@
           "Yes. Anything in [square brackets] is a prompt that tells you what to write. Replace it in Word before you send the document, and delete the brackets."
         ],
         [
-          "Can I change the colours, design and font?",
-          "Yes. Choose one of 12 designs and each one changes the colours, the title page and the heading style. Then pick a font. The preview changes straight away."
+          "Can I change the layout, colours and font?",
+          "Yes. Pick one of 8 layouts for the title page, such as a colour band, a side column or a framed page, and any of 22 colour schemes, which also set the headings. Then pick a font. The preview changes straight away."
         ],
         [
           "Do I need Word to make this?",
@@ -1240,7 +1240,7 @@
     },
     "trainingManualWordTemplateGuide": {
       "title": "Training Manual Word Template: Headings, Contents and Tables (.docx)",
-      "subtitle": "No Word needed. Start a training manual with a cover, contents, headings and tables, in 12 designs. Pick sections, then finish it in Word.",
+      "subtitle": "No Word needed. Start a training manual with a cover, contents, headings and tables, in any layout and colours. Pick sections, then finish it in Word.",
       "faq": [
         [
           "Is the Training Manual Word Template free?",
@@ -1263,8 +1263,8 @@
           "Yes. Anything in [square brackets] is a prompt that tells you what to write. Replace it in Word before you send the document, and delete the brackets."
         ],
         [
-          "Can I change the colours, design and font?",
-          "Yes. Choose one of 12 designs and each one changes the colours, the title page and the heading style. Then pick a font. The preview changes straight away."
+          "Can I change the layout, colours and font?",
+          "Yes. Pick one of 8 layouts for the title page, such as a colour band, a side column or a framed page, and any of 22 colour schemes, which also set the headings. Then pick a font. The preview changes straight away."
         ],
         [
           "Do I need Word to make this?",
@@ -1282,7 +1282,7 @@
     },
     "grantProposalWordTemplateGuide": {
       "title": "Grant Proposal Word Template: Headings, Contents and Tables (.docx)",
-      "subtitle": "No Word needed. Start a grant proposal with a cover, contents, headings and tables, in 12 designs. Pick sections, then finish it in Word.",
+      "subtitle": "No Word needed. Start a grant proposal with a cover, contents, headings and tables, in any layout and colours. Pick sections, then finish it in Word.",
       "faq": [
         [
           "Is the Grant Proposal Word Template free?",
@@ -1305,8 +1305,8 @@
           "Yes. Anything in [square brackets] is a prompt that tells you what to write. Replace it in Word before you send the document, and delete the brackets."
         ],
         [
-          "Can I change the colours, design and font?",
-          "Yes. Choose one of 12 designs and each one changes the colours, the title page and the heading style. Then pick a font. The preview changes straight away."
+          "Can I change the layout, colours and font?",
+          "Yes. Pick one of 8 layouts for the title page, such as a colour band, a side column or a framed page, and any of 22 colour schemes, which also set the headings. Then pick a font. The preview changes straight away."
         ],
         [
           "Do I need Word to make this?",
@@ -1344,7 +1344,7 @@
         {
           "heading": "A side column with your photo and skills",
           "paragraphs": [
-            "The Columnist design, which the page starts with, puts your name, the job you are applying for, your contact details and your key skills in a dark column down the left, with an optional photo at the top. The letter itself stays on the right, so the reader sees who you are and what you bring before reading a word.",
+            "The Side column layout, which the page starts with, puts your name, the job you are applying for, your contact details and your key skills in a dark column down the left, with an optional photo at the top. The letter itself stays on the right, so the reader sees who you are and what you bring before reading a word.",
             "Keep the skills short, such as Team of 25 field staff or Sales forecasting, and pick the ones the job advert asks for. Leave the photo out where photos on applications are not the custom."
           ]
         },
@@ -1444,7 +1444,7 @@
           "heading": "Decisions and action status",
           "paragraphs": [
             "Decisions sit in a pale shaded box with a tick before each one, because they are what people look up later. The action table lists what, who and by when, and a status for each, so the next meeting can start by checking what is still open.",
-            "The page starts in the Warm paper design, with a large Minutes of Meeting heading and the date, time, place and chair between two green rules. Pick Classic blue or another design for a plainer look."
+            "The page starts with the Masthead layout in ink and green on a warm paper page, with a large Minutes of Meeting heading and the date, time, place and chair between two green rules. Pick another layout or colours for a plainer look."
           ]
         },
         {
@@ -1476,7 +1476,7 @@
         {
           "heading": "Logo, frame and reply slip",
           "paragraphs": [
-            "The page starts in the Board design: the whole notice sits inside a thick maroon frame, with the reference and date on one line, which looks right on a notice board. Add your logo and it goes at the top in the centre.",
+            "The page starts with the Framed layout in maroon and gold: the whole notice sits inside a thick maroon frame, with the reference and date on one line, which looks right on a notice board. Add your logo and it goes at the top in the centre.",
             "For notices that need an answer, add a reply slip. It sits below a dashed cut line and repeats the subject and date, so a parent or member can sign it and send it back without copying anything out."
           ]
         },
