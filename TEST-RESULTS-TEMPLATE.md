@@ -527,3 +527,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L182 | Kids lessons and Money Shop layout: lesson card with framed board panel and controls column of equal height (Watch and You try); Money Shop header with level, question, score and progress bar, customer and till side by side; sticky basket in My shop; phone order unchanged | | |
 | L184 | Word, Excel and PowerPoint makers layout: sections left (all open on a laptop, only the important ones on a phone, others with number and summary), sticky Live preview right with the main button, Save banner and Start again; phone shows the preview first; files unchanged | | |
 | L185 | Phone: video and audio makers' closed steps show a summary line; workout planner exercise list stays inside the screen | | |
+| L186 | Full screen beside Live preview on Word, Excel, PowerPoint, WhatsApp chat, Grayscale, PDF table and JSON to CSV: Close visible at the top, Esc closes, back where you were | | |

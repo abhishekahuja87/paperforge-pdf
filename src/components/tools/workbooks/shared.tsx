@@ -135,7 +135,7 @@ type FileProps = React.ComponentProps<typeof FilePanel>;
 export const WorkbookPage: React.FC<{ children: React.ReactNode; book: Book; region: Region; note: string; file: FileProps }> = ({ children, book, region, note, file }) => (
   <OfficeLayout
     options={<>{children}<ToolNotes folded items={[ui.previewScroll, ui.notSaved, ...ui.fileNotes]} /></>}
-    panel={<OfficePanel status={`${book.sheets.length} ${book.sheets.length === 1 ? ui.sheetOne : ui.sheetMany}`} action={<FilePanel {...file} />}><BookPreview book={book} region={region} note={note} /></OfficePanel>}
+    panel={<OfficePanel status={`${book.sheets.length} ${book.sheets.length === 1 ? ui.sheetOne : ui.sheetMany}`} action={<FilePanel {...file} />} large={<div className="rounded-xl bg-slate-50 p-3"><BookPreview book={book} region={region} note={note} tall /></div>}><BookPreview book={book} region={region} note={note} /></OfficePanel>}
   />
 );
 
@@ -163,7 +163,7 @@ export function showValue(v: Val | undefined, numFmt: string | undefined, region
 }
 
 /** Shows the sheets of the workbook, with its colour rules applied, so people see what they will get before they download. */
-export const BookPreview: React.FC<{ book: Book; region: Region; note: string }> = ({ book, region, note }) => {
+export const BookPreview: React.FC<{ book: Book; region: Region; note: string; tall?: boolean }> = ({ book, region, note, tall = false }) => {
   const [index, setIndex] = useState(0);
   const computed = useMemo(() => computeBook(book), [book]);
   const sheet: SheetDef = book.sheets[Math.min(index, book.sheets.length - 1)]!;
@@ -192,7 +192,7 @@ export const BookPreview: React.FC<{ book: Book; region: Region; note: string }>
         {book.sheets.slice(0, 16).map((s, i) => <button key={s.name} type="button" role="tab" aria-selected={i === index} onClick={() => setIndex(i)} className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-semibold ${i === index ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>{s.name}</button>)}
         {book.sheets.length > 16 && <span className="self-center text-[11px] text-slate-500">+{book.sheets.length - 16}</span>}
       </div>
-      <div className={`${officePreviewBox} !bg-white !p-0 lg:!max-h-[calc(100vh-34rem)]`} tabIndex={0} aria-label={sheet.name}>
+      <div className={tall ? 'overflow-auto rounded-xl border border-slate-200 bg-white' : `${officePreviewBox} !bg-white !p-0 lg:!max-h-[calc(100vh-34rem)]`} tabIndex={0} aria-label={sheet.name}>
         <table className="border-collapse text-[11px]" style={{ tableLayout: 'fixed', width: widths.reduce((a, b) => a + b, 0) }}>
           <colgroup>{widths.map((w, c) => <col key={c} style={{ width: w }} />)}</colgroup>
           <tbody>

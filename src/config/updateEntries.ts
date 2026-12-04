@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-04',
+    path: '/word-document-makers',
+    tool: 'Word, Excel and PowerPoint makers',
+    title: 'Full screen preview with a Close button',
+    summary: 'Tap Full screen beside Live preview to see the whole document, every slide or the sheet as large as your screen allows, then Close or Esc to go back. The same view is on the PDF table, WhatsApp chat and Grayscale PDF previews.',
+  },
+  {
+    date: '2026-12-04',
     path: '/explainer-video-maker',
     tool: 'Video makers',
     title: 'See every step at a glance on a phone',

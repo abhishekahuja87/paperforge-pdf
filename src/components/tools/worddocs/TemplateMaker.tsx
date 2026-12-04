@@ -18,7 +18,7 @@ import { ConfirmButton } from '../shared/ConfirmButton';
 import { buttonClass, inputClass, useRegion } from '../workbooks/shared';
 import { designOf } from '../../../lib/docs/designs';
 import { DesignPicker } from './DesignPicker';
-import { DocPreview } from './DocPreview';
+import { DocLarge, DocPreview } from './DocPreview';
 
 const c = T.common;
 export interface TemplateDef { id: string; file: string; title: string; subtitle: string; sections: TplSection[] }
@@ -137,7 +137,7 @@ export const TemplateMaker: React.FC<{ template: TemplateDef }> = ({ template })
         </>
       )}
       panel={(
-        <OfficePanel action={(
+        <OfficePanel large={<DocLarge doc={doc} />} action={(
           <>
             <MainActionButton onClick={() => void make()} disabled={busy || picked === 0} busy={busy} busyLabel={c.preparing}><Download className="h-5 w-5" aria-hidden="true" />{c.download}</MainActionButton>
             {message && <Note>{message}</Note>}
