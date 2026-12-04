@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-04',
+    path: '/fill-pdf',
+    tool: 'Fill PDF, Make PDF Fillable and PDF Booklet Maker',
+    title: 'Clearer how-to answers',
+    summary: 'Fill PDF shows the four steps to fill out and save a form and explains fillable, flat and scanned PDFs. Make PDF Fillable says which field suits each answer. The booklet maker lists what it does that other booklet makers often skip.',
+  },
+  {
+    date: '2026-12-04',
     path: '/general-body-meeting-notice-printable',
     tool: 'Society notices',
     title: 'Ready notice wording to copy, in English and Hindi',

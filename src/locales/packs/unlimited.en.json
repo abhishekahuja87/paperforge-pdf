@@ -111,12 +111,20 @@
   },
   "pageGuides": {
     "makePdfFillableGuide": {
-      "title": "Make PDF Fillable Online: Add Form Fields for Free",
-      "subtitle": "Draw text boxes, tick boxes and drop-down lists on any PDF and download a fillable form. Free, no sign-up, no page or file limit. Nothing is uploaded.",
+      "title": "Create Fillable PDF Free: Make a PDF Form Fillable and Typable",
+      "subtitle": "Create a fillable PDF for free: add text boxes, tick boxes and drop-downs to any PDF, or find fields automatically. No sign-up or limits, nothing uploaded.",
       "faq": [
+        [
+          "How do I make a PDF form fillable for free?",
+          "Choose the PDF, click Find fields automatically or draw the boxes yourself, check the names, and download. The new file is the same form with real fields on top, and there is no charge, watermark or page limit."
+        ],
         [
           "What does Make PDF Fillable do?",
           "It adds real form fields to a PDF: text boxes, tick boxes and drop-down lists. Press Find fields automatically and it places them on the blank lines, empty boxes and small squares it finds, named from the labels beside them; you can also draw fields by hand. The person who gets the file can click or tap them and type their answers."
+        ],
+        [
+          "What is the difference between a fillable PDF and a typable PDF?",
+          "None: both mean a PDF with form fields that people can click and type into. A plain PDF only shows printed lines. Adding fields here turns it into a typable form that works in Adobe Reader, browsers and most phone PDF apps."
         ],
         [
           "Does it work on a scanned form?",
@@ -334,6 +342,15 @@
           "paragraphs": [
             "Many forms are plain PDFs that people print, write on and scan again. A fillable form saves that effort for the person filling it in and gives you answers that are clear to read. Creating fillable fields is often a paid feature of desktop PDF software; here it is free, with no limit on pages.",
             "It suits event sign-ups, school and club forms, price lists, checklists, feedback sheets and any form you send out more than once."
+          ]
+        },
+        {
+          "heading": "Which field to use for each kind of answer",
+          "paragraphs": [
+            "Text box: names, phone numbers, addresses and amounts. Turn on several lines for comments or an address.",
+            "Tick box: yes or no questions and lists where people may tick more than one, such as the days someone can attend.",
+            "Drop-down list: one answer from a fixed set, such as a T-shirt size, a class or a department, so answers come back spelt the same way every time.",
+            "A field name is what you see when you read the answers later, so name fields after the question (Phone, not Text3)."
           ]
         },
         {

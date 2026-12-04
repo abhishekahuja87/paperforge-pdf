@@ -135,9 +135,13 @@
       ]
     },
     "pdfBookletMakerGuide": {
-      "title": "PDF Booklet Maker Online: A4 to A5, Print and Fold",
-      "subtitle": "Turn any PDF into a booklet: the pages are reordered and placed two to a sheet, ready to print double-sided and fold in half. A4 sheets make an A5 booklet and Letter sheets make a half-letter one. Free, no sign-up, nothing is uploaded.",
+      "title": "Booklet Maker Online Free: Turn a PDF into a Booklet to Print and Fold",
+      "subtitle": "Free online booklet maker: choose a PDF and get a booklet in folding order, two pages a sheet, ready to print and fold. A4 to A5 or Letter. Nothing is uploaded.",
       "faq": [
+        [
+          "How do I make a booklet online for free?",
+          "Choose your PDF, pick the paper size and click Make booklet. The pages are put in folding order, two to a sheet, and you download a new PDF to print double-sided, flipped on the short edge. There is no sign-up, watermark or page limit, and the file never leaves your device."
+        ],
         [
           "What does the booklet maker do?",
           "It reorders the pages and puts two on each landscape sheet, so that after printing on both sides and folding in half, the pages read in the right order."
@@ -185,6 +189,10 @@
         [
           "How do I print a PDF as a booklet without Acrobat?",
           "Make the booklet here, save the new PDF, then print it on both sides. The page order is already worked out, so you do not need a booklet option in the print window. Print at 100% or Actual size, flip on the short edge, then fold and staple."
+        ],
+        [
+          "My booklet is a Word file. What do I do?",
+          "Save or export it as a PDF from Word first (File, Save As, PDF), then make the booklet here. Saving as PDF keeps the fonts and layout exactly as they are, so the booklet pages match what you see in Word."
         ],
         [
           "Is my file uploaded anywhere?",
@@ -356,6 +364,14 @@
             "A booklet is made by folding sheets in half, so pages cannot be printed in their normal order. The first and last pages share a sheet, then the second and second-to-last, and so on.",
             "This tool works that order out for you and lays two pages on each landscape sheet.",
             "The booklet maker now tells you how many pages to add or remove so that no page is left blank on the last sheet."
+          ]
+        },
+        {
+          "heading": "What this booklet creator does that others often do not",
+          "paragraphs": [
+            "Many online booklet makers stop at putting two pages on a sheet. This one also works out how many pages you need so no sheet is left with a blank side, keeps your back cover last, splits thick booklets into sets that fold cleanly, and prints on printers that print one side only.",
+            "You also see the order before you print: the page list shows which pages fall on the front and back of every sheet, so a 16-page booklet reads 16 and 1 on the first front, 2 and 15 on its back, and so on.",
+            "There is no account, watermark, page count limit or file size limit, and the PDF is never sent to a server."
           ]
         },
         {

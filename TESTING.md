@@ -1687,3 +1687,10 @@ Needs `pnpm add @breezystack/lamejs` first (MP3). Use a 20-second MP3 and a shor
 - [ ] Kho kho and kabaddi: the diagonal question gives 31.38 m (102 ft 11.6 in) and 16.40, 14.42 and 13.60 m.
 - [ ] Meeting notice page: the article has the annual meeting sample, the special meeting sample, the usual agenda and the Hindi sample; the two new questions are above the privacy question.
 - [ ] Society notice, maintenance reminder, office circular and water notice pages: each sample reads well and can be pasted into the notice text box; Hindi letters pasted into the printable come out as question marks in the PDF, which is why the page says to use the Hindi wording elsewhere.
+
+## Search wording: booklet and fill PDF (2026-12-04)
+
+- Checked: the three pages show the new tab title and heading, and the new article sections and questions are on each page; descriptions are 160 characters or fewer; check-page-text passes.
+- [ ] Home search: booklet creator finds PDF Booklet Maker, fill out pdf online finds Fill PDF, typable pdf finds Make PDF Fillable.
+- [ ] Fill PDF: the question about changing answers matches the Lock the filled fields into the page switch (on at the start).
+- [ ] Booklet maker: the sheet order example (16 and 1 on the first front, 2 and 15 on its back) matches the page list for a 16-page PDF.
