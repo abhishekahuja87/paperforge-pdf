@@ -58,7 +58,7 @@ const FitPage: React.FC<{ doc: DocModel; max: number; minScale?: number }> = ({ 
 
 const c = T.common;
 /** The document drawn as a page that fits the screen, from the same description that is saved as the Word file. A button opens a larger view. Line breaks can differ a little in Word. */
-export const DocPreview: React.FC<{ doc: DocModel }> = ({ doc }) => {
+export const DocPreview: React.FC<{ doc: DocModel; box?: string }> = ({ doc, box = 'rounded-xl bg-slate-100 p-2 sm:p-4' }) => {
   const [big, setBig] = useState(false);
   useEffect(() => {
     if (!big) return undefined;
@@ -69,7 +69,7 @@ export const DocPreview: React.FC<{ doc: DocModel }> = ({ doc }) => {
   }, [big]);
   return (
     <div className="space-y-2">
-      <div className="rounded-xl bg-slate-100 p-2 sm:p-4"><FitPage doc={doc} max={1} /></div>
+      <div className={box}><FitPage doc={doc} max={1} /></div>
       <button type="button" onClick={() => setBig(true)} className={`${buttonClass} gap-2`}><Maximize2 className="h-4 w-4" aria-hidden="true" />{c.zoom}</button>
       {big && (
         <div role="dialog" aria-modal="true" aria-label={c.zoom} className="fixed inset-0 z-50 flex flex-col bg-slate-900/80">

@@ -92,7 +92,9 @@
       "ocean": "Ocean",
       "mono": "Black and white",
       "modern": "Modern charcoal"
-    }
+    },
+    "sectionsSummary": "{n} of {total} ticked",
+    "customSummary": "{n} added"
   },
   "templates": {
     "project-proposal": {

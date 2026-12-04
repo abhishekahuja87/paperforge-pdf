@@ -2,14 +2,15 @@ import React, { useDeferredValue, useMemo, useState } from 'react';
 import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
 import { TableInput, type TableValue } from '../shared/TableInput';
 import { buildBilling, SAMPLE_CUSTOMERS, type BillingCustomer } from '../../../lib/workbooks/billing';
 import { parseAmount } from '../../../lib/workbooks/dates';
 import { labels } from '../../../lib/workbooks/common';
 import ui from '../../../locales/packs/workbooks.ui.en.json';
 import ex from '../../../locales/packs/workbooks.examples.en.json';
-import { BookPreview, ContentPanel, FilePanel, NumberField, RegionPanel, TextField, inputClass, usePersisted, useRegion } from './shared';
+import { ContentPanel, NumberField, RegionPanel, TextField, inputClass, usePersisted, useRegion, WorkbookPage } from './shared';
 
 type StarterId = keyof typeof ex.billing.starters;
 const STARTERS = Object.keys(ex.billing.starters) as StarterId[];
@@ -54,9 +55,9 @@ export const BillingWorkbook: React.FC = () => {
   const startAgain = () => { reset(); setTable(null); setResetKey((k) => k + 1); };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{t.start}</h2>
+    <WorkbookPage book={previewBook} region={region} note={useList || saved.sample ? t.previewYours : t.previewSample} file={{ getBook: () => make(false), base: 'delivery-bill', version, onStartAgain: startAgain, blank: !useList && !saved.sample }}>
+      <MakerSection step={1} title={t.start} summary={[saved.business.trim(), saved.product.trim()].filter(Boolean).join(' · ')} openAlways openOnDesktop>
+        <div className="space-y-3">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{t.starters}</p>
           <ChoiceButtons label={t.starters} value={saved.starter} onChange={(v) => { const s = ex.billing.starters[v as StarterId]; change({ starter: v as StarterId, product: s.product, unit: s.unit, defaultQty: String(s.qty) }); }} options={STARTERS.map((id) => ({ value: id, label: ex.billing.starters[id].label }))} />
           <p className="mt-1 text-[11px] text-slate-500">{starter.hint}</p></div>
@@ -70,10 +71,11 @@ export const BillingWorkbook: React.FC = () => {
             <select value={saved.month} onChange={(e) => change({ month: Number(e.target.value) })} className={inputClass}>{labels.common.months.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}</select></label>
           <NumberField label={t.year} value={saved.year} onChange={(v) => change({ year: v })} min={2000} max={2100} />
         </div>
-      </section>
+        </div>
+      </MakerSection>
 
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{t.usual}</h2>
+      <MakerSection step={2} title={t.usual} summary={[saved.defaultRate.trim() ? `${region.symbol}${saved.defaultRate.trim()}` : '', saved.defaultQty.trim() ? `${saved.defaultQty.trim()} ${saved.unit.trim()}` : ''].filter(Boolean).join(' · ')} openOnDesktop>
+        <div className="space-y-3">
         <p className="text-[11px] text-slate-500">{t.usualHint}</p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <TextField label={t.defaultRate} value={saved.defaultRate} onChange={(v) => change({ defaultRate: v.replace(/[^\d.,]/g, '') })} max={10} hint={t.defaultRateHint} />
@@ -86,18 +88,17 @@ export const BillingWorkbook: React.FC = () => {
             <TextField label={t.message} value={saved.message} onChange={(v) => change({ message: v })} max={400} multiline={3} hint={t.messageHint} />
           </div>
         </AdvancedOptions>
-      </section>
+        </div>
+      </MakerSection>
 
-      <RegionPanel region={region} onPreset={setPreset} onPatch={patchRegion} code word />
+      <RegionPanel step={3} region={region} onPreset={setPreset} onPatch={patchRegion} code word />
 
-      <TableInput key={resetKey} name="customers" sampleHeaders={ex.billing.sampleHeaders} sampleRows={ex.billing.sampleRows} fields={FIELDS} intro={t.listIntro} onChange={setTable} />
+      <TableInput step={4} key={resetKey} name="customers" sampleHeaders={ex.billing.sampleHeaders} sampleRows={ex.billing.sampleRows} fields={FIELDS} intro={t.listIntro} onChange={setTable} />
       {noRate && <Note>{t.noRate}</Note>}
       {table && customers.length > MAX_CUSTOMERS && <Note>{t.tooMany.replace('{n}', String(MAX_CUSTOMERS))}</Note>}
 
-      <ContentPanel sample={saved.sample} onSample={(v) => change({ sample: v })} hinglish={saved.hinglish} onHinglish={(v) => change({ hinglish: v })} hasList={useList} />
-      <BookPreview book={previewBook} region={region} note={useList || saved.sample ? t.previewYours : t.previewSample} />
-      <FilePanel getBook={() => make(false)} base="delivery-bill" version={version} onStartAgain={startAgain} blank={!useList && !saved.sample} />
-    </div>
+      <ContentPanel step={5} sample={saved.sample} onSample={(v) => change({ sample: v })} hinglish={saved.hinglish} onHinglish={(v) => change({ hinglish: v })} hasList={useList} />
+    </WorkbookPage>
   );
 };
 
