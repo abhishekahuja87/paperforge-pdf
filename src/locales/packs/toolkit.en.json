@@ -163,9 +163,13 @@
       ]
     },
     "fillPdfGuide": {
-      "title": "Fill PDF Form Online Free: Type Text, Ticks and Dates",
-      "subtitle": "Fill the form's own fields, or tap anywhere on a PDF page to add text, ticks, crosses and dates. Then download the filled PDF. It all happens in your browser.",
+      "title": "Fill Out PDF Forms Online Free: Type, Tick, Date and Save",
+      "subtitle": "Fill out a PDF form online for free: type in its fields, or tap anywhere to add text, ticks and dates, even on a scan. Save the filled PDF. Nothing is uploaded.",
       "faq": [
+        [
+          "How do I fill out a PDF and save it?",
+          "Choose the PDF. If it has form fields, type into them in the list. If it does not, tap the page where an answer goes and type, or add a tick, a cross or the date. Then download the filled PDF: it is a new copy with your answers, and the original stays as it was."
+        ],
         [
           "What does Fill PDF do?",
           "It lets you put typed text, tick marks and crosses on any PDF page, so you can complete a form without printing and scanning it."
@@ -193,6 +197,10 @@
         [
           "How do I place text exactly on a small box?",
           "Use Zoom to make the page larger, then tap the box. The text is centred on the spot you tap, and you can drag it to adjust. You can swipe to scroll the page without adding anything by mistake."
+        ],
+        [
+          "Can the person I send it to change my answers?",
+          "Lock the filled fields into the page is on at the start, so your answers become part of the page and every viewer shows them the same way. Turn it off if the form should stay editable. Text and ticks you place on the page are always part of the page."
         ],
         [
           "Is my PDF uploaded or stored?",
@@ -403,6 +411,23 @@
             "Fill PDF fills in the form fields of a PDF when it has them, and also lets you put text and marks directly on any page. You type, tap where it should go, and the file is saved with your additions.",
             "The page is shown in your browser, and the new PDF is made on your device with the original pages unchanged underneath.",
             "Zoom the page for small boxes, tap to place text centred on the spot, and swipe to scroll without adding anything by mistake."
+          ]
+        },
+        {
+          "heading": "Fill out a PDF online in four steps",
+          "paragraphs": [
+            "1. Choose the PDF form from your phone or computer. It opens in this page and is not uploaded.",
+            "2. If the form has fields, they are listed: type into each one, tick the boxes and pick from the lists. If it is a flat PDF or a scan, tap the page where the answer goes.",
+            "3. Use the date button for today's date, and the tick or cross for boxes. Zoom in for small boxes and drag anything that needs to move.",
+            "4. Download the filled PDF and open it once to check every page before you send it."
+          ]
+        },
+        {
+          "heading": "Fillable forms, flat PDFs and scans",
+          "paragraphs": [
+            "A fillable PDF has boxes built into the file. Most PDF viewers let you type into them, and this tool lists them so you can fill them in order without hunting on the page.",
+            "A flat PDF or a scan has no boxes: the lines are only printed on the page. Most viewers cannot type on those at all. Here you tap where the answer goes and the text is placed exactly there, so the same tool handles both kinds, and a mix of both in one form.",
+            "If you send the same form out often, make it fillable once with Make PDF Fillable, so the people filling it in get real boxes."
           ]
         },
         {
