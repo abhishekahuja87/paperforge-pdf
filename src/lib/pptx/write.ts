@@ -20,6 +20,8 @@ function paraXml(p: TPara, font: string): string {
 }
 
 function shapeXml(s: Shape, id: number, font: string): string {
+  if (s.t === 'round') return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Shape ${id}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(s.x, s.y, s.w, s.h)}<a:prstGeom prst="roundRect"><a:avLst/></a:prstGeom>${fill(s.fill)}<a:ln><a:noFill/></a:ln></p:spPr></p:sp>`;
+  if (s.t === 'ring') return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Shape ${id}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(s.x, s.y, s.w, s.h)}<a:prstGeom prst="ellipse"><a:avLst/></a:prstGeom><a:noFill/><a:ln w="${s.width}">${fill(s.color)}</a:ln></p:spPr></p:sp>`;
   if (s.t === 'rect' || s.t === 'ellipse') return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Shape ${id}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(s.x, s.y, s.w, s.h)}<a:prstGeom prst="${s.t}"><a:avLst/></a:prstGeom>${fill(s.fill)}<a:ln><a:noFill/></a:ln></p:spPr></p:sp>`;
   if (s.t === 'text') {
     const nv = s.title ? `<p:cNvPr id="${id}" name="Title ${id}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr>` : `<p:cNvPr id="${id}" name="Text ${id}"/><p:cNvSpPr txBox="1"/><p:nvPr/>`;

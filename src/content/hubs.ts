@@ -282,14 +282,14 @@ export const HUBS: Hub[] = [
     collection: 'ppt',
     title: 'Free PowerPoint Makers: Pitch Deck, Lesson, Quiz and More',
     subtitle: 'No PowerPoint needed. Type your slides as a simple outline, pick a design, check the preview and download an editable PowerPoint file. Free, on your device.',
-    description: "No PowerPoint needed: free makers in 12 designs. Pitch deck, proposal, lesson, status, school project, quiz and event slides. Editable .pptx. Nothing uploaded.",
+    description: "No PowerPoint needed: free makers in 22 designs. Pitch deck, proposal, lesson, status, school project, quiz and event slides. Editable .pptx. Nothing uploaded.",
     sections: [
       { heading: 'What you can make here', paragraphs: [
         'Each tool builds a real PowerPoint (.pptx) file from a text outline. The Text to PowerPoint Maker turns any outline into slides. The Pitch Deck, Business Proposal, Lesson, Project Status, School Project, Quiz and Event Programme makers start you with a full sample deck for that job, with prompts in square brackets for you to replace.',
       ] },
-      { heading: 'No PowerPoint needed, and 12 designs', paragraphs: [
+      { heading: 'No PowerPoint needed, and 22 designs', paragraphs: [
         'You do not need PowerPoint, a licence or any app to make these presentations. The slides are built in your browser, on a phone or a laptop, and you download a normal .pptx file. Open it later in PowerPoint, Google Slides or WPS Office if you want to add pictures or animation.',
-        'Choose from twelve designs: blue, navy and gold, teal, green, orange, purple, rose, sky, soft pastel, dark, bold yellow and black and white. A design sets the colours, the title slide, the heading style, the bullets and the font, and the preview shows every slide as you type.',
+        'Choose from twenty-two designs, from classic blue, navy and gold and black and white to Coral Corner, Indigo Night, Corporate Stack, Ink on Paper, Mint Panel, Berry Night, Desert Sand, Ocean Band and Lime on Charcoal. Each card in the picker shows your own title slide in that design. A design sets the colours, the title slide (a solid colour, a split, a frame, a big corner circle, a wide band, a side panel or stacked blocks), the heading style, the decoration, the bullets and the font, and the preview shows every slide as you type.',
       ] },
       { heading: 'How these decks work', paragraphs: [
         'Pick a starting point and edit the outline: a line that starts with # is a new slide, a dash makes a bullet, and a line of cells between bars makes a table. The slides on the page update as you type. When you are happy, make the PowerPoint file and open it in PowerPoint, Google Slides or WPS Office to add pictures, charts and animation.',

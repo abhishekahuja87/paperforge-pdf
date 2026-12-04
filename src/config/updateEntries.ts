@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-04',
+    path: '/powerpoint-makers',
+    tool: 'PowerPoint makers',
+    title: 'Ten new slide designs, shown on your own title',
+    summary: 'Coral Corner, Indigo Night, Mint Panel, Ocean Band and six more add corner circles, colour bands, side panels, stacked blocks and rounded content panels. Each design card shows your title slide in that look.',
+  },
+  {
+    date: '2026-12-04',
     path: '/word-document-makers',
     tool: 'Word templates',
     title: 'Pick the layout and the colours separately',
