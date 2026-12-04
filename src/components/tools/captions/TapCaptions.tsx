@@ -9,6 +9,7 @@ import { cuesFromTimes, splitLines } from '../../../lib/captions/cues';
 import { playVoice, readVoiceFile, type Voice } from '../../../lib/sequence/voice';
 import { MakerSection } from '../../common/MakerSection';
 import { CaptionVideoPanel } from './CaptionVideoPanel';
+import { joinSummary } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_tap_captions_v1';
 const MAX_SCRIPT = 6000;
@@ -113,7 +114,7 @@ export const TapCaptions: React.FC = () => {
             </details>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.sound} openOnDesktop rememberAs="tapcaptions-2">
+        <MakerSection step={2} title={ui.sound} summary={voice ? joinSummary(voice.name, `${secs(voice.seconds)} s`) : timerOnly ? ui.soundNone : ui.notAddedYet} openOnDesktop rememberAs="tapcaptions-2">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.soundHint}</p>
             <div className="flex flex-wrap gap-2">

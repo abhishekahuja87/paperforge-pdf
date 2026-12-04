@@ -30,7 +30,7 @@ export const ExercisePicker: React.FC<Props> = ({ startGroup, label, onPick }) =
         </div>
         <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name or muscle" aria-label={`Search exercises for ${label}`} className={FIELD} />
         {shown.length === 0 ? <p className="text-xs text-stone-500">No exercise matches. Add your own instead.</p> : (
-          <ul className="grid max-h-72 gap-1.5 overflow-y-auto sm:grid-cols-2">
+          <ul className="grid max-h-72 grid-cols-[minmax(0,1fr)] gap-1.5 overflow-y-auto sm:grid-cols-2">
             {shown.map((exercise) => (
               <li key={exercise.id}>
                 <button type="button" onClick={() => onPick(exercise)} className="flex w-full items-center gap-2 rounded-lg border border-stone-200 bg-white p-1.5 text-left hover:border-orange-300 hover:bg-orange-50">

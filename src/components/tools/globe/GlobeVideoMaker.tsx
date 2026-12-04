@@ -29,6 +29,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel, PreviewScrubber } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { fitBox } from '../../../lib/previewBox';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_globe_video_v1';
 const MORE_PLACES = ['Singapore', 'Dubai', 'London', 'Tokyo', 'Paris', 'Sydney', 'Brazil', 'Canada', 'Egypt', 'Kenya', 'Germany', 'Italy', 'Mexico', 'Thailand'];
@@ -423,7 +424,7 @@ export const GlobeVideoMaker: React.FC<{ preset?: string }> = ({ preset }) => {
             {notice && <Note>{notice}</Note>}
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.look} openOnDesktop rememberAs="globe-2">
+        <MakerSection step={2} title={ui.look} summary={joinSummary(layout !== 'visited' && labelOf(ui.movers, options.mover), labelOf(ui.pins, options.pin), options.night && ui.night)} openOnDesktop rememberAs="globe-2">
           <div className="space-y-4">
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
               {GLOBE_STYLES.map((style) => <StyleThumb key={style.id} id={style.id} chosen={options.styleId === style.id} onPick={() => update({ styleId: style.id })} />)}
@@ -485,7 +486,7 @@ export const GlobeVideoMaker: React.FC<{ preset?: string }> = ({ preset }) => {
             </div>
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.brandMusic} openOnDesktop rememberAs="globe-3">
+        <MakerSection step={3} title={ui.brandMusic} summary={joinSummary(logo && ui.logo, music && music.name) || ui.notAddedYet} openOnDesktop rememberAs="globe-3">
           <div className="space-y-4">
             <div>
               <p className="mb-1 text-xs font-semibold text-slate-700">{ui.logo}</p>
@@ -509,7 +510,7 @@ export const GlobeVideoMaker: React.FC<{ preset?: string }> = ({ preset }) => {
             </div>
           </div>
         </MakerSection>
-        <MakerSection step={4} title={ui.shape} openOnDesktop rememberAs="globe-4">
+        <MakerSection step={4} title={ui.shape} summary={joinSummary(labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)), `${seconds} s`)} openOnDesktop rememberAs="globe-4">
           <div className="space-y-4">
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as ShapeId }); setResult(null); setPicture(null); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>

@@ -15,6 +15,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel, mediaSecond } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { canRecordVoice, playVoice, readVoiceFile, startVoiceRecording, type Voice, type VoiceRecorder } from '../../../lib/sequence/voice';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_voice_clean_v1';
 const MAX_SECONDS = 900;
@@ -131,7 +132,7 @@ export const VoiceCleaner: React.FC = () => {
               <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.sound} openOnDesktop rememberAs="voiceclean-2">
+        <MakerSection step={2} title={ui.sound} summary={voice ? joinSummary(voice.name, `${secs(voice.seconds)} s`) : ui.notAddedYet} openOnDesktop rememberAs="voiceclean-2">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.soundHint.replace('{max}', String(MAX_SECONDS / 60))}</p>
             <div className="flex flex-wrap gap-2">
@@ -147,7 +148,7 @@ export const VoiceCleaner: React.FC = () => {
             {voice && <button type="button" onClick={() => (playing === 'original' ? stopPlaying() : play('original'))} disabled={working} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{playing === 'original' ? ui.stop : ui.playOriginal}</button>}
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.finish} openOnDesktop rememberAs="voiceclean-3">
+        <MakerSection step={3} title={ui.finish} summary={joinSummary(labelOf(ui.noises, settings.noise), labelOf(ui.silences, settings.silence))} openOnDesktop rememberAs="voiceclean-3">
           <div className="space-y-4">
             <div>
               <div className="mt-3 space-y-4">

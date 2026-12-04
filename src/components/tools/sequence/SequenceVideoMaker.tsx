@@ -21,6 +21,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel, PreviewScrubber } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { fitBox } from '../../../lib/previewBox';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_sequence_video_v1';
 type Shape = 'reel' | 'wide' | 'square' | 'portrait';
@@ -286,7 +287,7 @@ export const SequenceVideoMaker: React.FC = () => {
             </details>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.look} openOnDesktop rememberAs="sequence-2">
+        <MakerSection step={2} title={ui.look} summary={joinSummary(labelOf(ui.themes, options.theme), labelOf(ui.fonts, options.font), labelOf(ui.speeds, options.speed))} openOnDesktop rememberAs="sequence-2">
           <div className="space-y-4">
             <Toggle label={ui.arrows} checked={options.arrows} onChange={(value) => update({ arrows: value })} />
             <p className="-mt-2 text-[11px] text-slate-500">{ui.arrowsHint}</p>
@@ -299,7 +300,7 @@ export const SequenceVideoMaker: React.FC = () => {
               <ChoiceButtons label={ui.speed} value={options.speed} onChange={(value) => update({ speed: value as SpeedId })} options={names(ui.speeds)} /></div>
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.voice} openOnDesktop rememberAs="sequence-3">
+        <MakerSection step={3} title={ui.voice} summary={voice ? ui.voiceSummary.replace('{seconds}', secs(voice.seconds)) : ui.notAddedYet} openOnDesktop rememberAs="sequence-3">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.voiceHint}</p>
             {tapping ? (
@@ -349,7 +350,7 @@ export const SequenceVideoMaker: React.FC = () => {
             )}
           </div>
         </MakerSection>
-        <MakerSection step={4} title={ui.shape} openOnDesktop rememberAs="sequence-4">
+        <MakerSection step={4} title={ui.shape} summary={joinSummary(labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="sequence-4">
           <div className="space-y-4">
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>

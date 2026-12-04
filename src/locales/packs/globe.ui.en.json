@@ -215,5 +215,6 @@
   "outroSub": "Ending line",
   "outroSubPlaceholder": "Follow @yourname",
   "facts": "Show trip facts on the ending card",
-  "factsHint": "Places, countries and, for a trip, the straight-line distance, worked out from your stops."
+  "factsHint": "Places, countries and, for a trip, the straight-line distance, worked out from your stops.",
+  "notAddedYet": "Not added yet"
 }

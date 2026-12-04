@@ -16,6 +16,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel, PreviewScrubber } from '../media/MediaLayout';
 import { ToolNotes } from '../../common/ToolNotes';
 import { fitBox } from '../../../lib/previewBox';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_writing_video_v1';
 type Shape = 'reel' | 'wide' | 'square' | 'portrait';
@@ -159,7 +160,7 @@ export const HandwritingVideoMaker: React.FC = () => {
             <p className="text-[11px] text-slate-500">{ui.textHint}</p>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.look} openOnDesktop rememberAs="writing-2">
+        <MakerSection step={2} title={ui.look} summary={joinSummary(labelOf(ui.fonts, options.fontId), labelOf(ui.backgrounds, options.background), labelOf(ui.speeds, options.speed))} openOnDesktop rememberAs="writing-2">
           <div className="space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.font}</p>
               <ChoiceButtons label={ui.font} value={options.fontId} onChange={(value) => update({ fontId: value as FontId })} options={names(ui.fonts)} /></div>
@@ -180,7 +181,7 @@ export const HandwritingVideoMaker: React.FC = () => {
             </div></div>
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.shape} openOnDesktop rememberAs="writing-3">
+        <MakerSection step={3} title={ui.shape} summary={joinSummary(labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="writing-3">
           <div className="space-y-4">
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); setResult(null); setPicture(null); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
