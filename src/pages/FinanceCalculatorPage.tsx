@@ -35,8 +35,9 @@ export const FinanceCalculatorPage: React.FC<{ kind: FinanceCalculatorKind }> = 
   const { i18n } = useTranslation();
   const guide = usePageGuide(GUIDE_IDS[kind]);
   const Calculator = CALCULATORS[kind];
+  // Every calculator here is on the two-column layout (numbered steps left, sticky result right), so the wide page and guide.
   return (
-    <ToolLayout title={guide.title} subtitle={guide.subtitle} contentLanguage={i18n.language} seoContent={<ToolGuide toolName={guide.title} faqs={guide.faqs} contentLanguage={guide.language} />}>
+    <ToolLayout wide wideGuide title={guide.title} subtitle={guide.subtitle} contentLanguage={i18n.language} seoContent={<ToolGuide toolName={guide.title} faqs={guide.faqs} contentLanguage={guide.language} />}>
       <ShareProvider key={kind}>
         <Calculator />
         <ShareLinkBar />

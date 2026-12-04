@@ -81,8 +81,8 @@ export const StatGrid: React.FC<{ children: React.ReactNode }> = ({ children }) 
   <div className="mt-4 grid gap-3 sm:grid-cols-2" aria-live="polite">{children}</div>
 );
 
-export const SimpleTable: React.FC<{ caption: string; head: string[]; rows: string[][] }> = ({ caption, head, rows }) => (
-  <div className="mt-4 max-h-80 overflow-auto rounded-xl border border-slate-200">
+export const SimpleTable: React.FC<{ caption: string; head: string[]; rows: string[][]; tall?: boolean }> = ({ caption, head, rows, tall = false }) => (
+  <div className={`mt-4 ${tall ? '' : 'max-h-80 '}overflow-auto rounded-xl border border-slate-200`}>
     <table className="w-full text-left text-xs">
       <caption className="sr-only">{caption}</caption>
       <thead className="sticky top-0 bg-slate-100 text-slate-600">

@@ -8,15 +8,17 @@ interface Props {
   onChange: (value: ExtraInputs) => void;
   /** Loan length in months, shown as a hint so people pick a month that exists. */
   tenureMonths: number;
+  /** Inside a numbered section that already has the title: no frame and no heading. */
+  bare?: boolean;
 }
 
 /** Inputs for extra payments: one repeating payment and any number of one-time payments. Leave them empty for none. */
-export const EmiExtraPayments: React.FC<Props> = ({ value, onChange, tenureMonths }) => {
+export const EmiExtraPayments: React.FC<Props> = ({ value, onChange, tenureMonths, bare = false }) => {
   const set = (patch: Partial<ExtraInputs>) => onChange({ ...value, ...patch });
   const updateRow = (id: string, patch: Partial<ExtraInputs['rows'][number]>) => set({ rows: value.rows.map((row) => (row.id === id ? { ...row, ...patch } : row)) });
   return (
-    <fieldset className="mt-4 rounded-xl border border-slate-200 p-4">
-      <legend className="px-1 text-xs font-bold text-slate-900">Extra payments (optional)</legend>
+    <fieldset className={bare ? 'min-w-0' : 'mt-4 rounded-xl border border-slate-200 p-4'}>
+      <legend className={bare ? 'sr-only' : 'px-1 text-xs font-bold text-slate-900'}>Extra payments (optional)</legend>
       <p className="text-[11px] text-slate-500">Money you pay on top of the EMI goes straight against the loan, so the loan ends sooner and you pay less interest. Months are counted from the first EMI (month 1 to {tenureMonths}).</p>
 
       <p className="mt-3 text-xs font-semibold text-slate-800">A payment that repeats</p>

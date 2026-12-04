@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { CalcFooter, InputGrid, Note, NumberField, SelectField, Stat, StatGrid, calcCard } from '../../common/CalcKit';
+import { InputGrid, NumberField, SelectField, Stat, StatGrid } from '../../common/CalcKit';
+import { CalcLayout } from '../../common/CalcLayout';
+import { joinSummary } from '../../../lib/ui/summary';
 import { computeTax } from '../../../lib/finance/tax';
 import { formatInr, parseAmount } from '../../../lib/finance/format';
 
@@ -39,21 +41,26 @@ export const SalaryCalculator: React.FC = () => {
   }, [ctc, basicPercent, pfCeiling, regime, professionalTax]);
 
   return (
-    <section className={calcCard}>
-      <InputGrid>
-        <NumberField label="Annual CTC" prefix="₹" value={ctc} onChange={setCtc} words />
-        <NumberField label="Basic salary as % of CTC" suffix="%" value={basicPercent} onChange={setBasicPercent} hint="Usually 40–50%" />
-        <SelectField label="PF contribution" value={pfCeiling} onChange={setPfCeiling} options={[
-          { value: 'capped', label: '12% of basic, capped at ₹15,000 wage' },
-          { value: 'full', label: '12% of full basic' },
-        ]} />
-        <SelectField label="Tax regime" value={regime} onChange={setRegime} options={[
-          { value: 'new', label: 'New regime' },
-          { value: 'old', label: 'Old regime (PF as 80C only)' },
-        ]} />
-        <NumberField label="Professional tax per year" prefix="₹" value={professionalTax} onChange={setProfessionalTax} hint="Varies by state" />
-      </InputGrid>
-      {result ? (
+    <CalcLayout
+      id="salary"
+      inputsSummary={joinSummary(`CTC ${formatInr(parseAmount(ctc))}`, `basic ${basicPercent}%`, regime === 'old' ? 'Old regime' : 'New regime')}
+      inputs={(
+        <InputGrid>
+          <NumberField label="Annual CTC" prefix="₹" value={ctc} onChange={setCtc} words />
+          <NumberField label="Basic salary as % of CTC" suffix="%" value={basicPercent} onChange={setBasicPercent} hint="Usually 40–50%" />
+          <SelectField label="PF contribution" value={pfCeiling} onChange={setPfCeiling} options={[
+            { value: 'capped', label: '12% of basic, capped at ₹15,000 wage' },
+            { value: 'full', label: '12% of full basic' },
+          ]} />
+          <SelectField label="Tax regime" value={regime} onChange={setRegime} options={[
+            { value: 'new', label: 'New regime' },
+            { value: 'old', label: 'Old regime (PF as 80C only)' },
+          ]} />
+          <NumberField label="Professional tax per year" prefix="₹" value={professionalTax} onChange={setProfessionalTax} hint="Varies by state" />
+        </InputGrid>
+      )}
+      notes={['Assumes all of CTC other than employer PF is paid out as fixed salary. Variable pay, bonus, gratuity, insurance premiums and employer NPS are not modelled, so your payslip may differ. Tax is an estimate for FY 2026-27; see the Income Tax Calculator for the full picture.']}
+      result={result ? (
         <>
           <StatGrid>
             <Stat label="Monthly in-hand salary" value={formatInr(result.inHandYear / 12)} tone="strong" />
@@ -71,10 +78,8 @@ export const SalaryCalculator: React.FC = () => {
             </ul>
           </div>
         </>
-      ) : <p className="mt-4 text-xs text-slate-500">Enter your annual CTC.</p>}
-      <Note>Assumes all of CTC other than employer PF is paid out as fixed salary. Variable pay, bonus, gratuity, insurance premiums and employer NPS are not modelled, so your payslip may differ. Tax is an estimate for FY 2026-27; see the Income Tax Calculator for the full picture.</Note>
-      <CalcFooter />
-    </section>
+      ) : <p className="text-xs text-slate-500">Enter your annual CTC.</p>}
+    />
   );
 };
 

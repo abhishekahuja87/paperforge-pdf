@@ -19,6 +19,27 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-04',
+    path: '/gst-calculator',
+    tool: 'GST calculator',
+    title: 'Find the GST rate from two prices works again',
+    summary: 'Choosing Find the GST rate from two prices now switches to it, so you can enter the price before and after GST and see the rate and the closest slab.',
+  },
+  {
+    date: '2026-12-04',
+    path: '/tax-and-salary-calculators',
+    tool: 'Tax, loan and savings calculators',
+    title: 'Your answer stays in view while you change the numbers',
+    summary: 'Income tax, salary, HRA, GST, gratuity, EPF, SIP, lumpsum, FD, RD, PPF, CAGR, interest and inflation calculators now keep the result on the right while you type on the left, and Full screen shows the whole year-by-year table.',
+  },
+  {
+    date: '2026-12-04',
+    path: '/emi-calculator',
+    tool: 'EMI calculator',
+    title: 'Your EMI stays in view while you scroll',
+    summary: 'Your loan, extra payments, the repayment table and the ways to pay less interest are numbered steps on the left, and the EMI, total interest and Save payment schedule stay on the right. Full screen shows the whole table.',
+  },
+  {
+    date: '2026-12-04',
     path: '/word-document-makers',
     tool: 'Word, Excel and PowerPoint makers',
     title: 'Full screen preview with a Close button',

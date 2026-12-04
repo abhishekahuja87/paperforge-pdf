@@ -56,7 +56,7 @@ Every tool page follows the same design. It was settled through the printables, 
   | Display tools | `ScreenLayout` (`tools/screens/ScreenLayout.tsx`) | 26rem |
   | Word, Excel, PowerPoint | `OfficeLayout` + `OfficePanel` (`tools/shared/OfficeLayout.tsx`) | 26rem |
   | Audio, video, PDF | `MediaLayout` + `MediaPanel` (`tools/media/MediaLayout.tsx`) | 28rem; `narrow` (20rem) for PDF tools whose panel only holds the button and the file |
-  | Calculators, developer and text tools | `DevLayout` + `ResultPanel` (`tools/devtools/DevLayout.tsx`) | 28rem |
+  | Calculators, developer and text tools | `DevLayout` + `ResultPanel` (`tools/devtools/DevLayout.tsx`); money calculators use `CalcLayout` (`common/CalcLayout.tsx`), which is built on them | 28rem |
 
 - **Panel label.** The panel starts with a green label: Live preview, Live result or Your result.
 - **Panel order.** Then always: the preview or result, the main button, `SaveResult`, start over. Nothing jumps when the file is ready.

@@ -1649,3 +1649,16 @@ Needs `pnpm add @breezystack/lamejs` first (MP3). Use a 20-second MP3 and a shor
 - [ ] Excel maker: Full screen shows the sheet with its tabs; switching tabs works inside it.
 - [ ] WhatsApp chat to PDF (after loading the sample) and Grayscale PDF (after choosing a PDF): Full screen shows the page as drawn.
 - [ ] PDF table to Excel and JSON to CSV: Full screen shows the table with more rows.
+
+## EMI calculator layout trial (2026-12-04)
+
+- Checked by script: before and after have the same fields and values, the same seven figures with a repeating extra payment, 19 year rows, 218 month rows, the same advice cards, and a schedule PDF of the same size (31,948 bytes). At 1440 x 900 the tool and guide are 1120 px wide, all four sections open, the panel sticks under the header and is 628 px tall with all seven figures. At 375 px only Your loan is open, the closed sections show Not added yet, Year-wise and the kinds of ideas, the result comes after the sections, and nothing scrolls sideways. Full screen opens over the header with Close focused and Esc closes it on both sizes.
+- [ ] EMI calculator on a laptop: change the amount, rate or tenure; the EMI on the right changes and stays in view while you scroll the table and the ideas. Save payment schedule (PDF) saves the same file as before. Full screen shows the figures and the whole table. Clear saved (tap twice) brings back the starting numbers.
+- [ ] EMI calculator on a phone: only Your loan is open; open Extra payments, add one, and its summary line changes; the result comes after the steps.
+
+## Tax, loan and savings calculators layout (2026-12-04)
+
+- Checked by script on all 14 pages: before and after have the same fields and values, the same figures, the same table rows and text and the same notes text; the only new buttons are Full screen (where there is a table) and the share bar's Save picture, which now always appears once figures show. At 1440 x 900 every page and guide is 1120 px wide, step 1 and the table steps are open (income tax old-regime deductions stay closed), the panel is 341 to 622 px tall, and Full screen opens and Esc closes it. At 375 px only step 1 is open, every closed step shows a summary, and nothing scrolls sideways. GST: Find the GST rate from two prices now works (1,000 and 1,180 give 18%).
+- [ ] On a laptop open income tax, salary, HRA, GST, gratuity, EPF, SIP, lumpsum, FD, RD, PPF, CAGR, simple and compound interest and inflation: the inputs are step 1 on the left, the figures stay in view on the right while you scroll the table, and the answers are the same as before.
+- [ ] On a phone: only step 1 is open, the figures come after the steps, and closed steps say what they hold (for example 15 years, or New ₹97,500 · Old ₹2,10,600 on income tax).
+- [ ] GST: choose Find the GST rate from two prices and enter both prices; the rate and the closest slab appear.

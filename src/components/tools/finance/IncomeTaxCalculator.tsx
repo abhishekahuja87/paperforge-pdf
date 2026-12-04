@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { CalcFooter, InputGrid, Note, NumberField, SelectField, Stat, calcCard } from '../../common/CalcKit';
+import { InputGrid, NumberField, SelectField, Stat, StatGrid } from '../../common/CalcKit';
+import { CalcLayout } from '../../common/CalcLayout';
+import { joinSummary } from '../../../lib/ui/summary';
 import { breakEvenDeductions, computeTax, OLD_LIMITS, type AgeGroup, type TaxInput, type TaxResult } from '../../../lib/finance/tax';
 import { formatInr, formatPercent, parseAmount } from '../../../lib/finance/format';
 
@@ -66,60 +68,76 @@ export const IncomeTaxCalculator: React.FC = () => {
   const saving = Math.abs(oldResult.totalTax - newResult.totalTax);
   const newBetter = newResult.totalTax <= oldResult.totalTax;
 
+  const deductions = [c80, nps, d80, home, hra, otherDed].reduce((sum, value) => sum + parseAmount(value), 0);
+  const stats = hasIncome && (
+    <StatGrid>
+      <Stat label={newBetter ? 'Better: new regime' : 'Better: old regime'} value={formatInr(Math.min(oldResult.totalTax, newResult.totalTax))} tone="strong" />
+      <Stat label="You save" value={formatInr(saving)} tone="good" />
+      <Stat label="Monthly tax (better option)" value={formatInr(Math.min(oldResult.totalTax, newResult.totalTax) / 12)} />
+    </StatGrid>
+  );
+  const regimes = (
+    <div className="grid gap-4 md:grid-cols-2">
+      <RegimeTable title="New tax regime" result={newResult} best={newBetter} />
+      <RegimeTable title="Old tax regime" result={oldResult} best={!newBetter} />
+    </div>
+  );
   return (
-    <section className={calcCard}>
-      <InputGrid>
-        <NumberField label="Gross salary per year" prefix="₹" value={salary} onChange={setSalary} words />
-        <NumberField label="Other income per year" prefix="₹" value={other} onChange={setOther} hint="Interest, rent, etc." words />
-        <SelectField label="Age" value={age} onChange={(value) => setAge(value as AgeGroup)} options={[
-          { value: 'below60', label: 'Below 60 years' },
-          { value: 'senior', label: '60 to 79 years' },
-          { value: 'superSenior', label: '80 years or more' },
-        ]} />
-        <NumberField label="Employer NPS contribution" prefix="₹" value={employerNps} onChange={setEmployerNps} hint="Allowed in both regimes" />
-      </InputGrid>
-
-      <details className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
-        <summary className="cursor-pointer text-sm font-semibold text-slate-800">Old regime deductions (optional)</summary>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <NumberField label="Section 80C (PF, ELSS, PPF, LIC…)" prefix="₹" value={c80} onChange={setC80} hint={`Up to ${formatInr(OLD_LIMITS.section80C)}`} />
-          <NumberField label="NPS extra (80CCD(1B))" prefix="₹" value={nps} onChange={setNps} hint={`Up to ${formatInr(OLD_LIMITS.nps80CCD1B)}`} />
-          <NumberField label="Health insurance (80D)" prefix="₹" value={d80} onChange={setD80} hint="Enter the total you are eligible for" />
-          <NumberField label="Home loan interest" prefix="₹" value={home} onChange={setHome} hint={`Up to ${formatInr(OLD_LIMITS.homeLoanInterest)}, self-occupied`} />
-          <NumberField label="HRA exemption per year" prefix="₹" value={hra} onChange={setHra} hint="Use the HRA Calculator" />
-          <NumberField label="Other deductions" prefix="₹" value={otherDed} onChange={setOtherDed} hint="80G, 80E, 80TTA, etc." />
-        </div>
-      </details>
-
-      {hasIncome ? (
-        <div aria-live="polite" className="mt-4 space-y-4">
-          <div className="grid gap-3 sm:grid-cols-3">
-            <Stat label={newBetter ? 'Better: new regime' : 'Better: old regime'} value={formatInr(Math.min(oldResult.totalTax, newResult.totalTax))} tone="strong" />
-            <Stat label="You save" value={formatInr(saving)} tone="good" />
-            <Stat label="Monthly tax (better option)" value={formatInr(Math.min(oldResult.totalTax, newResult.totalTax) / 12)} />
-          </div>
+    <CalcLayout
+      id="incometax"
+      inputsTitle="Your income"
+      inputsSummary={joinSummary(`Salary ${formatInr(parseAmount(salary))}`, parseAmount(other) > 0 && `other ${formatInr(parseAmount(other))}`, { below60: 'Below 60', senior: '60 to 79', superSenior: '80 or more' }[age])}
+      inputs={(
+        <InputGrid>
+          <NumberField label="Gross salary per year" prefix="₹" value={salary} onChange={setSalary} words />
+          <NumberField label="Other income per year" prefix="₹" value={other} onChange={setOther} hint="Interest, rent, etc." words />
+          <SelectField label="Age" value={age} onChange={(value) => setAge(value as AgeGroup)} options={[
+            { value: 'below60', label: 'Below 60 years' },
+            { value: 'senior', label: '60 to 79 years' },
+            { value: 'superSenior', label: '80 years or more' },
+          ]} />
+          <NumberField label="Employer NPS contribution" prefix="₹" value={employerNps} onChange={setEmployerNps} hint="Allowed in both regimes" />
+        </InputGrid>
+      )}
+      steps={[
+        {
+          title: 'Old regime deductions (optional)',
+          summary: deductions > 0 ? `${formatInr(deductions)} entered` : 'Not added yet',
+          closed: true,
+          children: (
+            <div className="grid gap-4 sm:grid-cols-2">
+              <NumberField label="Section 80C (PF, ELSS, PPF, LIC…)" prefix="₹" value={c80} onChange={setC80} hint={`Up to ${formatInr(OLD_LIMITS.section80C)}`} />
+              <NumberField label="NPS extra (80CCD(1B))" prefix="₹" value={nps} onChange={setNps} hint={`Up to ${formatInr(OLD_LIMITS.nps80CCD1B)}`} />
+              <NumberField label="Health insurance (80D)" prefix="₹" value={d80} onChange={setD80} hint="Enter the total you are eligible for" />
+              <NumberField label="Home loan interest" prefix="₹" value={home} onChange={setHome} hint={`Up to ${formatInr(OLD_LIMITS.homeLoanInterest)}, self-occupied`} />
+              <NumberField label="HRA exemption per year" prefix="₹" value={hra} onChange={setHra} hint="Use the HRA Calculator" />
+              <NumberField label="Other deductions" prefix="₹" value={otherDed} onChange={setOtherDed} hint="80G, 80E, 80TTA, etc." />
+            </div>
+          ),
+        },
+        hasIncome && { title: 'Both regimes, line by line', summary: `New ${formatInr(newResult.totalTax)} · Old ${formatInr(oldResult.totalTax)}`, children: regimes },
+      ]}
+      notes={['Indicative figures for a resident individual for FY 2026-27 (AY 2027-28), covering salary and other income taxed at slab rates. Capital gains, business income, TDS already paid and non-resident rules are not included. Check current rules on incometax.gov.in or with a tax professional before filing.']}
+      result={hasIncome ? (
+        <div aria-live="polite">
+          {stats}
           {breakEven && (
-            <p className="rounded-xl border border-indigo-100 bg-indigo-50/70 px-4 py-3 text-xs leading-relaxed text-slate-700">
+            <p className="mt-3 rounded-xl border border-indigo-100 bg-indigo-50/70 px-4 py-3 text-xs leading-relaxed text-slate-700">
               {breakEven.amount > 0
                 ? <>The old regime costs less only if your deductions and exemptions (80C, 80D, HRA, home loan interest and similar) add up to more than <strong>{formatInr(breakEven.amount)}</strong>. You entered {formatInr(breakEven.entered)}, so {breakEven.entered >= breakEven.amount ? 'the old regime wins for you' : `you are ${formatInr(breakEven.amount - breakEven.entered)} short and the new regime wins`}. The standard deduction and employer NPS are already counted in both regimes.</>
                 : <>The old regime costs the same or less even with no deductions, so you do not need to claim anything to prefer it.</>}
             </p>
           )}
           {!breakEven && (
-            <p className="rounded-xl border border-indigo-100 bg-indigo-50/70 px-4 py-3 text-xs leading-relaxed text-slate-700">
+            <p className="mt-3 rounded-xl border border-indigo-100 bg-indigo-50/70 px-4 py-3 text-xs leading-relaxed text-slate-700">
               At this income the new regime costs less than the old regime at any level of deductions.
             </p>
           )}
-          <div className="grid gap-4 md:grid-cols-2">
-            <RegimeTable title="New tax regime" result={newResult} best={newBetter} />
-            <RegimeTable title="Old tax regime" result={oldResult} best={!newBetter} />
-          </div>
         </div>
-      ) : <p className="mt-4 text-xs text-slate-500">Enter your income to compare the two regimes.</p>}
-
-      <Note>Indicative figures for a resident individual for FY 2026-27 (AY 2027-28), covering salary and other income taxed at slab rates. Capital gains, business income, TDS already paid and non-resident rules are not included. Check current rules on incometax.gov.in or with a tax professional before filing.</Note>
-      <CalcFooter />
-    </section>
+      ) : <p className="text-xs text-slate-500">Enter your income to compare the two regimes.</p>}
+      large={hasIncome && <>{stats}<div className="mt-4">{regimes}</div></>}
+      largeTitle="New and old tax regime"
+    />
   );
 };
 

@@ -39,7 +39,7 @@ const Group: React.FC<{ title: string; items: Variation[] }> = ({ title, items }
 );
 
 /** "Ways to pay less interest", shown after the result the person asked for. Every option changes one thing from the loan above. */
-export const EmiAdvice: React.FC<{ advice: Advice; tenureMonths: number; principal: number }> = ({ advice, tenureMonths, principal }) => {
+export const EmiAdvice: React.FC<{ advice: Advice; tenureMonths: number; principal: number; bare?: boolean }> = ({ advice, tenureMonths, principal, bare = false }) => {
   const { pick, tenures, extras, borrowLess, lowerRate, base } = advice;
   const shorter: Variation[] = tenures.filter((item) => item.months !== tenureMonths).map((item) => ({
     key: `t${item.months}`, label: `Pay it off in ${durationText(item.months)}`, principal, interest: item.totalInterest, months: item.months, emi: item.emi, saved: item.interestSaved, tone: pick && pick.months === item.months ? 'good' : 'plain',
@@ -48,8 +48,8 @@ export const EmiAdvice: React.FC<{ advice: Advice; tenureMonths: number; princip
   const smaller: Variation[] = borrowLess.map((item) => ({ key: item.label, label: `Borrow ${item.label} (put in ${formatInr(item.upfront)} yourself)`, principal: item.principal, interest: item.totalInterest, months: tenureMonths, emi: item.emi, saved: item.interestSaved }));
   const cheaper: Variation[] = lowerRate.map((item) => ({ key: item.label, label: `Rate ${item.rate.toFixed(2)}% (${item.label})`, principal, interest: item.totalInterest, months: tenureMonths, emi: item.emi, saved: item.interestSaved }));
   return (
-    <section className="mt-8" aria-labelledby="emi-advice">
-      <h3 id="emi-advice" className="text-base font-bold text-slate-900">Ways to pay less interest</h3>
+    <section className={bare ? undefined : 'mt-8'} aria-labelledby={bare ? undefined : 'emi-advice'}>
+      {!bare && <h3 id="emi-advice" className="text-base font-bold text-slate-900">Ways to pay less interest</h3>}
       <p className="mt-1 text-xs text-slate-600">Each card changes one thing from your loan and shows the main numbers: the loan amount, the interest you pay and the years it takes. The green card is the shortest loan whose EMI is no more than 20% above today's. Pick what your monthly budget can carry.</p>
 
       <ul className="mt-3 grid gap-3 sm:grid-cols-2">
