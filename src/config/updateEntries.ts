@@ -40,6 +40,13 @@ export const ENTRIES: SiteUpdate[] = [
   },
   {
     date: '2026-12-04',
+    path: '/gpa-cgpa-calculator',
+    tool: 'Student and writing tools',
+    title: 'Your answer stays in view while you type',
+    summary: 'The GPA, final grade, study planner, citation, word counter and case converter pages put your entries on the left and the live result on the right, and the report card and OMR tools keep the preview and Save beside the steps. Each GPA mode now keeps what you typed when you switch to another.',
+  },
+  {
+    date: '2026-12-04',
     path: '/word-document-makers',
     tool: 'Word, Excel and PowerPoint makers',
     title: 'Full screen preview with a Close button',
