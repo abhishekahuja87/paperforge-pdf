@@ -19,6 +19,20 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-04',
+    path: '/powerpoint-makers',
+    tool: 'PowerPoint makers',
+    title: 'Ten new slide designs, shown on your own title',
+    summary: 'Coral Corner, Indigo Night, Mint Panel, Ocean Band and six more add corner circles, colour bands, side panels, stacked blocks and rounded content panels. Each design card shows your title slide in that look.',
+  },
+  {
+    date: '2026-12-04',
+    path: '/word-document-makers',
+    tool: 'Word templates',
+    title: 'Pick the layout and the colours separately',
+    summary: 'Every Word tool now has 8 layouts (such as a side column or a framed page) and 22 colour schemes to mix as you like, plus a tick box for a warm paper page. Each layout is shown as a small picture in your colours.',
+  },
+  {
+    date: '2026-12-04',
     path: '/trip-planner-word-template',
     tool: 'Trip Planner Word Template',
     title: 'New: plan a trip day by day in Word, with photos',

@@ -1653,7 +1653,16 @@ Needs `pnpm add @breezystack/lamejs` first (MP3). Use a 20-second MP3 and a shor
 - [ ] Add a photo on a phone (camera or gallery) to two days; both show in the preview and in the Word file; Remove photo takes it out.
 - [ ] Packing list buttons add only items that are not there yet. Budget shows the total and the amount for each traveller.
 - [ ] Open the .docx in Word, Google Docs and WPS: days never split over two pages, the Made with line is at the bottom of the page (or gone when the switch is off).
-- [ ] Any Word tool: the design picker shows 22 designs; Warm paper and Botanic colour the page; Midnight and Lavender make a poster cover; Columnist and Sage a side column; Board and Heritage a framed title page.
+- [ ] Any Word tool: Layout shows 8 sketches drawn in the chosen colours, Colours shows 22 schemes, and Warm paper page colours the page. Any layout works with any colours (for example Framed with Ocean, Side column with Maroon and gold), in the preview and the Word file. The closed step shows Layout · Colours. Trip Planner shows only Colours and the paper tick.
+- [x] Checked by script: the 22 older design names give exactly the same settings through the new layout and colours code, so the starting looks make the same files.
+
+## More PowerPoint designs (2026-12-04)
+
+- Checked: the 12 older designs make the same .pptx files as before (every part compared). The 10 new designs opened in Microsoft PowerPoint and were exported as pictures: title, section, agenda, table and closing slides; words stay clear of the corner circle, side panel and stacked blocks.
+- Checked at 1440 and 375: 22 cards, each a small title slide with the deck title, no sideways scroll.
+- [ ] Each new design (Coral Corner, Indigo Night, Lavender, Corporate Stack, Ink on Paper, Mint Panel, Berry Night, Desert Sand, Ocean Band, Lime on Charcoal) in the preview matches the file in PowerPoint, Google Slides and Keynote.
+- [ ] Type a new title: every card in the picker shows it.
+- [ ] A long title on a Coral Corner, Mint Panel or Corporate Stack title slide wraps before the shapes on the right.
 - [ ] Each tool opens in its own design: cover letter Columnist, resignation Heritage, leave Sky blue, minutes Warm paper, notice Board; the 16 long templates each start in a different one (proposal Navy and gold, report Warm paper, business plan Midnight and so on). Start again returns to that design.
 - [ ] Cover letter: add a photo and key skills; in Columnist the photo, name, job, phone, email, address and skills are in the left column; in Classic a Key skills line comes before the sign-off.
 - [ ] Resignation: the key dates box shows both dates with weekdays and the days of notice; Leave out removes it; handover lines show as a list.

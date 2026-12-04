@@ -20,8 +20,7 @@ import { isoFrom } from '../../../lib/docs/kit';
 import { buildTrip, dayDate, money, shortDate, tripTotal, type TripBooking, type TripDay, type TripMoney } from '../../../lib/docs/trip';
 import { joinSummary } from '../../../lib/ui/summary';
 import T from '../../../locales/packs/worddocs.trip.text.en.json';
-import W from '../../../locales/packs/worddocs.text.en.json';
-import { DesignPicker } from './DesignPicker';
+import { DesignPicker, lookName } from './DesignPicker';
 import { DocLarge, DocPreview } from './DocPreview';
 
 const u = T.ui;
@@ -89,7 +88,7 @@ export const TripPlannerDoc: React.FC = () => {
   const total = tripTotal(state.budget);
   const people = Math.floor(Number(state.travellers) || 0);
   const packCount = state.packing.split('\n').filter((l) => l.trim()).length;
-  const designName = (W.common.designs as Record<string, string>)[state.design] ?? state.design;
+  const designName = lookName(state.design, false);
   const dateOf = (n: number) => { const d = dayDate(state.start, n); return d ? shortDate(d, region) : ''; };
   const end = dayDate(state.start, count - 1);
   const field = (label: string, value: string, onChange: (v: string) => void, o: { max?: number; type?: string; hint?: string } = {}) => (
@@ -164,7 +163,7 @@ export const TripPlannerDoc: React.FC = () => {
 
           <MakerSection step={3} title={u.look} summary={joinSummary(designName, state.writeLines && u.writeLines)} openOnDesktop>
             <div className="space-y-3">
-              <DesignPicker label={u.design} hint={u.designHint} value={state.design} names={W.common.designs} onChange={(id) => set('design', id)} />
+              <div><p className="mb-2 text-xs font-bold text-slate-800">{u.design}</p><DesignPicker layouts={false} value={state.design} onChange={(id) => set('design', id)} /></div>
               <label className="flex items-start gap-2 text-xs font-semibold text-slate-700">
                 <input type="checkbox" checked={state.writeLines} onChange={(e) => set('writeLines', e.target.checked)} className="mt-0.5 h-4 w-4 accent-orange-600" />
                 <span>{u.writeLines}<span className="block text-[11px] font-normal text-slate-500">{u.writeLinesHint}</span></span>

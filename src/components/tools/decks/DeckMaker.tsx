@@ -12,13 +12,13 @@ import { formatBytes } from '../../../lib/browserTools';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { useResultFile } from '../../../lib/useResultFile';
 import { buildPptx } from '../../../lib/pptx/write';
-import { LOOKS } from '../../../lib/pptx/model';
+import { LOOKS, themeOf } from '../../../lib/pptx/model';
 import { buildDeck, MAX_SLIDES, type DeckInput } from '../../../lib/decks/outline';
 import { hasBrackets, isoFrom } from '../../../lib/docs/kit';
 import T from '../../../locales/packs/ppt.text.en.json';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { inputClass, useRegion } from '../workbooks/shared';
-import { DeckPreview } from './DeckPreview';
+import { DeckPreview, SlideThumb } from './DeckPreview';
 import type { DeckSpec } from './deckSpec';
 
 const c = T.common;
@@ -97,9 +97,9 @@ export const DeckMaker: React.FC<{ spec: DeckSpec }> = ({ spec }) => {
                   {c.looks.map((l) => {
                     const d = LOOKS[l.value]!, on = state.look === l.value;
                     return (
-                      <button key={l.value} type="button" role="radio" aria-checked={on} onClick={() => setState((s) => ({ ...s, look: l.value, font: d.font }))} className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs font-semibold ${on ? 'border-orange-600 bg-orange-50 text-orange-900 ring-1 ring-orange-600' : 'border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
-                        <span className="flex shrink-0 overflow-hidden rounded-md border border-slate-300" aria-hidden="true"><span className="h-7 w-5" style={{ background: `#${d.accent}` }} /><span className="h-7 w-3" style={{ background: `#${d.accent2}` }} /><span className="h-7 w-5" style={{ background: `#${d.bg}` }} /></span>
-                        {l.label}
+                      <button key={l.value} type="button" role="radio" aria-checked={on} onClick={() => setState((s) => ({ ...s, look: l.value, font: d.font }))} className={`flex flex-col gap-1.5 rounded-xl border p-1.5 text-left text-xs font-semibold ${on ? 'border-orange-600 bg-orange-50 text-orange-900 ring-1 ring-orange-600' : 'border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
+                        <SlideThumb theme={themeOf(l.value, '')} title={state.title.trim() || l.label} />
+                        <span className="px-0.5">{l.label}</span>
                       </button>
                     );
                   })}

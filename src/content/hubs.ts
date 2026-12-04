@@ -257,14 +257,14 @@ export const HUBS: Hub[] = [
     collection: 'word',
     title: 'Free Word Document Makers and Templates: Resume, Letters, Proposals and More',
     subtitle: 'No Word needed. Fill in a few boxes, pick a design, check the preview and download an editable Word file. Made free on your device.',
-    description: "No Word needed: free Word makers in 22 designs. Letters, minutes, trip planner, proposal, report, SOP and more. Editable .docx. Nothing uploaded.",
+    description: "No Word needed: free Word makers with 8 layouts and 22 colour schemes. Letters, minutes, trip planner, proposal, report, SOP. Editable .docx. Nothing uploaded.",
     sections: [
       { heading: 'What you can make here', paragraphs: [
         'Each tool builds a real Word (.docx) file from a few boxes. For a resume, use the Resume Builder in the jobs section, which now saves a Word file as well as a PDF. The Cover Letter Word Maker lays out your address, the company, three short parts and a sign-off, and can put your photo and key skills in a side column. The Resignation Letter Word Maker adds your last working day, counts the days of notice in a key dates box and lists your handover tasks. The Leave Application Word Maker is for school or office and shows the dates, the days of leave and the Sundays among them in a summary box. The Meeting Minutes Word Maker records who came, what was decided and who will do what by when, with a status for each action. The Notice and Circular Word Maker makes a notice for a school, society or office, with your logo and a reply slip to cut off and return. The Trip Planner Word Template lays out a holiday or work trip day by day, with the date on each day, a photo if you add one, a packing checklist, a budget split per person and your bookings.',
       ] },
-      { heading: 'No Word needed, and 22 designs', paragraphs: [
+      { heading: 'No Word needed: any layout in any colours', paragraphs: [
         'You do not need Microsoft Word, a licence or any app to make these documents. Everything is built in your browser, on a phone or a laptop, and you download a normal .docx file. Open it later in Word, Google Docs or WPS Office if you want to keep editing.',
-        'Every tool lets you choose from twenty-two designs, from classic blue and navy and gold to warm paper, botanic, midnight, terracotta, columnist, sage, board and heritage. A design sets the colours, the font, the title style (centred, a colour band, a side bar, a line, a tall poster block, a magazine masthead, a coloured side column or a framed page) and the headings, and some also colour the page. Each tool starts in a design that suits it, such as a framed page for a notice or a side column for a cover letter, and the preview changes at once when you pick another. The long templates also take your logo for the title page.',
+        'Every tool lets you pick the layout and the colours separately. There are eight layouts for the title or letterhead: centred, a colour band, a side bar, lines, a tall poster block, a magazine masthead, a coloured side column and a framed page. Any of them works with any of twenty-two colour schemes, from classic blue and navy and gold to maroon and gold, sage and mustard, teal and bronze and terracotta, and each scheme also sets the font and the heading style. A tick box turns the page warm paper. Each tool starts with a layout and colours that suit it, such as a framed page for a notice or a side column for a cover letter, and the preview changes at once when you pick another. The long templates also take your logo for the title page.',
       ] },
       { heading: 'Long document templates', paragraphs: [
         'For bigger documents there are sixteen templates: Project Proposal, Project Report, Business Plan, SOP, Job Description, Company Policy, Case Study, Internship Report, Event Plan, Status Report, Marketing Plan, Lesson Plan, Seminar Report, Product Requirements, Training Manual and Grant Proposal. Each one gives a cover page, a contents list, numbered headings, prompts in [square brackets] and tables with the column names ready. Tick the sections you want, change the prompts, add your own sections, and finish the writing in Word.',
@@ -282,14 +282,14 @@ export const HUBS: Hub[] = [
     collection: 'ppt',
     title: 'Free PowerPoint Makers: Pitch Deck, Lesson, Quiz and More',
     subtitle: 'No PowerPoint needed. Type your slides as a simple outline, pick a design, check the preview and download an editable PowerPoint file. Free, on your device.',
-    description: "No PowerPoint needed: free makers in 12 designs. Pitch deck, proposal, lesson, status, school project, quiz and event slides. Editable .pptx. Nothing uploaded.",
+    description: "No PowerPoint needed: free makers in 22 designs. Pitch deck, proposal, lesson, status, school project, quiz and event slides. Editable .pptx. Nothing uploaded.",
     sections: [
       { heading: 'What you can make here', paragraphs: [
         'Each tool builds a real PowerPoint (.pptx) file from a text outline. The Text to PowerPoint Maker turns any outline into slides. The Pitch Deck, Business Proposal, Lesson, Project Status, School Project, Quiz and Event Programme makers start you with a full sample deck for that job, with prompts in square brackets for you to replace.',
       ] },
-      { heading: 'No PowerPoint needed, and 12 designs', paragraphs: [
+      { heading: 'No PowerPoint needed, and 22 designs', paragraphs: [
         'You do not need PowerPoint, a licence or any app to make these presentations. The slides are built in your browser, on a phone or a laptop, and you download a normal .pptx file. Open it later in PowerPoint, Google Slides or WPS Office if you want to add pictures or animation.',
-        'Choose from twelve designs: blue, navy and gold, teal, green, orange, purple, rose, sky, soft pastel, dark, bold yellow and black and white. A design sets the colours, the title slide, the heading style, the bullets and the font, and the preview shows every slide as you type.',
+        'Choose from twenty-two designs, from classic blue, navy and gold and black and white to Coral Corner, Indigo Night, Corporate Stack, Ink on Paper, Mint Panel, Berry Night, Desert Sand, Ocean Band and Lime on Charcoal. Each card in the picker shows your own title slide in that design. A design sets the colours, the title slide (a solid colour, a split, a frame, a big corner circle, a wide band, a side panel or stacked blocks), the heading style, the decoration, the bullets and the font, and the preview shows every slide as you type.',
       ] },
       { heading: 'How these decks work', paragraphs: [
         'Pick a starting point and edit the outline: a line that starts with # is a new slide, a dash makes a bullet, and a line of cells between bars makes a table. The slides on the page update as you type. When you are happy, make the PowerPoint file and open it in PowerPoint, Google Slides or WPS Office to add pictures, charts and animation.',

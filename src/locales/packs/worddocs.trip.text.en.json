@@ -26,8 +26,7 @@
     "photoFailed": "That picture could not be opened. Try a JPG or PNG photo.",
     "copyPrev": "Copy the stay from the day before",
     "look": "Look",
-    "design": "Design",
-    "designHint": "Each design sets the colours, the font and the title. Warm paper and Botanic also colour the page.",
+    "design": "Colours",
     "writeLines": "Leave writing lines in empty boxes",
     "writeLinesHint": "Print the planner and fill in the rest by hand on the trip.",
     "packing": "Packing list",
@@ -99,11 +98,46 @@
       "from": "Pune",
       "travellers": "4",
       "days": [
-        { "place": "Pune to North Goa", "stay": "Sea-facing guest house, Candolim", "travel": "Drive by the Tamhini ghat road, about 9 hours with breaks", "todo": "Check in by 5 pm\nSunset walk on Candolim beach", "eat": "Beach shack dinner", "notes": "" },
-        { "place": "Old Goa and Panjim", "stay": "Same guest house", "travel": "Hired car for the day", "todo": "9:30 Basilica of Bom Jesus\nFontainhas walk and coloured houses\nEvening river cruise on the Mandovi", "eat": "Goan thali lunch in Panjim", "notes": "Wear covered shoulders for the churches" },
-        { "place": "Fort Aguada and Baga", "stay": "Same guest house", "travel": "Scooter on rent", "todo": "Fort Aguada lighthouse in the morning\nWater sports at Baga (book at the counter, not on the beach)", "eat": "Seafood at a beach shack", "notes": "" },
-        { "place": "South Goa beaches", "stay": "Same guest house", "travel": "Hired car, about 1.5 hours each way", "todo": "Palolem beach\nCabo de Rama fort at sunset", "eat": "Packed lunch, dinner on the way back", "notes": "Carry cash; some shacks do not take cards" },
-        { "place": "Back to Pune", "stay": "Home", "travel": "Leave by 8 am to cross the ghat in daylight", "todo": "Cashew and spice shopping on the way out", "eat": "Breakfast stop at Kolhapur", "notes": "" }
+        {
+          "place": "Pune to North Goa",
+          "stay": "Sea-facing guest house, Candolim",
+          "travel": "Drive by the Tamhini ghat road, about 9 hours with breaks",
+          "todo": "Check in by 5 pm\nSunset walk on Candolim beach",
+          "eat": "Beach shack dinner",
+          "notes": ""
+        },
+        {
+          "place": "Old Goa and Panjim",
+          "stay": "Same guest house",
+          "travel": "Hired car for the day",
+          "todo": "9:30 Basilica of Bom Jesus\nFontainhas walk and coloured houses\nEvening river cruise on the Mandovi",
+          "eat": "Goan thali lunch in Panjim",
+          "notes": "Wear covered shoulders for the churches"
+        },
+        {
+          "place": "Fort Aguada and Baga",
+          "stay": "Same guest house",
+          "travel": "Scooter on rent",
+          "todo": "Fort Aguada lighthouse in the morning\nWater sports at Baga (book at the counter, not on the beach)",
+          "eat": "Seafood at a beach shack",
+          "notes": ""
+        },
+        {
+          "place": "South Goa beaches",
+          "stay": "Same guest house",
+          "travel": "Hired car, about 1.5 hours each way",
+          "todo": "Palolem beach\nCabo de Rama fort at sunset",
+          "eat": "Packed lunch, dinner on the way back",
+          "notes": "Carry cash; some shacks do not take cards"
+        },
+        {
+          "place": "Back to Pune",
+          "stay": "Home",
+          "travel": "Leave by 8 am to cross the ghat in daylight",
+          "todo": "Cashew and spice shopping on the way out",
+          "eat": "Breakfast stop at Kolhapur",
+          "notes": ""
+        }
       ],
       "packing": "Swimwear\nSunscreen\nSunglasses and caps\nFlip-flops\nLight cotton clothes\nOne set of covered clothes for churches\nPower bank\nID cards for check-in\nMedicines and a small first-aid kit\nReusable water bottles"
     },
@@ -113,10 +147,38 @@
       "from": "Delhi",
       "travellers": "2",
       "days": [
-        { "place": "Delhi to Manali", "stay": "Overnight Volvo bus", "travel": "Bus from Kashmere Gate at 6 pm", "todo": "Carry snacks and a neck pillow", "eat": "Dinner stop on the highway", "notes": "" },
-        { "place": "Old Manali", "stay": "Cottage near the Hadimba temple", "travel": "Auto from the bus stand", "todo": "Rest in the morning\nHadimba temple and the cedar forest\nMall Road in the evening", "eat": "Trout and siddu at a local cafe", "notes": "Take it slow on the first day" },
-        { "place": "Solang valley", "stay": "Same cottage", "travel": "Taxi for the day", "todo": "Snow point and the ropeway\nRent snow boots at the base", "eat": "Maggi and tea at the top", "notes": "Roads can close after fresh snow; check in the morning" },
-        { "place": "Manali to Delhi", "stay": "Overnight Volvo bus", "travel": "Bus at 5 pm", "todo": "Vashisht hot springs in the morning\nShop for shawls", "eat": "Early dinner before the bus", "notes": "" }
+        {
+          "place": "Delhi to Manali",
+          "stay": "Overnight Volvo bus",
+          "travel": "Bus from Kashmere Gate at 6 pm",
+          "todo": "Carry snacks and a neck pillow",
+          "eat": "Dinner stop on the highway",
+          "notes": ""
+        },
+        {
+          "place": "Old Manali",
+          "stay": "Cottage near the Hadimba temple",
+          "travel": "Auto from the bus stand",
+          "todo": "Rest in the morning\nHadimba temple and the cedar forest\nMall Road in the evening",
+          "eat": "Trout and siddu at a local cafe",
+          "notes": "Take it slow on the first day"
+        },
+        {
+          "place": "Solang valley",
+          "stay": "Same cottage",
+          "travel": "Taxi for the day",
+          "todo": "Snow point and the ropeway\nRent snow boots at the base",
+          "eat": "Maggi and tea at the top",
+          "notes": "Roads can close after fresh snow; check in the morning"
+        },
+        {
+          "place": "Manali to Delhi",
+          "stay": "Overnight Volvo bus",
+          "travel": "Bus at 5 pm",
+          "todo": "Vashisht hot springs in the morning\nShop for shawls",
+          "eat": "Early dinner before the bus",
+          "notes": ""
+        }
       ],
       "packing": "Thermal inner wear\nDown jacket\nWoollen cap, gloves and socks\nWaterproof shoes\nLip balm and cold cream\nSunglasses for the snow\nPower bank\nID cards\nMedicines for altitude and cold\nA small torch"
     },
@@ -126,9 +188,30 @@
       "from": "Mumbai",
       "travellers": "1",
       "days": [
-        { "place": "Mumbai to Bengaluru", "stay": "Hotel near the client office, Whitefield", "travel": "Morning flight, cab from the airport", "todo": "11:00 Kick-off with the client team\n15:00 Site walk-through\nSend the day's notes by 7 pm", "eat": "Lunch with the client", "notes": "Keep the boarding pass for the expense claim" },
-        { "place": "Client office", "stay": "Same hotel", "travel": "Hotel cab", "todo": "10:00 Workshop\n16:00 Review of the plan with the manager", "eat": "Team dinner", "notes": "" },
-        { "place": "Bengaluru to Mumbai", "stay": "Home", "travel": "Evening flight", "todo": "10:00 Wrap-up meeting\nCollect hotel and cab bills", "eat": "Airport", "notes": "File the expense claim within a week" }
+        {
+          "place": "Mumbai to Bengaluru",
+          "stay": "Hotel near the client office, Whitefield",
+          "travel": "Morning flight, cab from the airport",
+          "todo": "11:00 Kick-off with the client team\n15:00 Site walk-through\nSend the day's notes by 7 pm",
+          "eat": "Lunch with the client",
+          "notes": "Keep the boarding pass for the expense claim"
+        },
+        {
+          "place": "Client office",
+          "stay": "Same hotel",
+          "travel": "Hotel cab",
+          "todo": "10:00 Workshop\n16:00 Review of the plan with the manager",
+          "eat": "Team dinner",
+          "notes": ""
+        },
+        {
+          "place": "Bengaluru to Mumbai",
+          "stay": "Home",
+          "travel": "Evening flight",
+          "todo": "10:00 Wrap-up meeting\nCollect hotel and cab bills",
+          "eat": "Airport",
+          "notes": "File the expense claim within a week"
+        }
       ],
       "packing": "Laptop and charger\nPhone charger and power bank\nVisiting cards\nTwo formal shirts\nOne blazer\nPrinted agenda\nID card and company ID\nToiletries\nUmbrella"
     },
@@ -138,9 +221,30 @@
       "from": "",
       "travellers": "",
       "days": [
-        { "place": "", "stay": "", "travel": "", "todo": "", "eat": "", "notes": "" },
-        { "place": "", "stay": "", "travel": "", "todo": "", "eat": "", "notes": "" },
-        { "place": "", "stay": "", "travel": "", "todo": "", "eat": "", "notes": "" }
+        {
+          "place": "",
+          "stay": "",
+          "travel": "",
+          "todo": "",
+          "eat": "",
+          "notes": ""
+        },
+        {
+          "place": "",
+          "stay": "",
+          "travel": "",
+          "todo": "",
+          "eat": "",
+          "notes": ""
+        },
+        {
+          "place": "",
+          "stay": "",
+          "travel": "",
+          "todo": "",
+          "eat": "",
+          "notes": ""
+        }
       ],
       "packing": ""
     }
@@ -153,15 +257,38 @@
     "Work": "Laptop and charger\nVisiting cards\nFormal clothes\nPrinted papers"
   },
   "budgetStarter": [
-    { "item": "Travel", "amount": "8000" },
-    { "item": "Stay", "amount": "12000" },
-    { "item": "Food", "amount": "6000" },
-    { "item": "Things to do", "amount": "4000" },
-    { "item": "Shopping and extra", "amount": "3000" }
+    {
+      "item": "Travel",
+      "amount": "8000"
+    },
+    {
+      "item": "Stay",
+      "amount": "12000"
+    },
+    {
+      "item": "Food",
+      "amount": "6000"
+    },
+    {
+      "item": "Things to do",
+      "amount": "4000"
+    },
+    {
+      "item": "Shopping and extra",
+      "amount": "3000"
+    }
   ],
   "bookingStarter": [
-    { "what": "Hotel", "ref": "", "phone": "" },
-    { "what": "Car or taxi", "ref": "", "phone": "" }
+    {
+      "what": "Hotel",
+      "ref": "",
+      "phone": ""
+    },
+    {
+      "what": "Car or taxi",
+      "ref": "",
+      "phone": ""
+    }
   ],
   "emergency": "Emergency in India: 112 (police, fire and ambulance)"
 }

@@ -75,6 +75,46 @@
       {
         "value": "mono",
         "label": "Black and White"
+      },
+      {
+        "value": "coral",
+        "label": "Coral Corner"
+      },
+      {
+        "value": "indigo",
+        "label": "Indigo Night"
+      },
+      {
+        "value": "lavender",
+        "label": "Lavender"
+      },
+      {
+        "value": "corporate",
+        "label": "Corporate Stack"
+      },
+      {
+        "value": "paper",
+        "label": "Ink on Paper"
+      },
+      {
+        "value": "mint",
+        "label": "Mint Panel"
+      },
+      {
+        "value": "berry",
+        "label": "Berry Night"
+      },
+      {
+        "value": "sand",
+        "label": "Desert Sand"
+      },
+      {
+        "value": "ocean",
+        "label": "Ocean Band"
+      },
+      {
+        "value": "lime",
+        "label": "Lime on Charcoal"
       }
     ],
     "fonts": [
@@ -101,6 +141,14 @@
       {
         "value": "Times New Roman",
         "label": "Times New Roman"
+      },
+      {
+        "value": "Segoe UI",
+        "label": "Segoe UI"
+      },
+      {
+        "value": "Cambria",
+        "label": "Cambria"
       }
     ],
     "agenda": "Add an agenda slide",
@@ -140,7 +188,7 @@
       "It has no macros, no pictures and no links to the internet."
     ],
     "startedAgain": "All boxes and the outline are back to the starter text.",
-    "designHint": "Pick a design. The preview below changes straight away. You can still change the font."
+    "designHint": "Each card shows your title slide in that design. Pick one and the preview below changes straight away. You can still change the font."
   },
   "tools": {
     "text-to-powerpoint-maker": {
