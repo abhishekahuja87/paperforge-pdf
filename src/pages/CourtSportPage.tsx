@@ -13,9 +13,9 @@ export const CourtSportPage: React.FC<{ page: CourtPage }> = ({ page }) => {
   const guide = usePageGuide(page.guideKey);
   const others = COURT_PAGES.filter((item) => item.path !== page.path);
   return (
-    <ToolLayout title={guide.title} subtitle={guide.subtitle} contentLanguage={i18n.language} seoContent={<ToolGuide toolName={guide.title} faqs={guide.faqs} contentLanguage={guide.language} />}>
+    <ToolLayout wide wideGuide title={guide.title} subtitle={guide.subtitle} contentLanguage={i18n.language} seoContent={<ToolGuide toolName={guide.title} faqs={guide.faqs} contentLanguage={guide.language} />}>
       <CourtGuide key={page.path} fixedSport={page.sportId} />
-      <nav aria-label="More court sizes" className="mx-auto mt-4 w-full max-w-3xl text-sm text-slate-700">
+      <nav aria-label="More court sizes" className="mx-auto mt-4 w-full text-sm text-slate-700">
         <p>
           More court sizes:{' '}
           {others.map((item, index) => <React.Fragment key={item.path}><Link to={item.path} className="font-semibold text-orange-800 underline">{item.name}</Link>{index < others.length - 1 ? ', ' : '. '}</React.Fragment>)}

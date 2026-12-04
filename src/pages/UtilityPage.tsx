@@ -69,7 +69,7 @@ export type UtilityKind = keyof typeof TOOLS;
 const SHAREABLE = new Set<UtilityKind>(['simpleCompound', 'rd', 'cagr', 'age', 'dateDifference', 'percentage', 'discount', 'unit', 'numberToWords', 'gratuity', 'lumpsum', 'inflation', 'bmi', 'epf', 'timeZone']);
 
 /** The developer tools use the wide two-column page (input on the left, result on the right), the same as the makers. */
-const WIDE = new Set<UtilityKind>(['lorem', 'color', 'uuid', 'timestamp', 'url', 'password']);
+const WIDE = new Set<UtilityKind>(['lorem', 'color', 'uuid', 'timestamp', 'url', 'password', 'bmi']);
 
 export const UtilityPage: React.FC<{ kind: UtilityKind }> = ({ kind }) => {
   const { i18n } = useTranslation();

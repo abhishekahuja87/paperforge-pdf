@@ -103,7 +103,7 @@ export const WorkoutPlanner: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
+    <div className="space-y-4">
       <section className={`${calcCard} space-y-4`}>
         <div className="grid gap-3 sm:grid-cols-3">
           <label className={LABEL}>Workout name<input type="text" value={plan.title} onChange={(event) => setPlan({ ...plan, title: event.target.value })} className={FIELD} /></label>
