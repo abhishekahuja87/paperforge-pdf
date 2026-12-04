@@ -51,7 +51,9 @@ const MEDIA_KINDS = new Set([
 const PDF_KINDS = new Set(['grayscalePdf', 'extractPdfImages', 'pdfTable', 'whatsappChat', 'signPdf', 'docScanner', 'bookletMaker', 'resizePdf', 'redactPdf', 'fillPdf', 'makeFillable', 'smartSplit', 'batesNumber']);
 /** Sports and fitness tools: the same wide page as the other topics, so scoreboards, plans and the exercise cards get the room. */
 const SPORTS_KINDS = new Set(['courtGuide', 'cricketScorer', 'quickScoreboard', 'matchScoreKeeper', 'tournamentFixtures', 'cricketRunRate', 'exerciseLibrary', 'workoutPlanner', 'weeklyWorkoutPlans', 'workoutLog', 'oneRepMax', 'runningPace']);
-const isWideKind = (kind: string): boolean => MAKER_KIND.test(kind) || MEDIA_KINDS.has(kind) || PDF_KINDS.has(kind) || SPORTS_KINDS.has(kind);
+/** Word, Excel and PowerPoint makers: options on the left, the live document on the right. */
+const OFFICE_KIND = /^(doc|tpl|workbook|ppt)[A-Z]/;
+const isWideKind = (kind: string): boolean => MAKER_KIND.test(kind) || OFFICE_KIND.test(kind) || MEDIA_KINDS.has(kind) || PDF_KINDS.has(kind) || SPORTS_KINDS.has(kind);
 
 /** Builds a PackTool whose title and description come from the pack's text file, so the wording lives in one place. */
 export function definePackTool(spec: PackToolSpec, catalog: Record<string, string[]>): PackTool {

@@ -2,14 +2,15 @@ import React, { useDeferredValue, useMemo, useState } from 'react';
 import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
 import { TableInput, type TableValue } from '../shared/TableInput';
 import { buildAttendance, SAMPLE_PEOPLE, type Holiday, type Person } from '../../../lib/workbooks/attendance';
 import { parseDate } from '../../../lib/workbooks/dates';
 import { labels } from '../../../lib/workbooks/common';
 import ui from '../../../locales/packs/workbooks.ui.en.json';
 import ex from '../../../locales/packs/workbooks.examples.en.json';
-import { BookPreview, ContentPanel, FilePanel, NumberField, RegionPanel, TextField, inputClass, usePersisted, useRegion } from './shared';
+import { ContentPanel, NumberField, RegionPanel, TextField, inputClass, usePersisted, useRegion, WorkbookPage } from './shared';
 
 type StarterId = keyof typeof ex.attendance.starters;
 const STARTERS = Object.keys(ex.attendance.starters) as StarterId[];
@@ -58,9 +59,9 @@ export const AttendanceWorkbook: React.FC = () => {
   const applyStarter = (id: StarterId) => { const s = ex.attendance.starters[id]; patchRegion({ weekOff: s.weekOff }); change({ starter: id, months: s.months }); };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{t.start}</h2>
+    <WorkbookPage book={previewBook} region={region} note={useList || saved.sample ? t.previewYours : t.previewSample} file={{ getBook: () => make(false), base: 'attendance', version, onStartAgain: startAgain, blank: !useList && !saved.sample }}>
+      <MakerSection step={1} title={t.start} summary={[starter.label, saved.org.trim()].filter(Boolean).join(' · ')} openAlways openOnDesktop>
+        <div className="space-y-3">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{t.starters}</p>
           <ChoiceButtons label={t.starters} value={saved.starter} onChange={(v) => applyStarter(v as StarterId)} options={STARTERS.map((id) => ({ value: id, label: ex.attendance.starters[id].label }))} />
           <p className="mt-1 text-[11px] text-slate-500">{starter.hint}</p></div>
@@ -72,10 +73,11 @@ export const AttendanceWorkbook: React.FC = () => {
           <div><p className="mb-1 text-xs font-semibold text-slate-700">{t.months}</p>
             <ChoiceButtons label={t.months} value={String(saved.months)} onChange={(v) => change({ months: Number(v) })} options={[1, 3, 6, 12].map((n) => ({ value: String(n), label: String(n) }))} /></div>
         </div>
-      </section>
+        </div>
+      </MakerSection>
 
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{t.offTitle}</h2>
+      <MakerSection step={2} title={t.offTitle} summary={labels.attendance.weekdays.filter((_, i) => region.weekOff[i]).join(', ')} openOnDesktop>
+        <div className="space-y-3">
         <p className="text-[11px] text-slate-500">{t.offHint}</p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{labels.attendance.weekdays.map((d, i) => <Toggle key={d} label={d} checked={region.weekOff[i] ?? false} onChange={(v) => patchRegion({ weekOff: region.weekOff.map((x, k) => (k === i ? v : x)) })} />)}</div>
         <TextField label={t.holidays} value={saved.holidays} onChange={(v) => change({ holidays: v })} placeholder={ex.attendance.holidayPlaceholder} max={2000} multiline={4} hint={t.holidaysHint} />
@@ -86,17 +88,16 @@ export const AttendanceWorkbook: React.FC = () => {
             <NumberField label={t.spare} value={saved.spare} onChange={(v) => change({ spare: v })} min={0} max={100} hint={t.spareHint} />
           </div>
         </AdvancedOptions>
-      </section>
+        </div>
+      </MakerSection>
 
-      <RegionPanel region={region} onPreset={setPreset} onPatch={patchRegion} />
+      <RegionPanel step={3} region={region} onPreset={setPreset} onPatch={patchRegion} />
 
-      <TableInput key={resetKey} name="staff" sampleHeaders={ex.attendance.sampleHeaders} sampleRows={ex.attendance.sampleRows} fields={FIELDS} intro={t.listIntro} onChange={setTable} />
+      <TableInput step={4} key={resetKey} name="staff" sampleHeaders={ex.attendance.sampleHeaders} sampleRows={ex.attendance.sampleRows} fields={FIELDS} intro={t.listIntro} onChange={setTable} />
       {table && people.length > MAX_PEOPLE && <Note>{t.tooMany.replace('{n}', String(MAX_PEOPLE))}</Note>}
 
-      <ContentPanel sample={saved.sample} onSample={(v) => change({ sample: v })} hinglish={saved.hinglish} onHinglish={(v) => change({ hinglish: v })} hasList={useList} />
-      <BookPreview book={previewBook} region={region} note={useList || saved.sample ? t.previewYours : t.previewSample} />
-      <FilePanel getBook={() => make(false)} base="attendance" version={version} onStartAgain={startAgain} blank={!useList && !saved.sample} />
-    </div>
+      <ContentPanel step={5} sample={saved.sample} onSample={(v) => change({ sample: v })} hinglish={saved.hinglish} onHinglish={(v) => change({ hinglish: v })} hasList={useList} />
+    </WorkbookPage>
   );
 };
 

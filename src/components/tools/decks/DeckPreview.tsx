@@ -32,8 +32,8 @@ const drawShape = (s: Shape, i: number, font: string) => {
 };
 
 /** The slides drawn from the same description that is saved as the PowerPoint file. Line breaks can differ a little in PowerPoint. */
-export const DeckPreview: React.FC<{ deck: DeckModel }> = ({ deck }) => (
-  <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+export const DeckPreview: React.FC<{ deck: DeckModel; oneColumn?: boolean }> = ({ deck, oneColumn = false }) => (
+  <ol className={`grid grid-cols-1 gap-3 ${oneColumn ? '' : 'sm:grid-cols-2'}`}>
     {deck.slides.map((slide, i) => {
       const laid = layout(slide, deck.theme);
       return (

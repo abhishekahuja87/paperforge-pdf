@@ -2,11 +2,12 @@ import React, { useDeferredValue, useMemo, useState } from 'react';
 import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
 import { TableInput, type TableValue } from '../shared/TableInput';
 import { labels } from '../../../lib/workbooks/common';
 import ui from '../../../locales/packs/workbooks.ui.en.json';
-import { BookPreview, ContentPanel, FilePanel, NumberField, RegionPanel, TextField, inputClass, usePersisted, useRegion } from './shared';
+import { ContentPanel, NumberField, RegionPanel, TextField, WorkbookPage, inputClass, usePersisted, useRegion } from './shared';
 import type { ListSpec, Settings } from './listSpec';
 
 /** One page for every list-style Excel maker: starter, a few settings, region, an optional pasted list, a preview and the download. */
@@ -42,10 +43,12 @@ export const ListWorkbook: React.FC<{ spec: ListSpec }> = ({ spec }) => {
   const numberField = (f: ListSpec['numbers'][number]) => <NumberField key={f.key} label={f.label} value={Number(saved[f.key])} onChange={(v) => change({ [f.key]: v })} min={f.min} max={f.max} hint={f.hint} />;
   const toggle = (f: NonNullable<ListSpec['toggles']>[number]) => <Toggle key={f.key} label={f.label} hint={f.hint} checked={Boolean(saved[f.key])} onChange={(v) => change({ [f.key]: v })} />;
 
+  const startSummary = [starterIds.length > 1 ? starter.label : '', ...spec.texts.filter((f) => !inMore.has(f.key)).map((f) => text(f.key).trim())].filter(Boolean).slice(0, 2).join(' · ');
+
   return (
-    <div className="mx-auto max-w-4xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{spec.ui.start}</h2>
+    <WorkbookPage book={previewBook} region={region} note={useList || saved.sample ? spec.ui.previewYours : spec.ui.previewSample} file={{ getBook: () => make(false), base: spec.fileBase, version, onStartAgain: startAgain, blank: !useList && !saved.sample }}>
+      <MakerSection step={1} title={spec.ui.start} summary={startSummary} openAlways openOnDesktop>
+        <div className="space-y-3">
         {starterIds.length > 1 && (
           <div><p className="mb-1 text-xs font-semibold text-slate-700">{spec.ui.starters}</p>
             <ChoiceButtons label={spec.ui.starters} value={starterId} onChange={(v) => change({ starter: v, ...(spec.starters[v]?.set ?? {}) })} options={starterIds.map((id) => ({ value: id, label: spec.starters[id]!.label }))} />
@@ -72,17 +75,16 @@ export const ListWorkbook: React.FC<{ spec: ListSpec }> = ({ spec }) => {
             </div>
           </AdvancedOptions>
         )}
-      </section>
+        </div>
+      </MakerSection>
 
-      <RegionPanel region={region} onPreset={setPreset} onPatch={patchRegion} tax={spec.region.tax} code={spec.region.code} word={spec.region.word} />
+      <RegionPanel step={2} region={region} onPreset={setPreset} onPatch={patchRegion} tax={spec.region.tax} code={spec.region.code} word={spec.region.word} />
 
-      <TableInput key={`${resetKey}-${starterId}`} name={spec.id} sampleHeaders={spec.sampleHeaders} sampleRows={starter.rows} fields={spec.fields} intro={spec.ui.listIntro} onChange={setTable} />
+      <TableInput step={3} key={`${resetKey}-${starterId}`} name={spec.id} sampleHeaders={spec.sampleHeaders} sampleRows={starter.rows} fields={spec.fields} intro={spec.ui.listIntro} onChange={setTable} />
       {table && table.rows.length > spec.maxRows && <Note>{spec.tooMany.replace('{n}', String(spec.maxRows))}</Note>}
 
-      <ContentPanel sample={saved.sample} onSample={(v) => change({ sample: v })} hinglish={saved.hinglish} onHinglish={(v) => change({ hinglish: v })} hasList={useList} />
-      <BookPreview book={previewBook} region={region} note={useList || saved.sample ? spec.ui.previewYours : spec.ui.previewSample} />
-      <FilePanel getBook={() => make(false)} base={spec.fileBase} version={version} onStartAgain={startAgain} blank={!useList && !saved.sample} />
-    </div>
+      <ContentPanel step={4} sample={saved.sample} onSample={(v) => change({ sample: v })} hinglish={saved.hinglish} onHinglish={(v) => change({ hinglish: v })} hasList={useList} />
+    </WorkbookPage>
   );
 };
 
