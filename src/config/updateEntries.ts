@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-04',
+    path: '/text-to-powerpoint-maker',
+    tool: 'All PowerPoint makers',
+    title: 'Present your slides full screen, with an optional timer',
+    summary: 'A new Present button next to the download shows the slides full screen in your browser. Works with arrow keys, a clicker or Bluetooth pen, tap and swipe. Choose to move to the next slide by itself every few seconds, and test what key your clicker sends.',
+  },
+  {
+    date: '2026-12-04',
     path: '/fill-pdf',
     tool: 'Fill PDF, Make PDF Fillable and PDF Booklet Maker',
     title: 'Clearer how-to answers',

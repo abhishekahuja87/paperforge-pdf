@@ -41,6 +41,12 @@ export const SlideThumb: React.FC<{ theme: Theme; title: string }> = ({ theme, t
   return <span aria-hidden="true" className="relative block w-full overflow-hidden rounded-md border border-slate-300" style={{ aspectRatio: '16 / 9', containerType: 'inline-size', background: `#${laid.bg}` }}>{laid.shapes.map((s, k) => drawShape(s, k, theme.font))}</span>;
 };
 
+/** One slide filling the width of its box (a 16:9 shape), drawn the same way as the preview. Used by the full-screen presenter. */
+export const SlideView: React.FC<{ slide: DeckModel['slides'][number]; theme: Theme }> = ({ slide, theme }) => {
+  const laid = layout(slide, theme);
+  return <div className="relative h-full w-full overflow-hidden" style={{ containerType: 'inline-size', background: `#${laid.bg}` }}>{laid.shapes.map((s, k) => drawShape(s, k, theme.font))}</div>;
+};
+
 /** The slides drawn from the same description that is saved as the PowerPoint file. Line breaks can differ a little in PowerPoint. */
 export const DeckPreview: React.FC<{ deck: DeckModel; oneColumn?: boolean }> = ({ deck, oneColumn = false }) => (
   <ol className={`grid grid-cols-1 gap-3 ${oneColumn ? '' : 'sm:grid-cols-2'}`}>
