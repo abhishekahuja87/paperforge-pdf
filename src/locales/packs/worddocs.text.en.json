@@ -33,6 +33,11 @@
     "startedAgain": "All boxes are back to the starter text.",
     "design": "Design",
     "designHint": "Each design sets the colours, the font, the title style and the headings. You can change the font after choosing.",
+    "photoAdd": "Add a photo",
+    "photoChange": "Change photo",
+    "photoRemove": "Remove photo",
+    "photoHint": "The photo is cut to fit its frame and made smaller on your device. It is not uploaded.",
+    "photoFailed": "That picture could not be opened. Try a JPG or PNG photo.",
     "designs": {
       "classic": "Classic blue",
       "executive": "Navy and gold",
@@ -45,7 +50,17 @@
       "rose": "Rose",
       "ocean": "Ocean",
       "mono": "Black and white",
-      "modern": "Modern charcoal"
+      "modern": "Modern charcoal",
+      "paper": "Warm paper",
+      "botanic": "Botanic",
+      "midnight": "Midnight poster",
+      "lavender": "Lavender poster",
+      "sky": "Sky blue",
+      "terracotta": "Terracotta",
+      "columnist": "Navy column",
+      "sage": "Sage column",
+      "board": "Notice board",
+      "heritage": "Heritage frame"
     }
   },
   "cover": {
@@ -83,6 +98,13 @@
               "label": "Date",
               "key": "date",
               "kind": "date"
+            },
+            {
+              "label": "Your photo (optional)",
+              "key": "photo",
+              "kind": "photo",
+              "ratio": 0.8,
+              "hint": "Shown at the top of the side column in the Navy column and Sage column designs. Most letters go without one; add it only if the job asks."
             }
           ]
         },
@@ -150,6 +172,14 @@
               "max": 600
             },
             {
+              "label": "Key skills",
+              "key": "skills",
+              "kind": "textarea",
+              "rows": 3,
+              "max": 300,
+              "hint": "One on each line, up to six. The column designs list them beside the letter; the others add one line before the sign-off."
+            },
+            {
               "label": "Sign-off",
               "key": "signoff",
               "kind": "select",
@@ -181,7 +211,12 @@
       "dear": "Dear",
       "team": "Hiring Manager",
       "subject": "Application for",
-      "enclosed": "Enclosure: Resume"
+      "enclosed": "Enclosure: Resume",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "skills": "Key skills",
+      "applying": "Applying for"
     },
     "starters": {
       "general": {
@@ -201,7 +236,8 @@
           "p1": "I am writing to apply for the post of {role} at {company}. I have just finished my B.Com and I would like to start my career in an accounts team like yours.",
           "p2": "During my internship I entered daily sales and purchase bills, helped match bank entries with the books and prepared a weekly stock sheet in Excel. I work carefully, I learn quickly and I am comfortable with Tally and Excel.",
           "p3": "I have attached my resume. I would be glad to meet you and answer any questions. Thank you for your time and consideration.",
-          "signoff": "Yours sincerely"
+          "signoff": "Yours sincerely",
+          "skills": "Tally and GST returns\nMS Excel\nBank reconciliation\nClear written English"
         },
         "lists": {}
       },
@@ -222,7 +258,8 @@
           "p1": "I would like to apply for the position of {role} at {company}. With nine years in field sales and the last four leading a team of twelve, I believe I can help {company} grow in the region.",
           "p2": "In my current role I plan territories, train new hires and look after the key accounts that bring repeat orders. My team has kept missed orders low by following a simple weekly follow-up routine that I introduced.",
           "p3": "I would welcome a chance to discuss how I can help your team. My resume is attached. Thank you for considering my application.",
-          "signoff": "Best regards"
+          "signoff": "Best regards",
+          "skills": "Team of 25 field staff\nDistributor networks\nSales forecasting\nKannada, Hindi and English"
         },
         "lists": {}
       },
@@ -243,7 +280,8 @@
           "p1": "",
           "p2": "",
           "p3": "",
-          "signoff": "Yours sincerely"
+          "signoff": "Yours sincerely",
+          "skills": ""
         },
         "lists": {}
       }
@@ -320,6 +358,30 @@
               "hint": "Words in {curly brackets} such as {lastDay}, {designation} and {company} are filled in. Check the last working day against your own notice period."
             },
             {
+              "label": "Handover plan (optional)",
+              "key": "handover",
+              "kind": "textarea",
+              "rows": 3,
+              "max": 600,
+              "hint": "One job on each line. It shows as a short list, so your manager sees the work is covered."
+            },
+            {
+              "label": "Key dates box",
+              "key": "box",
+              "kind": "select",
+              "options": [
+                {
+                  "value": "show",
+                  "label": "Show"
+                },
+                {
+                  "value": "hide",
+                  "label": "Leave out"
+                }
+              ],
+              "hint": "A small box with the letter date, the last working day and the days between them."
+            },
+            {
               "label": "Sign-off",
               "key": "signoff",
               "kind": "select",
@@ -345,7 +407,12 @@
     },
     "doc": {
       "dear": "Dear",
-      "subject": "Subject: Resignation from the post of"
+      "subject": "Subject: Resignation from the post of",
+      "letterDate": "Letter date",
+      "lastDay": "Last working day",
+      "notice": "Notice given",
+      "days": "{n} days",
+      "handover": "Handover plan"
     },
     "notes": {
       "gap": "From the date of the letter to the last working day: {n} days. Check this against your notice period.",
@@ -365,7 +432,9 @@
           "company": "Sun Traders",
           "lastDay": "@+30",
           "body": "I am writing to resign from my position as {designation} at {company}. My last working day will be {lastDay}.\n\nI am thankful for the opportunities and the support I have received during my time here. I have learnt a great deal from the team.\n\nI will do all I can to hand over my work smoothly before I leave. Please let me know how I can help with the transition.\n\nThank you once again.",
-          "signoff": "Yours sincerely"
+          "signoff": "Yours sincerely",
+          "handover": "Close the month-end accounts before I leave\nHand over vendor files and passwords to the team\nTrain the new joiner on GST filing",
+          "box": "show"
         },
         "lists": {}
       },
@@ -382,7 +451,9 @@
           "company": "Metro Supplies",
           "lastDay": "@+30",
           "body": "Please accept this letter as my resignation from the post of {designation} at {company}. My last working day will be {lastDay}.\n\nThank you for the opportunity to work with you.",
-          "signoff": "Yours sincerely"
+          "signoff": "Yours sincerely",
+          "handover": "",
+          "box": "show"
         },
         "lists": {}
       },
@@ -399,7 +470,9 @@
           "company": "",
           "lastDay": "",
           "body": "",
-          "signoff": "Yours sincerely"
+          "signoff": "Yours sincerely",
+          "handover": "",
+          "box": "show"
         },
         "lists": {}
       }
@@ -490,6 +563,22 @@
               "max": 30
             },
             {
+              "label": "Leave summary box",
+              "key": "box",
+              "kind": "select",
+              "options": [
+                {
+                  "value": "show",
+                  "label": "Show"
+                },
+                {
+                  "value": "hide",
+                  "label": "Leave out"
+                }
+              ],
+              "hint": "A small box with the dates, the weekdays and the number of days, so it can be approved at a glance."
+            },
+            {
               "label": "Sign-off",
               "key": "signoff",
               "kind": "select",
@@ -516,7 +605,13 @@
     "doc": {
       "subject": "Subject: Application for leave",
       "contact": "I can be reached on {contact} if needed.",
-      "one": "1 day"
+      "one": "1 day",
+      "from": "From",
+      "to": "To",
+      "total": "Days",
+      "reason": "Reason",
+      "sundays": "includes {n} Sunday",
+      "sundaysMany": "includes {n} Sundays"
     },
     "notes": {
       "days": "This leave is {n} days, counting both dates.",
@@ -538,7 +633,8 @@
           "body": "Respected Madam,\n\nI request you to grant my son {name} ({detail}) leave from {from} to {until} ({days}) because of {reason}.\n\nHe will complete the missed work after he returns. Kindly grant him leave for these days.",
           "contact": "",
           "signoff": "Yours faithfully",
-          "until": "@+3"
+          "until": "@+3",
+          "box": "show"
         },
         "lists": {}
       },
@@ -557,7 +653,8 @@
           "body": "Dear Sir,\n\nI would like to request leave from {from} to {until} ({days}) because of {reason}.\n\nI will finish my pending work before I go and hand over anything urgent to my colleagues. Kindly approve my leave.",
           "contact": "+91 90000 00002",
           "signoff": "Yours sincerely",
-          "until": "@+3"
+          "until": "@+3",
+          "box": "show"
         },
         "lists": {}
       },
@@ -576,7 +673,8 @@
           "body": "",
           "contact": "",
           "signoff": "Yours faithfully",
-          "until": ""
+          "until": "",
+          "box": "show"
         },
         "lists": {}
       }
@@ -718,6 +816,29 @@
               "label": "By when",
               "key": "due",
               "kind": "date"
+            },
+            {
+              "label": "Status",
+              "key": "status",
+              "kind": "select",
+              "options": [
+                {
+                  "value": "",
+                  "label": "Not set"
+                },
+                {
+                  "value": "open",
+                  "label": "Open"
+                },
+                {
+                  "value": "doing",
+                  "label": "In progress"
+                },
+                {
+                  "value": "done",
+                  "label": "Done"
+                }
+              ]
             }
           ]
         }
@@ -739,7 +860,14 @@
       "what": "Action",
       "owner": "Who",
       "due": "By when",
-      "next": "Next meeting"
+      "next": "Next meeting",
+      "status": "Status",
+      "statuses": {
+        "open": "Open",
+        "doing": "In progress",
+        "done": "Done"
+      },
+      "called": "Called to order by"
     },
     "starters": {
       "team": {
@@ -773,12 +901,14 @@
             {
               "what": "Place the packing material order",
               "owner": "Ravi Kumar",
-              "due": "@+2"
+              "due": "@+2",
+              "status": "doing"
             },
             {
               "what": "Count stock and share the sheet",
               "owner": "Asha Rao",
-              "due": "@+4"
+              "due": "@+4",
+              "status": "open"
             }
           ]
         }
@@ -810,7 +940,8 @@
             {
               "what": "Share the three lift repair quotes with all members",
               "owner": "Mrs. Das",
-              "due": "@+5"
+              "due": "@+5",
+              "status": "open"
             }
           ]
         }
@@ -873,6 +1004,13 @@
               "label": "Date",
               "key": "date",
               "kind": "date"
+            },
+            {
+              "label": "Logo or emblem (optional)",
+              "key": "logo",
+              "kind": "photo",
+              "ratio": 1,
+              "hint": "A square picture shown at the top in the middle."
             }
           ]
         },
@@ -900,6 +1038,26 @@
               "rows": 2,
               "max": 200,
               "hint": "For example All parents, or All residents."
+            },
+            {
+              "label": "Reply slip at the bottom",
+              "key": "slip",
+              "kind": "select",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "No slip"
+                },
+                {
+                  "value": "ack",
+                  "label": "I have read this notice"
+                },
+                {
+                  "value": "consent",
+                  "label": "Yes or no (consent)"
+                }
+              ],
+              "hint": "A slip to cut off and send back, with lines for the name, class or flat and a signature."
             }
           ]
         },
@@ -934,7 +1092,17 @@
       "date": "Date",
       "to": "To",
       "subject": "Subject",
-      "contact": "Contact"
+      "contact": "Contact",
+      "cut": "Cut here and return",
+      "slipTitle": "Reply slip",
+      "ackText": "I have read the notice dated {date} about “{subject}”.",
+      "consentText": "About the notice dated {date}, “{subject}”:",
+      "yes": "Yes, I agree",
+      "no": "No, I do not agree",
+      "slipName": "Name",
+      "slipWho": "Class and section, or flat number",
+      "slipSign": "Signature",
+      "slipDate": "Date"
     },
     "starters": {
       "school": {
@@ -951,7 +1119,8 @@
           "for": "All parents of Classes 1 to 5",
           "signName": "Mrs. Meena Shah",
           "signTitle": "Principal",
-          "contact": ""
+          "contact": "",
+          "slip": "ack"
         },
         "lists": {}
       },
@@ -969,7 +1138,8 @@
           "for": "All residents",
           "signName": "Mr. Sharma",
           "signTitle": "Secretary",
-          "contact": "+91 90000 00003"
+          "contact": "+91 90000 00003",
+          "slip": "none"
         },
         "lists": {}
       },
@@ -987,7 +1157,8 @@
           "for": "All staff",
           "signName": "Ravi Kumar",
           "signTitle": "Manager",
-          "contact": ""
+          "contact": "",
+          "slip": "none"
         },
         "lists": {}
       },
@@ -1005,7 +1176,8 @@
           "for": "",
           "signName": "",
           "signTitle": "",
-          "contact": ""
+          "contact": "",
+          "slip": "none"
         },
         "lists": {}
       }

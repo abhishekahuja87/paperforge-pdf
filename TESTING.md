@@ -1642,6 +1642,26 @@ Needs `pnpm add @breezystack/lamejs` first (MP3). Use a 20-second MP3 and a shor
 - [ ] Phone summaries (4 Dec): at 375 px open the explainer, globe, sequence, region map, photo story, handwriting, app demo, audio clip, before and after, caption, screen recorder, teleprompter, burn subtitles, blur, compressor and voice cleaner tools. Every closed step shows its number and a grey line under the title (for example Clean · Automatic · Normal, 9:16 Reel, Short · 1080p, or Not added yet); add a voice or a file and the line changes. Workout planner: open Add exercises on a phone; long names end in … and nothing goes past the right edge.
 - [ ] Student and writing tools layout (4 Dec): on a laptop, GPA, final grade, study planner, citation generator, word counter and case converter show numbered sections on the left and a Live result (or Your plan / Your citation) panel on the right that stays in view while scrolling; Good to know is a folded line under the sections. GPA: switching modes keeps focus on the mode button and each mode keeps what you typed. Report card: the page preview, Make the report cards, the saved file, the CSV button and Start again are in the right panel. OMR scanner: steps 1 to 5 on the left (sheet preview and Save PDF in step 2), the marks summary, Save the marks and Start again on the right. Same results and files as before; on a phone the result comes after the inputs.
 
+## Designed Word templates and the Trip Planner (2026-12-04)
+
+- Per-tool designs: sample files for each Word tool in its starting design, and for the framed, side-column, masthead and band covers with a logo, opened in Microsoft Word on A4 and Letter and exported to PDF. A framed title page that pushed a blank first page was made shorter (620 pt) and now fits both sizes.
+- Checked by script: the 21 existing Word tools make the same files as before the writer change (576 combinations of tool, starter and design, compared part by part). Files with the new designs and the trip planner (with and without photos) opened in Microsoft Word and were exported to PDF: the poster and masthead covers, page colour, photos, badges, budget and footer credit look as in the preview.
+- Checked at 1440 x 900: the page is 1120 wide, the panel stays inside the window after Make Word file. At 375: preview first, Your trip and Day by day open, the other four closed with a summary, no sideways scroll. A test picture of 1200 x 600 was cut to 960 x 720 and shown in the day and the preview.
+- [ ] Trip planner: each starting point (Beach holiday, Hill station, Work trip, Blank) fills the days and the packing list; Blank turns on writing lines.
+- [ ] Change the first day: every badge shows the new weekday and date; the end date under the field moves.
+- [ ] Change Number of days to 8, then back to 5: days 1 to 5 keep what you typed.
+- [ ] Add a photo on a phone (camera or gallery) to two days; both show in the preview and in the Word file; Remove photo takes it out.
+- [ ] Packing list buttons add only items that are not there yet. Budget shows the total and the amount for each traveller.
+- [ ] Open the .docx in Word, Google Docs and WPS: days never split over two pages, the Made with line is at the bottom of the page (or gone when the switch is off).
+- [ ] Any Word tool: the design picker shows 22 designs; Warm paper and Botanic colour the page; Midnight and Lavender make a poster cover; Columnist and Sage a side column; Board and Heritage a framed title page.
+- [ ] Each tool opens in its own design: cover letter Columnist, resignation Heritage, leave Sky blue, minutes Warm paper, notice Board; the 16 long templates each start in a different one (proposal Navy and gold, report Warm paper, business plan Midnight and so on). Start again returns to that design.
+- [ ] Cover letter: add a photo and key skills; in Columnist the photo, name, job, phone, email, address and skills are in the left column; in Classic a Key skills line comes before the sign-off.
+- [ ] Resignation: the key dates box shows both dates with weekdays and the days of notice; Leave out removes it; handover lines show as a list.
+- [ ] Leave: the summary box counts the Sundays inside the leave; one day of leave shows one date.
+- [ ] Minutes: set statuses; the Status column appears in colour; with no status set the table has three columns. Decisions are in a shaded box with ticks.
+- [ ] Notice: add a logo; in Board or Heritage the notice is inside a frame with the reference left and the date right; each reply slip choice adds the right slip under a dashed line.
+- [ ] Long templates: add a logo; it shows on the title page in every cover style, and above the title when the title page is off. A4 and Letter: the title page never pushes onto a second page.
+
 ## Full screen for long previews (2026-12-04)
 
 - Checked by script at 1440 x 900 on all 48 Word, Excel and PowerPoint pages: the Full screen button shows beside Live preview, the dialog opens with Close on top of everything (not under the site header) and focused, Esc closes it, scrolling is unlocked and focus returns to the button. No sideways scroll.

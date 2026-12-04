@@ -6,6 +6,7 @@ export const WORDDOCS_COMPONENTS: Record<string, LazyExoticComponent<ComponentTy
   docLeave: lazy(() => import('./LeaveDoc')),
   docMinutes: lazy(() => import('./MinutesDoc')),
   docNotice: lazy(() => import('./NoticeDoc')),
+  docTrip: lazy(() => import('./TripPlannerDoc')),
   tplProjectProposal: lazy(() => import('./TemplatePages').then((m) => ({ default: m.ProjectProposalTemplate }))),
   tplProjectReport: lazy(() => import('./TemplatePages').then((m) => ({ default: m.ProjectReportTemplate }))),
   tplBusinessPlan: lazy(() => import('./TemplatePages').then((m) => ({ default: m.BusinessPlanTemplate }))),

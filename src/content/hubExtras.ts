@@ -423,6 +423,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
       { task: "Make a product requirements document (PRD) in Word", tool: "product-requirements-word-template", name: "Product Requirements Word Template", note: "Cover, contents, headings and tables." },
       { task: "Make a training manual in Word", tool: "training-manual-word-template", name: "Training Manual Word Template", note: "Cover, contents, headings and tables." },
       { task: "Make a grant proposal in Word", tool: "grant-proposal-word-template", name: "Grant Proposal Word Template", note: "Cover, contents, headings and tables." },
+      { task: "Plan a trip day by day in Word", tool: "trip-planner-word-template", name: "Trip Planner Word Template", note: "Dated days, photos, packing list, budget and bookings." },
     ],
     situations: [
       { who: "Job seekers", text: "Make a resume and a cover letter in Word that you can edit for every application." },

@@ -102,6 +102,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'seminar-report-word-template': ['seminar report', 'seminar report format', 'seminar report template', 'college seminar report', 'seminar report word', 'seminar report in word'],
   'product-requirements-word-template': ['prd', 'product requirements document', 'prd template', 'prd format', 'product requirements word', 'product requirements in word'],
   'training-manual-word-template': ['training manual', 'training manual template', 'training manual format', 'staff training document', 'training manual word', 'training manual in word'],
+  'trip-planner-word-template': ['trip planner', 'travel itinerary', 'itinerary template', 'day wise tour plan', 'holiday planner with budget', 'trip planner in word'],
   'grant-proposal-word-template': ['grant proposal', 'ngo proposal', 'grant proposal template', 'funding proposal format', 'grant proposal word', 'grant proposal in word'],
   'text-to-powerpoint-maker': ['text to ppt', 'outline to powerpoint', 'make ppt online free', 'ppt maker', 'create presentation online', 'powerpoint from text', 'text to powerpoint maker'],
   'pitch-deck-powerpoint-maker': ['pitch deck', 'startup pitch deck', 'pitch deck template', 'product launch ppt', 'pitch deck powerpoint maker'],

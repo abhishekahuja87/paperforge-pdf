@@ -42,6 +42,14 @@
         "label": "Verdana"
       },
       {
+        "value": "Century Gothic",
+        "label": "Century Gothic"
+      },
+      {
+        "value": "Segoe UI",
+        "label": "Segoe UI"
+      },
+      {
         "value": "Times New Roman",
         "label": "Times New Roman"
       }
@@ -78,6 +86,8 @@
     "versionLabel": "Version",
     "startedAgain": "All boxes and sections are back to the original template.",
     "design": "Design",
+    "logo": "Logo (optional)",
+    "logoHint": "A square logo works best. It goes on the title page, is made smaller on your device and is not uploaded.",
     "designHint": "Each design sets the colours, the font, the title style and the headings. You can change the font after choosing.",
     "designs": {
       "classic": "Classic blue",
@@ -91,7 +101,7 @@
       "rose": "Rose",
       "ocean": "Ocean",
       "mono": "Black and white",
-      "modern": "Modern charcoal"
+      "modern": "Modern charcoal", "paper": "Warm paper", "botanic": "Botanic", "midnight": "Midnight poster", "lavender": "Lavender poster", "sky": "Sky blue", "terracotta": "Terracotta", "columnist": "Navy column", "sage": "Sage column", "board": "Notice board", "heritage": "Heritage frame"
     },
     "sectionsSummary": "{n} of {total} ticked",
     "customSummary": "{n} added"

@@ -1,10 +1,16 @@
 /** Looks for the Word makers: colours, a font, a cover style and a heading style. The same design drives the preview and the saved file. */
-import type { Block, Para } from '../docx/model';
+import type { Block, Cell, DocImage, Para } from '../docx/model';
+import { sized } from './photo';
 import { P } from './kit';
 
-export type CoverStyle = 'centre' | 'band' | 'side' | 'line';
-export type HeadStyle = 'rule' | 'shade' | 'bar' | 'plain';
-export interface WordDesign { id: string; accent: string; accent2: string; font: string; cover: CoverStyle; head: HeadStyle }
+/**
+ * poster: a tall block of colour with the title in white. masthead: a big title in capitals over a facts box between thick rules.
+ * sidebar: a coloured column down the left with the details, the title beside it. frame: the page inside a thick coloured border.
+ */
+export type CoverStyle = 'centre' | 'band' | 'side' | 'line' | 'poster' | 'masthead' | 'sidebar' | 'frame';
+/** caps: small spaced-out capitals, like a magazine. */
+export type HeadStyle = 'rule' | 'shade' | 'bar' | 'plain' | 'caps';
+export interface WordDesign { id: string; accent: string; accent2: string; font: string; cover: CoverStyle; head: HeadStyle; /** A colour for the whole page. */ page?: string }
 
 export const WORD_DESIGNS: WordDesign[] = [
   { id: 'classic', accent: '1F4E79', accent2: '2E75B6', font: 'Calibri', cover: 'centre', head: 'rule' },
@@ -19,6 +25,16 @@ export const WORD_DESIGNS: WordDesign[] = [
   { id: 'ocean', accent: '0369A1', accent2: '38A9DB', font: 'Arial', cover: 'line', head: 'bar' },
   { id: 'mono', accent: '1A1A1A', accent2: '6B7280', font: 'Times New Roman', cover: 'centre', head: 'rule' },
   { id: 'modern', accent: '27272A', accent2: 'EA580C', font: 'Trebuchet MS', cover: 'side', head: 'bar' },
+  { id: 'paper', accent: '1A1A1A', accent2: '0B6B4B', font: 'Century Gothic', cover: 'masthead', head: 'caps', page: 'F3F1EE' },
+  { id: 'botanic', accent: '3E5C4F', accent2: 'E8875B', font: 'Georgia', cover: 'poster', head: 'caps', page: 'FBF8F3' },
+  { id: 'midnight', accent: '14213D', accent2: '8DB3C7', font: 'Segoe UI', cover: 'poster', head: 'shade' },
+  { id: 'lavender', accent: '4B3A6B', accent2: 'C3B4DA', font: 'Arial', cover: 'poster', head: 'bar' },
+  { id: 'sky', accent: '2F5597', accent2: '5B9BD5', font: 'Calibri', cover: 'masthead', head: 'caps' },
+  { id: 'terracotta', accent: 'B5470F', accent2: 'E0A458', font: 'Trebuchet MS', cover: 'masthead', head: 'caps' },
+  { id: 'columnist', accent: '1F3A5F', accent2: 'E8B04B', font: 'Segoe UI', cover: 'sidebar', head: 'caps' },
+  { id: 'sage', accent: '4A6B5D', accent2: 'D9A441', font: 'Georgia', cover: 'sidebar', head: 'bar', page: 'FBF8F3' },
+  { id: 'board', accent: '7A1F1F', accent2: 'C9A227', font: 'Cambria', cover: 'frame', head: 'shade' },
+  { id: 'heritage', accent: '0F4C5C', accent2: 'B08D57', font: 'Georgia', cover: 'frame', head: 'caps', page: 'FAF7F0' },
 ];
 
 export const designOf = (id: string | undefined): WordDesign => WORD_DESIGNS.find((d) => d.id === id) ?? WORD_DESIGNS[0]!;
@@ -36,25 +52,68 @@ export function headingPara(d: WordDesign, text: string, level: 1 | 2, size?: nu
   if (d.head === 'rule') return P(text, { ...base, color: d.accent, rule: d.accent2 });
   if (d.head === 'shade') return P(text, { ...base, color: d.accent, fill: tint(d.accent) });
   if (d.head === 'bar') return P(text, { ...base, color: d.accent, bar: d.accent2 });
+  if (d.head === 'caps') return P(text, { ...base, size: size ?? 12.5, bold: true, color: d.accent, caps: true, spacing: 1.5, before: 18, after: 4 });
   return P(text, { ...base, color: d.accent });
 }
 
 /** The title page, or the title block at the top of a document without a cover page. */
-export function titleBlocks(d: WordDesign, title: string, subtitle: string, facts: string[]): Block[] {
+export function titleBlocks(d: WordDesign, title: string, subtitle: string, facts: string[], logo?: DocImage): Block[] {
   const out: Block[] = [];
+  const logoPara = (align: 'left' | 'center', w = 32, o: Partial<Para> = {}): Para[] => (logo ? [P([{ text: '', image: sized(logo, w) }], { align, after: 10, ...o })] : []);
   const factLines = (align: 'center' | 'left') => facts.forEach((f, k) => out.push(P(f, { size: 12, align, before: k === 0 ? 30 : 0, after: 4, color: k === 0 ? d.accent : '404040', bold: k === 0 })));
-  if (d.cover === 'band') {
+  if (d.cover === 'poster') {
+    out.push(P('', { before: 30, after: 0 }));
+    const block: Cell = { runs: '', fill: d.accent, valign: 'bottom', edges: { bottom: { color: d.accent2, size: 6 } }, blocks: [
+      ...logoPara('left', 30, { before: 12, after: 120 }),
+      P(title, { size: 34, bold: true, color: 'FFFFFF', after: 6 }),
+      P(subtitle || ' ', { size: 13, caps: true, spacing: 2, color: tint(d.accent2, 0.35), after: 16 }),
+    ] };
+    out.push({ type: 'table', widths: [1], pad: 16, heights: [330], rows: [[block]] });
+    factLines('left');
+  } else if (d.cover === 'sidebar') {
+    const label = (t: string, k: number): Para => P(t, { size: k === 0 ? 12 : 10.5, bold: k === 0, color: k === 0 ? 'FFFFFF' : tint(d.accent, 0.8), after: 8 });
+    out.push({ type: 'table', widths: [1, 2.1], pad: 14, heights: [620], rows: [[
+      { runs: '', fill: d.accent, valign: 'bottom', blocks: [...logoPara('left', 34), P('', { rule: d.accent2, after: 12 }), ...(facts.length ? facts.map(label) : [P(' ')]), P('', { after: 24 })] },
+      { runs: '', valign: 'center', blocks: [
+        P('', { bar: d.accent2, size: 4, after: 14 }),
+        P(title, { size: 32, bold: true, color: d.accent, after: 8 }),
+        P(subtitle || ' ', { size: 14, caps: true, spacing: 2, color: '595959', after: 0 }),
+      ] },
+    ]] });
+  } else if (d.cover === 'frame') {
+    const frame = { color: d.accent, size: 6 };
+    out.push({ type: 'table', widths: [1], pad: 28, heights: [620], rows: [[{ runs: '', valign: 'center', align: 'center', edges: { top: frame, bottom: frame, left: frame, right: frame }, blocks: [
+      ...logoPara('center', 30),
+      P('', { after: 0 }),
+      P(subtitle || ' ', { size: 12, caps: true, spacing: 3, color: d.accent2, bold: true, align: 'center', after: 10 }),
+      P(title, { size: 32, bold: true, color: d.accent, align: 'center', after: 16 }),
+      P('', { rule: d.accent2, after: 18 }),
+      ...facts.map((f, k) => P(f, { size: 12, align: 'center', bold: k === 0, color: k === 0 ? d.accent : '404040', after: 4 })),
+    ] }]] });
+  } else if (d.cover === 'masthead') {
+    out.push(P('', { before: 70, after: 0 }));
+    out.push(...logoPara('left', 30));
+    out.push(P(title, { size: 34, bold: true, caps: true, spacing: 1, color: d.accent, after: 4 }));
+    if (subtitle) out.push(P(subtitle, { size: 14, caps: true, spacing: 3, color: '404040', after: 18 }));
+    if (facts.length) {
+      const thick = { color: d.accent2, size: 2.25 };
+      out.push({ type: 'table', widths: [1], pad: 6, heights: facts.map(() => 24), rows: facts.map((f, k): Cell[] => [{ runs: f, size: 12, bold: k === 0, color: k === 0 ? d.accent : '595959', valign: 'center', edges: { ...(k === 0 ? { top: thick } : {}), ...(k === facts.length - 1 ? { bottom: thick } : {}) } }]) });
+    }
+  } else if (d.cover === 'band') {
     out.push(P('', { before: 90, after: 0 }));
+    out.push(...logoPara('left'));
     out.push(P(title, { size: 30, bold: true, color: 'FFFFFF', fill: d.accent, before: 0, after: 0 }));
     out.push(P(subtitle || ' ', { size: 15, color: 'FFFFFF', fill: d.accent, before: 0, after: 0 }));
     out.push(P('', { after: 0, fill: d.accent2, size: 3 }));
     factLines('left');
   } else if (d.cover === 'side') {
     out.push(P('', { before: 90, after: 0 }));
+    out.push(...logoPara('left'));
     out.push(P(title, { size: 32, bold: true, color: d.accent, bar: d.accent2, after: 4 }));
     if (subtitle) out.push(P(subtitle, { size: 16, color: '595959', bar: d.accent2, after: 4 }));
     factLines('left');
   } else if (d.cover === 'line') {
+    out.push(...logoPara('left'));
     out.push(P('', { before: 80, after: 0, rule: d.accent }));
     out.push(P(title, { size: 30, bold: true, color: d.accent, before: 14, after: 4 }));
     if (subtitle) out.push(P(subtitle, { size: 15, color: '595959', after: 10 }));
@@ -62,6 +121,7 @@ export function titleBlocks(d: WordDesign, title: string, subtitle: string, fact
     factLines('left');
   } else {
     out.push(P('', { before: 110, after: 0 }));
+    out.push(...logoPara('center'));
     out.push(P(title, { size: 30, bold: true, color: d.accent, align: 'center', before: 60, after: 12 }));
     if (subtitle) out.push(P(subtitle, { size: 16, align: 'center', after: 36, color: '595959' }));
     out.push(P('', { after: 0, rule: d.accent2 }));
@@ -72,6 +132,10 @@ export function titleBlocks(d: WordDesign, title: string, subtitle: string, fact
 
 /** A thin mark at the top of a letter or notice, so the page carries the design. */
 export function topMark(d: WordDesign): Block[] {
+  if (d.cover === 'sidebar') return [P('', { bar: d.accent, size: 4, after: 0 }), P('', { fill: d.accent2, size: 2, after: 12 })];
+  if (d.cover === 'frame') return [P('', { rule: d.accent, after: 2 }), P('', { rule: d.accent2, size: 3, after: 12 })];
+  if (d.cover === 'poster') return [P('', { fill: d.accent, size: 3, after: 0 }), P('', { fill: d.accent2, size: 2, after: 12 })];
+  if (d.cover === 'masthead') return [P('', { rule: d.accent2, after: 12 })];
   if (d.cover === 'band') return [P('', { fill: d.accent, size: 3, after: 12 })];
   if (d.cover === 'line') return [P('', { rule: d.accent, after: 12 }), P('', { rule: d.accent2, after: 12, size: 3 })];
   if (d.cover === 'centre') return [P('', { rule: d.accent2, after: 12, size: 3 })];
@@ -85,13 +149,17 @@ export const subjectPara = (d: WordDesign, text: string, o: Partial<Para> = {}):
 export function senderBlock(d: WordDesign, name: string, rest: string[]): Block[] {
   const out: Block[] = [];
   const lines = rest.filter(Boolean);
-  if (d.cover === 'band') {
+  if (d.cover === 'band' || d.cover === 'poster') {
     out.push(P(name, { bold: true, size: 16, color: 'FFFFFF', fill: d.accent, after: 0 }));
     lines.forEach((l) => out.push(P(l, { size: 10, color: 'FFFFFF', fill: d.accent, after: 0 })));
     out.push(P('', { size: 3, fill: d.accent2, after: 0 }));
   } else if (d.cover === 'side') {
     out.push(P(name, { bold: true, size: 16, color: d.accent, bar: d.accent2, after: 0 }));
     lines.forEach((l) => out.push(P(l, { size: 10, color: '404040', bar: d.accent2, after: 0 })));
+  } else if (d.cover === 'masthead') {
+    out.push(P(name, { bold: true, size: 18, caps: true, spacing: 1, color: d.accent, after: 2 }));
+    lines.forEach((l) => out.push(P(l, { size: 10, color: '404040', after: 0 })));
+    out.push(P('', { rule: d.accent2, size: 3, after: 0 }));
   } else if (d.cover === 'line') {
     out.push(P(name, { bold: true, size: 16, color: d.accent, after: 0 }));
     lines.forEach((l) => out.push(P(l, { size: 10, color: '404040', after: 0 })));

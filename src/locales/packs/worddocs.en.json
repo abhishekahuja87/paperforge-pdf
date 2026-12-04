@@ -7,7 +7,7 @@
       ],
       [
         "Fill in the boxes",
-        "Type your details and the company. Then write three short parts: an opening, why you fit, and a closing. Use {role} and {company} to fill those in automatically."
+        "Type your details and the company. Then write three short parts: an opening, why you fit, and a closing. Use {role} and {company} to fill those in automatically. Add a photo and your key skills if you want them in the side column."
       ],
       [
         "Check the preview",
@@ -25,7 +25,7 @@
       ],
       [
         "Fill in the details",
-        "Type your name, job title, the person you write to and the company. Pick the date of the letter and your last working day."
+        "Type your name, job title, the person you write to and the company. Pick the date of the letter and your last working day. Add your handover tasks, one per line."
       ],
       [
         "Edit the message",
@@ -65,7 +65,7 @@
       ],
       [
         "Add what happened",
-        "Add a discussion point for each topic and a line for each decision. Add an action item for each job, with who will do it and by when."
+        "Add a discussion point for each topic and a line for each decision. Add an action item for each job, with who will do it and by when. Give each action a status if you want to track it."
       ],
       [
         "Make the Word file",
@@ -79,7 +79,7 @@
       ],
       [
         "Fill in the details",
-        "Type the name of the school, society or office, the date, the subject and who it is for. Add a reference number if you use one."
+        "Type the name of the school, society or office, the date, the subject and who it is for. Add a reference number if you use one. Add your logo and, if people must reply, a reply slip."
       ],
       [
         "Write the message",
@@ -88,6 +88,24 @@
       [
         "Make the Word file",
         "Check the preview, then tap Make Word file. Open the .docx in Word or Google Docs to print or share it."
+      ]
+    ],
+    "trip-planner-word-template": [
+      [
+        "Pick a starting trip",
+        "Choose Beach holiday, Hill station, Work trip or Blank. Each one fills in a sample plan and a packing list so you can see the finished planner straight away."
+      ],
+      [
+        "Set the dates and the days",
+        "Type the trip name, where you start from and the first day, then choose how many days. Every day gets its own badge with the weekday and date, worked out for you."
+      ],
+      [
+        "Fill in each day",
+        "Tap a day to write where you will be, where you stay, how you get there, what to do and where to eat. Add a photo of the place if you like."
+      ],
+      [
+        "Add the extras and make the file",
+        "Tick through the packing list, the budget and your bookings, pick a design, then tap Make Word file and save the .docx."
       ]
     ],
     "project-proposal-word-template": [
@@ -413,6 +431,10 @@
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
         ],
         [
+          "Can I add my photo and key skills?",
+          "Yes. Add a photo and up to six key skills, one per line. With the Columnist or Sage design they go in a coloured column on the left with your phone, email and address, and the letter sits beside it. Other designs add a Key skills line before the sign-off. The photo is cut to size on your device and is not uploaded."
+        ],
+        [
           "Is my letter uploaded or saved on a server?",
           "No. What you type and the Word file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again clears the form."
         ]
@@ -449,6 +471,10 @@
         [
           "Do I need Word to make this?",
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
+        ],
+        [
+          "What is the key dates box?",
+          "A shaded box under the subject that shows the date of the letter, your last working day with its weekday, and the number of days of notice between them. It helps HR check your notice period at a glance. Set Key dates box to Leave out if you want a plain letter."
         ],
         [
           "Is my letter uploaded or saved on a server?",
@@ -489,6 +515,10 @@
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
         ],
         [
+          "Does it count Sundays in my leave?",
+          "Yes. The summary box shows the first and last day with their weekdays, the number of days, and how many of those days are Sundays. Many offices and schools do not count Sundays as leave, so you can check what to ask for. Other holidays are not counted."
+        ],
+        [
           "Is my letter uploaded or saved on a server?",
           "No. What you type and the Word file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again clears the form."
         ]
@@ -525,6 +555,10 @@
         [
           "Do I need Word to make this?",
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
+        ],
+        [
+          "Can I show whether an action is done?",
+          "Yes. Each action has a Status: Open, In progress or Done. When any action has a status, the table gets a Status column, with Done in green and In progress in amber. Leave all of them empty to keep the table to three columns."
         ],
         [
           "Is my minutes uploaded or saved on a server?",
@@ -565,8 +599,54 @@
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
         ],
         [
+          "Can I add a reply slip?",
+          "Yes. Under Reply slip at the bottom choose I have read this notice for a read-and-return note, or Yes or no (consent) for an answer such as permission for a school trip. A slip with a dashed cut line, the subject and date of the notice, and lines for name, class or flat number, signature and date is added under the notice."
+        ],
+        [
+          "Can I add our logo?",
+          "Yes. Add a logo and it appears centred above the name of the school, society or office. A square logo works best. It is made smaller on your device and is not uploaded."
+        ],
+        [
           "Is my notice uploaded or saved on a server?",
           "No. What you type and the Word file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again clears the form."
+        ]
+      ]
+    },
+    "tripWordGuide": {
+      "title": "Trip Planner Word Template: Day-by-Day Itinerary with Photos (.docx)",
+      "subtitle": "Plan a holiday or a work trip day by day in Word, with dated days, a photo for each day, a packing checklist, a budget split per person and your bookings. Free.",
+      "faq": [
+        [
+          "Is the Trip Planner Word Template free?",
+          "Yes. It is free, with no sign-up and no limit on how many planners you make. The file is made on your own device."
+        ],
+        [
+          "How are the dates under each day worked out?",
+          "From the first day you choose. Day 1 is that date, day 2 the next, and so on, with the weekday. Change the first day and every badge moves with it, so a trip that shifts by a week needs one change."
+        ],
+        [
+          "Can I add my own photos?",
+          "Yes, one for each day. The photo is cut to a 4 by 3 frame and made smaller on your device before it goes into the file, so a planner with photos for every day still opens quickly and is easy to send on WhatsApp or email."
+        ],
+        [
+          "How does the budget work?",
+          "Add a line for each kind of spending, such as travel, stay and food. The planner adds up the total, shows what share each line takes, and divides the total by the number of travellers so everyone knows their part."
+        ],
+        [
+          "Can I print it and fill it in by hand?",
+          "Yes. Tick Leave writing lines in empty boxes, and every empty detail gets a line to write on. The Blank starting point turns this on for you."
+        ],
+        [
+          "How many days can one planner hold?",
+          "Up to 14 days. Each day stays in one piece and is never split across two pages."
+        ],
+        [
+          "Do I need Word to make this?",
+          "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
+        ],
+        [
+          "Is my trip uploaded or saved on a server?",
+          "No. What you type, your photos and the Word file stay on your device, and {{siteName}} does not receive them. Nothing is saved, and Start a new trip clears the page."
         ]
       ]
     },
@@ -601,6 +681,10 @@
         [
           "Do I need Word to make this?",
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
+        ],
+        [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
         ],
         [
           "Is my project proposal uploaded or saved on a server?",
@@ -641,6 +725,10 @@
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
         ],
         [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
+        ],
+        [
           "Is my project report uploaded or saved on a server?",
           "No. What you type and the Word file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original template."
         ]
@@ -677,6 +765,10 @@
         [
           "Do I need Word to make this?",
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
+        ],
+        [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
         ],
         [
           "Is my business plan uploaded or saved on a server?",
@@ -717,6 +809,10 @@
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
         ],
         [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
+        ],
+        [
           "Is my sop uploaded or saved on a server?",
           "No. What you type and the Word file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original template."
         ]
@@ -753,6 +849,10 @@
         [
           "Do I need Word to make this?",
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
+        ],
+        [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
         ],
         [
           "Is my job description uploaded or saved on a server?",
@@ -793,6 +893,10 @@
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
         ],
         [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
+        ],
+        [
           "Is my company policy uploaded or saved on a server?",
           "No. What you type and the Word file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original template."
         ]
@@ -829,6 +933,10 @@
         [
           "Do I need Word to make this?",
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
+        ],
+        [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
         ],
         [
           "Is my case study uploaded or saved on a server?",
@@ -869,6 +977,10 @@
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
         ],
         [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
+        ],
+        [
           "Is my internship report uploaded or saved on a server?",
           "No. What you type and the Word file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original template."
         ]
@@ -905,6 +1017,10 @@
         [
           "Do I need Word to make this?",
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
+        ],
+        [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
         ],
         [
           "Is my event plan uploaded or saved on a server?",
@@ -945,6 +1061,10 @@
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
         ],
         [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
+        ],
+        [
           "Is my status report uploaded or saved on a server?",
           "No. What you type and the Word file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original template."
         ]
@@ -981,6 +1101,10 @@
         [
           "Do I need Word to make this?",
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
+        ],
+        [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
         ],
         [
           "Is my marketing plan uploaded or saved on a server?",
@@ -1021,6 +1145,10 @@
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
         ],
         [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
+        ],
+        [
           "Is my lesson plan uploaded or saved on a server?",
           "No. What you type and the Word file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original template."
         ]
@@ -1057,6 +1185,10 @@
         [
           "Do I need Word to make this?",
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
+        ],
+        [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
         ],
         [
           "Is my seminar report uploaded or saved on a server?",
@@ -1097,6 +1229,10 @@
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
         ],
         [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
+        ],
+        [
           "Is my product requirements uploaded or saved on a server?",
           "No. What you type and the Word file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original template."
         ]
@@ -1133,6 +1269,10 @@
         [
           "Do I need Word to make this?",
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
+        ],
+        [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
         ],
         [
           "Is my training manual uploaded or saved on a server?",
@@ -1173,6 +1313,10 @@
           "No. You do not need Word, or any app or account, to make it: this page builds the .docx file in your browser, free. Later, when you want to change it, it opens in Word, Google Docs, WPS Office and LibreOffice. Fonts and line breaks can look a little different from one app to another, so read it through once before you send it."
         ],
         [
+          "Can I put our logo on the title page?",
+          "Yes. Add it in step 1 and it goes on the title page. It is made smaller on your device, not uploaded."
+        ],
+        [
           "Is my grant proposal uploaded or saved on a server?",
           "No. What you type and the Word file stay on your device, and {{siteName}} does not receive them. Nothing you type is saved, and Start again goes back to the original template."
         ]
@@ -1195,6 +1339,13 @@
           "paragraphs": [
             "Three short paragraphs are enough. Name the job and the company, give your best two reasons, and say how to reach you.",
             "Read it aloud once. If a sentence is hard to say, shorten it."
+          ]
+        },
+        {
+          "heading": "A side column with your photo and skills",
+          "paragraphs": [
+            "The Columnist design, which the page starts with, puts your name, the job you are applying for, your contact details and your key skills in a dark column down the left, with an optional photo at the top. The letter itself stays on the right, so the reader sees who you are and what you bring before reading a word.",
+            "Keep the skills short, such as Team of 25 field staff or Sales forecasting, and pick the ones the job advert asks for. Leave the photo out where photos on applications are not the custom."
           ]
         },
         {
@@ -1224,6 +1375,13 @@
           ]
         },
         {
+          "heading": "Key dates and a handover plan",
+          "paragraphs": [
+            "The letter shows the date of the letter, your last working day and the days of notice in one box, with the weekday under each date. If your last day falls on a Sunday or a holiday, you see it before you send the letter.",
+            "Type your handover tasks one per line, such as closing the month-end accounts or training the person who takes over. They appear as a short list after the letter, which shows your manager you have planned a smooth exit."
+          ]
+        },
+        {
           "heading": "Private, and what to check",
           "paragraphs": [
             "Everything is made on your device, so your details is never uploaded. The Word file has no macros and no links to the internet.",
@@ -1247,6 +1405,13 @@
           "paragraphs": [
             "Check that the first and last day are right and that the day count matches what you expect. If a holiday or weekend falls inside the dates, mention it in the letter if it matters.",
             "Give the letter early where you can, and keep a copy."
+          ]
+        },
+        {
+          "heading": "A summary box for the person who approves",
+          "paragraphs": [
+            "Above the letter, a shaded box shows From, To, the number of days and the reason, so a principal or manager can approve it without reading every line. The weekday is written under each date, and the box notes how many Sundays fall inside your leave.",
+            "Set Leave summary box to Leave out if your school or office prefers a plain letter."
           ]
         },
         {
@@ -1276,6 +1441,13 @@
           ]
         },
         {
+          "heading": "Decisions and action status",
+          "paragraphs": [
+            "Decisions sit in a pale shaded box with a tick before each one, because they are what people look up later. The action table lists what, who and by when, and a status for each, so the next meeting can start by checking what is still open.",
+            "The page starts in the Warm paper design, with a large Minutes of Meeting heading and the date, time, place and chair between two green rules. Pick Classic blue or another design for a plainer look."
+          ]
+        },
+        {
           "heading": "Private, and what to check",
           "paragraphs": [
             "Everything is made on your device, so your notes is never uploaded. The Word file has no macros and no links to the internet.",
@@ -1302,10 +1474,41 @@
           ]
         },
         {
+          "heading": "Logo, frame and reply slip",
+          "paragraphs": [
+            "The page starts in the Board design: the whole notice sits inside a thick maroon frame, with the reference and date on one line, which looks right on a notice board. Add your logo and it goes at the top in the centre.",
+            "For notices that need an answer, add a reply slip. It sits below a dashed cut line and repeats the subject and date, so a parent or member can sign it and send it back without copying anything out."
+          ]
+        },
+        {
           "heading": "Private, and what to check",
           "paragraphs": [
             "Everything is made on your device, so your notice is never uploaded. The Word file has no macros and no links to the internet.",
             "Check every date and name before you print or share the notice."
+          ]
+        }
+      ]
+    },
+    "trip-planner-word-template": {
+      "sections": [
+        {
+          "heading": "A planner that is ready to use, not a blank page",
+          "paragraphs": [
+            "Most free trip planners are an empty table, or a Word file full of square brackets to delete. This one starts from a real plan: a five-day beach holiday from Pune to Goa, a four-day Manali trip by overnight bus from Delhi, or a three-day client visit to Bengaluru. Each sample has its own days, timings, places to eat and a packing list that suits it, so you change what is different about your trip instead of writing everything.",
+            "The page you get has a coloured title band with the trip name, the dates, the number of days and nights and who is going. Below it, each day sits in its own row: a badge with the day number and its date, the place in bold, short labels for the stay, the travel and the food, and the day's plans as a list. Add a photo and it sits at the right of that day."
+          ]
+        },
+        {
+          "heading": "The parts that save you work",
+          "paragraphs": [
+            "The dates are worked out for you, with the weekday, so you can see at a glance that day 3 is a Sunday when shops may close. The budget adds up as you type and shows the share for each person, which settles the question of who owes what before you leave. The packing list buttons add a ready list for a beach, cold weather, children or work, without adding the same thing twice.",
+            "For a printed copy, the writing lines leave space to fill in by hand, and the red emergency line at the end gives 112, India's number for police, fire and ambulance. Change it to the number for the country you are visiting."
+          ]
+        },
+        {
+          "heading": "Tips for a good plan",
+          "paragraphs": [
+            "Keep one or two fixed plans a day and leave the rest free; travel days are tiring. Put timings only where they matter, such as a check-in, a ferry or a museum that closes early. Write booking numbers in the bookings table so you are not searching your email at the hotel desk, and send the finished file to everyone in the group."
           ]
         }
       ]
