@@ -528,3 +528,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L184 | Word, Excel and PowerPoint makers layout: sections left (all open on a laptop, only the important ones on a phone, others with number and summary), sticky Live preview right with the main button, Save banner and Start again; phone shows the preview first; files unchanged | | |
 | L185 | Phone: video and audio makers' closed steps show a summary line; workout planner exercise list stays inside the screen | | |
 | L186 | Full screen beside Live preview on Word, Excel, PowerPoint, WhatsApp chat, Grayscale, PDF table and JSON to CSV: Close visible at the top, Esc closes, back where you were | | |
+| L187 | Student and writing tools layout: sections left and sticky result panel right on GPA (modes keep values), final grade, study planner, citation, word counter, case converter; report card and OMR steps left with preview/marks and Save on the right; same results and files | | |

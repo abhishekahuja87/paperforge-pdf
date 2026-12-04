@@ -1,5 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Stat, StatGrid, calcCard } from '../../common/CalcKit';
+import { Stat, StatGrid } from '../../common/CalcKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { DevLayout, ResultPanel } from '../devtools/DevLayout';
 import { CopyButton, fieldClass } from '../../common/FieldKit';
 import { analyzeText, textExtras } from '../../../lib/utilities/text';
 
@@ -14,11 +17,23 @@ export const WordCounter: React.FC = () => {
   const stats = useMemo(() => analyzeText(text), [text]);
   const extras = useMemo(() => textExtras(text), [text]);
   return (
-    <section className={calcCard}>
+    // Same layout as the developer tools: the text on the left, the live counts and length limits on the right.
+    <DevLayout
+      options={<>
+      <MakerSection step={1} title="Your text" summary={`${stats.words.toLocaleString('en-IN')} words`} openAlways rememberAs="word-counter-text">
       <label className="block text-xs font-semibold text-slate-700">
         Your text
-        <textarea value={text} onChange={(event) => setText(event.target.value)} rows={10} placeholder="Type or paste your text here" className={`${fieldClass} resize-y font-normal leading-relaxed`} />
+        <textarea value={text} onChange={(event) => setText(event.target.value)} rows={16} placeholder="Type or paste your text here" className={`${fieldClass} resize-y font-normal leading-relaxed`} />
       </label>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" onClick={() => setText('')} disabled={!text} className="min-h-10 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Clear</button>
+        <CopyButton text={text} label="Copy text" />
+      </div>
+      </MakerSection>
+      <ToolNotes folded items={['Reading time assumes 200 words a minute, speaking 130. SMS limits differ for non-English characters.']} />
+      </>}
+      panel={
+      <ResultPanel status={`${stats.characters.toLocaleString('en-IN')} characters`}>
       <StatGrid>
         <Stat label="Words" value={stats.words.toLocaleString('en-IN')} tone="strong" />
         <Stat label="Characters" value={stats.characters.toLocaleString('en-IN')} />
@@ -53,12 +68,9 @@ export const WordCounter: React.FC = () => {
           })}
         </ul>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" onClick={() => setText('')} disabled={!text} className="min-h-10 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Clear</button>
-        <CopyButton text={text} label="Copy text" />
-      </div>
-      <p className="mt-4 text-center text-[10px] text-slate-400">Reading time assumes 200 words a minute, speaking 130. SMS limits differ for non-English characters.</p>
-    </section>
+      </ResultPanel>
+      }
+    />
   );
 };
 
