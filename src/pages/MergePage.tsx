@@ -47,9 +47,7 @@ export const MergePage: React.FC = () => {
       appearance="workshop"
       seoContent={<ToolGuide toolName={t('title')} steps={steps} faqs={faqs} appearance="workshop" contentLanguage={i18n.language} />}
     >
-      <div className="mx-auto w-full max-w-3xl">
-        <MergePdf />
-      </div>
+      <MergePdf />
     </ToolLayout>
   );
 };
