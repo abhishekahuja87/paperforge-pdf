@@ -2,13 +2,13 @@ import React, { useDeferredValue, useMemo, useState } from 'react';
 import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { card, heading } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
 import { TableInput, type TableValue } from '../shared/TableInput';
 import { buildGantt, sampleGantt, suggestTimeline, type GanttTask } from '../../../lib/workbooks/gantt';
 import { parseDate, parseShare } from '../../../lib/workbooks/dates';
 import ui from '../../../locales/packs/workbooks.ui.en.json';
 import ex from '../../../locales/packs/workbooks.examples.en.json';
-import { BookPreview, ContentPanel, FilePanel, NumberField, RegionPanel, TextField, usePersisted, useRegion } from './shared';
+import { ContentPanel, NumberField, RegionPanel, TextField, usePersisted, useRegion, WorkbookPage } from './shared';
 
 type StarterId = keyof typeof ex.gantt.starters;
 const STARTERS = Object.keys(ex.gantt.starters) as StarterId[];
@@ -60,9 +60,9 @@ export const GanttWorkbook: React.FC = () => {
   const startAgain = () => { reset(); setTable(null); setResetKey((k) => k + 1); };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{t.start}</h2>
+    <WorkbookPage book={previewBook} region={region} note={useList || saved.sample ? t.previewYours : t.previewSample} file={{ getBook: () => make(false), base: 'gantt', version, onStartAgain: startAgain, blank: !useList && !saved.sample }}>
+      <MakerSection step={1} title={t.start} summary={[starter.label, saved.project.trim()].filter(Boolean).join(' · ')} openAlways openOnDesktop>
+        <div className="space-y-3">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{t.starters}</p>
           <ChoiceButtons label={t.starters} value={saved.starter} onChange={(v) => change({ starter: v as StarterId, project: ex.gantt.starters[v as StarterId].project })} options={STARTERS.map((id) => ({ value: id, label: ex.gantt.starters[id].label }))} />
           <p className="mt-1 text-[11px] text-slate-500">{starter.hint}</p></div>
@@ -75,18 +75,17 @@ export const GanttWorkbook: React.FC = () => {
             <NumberField label={t.spare} value={saved.spare} onChange={(v) => change({ spare: v })} min={0} max={100} hint={t.spareHint} />
           </div>
         </AdvancedOptions>
-      </section>
+        </div>
+      </MakerSection>
 
-      <RegionPanel region={region} onPreset={setPreset} onPatch={patchRegion} />
+      <RegionPanel step={2} region={region} onPreset={setPreset} onPatch={patchRegion} />
 
-      <TableInput key={resetKey} name="tasks" sampleHeaders={ex.gantt.sampleHeaders} sampleRows={ex.gantt.sampleRows} fields={FIELDS} intro={t.listIntro} onChange={setTable} />
+      <TableInput step={3} key={resetKey} name="tasks" sampleHeaders={ex.gantt.sampleHeaders} sampleRows={ex.gantt.sampleRows} fields={FIELDS} intro={t.listIntro} onChange={setTable} />
       {table && read.noDates > 0 && <Note>{t.noDates.replace('{n}', String(read.noDates))}</Note>}
       {table && read.cut > 0 && <Note>{t.tooMany.replace('{n}', String(MAX_TASKS))}</Note>}
 
-      <ContentPanel sample={saved.sample} onSample={(v) => change({ sample: v })} hinglish={saved.hinglish} onHinglish={(v) => change({ hinglish: v })} hasList={useList} />
-      <BookPreview book={previewBook} region={region} note={useList || saved.sample ? t.previewYours : t.previewSample} />
-      <FilePanel getBook={() => make(false)} base="gantt" version={version} onStartAgain={startAgain} blank={!useList && !saved.sample} />
-    </div>
+      <ContentPanel step={4} sample={saved.sample} onSample={(v) => change({ sample: v })} hinglish={saved.hinglish} onHinglish={(v) => change({ hinglish: v })} hasList={useList} />
+    </WorkbookPage>
   );
 };
 

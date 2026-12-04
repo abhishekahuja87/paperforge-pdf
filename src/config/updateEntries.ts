@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-04',
+    path: '/word-document-makers',
+    tool: 'Word, Excel and PowerPoint makers',
+    title: 'Live preview beside your choices',
+    summary: 'Every Word, Excel and PowerPoint maker now keeps the live page, sheets or slides in view on the right with the download button under it, while the numbered steps sit on the left. On a phone the preview comes first and only the main steps start open.',
+  },
+  {
+    date: '2026-12-04',
     path: '/addition-with-carrying-for-kids',
     tool: 'Kids maths lessons and Money Shop',
     title: 'A cleaner, roomier look on a big screen',
