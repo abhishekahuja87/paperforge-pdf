@@ -20,11 +20,11 @@ export const LOOKS: Record<ThemeId, Look> = {
 /** One colour for each product, so a name and its column are easy to match. */
 export const PRODUCT_COLOURS = ['#2563eb', '#ea580c', '#16a34a', '#9333ea'];
 
-const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - ((-2 * x + 2) ** 2) / 2);
-const clamp = (x: number) => Math.max(0, Math.min(1, x));
-const FONT = (size: number) => `700 ${Math.round(size)}px Poppins, system-ui, sans-serif`;
+export const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - ((-2 * x + 2) ** 2) / 2);
+export const clamp = (x: number) => Math.max(0, Math.min(1, x));
+export const FONT = (size: number) => `700 ${Math.round(size)}px Poppins, system-ui, sans-serif`;
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
+export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
   ctx.beginPath();
   if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
 }
@@ -47,7 +47,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): st
 }
 
 /** The biggest text size (between min and max) at which the text fits in the box, on at most maxLines lines. */
-function fit(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number, maxSize: number, minSize: number): { lines: string[]; size: number } {
+export function fit(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number, maxSize: number, minSize: number): { lines: string[]; size: number } {
   for (let size = maxSize; size >= minSize; size -= 2) {
     ctx.font = FONT(size);
     const lines = wrap(ctx, text, maxWidth);
@@ -61,7 +61,7 @@ function fit(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxL
   return { lines, size: minSize };
 }
 
-function drawLines(ctx: CanvasRenderingContext2D, lines: string[], size: number, cx: number, cy: number, colour: string, align: CanvasTextAlign = 'center'): void {
+export function drawLines(ctx: CanvasRenderingContext2D, lines: string[], size: number, cx: number, cy: number, colour: string, align: CanvasTextAlign = 'center'): void {
   ctx.font = FONT(size); ctx.fillStyle = colour; ctx.textAlign = align; ctx.textBaseline = 'middle';
   const lineH = size * 1.18; const top = cy - (lines.length * lineH) / 2 + lineH / 2;
   lines.forEach((line, i) => ctx.fillText(line, cx, top + i * lineH));

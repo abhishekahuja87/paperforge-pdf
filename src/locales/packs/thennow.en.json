@@ -1,0 +1,85 @@
+{
+ "guideSteps": {
+  "then-and-now-video-maker": [
+   [
+    "Pick a starter and how many moments",
+    "Choose what you are comparing, such as Said then, says now or Place before and after, then pick 2, 3 or 4 moments. Tap Try an example to see how it looks first."
+   ],
+   [
+    "Add each moment",
+    "For each moment add the date, then a photo or a video clip, a short caption and where it is from. A moment with only words is shown as a large quote. For a clip, the whole clip is used unless you change where it starts and ends."
+   ],
+   [
+    "Choose the look and the sound",
+    "Side by side plays every moment together with its date; one after another shows each in turn with the time between them. Pick one clip whose sound plays, and add music if you like."
+   ],
+   [
+    "Check the preview, make and save the video",
+    "Press Play or drag the slider. Tap Make the video and keep the page open until it finishes, then save the file. Long clips take longer to make."
+   ]
+  ]
+ },
+ "pageGuides": {
+  "thenNowGuide": {
+   "title": "Then vs Now Video Maker: Compare Moments With Photos or Video Clips",
+   "subtitle": "Show what was said or what looked like, then and now, with dates and sources, side by side or one after another. Free, no watermark, and your files stay on your device.",
+   "faq": [
+    [
+     "Is the Then vs Now Video Maker free, and is there a watermark?",
+     "It is free, with no sign-up and no watermark. The video is made on your own device and the file is yours."
+    ],
+    [
+     "Can I use video clips and not only photos?",
+     "Yes. Each moment can be a photo, a video clip or only words. You can mix them, for example a photo for then and a clip for now."
+    ],
+    [
+     "Is there a limit on how long a clip can be?",
+     "The tool does not set one. It reads a clip one picture at a time, so a long clip does not fill the memory in the same way. A long clip still takes a long time to make, the page must stay open, and a very long clip with sound can need a lot of memory. If it fails, try again without clip sound."
+    ],
+    [
+     "How does the time between moments work?",
+     "Enter a date for each moment. The tool shows the gap in plain words, such as 9 days later or 1 year 3 months later. With dates on every moment, they are shown in date order."
+    ],
+    [
+     "What does “These are quotes or statements” do?",
+     "It puts the words in quote marks and asks you for a source for every moment before the video can be made. Copy statements exactly and give the date and where they are from, so the video can be checked."
+    ],
+    [
+     "Are my files, words or dates saved?",
+     "No. Nothing is saved in the browser or uploaded. Write down anything you need before you leave the page."
+    ],
+    [
+     "Which clip's sound is used?",
+     "One clip, chosen under Sound, so voices do not mix. You can add music underneath, and it is kept quieter while a clip's sound plays."
+    ]
+   ]
+  }
+ },
+ "toolArticles": {
+  "then-and-now-video-maker": {
+   "sections": [
+    {
+     "heading": "What the Then vs Now Video Maker does",
+     "paragraphs": [
+      "It puts two to four moments in time into one video. Each moment can be a photo, a video clip or words, with a date, a caption and a source.",
+      "Use it for what someone said then and says now, a place before and after, a price over time, or your own progress."
+     ]
+    },
+    {
+     "heading": "Making a comparison people can trust",
+     "paragraphs": [
+      "Copy statements exactly, give the date, and say where they are from. Show the whole picture or clip rather than a cropped part, so nothing is taken out of its setting.",
+      "Side by side works best for two clips that show the same thing. One after another works best for three or four moments, and it shows the time between them."
+     ]
+    },
+    {
+     "heading": "Long clips and what to expect",
+     "paragraphs": [
+      "Making a video from long clips takes time, and the page must stay open until it is done. Use the start and end fields to keep only the part that matters.",
+      "Everything is done on your own device and nothing is uploaded. Play the finished video once before you post it."
+     ]
+    }
+   ]
+  }
+ }
+}

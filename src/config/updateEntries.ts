@@ -18,6 +18,13 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-05',
+    path: '/then-and-now-video-maker',
+    tool: 'Then vs Now Video Maker',
+    title: 'New: compare two to four moments in time, with photos or video clips',
+    summary: 'Add a date, a photo or video clip, a caption and a source for each moment. Play them side by side or one after another, with the time between them shown (for example 5 months later). Clips can be any length, one clip\'s sound can play and music can be added. Nothing is uploaded or saved.',
+  },
+  {
     date: '2026-12-04',
     path: '/text-to-powerpoint-maker',
     tool: 'All PowerPoint makers',

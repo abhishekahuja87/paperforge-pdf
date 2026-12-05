@@ -537,3 +537,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L196 | Search wording, second batch: new titles and descriptions on PDF Booklet Maker, Fill PDF and Make PDF Fillable; new article sections and questions on each; new search phrases (booklet creator, fill out pdf online, typable pdf) find the tools | | |
 | L181 | PowerPoint makers: Present button, full screen show, keys/clicker/swipe, timer moves on by itself and pauses on black screen, loop, Test your clicker, Esc exits | | |
 | L197 | Product Comparison Video Maker: starters, example, 2 to 4 products, notes, better value marked, recap and score, clean photo, make and save the video, reload keeps text not photos | | |
+| L198 | Then vs Now Video Maker: photos and clips, trim, side by side and one after another, dates and gap, sources for quotes, clip sound and music, long clip, nothing saved | | |
