@@ -1660,7 +1660,7 @@ export const ENTRIES: SiteUpdate[] = [
     path: '/product-comparison-video-maker',
     tool: 'Product Comparison Video Maker',
     title: 'New: compare two to four products in a short video',
-    summary: 'Add photos of up to four products and type what to compare, such as screen size or price. Each feature shows on its own with the values at the photos, an optional note, the better value marked and an optional score. Starters for phones, laptops and more, and a plain background can be removed. Nothing is uploaded.',
+    summary: 'Add photos of up to four products and type what to compare, such as screen size or price. Each feature shows on its own with the values at the photos, an optional note, the better value marked and an optional score. Starters for phones, laptops and more, a colour for each product name, three sample music tracks, and a plain background can be removed. Nothing is uploaded.',
   },
   {
     date: '2026-11-25',
