@@ -1,0 +1,51 @@
+{
+  "presets": {
+    "said": {
+      "label": "Said then, says now",
+      "title": "Then vs Now",
+      "quotes": true,
+      "layout": "split",
+      "theme": "news",
+      "count": 2
+    },
+    "place": {
+      "label": "Place before and after",
+      "title": "Before and after",
+      "quotes": false,
+      "layout": "split",
+      "theme": "light",
+      "count": 2
+    },
+    "price": {
+      "label": "Price or number over time",
+      "title": "How it changed",
+      "quotes": false,
+      "layout": "steps",
+      "theme": "dark",
+      "count": 3
+    },
+    "growth": {
+      "label": "My progress",
+      "title": "My progress",
+      "quotes": false,
+      "layout": "steps",
+      "theme": "light",
+      "count": 3
+    }
+  },
+  "example": {
+    "title": "Main Street, then and now",
+    "moments": [
+      {
+        "date": "2024-06-10",
+        "caption": "The old market",
+        "source": "My own photo"
+      },
+      {
+        "date": "2026-12-05",
+        "caption": "The new market",
+        "source": "My own photo"
+      }
+    ]
+  }
+}
