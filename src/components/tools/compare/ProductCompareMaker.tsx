@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, ImagePlus, Music, Plus, Trash2, Video } from 'lucide-react';
+import { ArrowDown, ArrowUp, ImagePlus, Plus, Trash2, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { Toggle } from '../../common/PanelKit';
@@ -79,6 +79,7 @@ export const ProductCompareMaker: React.FC = () => {
   const [picTick, setPicTick] = useState(0);
   const [music, setMusic] = useState<MusicTrack | null>(null);
   const [photoMessage, setPhotoMessage] = useState('');
+  const [musicKind, setMusicKind] = useState<'none' | 'file' | SampleId>('none');
   const [preset, setPreset] = useState<PresetId | ''>('');
   const [musicMessage, setMusicMessage] = useState('');
   const [fontTick, setFontTick] = useState(0);
@@ -128,6 +129,26 @@ export const ProductCompareMaker: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, renderer, duration]);
 
+  // Sound in the preview: starts where the slider is and stops on pause, seek or when the music changes.
+  const previewSound = useRef<{ context: AudioContext; source: AudioBufferSourceNode } | null>(null);
+  const stopSound = () => { const current = previewSound.current; previewSound.current = null; if (!current) return; try { current.source.stop(); } catch { /* already stopped */ } void current.context.close().catch(() => undefined); };
+  useEffect(() => {
+    stopSound();
+    if (!playing || !music) return undefined;
+    try {
+      const Context = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Context) return undefined;
+      const context = new Context(); const source = context.createBufferSource(); const gain = context.createGain();
+      source.buffer = music.buffer; source.loop = true; gain.gain.value = 0.8; source.connect(gain).connect(context.destination);
+      const from = time >= duration - 0.05 ? 0 : time;
+      source.start(0, from % music.buffer.duration); void context.resume().catch(() => undefined);
+      previewSound.current = { context, source };
+    } catch { /* no sound in this browser */ }
+    return stopSound;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing, music]);
+  useEffect(() => { if (!playing) stopSound(); }, [playing]);
+
   const change = (patch: Partial<Saved>) => { output.clear(); setMessage(''); setSaved((current) => ({ ...current, ...patch })); };
   const changeOptions = (patch: Partial<CompareOptions>) => change({ options: { ...options, ...patch } });
   const changeName = (i: number, value: string) => change({ names: saved.names.map((name, k) => (k === i ? value : name)) });
@@ -160,9 +181,9 @@ export const ProductCompareMaker: React.FC = () => {
       touchPics();
     }, 0);
   };
-  const addMusic = async (file: File) => { setMusicMessage(''); try { setMusic(await readMusic(file)); output.clear(); } catch { setMusicMessage(ui.musicFailed); } };
+  const addMusic = async (file: File) => { setMusicMessage(''); try { setMusic(await readMusic(file)); setMusicKind('file'); output.clear(); } catch { setMusicMessage(ui.musicFailed); } };
   const applyPreset = (id: PresetId) => { setPreset(id); setTime(0); setPlaying(false); change({ rows: presetRows(id, rows) }); };
-  const addSample = (id: SampleId) => { setMusicMessage(''); setMusic(makeSample(id, ui.sampleNames[id])); output.clear(); };
+  const pickMusic = (id: SampleId | 'none') => { setMusicMessage(''); output.clear(); setMusicKind(id); setMusic(id === 'none' ? null : makeSample(id, ui.sampleNames[id])); };
   const changeColour = (i: number, value: string) => change({ colours: saved.colours.map((colour, k) => (k === i ? value : colour)) });
   const tryExample = () => {
     const e = examples.example;
@@ -198,11 +219,12 @@ export const ProductCompareMaker: React.FC = () => {
   };
 
   const startAgain = () => {
-    abort.current?.abort(); setPics([null, null, null, null]); setCleanPics([null, null, null, null]); setCleaned([false, false, false, false]); setMusic(null);
+    abort.current?.abort(); setPics([null, null, null, null]); setCleanPics([null, null, null, null]); setCleaned([false, false, false, false]); setMusic(null); setMusicKind('none');
     setTime(0); setPlaying(false); setMessage(''); setPhotoMessage(''); setMusicMessage(''); output.clear(); setSaved(DEFAULTS); setPreset(''); setPicTick((tick) => tick + 1);
   };
   const productName = (i: number) => saved.names[i]?.trim() || ui.namePlaceholder.replace('{n}', String(i + 1));
   const sel = `${inputClass} bg-white`;
+  const musicButton = (on: boolean) => `inline-flex min-h-10 items-center rounded-lg border px-3 py-2 text-xs font-semibold transition ${on ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
   void picTick;
 
   return (
@@ -299,14 +321,13 @@ export const ProductCompareMaker: React.FC = () => {
               <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => change({ quality: value === '720' ? 720 : 1080 })} options={names(ui.qualities)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.music}</p>
               <p className="mb-2 text-[11px] text-slate-500">{ui.musicHint}</p>
-              <div className="flex flex-wrap gap-2">
-                <label className={`${buttonClass} cursor-pointer`}><Music className="h-4 w-4" aria-hidden="true" />{ui.addMusic}
+              <div role="group" aria-label={ui.music} className="flex flex-wrap gap-2">
+                <button type="button" aria-pressed={musicKind === 'none'} onClick={() => pickMusic('none')} className={musicButton(musicKind === 'none')}>{ui.musicNone}</button>
+                {SAMPLE_IDS.map((id) => <button key={id} type="button" aria-pressed={musicKind === id} onClick={() => pickMusic(id)} className={musicButton(musicKind === id)}>{ui.sampleNames[id]}</button>)}
+                <label className={`${musicButton(musicKind === 'file')} cursor-pointer`}>{ui.musicOwn}
                   <input type="file" accept="audio/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addMusic(file); }} /></label>
-                {music && <button type="button" onClick={() => { setMusic(null); output.clear(); }} className={buttonClass}>{ui.removeMusic}</button>}
               </div>
-              <p className="mt-2 text-xs font-semibold text-slate-700">{ui.samples}</p>
-              <div className="mt-1 flex flex-wrap gap-2">{SAMPLE_IDS.map((id) => <button key={id} type="button" onClick={() => addSample(id)} className={buttonClass}>{ui.sampleNames[id]}</button>)}</div>
-              {music && <p className="mt-1 text-xs text-slate-800">{ui.musicAdded.replace('{name}', music.name)}</p>}
+              {musicKind === 'file' && music && <p className="mt-1 text-xs text-slate-800">{ui.musicOwnName.replace('{name}', music.name)}</p>}
               {musicMessage && <Note>{musicMessage}</Note>}</div>
           </div>
         </MakerSection>

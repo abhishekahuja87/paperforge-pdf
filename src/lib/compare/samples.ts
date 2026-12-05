@@ -1,15 +1,18 @@
 import type { Music } from '../globe/audio';
 
-export type SampleId = 'upbeat' | 'calm' | 'techno';
-export const SAMPLE_IDS: SampleId[] = ['upbeat', 'calm', 'techno'];
+export type SampleId = 'upbeat' | 'bright' | 'calm' | 'lofi' | 'techno' | 'cinema';
+export const SAMPLE_IDS: SampleId[] = ['upbeat', 'bright', 'calm', 'lofi', 'techno', 'cinema'];
 
 const RATE = 44100;
 const NOTE = (semi: number) => 440 * Math.pow(2, semi / 12);
 
-interface Style { bpm: number; chords: number[][]; bass: boolean; wave: 'sine' | 'tri' | 'square'; beat: 'four' | 'soft' | 'off'; }
+interface Style { bpm: number; chords: number[][]; bass: boolean; wave: 'sine' | 'tri' | 'square' | 'saw'; beat: 'four' | 'soft' | 'off'; }
 const STYLES: Record<SampleId, Style> = {
   upbeat: { bpm: 112, chords: [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]], bass: true, wave: 'tri', beat: 'four' },
   calm: { bpm: 72, chords: [[0, 3, 7], [-4, 0, 3], [-2, 2, 5], [-5, -1, 2]], bass: false, wave: 'sine', beat: 'soft' },
+  bright: { bpm: 128, chords: [[0, 4, 7, 12], [7, 11, 14, 19], [9, 12, 16, 21], [5, 9, 12, 17]], bass: false, wave: 'tri', beat: 'four' },
+  lofi: { bpm: 84, chords: [[0, 3, 7, 10], [5, 8, 12, 15], [3, 7, 10, 14], [7, 10, 14, 17]], bass: true, wave: 'sine', beat: 'soft' },
+  cinema: { bpm: 60, chords: [[0, 3, 7], [-4, 0, 3], [-7, -3, 0], [-5, -2, 2]], bass: true, wave: 'saw', beat: 'soft' },
   techno: { bpm: 124, chords: [[0, 7, 12], [0, 7, 12], [-2, 5, 10], [-4, 3, 8]], bass: true, wave: 'square', beat: 'four' },
 };
 
@@ -17,6 +20,7 @@ const osc = (wave: Style['wave'], phase: number) => {
   const p = phase - Math.floor(phase);
   if (wave === 'sine') return Math.sin(p * 2 * Math.PI);
   if (wave === 'tri') return 4 * Math.abs(p - 0.5) - 1;
+  if (wave === 'saw') return (2 * p - 1) * 0.5;
   return p < 0.5 ? 0.6 : -0.6;
 };
 

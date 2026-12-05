@@ -72,10 +72,7 @@
     "1080": "1080p (sharper)"
   },
   "music": "Music (optional)",
-  "musicHint": "Pick a song or sound from your device. It fades in and out. Use music you are allowed to use.",
-  "addMusic": "Choose music",
-  "removeMusic": "Remove music",
-  "musicAdded": "Music: {name}",
+  "musicHint": "Pick a tune made for you, or your own song. It fades in and out and plays in the preview. Use music you are allowed to use.",
   "musicFailed": "This sound file could not be read. Try an MP3, M4A or WAV file.",
   "play": "Play",
   "pause": "Pause",
@@ -103,14 +100,19 @@
     "tie": "It is a tie"
   },
   "cleanFailed": "Not much was left after removing the background, so the photo was kept as it is. This works best on a plain background.",
-  "samples": "Or try a sample",
   "sampleNames": {
     "upbeat": "Upbeat",
+    "bright": "Bright pop",
     "calm": "Calm",
-    "techno": "Tech beat"
+    "lofi": "Lo-fi chill",
+    "techno": "Tech beat",
+    "cinema": "Cinematic"
   },
   "colourLabel": "Colour for {name}",
   "colourN": "Colour {n}",
   "startersDone": "Filled {n} features. Type each product's values in What to compare. Your own values for features with the same name are kept.",
-  "startersEmpty": "This clears the features. Add your own in What to compare."
+  "startersEmpty": "This clears the features. Add your own in What to compare.",
+  "musicNone": "No music",
+  "musicOwn": "My own file",
+  "musicOwnName": "Your file: {name}"
 }
