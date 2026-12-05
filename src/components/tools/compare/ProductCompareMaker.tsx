@@ -13,7 +13,8 @@ import ui from '../../../locales/packs/compare.ui.en.json';
 import examples from '../../../locales/packs/compare.examples.en.json';
 import '../shops/posterFonts.css';
 import { emptyRow, MAX_PRODUCTS, MAX_ROWS, rowUsed, type BestRule, type CompareModel, type CompareOptions, type CompareRow, type PaceId, type ThemeId } from '../../../lib/compare/model';
-import { makeCompareRenderer, samplePhones, type Pic } from '../../../lib/compare/scene';
+import { makeCompareRenderer, samplePhones, PRODUCT_COLOURS, type Pic } from '../../../lib/compare/scene';
+import { makeSample, SAMPLE_IDS, type SampleId } from '../../../lib/compare/samples';
 import { cleanPic } from '../../../lib/compare/clean';
 import { canEncodeAac, encodeAac, readMusic, renderMusic, type Music as MusicTrack } from '../../../lib/globe/audio';
 import { canEncodeOffline, encodeOffline } from '../../../lib/globe/encode';
@@ -26,8 +27,9 @@ import { joinSummary, labelOf } from '../../../lib/ui/summary';
 
 const STORAGE_KEY = 'mdu_product_compare_v1';
 type ShapeId = 'reel' | 'square' | 'portrait' | 'wide';
-interface Saved { count: number; names: string[]; rows: CompareRow[]; options: CompareOptions; shape: ShapeId; quality: 720 | 1080 }
+interface Saved { count: number; names: string[]; colours: string[]; rows: CompareRow[]; options: CompareOptions; shape: ShapeId; quality: 720 | 1080 }
 type PresetId = keyof typeof examples.presets;
+const SWATCHES = ['#2563eb', '#ea580c', '#16a34a', '#9333ea', '#dc2626', '#0f766e', '#db2777', '#1e293b'];
 const PRESET_IDS = Object.keys(examples.presets) as PresetId[];
 const names = <T extends Record<string, string>>(map: T) => (Object.keys(map) as (keyof T & string)[]).map((value) => ({ value, label: map[value]! }));
 const presetRows = (id: PresetId, keep: CompareRow[] = []): CompareRow[] => examples.presets[id].rows.map(([label, best]) => {
@@ -35,7 +37,7 @@ const presetRows = (id: PresetId, keep: CompareRow[] = []): CompareRow[] => exam
   return { ...emptyRow(), label: label!, best: best as BestRule, values: same ? same.values : ['', '', '', ''], note: same ? same.note : '' };
 });
 const DEFAULTS: Saved = {
-  count: 2, names: ['', '', '', ''], rows: presetRows('phones'),
+  count: 2, names: ['', '', '', ''], colours: [...PRODUCT_COLOURS], rows: presetRows('phones'),
   options: { title: '', theme: 'light', pace: 'normal', highlight: true, summary: true, score: false },
   shape: 'reel', quality: 1080,
 };
@@ -51,7 +53,8 @@ function load(): Saved {
       }));
       return {
         ...DEFAULTS, ...raw, count: Math.max(2, Math.min(MAX_PRODUCTS, raw.count)), rows: rows.length ? rows : DEFAULTS.rows,
-        names: Array.from({ length: MAX_PRODUCTS }, (_, i) => String(raw.names![i] ?? '')), options: { ...DEFAULTS.options, ...raw.options },
+        names: Array.from({ length: MAX_PRODUCTS }, (_, i) => String(raw.names![i] ?? '')),
+        colours: Array.from({ length: MAX_PRODUCTS }, (_, i) => (typeof raw.colours?.[i] === 'string' && /^#[0-9a-f]{6}$/i.test(raw.colours[i]!) ? raw.colours[i]! : PRODUCT_COLOURS[i]!)), options: { ...DEFAULTS.options, ...raw.options },
       };
     }
   } catch { /* nothing saved or storage blocked */ }
@@ -76,6 +79,7 @@ export const ProductCompareMaker: React.FC = () => {
   const [picTick, setPicTick] = useState(0);
   const [music, setMusic] = useState<MusicTrack | null>(null);
   const [photoMessage, setPhotoMessage] = useState('');
+  const [preset, setPreset] = useState<PresetId | ''>('');
   const [musicMessage, setMusicMessage] = useState('');
   const [fontTick, setFontTick] = useState(0);
   const [time, setTime] = useState(0);
@@ -98,7 +102,7 @@ export const ProductCompareMaker: React.FC = () => {
   useEffect(() => { let live = true; void document.fonts.load('700 30px Poppins', 'AaBb').catch(() => undefined).then(() => { if (live) setFontTick((tick) => tick + 1); }); return () => { live = false; }; }, []);
 
   const shown = useMemo(() => pics.map((pic, i) => (cleaned[i] && cleanPics[i] ? cleanPics[i]! : pic)), [pics, cleaned, cleanPics]);
-  const model: CompareModel = useMemo(() => ({ names: saved.names.slice(0, count), rows, options }), [saved.names, count, rows, options]);
+  const model: CompareModel = useMemo(() => ({ names: saved.names.slice(0, count), colours: saved.colours.slice(0, count), rows, options }), [saved.names, saved.colours, count, rows, options]);
   const previewScale = Math.min(1, 540 / Math.max(full.width, full.height));
   const previewW = Math.round(full.width * previewScale), previewH = Math.round(full.height * previewScale);
   const words = ui.words;
@@ -157,7 +161,9 @@ export const ProductCompareMaker: React.FC = () => {
     }, 0);
   };
   const addMusic = async (file: File) => { setMusicMessage(''); try { setMusic(await readMusic(file)); output.clear(); } catch { setMusicMessage(ui.musicFailed); } };
-  const applyPreset = (id: PresetId) => change({ rows: presetRows(id, rows) });
+  const applyPreset = (id: PresetId) => { setPreset(id); setTime(0); setPlaying(false); change({ rows: presetRows(id, rows) }); };
+  const addSample = (id: SampleId) => { setMusicMessage(''); setMusic(makeSample(id, ui.sampleNames[id])); output.clear(); };
+  const changeColour = (i: number, value: string) => change({ colours: saved.colours.map((colour, k) => (k === i ? value : colour)) });
   const tryExample = () => {
     const e = examples.example;
     change({
@@ -193,7 +199,7 @@ export const ProductCompareMaker: React.FC = () => {
 
   const startAgain = () => {
     abort.current?.abort(); setPics([null, null, null, null]); setCleanPics([null, null, null, null]); setCleaned([false, false, false, false]); setMusic(null);
-    setTime(0); setPlaying(false); setMessage(''); setPhotoMessage(''); setMusicMessage(''); output.clear(); setSaved(DEFAULTS); setPicTick((tick) => tick + 1);
+    setTime(0); setPlaying(false); setMessage(''); setPhotoMessage(''); setMusicMessage(''); output.clear(); setSaved(DEFAULTS); setPreset(''); setPicTick((tick) => tick + 1);
   };
   const productName = (i: number) => saved.names[i]?.trim() || ui.namePlaceholder.replace('{n}', String(i + 1));
   const sel = `${inputClass} bg-white`;
@@ -206,8 +212,9 @@ export const ProductCompareMaker: React.FC = () => {
         <MakerSection step={1} title={ui.start} openAlways rememberAs="compare-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
-              <ChoiceButtons label={ui.starters} value="" onChange={(value) => applyPreset(value as PresetId)} options={PRESET_IDS.map((id) => ({ value: id, label: examples.presets[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.startersHint}</p></div>
+              <ChoiceButtons label={ui.starters} value={preset} onChange={(value) => applyPreset(value as PresetId)} options={PRESET_IDS.map((id) => ({ value: id, label: examples.presets[id].label }))} />
+              <p className="mt-1 text-[11px] text-slate-500">{ui.startersHint}</p>
+              {preset && <p role="status" className="mt-2 rounded-lg bg-green-50 px-3 py-2 text-xs font-semibold text-green-900">{preset === 'blank' ? ui.startersEmpty : ui.startersDone.replace('{n}', String(rows.length))}</p>}</div>
             <button type="button" onClick={tryExample} disabled={making} className={buttonClass}>{ui.tryExample}</button>
           </div>
         </MakerSection>
@@ -225,6 +232,11 @@ export const ProductCompareMaker: React.FC = () => {
                     <span>{shown[i] ? ui.replace : ui.choose}</span>
                     <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addPhoto(i, file); }} />
                   </label>
+                  <div role="group" aria-label={ui.colourLabel.replace('{name}', productName(i))} className="flex flex-wrap gap-1.5">
+                    {SWATCHES.map((colour) => (
+                      <button key={colour} type="button" onClick={() => changeColour(i, colour)} aria-pressed={saved.colours[i] === colour} aria-label={`${ui.colourN.replace('{n}', String(i + 1))} ${colour}`} className={`h-7 w-7 rounded-full border-2 ${saved.colours[i] === colour ? 'border-slate-900 ring-2 ring-orange-300' : 'border-white ring-1 ring-slate-300'}`} style={{ backgroundColor: colour }} />
+                    ))}
+                  </div>
                   {pics[i] && <Toggle label={ui.clean} checked={cleaned[i]!} onChange={(value) => toggleClean(i, value)} />}
                 </div>
               ))}
@@ -233,7 +245,7 @@ export const ProductCompareMaker: React.FC = () => {
             {photoMessage && <Note>{photoMessage}</Note>}
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.rows} summary={`${usedRows}`} openOnDesktop rememberAs="compare-3">
+        <MakerSection step={3} title={ui.rows} summary={`${usedRows}`} openAlways rememberAs="compare-3">
           <div className="space-y-3">
             <p className="text-[11px] text-slate-500">{ui.rowsHint}</p>
             {rows.map((row, r) => (
@@ -292,6 +304,8 @@ export const ProductCompareMaker: React.FC = () => {
                   <input type="file" accept="audio/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addMusic(file); }} /></label>
                 {music && <button type="button" onClick={() => { setMusic(null); output.clear(); }} className={buttonClass}>{ui.removeMusic}</button>}
               </div>
+              <p className="mt-2 text-xs font-semibold text-slate-700">{ui.samples}</p>
+              <div className="mt-1 flex flex-wrap gap-2">{SAMPLE_IDS.map((id) => <button key={id} type="button" onClick={() => addSample(id)} className={buttonClass}>{ui.sampleNames[id]}</button>)}</div>
               {music && <p className="mt-1 text-xs text-slate-800">{ui.musicAdded.replace('{name}', music.name)}</p>}
               {musicMessage && <Note>{musicMessage}</Note>}</div>
           </div>

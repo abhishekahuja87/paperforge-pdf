@@ -102,5 +102,15 @@
     "winner": "Winner",
     "tie": "It is a tie"
   },
-  "cleanFailed": "Not much was left after removing the background, so the photo was kept as it is. This works best on a plain background."
+  "cleanFailed": "Not much was left after removing the background, so the photo was kept as it is. This works best on a plain background.",
+  "samples": "Or try a sample",
+  "sampleNames": {
+    "upbeat": "Upbeat",
+    "calm": "Calm",
+    "techno": "Tech beat"
+  },
+  "colourLabel": "Colour for {name}",
+  "colourN": "Colour {n}",
+  "startersDone": "Filled {n} features. Type each product's values in What to compare. Your own values for features with the same name are kept.",
+  "startersEmpty": "This clears the features. Add your own in What to compare."
 }
