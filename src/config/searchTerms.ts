@@ -62,6 +62,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'whatsapp-chat-to-pdf': ['whatsapp', 'whatsapp chat', 'chat to pdf', 'print whatsapp', 'export chat', 'whatsapp pdf', 'chat backup'],
   'teleprompter-with-video-recording': ['teleprompter', 'prompter', 'script scroller', 'read script', 'autocue', 'video script'],
   'whiteboard-lesson-recorder': ['whiteboard', 'blackboard', 'draw and record', 'lesson recorder', 'teaching video', 'chalkboard'],
+  'product-comparison-video-maker': ['compare products', 'product comparison', 'comparison video', 'versus video', 'phone vs phone', 'compare two products', 'product review video', 'specs comparison'],
   'before-and-after-video-maker': ['before after', 'before and after', 'transformation video', 'reveal video', 'makeover video', 'slider video'],
   'gantt-chart-excel-maker': ['gantt chart', 'project timeline', 'project plan excel', 'gantt excel', 'task timeline', 'project schedule', 'excel gantt', 'timeline maker'],
   'attendance-register-excel-maker': ['attendance register', 'attendance excel', 'attendance sheet', 'staff attendance', 'employee attendance', 'leave tracker', 'monthly attendance', 'attendance tracker'],

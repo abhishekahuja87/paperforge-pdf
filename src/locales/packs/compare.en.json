@@ -1,0 +1,81 @@
+{
+ "guideSteps": {
+  "product-comparison-video-maker": [
+   [
+    "Pick a starter and add your products",
+    "Choose a starter such as Phones, Laptops or Vehicles to fill in common features. Pick 2, 3 or 4 products, type each name and add a photo. Tap Try an example to see how it looks first."
+   ],
+   [
+    "Type what to compare",
+    "For each feature, type its name and the value for every product, for example Screen size: 5 inch and 5.8 inch. Add an optional note to explain something, and say which is better: higher, lower or a named product."
+   ],
+   [
+    "Check the preview",
+    "Press Play or drag the slider. Each feature shows one at a time with the values at the photos and the better one marked. Under Look and extras you can change the title, colours, speed, the final table and score, video shape and music."
+   ],
+   [
+    "Make the video and save it",
+    "Tap Make the video and wait until it is done. Watch it and save the file for Instagram, WhatsApp or YouTube."
+   ]
+  ]
+ },
+ "pageGuides": {
+  "productCompareGuide": {
+   "title": "Product Comparison Video Maker: Compare 2 to 4 Products in a Video",
+   "subtitle": "Make a short video that compares products one feature at a time, with notes and the better value marked. Free, no watermark, and your photos stay on your device.",
+   "faq": [
+    [
+     "Is the Product Comparison Video Maker free, and is there a watermark?",
+     "It is free, with no sign-up and no watermark. The video is made on your own device and the file is yours to use."
+    ],
+    [
+     "How many products can I compare?",
+     "From two to four. Each feature can have up to ten rows, and a video with more than about eight rows gets long, so keep to the points that matter."
+    ],
+    [
+     "How does it decide which value is better?",
+     "For each feature you choose: higher is better (battery), lower is better (price), a product you name, or no mark. Numbers such as 5.8 inch or ₹1,29,999 are read automatically. If values are equal, all of them are marked."
+    ],
+    [
+     "Can I add a note to explain a feature?",
+     "Yes. Each feature has an optional note, for example why a larger screen matters. It appears under the feature while it is shown."
+    ],
+    [
+     "Can I remove the background from a product photo?",
+     "Yes, switch on Remove a plain background for a photo. It works by matching the background colour, so it is best on photos taken on a plain wall or table. If little is left, the photo is kept as it is."
+    ],
+    [
+     "Are my photos or entries saved?",
+     "Photos are never saved. The names and features you type are kept in this browser so you can come back, and Start again clears them."
+    ]
+   ]
+  }
+ },
+ "toolArticles": {
+  "product-comparison-video-maker": {
+   "sections": [
+    {
+     "heading": "What the Product Comparison Video Maker does",
+     "paragraphs": [
+      "It turns photos of two to four products into a short video that compares them one feature at a time. The feature name sits between the products, the values show at each photo, and the better value can be marked.",
+      "It suits phone and laptop reviews, shop shelves, plan comparisons and any choice between a few options."
+     ]
+    },
+    {
+     "heading": "Getting a clear comparison",
+     "paragraphs": [
+      "Use photos taken from the same angle and distance, ideally on a plain background. Keep feature names short and values to a few words so they stay readable on a phone.",
+      "Keep to about eight features. Use notes only where a number needs explaining, and use the final table and score only when you want a verdict."
+     ]
+    },
+    {
+     "heading": "Private, and what to expect",
+     "paragraphs": [
+      "Your photos are read and the video is made on your own device and never uploaded. A long video at 1080p can take a little while on an older phone, so keep the page open until it is done.",
+      "The file type depends on your browser. Play the finished video once before you post it."
+     ]
+    }
+   ]
+  }
+ }
+}

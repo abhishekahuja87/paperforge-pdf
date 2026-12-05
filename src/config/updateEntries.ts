@@ -1656,6 +1656,13 @@ export const ENTRIES: SiteUpdate[] = [
     summary: 'Paste a list of names and save one PDF with a certificate for each person, or a zip with a separate PDF for every name. Four starters, four designs, sample names to try first, and the names never leave your device.',
   },
   {
+    date: '2026-12-05',
+    path: '/product-comparison-video-maker',
+    tool: 'Product Comparison Video Maker',
+    title: 'New: compare two to four products in a short video',
+    summary: 'Add photos of up to four products and type what to compare, such as screen size or price. Each feature shows on its own with the values at the photos, an optional note, the better value marked and an optional score. Starters for phones, laptops and more, and a plain background can be removed. Nothing is uploaded.',
+  },
+  {
     date: '2026-11-25',
     path: '/before-and-after-video-maker',
     tool: 'Before and After Video Maker',
