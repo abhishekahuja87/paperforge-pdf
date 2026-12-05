@@ -1,0 +1,217 @@
+{
+  "presets": {
+    "phones": {
+      "label": "Mobile phones",
+      "hint": "Price, screen, chip, memory, camera, battery, charging.",
+      "rows": [
+        [
+          "Price",
+          "lower"
+        ],
+        [
+          "Screen size",
+          "none"
+        ],
+        [
+          "Processor",
+          "none"
+        ],
+        [
+          "RAM and storage",
+          "none"
+        ],
+        [
+          "Main camera",
+          "none"
+        ],
+        [
+          "Battery",
+          "higher"
+        ],
+        [
+          "Charging speed",
+          "higher"
+        ]
+      ]
+    },
+    "laptops": {
+      "label": "Laptops",
+      "hint": "Price, screen, chip, memory, battery life, weight.",
+      "rows": [
+        [
+          "Price",
+          "lower"
+        ],
+        [
+          "Screen size",
+          "none"
+        ],
+        [
+          "Processor",
+          "none"
+        ],
+        [
+          "RAM",
+          "higher"
+        ],
+        [
+          "Storage",
+          "higher"
+        ],
+        [
+          "Battery life",
+          "higher"
+        ],
+        [
+          "Weight",
+          "lower"
+        ]
+      ]
+    },
+    "audio": {
+      "label": "Earbuds and watches",
+      "hint": "Price, battery, noise cancelling, water resistance, weight.",
+      "rows": [
+        [
+          "Price",
+          "lower"
+        ],
+        [
+          "Battery life",
+          "higher"
+        ],
+        [
+          "Noise cancelling",
+          "none"
+        ],
+        [
+          "Water resistance",
+          "none"
+        ],
+        [
+          "Weight",
+          "lower"
+        ],
+        [
+          "Connection",
+          "none"
+        ]
+      ]
+    },
+    "vehicles": {
+      "label": "Cars and bikes",
+      "hint": "Price, engine, mileage, power, boot space, safety.",
+      "rows": [
+        [
+          "Price",
+          "lower"
+        ],
+        [
+          "Engine",
+          "none"
+        ],
+        [
+          "Mileage",
+          "higher"
+        ],
+        [
+          "Power",
+          "higher"
+        ],
+        [
+          "Boot space",
+          "higher"
+        ],
+        [
+          "Safety rating",
+          "higher"
+        ],
+        [
+          "Warranty",
+          "higher"
+        ]
+      ]
+    },
+    "plans": {
+      "label": "Plans and services",
+      "hint": "Price a month, data, speed, validity, extras.",
+      "rows": [
+        [
+          "Price a month",
+          "lower"
+        ],
+        [
+          "Data",
+          "higher"
+        ],
+        [
+          "Speed",
+          "higher"
+        ],
+        [
+          "Validity",
+          "higher"
+        ],
+        [
+          "Extras",
+          "none"
+        ]
+      ]
+    },
+    "blank": {
+      "label": "Something else",
+      "hint": "Three empty rows to fill in.",
+      "rows": [
+        [
+          "",
+          "none"
+        ],
+        [
+          "",
+          "none"
+        ],
+        [
+          "",
+          "none"
+        ]
+      ]
+    }
+  },
+  "example": {
+    "title": "Phone A vs Phone B",
+    "names": [
+      "Phone A",
+      "Phone B"
+    ],
+    "rows": [
+      [
+        "Screen size",
+        "5 inch",
+        "5.8 inch",
+        "A smaller phone fits one hand, a bigger one is better for video.",
+        "none"
+      ],
+      [
+        "Battery",
+        "4000 mAh",
+        "5000 mAh",
+        "",
+        "higher"
+      ],
+      [
+        "Main camera",
+        "12 MP",
+        "50 MP",
+        "More megapixels help when you zoom in.",
+        "none"
+      ],
+      [
+        "Price",
+        "₹14,999",
+        "₹16,999",
+        "",
+        "lower"
+      ]
+    ]
+  }
+}
