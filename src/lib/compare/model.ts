@@ -22,7 +22,7 @@ export interface CompareOptions {
   /** Count how many rows each product won, at the end. */
   score: boolean;
 }
-export interface CompareModel { names: string[]; rows: CompareRow[]; options: CompareOptions }
+export interface CompareModel { names: string[]; rows: CompareRow[]; options: CompareOptions; colours?: string[] }
 
 export const emptyRow = (): CompareRow => ({ label: '', values: ['', '', '', ''], note: '', best: 'none' });
 /** A row is used in the video once it has a label or any value. */

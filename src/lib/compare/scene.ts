@@ -119,7 +119,7 @@ export function makeCompareRenderer(model: CompareModel, pics: (Pic | null)[], w
       const a = intro(i), x = colX(i), lift = (1 - a) * unit * 0.04;
       ctx.save(); ctx.globalAlpha = a;
       // The name.
-      roundRect(ctx, x, namesY - lift, cw, namesH, namesH * 0.3); ctx.fillStyle = PRODUCT_COLOURS[i]!; ctx.fill();
+      roundRect(ctx, x, namesY - lift, cw, namesH, namesH * 0.3); ctx.fillStyle = (model.colours?.[i] || PRODUCT_COLOURS[i]!); ctx.fill();
       const name = fit(ctx, model.names[i]?.trim() || `Product ${i + 1}`, cw - unit * 0.03, 2, unit * 0.04, unit * 0.022);
       drawLines(ctx, name.lines, name.size, x + cw / 2, namesY - lift + namesH / 2, '#ffffff');
       // The card, with the photo above and the strip for the value under it.
@@ -188,7 +188,7 @@ export function makeCompareRenderer(model: CompareModel, pics: (Pic | null)[], w
     const lw = (width - pad * 2) * (n >= 3 ? 0.24 : 0.3), vw = (width - pad * 2 - lw) / n;
     ctx.save(); ctx.globalAlpha = a;
     for (let i = 0; i < n; i += 1) {
-      const x = pad + lw + i * vw; roundRect(ctx, x + 4, top, vw - 8, headerH, headerH * 0.3); ctx.fillStyle = PRODUCT_COLOURS[i]!; ctx.fill();
+      const x = pad + lw + i * vw; roundRect(ctx, x + 4, top, vw - 8, headerH, headerH * 0.3); ctx.fillStyle = (model.colours?.[i] || PRODUCT_COLOURS[i]!); ctx.fill();
       const name = fit(ctx, model.names[i]?.trim() || `Product ${i + 1}`, vw - unit * 0.03, 2, unit * 0.034, unit * 0.02);
       drawLines(ctx, name.lines, name.size, x + vw / 2, top + headerH / 2, '#ffffff');
     }
@@ -221,7 +221,7 @@ export function makeCompareRenderer(model: CompareModel, pics: (Pic | null)[], w
         for (let i = 0; i < n; i += 1) {
           const cx = pad + lw + i * vw + vw / 2, r = Math.min(vw * 0.32, unit * 0.075), cy = top2 + unit * 0.12;
           const isLead = leaders.length === 1 && leaders[0] === i;
-          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = isLead ? look.win : PRODUCT_COLOURS[i]!; ctx.fill();
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = isLead ? look.win : (model.colours?.[i] || PRODUCT_COLOURS[i]!); ctx.fill();
           drawLines(ctx, [String(score[i])], r * 1.1, cx, cy + r * 0.04, '#ffffff');
         }
         drawLines(ctx, [words.rowsWon], unit * 0.026, pad + lw / 2, top2 + unit * 0.12, look.muted);
