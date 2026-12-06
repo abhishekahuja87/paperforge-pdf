@@ -887,10 +887,10 @@ Not run: `tsc`, `vite build`, browser.
 Not run: `tsc`, `vite build`, browser.
 
 - [ ] /visiting-card-maker opens with an example card already drawn (Banner design) and every field filled in.
-- [ ] Editing any field updates the big preview and all 30 thumbnails; empty fields disappear from the card without leaving gaps that look broken.
+- [ ] Editing any field updates the big preview and all 17 thumbnails; empty fields disappear from the card without leaving gaps that look broken.
 - [ ] Try a very long name, title and address on a few designs: text shrinks to fit and never runs off the card or into the QR code.
-- [ ] Who is the card for? Shop owner, Business owner, Works at a company, Doctor lawyer CA, Freelancer: the grid shows only the designs for them, purpose-built ones first; Everyone shows all 30. Choosing one while the example is still there swaps in an example for that kind of person; if you have typed your own name the details stay. The tagline, second phone and GSTIN lines appear on every design when filled and vanish when empty; Shop designs show the shop name as the big line and the address in the bottom strip.
-- [ ] Walk through all 30 designs on a phone: none has unreadable text (check Noir, Gala, Violet wave, Lagoon). The colour box changes coloured designs only and Reset restores the design colour.
+- [ ] Layout, Look and Sizes sections: 17 layouts; Colour, Font, Paper, Coloured areas, Margins, Name weight, Short line, Name capitals and the italic toggle change the preview and the thumbnails; each size slider (60 to 150%) changes only its part; Reset sizes restores them. Untick Show beside a line: it disappears and its text stays in the box. The line under the company or shop name appears directly under the company in every layout (top of the card for Executive and Labelled panel). A card saved before this change with Noir, Cream, Gala or similar opens as Classic or Elegant with dark or warm paper.
+- [ ] Walk through all 17 layouts on a phone, also on Dark paper and at 130% sizes: none has unreadable text. The colour box changes coloured designs only and Reset restores the design colour.
 - [ ] Add a QR code with "Saves my contact details", scan the preview with a phone: the contact opens with name, phone, email, company. Switch to "Opens my website": the link opens.
 - [ ] Download the PNG: file name starts with visiting-card_ and the date/time; it is 1050 x 600.
 - [ ] Download "PDF, one card": a 89 x 51 mm page with the card filling it. Download "A4 sheet of 10": two columns by five rows, centred, cutting marks in the margins; printing at 100% makes each card 3.5 x 2 in.

@@ -3,11 +3,15 @@
     "visiting-card-maker": [
       [
         "Type your details",
-        "The card is already filled with an example. Replace the name, job title, company, phone, email, website and address. A shop can also add a tagline, a second phone or WhatsApp number and a GSTIN or registration number. Anything you leave empty is not drawn."
+        "The card is already filled with an example. Replace the name, job title, company, phone, email, website and address. Add the optional lines if you need them: a line under the company or shop name, a second phone or WhatsApp number, and a GSTIN or registration number. Untick Show beside any line to leave it off the card without losing what you typed."
       ],
       [
-        "Say who the card is for and pick a design",
-        "Choose Shop owner, Business owner, Works at a company, Doctor, lawyer, CA or Freelancer to see the best-fitting designs first, or keep Everyone to see all 30. For coloured designs, change the colour with the colour box."
+        "Pick a layout",
+        "Choose from 17 layouts: plain, centred, a huge two-line name, side panels, bands, full colour, round icons, a shop board, a shop signboard, an executive card, a monogram and a labelled panel. Layouts differ in how the card is built, not just in colour."
+      ],
+      [
+        "Change the look and the sizes",
+        "Change the colour, font, paper, coloured areas, margins, name weight and capitals. Then set the size of the name, job title, company or shop, the line under it, the contact details and the QR code. Reset sizes puts them back."
       ],
       [
         "Add a QR code if you like",
@@ -22,7 +26,7 @@
   "pageGuides": {
     "bizcardVisitingCard": {
       "title": "Visiting Card Maker",
-      "subtitle": "Design a business card in a minute. 30 designs for shop owners, business owners, company staff, doctors, lawyers and freelancers, optional QR code, PNG and PDF download and an A4 sheet of ten. Free, no sign-up.",
+      "subtitle": "Design a business card in a minute. 17 layouts, then your own font, paper, colour, margins and sizes, with every line switched on or off. Optional QR code, PNG and PDF download and an A4 sheet of ten. Free, no sign-up.",
       "faq": [
         [
           "What size is the card?",
@@ -57,12 +61,20 @@
           "The card uses the fonts on your device. Most Latin letters and numbers work everywhere. Text in some other scripts may look different depending on the fonts installed on your phone or computer."
         ],
         [
-          "Which design should I choose for my kind of work?",
-          "Use the Who is the card for? buttons. A shop owner gets designs with the shop's name as the big line, a tagline, two phone numbers and a GSTIN. A business owner or founder gets a monogram mark and a quiet, premium look. Someone who works at a company gets the company's name on top and the details in two tidy columns. A doctor, lawyer or accountant gets labelled details in a side panel. A freelancer gets the bolder gradient and colour designs."
+          "Why are there fewer designs than before?",
+          "Designs that only differed in colour, paper or font were removed, because you can now change those on any layout. A card you saved with a removed design opens as the layout that replaced it, with the same look."
         ],
         [
-          "Can I add a tagline, a second phone number or a GSTIN?",
-          "Yes. Under Your details there are three optional lines: what you do, a second phone or WhatsApp number, and a GSTIN or registration number. Type the label with the number, such as GSTIN 27ABCDE1234F1Z5 or Reg. No. 45821. They are drawn only if you fill them in."
+          "How do I make a card for a shop?",
+          "Type the shop name in Company or shop and a line under it, such as Since 1998 · Wholesale and retail. Add a second phone or WhatsApp number and the GSTIN. Then try the Shop board or Signboard layout, where the shop name is the big line, or any other layout with the sizes changed to suit."
+        ],
+        [
+          "Can I change the size of the name or the text?",
+          "Yes. Under Sizes there is a slider for the name, the job title, the company or shop, the line under it, the phone, email and address, and the QR code, each from 60% to 150%. Text that is too wide still shrinks to fit."
+        ],
+        [
+          "Can I leave out a line without deleting it?",
+          "Yes. Untick Show beside any line under Your details. The line stays in the box in case you want it back, but it is not drawn on the card."
         ]
       ]
     }
@@ -85,10 +97,11 @@
           ]
         },
         {
-          "heading": "Choosing a design for your kind of work",
+          "heading": "Choosing a layout",
           "paragraphs": [
-            "A shop owner's card works hardest when the shop's name is the biggest line, with a short tagline such as what the shop sells, a phone and a WhatsApp number, and the GSTIN if customers are businesses. A business owner or founder often prefers a quiet, dark or ivory card with a monogram, which looks established without being loud.",
-            "Someone who works at a larger company usually wants the company's name first and the details in a tidy grid, so the card looks like the rest of the company's material. A doctor, lawyer or accountant should keep the card formal and easy to scan: labelled details and the registration number. A freelancer or creative can use the bolder colours and gradients."
+            "A shop's card works hardest when the shop name is the biggest line, with a short line under it such as Since 1998 or what the shop sells, a phone and a WhatsApp number, and the GSTIN if customers are businesses. The Shop board and Signboard layouts are built that way.",
+            "An owner or founder can use the Monogram layout on dark paper, which looks established without being loud. Someone who works at a company usually wants the company's name first and the details in two tidy columns, as in Executive. A doctor, lawyer or accountant can use the Labelled panel, where the registration number has its own line. A designer or freelancer can try Poster or Full colour.",
+            "Whatever the layout, you can still change the colour, font, paper and sizes, and switch lines off."
           ]
         },
         {
