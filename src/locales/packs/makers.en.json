@@ -1077,6 +1077,10 @@
         [
           "Is my information uploaded or stored?",
           "No. The sheet is drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}} or saved on this device. The page still loads advertising and other resources from the network."
+        ],
+        [
+          "Is there a sheet for a whole class's names, or for lines before letters?",
+          "Yes. Use {name-tracing-worksheet-printable} to print one page for every child from a class list, and {pre-writing-practice-sheet-printable} for dots to join before letters. Both open from the sheet picker on this page too."
         ]
       ]
     },
