@@ -28,6 +28,14 @@ export const MAKERS_TOOLS: PackTool[] = [
     keywords: ['handwriting tracing sheet', 'name tracing worksheet printable', 'alphabet tracing printable', 'number tracing sheet', 'letter tracing worksheet', 'handwriting practice for kids', 'tracing words printable', 'preschool tracing sheet', 'write your name practice', 'custom tracing sheet maker'],
   }, makers.toolCatalog),
   definePackTool({
+    id: 'name-tracing-worksheet-printable', kind: 'mkNameTracingWorksheet', guideKey: 'nameTracingWorksheetGuide', category: 'everyday', icon: 'grid', tier: 'more',
+    keywords: ['name tracing worksheet', 'name tracing printable', 'trace your name worksheet', 'class name tracing sheets', 'name practice for kindergarten', 'name writing practice sheet', 'custom name tracing', 'name tracing for preschool', 'tracing names class list', 'write your name worksheet'],
+  }, makers.toolCatalog),
+  definePackTool({
+    id: 'pre-writing-practice-sheet-printable', kind: 'mkPrewritingPracticeSheet', guideKey: 'prewritingPracticeGuide', category: 'everyday', icon: 'grid', tier: 'more',
+    keywords: ['pre writing patterns printable', 'pre writing worksheet', 'pre writing strokes', 'dotted lines worksheet for kids', 'line tracing worksheet', 'zigzag tracing worksheet', 'wave tracing sheet', 'pencil control worksheet', 'fine motor tracing printable', 'dotted pattern tracing for preschool'],
+  }, makers.toolCatalog),
+  definePackTool({
     id: 'bingo-card-generator-printable', kind: 'mkBingoCardGenerator', guideKey: 'bingoCardGeneratorGuide', category: 'everyday', icon: 'grid', tier: 'more',
     keywords: ['bingo card generator', 'custom bingo cards printable', 'bingo maker free', 'classroom bingo cards', 'party bingo printable', 'baby shower bingo', 'vocabulary bingo cards', 'bingo card maker for kids', '5x5 bingo card printable', 'word bingo generator'],
   }, makers.toolCatalog),

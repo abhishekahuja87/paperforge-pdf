@@ -26,6 +26,20 @@ export const ENTRIES: SiteUpdate[] = [
   },
   {
     date: '2026-12-06',
+    path: '/name-tracing-worksheet-printable',
+    tool: 'Name Tracing Worksheet',
+    title: 'New: name tracing, one page for each child from a class list',
+    summary: 'Paste a class list and print a page for every child with their own name to trace. Names are never saved in your browser. It sits beside the Handwriting Tracing Sheet.',
+  },
+  {
+    date: '2026-12-06',
+    path: '/pre-writing-practice-sheet-printable',
+    tool: 'Pre-Writing Patterns',
+    title: 'New: pre-writing patterns, dots to join before letters',
+    summary: 'Standing lines, slants, zigzags and waves as dots to join, in three row heights, as a mix or one stroke. The Handwriting Tracing Sheet is back to its original options.',
+  },
+  {
+    date: '2026-12-06',
     path: '/lecture-video-to-notes-pdf',
     tool: 'Lecture Video to Notes PDF',
     title: 'New: turn a lecture or class recording into a PDF of its slides',

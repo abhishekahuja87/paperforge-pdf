@@ -445,62 +445,95 @@ function strokeRow(c: Ctx, kind: number, y: number, h: number): void {
   pts.forEach((path) => dotPath(c, path, gap));
 }
 
+/** One ruled row of a writing sheet: three guide lines and, if given, the grey text to trace on it. */
+function ruledRow(c: Ctx, y: number, rowH: number, pt: number, trace: string): void {
+  const base = y + rowH - 3;
+  const mid = base - pt * 0.17;
+  const upper = base - pt * 0.35;
+  line(c, c.x, upper, c.x + c.w, upper, c.weight * 0.7, '#cccccc');
+  line(c, c.x, mid, c.x + c.w, mid, c.weight * 0.7, '#cccccc');
+  line(c, c.x, base, c.x + c.w, base, c.weight * 1.2);
+  if (!trace) return;
+  const unit = trace.length * pt * (c.cw + 0.01) + pt * 0.5;
+  const repeats = Math.max(1, Math.floor(c.w / unit));
+  for (let r = 0; r < repeats; r += 1) text(c, c.x + 1 + r * unit, base - 0.8, pt, trace, false, 'start', '#c4c4c4');
+}
+
+const SIZE_OPTIONS = [{ value: '30', label: 'Large (age 4 to 5)' }, { value: '22', label: 'Medium' }, { value: '16', label: 'Small' }];
+const ROW_OPTIONS = [{ value: 'trace', label: 'Grey to trace, then a blank row' }, { value: 'trace-only', label: 'Grey to trace only' }, { value: 'blank', label: 'Blank lines only' }];
+
 const tracingSheet: SheetDef = {
-  id: 'handwriting-tracing-sheet-printable', label: 'Tracing sheet', hint: 'Letters, numbers, words and names to trace', path: '/handwriting-tracing-sheet-printable', landscape: false,
+  id: 'handwriting-tracing-sheet-printable', label: 'Tracing sheet', hint: 'Letters, numbers and words to trace', path: '/handwriting-tracing-sheet-printable', landscape: false,
   fields: [
-    { type: 'list', key: 'rows', label: 'What to trace', hint: 'One line for each row, such as A B C D, 1 2 3 4 5 or a word. Up to 12. Not used when a class list is filled in below.', max: 12 },
-    { type: 'list', key: 'names', label: 'Names (one page for each child)', hint: 'Optional. One name per line. Each child gets a page with their own name to trace, so a teacher can print a whole class at once. Names are never saved in your browser.', max: 60, noSave: true },
-    { type: 'select', key: 'size', label: 'Letter size', options: [{ value: '30', label: 'Large (age 4 to 5)' }, { value: '22', label: 'Medium' }, { value: '16', label: 'Small' }] },
-    { type: 'select', key: 'style', label: 'Rows', options: [{ value: 'trace', label: 'Grey to trace, then a blank row' }, { value: 'trace-only', label: 'Grey to trace only' }, { value: 'blank', label: 'Blank lines only' }] },
-    { type: 'toggle', key: 'strokes', label: 'Start with pre-writing patterns (dots to join: lines, slants, zigzags, waves)' },
+    { type: 'list', key: 'rows', label: 'What to trace', hint: 'One line for each row, such as A B C D, 1 2 3 4 5 or a word. Up to 12.', max: 12 },
+    { type: 'select', key: 'size', label: 'Letter size', options: SIZE_OPTIONS },
+    { type: 'select', key: 'style', label: 'Rows', options: ROW_OPTIONS },
     { type: 'toggle', key: 'name', label: 'Name and date lines' },
   ],
-  defaults: { rows: 'A B C D E\na b c d e\n1 2 3 4 5\nCat   Dog   Sun', names: '', size: '22', style: 'trace', strokes: false, name: true },
+  defaults: { rows: 'A B C D E\na b c d e\n1 2 3 4 5\nCat   Dog   Sun', size: '22', style: 'trace', name: true },
   build: (v, common) => {
     const entries = lines(v, 'rows', 12);
-    const kids = lines(v, 'names', 60);
     const pt = clamp(Number(sel(v, 'size', '22')), 12, 40);
     const style = sel(v, 'style', 'trace');
-    const strokes = flag(v, 'strokes');
+    const rowH = pt * 0.5 + 8;
+    const perGroup = style === 'trace' ? 2 : 1;
+    const source = entries.length > 0 ? entries : [''];
+    return makePages(common, Math.max(1, Math.ceil((source.length * perGroup * rowH) / 230)), (c, pi) => {
+      const top = header(c, 'Handwriting practice', flag(v, 'name'));
+      const slots = Math.max(1, Math.floor((c.y + c.h - top) / rowH));
+      const rowsPerPage = Math.max(1, Math.floor(slots / perGroup));
+      source.slice(pi * rowsPerPage, (pi + 1) * rowsPerPage).forEach((entry, i) => {
+        for (let g = 0; g < perGroup; g += 1) ruledRow(c, top + (i * perGroup + g) * rowH, rowH, pt, style !== 'blank' && g === 0 ? entry : '');
+      });
+    });
+  },
+};
+
+/** One page for each child, with their own name to trace. A teacher can print a whole class at once. */
+const nameTracingSheet: SheetDef = {
+  id: 'name-tracing-worksheet-printable', label: 'Name tracing', hint: 'One page for each child', path: '/name-tracing-worksheet-printable', landscape: false,
+  fields: [
+    { type: 'list', key: 'names', label: 'Names', hint: 'One name per line, up to 60. Each child gets a page with their own name to trace. Names are never saved in your browser.', max: 60, noSave: true },
+    { type: 'select', key: 'size', label: 'Letter size', options: SIZE_OPTIONS },
+    { type: 'select', key: 'style', label: 'Rows', options: ROW_OPTIONS },
+  ],
+  defaults: { names: 'Aarav\nDiya Sharma', size: '30', style: 'trace' },
+  build: (v, common) => {
+    const kids = lines(v, 'names', 60);
+    const pt = clamp(Number(sel(v, 'size', '30')), 12, 40);
+    const style = sel(v, 'style', 'trace');
     const rowH = pt * 0.5 + 8;
     const perGroup = style === 'trace' ? 2 : 1;
     const box = pageBox(common);
-    const room = Math.max(perGroup, Math.floor((box.h - 16) / rowH));
-    const strokeRows = strokes ? Math.min(4, Math.max(0, room - perGroup)) : 0;
-    /** What each page traces: with a class list, one child's name fills a page; otherwise the typed rows run over as many pages as they need. */
-    const perPage = (reserved: number) => Math.max(1, Math.floor((room - reserved) / perGroup));
-    const pages: string[][] = [];
-    if (kids.length > 0) kids.forEach((kid) => pages.push(Array.from({ length: perPage(strokeRows) }, () => kid)));
-    else {
-      const source = entries.length > 0 ? entries : [''];
-      const first = perPage(strokeRows), rest = perPage(0);
-      pages.push(source.slice(0, first));
-      for (let i = first; i < source.length; i += rest) pages.push(source.slice(i, i + rest));
-    }
-    return makePages(common, pages.length, (c, pi) => {
-      const showName = flag(v, 'name') && kids.length === 0;
-      let top = header(c, kids.length > 0 ? 'Trace your name' : 'Handwriting practice', showName);
-      if (strokeRows > 0 && (kids.length > 0 || pi === 0)) {
-        for (let k = 0; k < strokeRows; k += 1) strokeRow(c, k, top + k * rowH, rowH);
-        top += strokeRows * rowH;
+    const rowsPerPage = Math.max(1, Math.floor(Math.max(perGroup, Math.floor((box.h - 16) / rowH)) / perGroup));
+    const names = kids.length > 0 ? kids : [''];
+    return makePages(common, names.length, (c, pi) => {
+      const top = header(c, 'Trace your name', false);
+      for (let i = 0; i < rowsPerPage; i += 1) {
+        for (let g = 0; g < perGroup; g += 1) ruledRow(c, top + (i * perGroup + g) * rowH, rowH, pt, style !== 'blank' && g === 0 ? names[pi]! : '');
       }
-      pages[pi]!.forEach((entry, i) => {
-        for (let g = 0; g < perGroup; g += 1) {
-          const y = top + (i * perGroup + g) * rowH;
-          const base = y + rowH - 3;
-          const mid = base - pt * 0.17;
-          const upper = base - pt * 0.35;
-          line(c, c.x, upper, c.x + c.w, upper, c.weight * 0.7, '#cccccc');
-          line(c, c.x, mid, c.x + c.w, mid, c.weight * 0.7, '#cccccc');
-          line(c, c.x, base, c.x + c.w, base, c.weight * 1.2);
-          const trace = style !== 'blank' && g === 0 && entry;
-          if (trace) {
-            const unit = entry.length * pt * (c.cw + 0.01) + pt * 0.5;
-            const repeats = Math.max(1, Math.floor(c.w / unit));
-            for (let r = 0; r < repeats; r += 1) text(c, c.x + 1 + r * unit, base - 0.8, pt, entry, false, 'start', '#c4c4c4');
-          }
-        }
-      });
+    });
+  },
+};
+
+/** Pre-writing practice: rows of dots to join with a pencil. These are the strokes that letters are made from. */
+const prewritingSheet: SheetDef = {
+  id: 'pre-writing-practice-sheet-printable', label: 'Pre-writing patterns', hint: 'Dots to join before letters', path: '/pre-writing-practice-sheet-printable', landscape: false,
+  fields: [
+    { type: 'select', key: 'kind', label: 'Strokes', options: [{ value: 'mixed', label: 'A mix of all four' }, { value: '0', label: 'Standing lines' }, { value: '1', label: 'Slanting lines' }, { value: '2', label: 'Zigzags' }, { value: '3', label: 'Waves' }] },
+    { type: 'select', key: 'size', label: 'Row height', options: [{ value: '30', label: 'Large (age 3 to 4)' }, { value: '22', label: 'Medium' }, { value: '16', label: 'Small' }] },
+    { type: 'number', key: 'pages', label: 'Pages', min: 1, max: 20, step: 1, unit: '' },
+    { type: 'toggle', key: 'name', label: 'Name and date lines' },
+  ],
+  defaults: { kind: 'mixed', size: '22', pages: 1, name: true },
+  build: (v, common) => {
+    const kind = sel(v, 'kind', 'mixed');
+    const pt = clamp(Number(sel(v, 'size', '22')), 12, 40);
+    const rowH = pt * 0.5 + 8;
+    return makePages(common, clamp(num(v, 'pages', 1), 1, 20), (c) => {
+      const top = header(c, 'Pre-writing practice', flag(v, 'name'));
+      const slots = Math.max(1, Math.floor((c.y + c.h - top) / rowH));
+      for (let i = 0; i < slots; i += 1) strokeRow(c, kind === 'mixed' ? i % 4 : Number(kind), top + i * rowH, rowH);
     });
   },
 };
@@ -704,6 +737,6 @@ export const PLAY_FAMILY: Family = {
   headingLabel: 'Name or title',
   headingPlaceholder: 'Aarav, Class 3  or  Diwali party',
   note: 'These sheets are made in your browser from the choices you type. Puzzles are made fresh from the puzzle number, so you can print the same one again.',
-  sheets: [mathSheet, tablesSheet, wordSearchSheet, mazeSheet, sudokuSheet, tracingSheet, bingoSheet, omrSheet, rangoliSheet, recipeSheet],
+  sheets: [mathSheet, tablesSheet, wordSearchSheet, mazeSheet, sudokuSheet, tracingSheet, nameTracingSheet, prewritingSheet, bingoSheet, omrSheet, rangoliSheet, recipeSheet],
 };
 

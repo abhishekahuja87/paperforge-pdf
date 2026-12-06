@@ -22,7 +22,7 @@
     ],
     "handwriting-tracing-sheet-printable": [
       "Handwriting Tracing Sheet Printable: Trace Letters, Numbers and Names",
-      "Printable tracing sheets with grey letters, numbers or words to trace, then a blank row to write, on guide lines for children. Add a class list for one page per child with their own name, and optional pre-writing patterns. Free, and nothing is uploaded."
+      "Printable tracing sheets with grey letters, numbers or words to trace, then a blank row to write, on guide lines for children."
     ],
     "bingo-card-generator-printable": [
       "Bingo Card Generator Printable: Custom Bingo Cards for Parties and Classes",
@@ -187,6 +187,14 @@
     "client-contact-list-printable": [
       "Client Contact List Printable: Customer and Vendor Phone Book",
       "Printable contact list with name, company, phone, email, last contact and notes for clients, customers and vendors."
+    ],
+    "name-tracing-worksheet-printable": [
+      "Name Tracing Worksheet Printable: One Page for Each Child",
+      "Paste a class list and print one name tracing page for every child, with the name in grey on guide lines and a blank row to write. Free, and the names stay on your device."
+    ],
+    "pre-writing-practice-sheet-printable": [
+      "Pre-Writing Patterns Printable: Dotted Lines, Zigzags and Waves",
+      "Printable pre-writing practice with dots to join: standing lines, slants, zigzags and waves, for children who are not yet writing letters. Free, no sign-up."
     ]
   }
 }
