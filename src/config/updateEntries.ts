@@ -26,6 +26,13 @@ export const ENTRIES: SiteUpdate[] = [
   },
   {
     date: '2026-12-06',
+    path: '/visiting-card-maker',
+    tool: 'Visiting Card Maker',
+    title: 'Visiting card designs for shop owners, business owners, company staff, doctors and freelancers',
+    summary: 'Choose who the card is for and see the best-fit designs first. 13 new designs: shop cards with the shop name as the big line, executive cards with two columns, monogram cards for owners and founders, and labelled side-panel cards for doctors, lawyers and accountants. New optional lines for a tagline, a second phone or WhatsApp number, and a GSTIN or registration number.',
+  },
+  {
+    date: '2026-12-06',
     path: '/handwriting-tracing-sheet-printable',
     tool: 'Handwriting Tracing Sheet',
     title: 'Tracing sheet page now links to the name tracing and pre-writing pages',

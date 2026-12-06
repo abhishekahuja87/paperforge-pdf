@@ -3,11 +3,11 @@
     "visiting-card-maker": [
       [
         "Type your details",
-        "The card is already filled with an example. Replace the name, job title, company, phone, email, website and address. Anything you leave empty is not drawn."
+        "The card is already filled with an example. Replace the name, job title, company, phone, email, website and address. A shop can also add a tagline, a second phone or WhatsApp number and a GSTIN or registration number. Anything you leave empty is not drawn."
       ],
       [
-        "Pick a design",
-        "Choose from 17 designs: plain black and white, dark, side panels, bands, full gradients and more. For coloured designs, change the colour with the colour box."
+        "Say who the card is for and pick a design",
+        "Choose Shop owner, Business owner, Works at a company, Doctor, lawyer, CA or Freelancer to see the best-fitting designs first, or keep Everyone to see all 30. For coloured designs, change the colour with the colour box."
       ],
       [
         "Add a QR code if you like",
@@ -22,7 +22,7 @@
   "pageGuides": {
     "bizcardVisitingCard": {
       "title": "Visiting Card Maker",
-      "subtitle": "Design a business card in a minute. 17 plain, coloured and gradient designs, optional QR code, PNG and PDF download and an A4 sheet of ten. Free, no sign-up.",
+      "subtitle": "Design a business card in a minute. 30 designs for shop owners, business owners, company staff, doctors, lawyers and freelancers, optional QR code, PNG and PDF download and an A4 sheet of ten. Free, no sign-up.",
       "faq": [
         [
           "What size is the card?",
@@ -55,6 +55,14 @@
         [
           "Why do some characters show as boxes or question marks?",
           "The card uses the fonts on your device. Most Latin letters and numbers work everywhere. Text in some other scripts may look different depending on the fonts installed on your phone or computer."
+        ],
+        [
+          "Which design should I choose for my kind of work?",
+          "Use the Who is the card for? buttons. A shop owner gets designs with the shop's name as the big line, a tagline, two phone numbers and a GSTIN. A business owner or founder gets a monogram mark and a quiet, premium look. Someone who works at a company gets the company's name on top and the details in two tidy columns. A doctor, lawyer or accountant gets labelled details in a side panel. A freelancer gets the bolder gradient and colour designs."
+        ],
+        [
+          "Can I add a tagline, a second phone number or a GSTIN?",
+          "Yes. Under Your details there are three optional lines: what you do, a second phone or WhatsApp number, and a GSTIN or registration number. Type the label with the number, such as GSTIN 27ABCDE1234F1Z5 or Reg. No. 45821. They are drawn only if you fill them in."
         ]
       ]
     }
@@ -74,6 +82,13 @@
           "paragraphs": [
             "Plain designs such as Classic, Minimal and Developer cost the least to print because they use little or no ink, and they work well in black and white copies. Coloured bands, side panels and full gradients stand out in a stack of cards and suit creative work, shops and young businesses.",
             "Dark designs look striking but show scratches and fingerprints more, and light text on a dark background can be harder to read in dim light. If the card will be handed over in a shop or on the move, a light background is the safer choice."
+          ]
+        },
+        {
+          "heading": "Choosing a design for your kind of work",
+          "paragraphs": [
+            "A shop owner's card works hardest when the shop's name is the biggest line, with a short tagline such as what the shop sells, a phone and a WhatsApp number, and the GSTIN if customers are businesses. A business owner or founder often prefers a quiet, dark or ivory card with a monogram, which looks established without being loud.",
+            "Someone who works at a larger company usually wants the company's name first and the details in a tidy grid, so the card looks like the rest of the company's material. A doctor, lawyer or accountant should keep the card formal and easy to scan: labelled details and the registration number. A freelancer or creative can use the bolder colours and gradients."
           ]
         },
         {
