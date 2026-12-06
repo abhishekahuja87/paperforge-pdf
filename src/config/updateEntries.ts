@@ -28,8 +28,8 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-06',
     path: '/visiting-card-maker',
     tool: 'Visiting Card Maker',
-    title: 'Visiting cards: new layouts, a line under the shop name, and control over every part',
-    summary: 'Seventeen layouts that really differ (a huge two-line name, round icons, a shop board and signboard, executive, monogram, labelled panel). Designs that only differed in colour are gone, because you can now change the colour, font, paper, coloured areas, margins and name weight on any layout. Set the size of the name, title, company, the new line under the company or shop name, the contact lines and the QR code, and untick Show to leave any line off. A second phone and GSTIN can be added. Cards you saved with a removed design open as its replacement.',
+    title: 'Visiting cards: designs with shapes, lines and icons, like printed cards',
+    summary: 'Thirteen new layouts in the style of printed cards: diagonal split, gold chevrons, angle cut, wave, orbit, notch, gold ring, pin lines, diamonds, geometric, a heartbeat line for clinics, ribbon and slant. Add icons beside phone, email, web and address (round, square or outline), swap left and right, switch the shapes off, and pick a second colour. A long address now wraps onto two lines. Cards saved with a removed design open as a close layout.',
   },
   {
     date: '2026-12-06',

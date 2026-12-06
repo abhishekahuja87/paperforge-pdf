@@ -7,7 +7,7 @@
       ],
       [
         "Pick a layout",
-        "Choose from 17 layouts: plain, centred, a huge two-line name, side panels, bands, full colour, round icons, a shop board, a shop signboard, an executive card, a monogram and a labelled panel. Layouts differ in how the card is built, not just in colour."
+        "Choose from 23 layouts: plain, centred, a huge two-line name, a banner, a shop board, a signboard, an executive card, a monogram and 13 designs with shapes and lines (diagonal split, gold chevrons, angle cut, wave, orbit, notch, gold ring, pin lines, diamonds, geometric, a heartbeat line for clinics, ribbon and slant). Layouts differ in how the card is built, not just in colour."
       ],
       [
         "Change the look and the sizes",
@@ -26,7 +26,7 @@
   "pageGuides": {
     "bizcardVisitingCard": {
       "title": "Visiting Card Maker",
-      "subtitle": "Design a business card in a minute. 17 layouts, then your own font, paper, colour, margins and sizes, with every line switched on or off. Optional QR code, PNG and PDF download and an A4 sheet of ten. Free, no sign-up.",
+      "subtitle": "Design a business card in a minute. 23 layouts, then your own colours, icons, font, paper, margins and sizes, with every line switched on or off. Optional QR code, PNG and PDF download and an A4 sheet of ten. Free, no sign-up.",
       "faq": [
         [
           "What size is the card?",

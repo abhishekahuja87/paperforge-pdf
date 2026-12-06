@@ -8,8 +8,8 @@ import { MakerPreview, actionButton, iconButton } from '../../common/MakerPrevie
 import { ToolNotes } from '../../common/ToolNotes';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
-import { CARD_H, CARD_W, DEFAULT_STYLE, SIZE_MAX, SIZE_MIN, drawCard, type CardData, type CardPart, type CardStyle, type SizeKey } from '../../../lib/cards/cardRender';
-import { CARD_TEMPLATES, DEFAULT_CARD_TEMPLATE, RETIRED_DESIGNS, getCardTemplate, isCardTemplateId } from '../../../lib/cards/cardTemplates';
+import { CARD_H, CARD_W, DEFAULT_STYLE, resolveSecond, SIZE_MAX, SIZE_MIN, drawCard, type CardData, type CardPart, type CardStyle, type SizeKey } from '../../../lib/cards/cardRender';
+import { CARD_TEMPLATES, DEFAULT_CARD_TEMPLATE, RETIRED_DESIGNS, getCardTemplate, isArtLayout, isCardTemplateId } from '../../../lib/cards/cardTemplates';
 import { buildCardPdf, type CardPdfMode } from '../../../lib/cards/cardPdf';
 import { encodeQr } from '../../../lib/qr/encoder';
 import { contactPayload, urlPayload } from '../../../lib/qr/payloads';
@@ -39,6 +39,7 @@ interface Saved { data: CardData; template: string; accent: string; qr: boolean;
 
 const FONTS = ['own', 'serif', 'sans', 'humanist', 'mono'] as const;
 const PAPERS = ['own', 'white', 'warm', 'dark'] as const;
+const ICONS = ['own', 'none', 'dot', 'round', 'square', 'outline'] as const;
 const hexColour = /^#[0-9a-f]{6}$/i;
 
 /** A saved style, checked field by field so an old or edited entry can never break the card. */
@@ -57,6 +58,10 @@ function readStyle(raw: unknown, over: Partial<CardStyle> = {}): CardStyle {
     nameWeight: saved.nameWeight === 'regular' ? 'regular' : 'bold',
     italicLine: saved.italicLine === true,
     margin: saved.margin === 'tight' || saved.margin === 'roomy' ? saved.margin : 'normal',
+    icons: ICONS.includes(saved.icons as typeof ICONS[number]) ? saved.icons! : 'own',
+    mirror: saved.mirror === true,
+    art: saved.art !== false,
+    second: typeof saved.second === 'string' && hexColour.test(saved.second) ? saved.second : 'own',
     sizes, hidden, ...over,
   };
 }
@@ -112,6 +117,8 @@ const PARTS: { key: CardPart & keyof CardData; label: string; max: number; mode?
 
 const FONT_NAMES: Record<Exclude<CardStyle['font'], 'own'>, string> = { serif: 'Serif', sans: 'Sans-serif', humanist: 'Rounded', mono: 'Typewriter' };
 const PAPER_NAMES: Record<Exclude<CardStyle['paper'], 'own'>, string> = { white: 'White', warm: 'Warm', dark: 'Dark' };
+
+const ICON_NAMES: Record<Exclude<CardStyle['icons'], 'own'>, string> = { none: 'None', dot: 'Dots', round: 'Round icons', square: 'Square icons', outline: 'Outline icons' };
 
 const SIZES: { key: SizeKey; label: string }[] = [
   { key: 'name', label: 'Name' }, { key: 'title', label: 'Job title' }, { key: 'company', label: 'Company or shop' },
@@ -200,6 +207,7 @@ export const VisitingCardMaker: React.FC = () => {
     try { localStorage.removeItem(STORAGE_KEY); } catch { /* storage unavailable */ }
     setData(SAMPLE); setStyle(DEFAULT_STYLE); setTemplate(DEFAULT_CARD_TEMPLATE); setAccent(getCardTemplate(DEFAULT_CARD_TEMPLATE).accent); setUseQr(false); setQrKind('contact'); setMessage('');
   };
+  const designSecond = useMemo(() => resolveSecond(spec, accent), [spec, accent]);
   const designName = CARD_TEMPLATES.find((item) => item.id === template)?.name ?? '';
 
   return (
@@ -264,6 +272,19 @@ export const VisitingCardMaker: React.FC = () => {
                   <button type="button" onClick={() => setAccent(spec.accent)} className="text-xs font-semibold text-orange-700 underline">Reset colour</button>
                 </label>
               )}
+              {isArtLayout(spec.layout) && (
+                <>
+                  <label className="flex items-center gap-3 text-xs font-semibold text-slate-700">
+                    Second colour
+                    <ColorField value={style.second === 'own' ? designSecond : style.second} onChange={(value) => setStyle((current) => ({ ...current, second: value }))} label="Second colour of the shapes and lines" className="h-10 w-14" />
+                    {style.second !== 'own' && <button type="button" onClick={() => setStyle((current) => ({ ...current, second: 'own' }))} className="text-xs font-semibold text-orange-700 underline">Reset colour</button>}
+                  </label>
+                  <Toggle label="Shapes and lines" hint="Switch off for a plain card with the same text." checked={style.art} onChange={(value) => setStyle((current) => ({ ...current, art: value }))} />
+                  <Toggle label="Swap left and right" hint="Flips the shapes and moves the text to the other side." checked={style.mirror} onChange={(value) => setStyle((current) => ({ ...current, mirror: value }))} />
+                </>
+              )}
+              <div><p className="mb-1 text-xs font-semibold text-slate-700">Icons beside phone, email, web and address</p>
+                <ChoiceButtons label="Icons" value={style.icons} onChange={(value) => setStyle((current) => ({ ...current, icons: value as CardStyle['icons'] }))} options={[{ value: 'own', label: 'As the layout' }, ...Object.entries(ICON_NAMES).map(([value, label]) => ({ value, label }))]} /></div>
               <div><p className="mb-1 text-xs font-semibold text-slate-700">Font</p>
                 <ChoiceButtons label="Font" value={style.font} onChange={(value) => setStyle((current) => ({ ...current, font: value as CardStyle['font'] }))} options={[{ value: 'own', label: 'As the layout' }, ...Object.entries(FONT_NAMES).map(([value, label]) => ({ value, label }))]} /></div>
               <div><p className="mb-1 text-xs font-semibold text-slate-700">Paper</p>
