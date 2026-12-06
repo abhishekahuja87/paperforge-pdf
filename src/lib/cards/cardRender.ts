@@ -1,6 +1,7 @@
 import { FONT_STACKS, readableOn, readableOnGradient, shade, tint, type ResumeFont } from '../careers/resumeTemplates';
 import type { QrCode } from '../qr/encoder';
-import { PAPER_COLOURS, type CardFill, type CardPaper, type CardTemplateSpec } from './cardTemplates';
+import { PAPER_COLOURS, isArtLayout, type CardFill, type CardPaper, type CardTemplateSpec, type Marker } from './cardTemplates';
+import { mixHex, paintArt, type Align3, type Bg, type Zone } from './cardArt';
 
 /** Card size in pixels: 3.5 x 2 inches at 300 dpi. */
 export const CARD_W = 1050;
@@ -40,13 +41,21 @@ export interface CardStyle {
   /** The line under the company or shop name in italics. */
   italicLine: boolean;
   margin: 'tight' | 'normal' | 'roomy';
+  /** What stands in front of each phone, email, web and address line. */
+  icons: 'own' | Marker;
+  /** Left and right swapped, for the designs with shapes. */
+  mirror: boolean;
+  /** The shapes and lines of the designs that have them. */
+  art: boolean;
+  /** The second colour of the designs with shapes: 'own' or a hex colour. */
+  second: string;
   /** Size of each part in percent of the design's own size. */
   sizes: Record<SizeKey, number>;
   hidden: Partial<Record<CardPart, boolean>>;
 }
 export const SIZE_MIN = 60;
 export const SIZE_MAX = 150;
-export const DEFAULT_STYLE: CardStyle = { font: 'own', paper: 'own', fill: 'own', caps: 'own', rule: 'own', nameWeight: 'bold', italicLine: false, margin: 'normal', sizes: { name: 100, title: 100, company: 100, tagline: 100, contacts: 100, qr: 100 }, hidden: {} };
+export const DEFAULT_STYLE: CardStyle = { font: 'own', paper: 'own', fill: 'own', caps: 'own', rule: 'own', nameWeight: 'bold', italicLine: false, margin: 'normal', icons: 'own', mirror: false, art: true, second: 'own', sizes: { name: 100, title: 100, company: 100, tagline: 100, contacts: 100, qr: 100 }, hidden: {} };
 
 type Ctx = CanvasRenderingContext2D;
 type Align = 'left' | 'center';
@@ -86,37 +95,72 @@ const PHONE_JOIN = '   •   ';
 const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => Array.from(part)[0]?.toUpperCase() ?? '').join('') || '·';
 const phonesOf = (d: CardData) => [d.phone, d.phone2].map((item) => item.trim()).filter(Boolean).join(PHONE_JOIN);
 
-export const cardContactLines = (d: CardData) => [phonesOf(d), d.email, d.website, d.address, d.taxId].map((item) => item.trim()).filter(Boolean);
+type Kind = 'phone' | 'email' | 'web' | 'address' | 'id';
+export interface ContactRow { kind: Kind; text: string }
+export const contactRows = (d: CardData): ContactRow[] => (([['phone', phonesOf(d)], ['email', d.email], ['web', d.website], ['address', d.address], ['id', d.taxId]]) as [Kind, string][])
+  .map(([kind, text]) => ({ kind, text: text.trim() })).filter((row) => row.text);
+export const cardContactLines = (d: CardData) => contactRows(d).map((row) => row.text);
 
-/** Contact lines stacked upwards from `bottom`. The gap shrinks, down to a limit, so the stack does not run into what is above it. */
-function stackedContacts(ctx: Ctx, rawLines: string[], x: number, bottom: number, align: Align, color: string, dot: string, family: string, maxW: number, size: number, topLimit = -1) {
+interface ListOptions { x: number; bottom: number; mid?: number; span?: number; align: Align3; ink: string; marker: Marker; markFill: string; markInk: string; dot: string; family: string; maxW: number; size: number; top?: number }
+
+/**
+ * Contact lines stacked upwards from `bottom` (or centred on `mid`), each with the chosen marker. The gap shrinks, down to a limit, so
+ * the stack does not run into what is above it. A line that is too wide for the space (a long address) goes on two lines.
+ */
+function contactList(ctx: Ctx, rawRows: ContactRow[], o: ListOptions) {
+  setFont(ctx, 400, o.size, o.family);
+  const icons = o.marker === 'round' || o.marker === 'square' || o.marker === 'outline';
+  const r = o.size * 0.72;
+  const lead = o.marker === 'none' ? 0 : icons ? r * 2 + 14 : 28;
+  const avail = o.maxW - lead;
   // Two phone numbers share a line while they fit; when they do not, each gets its own line instead of shrinking both.
-  setFont(ctx, 400, size, family);
-  const lines = rawLines.flatMap((text) => (text.includes(PHONE_JOIN) && ctx.measureText(text).width > maxW - 28 ? text.split(PHONE_JOIN) : [text]));
-  let gap = (lines.length > 4 ? 34 : 40) * (size / 24);
-  if (topLimit >= 0 && lines.length > 1) gap = Math.max(gap * 0.72, Math.min(gap, (bottom - topLimit - size * 0.8) / (lines.length - 1)));
-  lines.forEach((text, index) => {
-    const y = bottom - (lines.length - 1 - index) * gap;
-    let px = size;
-    setFont(ctx, 400, px, family);
-    while (px > 14 && ctx.measureText(text).width > maxW - 28) { px -= 1; setFont(ctx, 400, px, family); }
-    const width = ctx.measureText(text).width + 28;
-    const start = align === 'center' ? x - width / 2 : x;
-    ctx.fillStyle = dot;
-    ctx.beginPath();
-    ctx.arc(start + 6, y - px * 0.33, Math.max(3, px * 0.2), 0, Math.PI * 2);
-    ctx.fill();
-    ctx.textAlign = 'left';
-    ctx.fillStyle = color;
-    ctx.fillText(text, start + 28, y);
+  const rows = rawRows.flatMap((row) => (row.text.includes(PHONE_JOIN) && ctx.measureText(row.text).width > avail ? row.text.split(PHONE_JOIN).map((text) => ({ kind: row.kind, text })) : [row]));
+  const lh = o.size * 1.18;
+  const items = rows.map((row) => {
+    const words = row.text.split(/\s+/);
+    if (ctx.measureText(row.text).width <= avail * 1.2 || words.length < 2) return { kind: row.kind, lines: [row.text] };
+    let best = 1;
+    let bestGap = Infinity;
+    for (let i = 1; i < words.length; i += 1) {
+      const gap = Math.abs(ctx.measureText(words.slice(0, i).join(' ')).width - ctx.measureText(words.slice(i).join(' ')).width);
+      if (gap < bestGap) { bestGap = gap; best = i; }
+    }
+    return { kind: row.kind, lines: [words.slice(0, best).join(' '), words.slice(best).join(' ')] };
   });
+  const extra = items.reduce((sum, item) => sum + (item.lines.length - 1) * lh, 0);
+  let gap = icons ? Math.max(r * 2 + 12, 40 * (o.size / 24)) : (items.length > 4 ? 34 : 40) * (o.size / 24);
+  const room = o.top !== undefined && o.top >= 0 ? o.bottom - o.top - o.size * 0.8 : o.span !== undefined ? o.span : -1;
+  if (room >= 0 && items.length > 1) gap = Math.max(gap * 0.58, Math.min(gap, (room - extra) / (items.length - 1)));
+  const bottom = o.mid !== undefined ? o.mid + ((items.length - 1) * gap + extra) / 2 + o.size * 0.3 : o.bottom;
+  let last = bottom;
+  for (let index = items.length - 1; index >= 0; index -= 1) {
+    const item = items[index]!;
+    const first = last - (item.lines.length - 1) * lh;
+    let px = o.size;
+    setFont(ctx, 400, px, o.family);
+    while (px > 14 && item.lines.some((text) => ctx.measureText(text).width > avail)) { px -= 1; setFont(ctx, 400, px, o.family); }
+    const widest = Math.max(...item.lines.map((text) => ctx.measureText(text).width));
+    const total = lead + widest;
+    const start = o.align === 'center' ? o.x - total / 2 : o.align === 'right' ? o.x - total : o.x;
+    const cy = first - px * 0.33 + ((item.lines.length - 1) * lh) / 2;
+    const atRight = o.align === 'right';
+    if (o.marker === 'dot') {
+      ctx.fillStyle = o.dot; ctx.beginPath(); ctx.arc(atRight ? start + total - 6 : start + 6, cy, Math.max(3, px * 0.2), 0, Math.PI * 2); ctx.fill();
+    } else if (icons) {
+      icon(ctx, item.kind, atRight ? start + total - r : start + r, cy, r, o.marker === 'round' ? 'circle' : o.marker === 'square' ? 'square' : 'outline', o.markFill, o.markInk);
+    }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = o.ink;
+    item.lines.forEach((text, n) => ctx.fillText(text, atRight ? start : start + lead, first + n * lh));
+    last = first - gap;
+  }
 }
 
 /** Splits the contact lines into two columns, the first one longer when there is an odd one. */
-function twoColumns(ctx: Ctx, lines: string[], left: number, right: number, bottom: number, color: string, dot: string, family: string, size: number, topLimit: number, pad: number) {
-  const half = Math.ceil(lines.length / 2);
-  stackedContacts(ctx, lines.slice(0, half), left, bottom, 'left', color, dot, family, right - left - 20, size, topLimit);
-  stackedContacts(ctx, lines.slice(half), right, bottom, 'left', color, dot, family, CARD_W - pad - right, size, topLimit);
+function twoColumns(ctx: Ctx, rows: ContactRow[], left: number, right: number, bottom: number, o: Omit<ListOptions, 'x' | 'bottom' | 'maxW' | 'align'>, pad: number) {
+  const half = Math.ceil(rows.length / 2);
+  contactList(ctx, rows.slice(0, half), { ...o, x: left, bottom, align: 'left', maxW: right - left - 20 });
+  contactList(ctx, rows.slice(half), { ...o, x: right, bottom, align: 'left', maxW: CARD_W - pad - right });
 }
 
 /** A value on up to two lines inside a width, with a small label above it. */
@@ -140,11 +184,14 @@ function labelled(ctx: Ctx, label: string, value: string, x: number, y: number, 
   rows.forEach((row, index) => ctx.fillText(row, x, y + size * 1.3 + index * size * 1.2));
 }
 
-/** A small round icon: phone, email, web, address or number. */
-function icon(ctx: Ctx, kind: 'phone' | 'email' | 'web' | 'address' | 'id', cx: number, cy: number, r: number, fill: string, ink: string): void {
-  ctx.fillStyle = fill;
-  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = Math.max(1.6, r / 9); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+/** A small icon in a circle, a rounded square or an outline: phone, email, web, address or number. */
+function icon(ctx: Ctx, kind: Kind, cx: number, cy: number, r: number, shape: 'circle' | 'square' | 'outline', fill: string, ink: string): void {
+  const glyph = shape === 'outline' ? fill : ink;
+  ctx.fillStyle = fill; ctx.strokeStyle = fill;
+  ctx.beginPath();
+  if (shape === 'square') ctx.roundRect(cx - r, cy - r, r * 2, r * 2, r * 0.28); else ctx.arc(cx, cy, shape === 'outline' ? r - 1.5 : r, 0, Math.PI * 2);
+  if (shape === 'outline') { ctx.lineWidth = Math.max(2, r / 8); ctx.stroke(); } else ctx.fill();
+  ctx.strokeStyle = glyph; ctx.fillStyle = glyph; ctx.lineWidth = Math.max(1.6, r / 9); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const u = r / 18;
   ctx.beginPath();
   if (kind === 'phone') { ctx.roundRect(cx - 5.5 * u, cy - 9 * u, 11 * u, 18 * u, 2.5 * u); ctx.stroke(); ctx.beginPath(); ctx.arc(cx, cy + 6 * u, 1.2 * u, 0, Math.PI * 2); ctx.fill(); }
@@ -172,10 +219,13 @@ function drawQr(ctx: Ctx, qr: QrCode, x: number, y: number, size: number) {
   }
 }
 
+/** The second colour a design starts with, for the picker. */
+export const resolveSecond = (spec: CardTemplateSpec, accent: string): string => (spec.second === 'tint' ? mixHex(accent, '#ffffff', 0.55) : spec.second === 'dark' || !spec.second ? shade(accent, -0.38) : spec.second);
+
 /** The design with the user's font, paper, fill and capitals applied. */
 export function resolveDesign(spec: CardTemplateSpec, style: CardStyle): CardTemplateSpec {
-  const gradientOf: Partial<Record<CardTemplateSpec['layout'], CardFill>> = { 'top-band': 'h', 'left-panel': 'v', full: 'd', stripe: 'v', shop: 'h' };
-  const fill: CardFill = style.fill === 'own' ? spec.fill : style.fill === 'solid' ? 'solid' : (gradientOf[spec.layout] ?? spec.fill);
+  const gradientOf: Partial<Record<CardTemplateSpec['layout'], CardFill>> = { 'top-band': 'h', shop: 'h' };
+  const fill: CardFill = style.fill === 'own' ? spec.fill : style.fill === 'solid' ? 'solid' : (gradientOf[spec.layout] ?? (isArtLayout(spec.layout) ? 'd' : spec.fill));
   return {
     ...spec,
     font: style.font === 'own' ? spec.font : style.font,
@@ -202,7 +252,6 @@ export function drawCard(ctx: Ctx, design: CardTemplateSpec, details: CardData, 
   const H = CARD_H;
   const qs = Math.round(QR_BASE * k('qr'));
   const accentColour = spec.colour ? accent : spec.accent;
-  const lines = cardContactLines(data);
   const nameText = spec.caps ? data.name.trim().toUpperCase() : data.name.trim();
   const name = data.name.trim();
   const title = data.title.trim();
@@ -213,6 +262,11 @@ export function drawCard(ctx: Ctx, design: CardTemplateSpec, details: CardData, 
   const showRule = style.rule === 'own' ? !!spec.rule : style.rule === 'on';
   const nameWeight = style.nameWeight === 'regular' ? 400 : 700;
   const italic = style.italicLine;
+  const marker: Marker = style.icons === 'own' ? (spec.marker ?? 'dot') : style.icons;
+  const secondColour = style.second !== 'own' ? style.second : resolveSecond(spec, accentColour);
+  /** The colour a marker is drawn in on a background: the accent, or the readable colour when the background is the accent. */
+  const accentOn = (bg: string) => (bg === accentColour ? tint(readableOn(bg), 0.92) : readableOn(bg) === readableOn(accentColour) ? shade(accentColour, readableOn(bg) === '#111111' ? -0.5 : 0.55) : accentColour);
+  const markerColours = (bg: string) => { const fill = bg === accentColour ? readableOn(accentColour) : accentOn(bg); return { markFill: fill, markInk: bg === accentColour ? accentColour : readableOn(fill) }; };
 
   ctx.save();
   ctx.textBaseline = 'alphabetic';
@@ -235,17 +289,24 @@ export function drawCard(ctx: Ctx, design: CardTemplateSpec, details: CardData, 
   let companyColour = ink;
   /** The layout drew its own name block and contacts. */
   let own = false;
-  let contactLines = lines;
+  let contactLines = contactRows(data);
   let blockBottom = 0;
 
   /** Name, title, company and tagline, one under the other, each below the one before. Lines that are empty take no room. Returns the last baseline. */
-  const flow = (fx: number, fy: number, fAlign: CanvasTextAlign, maxW: number, colours: { name: string; title: string; company: string; tag: string }, o: { nameSize?: number; skipCompany?: boolean } = {}): number => {
+  const flow = (fx: number, fy: number, fAlign: CanvasTextAlign, maxW: number, colours: { name: string; title: string; company: string; tag: string }, o: { nameSize?: number; skipCompany?: boolean; wrap?: boolean } = {}): number => {
     let y = fy;
     const nameSize = (o.nameSize ?? spec.nameSize ?? 66) * k('name');
     const titleSize = (spec.titleCaps ? 25 : 30) * k('title');
     const companySize = 26 * k('company');
     const tagSize = 24 * k('tagline');
-    line(ctx, nameText, fx, y, { align: fAlign, color: colours.name, weight: nameWeight, size: nameSize, family, maxW, tracking: spec.tracking });
+    const words = nameText.split(/\s+/).filter(Boolean);
+    if (o.wrap && words.length > 1 && (setFont(ctx, nameWeight, nameSize, family), ctx.measureText(nameText).width + (spec.tracking ?? 0) * nameText.length > maxW)) {
+      // A name too wide for the space goes on two lines instead of shrinking.
+      const cut = Math.ceil(words.length / 2);
+      line(ctx, words.slice(0, cut).join(' '), fx, y, { align: fAlign, color: colours.name, weight: nameWeight, size: nameSize, family, maxW, tracking: spec.tracking });
+      y += nameSize * 0.98;
+      line(ctx, words.slice(cut).join(' '), fx, y, { align: fAlign, color: colours.name, weight: nameWeight, size: nameSize, family, maxW, tracking: spec.tracking });
+    } else line(ctx, nameText, fx, y, { align: fAlign, color: colours.name, weight: nameWeight, size: nameSize, family, maxW, tracking: spec.tracking });
     if (title) { y += titleSize + 18; line(ctx, spec.titleCaps ? title.toUpperCase() : title, fx, y, { align: fAlign, color: colours.title, weight: 400, size: titleSize, family, maxW, tracking: spec.titleCaps ? 3 : 0 }); }
     if (company && !o.skipCompany) { y += companySize + 20; line(ctx, company, fx, y, { align: fAlign, color: colours.company, weight: 700, size: companySize, family, maxW }); }
     if (tagline && !o.skipCompany) { y += tagSize + 12; line(ctx, tagline, fx, y, { align: fAlign, color: tint(ink, 0.72), weight: 400, size: tagSize, family, maxW, italic }); }
@@ -272,67 +333,6 @@ export function drawCard(ctx: Ctx, design: CardTemplateSpec, details: CardData, 
       if (showRule) { ctx.fillStyle = ruleColour; ctx.fillRect(x, y + 20, 90, 4); y += 24; }
       blockBottom = y;
       own = true;
-      break;
-    }
-    case 'left-panel': {
-      const panelInk = onFill(spec.fill, accentColour);
-      paintFill(ctx, spec.fill, accentColour, 0, 0, 340, H);
-      ctx.fillRect(0, 0, 340, H);
-      ctx.fillStyle = tint(panelInk, 0.16);
-      ctx.beginPath();
-      ctx.arc(170, 230, 92, 0, Math.PI * 2);
-      ctx.fill();
-      line(ctx, initials(name), 170, 258, { align: 'center', color: panelInk, weight: 700, size: 72, family, maxW: 150 });
-      line(ctx, company, 170, 410, { align: 'center', color: panelInk, weight: 700, size: 26 * k('company'), family, maxW: 280 });
-      line(ctx, tagline, 170, 448, { align: 'center', color: tint(panelInk, 0.88), weight: 400, size: 21 * k('tagline'), family, maxW: 280, italic });
-      x = 340 + 56;
-      nameBase = 150;
-      break;
-    }
-    case 'full': {
-      paintFill(ctx, spec.fill, accentColour, 0, 0, W, H);
-      ctx.fillRect(0, 0, W, H);
-      ink = onFill(spec.fill, accentColour);
-      ctx.fillStyle = tint(ink, 0.09);
-      ctx.beginPath();
-      ctx.arc(W - 40, -20, 280, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(W - 200, H + 60, 150, 0, Math.PI * 2);
-      ctx.fill();
-      titleColour = tint(ink, 0.9);
-      dot = ink;
-      ruleColour = ink;
-      companyColour = ink;
-      break;
-    }
-    case 'bottom-band': {
-      const bandInk = onFill(spec.fill, accentColour);
-      ctx.fillStyle = accentColour;
-      ctx.fillRect(0, H - 130, W, 130);
-      const strip = [phonesOf(data), data.email, data.website].map((item) => item.trim()).filter(Boolean);
-      if (strip.length) line(ctx, strip.join('     •     '), W / 2, H - 52, { align: 'center', color: bandInk, weight: 400, size: 26 * k('contacts'), family, maxW: W - pad * 2 });
-      line(ctx, [data.address.trim(), data.taxId.trim()].filter(Boolean).join('     •     '), pad, H - 130 - 40, { align: 'left', color: ink, weight: 400, size: contactSize, family, maxW: W - pad * 2 });
-      qrAt = { x: W - pad - qs, y: pad - 8 };
-      contactsBottom = -1;
-      break;
-    }
-    case 'corner': {
-      ctx.fillStyle = accentColour;
-      ctx.beginPath();
-      ctx.moveTo(W - 400, 0);
-      ctx.lineTo(W, 0);
-      ctx.lineTo(W, 320);
-      ctx.closePath();
-      ctx.fill();
-      rightEdge = 760;
-      break;
-    }
-    case 'stripe': {
-      paintFill(ctx, spec.fill, accentColour, W - 120, 0, 120, H);
-      ctx.fillRect(W - 120, 0, 120, H);
-      rightEdge = W - 120 - 48;
-      qrAt = { x: W - 120 - 40 - qs, y: H - pad - qs };
       break;
     }
     case 'stack': {
@@ -363,18 +363,7 @@ export function drawCard(ctx: Ctx, design: CardTemplateSpec, details: CardData, 
       ctx.beginPath(); ctx.arc(W - 70, 40, 240, 0, Math.PI * 2); ctx.fill();
       const room = W - pad * 2 - (qr ? qs + 30 : 0);
       blockBottom = flow(x, 130, 'left', room, { name: ink, title: titleColour, company: companyColour, tag: ink });
-      const rows: ['phone' | 'email' | 'web' | 'address' | 'id', string][] = [['phone', phonesOf(data)], ['email', data.email.trim()], ['web', data.website.trim()], ['address', data.address.trim()], ['id', data.taxId.trim()]];
-      const shown = rows.filter(([, text]) => text);
-      const r = 17 * Math.max(0.8, k('contacts'));
-      let gap = (shown.length > 4 ? 46 : 54) * Math.max(0.8, k('contacts'));
-      const bottom = H - pad + 4;
-      if (shown.length > 1) gap = Math.max(gap * 0.75, Math.min(gap, (bottom - blockBottom - 30 - r) / (shown.length - 1)));
-      const textRoom = room - r * 2 - 22;
-      shown.forEach(([kind, text], index) => {
-        const y = bottom - (shown.length - 1 - index) * gap;
-        icon(ctx, kind, x + r, y - contactSize * 0.32, r, accentColour, readableOn(accentColour));
-        line(ctx, text, x + r * 2 + 18, y, { align: 'left', color: ink, weight: 400, size: contactSize + 2, family, maxW: textRoom });
-      });
+      contactList(ctx, contactRows(data), { x, bottom: H - pad + 4, align: 'left', ink, marker: style.icons === 'own' ? 'round' : style.icons, ...markerColours(spec.page), dot, family, maxW: room, size: contactSize + 2, top: blockBottom + 16 });
       contactsBottom = -1;
       qrAt = { x: W - pad - qs, y: H - pad - qs };
       break;
@@ -393,7 +382,7 @@ export function drawCard(ctx: Ctx, design: CardTemplateSpec, details: CardData, 
       ctx.fillStyle = accentColour;
       ctx.fillRect(0, H - 62, W, 62);
       line(ctx, data.address.trim(), W / 2, H - 22, { align: 'center', color: bandInk, weight: 400, size: 25 * k('contacts'), family, maxW: W - pad * 2 });
-      contactLines = [phonesOf(data), data.email, data.website, data.taxId].map((item) => item.trim()).filter(Boolean);
+      contactLines = contactRows(data).filter((row) => row.kind !== 'address');
       contactsBottom = H - 62 - 26;
       blockBottom = 312 + 28 * k('title') + 12;
       qrAt = { x: W - pad - qs, y: 262 };
@@ -437,7 +426,7 @@ export function drawCard(ctx: Ctx, design: CardTemplateSpec, details: CardData, 
       ctx.fillRect(pad, under + 24, W - pad * 2, 2);
       blockBottom = flow(x, 226, 'left', room, { name: ink, title: titleColour, company: companyColour, tag: ink }, { nameSize: 62, skipCompany: true });
       qrAt = { x: W - pad - qs, y: 150 };
-      twoColumns(ctx, lines, pad, 540, H - pad, ink, dot, family, contactSize, blockBottom + 20, pad);
+      twoColumns(ctx, contactRows(data), pad, 540, H - pad, { ink, marker, ...markerColours(spec.page), dot, family, size: contactSize, top: blockBottom + 20 }, pad);
       contactsBottom = -1;
       break;
     }
@@ -458,7 +447,7 @@ export function drawCard(ctx: Ctx, design: CardTemplateSpec, details: CardData, 
       line(ctx, title, x, 316 + 29 * k('title') + 17, { align: 'left', color: accentText, weight: 400, size: 29 * k('title'), family, maxW: W - pad * 2 });
       blockBottom = 316 + 29 * k('title') + 17;
       qrAt = { x: W - pad - qs, y: 38 };
-      twoColumns(ctx, lines, pad, 540, H - pad, ink, dot, family, contactSize, blockBottom + 20, pad);
+      twoColumns(ctx, contactRows(data), pad, 540, H - pad, { ink, marker, ...markerColours(spec.page), dot, family, size: contactSize, top: blockBottom + 20 }, pad);
       contactsBottom = -1;
       break;
     }
@@ -481,31 +470,97 @@ export function drawCard(ctx: Ctx, design: CardTemplateSpec, details: CardData, 
       contactsBottom = -1;
       break;
     }
+    default: {
+      // Designs with shapes: the painter draws the shapes and says where each block of text goes.
+      if (!isArtLayout(spec.layout)) break;
+      own = true;
+      const mirror = style.mirror;
+      const showArt = style.art;
+      const area = (bg: Bg) => (showArt ? bg : 'page');
+      const colour = (bg: Bg) => (bg === 'page' ? spec.page : bg === 'accent' ? accentColour : bg === 'second' ? secondColour : mixHex(spec.page, accentColour, 0.5));
+      const X = (v: number) => (mirror ? W - v : v);
+      const A = (a: Align3): Align3 => (mirror ? (a === 'left' ? 'right' : a === 'right' ? 'left' : a) : a);
+      const gradient = (c: Ctx, x0: number, y0: number, w: number, h: number): string | CanvasGradient => {
+        if (spec.fill === 'solid') return accentColour;
+        const g = spec.fill === 'h' ? c.createLinearGradient(x0, y0, x0 + w, y0) : spec.fill === 'v' ? c.createLinearGradient(x0, y0, x0, y0 + h) : c.createLinearGradient(x0, y0, x0 + w, y0 + h);
+        g.addColorStop(0, shade(accentColour, 0.22)); g.addColorStop(1, shade(accentColour, -0.38));
+        return g;
+      };
+      const zone: Zone = paintArt(spec.layout, {
+        ctx, W, H, page: spec.page, accent: accentColour, second: secondColour, pad,
+        paint: (draw) => { if (!showArt) return; ctx.save(); if (mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); } draw(ctx); ctx.restore(); },
+        fillA: (c, x0, y0, w, h) => { c.fillStyle = gradient(c, x0, y0, w, h); },
+        strokeA: (c, x0, y0, w, h) => { c.strokeStyle = gradient(c, x0, y0, w, h); },
+      });
+      const brandText = company || (zone.name ? '' : name.toUpperCase());
+      if (zone.mark) {
+        const m = zone.mark;
+        const cx = X(m.cx);
+        ctx.save();
+        ctx.beginPath();
+        if (m.shape === 'circle') ctx.arc(cx, m.cy, m.r, 0, Math.PI * 2);
+        else if (m.shape === 'square') ctx.roundRect(cx - m.r, m.cy - m.r, m.r * 2, m.r * 2, 8);
+        else if (m.shape === 'diamond') { ctx.moveTo(cx, m.cy - m.r * 1.2); ctx.lineTo(cx + m.r * 1.2, m.cy); ctx.lineTo(cx, m.cy + m.r * 1.2); ctx.lineTo(cx - m.r * 1.2, m.cy); ctx.closePath(); }
+        else for (let i = 0; i < 6; i += 1) { const ang = Math.PI / 6 + (i * Math.PI) / 3; ctx[i ? 'lineTo' : 'moveTo'](cx + Math.cos(ang) * m.r * 1.12, m.cy + Math.sin(ang) * m.r * 1.12); }
+        if (m.shape === 'hex') ctx.closePath();
+        if (m.fill) { ctx.fillStyle = colour(m.fill); ctx.fill(); }
+        if (m.stroke) { ctx.strokeStyle = colour(m.stroke); ctx.lineWidth = 4; ctx.stroke(); }
+        const inkOn = m.fill ? readableOn(colour(m.fill)) : accentOn(colour(area(m.on)));
+        line(ctx, initials(data.company.trim() || name), cx, m.cy + m.r * 0.32, { align: 'center', color: inkOn, weight: 700, size: m.r * 0.95, family, maxW: m.r * 1.5 });
+        ctx.restore();
+      }
+      if (zone.brand && (brandText || tagline)) {
+        const b = zone.brand;
+        const bg = colour(area(b.bg));
+        const bInk = readableOn(bg);
+        const size = (b.size ?? 28) * k('company');
+        const spaced = b.tracking ?? 0;
+        let y = b.y;
+        if (brandText) line(ctx, brandText, X(b.x), y, { align: A(b.align), color: b.accent ? accentOn(bg) : bInk, weight: 700, size, family, maxW: b.w, tracking: spaced });
+        if (tagline) { y += (brandText ? 24 * k('tagline') + 8 : 0); line(ctx, tagline, X(b.x), y, { align: A(b.align), color: tint(bInk, 0.78), weight: 400, size: 22 * k('tagline'), family, maxW: b.w, italic }); }
+      }
+      if (zone.name) {
+        const n = zone.name;
+        const bg = colour(area(n.bg));
+        const nInk = readableOn(bg);
+        let y = flow(X(n.x), n.y, A(n.align), n.w, { name: n.accent ? accentOn(bg) : nInk, title: n.accent ? tint(nInk, 0.82) : accentOn(bg), company: nInk, tag: nInk }, { nameSize: n.size, skipCompany: !!zone.brand, wrap: n.wrap });
+        if (showRule && n.rule) { ctx.fillStyle = accentOn(bg); ctx.fillRect(A(n.align) === 'center' ? X(n.x) - 45 : A(n.align) === 'right' ? X(n.x) - 90 : X(n.x), y + 22, 90, 4); y += 34; }
+        blockBottom = y;
+      }
+      const ct = zone.contacts;
+      const cBg = colour(area(ct.bg));
+      const iconFill = ct.icon ? colour(area(ct.icon.fill)) : markerColours(cBg).markFill;
+      const iconInk = ct.icon ? colour(area(ct.icon.ink)) : markerColours(cBg).markInk;
+      const rows = contactRows(data);
+      const opts = { ink: readableOn(cBg), marker, markFill: iconFill, markInk: iconInk, dot: accentOn(cBg), family, size: contactSize };
+      const bottom = qr && ct.bottomQr !== undefined ? ct.bottomQr : ct.bottom;
+      if (ct.cols === 2) {
+        const half = Math.ceil(rows.length / 2);
+        contactList(ctx, rows.slice(0, half), { ...opts, x: X(ct.x), bottom, align: A('left'), maxW: ct.w, top: blockBottom + 16 });
+        contactList(ctx, rows.slice(half), { ...opts, x: X(ct.x2 ?? ct.x), bottom, align: A('right'), maxW: ct.w, top: blockBottom + 16 });
+      } else contactList(ctx, rows, { ...opts, x: X(ct.x), bottom, mid: ct.mid, span: ct.span, align: A(ct.align), maxW: ct.w, top: ct.top ?? (ct.below ? blockBottom + 16 : undefined) });
+      qrAt = { x: X(zone.qr.cx) - qs / 2, y: zone.qr.cy - qs / 2 };
+      contactsBottom = -1;
+      break;
+    }
   }
 
-  companyColour = spec.layout === 'full' ? ink : companyColour;
   const textW = Math.max(220, rightEdge - (align === 'center' ? pad : x) - (qr && spec.layout === 'center' ? 0 : 0));
   const bodyW = align === 'center' ? (qr ? 560 : 820) : textW;
 
   // Name block for the layouts that do not draw it themselves.
   if (!own) {
     const maxW = align === 'center' ? 820 : textW;
-    if (spec.layout === 'left-panel') {
-      let y = flow(x, nameBase, align, maxW, { name: ink, title: titleColour, company: companyColour, tag: ink }, { skipCompany: true });
-      if (showRule) { ctx.fillStyle = ruleColour; ctx.fillRect(x, y + 28, 90, 4); y += 32; }
-      blockBottom = y;
-    } else {
-      let y = flow(x, nameBase, align, maxW, { name: ink, title: titleColour, company: companyColour, tag: ink });
-      if (showRule) { ctx.fillStyle = ruleColour; ctx.fillRect(align === 'center' ? x - 45 : x, y + 36, 90, 4); y += 40; }
-      blockBottom = y;
-    }
+    let y = flow(x, nameBase, align, maxW, { name: ink, title: titleColour, company: companyColour, tag: ink });
+    if (showRule) { ctx.fillStyle = ruleColour; ctx.fillRect(align === 'center' ? x - 45 : x, y + 36, 90, 4); y += 40; }
+    blockBottom = y;
   }
 
   // Contact lines, stacked up from the bottom, leaving room for the code.
   if (contactsBottom >= 0) {
     const qrLeft = qr && spec.layout !== 'center' ? qrAt.x - 30 : rightEdge;
     const width = align === 'center' ? bodyW : Math.max(200, qrLeft - x);
-    stackedContacts(ctx, contactLines, x, contactsBottom, align, ink, dot, family, width, contactSize, blockBottom + 16);
+    contactList(ctx, contactLines, { x, bottom: contactsBottom, align, ink, marker, ...markerColours(spec.page), dot, family, maxW: width, size: contactSize, top: blockBottom + 16 });
   }
 
   if (qr) drawQr(ctx, qr, qrAt.x, qrAt.y, qs);
