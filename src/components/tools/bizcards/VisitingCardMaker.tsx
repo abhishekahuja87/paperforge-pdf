@@ -9,7 +9,7 @@ import { ToolNotes } from '../../common/ToolNotes';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
 import { CARD_H, CARD_W, DEFAULT_STYLE, resolveSecond, SIZE_MAX, SIZE_MIN, drawCard, type CardData, type CardPart, type CardStyle, type SizeKey } from '../../../lib/cards/cardRender';
-import { CARD_TEMPLATES, DEFAULT_CARD_TEMPLATE, RETIRED_DESIGNS, getCardTemplate, isArtLayout, isCardTemplateId } from '../../../lib/cards/cardTemplates';
+import { CARD_TEMPLATES, COLOUR_PAIRS, DEFAULT_CARD_TEMPLATE, RETIRED_DESIGNS, getCardTemplate, isArtLayout, isCardTemplateId } from '../../../lib/cards/cardTemplates';
 import { buildCardPdf, type CardPdfMode } from '../../../lib/cards/cardPdf';
 import { encodeQr } from '../../../lib/qr/encoder';
 import { contactPayload, urlPayload } from '../../../lib/qr/payloads';
@@ -32,6 +32,8 @@ const SAMPLE: CardData = {
   address: '12 MG Road, Bengaluru 560001',
   tagline: 'Brand, web and packaging design',
   phone2: '',
+  phoneKind: 'call',
+  phone2Kind: 'call',
   taxId: '',
 };
 
@@ -66,6 +68,13 @@ function readStyle(raw: unknown, over: Partial<CardStyle> = {}): CardStyle {
   };
 }
 
+const PHONE_KINDS = ['call', 'whatsapp', 'both'] as const;
+/** The phone types of a saved card, checked so an old or edited entry falls back to a call number. */
+const phoneKinds = (data: Partial<CardData> | undefined): Pick<CardData, 'phoneKind' | 'phone2Kind'> => ({
+  phoneKind: PHONE_KINDS.includes(data?.phoneKind as typeof PHONE_KINDS[number]) ? data!.phoneKind! : 'call',
+  phone2Kind: PHONE_KINDS.includes(data?.phone2Kind as typeof PHONE_KINDS[number]) ? data!.phone2Kind! : 'call',
+});
+
 function readSaved(): Saved {
   const base: Saved = { data: SAMPLE, template: DEFAULT_CARD_TEMPLATE, accent: getCardTemplate(DEFAULT_CARD_TEMPLATE).accent, qr: false, qrKind: 'contact', style: DEFAULT_STYLE };
   try {
@@ -77,7 +86,7 @@ function readSaved(): Saved {
     const template = retired ? retired.id : isCardTemplateId(saved.template) ? saved.template : base.template;
     const over: Partial<CardStyle> = retired ? { ...(retired.paper ? { paper: retired.paper } : {}), ...(retired.font ? { font: retired.font } : {}), ...(retired.fill ? { fill: retired.fill } : {}) } : {};
     return {
-      data: { ...SAMPLE, tagline: '', phone2: '', taxId: '', ...(saved.data ?? {}) },
+      data: { ...SAMPLE, tagline: '', phone2: '', taxId: '', ...(saved.data ?? {}), ...phoneKinds(saved.data) },
       template,
       accent: typeof saved.accent === 'string' && hexColour.test(saved.accent) ? saved.accent : getCardTemplate(template).accent,
       qr: saved.qr === true,
@@ -163,6 +172,7 @@ export const VisitingCardMaker: React.FC = () => {
   const pick = (id: string) => {
     setTemplate(id);
     setAccent(getCardTemplate(id).accent);
+    setStyle((current) => (current.second === 'own' ? current : { ...current, second: 'own' }));
   };
 
   const setPart = (key: CardPart, shown: boolean) => setStyle((current) => ({ ...current, hidden: { ...current.hidden, [key]: shown ? undefined : true } }));
@@ -207,7 +217,6 @@ export const VisitingCardMaker: React.FC = () => {
     try { localStorage.removeItem(STORAGE_KEY); } catch { /* storage unavailable */ }
     setData(SAMPLE); setStyle(DEFAULT_STYLE); setTemplate(DEFAULT_CARD_TEMPLATE); setAccent(getCardTemplate(DEFAULT_CARD_TEMPLATE).accent); setUseQr(false); setQrKind('contact'); setMessage('');
   };
-  const designSecond = useMemo(() => resolveSecond(spec, accent), [spec, accent]);
   const designName = CARD_TEMPLATES.find((item) => item.id === template)?.name ?? '';
 
   return (
@@ -229,6 +238,13 @@ export const VisitingCardMaker: React.FC = () => {
                       </label>
                     </div>
                     <input id={`vc-${field.key}`} className={`${fieldClass} ${shown ? '' : 'opacity-50'}`} value={data[field.key]} maxLength={field.max} inputMode={field.mode} placeholder={field.placeholder} onChange={setField(field.key)} />
+                    {(field.key === 'phone' || field.key === 'phone2') && (
+                      <select aria-label={`${field.label} is a`} className={`${fieldClass} mt-1`} value={data[field.key === 'phone' ? 'phoneKind' : 'phone2Kind']} onChange={(event) => setData((current) => ({ ...current, [field.key === 'phone' ? 'phoneKind' : 'phone2Kind']: event.target.value as CardData['phoneKind'] }))}>
+                        <option value="call">A phone number</option>
+                        <option value="whatsapp">A WhatsApp number</option>
+                        <option value="both">Phone and WhatsApp</option>
+                      </select>
+                    )}
                   </div>
                 );
               })}
@@ -265,7 +281,25 @@ export const VisitingCardMaker: React.FC = () => {
 
           <MakerSection step={3} title="Look" summary={[style.font === 'own' ? '' : FONT_NAMES[style.font], style.paper === 'own' ? '' : PAPER_NAMES[style.paper]].filter(Boolean).join(' · ') || 'As the layout'} openOnDesktop rememberAs="vcard-look">
             <div className="space-y-3">
-              {spec.colour && (
+              {spec.palette ? (
+                <div>
+                  <p className="mb-1 text-xs font-semibold text-slate-700">Colours</p>
+                  <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                    {[{ name: 'Design colours', accent: spec.accent, second: resolveSecond(spec, spec.accent), own: true }, ...COLOUR_PAIRS[spec.palette].map((pair) => ({ ...pair, own: false }))].map((pair) => {
+                      const on = accent.toLowerCase() === pair.accent.toLowerCase() && (style.second === 'own' ? resolveSecond(spec, accent) : style.second).toLowerCase() === pair.second.toLowerCase();
+                      return (
+                        <li key={pair.name}>
+                          <button type="button" aria-pressed={on} onClick={() => { setAccent(pair.accent); setStyle((current) => ({ ...current, second: pair.own ? 'own' : pair.second })); }}
+                            className={`flex w-full items-center gap-2 rounded-lg border p-1.5 text-left text-[11px] font-semibold leading-tight ${on ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                            <span aria-hidden="true" className="flex h-7 w-10 shrink-0 overflow-hidden rounded border border-slate-300"><span className="h-full w-1/2" style={{ background: pair.accent }} /><span className="h-full w-1/2" style={{ background: pair.second }} /></span>
+                            <span>{pair.name}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ) : spec.colour && (
                 <label className="flex items-center gap-3 text-xs font-semibold text-slate-700">
                   Colour
                   <ColorField value={accent} onChange={setAccent} label="Card colour" className="h-10 w-14" />
@@ -274,11 +308,6 @@ export const VisitingCardMaker: React.FC = () => {
               )}
               {isArtLayout(spec.layout) && (
                 <>
-                  <label className="flex items-center gap-3 text-xs font-semibold text-slate-700">
-                    Second colour
-                    <ColorField value={style.second === 'own' ? designSecond : style.second} onChange={(value) => setStyle((current) => ({ ...current, second: value }))} label="Second colour of the shapes and lines" className="h-10 w-14" />
-                    {style.second !== 'own' && <button type="button" onClick={() => setStyle((current) => ({ ...current, second: 'own' }))} className="text-xs font-semibold text-orange-700 underline">Reset colour</button>}
-                  </label>
                   <Toggle label="Shapes and lines" hint="Switch off for a plain card with the same text." checked={style.art} onChange={(value) => setStyle((current) => ({ ...current, art: value }))} />
                   <Toggle label="Swap left and right" hint="Flips the shapes and moves the text to the other side." checked={style.mirror} onChange={(value) => setStyle((current) => ({ ...current, mirror: value }))} />
                 </>

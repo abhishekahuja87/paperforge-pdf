@@ -25,6 +25,13 @@ export const ENTRIES: SiteUpdate[] = [
     summary: 'Add a .pptx file next to PDF and Word files and show it full screen, with a timer or by hand with the arrow keys, a clicker or a Bluetooth pen. No PowerPoint needed and nothing is uploaded. Text, pictures, shapes and tables are drawn; animations, video, charts and SmartArt are not, and the tool tells you what it could not show. The PowerPoint makers now link to it too.',
   },
   {
+    date: '2026-12-07',
+    path: '/visiting-card-maker',
+    tool: 'Visiting Card Maker',
+    title: 'Visiting cards: WhatsApp icons, ready-made colour pairs, and sizes that always show',
+    summary: 'Say whether each number is a phone, a WhatsApp number or both, and the card shows the matching icon (or both). Designs with two colours now offer twelve ready-made colour pairs instead of two pickers. Bigger company names wrap onto a second line instead of shrinking back, and all contact lines now share one size so the list looks even.',
+  },
+  {
     date: '2026-12-06',
     path: '/visiting-card-maker',
     tool: 'Visiting Card Maker',
