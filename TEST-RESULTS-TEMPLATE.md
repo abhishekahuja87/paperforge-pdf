@@ -540,4 +540,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L198 | Then vs Now Video Maker: photos and clips, trim, side by side and one after another, dates and gap, sources for quotes, clip sound and music, long clip, nothing saved | | |
 | L199 | Display & Presentation: add a PowerPoint (.pptx), slides drawn, warnings for chart and SmartArt, hidden slide off, .ppt message, present with timer and keys, links from PowerPoint pages | | |
 | L200 | Lecture Video to Notes PDF: add a video, crop presets and sliders, Slides and Whiteboard, look through with progress and Stop, delete/move/add a picture at a moment, 1/2/3/6 per page, times, heading, nothing saved | | |
-| L201 | Tracing sheet: class list gives one page per child, names not in localStorage after reload, pre-writing patterns, rows still work without a class list | | |
+| L201 | Handwriting family: Tracing sheet (rows only), Name tracing (one page per child, names not in localStorage after reload), Pre-writing patterns (strokes, row heights, pages); each URL opens its own sheet | | |

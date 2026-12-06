@@ -9,7 +9,7 @@ import type { SheetDef, Values } from './types';
  */
 const SAVEABLE = new Set([
   'math-worksheet-generator-printable', 'times-table-worksheet-printable', 'word-search-generator-printable', 'maze-generator-printable',
-  'sudoku-puzzle-printable', 'handwriting-tracing-sheet-printable', 'bingo-card-generator-printable', 'omr-answer-sheet-printable',
+  'sudoku-puzzle-printable', 'handwriting-tracing-sheet-printable', 'name-tracing-worksheet-printable', 'pre-writing-practice-sheet-printable', 'bingo-card-generator-printable', 'omr-answer-sheet-printable',
   'rangoli-dot-grid-printable', 'recipe-card-printable', 'restaurant-menu-card-printable', 'question-paper-template-printable',
   'weekly-lesson-plan-printable', 'class-timetable-printable', 'office-cleaning-checklist-printable', 'washroom-cleaning-checklist-printable',
   'lift-cleaning-checklist-printable', 'room-cleaning-checklist-printable', 'pantry-kitchen-cleaning-checklist-printable',

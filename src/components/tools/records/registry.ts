@@ -79,6 +79,8 @@ export const RECORDS_COMPONENTS: Record<string, LazyExoticComponent<ComponentTyp
   mkMazeGenerator: screen('MkMazeGeneratorPage'),
   mkSudokuPuzzle: screen('MkSudokuPuzzlePage'),
   mkHandwritingTracingSheet: screen('MkHandwritingTracingSheetPage'),
+  mkNameTracingWorksheet: screen('MkNameTracingWorksheetPage'),
+  mkPrewritingPracticeSheet: screen('MkPrewritingPracticeSheetPage'),
   mkBingoCardGenerator: screen('MkBingoCardGeneratorPage'),
   mkOmrAnswerSheet: screen('MkOmrAnswerSheetPage'),
   mkRangoliDotGrid: screen('MkRangoliDotGridPage'),

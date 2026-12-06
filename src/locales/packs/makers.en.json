@@ -97,7 +97,7 @@
       ],
       [
         "Choose your options",
-        "Type what to trace on each line, choose the letter size and whether each row is followed by a blank row. For a class, paste the children's names, one per line, to get one page for each child. Tick the pre-writing patterns to start the page with dots to join."
+        "Type what to trace on each line, choose the letter size and whether each row is followed by a blank row."
       ],
       [
         "Pick paper and ink",
@@ -844,6 +844,34 @@
       [
         "Print and use",
         "Add each client or vendor with their phone and email, and write the date you last spoke."
+      ]
+    ],
+    "name-tracing-worksheet-printable": [
+      [
+        "Paste the names",
+        "Type or paste one name per line, up to 60. A single name works too."
+      ],
+      [
+        "Choose size and rows",
+        "Pick the letter size and whether each grey row is followed by a blank row to write."
+      ],
+      [
+        "Print one page for each child",
+        "The preview shows every page. Print them all, or just the pages you need. Names are never saved in your browser."
+      ]
+    ],
+    "pre-writing-practice-sheet-printable": [
+      [
+        "Choose the strokes",
+        "Pick a mix of all four, or one kind: standing lines, slanting lines, zigzags or waves."
+      ],
+      [
+        "Choose the row height",
+        "Large rows suit the youngest children. Add more pages if you need them."
+      ],
+      [
+        "Print and join the dots",
+        "The child joins the dots with a pencil, left to right. Add the name and date lines if you like."
       ]
     ]
   },
@@ -2481,6 +2509,50 @@
           "No. The sheet is drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}} or saved on this device. The page still loads advertising and other resources from the network."
         ]
       ]
+    },
+    "nameTracingWorksheetGuide": {
+      "title": "Name Tracing Worksheet Printable: One Page for Each Child",
+      "subtitle": "Paste a class list and print a name tracing page for every child: the name in grey on guide lines, then a blank row to write. Free and private.",
+      "faq": [
+        [
+          "How do I make name tracing sheets for a whole class?",
+          "Paste the names, one per line. Each child gets their own page with their name to trace. Print all the pages at once."
+        ],
+        [
+          "Are the names saved or uploaded?",
+          "No. The pages are made in your browser, nothing is uploaded, and the names are not saved when you leave the page."
+        ],
+        [
+          "What size should I choose?",
+          "Large suits children of about four to five who are learning to hold a pencil. Medium and small suit older children."
+        ],
+        [
+          "Can I trace other words or letters instead?",
+          "Yes, use the {handwriting-tracing-sheet-printable} for letters, numbers and words, and the {pre-writing-practice-sheet-printable} for dotted lines before letters."
+        ]
+      ]
+    },
+    "prewritingPracticeGuide": {
+      "title": "Pre-Writing Patterns Printable: Dotted Lines, Zigzags and Waves",
+      "subtitle": "Printable pre-writing practice with dots to join: standing lines, slants, zigzags and waves. For children who are getting ready to write letters. Free.",
+      "faq": [
+        [
+          "What are pre-writing patterns?",
+          "They are the simple strokes that letters are built from: standing lines, slanting lines, zigzags and waves. Practising them builds pencil control before letters."
+        ],
+        [
+          "What age are they for?",
+          "Usually from about three to five years, before a child starts tracing letters. Use the large row height for the youngest."
+        ],
+        [
+          "How do I use the sheet?",
+          "The child joins the dots with a pencil, from left to right, row by row."
+        ],
+        [
+          "What comes next?",
+          "When the strokes feel easy, move on to the {handwriting-tracing-sheet-printable} for letters, numbers and words, or the {name-tracing-worksheet-printable} for the child's own name."
+        ]
+      ]
     }
   },
   "toolArticles": {
@@ -2611,20 +2683,13 @@
         {
           "heading": "Why it helps",
           "paragraphs": [
-            "Tracing builds the muscle memory for letters. Making the sheet from your own text means it can use the child's name or this week's words.",
-            "A teacher can paste a class list and print one page for every child, each with their own name to trace. The names are used only to draw the pages and are never saved in your browser."
+            "Tracing builds the muscle memory for letters. Making the sheet from your own text means it can use the child's name or this week's words."
           ]
         },
         {
           "heading": "Using it well",
           "paragraphs": [
             "Start with large size and short lines. Praise neat letters, and move to the blank row when tracing feels easy."
-          ]
-        },
-        {
-          "heading": "Pre-writing patterns",
-          "paragraphs": [
-            "For the youngest children, tick the pre-writing patterns. The page starts with rows of dots to join with a pencil: standing lines, slants, zigzags and waves. These are the strokes that letters are made from."
           ]
         }
       ]
@@ -3710,6 +3775,39 @@
           "heading": "Using it well",
           "paragraphs": [
             "Fill it in as you meet people and review it once a month."
+          ]
+        }
+      ]
+    },
+    "name-tracing-worksheet-printable": {
+      "sections": [
+        {
+          "heading": "A page for every child",
+          "paragraphs": [
+            "Each name becomes its own page: the name in grey on guide lines to trace, and a blank row to write it again. A teacher can print a whole class in one go.",
+            "The names are used only to draw the pages. They are not uploaded and not saved in the browser."
+          ]
+        },
+        {
+          "heading": "Helping a child practise",
+          "paragraphs": [
+            "A child's own name is the word they care about most, so it is a good first thing to trace. Show where each letter starts before they trace it, and keep sessions short."
+          ]
+        }
+      ]
+    },
+    "pre-writing-practice-sheet-printable": {
+      "sections": [
+        {
+          "heading": "Before letters",
+          "paragraphs": [
+            "Rows of dots to join: standing lines, slants, zigzags and waves. These are the movements that every letter is made from, so practising them gives a child control of the pencil."
+          ]
+        },
+        {
+          "heading": "Using it well",
+          "paragraphs": [
+            "Start with the large rows and short sessions. Show the direction once, then let the child join the dots alone. Praise steady lines, not perfect ones."
           ]
         }
       ]
