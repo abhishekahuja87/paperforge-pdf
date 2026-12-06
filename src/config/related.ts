@@ -2,6 +2,9 @@ import { COLLECTIONS, VARIANT_PAGES } from './homeSections';
 
 /** Hand-picked "what people do next" pairs for the busiest tools. Any tool not listed here gets its neighbours from the same home collection. */
 const PICKS: Record<string, string[]> = {
+  'handwriting-tracing-sheet-printable': ['name-tracing-worksheet-printable', 'pre-writing-practice-sheet-printable', 'math-worksheet-generator-printable', 'times-table-worksheet-printable'],
+  'name-tracing-worksheet-printable': ['handwriting-tracing-sheet-printable', 'pre-writing-practice-sheet-printable', 'kids-name-labels-printable', 'bulk-certificate-maker'],
+  'pre-writing-practice-sheet-printable': ['handwriting-tracing-sheet-printable', 'name-tracing-worksheet-printable', 'maze-generator-printable', 'rangoli-dot-grid-printable'],
   'merge-pdf': ['split-pdf', 'organize-pdf', 'compress-pdf', 'add-page-numbers'],
   'split-pdf': ['merge-pdf', 'delete-pdf-pages', 'organize-pdf', 'compress-pdf'],
   'compress-pdf': ['merge-pdf', 'split-pdf', 'pdf-to-images', 'protect-pdf'],

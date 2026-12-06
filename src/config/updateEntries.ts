@@ -26,6 +26,13 @@ export const ENTRIES: SiteUpdate[] = [
   },
   {
     date: '2026-12-06',
+    path: '/handwriting-tracing-sheet-printable',
+    tool: 'Handwriting Tracing Sheet',
+    title: 'Tracing sheet page now links to the name tracing and pre-writing pages',
+    summary: 'The two new handwriting pages are not on the home page; they are linked from the tracing sheet page, its sheet picker and its related tools.',
+  },
+  {
+    date: '2026-12-06',
     path: '/name-tracing-worksheet-printable',
     tool: 'Name Tracing Worksheet',
     title: 'New: name tracing, one page for each child from a class list',
