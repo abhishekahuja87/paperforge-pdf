@@ -69,7 +69,7 @@ const PAINTERS: Record<ArtLayout, Painter> = {
           });
     return {
       mark: { cx: W / 2, cy: 150, r: 54, shape: 'circle', stroke: 'second', on: 'mix' },
-      name: { x: W / 2, y: 312, align: 'center', w: 780, bg: 'mix', size: 58 },
+      name: { x: W / 2, y: 312, align: 'center', w: 780, bg: 'mix', size: 58, wrap: true },
       contacts: { x: pad, x2: W - pad, bottom: H - 50, align: 'left', w: 440, bg: 'mix', cols: 2 },
       qr: { cx: 112, cy: 112 },
     };
@@ -129,8 +129,8 @@ const PAINTERS: Record<ArtLayout, Painter> = {
     });
     return {
       mark: { cx: 905, cy: 150, r: 48, shape: 'hex', fill: 'page', on: 'accent' },
-      brand: { x: 905, y: 250, align: 'center', w: 230, bg: 'accent', size: 28 },
-      name: { x: pad, y: 125, align: 'left', w: 520, bg: 'page', size: 58, accent: true },
+      brand: { x: 905, y: 246, align: 'center', w: 250, bg: 'accent', size: 28 },
+      name: { x: pad, y: 125, align: 'left', w: 520, bg: 'page', size: 58, accent: true, wrap: true },
       contacts: { x: pad, bottom: H - 56, align: 'left', w: 430, bg: 'page', below: true },
       qr: { cx: 588, cy: 468 },
     };
@@ -146,7 +146,7 @@ const PAINTERS: Record<ArtLayout, Painter> = {
     });
     return {
       mark: { cx: 268, cy: 150, r: 52, shape: 'hex', fill: 'accent', on: 'page' },
-      name: { x: 268, y: 300, align: 'center', w: 380, bg: 'page', size: 54 },
+      name: { x: 268, y: 300, align: 'center', w: 380, bg: 'page', size: 54, wrap: true },
       contacts: { x: 650, bottom: 470, mid: 318, span: 215, align: 'left', w: W - 650 - 44, bg: 'accent', icon: { fill: 'page', ink: 'accent' } },
       qr: { cx: W - 120, cy: 105 },
     };
@@ -179,7 +179,7 @@ const PAINTERS: Record<ArtLayout, Painter> = {
     return {
       mark: { cx: 215, cy: 235, r: 50, shape: 'hex', fill: 'accent', on: 'second' },
       brand: { x: 215, y: 372, align: 'center', w: 400, bg: 'second', size: 34 },
-      name: { x: W - 86, y: 105, align: 'right', w: 430, bg: 'page', size: 46, accent: true },
+      name: { x: W - 86, y: 105, align: 'right', w: 430, bg: 'page', size: 46, accent: true, wrap: true },
       contacts: { x: W - 58, bottom: 520, bottomQr: 372, align: 'right', w: 400, bg: 'page', below: true },
       qr: { cx: W - 135, cy: 468 },
     };
@@ -198,7 +198,7 @@ const PAINTERS: Record<ArtLayout, Painter> = {
       c.fillStyle = accent; poly(c, [[pad + 76, 330 - 25], [pad + 76 + 25, 330], [pad + 76, 330 + 25], [pad + 76 - 25, 330]]); c.fill();
     });
     return {
-      name: { x: W - pad, y: 215, align: 'right', w: 640, bg: 'page', size: 62, accent: true },
+      name: { x: W - pad, y: 215, align: 'right', w: 640, bg: 'page', size: 62, accent: true, wrap: true },
       contacts: { x: W - pad, bottom: H - 56, align: 'right', w: 520, bg: 'page', below: true },
       qr: { cx: 318, cy: 455 },
     };
@@ -227,7 +227,7 @@ const PAINTERS: Record<ArtLayout, Painter> = {
       }
     });
     return {
-      name: { x: pad, y: 200, align: 'left', w: 600, bg: 'page', size: 58 },
+      name: { x: pad, y: 200, align: 'left', w: 600, bg: 'page', size: 58, wrap: true },
       contacts: { x: pad, bottom: H - 56, align: 'left', w: 560, bg: 'page', below: true },
       qr: { cx: W - 112, cy: 105 },
     };
@@ -242,7 +242,7 @@ const PAINTERS: Record<ArtLayout, Painter> = {
       c.fillStyle = second; poly(c, [[772, 382], [842, 500], [772, H + 20], [702, 500]]); c.fill();
     });
     return {
-      name: { x: pad, y: 150, align: 'left', w: 520, bg: 'page', size: 56, accent: true },
+      name: { x: pad, y: 150, align: 'left', w: 520, bg: 'page', size: 56, accent: true, wrap: true },
       contacts: { x: pad, bottom: H - 56, align: 'left', w: 520, bg: 'page', below: true },
       qr: { cx: 822, cy: 150 },
     };
@@ -288,7 +288,7 @@ const PAINTERS: Record<ArtLayout, Painter> = {
     });
     return {
       brand: { x: W / 2, y: 168, align: 'center', w: 700, bg: 'page', size: 30, tracking: 5, accent: true },
-      name: { x: W / 2, y: 262, align: 'center', w: 760, bg: 'page', size: 54, rule: true },
+      name: { x: W / 2, y: 262, align: 'center', w: 760, bg: 'page', size: 54, rule: true, wrap: true },
       contacts: { x: W / 2, bottom: 486, align: 'center', w: 560, bg: 'page', below: true },
       qr: { cx: W - 105, cy: 452 },
     };
@@ -305,7 +305,7 @@ const PAINTERS: Record<ArtLayout, Painter> = {
     return {
       mark: { cx: W / 2, cy: 118, r: 50, shape: 'circle', stroke: 'second', on: 'page' },
       brand: { x: W / 2, y: 252, align: 'center', w: 640, bg: 'page', size: 42, tracking: 4, accent: true },
-      name: { x: pad, y: 482, align: 'left', w: 400, bg: 'accent', size: 40 },
+      name: { x: pad, y: 482, align: 'left', w: 400, bg: 'accent', size: 40, wrap: true },
       contacts: { x: W - pad, bottom: H - 40, top: 372, align: 'right', w: 470, bg: 'accent', icon: { fill: 'second', ink: 'accent' } },
       qr: { cx: W - 110, cy: 130 },
     };
