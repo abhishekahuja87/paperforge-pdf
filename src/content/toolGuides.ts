@@ -526,7 +526,7 @@ export const TOOL_GUIDES: Guide[] = [
         "A simple card is useful for a shop, a freelance service, a school project or a first job search. You can make one in a few minutes and print it yourself or take the file to a print shop.",
       ] },
       { heading: "Steps", paragraphs: [
-        "Open the Visiting Card Maker and choose who the card is for and pick a design from the 30 styles. Type your name, role and contact details; a shop can add a tagline, a second phone and a GSTIN. You can add a QR code that opens your website or saves your contact details to a phone. Check the preview, then choose a download: a PNG picture, a PDF with one card, or an A4 sheet with ten cards to print and cut.",
+        "Open the Visiting Card Maker and pick a layout from the 17 styles. Type your name, role and contact details; a shop can add a line under the shop name, a second phone and a GSTIN. Then change the font, paper, colour and the size of each part. You can add a QR code that opens your website or saves your contact details to a phone. Check the preview, then choose a download: a PNG picture, a PDF with one card, or an A4 sheet with ten cards to print and cut.",
       ] },
       { heading: "Printing", paragraphs: [
         "For home printing, use the A4 sheet of ten cards, print at actual size and cut along the edges. For a print shop, take the PDF or the PNG and ask them for the paper and finish you like. Do a test print on plain paper first to check that the text is easy to read.",

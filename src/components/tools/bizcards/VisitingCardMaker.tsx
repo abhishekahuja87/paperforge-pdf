@@ -8,8 +8,8 @@ import { MakerPreview, actionButton, iconButton } from '../../common/MakerPrevie
 import { ToolNotes } from '../../common/ToolNotes';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
-import { CARD_H, CARD_W, drawCard, type CardData } from '../../../lib/cards/cardRender';
-import { CARD_PERSONAS, CARD_TEMPLATES, DEFAULT_CARD_TEMPLATE, getCardTemplate, isCardTemplateId, templatesFor, type CardPersona } from '../../../lib/cards/cardTemplates';
+import { CARD_H, CARD_W, DEFAULT_STYLE, SIZE_MAX, SIZE_MIN, drawCard, type CardData, type CardPart, type CardStyle, type SizeKey } from '../../../lib/cards/cardRender';
+import { CARD_TEMPLATES, DEFAULT_CARD_TEMPLATE, RETIRED_DESIGNS, getCardTemplate, isCardTemplateId } from '../../../lib/cards/cardTemplates';
 import { buildCardPdf, type CardPdfMode } from '../../../lib/cards/cardPdf';
 import { encodeQr } from '../../../lib/qr/encoder';
 import { contactPayload, urlPayload } from '../../../lib/qr/payloads';
@@ -30,40 +30,60 @@ const SAMPLE: CardData = {
   email: 'aarav@brightside.example',
   website: 'www.brightside.example',
   address: '12 MG Road, Bengaluru 560001',
-  tagline: '', phone2: '', taxId: '',
+  tagline: 'Brand, web and packaging design',
+  phone2: '',
+  taxId: '',
 };
 
-/** An example for each kind of person, so the designs for them are shown with the details they would really have. Made-up names. */
-const PERSONA_SAMPLES: Record<CardPersona, CardData> = {
-  shop: { name: 'Ramesh Gupta', title: 'Proprietor', company: 'Gupta General Store', phone: '+91 98765 43210', phone2: '+91 99887 76655', email: 'guptastore@example.com', website: '', address: 'Shop 4, Main Market, Jaipur 302001', tagline: 'Groceries · Stationery · Home delivery', taxId: 'GSTIN 08ABCDE1234F1Z5' },
-  business: { name: 'Neha Kapoor', title: 'Founder and Managing Director', company: 'Kapoor Textiles Pvt Ltd', phone: '+91 98200 11223', phone2: '', email: 'neha@kapoortextiles.example', website: 'www.kapoortextiles.example', address: 'Plot 18, Sector 7, Surat 395003', tagline: 'Export quality fabrics since 1998', taxId: '' },
-  company: { name: 'Aarav Mehta', title: 'Senior Manager, Operations', company: 'Northwind Logistics', phone: '+91 98765 43210', phone2: '', email: 'aarav.mehta@northwind.example', website: 'www.northwind.example', address: 'Tower B, Andheri East, Mumbai 400069', tagline: '', taxId: '' },
-  professional: { name: 'Dr. Sunita Rao', title: 'Consultant Physician, MBBS, MD', company: 'Rao Clinic', phone: '+91 98450 67890', phone2: '', email: 'appointments@raoclinic.example', website: '', address: '21 Park Road, Mysuru 570001', tagline: 'Mon to Sat, 10 am to 7 pm', taxId: 'Reg. No. KMC 45821' },
-  creative: SAMPLE,
-};
-const sameDetails = (a: CardData, b: CardData) => (Object.keys(a) as (keyof CardData)[]).every((key) => a[key] === b[key]);
+interface Saved { data: CardData; template: string; accent: string; qr: boolean; qrKind: 'contact' | 'website'; style: CardStyle }
 
-interface Saved { data: CardData; template: string; accent: string; qr: boolean; qrKind: 'contact' | 'website'; persona: CardPersona | 'all' }
+const FONTS = ['own', 'serif', 'sans', 'humanist', 'mono'] as const;
+const PAPERS = ['own', 'white', 'warm', 'dark'] as const;
+const hexColour = /^#[0-9a-f]{6}$/i;
+
+/** A saved style, checked field by field so an old or edited entry can never break the card. */
+function readStyle(raw: unknown, over: Partial<CardStyle> = {}): CardStyle {
+  const saved = (raw && typeof raw === 'object' ? raw : {}) as Partial<CardStyle>;
+  const sizes = { ...DEFAULT_STYLE.sizes };
+  (Object.keys(sizes) as SizeKey[]).forEach((key) => { const value = Number(saved.sizes?.[key]); if (Number.isFinite(value)) sizes[key] = Math.min(SIZE_MAX, Math.max(SIZE_MIN, Math.round(value))); });
+  const hidden: CardStyle['hidden'] = {};
+  (Object.keys(saved.hidden ?? {}) as CardPart[]).forEach((part) => { if (saved.hidden?.[part] === true && PARTS.some((item) => item.key === part)) hidden[part] = true; });
+  return {
+    font: FONTS.includes(saved.font as typeof FONTS[number]) ? saved.font! : 'own',
+    paper: PAPERS.includes(saved.paper as typeof PAPERS[number]) ? saved.paper! : 'own',
+    fill: saved.fill === 'solid' || saved.fill === 'gradient' ? saved.fill : 'own',
+    caps: saved.caps === 'on' || saved.caps === 'off' ? saved.caps : 'own',
+    rule: saved.rule === 'on' || saved.rule === 'off' ? saved.rule : 'own',
+    nameWeight: saved.nameWeight === 'regular' ? 'regular' : 'bold',
+    italicLine: saved.italicLine === true,
+    margin: saved.margin === 'tight' || saved.margin === 'roomy' ? saved.margin : 'normal',
+    sizes, hidden, ...over,
+  };
+}
 
 function readSaved(): Saved {
-  const base: Saved = { data: SAMPLE, template: DEFAULT_CARD_TEMPLATE, accent: getCardTemplate(DEFAULT_CARD_TEMPLATE).accent, qr: false, qrKind: 'contact', persona: 'all' };
+  const base: Saved = { data: SAMPLE, template: DEFAULT_CARD_TEMPLATE, accent: getCardTemplate(DEFAULT_CARD_TEMPLATE).accent, qr: false, qrKind: 'contact', style: DEFAULT_STYLE };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return base;
     const saved = JSON.parse(raw) as Partial<Saved>;
+    // A design that was removed opens as the one that replaced it, looking the same.
+    const retired = typeof saved.template === 'string' ? RETIRED_DESIGNS[saved.template] : undefined;
+    const template = retired ? retired.id : isCardTemplateId(saved.template) ? saved.template : base.template;
+    const over: Partial<CardStyle> = retired ? { ...(retired.paper ? { paper: retired.paper } : {}), ...(retired.font ? { font: retired.font } : {}), ...(retired.fill ? { fill: retired.fill } : {}) } : {};
     return {
-      data: { ...SAMPLE, ...(saved.data ?? {}) },
-      template: isCardTemplateId(saved.template) ? saved.template : base.template,
-      accent: typeof saved.accent === 'string' && /^#[0-9a-f]{6}$/i.test(saved.accent) ? saved.accent : base.accent,
+      data: { ...SAMPLE, tagline: '', phone2: '', taxId: '', ...(saved.data ?? {}) },
+      template,
+      accent: typeof saved.accent === 'string' && hexColour.test(saved.accent) ? saved.accent : getCardTemplate(template).accent,
       qr: saved.qr === true,
       qrKind: saved.qrKind === 'website' ? 'website' : 'contact',
-      persona: CARD_PERSONAS.some((item) => item.id === saved.persona) ? (saved.persona as CardPersona) : 'all',
+      style: readStyle(saved.style, over),
     };
   } catch { return base; }
 }
 
 /** The card drawn on a canvas: in the live preview and again, larger, in the full-screen view. */
-const CardCanvas: React.FC<{ spec: ReturnType<typeof getCardTemplate>; data: CardData; accent: string; qr: ReturnType<typeof encodeQr> | null; fit?: string }> = ({ spec, data, accent, qr, fit }) => {
+const CardCanvas: React.FC<{ spec: ReturnType<typeof getCardTemplate>; data: CardData; accent: string; qr: ReturnType<typeof encodeQr> | null; style: CardStyle; fit?: string }> = ({ spec, data, accent, qr, style, fit }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
@@ -71,21 +91,31 @@ const CardCanvas: React.FC<{ spec: ReturnType<typeof getCardTemplate>; data: Car
     if (!canvas || !ctx) return;
     canvas.width = CARD_W;
     canvas.height = CARD_H;
-    drawCard(ctx, spec, data, accent, qr);
-  }, [spec, data, accent, qr]);
+    drawCard(ctx, spec, data, accent, qr, style);
+  }, [spec, data, accent, qr, style]);
   return <canvas ref={ref} role="img" aria-label="Visiting card preview" className="mx-auto block h-auto rounded shadow-lg" style={{ width: fit ? `min(100%, calc(${fit} * ${(CARD_W / CARD_H).toFixed(4)}))` : '100%', aspectRatio: `${CARD_W} / ${CARD_H}` }} />;
 };
 
-const FIELDS: { key: keyof CardData; label: string; max: number; mode?: 'tel' | 'email' | 'url' }[] = [
+/** Every line of the card: what is typed, and whether it is shown. Switching a line off keeps what was typed. */
+const PARTS: { key: CardPart & keyof CardData; label: string; max: number; mode?: 'tel' | 'email' | 'url'; wide?: boolean; placeholder?: string }[] = [
   { key: 'name', label: 'Name', max: 40 },
   { key: 'title', label: 'Job title', max: 50 },
-  { key: 'company', label: 'Company', max: 50 },
+  { key: 'company', label: 'Company or shop', max: 50 },
+  { key: 'tagline', label: 'Line under the company or shop name', max: 60, wide: true, placeholder: 'Since 1998 · Wholesale and retail' },
   { key: 'phone', label: 'Phone', max: 30, mode: 'tel' },
+  { key: 'phone2', label: 'Second phone or WhatsApp', max: 30, mode: 'tel' },
   { key: 'email', label: 'Email', max: 60, mode: 'email' },
   { key: 'website', label: 'Website', max: 60, mode: 'url' },
-  { key: 'phone2', label: 'Second phone or WhatsApp (optional)', max: 30, mode: 'tel' },
-  { key: 'tagline', label: 'What you do, in one line (optional)', max: 60 },
-  { key: 'taxId', label: 'GSTIN or registration no. (optional)', max: 40 },
+  { key: 'address', label: 'Address', max: 90, wide: true },
+  { key: 'taxId', label: 'GSTIN or registration no.', max: 40 },
+];
+
+const FONT_NAMES: Record<Exclude<CardStyle['font'], 'own'>, string> = { serif: 'Serif', sans: 'Sans-serif', humanist: 'Rounded', mono: 'Typewriter' };
+const PAPER_NAMES: Record<Exclude<CardStyle['paper'], 'own'>, string> = { white: 'White', warm: 'Warm', dark: 'Dark' };
+
+const SIZES: { key: SizeKey; label: string }[] = [
+  { key: 'name', label: 'Name' }, { key: 'title', label: 'Job title' }, { key: 'company', label: 'Company or shop' },
+  { key: 'tagline', label: 'Line under the company or shop name' }, { key: 'contacts', label: 'Phone, email and address' }, { key: 'qr', label: 'QR code' },
 ];
 
 export const VisitingCardMaker: React.FC = () => {
@@ -95,17 +125,18 @@ export const VisitingCardMaker: React.FC = () => {
   const [accent, setAccent] = useState(initial.accent);
   const [useQr, setUseQr] = useState(initial.qr);
   const [qrKind, setQrKind] = useState<'contact' | 'website'>(initial.qrKind);
-  const [persona, setPersona] = useState<CardPersona | 'all'>(initial.persona);
+  const [style, setStyle] = useState<CardStyle>(initial.style);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
   const spec = getCardTemplate(template);
   const deferredData = useDeferredValue(data);
   const deferredAccent = useDeferredValue(accent);
+  const deferredStyle = useDeferredValue(style);
 
   useEffect(() => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ data, template, accent, qr: useQr, qrKind, persona } satisfies Saved)); } catch { /* storage unavailable */ }
-  }, [data, template, accent, useQr, qrKind, persona]);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ data, template, accent, qr: useQr, qrKind, style } satisfies Saved)); } catch { /* storage unavailable */ }
+  }, [data, template, accent, useQr, qrKind, style]);
 
   const qr = useMemo(() => {
     if (!useQr) return null;
@@ -122,19 +153,14 @@ export const VisitingCardMaker: React.FC = () => {
 
   const setField = (key: keyof CardData) => (event: React.ChangeEvent<HTMLInputElement>) => setData((current) => ({ ...current, [key]: event.target.value }));
 
-  /** Choosing who the card is for shows the designs that suit them. The example details change with it, but only while they are still an example. */
-  const choosePersona = (next: CardPersona | 'all') => {
-    setPersona(next);
-    const examples = Object.values(PERSONA_SAMPLES);
-    if (next !== 'all' && examples.some((example) => sameDetails(data, example))) setData(PERSONA_SAMPLES[next]);
-    const best = templatesFor(next);
-    if (best.length > 0 && (template === DEFAULT_CARD_TEMPLATE || !best.some((item) => item.id === template))) pick(best[0]!.id);
-  };
-
   const pick = (id: string) => {
     setTemplate(id);
     setAccent(getCardTemplate(id).accent);
   };
+
+  const setPart = (key: CardPart, shown: boolean) => setStyle((current) => ({ ...current, hidden: { ...current.hidden, [key]: shown ? undefined : true } }));
+  const setSize = (key: SizeKey, value: number) => setStyle((current) => ({ ...current, sizes: { ...current.sizes, [key]: value } }));
+  const sizesChanged = (Object.keys(style.sizes) as SizeKey[]).some((key) => style.sizes[key] !== 100);
 
   const render = useCallback((): Promise<Blob | null> => new Promise((resolve) => {
     const canvas = document.createElement('canvas');
@@ -142,9 +168,9 @@ export const VisitingCardMaker: React.FC = () => {
     canvas.height = CARD_H;
     const ctx = canvas.getContext('2d');
     if (!ctx) { resolve(null); return; }
-    drawCard(ctx, spec, data, accent, qr);
+    drawCard(ctx, spec, data, accent, qr, style);
     canvas.toBlob((blob) => resolve(blob), 'image/png');
-  }), [spec, data, accent, qr]);
+  }), [spec, data, accent, qr, style]);
 
   const fileBase = data.name.trim() || 'card';
 
@@ -172,7 +198,7 @@ export const VisitingCardMaker: React.FC = () => {
 
   const startAgain = () => {
     try { localStorage.removeItem(STORAGE_KEY); } catch { /* storage unavailable */ }
-    setData(SAMPLE); setPersona('all'); setTemplate(DEFAULT_CARD_TEMPLATE); setAccent(getCardTemplate(DEFAULT_CARD_TEMPLATE).accent); setUseQr(false); setQrKind('contact'); setMessage('');
+    setData(SAMPLE); setStyle(DEFAULT_STYLE); setTemplate(DEFAULT_CARD_TEMPLATE); setAccent(getCardTemplate(DEFAULT_CARD_TEMPLATE).accent); setUseQr(false); setQrKind('contact'); setMessage('');
   };
   const designName = CARD_TEMPLATES.find((item) => item.id === template)?.name ?? '';
 
@@ -183,16 +209,21 @@ export const VisitingCardMaker: React.FC = () => {
         <div className={optionsColumn}>
           <MakerSection step={1} title="Your details" summary={[data.name, data.company].filter((value) => value.trim()).join(' · ') || 'Not filled in'} openAlways openOnDesktop rememberAs="vcard-details">
             <div className="grid gap-x-6 gap-y-3 md:grid-cols-2 xl:grid-cols-3">
-              {FIELDS.map((field) => (
-                <label key={field.key} className="block text-xs font-semibold text-slate-700">
-                  {field.label}
-                  <input className={fieldClass} value={data[field.key]} maxLength={field.max} inputMode={field.mode} onChange={setField(field.key)} />
-                </label>
-              ))}
-              <label className="block text-xs font-semibold text-slate-700 md:col-span-2">
-                Address
-                <input className={fieldClass} value={data.address} maxLength={90} onChange={setField('address')} />
-              </label>
+              {PARTS.map((field) => {
+                const shown = !style.hidden[field.key];
+                return (
+                  <div key={field.key} className={field.wide ? 'md:col-span-2' : ''}>
+                    <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-700">
+                      <label htmlFor={`vc-${field.key}`}>{field.label}</label>
+                      <label className="inline-flex items-center gap-1 font-normal text-slate-500">
+                        <input type="checkbox" checked={shown} onChange={(event) => setPart(field.key, event.target.checked)} className="h-4 w-4 accent-orange-700" aria-label={`Show ${field.label} on the card`} />
+                        Show
+                      </label>
+                    </div>
+                    <input id={`vc-${field.key}`} className={`${fieldClass} ${shown ? '' : 'opacity-50'}`} value={data[field.key]} maxLength={field.max} inputMode={field.mode} placeholder={field.placeholder} onChange={setField(field.key)} />
+                  </div>
+                );
+              })}
               <div className="space-y-2">
                 <Toggle label="Add a QR code" hint="Scanning it saves your contact or opens your website." checked={useQr} onChange={setUseQr} />
                 {useQr && (
@@ -206,33 +237,62 @@ export const VisitingCardMaker: React.FC = () => {
                 )}
               </div>
             </div>
+            <p className="mt-2 text-[11px] text-slate-500">Untick Show to leave a line off the card without losing what you typed.</p>
           </MakerSection>
 
-          <MakerSection step={2} title="Design" summary={designName} openOnDesktop rememberAs="vcard-design">
-            <div className="mb-3">
-              <p className="mb-1 text-xs font-semibold text-slate-700">Who is the card for?</p>
-              <ChoiceButtons label="Who is the card for?" value={persona} onChange={(value) => choosePersona(value as CardPersona | 'all')} options={[{ value: 'all', label: 'Everyone' }, ...CARD_PERSONAS.map((item) => ({ value: item.id, label: item.label }))]} />
-              <p className="mt-1 text-[11px] text-slate-500">{persona === 'all' ? 'Every design is shown. Choose who the card is for to see the best fit first.' : `${CARD_PERSONAS.find((item) => item.id === persona)?.hint}. The best fit is first.`}</p>
-            </div>
+          <MakerSection step={2} title="Layout" summary={designName} openOnDesktop rememberAs="vcard-design">
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
-              {templatesFor(persona).map((item) => (
+              {CARD_TEMPLATES.map((item) => (
                 <li key={item.id}>
                   <button type="button" onClick={() => pick(item.id)} aria-pressed={item.id === template}
                     className={`w-full rounded-lg border p-1.5 text-left transition ${item.id === template ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
-                    <CardThumb spec={item} data={deferredData} accent={item.id === template ? deferredAccent : item.accent} />
+                    <CardThumb spec={item} data={deferredData} accent={item.id === template ? deferredAccent : item.accent} style={deferredStyle} />
                     <span className="mt-1 block text-xs font-bold text-slate-900">{item.name}</span>
                     <span className="block text-[11px] leading-tight text-slate-500">{item.blurb}</span>
                   </button>
                 </li>
               ))}
             </ul>
-            {spec.colour && (
-              <label className="mt-3 flex items-center gap-3 text-xs font-semibold text-slate-700">
-                Colour
-                <ColorField value={accent} onChange={setAccent} label="Card colour" className="h-10 w-14" />
-                <button type="button" onClick={() => setAccent(spec.accent)} className="text-xs font-semibold text-orange-700 underline">Reset colour</button>
-              </label>
-            )}
+          </MakerSection>
+
+          <MakerSection step={3} title="Look" summary={[style.font === 'own' ? '' : FONT_NAMES[style.font], style.paper === 'own' ? '' : PAPER_NAMES[style.paper]].filter(Boolean).join(' · ') || 'As the layout'} openOnDesktop rememberAs="vcard-look">
+            <div className="space-y-3">
+              {spec.colour && (
+                <label className="flex items-center gap-3 text-xs font-semibold text-slate-700">
+                  Colour
+                  <ColorField value={accent} onChange={setAccent} label="Card colour" className="h-10 w-14" />
+                  <button type="button" onClick={() => setAccent(spec.accent)} className="text-xs font-semibold text-orange-700 underline">Reset colour</button>
+                </label>
+              )}
+              <div><p className="mb-1 text-xs font-semibold text-slate-700">Font</p>
+                <ChoiceButtons label="Font" value={style.font} onChange={(value) => setStyle((current) => ({ ...current, font: value as CardStyle['font'] }))} options={[{ value: 'own', label: 'As the layout' }, ...Object.entries(FONT_NAMES).map(([value, label]) => ({ value, label }))]} /></div>
+              <div><p className="mb-1 text-xs font-semibold text-slate-700">Paper</p>
+                <ChoiceButtons label="Paper" value={style.paper} onChange={(value) => setStyle((current) => ({ ...current, paper: value as CardStyle['paper'] }))} options={[{ value: 'own', label: 'As the layout' }, ...Object.entries(PAPER_NAMES).map(([value, label]) => ({ value, label }))]} /></div>
+              <div><p className="mb-1 text-xs font-semibold text-slate-700">Coloured areas</p>
+                <ChoiceButtons label="Coloured areas" value={style.fill} onChange={(value) => setStyle((current) => ({ ...current, fill: value as CardStyle['fill'] }))} options={[{ value: 'own', label: 'As the layout' }, { value: 'solid', label: 'One colour' }, { value: 'gradient', label: 'Gradient' }]} /></div>
+              <div><p className="mb-1 text-xs font-semibold text-slate-700">Margins</p>
+                <ChoiceButtons label="Margins" value={style.margin} onChange={(value) => setStyle((current) => ({ ...current, margin: value as CardStyle['margin'] }))} options={[{ value: 'tight', label: 'Tight' }, { value: 'normal', label: 'Normal' }, { value: 'roomy', label: 'Roomy' }]} /></div>
+              <div><p className="mb-1 text-xs font-semibold text-slate-700">Name weight</p>
+                <ChoiceButtons label="Name weight" value={style.nameWeight} onChange={(value) => setStyle((current) => ({ ...current, nameWeight: value as CardStyle['nameWeight'] }))} options={[{ value: 'bold', label: 'Bold' }, { value: 'regular', label: 'Regular' }]} /></div>
+              <div><p className="mb-1 text-xs font-semibold text-slate-700">Short line under the name</p>
+                <ChoiceButtons label="Short line under the name" value={style.rule} onChange={(value) => setStyle((current) => ({ ...current, rule: value as CardStyle['rule'] }))} options={[{ value: 'own', label: 'As the layout' }, { value: 'on', label: 'Show' }, { value: 'off', label: 'Hide' }]} /></div>
+              <Toggle label="Line under the company or shop name in italics" checked={style.italicLine} onChange={(value) => setStyle((current) => ({ ...current, italicLine: value }))} />
+              <div><p className="mb-1 text-xs font-semibold text-slate-700">Name</p>
+                <ChoiceButtons label="Name" value={style.caps} onChange={(value) => setStyle((current) => ({ ...current, caps: value as CardStyle['caps'] }))} options={[{ value: 'own', label: 'As the layout' }, { value: 'on', label: 'CAPITALS' }, { value: 'off', label: 'Normal' }]} /></div>
+            </div>
+          </MakerSection>
+
+          <MakerSection step={4} title="Sizes" summary={sizesChanged ? 'Changed' : 'As the layout'} rememberAs="vcard-sizes">
+            <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+              {SIZES.map((item) => (
+                <label key={item.key} className="block text-xs font-semibold text-slate-700">
+                  {item.label}: {style.sizes[item.key]}%
+                  <input type="range" min={SIZE_MIN} max={SIZE_MAX} step={5} value={style.sizes[item.key]} onChange={(event) => setSize(item.key, Number(event.target.value))} className="w-full accent-orange-700" />
+                </label>
+              ))}
+            </div>
+            {sizesChanged && <button type="button" onClick={() => setStyle((current) => ({ ...current, sizes: DEFAULT_STYLE.sizes }))} className="mt-2 text-xs font-semibold text-orange-700 underline">Reset sizes</button>}
+            <p className="mt-2 text-[11px] text-slate-500">Text shrinks to fit when it is too wide. The QR code size only matters when the QR code is on.</p>
           </MakerSection>
 
           <ToolNotes folded items={[
@@ -254,10 +314,10 @@ export const VisitingCardMaker: React.FC = () => {
                 </div>
               </div>
             )}
-            fullView={<CardCanvas spec={spec} data={deferredData} accent={deferredAccent} qr={deferredQr} fit="calc(100vh - 4.5rem)" />}
+            fullView={<CardCanvas spec={spec} data={deferredData} accent={deferredAccent} qr={deferredQr} style={deferredStyle} fit="calc(100vh - 4.5rem)" />}
             extras={<><ClearSavedButton compact onClear={startAgain} />{message && <p role="alert" className="w-full text-xs font-semibold text-red-700">{message}</p>}</>}
           >
-            <CardCanvas spec={spec} data={deferredData} accent={deferredAccent} qr={deferredQr} />
+            <CardCanvas spec={spec} data={deferredData} accent={deferredAccent} qr={deferredQr} style={deferredStyle} />
           </MakerPreview>
         </div>
       </div>

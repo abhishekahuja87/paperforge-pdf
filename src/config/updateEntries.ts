@@ -28,8 +28,8 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-06',
     path: '/visiting-card-maker',
     tool: 'Visiting Card Maker',
-    title: 'Visiting card designs for shop owners, business owners, company staff, doctors and freelancers',
-    summary: 'Choose who the card is for and see the best-fit designs first. 13 new designs: shop cards with the shop name as the big line, executive cards with two columns, monogram cards for owners and founders, and labelled side-panel cards for doctors, lawyers and accountants. New optional lines for a tagline, a second phone or WhatsApp number, and a GSTIN or registration number.',
+    title: 'Visiting cards: new layouts, a line under the shop name, and control over every part',
+    summary: 'Seventeen layouts that really differ (a huge two-line name, round icons, a shop board and signboard, executive, monogram, labelled panel). Designs that only differed in colour are gone, because you can now change the colour, font, paper, coloured areas, margins and name weight on any layout. Set the size of the name, title, company, the new line under the company or shop name, the contact lines and the QR code, and untick Show to leave any line off. A second phone and GSTIN can be added. Cards you saved with a removed design open as its replacement.',
   },
   {
     date: '2026-12-06',
