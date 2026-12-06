@@ -7,9 +7,9 @@ import { optionsColumn } from '../../common/MakerColumns';
 import { MakerPreview, actionButton, iconButton } from '../../common/MakerPreview';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
-import { fieldClass } from '../../common/FieldKit';
+import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
 import { CARD_H, CARD_W, drawCard, type CardData } from '../../../lib/cards/cardRender';
-import { CARD_TEMPLATES, DEFAULT_CARD_TEMPLATE, getCardTemplate, isCardTemplateId } from '../../../lib/cards/cardTemplates';
+import { CARD_PERSONAS, CARD_TEMPLATES, DEFAULT_CARD_TEMPLATE, getCardTemplate, isCardTemplateId, templatesFor, type CardPersona } from '../../../lib/cards/cardTemplates';
 import { buildCardPdf, type CardPdfMode } from '../../../lib/cards/cardPdf';
 import { encodeQr } from '../../../lib/qr/encoder';
 import { contactPayload, urlPayload } from '../../../lib/qr/payloads';
@@ -30,12 +30,23 @@ const SAMPLE: CardData = {
   email: 'aarav@brightside.example',
   website: 'www.brightside.example',
   address: '12 MG Road, Bengaluru 560001',
+  tagline: '', phone2: '', taxId: '',
 };
 
-interface Saved { data: CardData; template: string; accent: string; qr: boolean; qrKind: 'contact' | 'website' }
+/** An example for each kind of person, so the designs for them are shown with the details they would really have. Made-up names. */
+const PERSONA_SAMPLES: Record<CardPersona, CardData> = {
+  shop: { name: 'Ramesh Gupta', title: 'Proprietor', company: 'Gupta General Store', phone: '+91 98765 43210', phone2: '+91 99887 76655', email: 'guptastore@example.com', website: '', address: 'Shop 4, Main Market, Jaipur 302001', tagline: 'Groceries · Stationery · Home delivery', taxId: 'GSTIN 08ABCDE1234F1Z5' },
+  business: { name: 'Neha Kapoor', title: 'Founder and Managing Director', company: 'Kapoor Textiles Pvt Ltd', phone: '+91 98200 11223', phone2: '', email: 'neha@kapoortextiles.example', website: 'www.kapoortextiles.example', address: 'Plot 18, Sector 7, Surat 395003', tagline: 'Export quality fabrics since 1998', taxId: '' },
+  company: { name: 'Aarav Mehta', title: 'Senior Manager, Operations', company: 'Northwind Logistics', phone: '+91 98765 43210', phone2: '', email: 'aarav.mehta@northwind.example', website: 'www.northwind.example', address: 'Tower B, Andheri East, Mumbai 400069', tagline: '', taxId: '' },
+  professional: { name: 'Dr. Sunita Rao', title: 'Consultant Physician, MBBS, MD', company: 'Rao Clinic', phone: '+91 98450 67890', phone2: '', email: 'appointments@raoclinic.example', website: '', address: '21 Park Road, Mysuru 570001', tagline: 'Mon to Sat, 10 am to 7 pm', taxId: 'Reg. No. KMC 45821' },
+  creative: SAMPLE,
+};
+const sameDetails = (a: CardData, b: CardData) => (Object.keys(a) as (keyof CardData)[]).every((key) => a[key] === b[key]);
+
+interface Saved { data: CardData; template: string; accent: string; qr: boolean; qrKind: 'contact' | 'website'; persona: CardPersona | 'all' }
 
 function readSaved(): Saved {
-  const base: Saved = { data: SAMPLE, template: DEFAULT_CARD_TEMPLATE, accent: getCardTemplate(DEFAULT_CARD_TEMPLATE).accent, qr: false, qrKind: 'contact' };
+  const base: Saved = { data: SAMPLE, template: DEFAULT_CARD_TEMPLATE, accent: getCardTemplate(DEFAULT_CARD_TEMPLATE).accent, qr: false, qrKind: 'contact', persona: 'all' };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return base;
@@ -46,6 +57,7 @@ function readSaved(): Saved {
       accent: typeof saved.accent === 'string' && /^#[0-9a-f]{6}$/i.test(saved.accent) ? saved.accent : base.accent,
       qr: saved.qr === true,
       qrKind: saved.qrKind === 'website' ? 'website' : 'contact',
+      persona: CARD_PERSONAS.some((item) => item.id === saved.persona) ? (saved.persona as CardPersona) : 'all',
     };
   } catch { return base; }
 }
@@ -71,6 +83,9 @@ const FIELDS: { key: keyof CardData; label: string; max: number; mode?: 'tel' | 
   { key: 'phone', label: 'Phone', max: 30, mode: 'tel' },
   { key: 'email', label: 'Email', max: 60, mode: 'email' },
   { key: 'website', label: 'Website', max: 60, mode: 'url' },
+  { key: 'phone2', label: 'Second phone or WhatsApp (optional)', max: 30, mode: 'tel' },
+  { key: 'tagline', label: 'What you do, in one line (optional)', max: 60 },
+  { key: 'taxId', label: 'GSTIN or registration no. (optional)', max: 40 },
 ];
 
 export const VisitingCardMaker: React.FC = () => {
@@ -80,6 +95,7 @@ export const VisitingCardMaker: React.FC = () => {
   const [accent, setAccent] = useState(initial.accent);
   const [useQr, setUseQr] = useState(initial.qr);
   const [qrKind, setQrKind] = useState<'contact' | 'website'>(initial.qrKind);
+  const [persona, setPersona] = useState<CardPersona | 'all'>(initial.persona);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -88,8 +104,8 @@ export const VisitingCardMaker: React.FC = () => {
   const deferredAccent = useDeferredValue(accent);
 
   useEffect(() => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ data, template, accent, qr: useQr, qrKind } satisfies Saved)); } catch { /* storage unavailable */ }
-  }, [data, template, accent, useQr, qrKind]);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ data, template, accent, qr: useQr, qrKind, persona } satisfies Saved)); } catch { /* storage unavailable */ }
+  }, [data, template, accent, useQr, qrKind, persona]);
 
   const qr = useMemo(() => {
     if (!useQr) return null;
@@ -105,6 +121,15 @@ export const VisitingCardMaker: React.FC = () => {
 
 
   const setField = (key: keyof CardData) => (event: React.ChangeEvent<HTMLInputElement>) => setData((current) => ({ ...current, [key]: event.target.value }));
+
+  /** Choosing who the card is for shows the designs that suit them. The example details change with it, but only while they are still an example. */
+  const choosePersona = (next: CardPersona | 'all') => {
+    setPersona(next);
+    const examples = Object.values(PERSONA_SAMPLES);
+    if (next !== 'all' && examples.some((example) => sameDetails(data, example))) setData(PERSONA_SAMPLES[next]);
+    const best = templatesFor(next);
+    if (best.length > 0 && (template === DEFAULT_CARD_TEMPLATE || !best.some((item) => item.id === template))) pick(best[0]!.id);
+  };
 
   const pick = (id: string) => {
     setTemplate(id);
@@ -147,7 +172,7 @@ export const VisitingCardMaker: React.FC = () => {
 
   const startAgain = () => {
     try { localStorage.removeItem(STORAGE_KEY); } catch { /* storage unavailable */ }
-    setData(SAMPLE); setTemplate(DEFAULT_CARD_TEMPLATE); setAccent(getCardTemplate(DEFAULT_CARD_TEMPLATE).accent); setUseQr(false); setQrKind('contact'); setMessage('');
+    setData(SAMPLE); setPersona('all'); setTemplate(DEFAULT_CARD_TEMPLATE); setAccent(getCardTemplate(DEFAULT_CARD_TEMPLATE).accent); setUseQr(false); setQrKind('contact'); setMessage('');
   };
   const designName = CARD_TEMPLATES.find((item) => item.id === template)?.name ?? '';
 
@@ -184,8 +209,13 @@ export const VisitingCardMaker: React.FC = () => {
           </MakerSection>
 
           <MakerSection step={2} title="Design" summary={designName} openOnDesktop rememberAs="vcard-design">
+            <div className="mb-3">
+              <p className="mb-1 text-xs font-semibold text-slate-700">Who is the card for?</p>
+              <ChoiceButtons label="Who is the card for?" value={persona} onChange={(value) => choosePersona(value as CardPersona | 'all')} options={[{ value: 'all', label: 'Everyone' }, ...CARD_PERSONAS.map((item) => ({ value: item.id, label: item.label }))]} />
+              <p className="mt-1 text-[11px] text-slate-500">{persona === 'all' ? 'Every design is shown. Choose who the card is for to see the best fit first.' : `${CARD_PERSONAS.find((item) => item.id === persona)?.hint}. The best fit is first.`}</p>
+            </div>
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
-              {CARD_TEMPLATES.map((item) => (
+              {templatesFor(persona).map((item) => (
                 <li key={item.id}>
                   <button type="button" onClick={() => pick(item.id)} aria-pressed={item.id === template}
                     className={`w-full rounded-lg border p-1.5 text-left transition ${item.id === template ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
