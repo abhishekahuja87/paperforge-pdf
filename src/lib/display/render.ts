@@ -4,6 +4,7 @@ import { renderAsync } from 'docx-preview';
 import html2canvas from 'html2canvas';
 import type { DisplaySlide, DisplaySourceKind } from './types';
 import { PDFJS_ASSETS } from '../pdf/pdfjsAssets';
+import { renderPptx } from './pptx';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -122,6 +123,11 @@ async function renderDocx(file: File): Promise<DisplaySlide[]> {
   }
 }
 
+async function renderPresentation(file: File): Promise<DisplaySlide[]> {
+  const images = await renderPptx(file);
+  return images.map((image, index) => ({ ...createSlide(file.name, 'pptx', index + 1, image.dataUrl), included: !image.hidden, warnings: image.warnings }));
+}
+
 async function renderImage(file: File): Promise<DisplaySlide[]> {
   let bitmap: ImageBitmap;
   try {
@@ -153,6 +159,11 @@ export async function renderDisplayFile(file: File): Promise<DisplaySlide[]> {
     file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
     || extension === 'docx'
   ) return renderDocx(file);
+  if (
+    file.type === 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    || extension === 'pptx'
+  ) return renderPresentation(file);
+  if (extension === 'ppt') throw new Error('Old .ppt files cannot be read. In PowerPoint, choose Save As and pick .pptx, then add it again.');
   if (file.type.startsWith('image/') || !file.type) return renderImage(file);
-  throw new Error('Choose a PDF, DOCX Word document, or an image supported by your browser.');
+  throw new Error('Choose a PDF, a Word (.docx) or PowerPoint (.pptx) file, or an image supported by your browser.');
 }

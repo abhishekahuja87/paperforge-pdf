@@ -37,7 +37,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'lucky-draw-display': ['lucky draw', 'raffle draw', 'draw winners', 'ticket draw', 'raffle picker'],
   'team-scoreboard-display': ['team scoreboard', 'scoreboard', 'house points', 'quiz score', 'score keeper'],
   'classroom-seating-plan-display': ['seating plan', 'seating chart', 'class seating', 'random seats', 'seat allocation'],
-  'display-studio': ['slideshow from pdf', 'present pdf fullscreen', 'digital signage', 'shop display screen', 'classroom slideshow', 'auto advance slides'],
+  'display-studio': ['present ppt in browser', 'present powerpoint without powerpoint', 'open pptx online', 'pptx viewer', 'present my own ppt', 'ppt slideshow with timer', 'slideshow from pdf', 'present pdf fullscreen', 'digital signage', 'shop display screen', 'classroom slideshow', 'auto advance slides'],
   'image-compressor': ['reduce image size', 'compress jpg', 'compress png', 'photo under 100kb', 'make photo smaller', 'reduce photo size for form'],
   'image-converter': ['jpg to png', 'png to jpg', 'webp to jpg', 'heic to jpg', 'convert photo format'],
   'image-resizer': ['resize photo', 'passport photo size', 'signature size', 'exam photo size', 'photo to 20kb', 'resize image in kb', 'change image dimensions', 'resize in pixels', 'signature resizer', '20kb image converter', 'resize signature', 'increase image size in kb', 'image between 10kb and 20kb'],

@@ -18,6 +18,13 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-06',
+    path: '/display-studio',
+    tool: 'Display & Presentation',
+    title: 'Present your own PowerPoint in the browser',
+    summary: 'Add a .pptx file next to PDF and Word files and show it full screen, with a timer or by hand with the arrow keys, a clicker or a Bluetooth pen. No PowerPoint needed and nothing is uploaded. Text, pictures, shapes and tables are drawn; animations, video, charts and SmartArt are not, and the tool tells you what it could not show. The PowerPoint makers now link to it too.',
+  },
+  {
     date: '2026-12-05',
     path: '/then-and-now-video-maker',
     tool: 'Then vs Now Video Maker',

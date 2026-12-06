@@ -291,11 +291,11 @@
   },
   "displayPage": {
     "title": "Display & Presentation",
-    "subtitle": "Turn PDFs, Word documents, and images into a browser-based fullscreen slideshow for lessons, events, photo frames, and in-store displays.",
+    "subtitle": "Present a PowerPoint, PDF or Word file in your browser, with no PowerPoint needed, or turn files and images into a fullscreen slideshow for lessons, events, photo frames, and in-store displays.",
     "choose": "Choose files or drop them here",
     "preparing": "Preparing slides...",
-    "hint": "PDF, DOCX, or images · up to 100 MB per file",
-    "empty": "Add files to preview their pages and build a playlist. You can exclude individual pages without changing the original files.",
+    "hint": "PowerPoint (.pptx), PDF, Word (.docx) or images · up to 100 MB per file",
+    "empty": "Add a PowerPoint, PDF, Word file or images to preview the slides and present them. You can skip individual slides without changing the original files.",
     "privacy": "Files are rendered locally in browser memory and are not uploaded. The playlist is temporary and is cleared when you close or refresh this page.",
     "faq": [
       [
@@ -303,8 +303,20 @@
         "No. Your files are rendered in this browser and kept in the current page. They are not uploaded; closing or refreshing the page clears the playlist."
       ],
       [
+        "Can I present my own PowerPoint in the browser without PowerPoint?",
+        "Yes. Add your .pptx file and it opens as slides you can show full screen, with a timer, or move through by hand with the arrow keys, a clicker or a Bluetooth pen. It works on a laptop without PowerPoint, on a phone or on a TV browser. Nothing is uploaded."
+      ],
+      [
+        "Will my PowerPoint look exactly the same?",
+        "Most decks look right: text, pictures, shapes, tables, colours and slide order. The slides are drawn as pictures, so animations, transitions, video and sound do not play, and charts and SmartArt show as a grey box. Fonts that are not on your device are replaced by a similar one, so text can wrap a little differently. For an exact copy, use Save As PDF in PowerPoint and add the PDF instead."
+      ],
+      [
+        "Can I use it for a deck with a hidden slide?",
+        "Hidden slides are added but switched off, so they are skipped during the show. Tick Show on that slide if you want it."
+      ],
+      [
         "Which files can I display?",
-        "PDFs, .docx Word documents, and image formats that the current browser can decode. PDF and DOCX pages become separate slides. A browser-supported image becomes one still slide; animated images are not played as animation. Password-protected PDFs must be unlocked before use."
+        "PowerPoint (.pptx) decks, PDFs, .docx Word documents, and image formats that the current browser can decode. Each PowerPoint slide, PDF page and Word page becomes a separate slide. Old .ppt files must be saved as .pptx first. A browser-supported image becomes one still slide; animated images are not played as animation. Password-protected PDFs must be unlocked before use."
       ],
       [
         "How do I remove a page from the show?",
@@ -742,11 +754,11 @@
     },
     "display-studio": {
       "title": "Display & Presentation",
-      "useCase": "For screens & shops",
-      "description": "Turn PDFs, Word files and images into a fullscreen slideshow for a TV, kiosk or shop screen. Reorder or skip slides, add captions, set the time for each slide, pick fade or zoom transitions, loop or shuffle, and show a clock and date while keeping the screen awake.",
+      "useCase": "Present PowerPoint, PDF or Word",
+      "description": "Present your own PowerPoint, PDF or Word file in the browser, with no PowerPoint needed, or turn files and images into a fullscreen slideshow for a TV, kiosk or shop screen. Reorder or skip slides, add captions, set the time for each slide, pick fade or zoom transitions, loop or shuffle, and show a clock and date while keeping the screen awake.",
       "highlights": [
         "Fullscreen playback",
-        "PDF, Word & images",
+        "PowerPoint, PDF, Word & images",
         "Timing & transitions",
         "Loop & shuffle",
         "Clock & date"

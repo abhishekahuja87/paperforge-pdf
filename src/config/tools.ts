@@ -372,14 +372,14 @@ const CORE_TOOLS: ToolItem[] = [
   {
     id: 'display-studio',
     title: 'Display & Presentation',
-    description: 'Present PDF pages, Word documents, and images as a timed fullscreen show.',
+    description: 'Present your own PowerPoint, PDF or Word file in the browser, or show images as a timed fullscreen slideshow.',
     category: 'display',
     path: '/display-studio',
     icon: 'presentation',
     isPopularInternet: true,
     isAvailable: true,
     tier: 'workspace',
-    keywords: ['display', 'presentation', 'slideshow', 'classroom', 'tv', 'signage', 'advertising', 'clock', 'fullscreen', 'pdf', 'docx', 'image'],
+    keywords: ['display', 'presentation', 'present powerpoint', 'present ppt online', 'pptx viewer', 'slideshow', 'classroom', 'tv', 'signage', 'advertising', 'clock', 'fullscreen', 'pdf', 'docx', 'pptx', 'ppt', 'image'],
   },
   {
     id: 'pos-invoice-studio',

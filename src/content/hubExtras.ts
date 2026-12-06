@@ -438,6 +438,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
   },
   "/powerpoint-makers": {
     tasks: [
+      { task: "Present a PowerPoint I already have, in the browser", tool: "display-studio", name: "Display & Presentation", note: "Add your .pptx, PDF or Word file and show it full screen, with a timer or a clicker. No PowerPoint needed." },
       { task: "Make a presentation in PowerPoint", tool: "text-to-powerpoint-maker", name: "Text to PowerPoint Maker", note: "A short talk, a how-to or a report with a table." },
       { task: "Make a pitch deck in PowerPoint", tool: "pitch-deck-powerpoint-maker", name: "Pitch Deck PowerPoint Maker", note: "A startup pitch and a product launch." },
       { task: "Make a business proposal deck in PowerPoint", tool: "business-proposal-powerpoint-maker", name: "Business Proposal PowerPoint Maker", note: "A client proposal and a company profile." },
@@ -452,6 +453,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
       { who: "Teachers and tutors", text: "Make lesson slides, a revision deck or a quiz with the answers after each question." },
       { who: "Students", text: "Make school project or seminar slides with an aim, method, results and conclusion." },
       { who: "Teams, schools and societies", text: "Share a weekly status update, or show an event programme on the stage screen." },
+      { who: "Anyone with a deck and no PowerPoint", text: "Open your own .pptx in Display & Presentation and show it full screen from a laptop, a phone or a TV browser, with a clicker or a timer." },
     ],
   },
   "/excel-template-makers": {

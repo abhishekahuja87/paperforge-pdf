@@ -538,3 +538,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L181 | PowerPoint makers: Present button, full screen show, keys/clicker/swipe, timer moves on by itself and pauses on black screen, loop, Test your clicker, Esc exits | | |
 | L197 | Product Comparison Video Maker: starters, example, 2 to 4 products, notes, better value marked, recap and score, clean photo, make and save the video, reload keeps text not photos | | |
 | L198 | Then vs Now Video Maker: photos and clips, trim, side by side and one after another, dates and gap, sources for quotes, clip sound and music, long clip, nothing saved | | |
+| L199 | Display & Presentation: add a PowerPoint (.pptx), slides drawn, warnings for chart and SmartArt, hidden slide off, .ppt message, present with timer and keys, links from PowerPoint pages | | |
