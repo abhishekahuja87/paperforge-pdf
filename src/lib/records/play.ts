@@ -449,11 +449,11 @@ const tracingSheet: SheetDef = {
   id: 'handwriting-tracing-sheet-printable', label: 'Tracing sheet', hint: 'Letters, numbers, words and names to trace', path: '/handwriting-tracing-sheet-printable', landscape: false,
   fields: [
     { type: 'list', key: 'rows', label: 'What to trace', hint: 'One line for each row, such as A B C D, 1 2 3 4 5 or a word. Up to 12. Not used when a class list is filled in below.', max: 12 },
-    { type: 'list', key: 'names', label: 'Names (one page for each child)', hint: 'Optional. One name per line. Each child gets a page with their own name to trace, so a teacher can print a whole class at once. Names are never saved in your browser.', max: 60, noSave: true },
+    { type: 'list', key: 'names', label: 'Names (one page for each child)', hint: 'Optional. When filled in, this replaces the rows above. One name per line. Each child gets a page with their own name to trace, so a teacher can print a whole class at once. Names are never saved in your browser.', max: 60, noSave: true },
     { type: 'select', key: 'size', label: 'Letter size', options: [{ value: '30', label: 'Large (age 4 to 5)' }, { value: '22', label: 'Medium' }, { value: '16', label: 'Small' }] },
     { type: 'select', key: 'style', label: 'Rows', options: [{ value: 'trace', label: 'Grey to trace, then a blank row' }, { value: 'trace-only', label: 'Grey to trace only' }, { value: 'blank', label: 'Blank lines only' }] },
     { type: 'toggle', key: 'strokes', label: 'Start with pre-writing patterns (dots to join: lines, slants, zigzags, waves)' },
-    { type: 'toggle', key: 'name', label: 'Name and date lines' },
+    { type: 'toggle', key: 'name', label: 'Name and date lines (not used with a class list, which prints each name)' },
   ],
   defaults: { rows: 'A B C D E\na b c d e\n1 2 3 4 5\nCat   Dog   Sun', names: '', size: '22', style: 'trace', strokes: false, name: true },
   build: (v, common) => {

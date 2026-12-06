@@ -26,6 +26,13 @@ export const ENTRIES: SiteUpdate[] = [
   },
   {
     date: '2026-12-06',
+    path: '/handwriting-tracing-sheet-printable',
+    tool: 'Handwriting Tracing Sheet',
+    title: 'Tracing sheet: clearer labels for the class list',
+    summary: 'The class list now says it replaces the rows above, and the name and date lines option says it is not used when names are listed.',
+  },
+  {
+    date: '2026-12-06',
     path: '/lecture-video-to-notes-pdf',
     tool: 'Lecture Video to Notes PDF',
     title: 'New: turn a lecture or class recording into a PDF of its slides',
