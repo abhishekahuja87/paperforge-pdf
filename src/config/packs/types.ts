@@ -45,7 +45,7 @@ const MEDIA_KINDS = new Set([
   'audioCutter', 'audioConverter', 'audioCompress', 'audioExtract', 'audioVideoMp3', 'audioSpeed', 'audioPitch', 'audioReverse', 'audioLooper', 'audioVolume',
   'audioBass', 'audioEqualizer', 'audioEcho', 'audioReverb', 'audioBitrate', 'audioRecorder', 'audioMetronome', 'audioNoise', 'audioBinaural',
   'globeVideo', 'writingVideo', 'sequenceVideo', 'slidesVideo', 'regionMapVideo', 'chartVideo', 'photoStory', 'tapCaptions', 'audioClip', 'appDemo',
-  'speakCaptions', 'videoCompress', 'subtitleBurn', 'voiceClean', 'screenRec', 'teleprompter', 'whiteboardRec', 'beforeAfter', 'productCompare', 'thenNow', 'videoBlur',
+  'speakCaptions', 'videoCompress', 'subtitleBurn', 'voiceClean', 'screenRec', 'teleprompter', 'whiteboardRec', 'beforeAfter', 'productCompare', 'thenNow', 'lectureNotes', 'videoBlur',
 ]);
 /** PDF tools moved to the same layout (options left, a sticky result panel right). */
 const PDF_KINDS = new Set(['grayscalePdf', 'extractPdfImages', 'pdfTable', 'whatsappChat', 'signPdf', 'docScanner', 'bookletMaker', 'resizePdf', 'redactPdf', 'fillPdf', 'makeFillable', 'smartSplit', 'batesNumber']);

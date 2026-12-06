@@ -28,7 +28,7 @@ export type Field =
   | { type: 'toggle'; key: string; label: string; hint?: string }
   | { type: 'select'; key: string; label: string; options: { value: string; label: string }[] }
   /** Several short lines, one per line in a box. `max` is the number of lines kept. */
-  | { type: 'list'; key: string; label: string; hint?: string; placeholder?: string; max: number };
+  | { type: 'list'; key: string; label: string; hint?: string; placeholder?: string; max: number; /** Names of people: never kept in the browser. */ noSave?: boolean };
 
 /** One sheet of a family: its address, its form and the function that draws its pages. */
 export interface SheetDef {

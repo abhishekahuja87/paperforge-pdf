@@ -55,6 +55,7 @@ import whiteboardrec from './packs/whiteboardrec.en.json';
 import beforeafter from './packs/beforeafter.en.json';
 import compare from './packs/compare.en.json';
 import thennow from './packs/thennow.en.json';
+import lecture from './packs/lecture.en.json';
 import bulkcertificates from './packs/bulkcertificates.en.json';
 import reportcards from './packs/reportcards.en.json';
 import pdftable from './packs/pdftable.en.json';
@@ -79,7 +80,7 @@ import featuresDepth from './depth/features.en.json';
  * sections keyed by tool id or guide key, so adding a pack never touches the base file.
  * To add a pack: create ./packs/<name>.en.json (and its catalog file, see core.ts), import it here and add it to PACKS.
  */
-const PACKS = [careers, students, freelancers, stationery, planners, care, records, secure, qr, vcard, flashcards, privacy, shops, household, sports, fitness, screens, classroom, explainers, bizcards, hiring, kids, teach, clean, sheets, makers, docs, toolkit, safeshare, unlimited, devtools, more, globe, globePages, writing, sequence, slides, regionmap, chartvideo, photostory, tapcaptions, audioclip, audiotools, appdemo, speakcaptions, videocompress, subtitleburn, voiceclean, bgremove, screenrec, whatsappchat, teleprompter, whiteboardrec, beforeafter, compare, thennow, bulkcertificates, reportcards, pdftable, omrgrader, videoblur, reviewsign, bulkletters, workbooks, worddocs, ppt, invites, catalogue];
+const PACKS = [careers, students, freelancers, stationery, planners, care, records, secure, qr, vcard, flashcards, privacy, shops, household, sports, fitness, screens, classroom, explainers, bizcards, hiring, kids, teach, clean, sheets, makers, docs, toolkit, safeshare, unlimited, devtools, more, globe, globePages, writing, sequence, slides, regionmap, chartvideo, photostory, tapcaptions, audioclip, audiotools, appdemo, speakcaptions, videocompress, subtitleburn, voiceclean, bgremove, screenrec, whatsappchat, teleprompter, whiteboardrec, beforeafter, compare, thennow, lecture, bulkcertificates, reportcards, pdftable, omrgrader, videoblur, reviewsign, bulkletters, workbooks, worddocs, ppt, invites, catalogue];
 type Pack = (typeof PACKS)[number];
 
 type UnionToIntersection<U> = (U extends unknown ? (value: U) => void : never) extends (value: infer I) => void ? I : never;

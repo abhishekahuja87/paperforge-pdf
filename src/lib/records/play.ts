@@ -1,5 +1,5 @@
 import type { Sheet } from '../paper/geometry';
-import { INK, clamp, fitText, flag, line, lines, makePages, num, str, text, titleBar, type Ctx } from './draw';
+import { INK, clamp, fitText, flag, line, lines, makePages, num, pageBox, str, text, titleBar, type Ctx } from './draw';
 import { randInt, rng, shuffle } from './rng';
 import { blank } from './simple';
 import type { Family, SheetDef, Values } from './types';
@@ -419,27 +419,72 @@ const sudokuSheet: SheetDef = {
 
 /* ---------- Handwriting and tracing ---------- */
 
+/** Dots along a path, evenly spaced, for the pre-writing patterns. */
+function dotPath(c: Ctx, points: [number, number][], gap: number): void {
+  let next = 0;
+  for (let i = 1; i < points.length; i += 1) {
+    const [x1, y1] = points[i - 1]!, [x2, y2] = points[i]!;
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    while (next <= len) {
+      const t = len ? next / len : 0;
+      c.items.push({ t: 'dot', x: Math.round((x1 + (x2 - x1) * t) * 1000) / 1000, y: Math.round((y1 + (y2 - y1) * t) * 1000) / 1000, r: 0.4, c: '#999999' });
+      next += gap;
+    }
+    next -= len;
+  }
+}
+
+/** One row of pre-writing practice: standing lines, slants, zigzags or waves, as dots to join with a pencil. */
+function strokeRow(c: Ctx, kind: number, y: number, h: number): void {
+  const pad = h * 0.12, top = y + pad, bottom = y + h - pad, gap = 2.4;
+  const pts: [number, number][][] = [];
+  if (kind === 0) for (let x = c.x + 6; x < c.x + c.w - 4; x += 9) pts.push([[x, top], [x, bottom]]);
+  else if (kind === 1) for (let x = c.x + 4; x < c.x + c.w - 10; x += 11) pts.push([[x, bottom], [x + 6, top]]);
+  else if (kind === 2) { const zig: [number, number][] = []; let up = false; for (let x = c.x + 4; x < c.x + c.w - 4; x += 7) { zig.push([x, up ? top : bottom]); up = !up; } pts.push(zig); }
+  else { const wave: [number, number][] = []; for (let x = c.x + 4; x < c.x + c.w - 4; x += 1) wave.push([x, (top + bottom) / 2 + Math.sin((x - c.x) / 4.2) * (bottom - top) / 2]); pts.push(wave); }
+  pts.forEach((path) => dotPath(c, path, gap));
+}
+
 const tracingSheet: SheetDef = {
-  id: 'handwriting-tracing-sheet-printable', label: 'Tracing sheet', hint: 'Letters, numbers and words to trace', path: '/handwriting-tracing-sheet-printable', landscape: false,
+  id: 'handwriting-tracing-sheet-printable', label: 'Tracing sheet', hint: 'Letters, numbers, words and names to trace', path: '/handwriting-tracing-sheet-printable', landscape: false,
   fields: [
-    { type: 'list', key: 'rows', label: 'What to trace', hint: 'One line for each row, such as A B C D, 1 2 3 4 5 or a word. Up to 12.', max: 12 },
+    { type: 'list', key: 'rows', label: 'What to trace', hint: 'One line for each row, such as A B C D, 1 2 3 4 5 or a word. Up to 12. Not used when a class list is filled in below.', max: 12 },
+    { type: 'list', key: 'names', label: 'Names (one page for each child)', hint: 'Optional. One name per line. Each child gets a page with their own name to trace, so a teacher can print a whole class at once. Names are never saved in your browser.', max: 60, noSave: true },
     { type: 'select', key: 'size', label: 'Letter size', options: [{ value: '30', label: 'Large (age 4 to 5)' }, { value: '22', label: 'Medium' }, { value: '16', label: 'Small' }] },
     { type: 'select', key: 'style', label: 'Rows', options: [{ value: 'trace', label: 'Grey to trace, then a blank row' }, { value: 'trace-only', label: 'Grey to trace only' }, { value: 'blank', label: 'Blank lines only' }] },
+    { type: 'toggle', key: 'strokes', label: 'Start with pre-writing patterns (dots to join: lines, slants, zigzags, waves)' },
     { type: 'toggle', key: 'name', label: 'Name and date lines' },
   ],
-  defaults: { rows: 'A B C D E\na b c d e\n1 2 3 4 5\nCat   Dog   Sun', size: '22', style: 'trace', name: true },
+  defaults: { rows: 'A B C D E\na b c d e\n1 2 3 4 5\nCat   Dog   Sun', names: '', size: '22', style: 'trace', strokes: false, name: true },
   build: (v, common) => {
     const entries = lines(v, 'rows', 12);
+    const kids = lines(v, 'names', 60);
     const pt = clamp(Number(sel(v, 'size', '22')), 12, 40);
     const style = sel(v, 'style', 'trace');
+    const strokes = flag(v, 'strokes');
     const rowH = pt * 0.5 + 8;
     const perGroup = style === 'trace' ? 2 : 1;
-    const source = entries.length > 0 ? entries : [''];
-    return makePages(common, Math.max(1, Math.ceil((source.length * perGroup * rowH) / 230)), (c, pi) => {
-      const top = header(c, 'Handwriting practice', flag(v, 'name'));
-      const slots = Math.max(1, Math.floor((c.y + c.h - top) / rowH));
-      const rowsPerPage = Math.max(1, Math.floor(slots / perGroup));
-      source.slice(pi * rowsPerPage, (pi + 1) * rowsPerPage).forEach((entry, i) => {
+    const box = pageBox(common);
+    const room = Math.max(perGroup, Math.floor((box.h - 16) / rowH));
+    const strokeRows = strokes ? Math.min(4, Math.max(0, room - perGroup)) : 0;
+    /** What each page traces: with a class list, one child's name fills a page; otherwise the typed rows run over as many pages as they need. */
+    const perPage = (reserved: number) => Math.max(1, Math.floor((room - reserved) / perGroup));
+    const pages: string[][] = [];
+    if (kids.length > 0) kids.forEach((kid) => pages.push(Array.from({ length: perPage(strokeRows) }, () => kid)));
+    else {
+      const source = entries.length > 0 ? entries : [''];
+      const first = perPage(strokeRows), rest = perPage(0);
+      pages.push(source.slice(0, first));
+      for (let i = first; i < source.length; i += rest) pages.push(source.slice(i, i + rest));
+    }
+    return makePages(common, pages.length, (c, pi) => {
+      const showName = flag(v, 'name') && kids.length === 0;
+      let top = header(c, kids.length > 0 ? 'Trace your name' : 'Handwriting practice', showName);
+      if (strokeRows > 0 && (kids.length > 0 || pi === 0)) {
+        for (let k = 0; k < strokeRows; k += 1) strokeRow(c, k, top + k * rowH, rowH);
+        top += strokeRows * rowH;
+      }
+      pages[pi]!.forEach((entry, i) => {
         for (let g = 0; g < perGroup; g += 1) {
           const y = top + (i * perGroup + g) * rowH;
           const base = y + rowH - 3;

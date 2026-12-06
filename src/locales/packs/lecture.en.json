@@ -1,0 +1,81 @@
+{
+  "guideSteps": {
+    "lecture-video-to-notes-pdf": [
+      [
+        "Add the lecture video",
+        "Choose a recorded lecture or class from your phone or computer. Any length works, but long videos take minutes to look through."
+      ],
+      [
+        "Choose what to keep",
+        "Pick Slides or Whiteboard, and how much change counts as a new picture. If a small camera shows the teacher, use Cut right 20% or move the sliders so it is left out."
+      ],
+      [
+        "Look through the video and tidy the pictures",
+        "Tap Look through the video. Delete pictures you do not need, move others, or drag the time slider and tap Add this picture for a moment that was missed."
+      ],
+      [
+        "Make and save the PDF",
+        "Pick 1, 2, 3 with note lines, or 6 pictures per page, choose whether to show the time, then tap Make the PDF and save it."
+      ]
+    ]
+  },
+  "pageGuides": {
+    "lectureNotesGuide": {
+      "title": "Lecture Video to Notes PDF: Turn a Class Recording Into Slides",
+      "subtitle": "Add a lecture or class video and get a PDF of its slides or whiteboard, with note lines if you like. Free, no watermark, and your video stays on your device.",
+      "faq": [
+        [
+          "Is my lecture video uploaded anywhere?",
+          "No. The video is read by your own browser and the PDF is made on your device. Nothing is uploaded and nothing is saved in the browser."
+        ],
+        [
+          "How does it decide which pictures to keep?",
+          "It looks at the video every second or two. In Slides mode it keeps one picture each time the slide really changes, and when a slide builds up line by line it keeps the finished one. In Whiteboard mode it keeps the picture just before the board is wiped."
+        ],
+        [
+          "Can I hide the teacher's small camera picture?",
+          "Yes. Use a Cut preset or the Left, Right, Top and Bottom sliders. The preview shows the part that is kept. Set this before you look through the video."
+        ],
+        [
+          "How long can the video be?",
+          "The tool sets no limit, but the browser looks at the video one moment at a time, so a two hour lecture can take several minutes. Keep the page open. The tool keeps up to 400 pictures."
+        ],
+        [
+          "What if it misses a slide or keeps too many?",
+          "Choose Small changes too or Only big changes and look again. You can also delete pictures, and add a missed moment with the time slider and Add this picture."
+        ],
+        [
+          "Can I use a video I do not own?",
+          "Only use recordings you have the right to use for your own study. Many courses and platforms do not allow copying their material."
+        ]
+      ]
+    }
+  },
+  "toolArticles": {
+    "lecture-video-to-notes-pdf": {
+      "sections": [
+        {
+          "heading": "What the Lecture Video to Notes PDF tool does",
+          "paragraphs": [
+            "It turns a recorded lecture or class into a PDF of the slides or the board, so you can revise from pages instead of replaying the video.",
+            "It keeps one picture each time the slide changes, lets you hide a teacher's camera window, and puts 1, 2, 3 or 6 pictures on each A4 page."
+          ]
+        },
+        {
+          "heading": "Slides and whiteboard lectures",
+          "paragraphs": [
+            "For slides, a slide that builds up line by line is kept once, finished. For a whiteboard or blackboard, the picture just before the board is wiped is kept, so all the writing is on it.",
+            "If the result is not right, change how much counts as a new picture and look again, or add and delete pictures yourself."
+          ]
+        },
+        {
+          "heading": "Long videos and your privacy",
+          "paragraphs": [
+            "The video never leaves your device. Looking through a long video takes minutes because the browser reads one moment at a time, so keep the page open.",
+            "Use only recordings you may copy for your own study."
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -97,7 +97,7 @@
       ],
       [
         "Choose your options",
-        "Type what to trace on each line, choose the letter size and whether each row is followed by a blank row."
+        "Type what to trace on each line, choose the letter size and whether each row is followed by a blank row. For a class, paste the children's names, one per line, to get one page for each child. Tick the pre-writing patterns to start the page with dots to join."
       ],
       [
         "Pick paper and ink",
@@ -2611,13 +2611,20 @@
         {
           "heading": "Why it helps",
           "paragraphs": [
-            "Tracing builds the muscle memory for letters. Making the sheet from your own text means it can use the child's name or this week's words."
+            "Tracing builds the muscle memory for letters. Making the sheet from your own text means it can use the child's name or this week's words.",
+            "A teacher can paste a class list and print one page for every child, each with their own name to trace. The names are used only to draw the pages and are never saved in your browser."
           ]
         },
         {
           "heading": "Using it well",
           "paragraphs": [
             "Start with large size and short lines. Praise neat letters, and move to the blank row when tracing feels easy."
+          ]
+        },
+        {
+          "heading": "Pre-writing patterns",
+          "paragraphs": [
+            "For the youngest children, tick the pre-writing patterns. The page starts with rows of dots to join with a pencil: standing lines, slants, zigzags and waves. These are the strokes that letters are made from."
           ]
         }
       ]
