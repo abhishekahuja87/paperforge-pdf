@@ -35,7 +35,7 @@ type TransitionMode = 'none' | 'fade' | 'zoom';
 type ClockPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 
 const MAX_FILE_BYTES = 100 * 1024 * 1024;
-const FILE_ACCEPT = '.pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*';
+const FILE_ACCEPT = '.pdf,.docx,.pptx,.ppt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,image/*';
 
 function shuffled<T>(items: T[]): T[] {
   const result = [...items];
@@ -167,7 +167,13 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
     }
     if (addedSlides.length) {
       setSlides((items) => [...items, ...addedSlides]);
-      setNotice(`Added ${addedSlides.length} ${addedSlides.length === 1 ? 'slide' : 'slides'} from ${selected.length - fileErrors.length} file${selected.length - fileErrors.length === 1 ? '' : 's'}.`);
+      const fromPowerPoint = addedSlides.some((slide) => slide.sourceKind === 'pptx');
+      const unsupported = Array.from(new Set(addedSlides.flatMap((slide) => slide.warnings ?? [])));
+      const base = `Added ${addedSlides.length} ${addedSlides.length === 1 ? 'slide' : 'slides'} from ${selected.length - fileErrors.length} file${selected.length - fileErrors.length === 1 ? '' : 's'}.`;
+      const pptNote = fromPowerPoint
+        ? ` PowerPoint slides are shown as pictures, so animations and transitions do not play${unsupported.length ? `, and ${unsupported.join(', ')}` : ''}. For an exact copy, save the deck as PDF from PowerPoint and add that instead.`
+        : '';
+      setNotice(base + pptNote);
     }
     setErrors(fileErrors);
     setProcessing(false);
@@ -475,7 +481,7 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
                           <img src={slide.imageDataUrl} alt={`Slide ${index + 1}: ${slide.title}`} className="h-full w-full object-contain" />
                           <span className="absolute left-0.5 top-0.5 rounded bg-black/65 px-1 text-[9px] font-semibold leading-tight text-white">{index + 1}</span>
                         </button>
-                        <p className="line-clamp-2 min-w-0 flex-1 break-all text-[11px] font-bold leading-snug text-slate-800" title={`${slide.sourceName} · ${slide.title}`}>{slide.sourceName}<span className="font-normal text-slate-500"> · {slide.sourceKind === 'pdf' || slide.sourceKind === 'docx' ? `page ${slide.pageNumber}` : 'image'}</span></p>
+                        <p className="line-clamp-2 min-w-0 flex-1 break-all text-[11px] font-bold leading-snug text-slate-800" title={`${slide.sourceName} · ${slide.title}`}>{slide.sourceName}<span className="font-normal text-slate-500"> · {slide.sourceKind === 'pdf' || slide.sourceKind === 'docx' ? `page ${slide.pageNumber}` : slide.sourceKind === 'pptx' ? `slide ${slide.pageNumber}` : 'image'}</span></p>
                         <button type="button" aria-label={`Remove slide ${index + 1}`} className={`${iconControl} hover:bg-rose-50 hover:text-rose-600`} onClick={() => removeSlide(slide.id)}><X className="h-4 w-4" /></button>
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-x-1 gap-y-1">

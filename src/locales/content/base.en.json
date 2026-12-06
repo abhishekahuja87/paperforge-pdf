@@ -557,7 +557,7 @@
     "display-studio": [
       [
         "Add files",
-        "Load PDFs, DOCX files or images and choose the pages to display."
+        "Load a PowerPoint (.pptx), PDF, Word (.docx) or images and choose the slides to display. Old .ppt files must be saved as .pptx first."
       ],
       [
         "Set playback",
@@ -3655,7 +3655,16 @@
         {
           "heading": "What Display Studio does",
           "paragraphs": [
-            "Display Studio turns PDFs, Word (.docx) files and images into a full-screen slideshow that you can run on a screen, TV or kiosk browser. Each PDF page, Word page or image becomes a slide that you can reorder, include or leave out, give a caption, and set its own duration."
+            "Display Studio turns PowerPoint (.pptx) decks, PDFs, Word (.docx) files and images into a full-screen show that you can run on a screen, TV or kiosk browser. Each PowerPoint slide, PDF page, Word page or image becomes a slide that you can reorder, include or leave out, give a caption, and set its own duration.",
+            "It is also a simple way to present a PowerPoint you already have when there is no PowerPoint on the computer: add the file, press Start show, and move through it with the arrow keys, a clicker or a Bluetooth pen. Nothing is uploaded."
+          ]
+        },
+        {
+          "heading": "Presenting your own PowerPoint",
+          "paragraphs": [
+            "Add a .pptx file and its slides appear in the list. Most decks look right: text, pictures, shapes, tables, colours, backgrounds and the order of the slides. Slides marked hidden in PowerPoint are added switched off.",
+            "The slides are drawn as pictures, so animations, transitions, video and sound do not play, and charts and SmartArt show as a grey box. Fonts that are not on your device are replaced by a similar one, so a line may wrap a little differently. After adding a deck the tool lists anything it could not show. For an exact copy, choose Save As and PDF in PowerPoint, and add the PDF instead.",
+            "Old .ppt files cannot be read. In PowerPoint, choose Save As and pick .pptx first."
           ]
         },
         {
@@ -3673,7 +3682,7 @@
         {
           "heading": "Limits and privacy",
           "paragraphs": [
-            "Each file must be 100 MB or smaller. Slides are rendered once to images in memory, PDF pages at up to 1.6x scale (capped at 1600 px wide) as JPEG at 88 percent quality, so text in a PDF is no longer text on screen, and Word layout can differ from Word. Password-protected PDFs are refused with a message to unlock them first. Slides are held in memory while the page is open. Files are processed in your browser and are not uploaded to MyDailyUtils for processing."
+            "Each file must be 100 MB or smaller. Slides are rendered once to images in memory, PDF pages at up to 1.6x scale and PowerPoint slides at 1600 px wide, as JPEG at 88 percent quality, so text is no longer text on screen. Word layout can differ from Word, and PowerPoint slides can differ slightly from PowerPoint. Password-protected PDFs are refused with a message to unlock them first. Slides are held in memory while the page is open. Files are processed in your browser and are not uploaded to MyDailyUtils for processing."
           ]
         }
       ]

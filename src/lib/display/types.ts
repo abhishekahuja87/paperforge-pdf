@@ -1,4 +1,4 @@
-export type DisplaySourceKind = 'pdf' | 'docx' | 'image';
+export type DisplaySourceKind = 'pdf' | 'docx' | 'pptx' | 'image';
 
 export interface DisplaySlide {
   id: string;
@@ -10,4 +10,6 @@ export interface DisplaySlide {
   durationSeconds: number | null;
   caption: string;
   included: boolean;
+  /** Things that could not be drawn on this slide, in plain words (PowerPoint files only). */
+  warnings?: string[];
 }

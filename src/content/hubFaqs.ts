@@ -242,6 +242,7 @@ export const HUB_FAQS: Record<string, HubFaqSet> = {
   '/powerpoint-makers': {
     related: ['/word-document-makers', '/excel-template-makers', '/jobs-and-business-tools'],
     faqs: [
+      { q: 'Can I present a PowerPoint I already have, without PowerPoint?', a: 'Yes. Open {display-studio}, add your .pptx file and press Start show. The slides open full screen in the browser and you move through them with the arrow keys, a clicker, a Bluetooth pen or a swipe, or let a timer change them. Animations, transitions, video and sound do not play, and charts show as a grey box; for an exact copy, save the deck as PDF from PowerPoint and add that. Nothing is uploaded.' },
       { q: 'How do I make a PowerPoint from text?', a: 'Open {text-to-powerpoint-maker}, type your slides as an outline with a # line for each slide and dashes for bullets, check the preview and make the PowerPoint file. You can open it in PowerPoint, Google Slides or WPS Office.' },
       { q: 'How do I make a pitch deck in PowerPoint?', a: 'Open {pitch-deck-powerpoint-maker}, pick Startup pitch or Product launch, and replace the prompts with your own words and numbers. You get one slide for each part of the pitch, with a table for competitors.' },
       { q: 'How do I make a quiz in PowerPoint?', a: 'Open {quiz-powerpoint-maker}, type each question after Q: with its options below and an Answer: line, and choose whether the answers show after each question or at the end.' },

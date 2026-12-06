@@ -294,6 +294,9 @@ export const HUBS: Hub[] = [
       { heading: 'How these decks work', paragraphs: [
         'Pick a starting point and edit the outline: a line that starts with # is a new slide, a dash makes a bullet, and a line of cells between bars makes a table. The slides on the page update as you type. When you are happy, make the PowerPoint file and open it in PowerPoint, Google Slides or WPS Office to add pictures, charts and animation.',
       ] },
+      { heading: 'Already have a PowerPoint? Present it here', paragraphs: [
+        'You can also show a PowerPoint you made elsewhere. Open Display & Presentation, add your .pptx (or a PDF or Word file) and show it full screen in the browser, with a timer or by hand using the arrow keys, a clicker or a Bluetooth pen. It works on a computer without PowerPoint, on a phone, and on a TV browser, and nothing is uploaded. Most decks look right; animations, transitions, video and sound do not play, so for an exact copy save the deck as PDF from PowerPoint and add that.',
+      ] },
       { heading: 'Private, and what to check', paragraphs: [
         'The decks are made in your browser and what you type is not sent to MyDailyUtils or saved. The tools only lay out the words you give them, so check every name, date and figure before you present.',
       ] },
