@@ -25,6 +25,20 @@ export const ENTRIES: SiteUpdate[] = [
     summary: 'Add a .pptx file next to PDF and Word files and show it full screen, with a timer or by hand with the arrow keys, a clicker or a Bluetooth pen. No PowerPoint needed and nothing is uploaded. Text, pictures, shapes and tables are drawn; animations, video, charts and SmartArt are not, and the tool tells you what it could not show. The PowerPoint makers now link to it too.',
   },
   {
+    date: '2026-12-06',
+    path: '/lecture-video-to-notes-pdf',
+    tool: 'Lecture Video to Notes PDF',
+    title: 'New: turn a lecture or class recording into a PDF of its slides',
+    summary: 'Add a video of any length and it keeps one picture each time the slide changes (a slide that builds up line by line is kept once, finished), or the board just before it is wiped. Hide a teacher\'s camera, delete or reorder pictures, add a missed moment, and print 1, 2, 3 with note lines or 6 per page, with times if you like. The video stays on your device.',
+  },
+  {
+    date: '2026-12-06',
+    path: '/handwriting-tracing-sheet-printable',
+    tool: 'Handwriting Tracing Sheet',
+    title: 'Tracing sheet: one page per child from a class list, and pre-writing patterns',
+    summary: 'Paste a class list and get one page for each child with their own name to trace. Optionally start each page with dots to join: lines, slants, zigzags and waves. Names are never saved in your browser.',
+  },
+  {
     date: '2026-12-05',
     path: '/then-and-now-video-maker',
     tool: 'Then vs Now Video Maker',
