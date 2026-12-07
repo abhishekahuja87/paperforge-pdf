@@ -14,12 +14,15 @@ const ART: ArtLayout[] = ['diag', 'chevron', 'angle', 'swoosh', 'orbit', 'hexa',
 export const SINGLE_COLOURS: { name: string; value: string; light?: true }[] = [
   { name: 'Crimson', value: '#be123c' }, { name: 'Orange', value: '#ea580c' }, { name: 'Amber', value: '#d4a72c' }, { name: 'Green', value: '#15803d' },
   { name: 'Teal', value: '#0f766e' }, { name: 'Blue', value: '#1d4ed8' }, { name: 'Navy', value: '#1e3a5f' }, { name: 'Purple', value: '#6d28d9' },
-  { name: 'Charcoal', value: '#374151' }, { name: 'Peach', value: '#fdba74', light: true }, { name: 'Mint', value: '#86efac', light: true }, { name: 'Sky', value: '#7dd3fc', light: true },
+  { name: 'Charcoal', value: '#374151' }, { name: 'Black', value: '#111111' }, { name: 'Brown', value: '#78452a' }, { name: 'Maroon', value: '#7f1d1d' }, { name: 'Rust', value: '#c2410c' }, { name: 'Copper', value: '#b45309' }, { name: 'Peach', value: '#fdba74', light: true }, { name: 'Mint', value: '#86efac', light: true }, { name: 'Sky', value: '#7dd3fc', light: true },
   { name: 'Lilac', value: '#c4b5fd', light: true }, { name: 'Blush', value: '#fda4af', light: true }, { name: 'Butter', value: '#fde68a', light: true }, { name: 'Aqua', value: '#99f6e4', light: true },
 ];
 
 export const isArtLayout = (layout: CardLayout): layout is ArtLayout => (ART as string[]).includes(layout);
-export type CardFill = 'solid' | 'h' | 'v' | 'd';
+/** How a coloured area is filled: one colour, a gradient across (h), down (v) or diagonal (d), metallic (m), from the accent to the second colour (g), or a glow from the middle (r). */
+export type CardFill = 'solid' | 'h' | 'v' | 'd' | 'm' | 'g' | 'r';
+/** The same choices as the person sees them in the Coloured areas options. */
+export type CardFillChoice = 'solid' | 'gradient' | 'metal' | 'blend' | 'glow';
 export interface CardTemplateSpec {
   id: string;
   name: string;
@@ -55,7 +58,7 @@ export interface CardTemplateSpec {
   palette?: 'dark' | 'light' | 'contrast';
 }
 
-export interface ColourPair { name: string; accent: string; second: string; /** A paper colour that goes with the pair; the design's own when not set. */ page?: string; /** A soft, pastel pair. */ light?: true }
+export interface ColourPair { name: string; accent: string; second: string; /** A paper colour that goes with the pair; the design's own when not set. */ page?: string; /** A soft, pastel pair. */ light?: true; /** A dark, rich pair (black, brown, deep red and the like). */ rich?: true; /** The way coloured areas are filled with this pair. */ fill?: CardFillChoice }
 /** Ready-made pairs for the designs with two colours, so the two never have to be matched by hand. */
 export const COLOUR_PAIRS: Record<'dark' | 'light' | 'contrast', ColourPair[]> = {
   dark: [
@@ -69,6 +72,22 @@ export const COLOUR_PAIRS: Record<'dark' | 'light' | 'contrast', ColourPair[]> =
     { name: 'Sky and navy', accent: '#93c5fd', second: '#1e3a8a', page: '#f1f7ff', light: true }, { name: 'Lilac and plum', accent: '#c4b5fd', second: '#4c1d95', page: '#f6f3ff', light: true },
     { name: 'Blush and wine', accent: '#fda4af', second: '#881337', page: '#fff1f2', light: true }, { name: 'Butter and umber', accent: '#fde68a', second: '#78350f', page: '#fffbeb', light: true },
     { name: 'Aqua and teal', accent: '#99f6e4', second: '#134e4a', page: '#f0fdfa', light: true }, { name: 'Orchid and grape', accent: '#e9a8fd', second: '#581c87', page: '#fdf4ff', light: true },
+    { name: 'Black and gold', accent: '#d4a72c', second: '#2a2210', page: '#0e0e0f', rich: true, fill: 'metal' },
+    { name: 'Black and silver', accent: '#c0c7d1', second: '#2b2f36', page: '#0d0e10', rich: true, fill: 'metal' },
+    { name: 'Espresso and caramel', accent: '#c68642', second: '#5a3a22', page: '#1c120c', rich: true, fill: 'glow' },
+    { name: 'Chocolate and cream', accent: '#e8d5b7', second: '#6b4226', page: '#2a1a10', rich: true, fill: 'gradient' },
+    { name: 'Black and red', accent: '#e11d48', second: '#4c0519', page: '#0f0f10', rich: true, fill: 'blend' },
+    { name: 'Midnight and orange', accent: '#fb923c', second: '#9a3412', page: '#0b1220', rich: true, fill: 'blend' },
+    { name: 'Charcoal and amber', accent: '#fbbf24', second: '#78350f', page: '#1f2024', rich: true, fill: 'gradient' },
+    { name: 'Maroon and gold', accent: '#d4a72c', second: '#7f1d1d', page: '#3b0a10', rich: true, fill: 'metal' },
+    { name: 'Forest and lime', accent: '#a3e635', second: '#14532d', page: '#0b1f14', rich: true, fill: 'glow' },
+    { name: 'Navy and sky', accent: '#38bdf8', second: '#1e3a8a', page: '#0b1630', rich: true, fill: 'blend' },
+    { name: 'Plum and pink', accent: '#f472b6', second: '#6b21a8', page: '#1e0b2b', rich: true, fill: 'blend' },
+    { name: 'Rust and sand', accent: '#e9a06b', second: '#9a3412', page: '#2a1408', rich: true, fill: 'gradient' },
+    { name: 'Sunset orange', accent: '#f97316', second: '#dc2626', page: '#fff7ed', rich: true, fill: 'blend' },
+    { name: 'Red hot', accent: '#dc2626', second: '#7f1d1d', page: '#ffffff', rich: true, fill: 'gradient' },
+    { name: 'Orange and brown', accent: '#ea580c', second: '#7c2d12', page: '#fffaf5', rich: true, fill: 'blend' },
+    { name: 'Brown and tan', accent: '#a16207', second: '#422006', page: '#fefce8', rich: true, fill: 'gradient' },
   ],
   light: [
     { name: 'Green and mint', accent: '#2e7d32', second: '#c5e1a5' }, { name: 'Blue and ice', accent: '#1d4ed8', second: '#bfdbfe' },
@@ -81,6 +100,14 @@ export const COLOUR_PAIRS: Record<'dark' | 'light' | 'contrast', ColourPair[]> =
     { name: 'Sky and frost', accent: '#38bdf8', second: '#e0f2fe', page: '#fbfdff', light: true }, { name: 'Lilac and mist', accent: '#a78bfa', second: '#ede9fe', page: '#fdfcff', light: true },
     { name: 'Pink and petal', accent: '#f472b6', second: '#fce7f3', page: '#fffcfe', light: true }, { name: 'Butter and cream', accent: '#facc15', second: '#fef9c3', page: '#fffef7', light: true },
     { name: 'Coral and sand', accent: '#fb7185', second: '#fde4d0', page: '#fffaf6', light: true }, { name: 'Sage and linen', accent: '#84a98c', second: '#e6efe3', page: '#fafcf8', light: true },
+    { name: 'Black and gold', accent: '#d4a72c', second: '#f3e3a3', page: '#101010', rich: true, fill: 'metal' },
+    { name: 'Black and silver', accent: '#cbd5e1', second: '#ffffff', page: '#111111', rich: true, fill: 'metal' },
+    { name: 'Espresso and cream', accent: '#c68642', second: '#f5e6d3', page: '#24160e', rich: true, fill: 'glow' },
+    { name: 'Red and blush', accent: '#e11d48', second: '#ffe4e6', page: '#1a0b0e', rich: true, fill: 'blend' },
+    { name: 'Orange and cream', accent: '#f97316', second: '#fff1e0', page: '#1c0f06', rich: true, fill: 'gradient' },
+    { name: 'Brown and sand', accent: '#b0713a', second: '#f1dfc6', page: '#fbf5ec', rich: true, fill: 'gradient' },
+    { name: 'Sunset glow', accent: '#ef4444', second: '#fbbf24', page: '#fffaf0', rich: true, fill: 'blend' },
+    { name: 'Red and orange', accent: '#dc2626', second: '#fed7aa', page: '#ffffff', rich: true, fill: 'gradient' },
   ],
   contrast: [
     { name: 'Navy and green', accent: '#1a1464', second: '#00a651' }, { name: 'Navy and gold', accent: '#0f3d5e', second: '#c9a227' },
@@ -93,6 +120,14 @@ export const COLOUR_PAIRS: Record<'dark' | 'light' | 'contrast', ColourPair[]> =
     { name: 'Sky and coral', accent: '#7dd3fc', second: '#fb7185', page: '#f7fcff', light: true }, { name: 'Lilac and mint', accent: '#c4b5fd', second: '#34d399', page: '#fbfaff', light: true },
     { name: 'Butter and blue', accent: '#fde68a', second: '#3b82f6', page: '#fffdf3', light: true }, { name: 'Pink and teal', accent: '#f9a8d4', second: '#0d9488', page: '#fff8fc', light: true },
     { name: 'Lemon and violet', accent: '#fef08a', second: '#7c3aed', page: '#fffff2', light: true }, { name: 'Blush and slate', accent: '#fecdd3', second: '#475569', page: '#fff8f9', light: true },
+    { name: 'Black and gold', accent: '#111111', second: '#d4a72c', page: '#ffffff', rich: true, fill: 'metal' },
+    { name: 'Black and red', accent: '#111827', second: '#ef4444', page: '#ffffff', rich: true, fill: 'gradient' },
+    { name: 'Brown and orange', accent: '#5a3e36', second: '#f97316', page: '#fffaf5', rich: true, fill: 'gradient' },
+    { name: 'Red and black', accent: '#b91c1c', second: '#111827', page: '#ffffff', rich: true, fill: 'gradient' },
+    { name: 'Orange and navy', accent: '#ea580c', second: '#0f172a', page: '#ffffff', rich: true, fill: 'blend' },
+    { name: 'Chocolate and gold', accent: '#4a2c17', second: '#e0a526', page: '#fdf8ef', rich: true, fill: 'gradient' },
+    { name: 'Maroon and cream', accent: '#7f1d1d', second: '#f5e6c8', page: '#fffaf0', rich: true, fill: 'gradient' },
+    { name: 'Sunset blend', accent: '#f97316', second: '#be123c', page: '#ffffff', rich: true, fill: 'blend' },
   ],
 };
 
@@ -108,7 +143,7 @@ export const CARD_TEMPLATES: CardTemplateSpec[] = [
   { id: 'angle', name: 'Angle cut', blurb: 'Dark and yellow, details on colour', colour: true, font: 'sans', layout: 'angle', fill: 'solid', page: '#121212', accent: '#f5c518', second: '#1a1a1a', caps: true, marker: 'round', palette: 'dark' },
   { id: 'swoosh', name: 'Wave', blurb: 'Curved colour wave with a brand mark', colour: true, font: 'sans', layout: 'swoosh', fill: 'solid', page: '#ffffff', accent: '#2e7d32', second: 'tint', marker: 'round', palette: 'light' },
   { id: 'orbit', name: 'Orbit', blurb: 'Big circle, details on the colour side', colour: true, font: 'sans', layout: 'orbit', fill: 'solid', page: '#ffffff', accent: '#43a047', second: 'dark', marker: 'round', palette: 'dark' },
-  { id: 'hexa', name: 'Notch', blurb: 'Colour block with an arrow notch', colour: true, font: 'sans', layout: 'hexa', fill: 'v', page: '#ffffff', accent: '#2e7d32', second: 'dark', marker: 'square', palette: 'dark' },
+  { id: 'hexa', name: 'Notch', blurb: 'Colour block with an arrow notch', colour: true, font: 'sans', layout: 'hexa', fill: 'v', page: '#ffffff', accent: '#ea580c', second: 'dark', marker: 'square', palette: 'dark' },
   { id: 'ring', name: 'Gold ring', blurb: 'A ring holds the brand, details on the right', colour: true, font: 'sans', layout: 'ring', fill: 'd', page: '#14263a', accent: '#d4a72c', second: '#ffffff', caps: true, tracking: 2, marker: 'round', palette: 'light' },
   { id: 'lines', name: 'Pin lines', blurb: 'Fine vertical lines and a diamond', colour: true, font: 'sans', layout: 'lines', fill: 'solid', page: '#ffffff', accent: '#d4a72c', second: '#111111', caps: true, tracking: 5, marker: 'outline' },
   { id: 'diamonds', name: 'Diamonds', blurb: 'A lattice of diamonds on a dark card', colour: true, font: 'sans', layout: 'diamonds', fill: 'h', page: '#0b0b0b', accent: '#d4a72c', second: '#333333', caps: true, marker: 'square' },
@@ -118,12 +153,12 @@ export const CARD_TEMPLATES: CardTemplateSpec[] = [
   { id: 'slant', name: 'Slant', blurb: 'Slanted colour base with gold lines', colour: true, font: 'serif', layout: 'slant', fill: 'solid', page: '#ffffff', accent: '#0f3d5e', second: '#c9a227', caps: true, tracking: 3, marker: 'round', palette: 'contrast' },
   { id: 'slash', name: 'Slash', blurb: 'Colour slashed with thin lines, details beside it', colour: true, font: 'sans', layout: 'slash', fill: 'solid', page: '#ffffff', accent: '#f5c518', second: '#1f2937', caps: true, marker: 'round', palette: 'dark' },
   { id: 'crest', name: 'Crest', blurb: 'Brand mark and name on colour, details below', colour: true, font: 'sans', layout: 'crest', fill: 'solid', page: '#ffffff', accent: '#c1121f', second: '#7f0d15', caps: true, tracking: 1, marker: 'square', palette: 'contrast' },
-  { id: 'tab', name: 'Tab', blurb: 'A raised tab holds the brand, details below', colour: true, font: 'sans', layout: 'tab', fill: 'v', page: '#ffffff', accent: '#2e7d32', second: 'dark', caps: true, marker: 'outline', palette: 'dark' },
+  { id: 'tab', name: 'Tab', blurb: 'A raised tab holds the brand, details below', colour: true, font: 'sans', layout: 'tab', fill: 'v', page: '#ffffff', accent: '#8b5e3c', second: 'dark', caps: true, marker: 'outline', palette: 'dark' },
   { id: 'blobs', name: 'Soft circles', blurb: 'Overlapping soft circles, gentle colours', colour: true, font: 'humanist', layout: 'blobs', fill: 'solid', page: '#fffaf5', accent: '#fb923c', second: '#ffedd5', marker: 'round', palette: 'light' },
   { id: 'luxe', name: 'Luxe frame', blurb: 'Double frame on a dark card, centred', colour: true, font: 'serif', layout: 'luxe', fill: 'h', page: '#101c2c', accent: '#d4a72c', caps: true, tracking: 4, titleCaps: true, marker: 'none' },
-  { id: 'sidebar', name: 'Sidebar', blurb: 'A colour bar with initials down the side', colour: true, font: 'sans', layout: 'sidebar', fill: 'solid', page: '#ffffff', accent: '#0ea5e9', second: 'dark', marker: 'round', palette: 'dark' },
-  { id: 'dots', name: 'Halftone', blurb: 'Dots fading out from a corner', colour: true, font: 'sans', layout: 'dots', fill: 'solid', page: '#ffffff', accent: '#7c3aed', caps: true, tracking: 3, marker: 'dot' },
-  { id: 'steps', name: 'Steps', blurb: 'Rising bars on the right', colour: true, font: 'sans', layout: 'steps', fill: 'solid', page: '#ffffff', accent: '#0f766e', second: '#f59e0b', marker: 'square', palette: 'contrast' },
+  { id: 'sidebar', name: 'Sidebar', blurb: 'A colour bar with initials down the side', colour: true, font: 'sans', layout: 'sidebar', fill: 'v', page: '#ffffff', accent: '#ea580c', second: 'dark', marker: 'round', palette: 'dark' },
+  { id: 'dots', name: 'Halftone', blurb: 'Dots fading out from a corner', colour: true, font: 'sans', layout: 'dots', fill: 'solid', page: '#ffffff', accent: '#111111', caps: true, tracking: 3, marker: 'dot' },
+  { id: 'steps', name: 'Steps', blurb: 'Rising bars on the right', colour: true, font: 'sans', layout: 'steps', fill: 'solid', page: '#ffffff', accent: '#b91c1c', second: '#f59e0b', marker: 'square', palette: 'contrast' },
   // Made for one kind of person.
   { id: 'shopboard', name: 'Shop board', blurb: 'The shop name is the big line', colour: true, font: 'sans', layout: 'shop', fill: 'solid', page: '#fffdf5', accent: '#15803d' },
   { id: 'signboard', name: 'Signboard', blurb: 'Framed like a shop sign, big phone number', colour: true, font: 'serif', layout: 'sign', fill: 'solid', page: '#fdf6ec', accent: '#7f1d3a', caps: true, tracking: 3 },

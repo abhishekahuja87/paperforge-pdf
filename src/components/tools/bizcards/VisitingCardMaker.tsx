@@ -54,7 +54,7 @@ function readStyle(raw: unknown, over: Partial<CardStyle> = {}): CardStyle {
   return {
     font: FONTS.includes(saved.font as typeof FONTS[number]) ? saved.font! : 'own',
     paper: PAPERS.includes(saved.paper as typeof PAPERS[number]) ? saved.paper! : 'own',
-    fill: saved.fill === 'solid' || saved.fill === 'gradient' ? saved.fill : 'own',
+    fill: ['solid', 'gradient', 'metal', 'blend', 'glow'].includes(saved.fill as string) ? saved.fill! : 'own',
     caps: saved.caps === 'on' || saved.caps === 'off' ? saved.caps : 'own',
     rule: saved.rule === 'on' || saved.rule === 'off' ? saved.rule : 'own',
     nameWeight: saved.nameWeight === 'regular' ? 'regular' : 'bold',
@@ -173,7 +173,7 @@ export const VisitingCardMaker: React.FC = () => {
   const pick = (id: string) => {
     setTemplate(id);
     setAccent(getCardTemplate(id).accent);
-    setStyle((current) => (current.second === 'own' && current.page === 'own' ? current : { ...current, second: 'own', page: 'own' }));
+    setStyle((current) => (current.second === 'own' && current.page === 'own' && current.fill === 'own' ? current : { ...current, second: 'own', page: 'own', fill: 'own' }));
   };
 
   const setPart = (key: CardPart, shown: boolean) => setStyle((current) => ({ ...current, hidden: { ...current.hidden, [key]: shown ? undefined : true } }));
@@ -285,8 +285,8 @@ export const VisitingCardMaker: React.FC = () => {
               {spec.palette ? (
                 <div>
                   <p className="mb-1 text-xs font-semibold text-slate-700">Colours</p>
-                  {([['Bold', false], ['Soft and light', true]] as const).map(([heading, light]) => {
-                    const pairs = [...(light ? [] : [{ name: 'Design colours', accent: spec.accent, second: resolveSecond(spec, spec.accent), page: undefined as string | undefined, own: true }]), ...COLOUR_PAIRS[spec.palette!].filter((pair) => Boolean(pair.light) === light).map((pair) => ({ ...pair, own: false }))];
+                  {([['Bold', 'bold'], ['Soft and light', 'light'], ['Dark and rich', 'rich']] as const).map(([heading, group]) => {
+                    const pairs = [...(group === 'bold' ? [{ name: 'Design colours', accent: spec.accent, second: resolveSecond(spec, spec.accent), page: undefined as string | undefined, fill: undefined as CardStyle['fill'] | undefined, own: true }] : []), ...COLOUR_PAIRS[spec.palette!].filter((pair) => (group === 'light' ? pair.light : group === 'rich' ? pair.rich : !pair.light && !pair.rich)).map((pair) => ({ ...pair, own: false }))];
                     return (
                       <div key={heading} className="mb-2">
                         <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{heading}</p>
@@ -294,10 +294,10 @@ export const VisitingCardMaker: React.FC = () => {
                           {pairs.map((pair) => {
                             const wantPage = (pair.page ?? spec.page).toLowerCase();
                             const havePage = (style.page === 'own' ? spec.page : style.page).toLowerCase();
-                            const on = accent.toLowerCase() === pair.accent.toLowerCase() && (style.second === 'own' ? resolveSecond(spec, accent) : style.second).toLowerCase() === pair.second.toLowerCase() && wantPage === havePage;
+                            const on = accent.toLowerCase() === pair.accent.toLowerCase() && (style.second === 'own' ? resolveSecond(spec, accent) : style.second).toLowerCase() === pair.second.toLowerCase() && wantPage === havePage && style.fill === (pair.fill ?? 'own');
                             return (
                               <li key={pair.name}>
-                                <button type="button" aria-pressed={on} onClick={() => { setAccent(pair.accent); setStyle((current) => ({ ...current, second: pair.own ? 'own' : pair.second, page: pair.page ?? 'own' })); }}
+                                <button type="button" aria-pressed={on} onClick={() => { setAccent(pair.accent); setStyle((current) => ({ ...current, second: pair.own ? 'own' : pair.second, page: pair.page ?? 'own', fill: pair.fill ?? 'own' })); }}
                                   className={`flex w-full items-center gap-2 rounded-lg border p-1.5 text-left text-[11px] font-semibold leading-tight ${on ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
                                   <span aria-hidden="true" className="flex h-7 w-10 shrink-0 overflow-hidden rounded border border-slate-300" style={{ background: pair.page ?? spec.page }}><span className="h-full w-1/3" style={{ background: pair.accent }} /><span className="h-full w-1/3" style={{ background: pair.second }} /></span>
                                   <span>{pair.name}</span>
@@ -340,7 +340,7 @@ export const VisitingCardMaker: React.FC = () => {
               <div><p className="mb-1 text-xs font-semibold text-slate-700">Paper</p>
                 <ChoiceButtons label="Paper" value={style.paper} onChange={(value) => setStyle((current) => ({ ...current, paper: value as CardStyle['paper'] }))} options={[{ value: 'own', label: 'As the layout' }, ...Object.entries(PAPER_NAMES).map(([value, label]) => ({ value, label }))]} /></div>
               <div><p className="mb-1 text-xs font-semibold text-slate-700">Coloured areas</p>
-                <ChoiceButtons label="Coloured areas" value={style.fill} onChange={(value) => setStyle((current) => ({ ...current, fill: value as CardStyle['fill'] }))} options={[{ value: 'own', label: 'As the layout' }, { value: 'solid', label: 'One colour' }, { value: 'gradient', label: 'Gradient' }]} /></div>
+                <ChoiceButtons label="Coloured areas" value={style.fill} onChange={(value) => setStyle((current) => ({ ...current, fill: value as CardStyle['fill'] }))} options={[{ value: 'own', label: 'As the layout' }, { value: 'solid', label: 'One colour' }, { value: 'gradient', label: 'Gradient' }, { value: 'metal', label: 'Metallic' }, { value: 'blend', label: 'Two-colour blend' }, { value: 'glow', label: 'Glow' }]} /></div>
               <div><p className="mb-1 text-xs font-semibold text-slate-700">Margins</p>
                 <ChoiceButtons label="Margins" value={style.margin} onChange={(value) => setStyle((current) => ({ ...current, margin: value as CardStyle['margin'] }))} options={[{ value: 'tight', label: 'Tight' }, { value: 'normal', label: 'Normal' }, { value: 'roomy', label: 'Roomy' }]} /></div>
               <div><p className="mb-1 text-xs font-semibold text-slate-700">Name weight</p>
