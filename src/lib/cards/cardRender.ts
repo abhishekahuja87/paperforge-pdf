@@ -1,6 +1,6 @@
 import { FONT_STACKS, readableOn, readableOnGradient, shade, tint, type ResumeFont } from '../careers/resumeTemplates';
 import type { QrCode } from '../qr/encoder';
-import { PAPER_COLOURS, isArtLayout, type CardFill, type CardPaper, type CardTemplateSpec, type Marker } from './cardTemplates';
+import { PAPER_COLOURS, isArtLayout, type CardFill, type CardFillChoice, type CardPaper, type CardTemplateSpec, type Marker } from './cardTemplates';
 import { mixHex, paintArt, type Align3, type Bg, type Zone } from './cardArt';
 
 /** Card size in pixels: 3.5 x 2 inches at 300 dpi. */
@@ -38,7 +38,7 @@ export type SizeKey = 'name' | 'title' | 'company' | 'tagline' | 'contacts' | 'q
 export interface CardStyle {
   font: 'own' | ResumeFont;
   paper: CardPaper;
-  fill: 'own' | 'solid' | 'gradient';
+  fill: 'own' | CardFillChoice;
   caps: 'own' | 'on' | 'off';
   /** The short colour line under the name block. */
   rule: 'own' | 'on' | 'off';
@@ -102,18 +102,31 @@ function lineWrapped(ctx: Ctx, text: string, x: number, y: number, o: LineOption
   return second;
 }
 
-/** Sets the context fill to the colour or gradient for an area. */
-function paintFill(ctx: Ctx, fill: CardFill, accent: string, x: number, y: number, w: number, h: number): void {
-  if (fill === 'solid') { ctx.fillStyle = accent; return; }
-  const light = shade(accent, 0.22);
-  const dark = shade(accent, -0.38);
+/** The fill style for an area: the accent, or a gradient, metallic, blend or glow of it. */
+function fillStyleFor(ctx: Ctx, fill: CardFill, accent: string, second: string, x: number, y: number, w: number, h: number): string | CanvasGradient {
+  if (fill === 'solid') return accent;
+  if (fill === 'r') {
+    const glow = ctx.createRadialGradient(x + w * 0.35, y + h * 0.35, 0, x + w * 0.5, y + h * 0.5, Math.max(w, h) * 0.75);
+    glow.addColorStop(0, shade(accent, 0.3)); glow.addColorStop(1, shade(accent, -0.5));
+    return glow;
+  }
   const gradient = fill === 'h' ? ctx.createLinearGradient(x, y, x + w, y) : fill === 'v' ? ctx.createLinearGradient(x, y, x, y + h) : ctx.createLinearGradient(x, y, x + w, y + h);
-  gradient.addColorStop(0, light);
-  gradient.addColorStop(1, dark);
-  ctx.fillStyle = gradient;
+  if (fill === 'm') {
+    [[0, -0.32], [0.28, 0.38], [0.5, 0], [0.74, 0.3], [1, -0.42]].forEach(([at, by]) => gradient.addColorStop(at!, by === 0 ? accent : shade(accent, by!)));
+  } else if (fill === 'g') {
+    gradient.addColorStop(0, accent); gradient.addColorStop(1, second);
+  } else {
+    gradient.addColorStop(0, shade(accent, 0.22)); gradient.addColorStop(1, shade(accent, -0.38));
+  }
+  return gradient;
 }
 
-const onFill = (fill: CardFill, accent: string) => (fill === 'solid' ? readableOn(accent) : readableOnGradient(shade(accent, 0.22), shade(accent, -0.38)));
+/** Sets the context fill to the colour or gradient for an area. */
+function paintFill(ctx: Ctx, fill: CardFill, accent: string, second: string, x: number, y: number, w: number, h: number): void {
+  ctx.fillStyle = fillStyleFor(ctx, fill, accent, second, x, y, w, h);
+}
+
+const onFill = (fill: CardFill, accent: string, second: string) => (fill === 'solid' ? readableOn(accent) : fill === 'g' ? readableOnGradient(accent, second) : fill === 'm' ? readableOnGradient(shade(accent, 0.38), shade(accent, -0.42)) : fill === 'r' ? readableOnGradient(shade(accent, 0.3), shade(accent, -0.5)) : readableOnGradient(shade(accent, 0.22), shade(accent, -0.38)));
 const PHONE_JOIN = '   •   ';
 const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => Array.from(part)[0]?.toUpperCase() ?? '').join('') || '·';
 const phonesOf = (d: CardData) => [d.phone, d.phone2].map((item) => item.trim()).filter(Boolean).join(PHONE_JOIN);
@@ -271,7 +284,7 @@ export const resolveSecond = (spec: CardTemplateSpec, accent: string): string =>
 /** The design with the user's font, paper, fill and capitals applied. */
 export function resolveDesign(spec: CardTemplateSpec, style: CardStyle): CardTemplateSpec {
   const gradientOf: Partial<Record<CardTemplateSpec['layout'], CardFill>> = { 'top-band': 'h', shop: 'h' };
-  const fill: CardFill = style.fill === 'own' ? spec.fill : style.fill === 'solid' ? 'solid' : (gradientOf[spec.layout] ?? (isArtLayout(spec.layout) ? 'd' : spec.fill));
+  const fill: CardFill = style.fill === 'own' ? spec.fill : style.fill === 'solid' ? 'solid' : style.fill === 'metal' ? 'm' : style.fill === 'blend' ? 'g' : style.fill === 'glow' ? 'r' : (gradientOf[spec.layout] ?? (isArtLayout(spec.layout) ? 'd' : spec.fill));
   return {
     ...spec,
     font: style.font === 'own' ? spec.font : style.font,
@@ -368,8 +381,8 @@ export function drawCard(ctx: Ctx, design: CardTemplateSpec, details: CardData, 
       break;
     }
     case 'top-band': {
-      const bandInk = onFill(spec.fill, accentColour);
-      paintFill(ctx, spec.fill, accentColour, 0, 0, W, 250);
+      const bandInk = onFill(spec.fill, accentColour, secondColour);
+      paintFill(ctx, spec.fill, accentColour, secondColour, 0, 0, W, 250);
       ctx.fillRect(0, 0, W, 250);
       line(ctx, nameText, x, 130, { align, color: bandInk, weight: nameWeight, size: 64 * k('name'), family, maxW: W - pad * 2, tracking: spec.tracking });
       line(ctx, title, x, 130 + 30 * k('title') + 24, { align, color: tint(bandInk, 0.88), weight: 400, size: 30 * k('title'), family, maxW: W - pad * 2 });
@@ -417,8 +430,8 @@ export function drawCard(ctx: Ctx, design: CardTemplateSpec, details: CardData, 
     case 'shop': {
       // The shop's name is the big line on a colour band; the owner, contacts and address follow.
       own = true;
-      const bandInk = onFill(spec.fill, accentColour);
-      paintFill(ctx, spec.fill, accentColour, 0, 0, W, 232);
+      const bandInk = onFill(spec.fill, accentColour, secondColour);
+      paintFill(ctx, spec.fill, accentColour, secondColour, 0, 0, W, 232);
       ctx.fillRect(0, 0, W, 232);
       line(ctx, data.company.trim() || name, W / 2, tagline ? 118 : 138, { align: 'center', color: bandInk, weight: 800, size: 72 * k('company'), family, maxW: W - pad * 2 });
       line(ctx, tagline, W / 2, 184, { align: 'center', color: tint(bandInk, 0.9), weight: 400, size: 29 * k('tagline'), family, maxW: W - pad * 2, italic });
@@ -526,12 +539,7 @@ export function drawCard(ctx: Ctx, design: CardTemplateSpec, details: CardData, 
       const colour = (bg: Bg) => (bg === 'page' ? spec.page : bg === 'accent' ? accentColour : bg === 'second' ? secondColour : mixHex(spec.page, accentColour, 0.5));
       const X = (v: number) => (mirror ? W - v : v);
       const A = (a: Align3): Align3 => (mirror ? (a === 'left' ? 'right' : a === 'right' ? 'left' : a) : a);
-      const gradient = (c: Ctx, x0: number, y0: number, w: number, h: number): string | CanvasGradient => {
-        if (spec.fill === 'solid') return accentColour;
-        const g = spec.fill === 'h' ? c.createLinearGradient(x0, y0, x0 + w, y0) : spec.fill === 'v' ? c.createLinearGradient(x0, y0, x0, y0 + h) : c.createLinearGradient(x0, y0, x0 + w, y0 + h);
-        g.addColorStop(0, shade(accentColour, 0.22)); g.addColorStop(1, shade(accentColour, -0.38));
-        return g;
-      };
+      const gradient = (c: Ctx, x0: number, y0: number, w: number, h: number): string | CanvasGradient => fillStyleFor(c, spec.fill, accentColour, secondColour, x0, y0, w, h);
       const zone: Zone = paintArt(spec.layout, {
         ctx, W, H, page: spec.page, accent: accentColour, second: secondColour, pad,
         paint: (draw) => { if (!showArt) return; ctx.save(); if (mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); } draw(ctx); ctx.restore(); },

@@ -50,6 +50,8 @@ export const mixHex = (a: string, b: string, t: number): string => {
   return toHex([x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t]);
 };
 
+const luminance = (hex: string) => { const [r, g, b] = channels(hex).map((v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }) as [number, number, number]; return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+
 const poly = (c: Ctx, points: [number, number][]) => {
   c.beginPath();
   points.forEach(([x, y], index) => (index ? c.lineTo(x, y) : c.moveTo(x, y)));
@@ -61,16 +63,24 @@ type Painter = (a: ArtCtx) => Zone;
 const PAINTERS: Record<ArtLayout, Painter> = {
   // Diagonal colour split, ringed initials in the middle, name centred, details in the lower corners.
   diag: (a) => {
-    const { W, H, pad } = a;
+    const { W, H, page, accent, pad } = a;
+    // When the paper and the colour are far apart (a dark paper with gold), the text sits on soft panels so it never straddles them.
+    const split = Math.abs(luminance(page) - luminance(accent)) > 0.3;
     a.paint((c) => {
       a.fillA(c, 0, 0, W, H);
       poly(c, [[0, H], [W, 0], [W, H]]);
       c.fill();
-          });
+      if (split) {
+        c.fillStyle = page; c.globalAlpha = 0.9;
+        c.beginPath(); c.roundRect(120, 252, W - 240, 200, 22); c.fill();
+        c.beginPath(); c.roundRect(pad - 20, 452, W - 2 * pad + 40, 128, 18); c.fill();
+        c.globalAlpha = 1;
+      }
+    });
     return {
       mark: { cx: W / 2, cy: 150, r: 54, shape: 'circle', stroke: 'second', on: 'mix' },
-      name: { x: W / 2, y: 312, align: 'center', w: 780, bg: 'mix', size: 58, wrap: true },
-      contacts: { x: pad, x2: W - pad, bottom: H - 50, align: 'left', w: 440, bg: 'mix', cols: 2 },
+      name: { x: W / 2, y: 312, align: 'center', w: 780, bg: split ? 'page' : 'mix', size: 58, wrap: true },
+      contacts: { x: pad, x2: W - pad, bottom: H - 50, align: 'left', w: 440, bg: split ? 'page' : 'mix', cols: 2 },
       qr: { cx: 112, cy: 112 },
     };
   },
@@ -275,6 +285,7 @@ const PAINTERS: Record<ArtLayout, Painter> = {
     a.paint((c) => {
       const base = mixHex(page, accent, 0.14);
       [[0, 96], [H - 96, H]].forEach(([y0, y1]) => {
+        c.save(); c.beginPath(); c.rect(0, y0, W, y1 - y0); c.clip();
         c.fillStyle = base; c.fillRect(0, y0, W, y1 - y0);
         c.fillStyle = second;
         for (let row = 0; row * 36 < y1 - y0 + 36; row += 1) {
@@ -282,7 +293,7 @@ const PAINTERS: Record<ArtLayout, Painter> = {
             c.beginPath(); c.arc(col * 44 + (row % 2 ? 22 : 0), y0 + row * 36 + 18, 17, 0, Math.PI * 2); c.fill();
           }
         }
-        c.fillStyle = base; c.fillRect(0, y0 === 0 ? y1 - 4 : y0, W, 0);
+        c.restore();
       });
       c.fillStyle = accent; c.fillRect(0, 96, W, 4); c.fillRect(0, H - 100, W, 4);
     });
