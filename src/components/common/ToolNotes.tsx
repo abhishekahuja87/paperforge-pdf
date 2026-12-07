@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChevronDown, Info } from 'lucide-react';
+import { useFocusMode } from '../../lib/focusMode';
 
 /**
  * The one place for a tool's small print: what is saved in this browser, how to print, and what the tool leaves out
@@ -8,8 +9,10 @@ import { ChevronDown, Info } from 'lucide-react';
  * Warnings that depend on what the person chose (a margin too small, a limit crossed) stay next to that field.
  */
 export const ToolNotes: React.FC<{ items: React.ReactNode[]; title?: string; folded?: boolean }> = ({ items, title = 'Good to know', folded = false }) => {
+  const { active: focusOn } = useFocusMode();
   const shown = items.filter(Boolean);
-  if (shown.length === 0) return null;
+  // Focus mode hides everything around the tool, the small print included.
+  if (focusOn || shown.length === 0) return null;
   // folded (trial on the planner): a closed line at the end of the options, the same shape as a section heading, so the
   // notes take one line until someone opens them.
   if (folded) {
