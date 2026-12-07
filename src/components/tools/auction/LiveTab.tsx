@@ -20,13 +20,32 @@ const colsFor = (count: number) => Math.max(1, count <= 6 ? count : Math.ceil(co
 interface Common { state: AuctionState; act: (next: AuctionState) => void }
 
 /** One team's seat at the table: its bid button, purse, highest bid allowed and the players it has. */
-const Seat: React.FC<{ team: Team; index: number; narrow: boolean } & Common> = ({ team, state, act, index, narrow }) => {
+const Seat: React.FC<{ team: Team; index: number; narrow: boolean; dense: boolean } & Common> = ({ team, state, act, index, narrow, dense }) => {
   const leading = leaderId(state) === team.id;
   const check = checkBid(state, team.id);
   const squad = boughtBy(state, team.id);
   const slots = slotsLeft(state, team.id);
   const names = [...retainedNames(team).map((name) => ({ key: `r-${name}`, name, price: null as number | null })), ...squad.map((player) => ({ key: player.id, name: player.name, price: player.price as number | null }))];
   const why = check.ok ? '' : check.reason === 'leading' ? t.whyLeading : check.reason === 'full' ? t.whyFull : check.reason === 'noPlayer' ? t.bidNoPlayer : fill(t.whyLimit, { price: money(maxBid(state, team.id)) });
+  if (dense) {
+    return (
+      <article style={{ borderTopColor: teamColour(index), borderTopWidth: 4 }} className={`min-w-0 rounded-lg border bg-white p-1.5 shadow-sm ${leading ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-300'}`}>
+        <div className="flex items-baseline justify-between gap-1">
+          <h3 className="min-w-0 truncate text-[13px] font-extrabold leading-tight text-slate-900">{team.name}{team.manager ? <span className="ml-1 text-[10px] font-semibold text-slate-500">{team.manager}</span> : null}</h3>
+          <span className="shrink-0 text-[10px] font-semibold text-slate-600">{squad.length}/{squad.length + slots}</span>
+        </div>
+        <button type="button" onClick={() => act(placeBid(state, team.id))} disabled={!check.ok} className="mt-0.5 flex min-h-8 w-full items-center justify-center rounded-md border-2 border-orange-500 bg-white px-1 text-[11px] font-bold text-orange-700 hover:bg-orange-50 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-500">
+          {check.ok ? fill(t.bidFor, { price: money(check.price) }) : why}
+        </button>
+        <p className="mt-0.5 flex justify-between gap-1 text-[10px] font-semibold text-slate-600"><span>{t.purse} <b className="text-orange-800">{money(purseLeft(state, team.id))}</b></span><span>{t.maxBidShort} <b className="text-slate-900">{money(maxBid(state, team.id))}</b></span></p>
+        <ul className="mt-0.5 grid grid-cols-2 gap-x-1.5 text-[10px] leading-tight">
+          {names.map((item) => (
+            <li key={item.key} className="flex min-w-0 justify-between gap-0.5 border-b border-slate-100 py-px"><span className="truncate font-semibold text-slate-900">{item.name}</span><span className="shrink-0 font-bold tabular-nums text-emerald-700">{item.price === null ? t.ret : money(item.price)}</span></li>
+          ))}
+        </ul>
+      </article>
+    );
+  }
   return (
     <article style={{ borderTopColor: teamColour(index), borderTopWidth: 4 }} className={`min-w-0 rounded-xl border bg-white p-2 shadow-sm ${leading ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-300'}`}>
       <div className="flex items-baseline justify-between gap-1">
@@ -203,7 +222,7 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
       {/* The table: the player on the block in the middle row, the teams in a row above and a row below it (so any number of teams fits) */}
       <div style={{ '--cols': cols } as React.CSSProperties} className="grid min-w-0 content-start gap-2 sm:grid-cols-2 xl:grid-cols-[repeat(var(--cols),minmax(0,1fr))] xl:rounded-2xl xl:bg-slate-100 xl:p-2">
         <Block state={state} act={act} />
-        {state.teams.map((team, index) => <Seat key={team.id} team={team} index={index} narrow={cols >= 4} state={state} act={act} />)}
+        {state.teams.map((team, index) => <Seat key={team.id} team={team} index={index} narrow={cols >= 4} dense={state.teams.length > 6} state={state} act={act} />)}
       </div>
     </div>
   );
