@@ -138,6 +138,11 @@
     "oddHelp": "With an odd number of teams, one team rests in each round.",
     "help": "Enter the score of each match (3 points for a win, 1 for a draw), or tap the winner in a knockout. The PDF, picture and print can include the results."
   },
+  "steps": {
+    "setup": "{players} players · {teams} teams",
+    "auction": "{sold} of {all} sold",
+    "final": "{teams} teams"
+  },
   "notes": [
     "Everything stays in this browser. Use Backup now and then, and Restore to carry the auction to another device.",
     "Squads (Excel) and All players (Excel) give files that open in Excel or Google Sheets."

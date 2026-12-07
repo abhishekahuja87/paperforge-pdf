@@ -1,16 +1,17 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, Download, FileSpreadsheet, Save, Undo2, Upload } from 'lucide-react';
+import { Check, Download, FileSpreadsheet, Save, Undo2, Upload } from 'lucide-react';
 import { ToolNotes } from '../../common/ToolNotes';
 import { bytesToBlob } from '../../../lib/pdf/toBlob';
 import { saveBlob } from '../../../lib/images/canvas';
 import { fileStamp } from '../../../lib/pdf/naming';
 import ui from '../../../locales/packs/auction.ui.en.json';
-import { cleanAuction, exportAuction, parseAuction, poolCsv, squadsCsv, type AuctionState } from '../../../lib/auction/engine';
+import { cleanAuction, exportAuction, parseAuction, playersMissing, poolCsv, squadsCsv, type AuctionState } from '../../../lib/auction/engine';
 import { myAuction } from '../../../lib/auction/preset';
 import { FinalTab } from './FinalTab';
 import { LiveTab } from './LiveTab';
 import { SetupTab } from './SetupTab';
 
+const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 const STORE = 'mdu-auction-v1';
 const btn = 'inline-flex items-center gap-1 text-xs font-semibold text-slate-600 underline decoration-slate-300 underline-offset-2 hover:text-orange-800 disabled:no-underline disabled:opacity-40';
 
@@ -49,15 +50,27 @@ export const AuctionBoard: React.FC = () => {
     edit(parsed); setPast([]); setMessage(ui.top.restored); setTab(parsed.players.length ? 'auction' : 'setup');
   };
 
+  const sold = state.players.filter((player) => player.status === 'sold').length;
+  const done = { setup: state.players.length > 0 && playersMissing(state) === 0, auction: state.players.length > 0 && state.players.every((player) => player.status !== 'pending'), final: false };
+  const status = {
+    setup: fill(ui.steps.setup, { players: state.players.length, teams: state.teams.length }),
+    auction: fill(ui.steps.auction, { sold, all: state.players.length }),
+    final: fill(ui.steps.final, { teams: state.teams.length }),
+  };
   return (
     <div className="space-y-3">
-      <div className="rounded-2xl border border-slate-200 bg-[var(--theme-surface)] px-2.5 py-1.5 shadow-sm">
+      {/* One frame holds the three steps and the page of the step that is open, so the tool reads as a single process. */}
+      <div className="rounded-2xl border border-slate-300 bg-[var(--theme-surface)] p-1.5 shadow-sm">
+      <div className="px-1 pb-1.5">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <div role="tablist" aria-label={ui.top.untitled} className="flex gap-1.5">
+          <div role="tablist" aria-label={ui.top.untitled} className="flex items-center gap-1">
             {(['setup', 'auction', 'final'] as const).map((id, index) => (
               <React.Fragment key={id}>
-                {index > 0 && <ArrowRight className="h-4 w-4 shrink-0 self-center text-slate-400" aria-hidden="true" />}
-                <button type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`min-h-10 rounded-xl px-4 text-sm font-bold ${tab === id ? 'bg-orange-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}><span className="mr-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-black/10 text-xs">{index + 1}</span>{ui.tabs[id]}</button>
+                {index > 0 && <span aria-hidden="true" className={`h-0.5 w-5 shrink-0 rounded-full ${done[(['setup', 'auction', 'final'] as const)[index - 1]!] ? 'bg-emerald-400' : 'bg-slate-300'}`} />}
+                <button type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`flex min-h-11 items-center gap-2 rounded-xl px-3 text-left ${tab === id ? 'bg-orange-600 text-white shadow' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
+                  <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${done[id] ? 'bg-emerald-500 text-white' : tab === id ? 'bg-white/25' : 'bg-slate-100'}`}>{done[id] ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : index + 1}</span>
+                  <span className="leading-tight"><span className="block text-sm font-bold">{ui.tabs[id]}</span><span className={`block text-[10px] font-medium ${tab === id ? 'text-orange-100' : 'text-slate-500'}`}>{status[id]}</span></span>
+                </button>
               </React.Fragment>
             ))}
           </div>
@@ -74,10 +87,11 @@ export const AuctionBoard: React.FC = () => {
             <button type="button" onClick={() => save(poolCsv(state), 'players', 'csv', 'text/csv')} disabled={!state.players.length} className={btn}><Download className="h-3 w-3" aria-hidden="true" />{ui.top.csvPool}</button>
           </div>
         </div>
-        {(message || error) && <p role={error ? 'alert' : 'status'} className={`mt-2 text-sm font-semibold ${error ? 'text-red-700' : 'text-emerald-700'}`}>{error || message}</p>}
+        {(message || error) && <p role={error ? 'alert' : 'status'} className={`mt-1 text-xs font-semibold ${error ? 'text-red-700' : 'text-emerald-700'}`}>{error || message}</p>}
       </div>
 
       {tab === 'auction' ? <LiveTab state={state} change={change} /> : tab === 'final' ? <FinalTab state={state} change={change} /> : <SetupTab state={state} change={edit} replace={change} />}
+      </div>
 
       <ToolNotes items={ui.notes} />
     </div>
