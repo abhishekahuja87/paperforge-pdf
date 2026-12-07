@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Shuffle, Trash2 } from 'lucide-react';
+import { Plus, Shuffle, Trash2, Users } from 'lucide-react';
 import { ConfirmButton } from '../shared/ConfirmButton';
+import { SPORTS, sportById } from '../../../lib/auction/sports';
 import ui from '../../../locales/packs/auction.ui.en.json';
-import { newId, newPlayer, parsePlayerList, emptyAuction, sampleAuction, setsOf, setupWarnings, withPool, type AuctionSettings, type AuctionState, type Team } from '../../../lib/auction/engine';
+import { newId, newPlayer, parsePlayerList, emptyAuction, fillPool, placesToFill, playersMissing, sampleAuction, setSport, setsOf, setupWarnings, withPool, type AuctionSettings, type AuctionState, type Team } from '../../../lib/auction/engine';
 
 const t = ui.setup;
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
@@ -27,6 +28,7 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
   const [one, setOne] = useState({ name: '', set: '' });
   const sets = setsOf(state.players, state.setsOrder);
   const warnings = setupWarnings(state);
+  const places = placesToFill(state);
   const setSettings = (patch: Partial<AuctionSettings>) => change({ ...state, settings: { ...state.settings, ...patch } });
   const setTeam = (id: string, patch: Partial<Team>) => change({ ...state, teams: state.teams.map((team) => (team.id === id ? { ...team, ...patch } : team)) });
   const addPlayers = (players: ReturnType<typeof parsePlayerList>) => { if (players.length) change(withPool(state, [...state.players, ...players])); };
@@ -34,12 +36,27 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3">
-        <button type="button" onClick={() => replace(sampleAuction())} className={btn}><Shuffle className="h-4 w-4" aria-hidden="true" />{t.sample}</button>
-        <ConfirmButton label={t.clear} confirmLabel={ui.top.resetConfirm} onConfirm={() => replace(emptyAuction())} icon={<Trash2 className="h-4 w-4" aria-hidden="true" />} />
+        <button type="button" onClick={() => replace(sampleAuction())} className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg border border-sky-300 bg-sky-50 px-3 text-xs font-bold text-sky-900 hover:bg-sky-100"><Shuffle className="h-4 w-4" aria-hidden="true" />{t.sample}</button>
+        <ConfirmButton compact label={t.clear} confirmLabel={ui.top.resetConfirm} onConfirm={() => replace(emptyAuction())} icon={<Trash2 className="h-4 w-4" aria-hidden="true" />} />
         <p className="min-w-0 flex-1 basis-60 text-xs text-slate-600">{t.sampleHelp}</p>
       </div>
     <div className="grid gap-3 lg:grid-cols-2">
       <div className="space-y-3">
+        <div className={card}>
+          <h3 className={heading}>{t.sport}</h3>
+          <div className="grid gap-2 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">
+            <label className="text-xs font-semibold text-slate-700">{t.sportPick}
+              <select value={state.sport} onChange={(event) => { const spec = sportById(event.target.value); change(spec ? setSport(state, spec.id, spec.positions) : { ...state, sport: '' }); }} className={`${field} mt-1`}>
+                <option value="">{t.sportNone}</option>
+                {SPORTS.map((spec) => <option key={spec.id} value={spec.id}>{spec.name}</option>)}
+              </select>
+            </label>
+            <label className="text-xs font-semibold text-slate-700">{t.positionsLabel}
+              <textarea value={state.positions.join('\n')} rows={Math.min(6, Math.max(2, state.positions.length))} onChange={(event) => { const positions = event.target.value.split('\n').slice(0, 20); change(withPool({ ...state, positions, setsOrder: positions.map((item) => item.trim()).filter(Boolean) }, state.players)); }} className={`${field} mt-1 py-1.5`} />
+            </label>
+          </div>
+          <p className="mt-1 text-xs text-slate-600">{t.positionsHelp}</p>
+        </div>
         <div className={card}>
           <h3 className={heading}>{t.event}</h3>
           <div className="grid gap-2 sm:grid-cols-2">
@@ -78,6 +95,10 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
         <div className={card}>
           <h3 className={heading}>{t.pool}</h3>
           <p className="mb-2 text-xs text-slate-600">{t.poolHelp}</p>
+          <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg bg-orange-50 p-2">
+            <button type="button" onClick={() => change(fillPool(state))} disabled={playersMissing(state) === 0} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-orange-600 px-3 text-sm font-bold text-white hover:bg-orange-700 disabled:opacity-40"><Users className="h-4 w-4" aria-hidden="true" />{playersMissing(state) ? fill(t.fillNeeded, { n: playersMissing(state) }) : t.fillDone}</button>
+            <p className="min-w-0 flex-1 basis-48 text-xs text-slate-600">{fill(t.fillHelp, { places: places, teams: state.teams.length })}</p>
+          </div>
           <label className="text-xs font-semibold text-slate-700">{t.paste}
             <textarea value={paste} onChange={(event) => setPaste(event.target.value)} rows={5} placeholder={'Dev, Attacker\nAjay, Setter'} className={`${field} mt-1 py-2`} />
           </label>
@@ -87,15 +108,15 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
             <label className="text-[11px] font-semibold text-slate-600">{t.set}<input list="auction-sets" value={one.set} maxLength={40} onChange={(event) => setOne({ ...one, set: event.target.value })} className={`${field} mt-0.5`} /></label>
             <button type="submit" disabled={!one.name.trim()} className={`${btn} mb-0.5`}>{t.addOne}</button>
           </form>
-          <datalist id="auction-sets">{sets.map((set) => <option key={set} value={set} />)}</datalist>
+          <datalist id="auction-sets">{[...state.positions, ...sets].filter((set, index, all) => set && all.indexOf(set) === index).map((set) => <option key={set} value={set} />)}</datalist>
           {state.players.length > 0 && (
             <details className="mt-3 rounded-lg border border-slate-200">
               <summary className="cursor-pointer px-3 py-2 text-sm font-bold text-slate-800">{fill(t.playersList, { n: state.players.length })}</summary>
               <ul className="max-h-72 divide-y divide-slate-100 overflow-y-auto px-3 pb-1">
                 {state.players.map((player) => (
                   <li key={player.id} className="flex items-center gap-2 py-1 text-sm">
-                    <span className="min-w-0 flex-1 truncate font-semibold text-slate-900">{player.name}</span>
-                    <span className="shrink-0 text-xs text-slate-500">{player.set}</span>
+                    <input value={player.name} maxLength={80} aria-label={t.name} onChange={(event) => change(withPool(state, state.players.map((item) => (item.id === player.id ? { ...item, name: event.target.value } : item))))} className="min-h-8 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1 text-sm font-semibold text-slate-900 hover:border-slate-300 focus:border-orange-500 focus:bg-white focus:outline-none" />
+                    <input list="auction-sets" value={player.set} maxLength={40} aria-label={t.set} onChange={(event) => change(withPool(state, state.players.map((item) => (item.id === player.id ? { ...item, set: event.target.value } : item))))} className="min-h-8 w-28 shrink-0 rounded-md border border-transparent bg-transparent px-1 text-xs text-slate-600 hover:border-slate-300 focus:border-orange-500 focus:bg-white focus:outline-none" />
                     <button type="button" onClick={() => change(withPool(state, state.players.filter((item) => item.id !== player.id)))} aria-label={`${t.removePlayer} ${player.name}`} className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-50"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
                   </li>
                 ))}

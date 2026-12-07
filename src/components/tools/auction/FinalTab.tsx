@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { Plus, Printer, X } from 'lucide-react';
+import { Image as ImageIcon, Plus, X } from 'lucide-react';
+import { MakerActions } from '../../common/MakerPreview';
+import { ShareFileButton, shareFileButtonClass } from '../../common/ShareFileButton';
+import { buildPdfFromSheets } from '../../../lib/paper/pdf';
+import { generateFileName } from '../../../lib/pdf/naming';
+import { pdfBlob } from '../../../lib/pdf/toBlob';
+import { canvasToBlob, saveBlob } from '../../../lib/images/canvas';
+import { toFile } from '../../../lib/share/shareFile';
+import { finalSheets, sheetsToCanvas } from '../../../lib/auction/sheet';
 import { PrintCreditToggle } from '../../common/PrintCredit';
 import { printAs } from '../../../lib/pdf/printName';
 import ui from '../../../locales/packs/auction.ui.en.json';
@@ -48,6 +56,17 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
   const others = (team: Team) => state.teams.filter((item) => item.id !== team.id);
   const teamName = (id: string | null) => state.teams.find((item) => item.id === id)?.name ?? '';
   const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  const [busy, setBusy] = useState(false);
+  const makePdf = async () => {
+    const blob = pdfBlob(await buildPdfFromSheets(finalSheets(state, today), state.title || t.title));
+    const name = generateFileName('auction-final-teams', 'pdf', { base: state.title });
+    return { blob, name, file: toFile(blob, name) };
+  };
+  const download = async () => { setBusy(true); try { const out = await makePdf(); saveBlob(out.blob, out.name); } finally { setBusy(false); } };
+  const saveImage = async () => {
+    setBusy(true);
+    try { saveBlob(await canvasToBlob(sheetsToCanvas(finalSheets(state, today))), generateFileName('auction-final-teams', 'png', { base: state.title })); } finally { setBusy(false); }
+  };
 
   /** Apply the choice made in an Exchange box: "move:<team>" or "swap:<player>". */
   const exchange = (kind: 'player' | 'retained', id: string, owner: Team, value: string) => {
@@ -61,7 +80,21 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
       <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 print:hidden">
         <p className="min-w-0 flex-1 basis-64 text-sm text-slate-700">{t.intro}</p>
         <PrintCreditToggle compact />
-        <button type="button" onClick={() => printAs('auction-final-teams', { base: state.title })} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-orange-600 px-4 text-sm font-bold text-white hover:bg-orange-700"><Printer className="h-4 w-4" aria-hidden="true" />{t.print}</button>
+        <div className="basis-full">
+          <MakerActions
+            onDownload={() => { void download(); }}
+            busy={busy}
+            pages={Math.ceil(state.teams.length / 3)}
+            countLabel="pages"
+            onPrint={() => printAs('auction-final-teams', { base: state.title })}
+            share={(
+              <>
+                <button type="button" onClick={() => { void saveImage(); }} disabled={busy} className={`${shareFileButtonClass} min-h-11 rounded-xl px-3`}><ImageIcon className="h-4 w-4" aria-hidden="true" />{t.image}</button>
+                <ShareFileButton getFile={async () => (await makePdf()).file} title={state.title} />
+              </>
+            )}
+          />
+        </div>
       </div>
 
       <div id={PRINT_ID} className="rounded-2xl bg-white p-3 text-slate-900 sm:p-4">

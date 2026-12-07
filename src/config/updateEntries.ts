@@ -22,7 +22,7 @@ export const ENTRIES: SiteUpdate[] = [
     path: '/player-auction-board',
     tool: 'Player Auction Board',
     title: 'New: Player Auction Board for club and community auctions',
-    summary: 'Run a team auction on one screen: players listed by position with a Bid button, a big bidding panel, and a card for every team showing purse left, highest bid allowed and the squad as players are sold. Setup, Auction and Final teams are three steps: the final screen is a big print-ready view where players can be swapped, moved or added even beyond the team limit. Also a second round for unsold players, Undo, backup files and Excel downloads.',
+    summary: 'Run a team auction on one screen: players listed by position with a Bid button, a big bidding panel, and a card for every team showing purse left, highest bid allowed and the squad as players are sold. Setup, Auction and Final teams are three steps: the final screen is a big print-ready view where players can be swapped, moved or added even beyond the team limit. Pick the sport to fill positions, fill the whole player list in one tap, and see up to 8 teams at once while the player list opens on hover. Final teams downloads as PDF or picture, prints or shares. Also a second round for unsold players, Undo, backup files and Excel downloads.',
   },
   {
     date: '2026-12-07',
