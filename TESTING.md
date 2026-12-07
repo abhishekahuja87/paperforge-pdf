@@ -1726,6 +1726,7 @@ Not run: `tsc`, `vite build`, browser.
 
 ### Player Auction Board
 
+- Dates: in Setup > Event set an auction date (one day, then a range) and playing dates; they appear under the auction name, in the Final teams heading and in the PDF, picture and print; clearing them removes them; a backup file keeps them.
 - Header and lists: the auction name is at the left of the three steps; Setup list: change a player's position from the dropdown, Sort by Name and Position reorder the list; Final teams: Print, View all teams and Share show only icons (tooltip on hover), Excel: squads and Excel: all players are small links.
 - Steps frame: the three steps sit in one frame with the page inside, joined by a line; each step shows a status line; ticks appear when Setup is full and when no player is waiting; Auction still fits 1366x800 for 5 and 10 teams.
 - Focus mode (any tool): turn focus mode on and the Good to know box is gone; turn it off and it returns.

@@ -122,13 +122,13 @@ export const FixturesPanel: React.FC<{ fx: FixturesApi }> = ({ fx }) => {
 };
 
 /** The fixtures as they print: read only, drawn on the page next to the teams. */
-export const FixturesPrint: React.FC<{ fx: FixturesApi; title: string }> = ({ fx, title }) => {
+export const FixturesPrint: React.FC<{ fx: FixturesApi; title: string; matches?: string }> = ({ fx, title, matches }) => {
   const { saved, robin, bracket, table } = fx;
   const show = saved.showResults;
   return (
     <div className="auction-fixtures hidden print:block">
       <h2 className="text-2xl font-extrabold">{title}</h2>
-      <p className="mb-2 text-sm font-semibold text-slate-600">{t.title}</p>
+      <p className="mb-2 text-sm font-semibold text-slate-600">{t.title}{matches ? ` · Matches ${matches}` : ''}</p>
       {bracket.length > 0 ? bracket.map((round) => (
         <div key={round.name} className="mb-2 break-inside-avoid">
           <p className="font-bold">{round.name}</p>

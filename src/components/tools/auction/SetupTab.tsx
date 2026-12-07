@@ -64,7 +64,18 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
           <div className="grid gap-2 sm:grid-cols-2">
             <label className="text-xs font-semibold text-slate-700">{t.title}<input value={state.title} maxLength={100} onChange={(event) => change({ ...state, title: event.target.value })} className={`${field} mt-1`} /></label>
             <label className="text-xs font-semibold text-slate-700">{t.organisers}<input value={state.organisers} maxLength={200} onChange={(event) => change({ ...state, organisers: event.target.value })} className={`${field} mt-1`} /></label>
+            {([['auction', t.auctionDate, 'auctionFrom', 'auctionTo'], ['play', t.playDates, 'playFrom', 'playTo']] as const).map(([id, label, fromKey, toKey]) => (
+              <fieldset key={id} className="min-w-0">
+                <legend className="text-xs font-semibold text-slate-700">{label}</legend>
+                <div className="mt-1 flex items-center gap-1.5">
+                  <input type="date" aria-label={`${label}: ${t.dateFrom}`} value={state[fromKey]} onChange={(event) => change({ ...state, [fromKey]: event.target.value, ...(state[toKey] && event.target.value && state[toKey] < event.target.value ? { [toKey]: '' } : {}) })} className={`${field} min-w-0`} />
+                  <span aria-hidden="true" className="text-xs text-slate-500">{t.dateTo}</span>
+                  <input type="date" aria-label={`${label}: ${t.dateTo}`} value={state[toKey]} min={state[fromKey] || undefined} onChange={(event) => change({ ...state, [toKey]: event.target.value })} className={`${field} min-w-0`} />
+                </div>
+              </fieldset>
+            ))}
           </div>
+          <p className="mt-1 text-[11px] text-slate-500">{t.datesHelp}</p>
         </div>
         <div className={card}>
           <h3 className={heading}>{t.rules}</h3>

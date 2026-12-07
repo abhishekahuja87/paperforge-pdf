@@ -1,3 +1,4 @@
+import { cleanDate } from './dates';
 /**
  * Player auction rules for a small community auction (no React here, so it can be tested alone).
  * Every team has a purse and a squad size. A team may never bid more than its "max bid", which keeps base price for every empty slot:
@@ -20,6 +21,11 @@ export interface AuctionState {
   version: 1;
   title: string;
   organisers: string;
+  /** Dates as YYYY-MM-DD: the day or days of the auction, and of the matches. The end is optional. */
+  auctionFrom: string;
+  auctionTo: string;
+  playFrom: string;
+  playTo: string;
   /** The sport (an id from sports.ts) and the positions players can have in it, in the order they come up. */
   sport: string;
   positions: string[];
@@ -42,7 +48,7 @@ export const newId = () => `${Date.now().toString(36)}${(counter++).toString(36)
 
 export function emptyAuction(teamCount = 5): AuctionState {
   return {
-    version: 1, title: '', organisers: '', sport: '', positions: [], settings: { ...DEFAULT_SETTINGS },
+    version: 1, title: '', organisers: '', auctionFrom: '', auctionTo: '', playFrom: '', playTo: '', sport: '', positions: [], settings: { ...DEFAULT_SETTINGS },
     teams: Array.from({ length: teamCount }, (_, index) => ({ id: newId(), name: `Team ${index + 1}`, manager: '', retained: [] })),
     players: [], setsOrder: [], order: [], round: 1, current: null, bids: [],
   };
@@ -346,7 +352,7 @@ export function cleanAuction(raw: unknown): AuctionState | null {
   const missing = players.filter((player) => !order.includes(player.id)).map((player) => player.id);
   const current = typeof raw.current === 'string' && players.some((player) => player.id === raw.current && player.status === 'pending') ? raw.current : null;
   const bids: Bid[] = current && Array.isArray(raw.bids) ? raw.bids.slice(0, 500).filter(isObj).filter((bid) => typeof bid.team === 'string' && teamIds.has(bid.team) && typeof bid.price === 'number').map((bid) => ({ team: bid.team as string, price: bid.price as number })) : [];
-  return { version: 1, title: text(raw.title, 100), organisers: text(raw.organisers, 200), sport: text(raw.sport, 30), positions: Array.isArray(raw.positions) ? raw.positions.slice(0, 20).map((position) => text(position, 40)).filter(Boolean) : [], settings, teams, players, setsOrder, order: [...order, ...missing], round: raw.round === 2 ? 2 : 1, current, bids };
+  return { version: 1, title: text(raw.title, 100), organisers: text(raw.organisers, 200), auctionFrom: cleanDate(raw.auctionFrom), auctionTo: cleanDate(raw.auctionTo), playFrom: cleanDate(raw.playFrom), playTo: cleanDate(raw.playTo), sport: text(raw.sport, 30), positions: Array.isArray(raw.positions) ? raw.positions.slice(0, 20).map((position) => text(position, 40)).filter(Boolean) : [], settings, teams, players, setsOrder, order: [...order, ...missing], round: raw.round === 2 ? 2 : 1, current, bids };
 }
 
 export const exportAuction = (state: AuctionState, now = new Date()) => JSON.stringify({ app: FILE_KIND, exported: now.toISOString(), ...state }, null, 2);

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Download, FileSpreadsheet, Image as ImageIcon, Maximize2, Plus, Printer, X } from 'lucide-react';
 import { PositionTag } from './PositionTag';
+import { eventDates } from '../../../lib/auction/dates';
 import { Overview } from './Overview';
 import { teamColour } from '../../../lib/auction/colours';
 import { ShareFileButton } from '../../common/ShareFileButton';
@@ -120,7 +121,7 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
         <style>{`@media print { body * { visibility: hidden !important; } #${PRINT_ID}, #${PRINT_ID} * { visibility: visible !important; } #${PRINT_ID} { position: absolute; left: 0; top: 0; width: 100%; padding: 8mm; } .auction-team { break-inside: avoid; } @page { size: A4 landscape; margin: 8mm; } }`}</style>
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-2">
           <h2 className="text-2xl font-extrabold">{state.title || t.title}</h2>
-          <p className="text-sm font-semibold text-slate-600">{t.title}{state.organisers ? ` · ${state.organisers}` : ''} · {today}</p>
+          <p className="text-sm font-semibold text-slate-600">{[t.title, state.organisers, eventDates(state).line, today].filter(Boolean).join(' · ')}</p>
         </div>
         <div className={`grid gap-3 md:grid-cols-2 xl:grid-cols-3 print:grid-cols-3 ${fx.saved.scope === 'fixtures' ? 'print:hidden' : ''}`}>
           {state.teams.map((team, teamIndex) => {
@@ -173,7 +174,7 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
             );
           })}
         </div>
-        {fx.saved.scope !== 'teams' && <div className={fx.saved.scope === 'both' ? 'print:break-before-page' : ''}><FixturesPrint fx={fx} title={state.title || t.title} /></div>}
+        {fx.saved.scope !== 'teams' && <div className={fx.saved.scope === 'both' ? 'print:break-before-page' : ''}><FixturesPrint fx={fx} title={state.title || t.title} matches={eventDates(state).play} /></div>}
       </div>
       <FixturesPanel fx={fx} />
       {all && <Overview state={state} onClose={() => setAll(false)} />}
