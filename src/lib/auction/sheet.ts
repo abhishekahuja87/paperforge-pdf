@@ -47,7 +47,7 @@ export function finalSheets(state: AuctionState, today: string): Sheet[] {
       items.push({ t: 'rect', x: x + 5 + (colW - 8) / 2, y: top + 16, w: (colW - 8) / 2, h: 11, c: left < 0 ? '#fee2e2' : '#ffedd5' });
       items.push({ t: 'text', x: x + 3 + (colW - 8) / 4, y: top + 20, size: 6.5, text: 'Spent', c: SOFT, anchor: 'middle' });
       items.push({ t: 'text', x: x + 3 + (colW - 8) / 4, y: top + 25.5, size: 11, text: money(spentBy(state, team.id)), c: INK, bold: true, anchor: 'middle' });
-      items.push({ t: 'text', x: x + 5 + (colW - 8) * 0.75, y: top + 20, size: 6.5, text: left < 0 ? 'Over the purse' : 'Purse left', c: SOFT, anchor: 'middle' });
+      items.push({ t: 'text', x: x + 5 + (colW - 8) * 0.75, y: top + 20, size: 6.5, text: left < 0 ? 'Over the limit' : 'Points left', c: SOFT, anchor: 'middle' });
       items.push({ t: 'text', x: x + 5 + (colW - 8) * 0.75, y: top + 25.5, size: 11, text: money(left), c: left < 0 ? '#b91c1c' : ORANGE, bold: true, anchor: 'middle' });
       const rows = [...kept.map((name) => ({ name, set: '', price: null as number | null })), ...bought.map((player) => ({ name: player.name, set: player.set, price: player.price as number | null }))];
       rows.forEach((row, at) => {

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Image as ImageIcon, Maximize2, Plus, Printer, X } from 'lucide-react';
+import { Download, FileSpreadsheet, Image as ImageIcon, Maximize2, Plus, Printer, X } from 'lucide-react';
 import { PositionTag } from './PositionTag';
 import { Overview } from './Overview';
 import { teamColour } from '../../../lib/auction/colours';
@@ -9,6 +9,9 @@ import { generateFileName } from '../../../lib/pdf/naming';
 import { pdfBlob } from '../../../lib/pdf/toBlob';
 import { canvasToBlob, saveBlob } from '../../../lib/images/canvas';
 import { toFile } from '../../../lib/share/shareFile';
+import { bytesToBlob } from '../../../lib/pdf/toBlob';
+import { fileStamp } from '../../../lib/pdf/naming';
+import { poolCsv, squadsCsv } from '../../../lib/auction/engine';
 import { finalSheets, fixtureSheets, sheetsToCanvas } from '../../../lib/auction/sheet';
 import { FixturesPanel, FixturesPrint, useFixtures, type Scope } from './Fixtures';
 import { PrintCreditToggle } from '../../common/PrintCredit';
@@ -65,6 +68,7 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
   const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
   const [busy, setBusy] = useState(false);
   const [all, setAll] = useState(false);
+  const saveCsv = (text: string, kind: string) => saveBlob(bytesToBlob(new TextEncoder().encode(text), 'text/csv'), `${(state.title || 'auction').replace(/[^\w-]+/g, '-').toLowerCase()}-${kind}-${fileStamp()}.csv`);
   const fx = useFixtures(state);
   const sheets = () => [
     ...(fx.saved.scope === 'fixtures' ? [] : finalSheets(state, today)),
@@ -96,6 +100,8 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
         <button type="button" onClick={() => { void saveImage(); }} disabled={busy} className={tool}><ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />{t.image}</button>
         <button type="button" onClick={() => printAs('auction-final-teams', { base: state.title })} className={tool}><Printer className="h-3.5 w-3.5" aria-hidden="true" />{t.print}</button>
         <button type="button" onClick={() => setAll(true)} className={tool}><Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />{t.viewAll}</button>
+        <button type="button" onClick={() => saveCsv(squadsCsv(state), 'squads')} disabled={!state.players.length} title={ui.top.csvSquadsHelp} className={tool}><FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />{t.excelSquads}</button>
+        <button type="button" onClick={() => saveCsv(poolCsv(state), 'players')} disabled={!state.players.length} title={ui.top.csvPoolHelp} className={tool}><FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />{t.excelPlayers}</button>
         <ShareFileButton getFile={async () => (await makePdf()).file} title={state.title} className={tool} />
         <label className="ml-2 inline-flex items-center gap-1 text-xs font-semibold text-slate-700">{t.include}
           <select value={fx.saved.scope} onChange={(event) => fx.setSaved({ ...fx.saved, scope: event.target.value as Scope })} className="min-h-8 rounded-lg border border-slate-300 bg-white px-1.5 text-xs font-semibold outline-none focus:border-orange-500">

@@ -12,13 +12,10 @@
     "csvSquadsHelp": "Downloads each team with its players and prices as an Excel (CSV) file.",
     "csvPoolHelp": "Downloads every player with position, status, team and price as an Excel (CSV) file.",
     "import": "Restore",
-    "csvSquads": "Squads (Excel)",
-    "csvPool": "All players (Excel)",
     "undo": "Undo last step",
     "saved": "Saved in this browser",
     "restored": "Backup restored.",
     "badFile": "This is not an auction backup file.",
-    "reset": "Start a new auction",
     "resetConfirm": "Tap again to erase"
   },
   "live": {
@@ -61,7 +58,7 @@
     "errPrice": "The price cannot be below the base price {price}.",
     "errLimit": "That is above this team's limit of {price}.",
     "teams": "Teams",
-    "purse": "Purse left",
+    "purse": "Points left",
     "spent": "Spent",
     "maxBid": "Highest bid allowed",
     "toFill": "{n} to fill",
@@ -82,12 +79,12 @@
     "title": "Auction name",
     "organisers": "Organisers",
     "rules": "Rules",
-    "purse": "Purse per team",
+    "purse": "Points per team",
     "base": "Base price",
     "step": "Bid goes up by",
     "squad": "Maximum team members",
     "retained": "Places kept for retained players",
-    "rulesHelp": "A team may bid at most: purse left minus the base price for each of its other empty places. This keeps enough money to fill the squad. Retained players typed for a team count as filled places.",
+    "rulesHelp": "A team may bid at most: points left minus the base price for each of its other empty places. This keeps enough money to fill the squad. Retained players typed for a team count as filled places.",
     "teams": "Teams",
     "teamsHint": "Add as many teams as you want to create.",
     "teamName": "Team name",
@@ -109,7 +106,7 @@
     "warnNoPlayers": "No players yet.",
     "warnPoolShort": "There are fewer players ({detail}) than empty places in the squads.",
     "warnDupes": "Same name twice: {detail}",
-    "warnBase": "The base price for a full squad is more than the purse.",
+    "warnBase": "The base price for a full squad is more than the points each team gets.",
     "clear": "Clear everything",
     "squadHelp": "Counts retained players too. The final screen can still go over it.",
     "playersList": "See all {n} players",
@@ -149,13 +146,15 @@
   },
   "notes": [
     "Everything stays in this browser. Use Backup now and then, and Restore to carry the auction to another device.",
-    "Squads (Excel) and All players (Excel) give files that open in Excel or Google Sheets."
+    "On the Final teams page, Excel: squads and Excel: all players give files that open in Excel or Google Sheets."
   ],
   "final": {
     "title": "Final teams",
     "intro": "The last look at every team. Swap or move players, or add one more even if the team is full, then download it as a PDF or picture, print it or share it.",
     "print": "Print",
     "image": "Image",
+    "excelSquads": "Excel: squads",
+    "excelPlayers": "Excel: all players",
     "viewAll": "View all teams",
     "overview": "All teams",
     "close": "Close",
@@ -169,7 +168,7 @@
     "results": "Show results",
     "players": "Players",
     "spent": "Spent",
-    "purse": "Purse left",
+    "purse": "Points left",
     "position": "Position",
     "price": "Price",
     "exchange": "Exchange…",
@@ -186,7 +185,7 @@
     "empty": "No players yet.",
     "printed": "Printed {date}",
     "noPlayers": "No players in this team yet.",
-    "over": "Over the purse",
+    "over": "Over the limit",
     "player": "player"
   }
 }
