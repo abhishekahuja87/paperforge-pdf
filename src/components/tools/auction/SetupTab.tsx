@@ -35,10 +35,10 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3">
-        <button type="button" onClick={() => replace(sampleAuction())} className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg border border-sky-300 bg-sky-50 px-3 text-xs font-bold text-sky-900 hover:bg-sky-100"><Shuffle className="h-4 w-4" aria-hidden="true" />{t.sample}</button>
-        <ConfirmButton compact label={t.clear} confirmLabel={ui.top.resetConfirm} onConfirm={() => replace(emptyAuction())} icon={<Trash2 className="h-4 w-4" aria-hidden="true" />} />
-        <p className="min-w-0 flex-1 basis-60 text-xs text-slate-600">{t.sampleHelp}</p>
+      <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 px-1 text-xs">
+        <p className="mr-auto min-w-0 text-slate-600">{t.sampleHelp}</p>
+        <button type="button" onClick={() => replace(sampleAuction())} className="inline-flex items-center gap-1 font-semibold text-sky-800 underline decoration-sky-300 underline-offset-2 hover:text-sky-950"><Shuffle className="h-3 w-3" aria-hidden="true" />{t.sample}</button>
+        <ConfirmButton link label={t.clear} confirmLabel={ui.top.resetConfirm} onConfirm={() => replace(emptyAuction())} icon={<Trash2 className="h-3 w-3" aria-hidden="true" />} />
       </div>
     <div className="grid gap-3 lg:grid-cols-2">
       <div className="space-y-3">
@@ -76,7 +76,7 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
           <p className="mt-2 text-xs text-slate-600">{t.squadHelp} {t.rulesHelp}</p>
         </div>
         <div className={card}>
-          <h3 className={heading}>{t.teams}</h3>
+          <h3 className={heading}>{t.teams}<span className="ml-2 text-xs font-medium text-slate-500">{t.teamsHint}</span></h3>
           <ul className="space-y-2">
             {state.teams.map((team) => (
               <li key={team.id} className="grid grid-cols-[1fr_1fr_1.2fr_auto] items-start gap-1.5">

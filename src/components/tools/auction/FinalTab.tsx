@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { Image as ImageIcon, Plus, X } from 'lucide-react';
-import { MakerActions } from '../../common/MakerPreview';
-import { ShareFileButton, shareFileButtonClass } from '../../common/ShareFileButton';
+import { Download, Image as ImageIcon, Plus, Printer, X } from 'lucide-react';
+import { ShareFileButton } from '../../common/ShareFileButton';
 import { buildPdfFromSheets } from '../../../lib/paper/pdf';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { pdfBlob } from '../../../lib/pdf/toBlob';
 import { canvasToBlob, saveBlob } from '../../../lib/images/canvas';
 import { toFile } from '../../../lib/share/shareFile';
-import { finalSheets, sheetsToCanvas } from '../../../lib/auction/sheet';
+import { finalSheets, fixtureSheets, sheetsToCanvas } from '../../../lib/auction/sheet';
+import { FixturesPanel, FixturesPrint, useFixtures, type Scope } from './Fixtures';
 import { PrintCreditToggle } from '../../common/PrintCredit';
 import { printAs } from '../../../lib/pdf/printName';
 import ui from '../../../locales/packs/auction.ui.en.json';
@@ -16,6 +16,7 @@ import { addToTeam, boughtBy, moveRetained, moveToTeam, purseLeft, retainedNames
 const t = ui.final;
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 const money = (value: number) => value.toLocaleString('en-IN');
+const tool = 'inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-60';
 const control = 'min-h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
 const PRINT_ID = 'auction-final-sheet';
 
@@ -34,7 +35,9 @@ const AddPlayer: React.FC<{ team: Team } & Common> = ({ team, state, change }) =
     setPick(''); setName('');
   };
   return (
-    <form className="mt-2 flex flex-wrap items-end gap-1.5 border-t border-dashed border-slate-300 pt-2 print:hidden" onSubmit={(event) => { event.preventDefault(); add(); }}>
+    <details className="mt-1.5 border-t border-dashed border-slate-300 pt-1 print:hidden">
+    <summary className="cursor-pointer text-xs font-semibold text-orange-800 underline underline-offset-2">{t.addOpen}</summary>
+    <form className="mt-1.5 flex flex-wrap items-end gap-1.5" onSubmit={(event) => { event.preventDefault(); add(); }}>
       <label className="min-w-0 flex-1 basis-36 text-[11px] font-semibold text-slate-600">{t.addFrom}
         <select value={pick} onChange={(event) => { setPick(event.target.value); if (event.target.value) setName(''); }} className={`${control} mt-0.5 w-full`}>
           <option value="">—</option>
@@ -49,6 +52,7 @@ const AddPlayer: React.FC<{ team: Team } & Common> = ({ team, state, change }) =
       </label>
       <button type="submit" disabled={!ready} className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-orange-600 px-3 text-sm font-bold text-white hover:bg-orange-700 disabled:opacity-40"><Plus className="h-4 w-4" aria-hidden="true" />{t.addGo}</button>
     </form>
+    </details>
   );
 };
 
@@ -57,15 +61,21 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
   const teamName = (id: string | null) => state.teams.find((item) => item.id === id)?.name ?? '';
   const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
   const [busy, setBusy] = useState(false);
+  const fx = useFixtures(state);
+  const sheets = () => [
+    ...(fx.saved.scope === 'fixtures' ? [] : finalSheets(state, today)),
+    ...(fx.saved.scope === 'teams' || (!fx.robin.length && !fx.bracket.length) ? [] : fixtureSheets(state, today, fx.data)),
+  ];
+  const pageCount = sheets().length;
   const makePdf = async () => {
-    const blob = pdfBlob(await buildPdfFromSheets(finalSheets(state, today), state.title || t.title));
+    const blob = pdfBlob(await buildPdfFromSheets(sheets(), state.title || t.title));
     const name = generateFileName('auction-final-teams', 'pdf', { base: state.title });
     return { blob, name, file: toFile(blob, name) };
   };
   const download = async () => { setBusy(true); try { const out = await makePdf(); saveBlob(out.blob, out.name); } finally { setBusy(false); } };
   const saveImage = async () => {
     setBusy(true);
-    try { saveBlob(await canvasToBlob(sheetsToCanvas(finalSheets(state, today))), generateFileName('auction-final-teams', 'png', { base: state.title })); } finally { setBusy(false); }
+    try { saveBlob(await canvasToBlob(sheetsToCanvas(sheets())), generateFileName('auction-final-teams', 'png', { base: state.title })); } finally { setBusy(false); }
   };
 
   /** Apply the choice made in an Exchange box: "move:<team>" or "swap:<player>". */
@@ -77,33 +87,27 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 print:hidden">
-        <p className="min-w-0 flex-1 basis-64 text-sm text-slate-700">{t.intro}</p>
-        <PrintCreditToggle compact />
-        <div className="basis-full">
-          <MakerActions
-            onDownload={() => { void download(); }}
-            busy={busy}
-            pages={Math.ceil(state.teams.length / 3)}
-            countLabel="pages"
-            onPrint={() => printAs('auction-final-teams', { base: state.title })}
-            share={(
-              <>
-                <button type="button" onClick={() => { void saveImage(); }} disabled={busy} className={`${shareFileButtonClass} min-h-11 rounded-xl px-3`}><ImageIcon className="h-4 w-4" aria-hidden="true" />{t.image}</button>
-                <ShareFileButton getFile={async () => (await makePdf()).file} title={state.title} />
-              </>
-            )}
-          />
-        </div>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 rounded-2xl border border-slate-200 bg-white px-2.5 py-1.5 print:hidden">
+        <button type="button" onClick={() => { void download(); }} disabled={busy} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-orange-700 px-3 text-xs font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-3.5 w-3.5" aria-hidden="true" />{busy ? t.building : t.pdf}{pageCount > 1 && <span className="rounded-full bg-white/20 px-1.5 text-[10px]">{pageCount}</span>}</button>
+        <button type="button" onClick={() => { void saveImage(); }} disabled={busy} className={tool}><ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />{t.image}</button>
+        <button type="button" onClick={() => printAs('auction-final-teams', { base: state.title })} className={tool}><Printer className="h-3.5 w-3.5" aria-hidden="true" />{t.print}</button>
+        <ShareFileButton getFile={async () => (await makePdf()).file} title={state.title} className={tool} />
+        <label className="ml-2 inline-flex items-center gap-1 text-xs font-semibold text-slate-700">{t.include}
+          <select value={fx.saved.scope} onChange={(event) => fx.setSaved({ ...fx.saved, scope: event.target.value as Scope })} className="min-h-8 rounded-lg border border-slate-300 bg-white px-1.5 text-xs font-semibold outline-none focus:border-orange-500">
+            <option value="both">{t.both}</option><option value="teams">{t.onlyTeams}</option><option value="fixtures">{t.onlyFixtures}</option>
+          </select>
+        </label>
+        {fx.saved.scope !== 'teams' && <label className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700"><input type="checkbox" checked={fx.saved.showResults} onChange={(event) => fx.setSaved({ ...fx.saved, showResults: event.target.checked })} />{t.results}</label>}
+        <span className="ml-auto"><PrintCreditToggle compact /></span>
       </div>
 
       <div id={PRINT_ID} className="rounded-2xl bg-white p-3 text-slate-900 sm:p-4">
-        <style>{`@media print { body * { visibility: hidden !important; } #${PRINT_ID}, #${PRINT_ID} * { visibility: visible !important; } #${PRINT_ID} { position: absolute; left: 0; top: 0; width: 100%; padding: 8mm; } .auction-team { break-inside: avoid; } }`}</style>
+        <style>{`@media print { body * { visibility: hidden !important; } #${PRINT_ID}, #${PRINT_ID} * { visibility: visible !important; } #${PRINT_ID} { position: absolute; left: 0; top: 0; width: 100%; padding: 8mm; } .auction-team { break-inside: avoid; } @page { size: A4 landscape; margin: 8mm; } }`}</style>
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-2">
           <h2 className="text-2xl font-extrabold">{state.title || t.title}</h2>
           <p className="text-sm font-semibold text-slate-600">{t.title}{state.organisers ? ` · ${state.organisers}` : ''} · {today}</p>
         </div>
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3 print:grid-cols-3">
+        <div className={`grid gap-3 md:grid-cols-2 xl:grid-cols-3 print:grid-cols-3 ${fx.saved.scope === 'fixtures' ? 'print:hidden' : ''}`}>
           {state.teams.map((team) => {
             const bought = boughtBy(state, team.id);
             const retained = retainedNames(team);
@@ -154,7 +158,9 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
             );
           })}
         </div>
+        {fx.saved.scope !== 'teams' && <div className={fx.saved.scope === 'both' ? 'print:break-before-page' : ''}><FixturesPrint fx={fx} title={state.title || t.title} /></div>}
       </div>
+      <FixturesPanel fx={fx} />
     </div>
   );
 };

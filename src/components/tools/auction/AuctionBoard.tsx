@@ -13,7 +13,7 @@ import { LiveTab } from './LiveTab';
 import { SetupTab } from './SetupTab';
 
 const STORE = 'mdu-auction-v1';
-const btn = 'inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
+const btn = 'inline-flex items-center gap-1 text-xs font-semibold text-slate-600 underline decoration-slate-300 underline-offset-2 hover:text-orange-800 disabled:no-underline disabled:opacity-40';
 
 function load(): AuctionState {
   try {
@@ -52,27 +52,27 @@ export const AuctionBoard: React.FC = () => {
 
   return (
     <div className="space-y-3">
-      <div className="rounded-2xl border border-slate-200 bg-[var(--theme-surface)] p-2 shadow-sm sm:p-3">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="rounded-2xl border border-slate-200 bg-[var(--theme-surface)] px-2.5 py-1.5 shadow-sm">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <div role="tablist" aria-label={ui.top.untitled} className="flex gap-1.5">
             {(['setup', 'auction', 'final'] as const).map((id, index) => (
               <React.Fragment key={id}>
                 {index > 0 && <ArrowRight className="h-4 w-4 shrink-0 self-center text-slate-400" aria-hidden="true" />}
-                <button type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`min-h-9 rounded-xl px-3.5 text-sm font-bold ${tab === id ? 'bg-orange-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}><span className="mr-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-black/10 text-xs">{index + 1}</span>{ui.tabs[id]}</button>
+                <button type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`min-h-10 rounded-xl px-4 text-sm font-bold ${tab === id ? 'bg-orange-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}><span className="mr-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-black/10 text-xs">{index + 1}</span>{ui.tabs[id]}</button>
               </React.Fragment>
             ))}
           </div>
           <div className="min-w-0 flex-1 basis-40">
             <p className="truncate text-sm font-extrabold text-slate-900">{state.title || ui.top.untitled}</p>
-            <p className="truncate text-[11px] text-slate-500">{state.organisers ? `${state.organisers} · ` : ''}{ui.top.saved}</p>
+            <p className="hidden truncate text-[11px] text-slate-500 lg:block">{state.organisers ? `${state.organisers} · ` : ''}{ui.top.saved}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button type="button" onClick={undo} disabled={past.length === 0} className={btn}><Undo2 className="h-3.5 w-3.5" aria-hidden="true" />{ui.top.undo}</button>
-            <button type="button" onClick={() => save(exportAuction(state), 'backup', 'json', 'application/json')} className={btn}><Save className="h-3.5 w-3.5" aria-hidden="true" />{ui.top.export}</button>
-            <button type="button" onClick={() => fileInput.current?.click()} className={btn}><Upload className="h-3.5 w-3.5" aria-hidden="true" />{ui.top.import}</button>
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+            <button type="button" onClick={undo} disabled={past.length === 0} className={btn}><Undo2 className="h-3 w-3" aria-hidden="true" />{ui.top.undo}</button>
+            <button type="button" onClick={() => save(exportAuction(state), 'backup', 'json', 'application/json')} className={btn}><Save className="h-3 w-3" aria-hidden="true" />{ui.top.export}</button>
+            <button type="button" onClick={() => fileInput.current?.click()} className={btn}><Upload className="h-3 w-3" aria-hidden="true" />{ui.top.import}</button>
             <input ref={fileInput} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} aria-label={ui.top.import} onChange={(event) => { void onFile(event.target.files?.[0]); event.target.value = ''; }} />
-            <button type="button" onClick={() => save(squadsCsv(state), 'squads', 'csv', 'text/csv')} disabled={!state.players.length} className={btn}><FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />{ui.top.csvSquads}</button>
-            <button type="button" onClick={() => save(poolCsv(state), 'players', 'csv', 'text/csv')} disabled={!state.players.length} className={btn}><Download className="h-3.5 w-3.5" aria-hidden="true" />{ui.top.csvPool}</button>
+            <button type="button" onClick={() => save(squadsCsv(state), 'squads', 'csv', 'text/csv')} disabled={!state.players.length} className={btn}><FileSpreadsheet className="h-3 w-3" aria-hidden="true" />{ui.top.csvSquads}</button>
+            <button type="button" onClick={() => save(poolCsv(state), 'players', 'csv', 'text/csv')} disabled={!state.players.length} className={btn}><Download className="h-3 w-3" aria-hidden="true" />{ui.top.csvPool}</button>
           </div>
         </div>
         {(message || error) && <p role={error ? 'alert' : 'status'} className={`mt-2 text-sm font-semibold ${error ? 'text-red-700' : 'text-emerald-700'}`}>{error || message}</p>}
