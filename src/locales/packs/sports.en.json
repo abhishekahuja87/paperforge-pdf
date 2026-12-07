@@ -561,6 +561,24 @@
         "Copy or start again",
         "Press Copy the fixtures to share the bracket. Clear all results keeps the teams, and New tournament, same teams clears the scores and keeps the teams."
       ]
+    ],
+    "player-auction-board": [
+      [
+        "Set up the rules and teams",
+        "Open Setup and enter the purse, base price, how much a bid goes up by, squad size and retained players. Name your teams and their managers."
+      ],
+      [
+        "Add the players",
+        "Paste one player a line as name and position (columns copied from Excel work), or add them one by one. Positions come up in the order you set, with players shuffled inside each position."
+      ],
+      [
+        "Run the auction",
+        "On the Auction tab press Bid beside a player. Tap a team to raise the bid, or type the team and price and press Sold. The player moves into that team's squad and its purse drops."
+      ],
+      [
+        "Second round and results",
+        "Unsold players can be offered again to teams that still need players. Download the squads or the player list for Excel, or a backup file."
+      ]
     ]
   },
   "pageGuides": {
@@ -1757,6 +1775,36 @@
           "No. The team names and results stay in your browser on this device, and nothing you do here is uploaded to {{siteName}}."
         ]
       ]
+    },
+    "sportsPlayerAuction": {
+      "title": "Player Auction Board: Run a Team Auction With Purses and Max Bids",
+      "subtitle": "A simple tool for a club or community player auction. Players by position, a Bid button, every team's purse and highest allowed bid, squads that fill as players are sold, and a second round for unsold players. Free, in your browser.",
+      "faq": [
+        [
+          "What is the highest bid a team is allowed?",
+          "The purse left, minus the base price for each of its other empty places. With a 6,000 purse, a base price of 200 and 7 places to fill, the first bid can go up to 4,800. This keeps enough money to complete the squad."
+        ],
+        [
+          "How does a bid go up?",
+          "The first bid is the base price. Each next bid is one step higher, and the step is set in Setup, for example 200. You can also finish a player by typing the team and the price."
+        ],
+        [
+          "What happens to unsold players?",
+          "A player with no bid is marked Unsold. When the main round ends, you can start a second round where teams that still need players can pick from them."
+        ],
+        [
+          "Can a team manager play?",
+          "Yes. In Setup, use Give to a team now beside the player to put them in a team at the base price without bidding."
+        ],
+        [
+          "Is it safe if I close the page?",
+          "The auction is saved in this browser after every step, and Undo takes back a bid or a sale. Use Backup to keep a file, and Restore to open it on another device."
+        ],
+        [
+          "Can I get the result in Excel?",
+          "Yes. Squads (Excel) and All players (Excel) download files that open in Excel or Google Sheets."
+        ]
+      ]
     }
   },
   "toolArticles": {
@@ -2840,6 +2888,31 @@
           "paragraphs": [
             "Play each round in turn. Rounds get shorter: 8 matches, 4 matches, 2 matches, 1 match. With one court, that is 15 matches in all.",
             "The tool does not make a third place match. If you want one, add a match between the two losing semi-finalists before the final."
+          ]
+        }
+      ]
+    },
+    "player-auction-board": {
+      "sections": [
+        {
+          "heading": "Built for small community auctions",
+          "paragraphs": [
+            "This is for a club, society or friends' league that picks its teams by auction, not for a professional sale. You set a purse, a base price and a squad size, and the board keeps every team honest.",
+            "On a laptop or a projector you see the player list by position on the left, the player on the block in the middle and every team's purse on the right."
+          ]
+        },
+        {
+          "heading": "The max bid rule",
+          "paragraphs": [
+            "A team must keep the base price for every empty place it still has to fill. The tool works this out for each team and switches off the bid button once a bid would go over it.",
+            "The same figure is shown on each team's card as the highest bid allowed."
+          ]
+        },
+        {
+          "heading": "Positions, order and unsold players",
+          "paragraphs": [
+            "Group players into sets such as setters, attackers and defenders. The sets come up in the order you choose, and players inside a set are shuffled.",
+            "Players nobody bids for go to an unsold list and can be offered again in a second round to teams that are still short."
           ]
         }
       ]

@@ -155,6 +155,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
   },
   "/sports-and-fitness-tools": {
     tasks: [
+      { task: "Run a player auction for a club or league", tool: "player-auction-board", name: "Player Auction Board", note: "Purses, max bids, squads and a second round for unsold players." },
       { task: "Find the size of a court or ground", tool: "sports-court-size-guide", name: "Sports Court and Ground Size Guide", note: "Drawn to scale in metres and feet, with a marking plan." },
       { task: "Find an exercise and how to do it", tool: "exercise-library", name: "Exercise Library", note: "Gym and home exercises with moving pictures." },
       { task: "Plan today's workout and show it on a screen", tool: "workout-planner", name: "Workout Planner and Gym Display", note: "Warm-up, main and cool-down with your own entries." },
