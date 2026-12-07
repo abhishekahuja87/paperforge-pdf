@@ -54,13 +54,15 @@ export interface CardStyle {
   art: boolean;
   /** The second colour of the designs with shapes: 'own' or a hex colour. */
   second: string;
+  /** A paper colour chosen with a colour pair: 'own' or a hex colour. */
+  page: string;
   /** Size of each part in percent of the design's own size. */
   sizes: Record<SizeKey, number>;
   hidden: Partial<Record<CardPart, boolean>>;
 }
 export const SIZE_MIN = 60;
 export const SIZE_MAX = 150;
-export const DEFAULT_STYLE: CardStyle = { font: 'own', paper: 'own', fill: 'own', caps: 'own', rule: 'own', nameWeight: 'bold', italicLine: false, margin: 'normal', icons: 'own', mirror: false, art: true, second: 'own', sizes: { name: 100, title: 100, company: 100, tagline: 100, contacts: 100, qr: 100 }, hidden: {} };
+export const DEFAULT_STYLE: CardStyle = { font: 'own', paper: 'own', fill: 'own', caps: 'own', rule: 'own', nameWeight: 'bold', italicLine: false, margin: 'normal', icons: 'own', mirror: false, art: true, second: 'own', page: 'own', sizes: { name: 100, title: 100, company: 100, tagline: 100, contacts: 100, qr: 100 }, hidden: {} };
 
 type Ctx = CanvasRenderingContext2D;
 type Align = 'left' | 'center';
@@ -273,7 +275,7 @@ export function resolveDesign(spec: CardTemplateSpec, style: CardStyle): CardTem
   return {
     ...spec,
     font: style.font === 'own' ? spec.font : style.font,
-    page: style.paper === 'own' ? spec.page : PAPER_COLOURS[style.paper],
+    page: style.paper !== 'own' ? PAPER_COLOURS[style.paper] : style.page !== 'own' ? style.page : spec.page,
     fill,
     caps: style.caps === 'own' ? spec.caps : style.caps === 'on',
   };
