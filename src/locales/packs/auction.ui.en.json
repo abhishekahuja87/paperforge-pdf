@@ -7,7 +7,7 @@
   "top": {
     "untitled": "Player auction",
     "export": "Backup",
-    "exportHelp": "Saves the whole auction (rules, teams, players, bids and results) as a file on this device. Keep it safe, or use it to move the auction to another computer.",
+    "exportHelp": "Saves the whole auction (rules, teams, players, and any bids and results so far) as a file on this device. Keep it safe, or use it to move the auction to another computer.",
     "importHelp": "Opens a backup file made with Backup and replaces the auction on this screen with it. This cannot be undone, so make a Backup first if you want to keep the current one.",
     "csvSquadsHelp": "Downloads each team with its players and prices as an Excel (CSV) file.",
     "csvPoolHelp": "Downloads every player with position, status, team and price as an Excel (CSV) file.",
@@ -16,7 +16,8 @@
     "saved": "Saved in this browser",
     "restored": "Backup restored.",
     "badFile": "This is not an auction backup file.",
-    "resetConfirm": "Tap again to erase"
+    "resetConfirm": "Tap again to erase",
+    "resetConfirmKeep": "Tap again to reset"
   },
   "live": {
     "players": "Players",
@@ -108,6 +109,7 @@
     "warnDupes": "Same name twice: {detail}",
     "warnBase": "The base price for a full squad is more than the points each team gets.",
     "clear": "Clear everything",
+    "resetResults": "Reset results, keep setup",
     "squadHelp": "Counts retained players too. The final screen can still go over it.",
     "playersList": "See all {n} players",
     "removePlayer": "Remove player",

@@ -245,6 +245,13 @@ export function startWithSet(state: AuctionState, set: string): AuctionState {
   const order = state.order.map((id, index) => ({ id, index })).sort((a, b) => rank(a.id) - rank(b.id) || a.index - b.index).map((item) => item.id);
   return { ...state, setsOrder, order };
 }
+/** True when the auction already has results: a player sold, left unsold or on the block, a bid, or a second round. */
+export const hasResults = (state: AuctionState) => state.round === 2 || state.current !== null || state.bids.length > 0 || state.players.some((player) => player.status !== 'pending');
+/** Wipe the results and keep the setup (rules, teams, retained players, the player list and positions). The order is shuffled afresh. */
+export function resetResults(state: AuctionState, rng: Rng = randomRng): AuctionState {
+  const players = state.players.map((player) => ({ ...player, status: 'pending' as const, team: null, price: 0, round: 1 as const, direct: false }));
+  return { ...state, players, round: 1, current: null, bids: [], order: orderFor(players, state.setsOrder, rng) };
+}
 export const reshuffle = (state: AuctionState, rng: Rng = randomRng): AuctionState => ({ ...state, order: orderFor(state.players, state.setsOrder, rng), current: null, bids: [] });
 
 export function newPlayer(name: string, set = '', notes = ''): Player {
