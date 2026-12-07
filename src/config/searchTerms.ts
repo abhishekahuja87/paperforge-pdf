@@ -63,6 +63,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'teleprompter-with-video-recording': ['teleprompter', 'prompter', 'script scroller', 'read script', 'autocue', 'video script'],
   'whiteboard-lesson-recorder': ['whiteboard', 'blackboard', 'draw and record', 'lesson recorder', 'teaching video', 'chalkboard'],
   'then-and-now-video-maker': ['then and now video', 'said then says now', 'before and after with date', 'video comparison by date', 'compare two videos side by side', 'split screen video', 'statement comparison video', 'timeline comparison video', 'two clips side by side', 'price change video'],
+  'my-daily-utils-desk': ['sticky notes', 'online notes', 'to do list online', 'notes in browser', 'shopping list maker', 'personal dashboard', 'browser start page', 'notepad online', 'reminder notes'],
   'lecture-video-to-notes-pdf': ['lecture video to pdf', 'video to slides', 'extract slides from video', 'class recording to notes', 'online class notes pdf', 'whiteboard video to notes', 'screenshots from video to pdf', 'webinar slides', 'save slides from recording', 'study notes from video', 'video to pdf'],
   'product-comparison-video-maker': ['compare products', 'product comparison', 'comparison video', 'versus video', 'phone vs phone', 'compare two products', 'product review video', 'specs comparison'],
   'before-and-after-video-maker': ['before after', 'before and after', 'transformation video', 'reveal video', 'makeover video', 'slider video'],

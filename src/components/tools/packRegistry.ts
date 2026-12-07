@@ -49,6 +49,7 @@ import { BEFOREAFTER_COMPONENTS } from './beforeafter/registry';
 import { COMPARE_COMPONENTS } from './compare/registry';
 import { THENNOW_COMPONENTS } from './thennow/registry';
 import { LECTURE_COMPONENTS } from './lecturenotes/registry';
+import { DESK_COMPONENTS } from './desk/registry';
 import { CERTIFICATES_COMPONENTS } from './certificates/registry';
 import { REPORTCARDS_COMPONENTS } from './reportcards/registry';
 import { PDFTABLE_COMPONENTS } from './pdftable/registry';
@@ -116,6 +117,7 @@ export const PACK_COMPONENTS: Record<string, ComponentType> = {
   ...COMPARE_COMPONENTS,
   ...THENNOW_COMPONENTS,
   ...LECTURE_COMPONENTS,
+  ...DESK_COMPONENTS,
   ...CERTIFICATES_COMPONENTS,
   ...REPORTCARDS_COMPONENTS,
   ...PDFTABLE_COMPONENTS,
