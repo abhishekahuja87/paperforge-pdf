@@ -20,6 +20,9 @@ export interface AuctionState {
   version: 1;
   title: string;
   organisers: string;
+  /** The sport (an id from sports.ts) and the positions players can have in it, in the order they come up. */
+  sport: string;
+  positions: string[];
   settings: AuctionSettings;
   teams: Team[];
   players: Player[];
@@ -39,7 +42,7 @@ export const newId = () => `${Date.now().toString(36)}${(counter++).toString(36)
 
 export function emptyAuction(teamCount = 5): AuctionState {
   return {
-    version: 1, title: '', organisers: '', settings: { ...DEFAULT_SETTINGS },
+    version: 1, title: '', organisers: '', sport: '', positions: [], settings: { ...DEFAULT_SETTINGS },
     teams: Array.from({ length: teamCount }, (_, index) => ({ id: newId(), name: `Team ${index + 1}`, manager: '', retained: [] })),
     players: [], setsOrder: [], order: [], round: 1, current: null, bids: [],
   };
@@ -240,6 +243,29 @@ export function parsePlayerList(text: string): Player[] {
   return body.slice(0, 500).map((cells) => newPlayer(cells[0]!.slice(0, 80), (cells[1] ?? '').slice(0, 40), (cells[2] ?? '').slice(0, 200)));
 }
 
+/** Places still to fill across all teams, and how many more players the pool needs to cover them. */
+export const placesToFill = (state: AuctionState): number => state.teams.reduce((total, team) => total + Math.max(0, state.settings.squad - retainedCount(state, team.id)), 0);
+export const playersMissing = (state: AuctionState): number => Math.max(0, placesToFill(state) - state.players.length);
+
+/** Add placeholder players ("Player 36"...) until the pool covers every empty place, spread over the positions of the sport. */
+export function fillPool(state: AuctionState, rng: Rng = randomRng): AuctionState {
+  const missing = playersMissing(state);
+  if (!missing) return state;
+  const positions = state.positions.length ? state.positions : [''];
+  const have = (position: string) => state.players.filter((player) => player.set === position).length;
+  const added: Player[] = [];
+  for (let i = 0; i < missing; i += 1) {
+    const counts = positions.map((position) => have(position) + added.filter((player) => player.set === position).length);
+    const position = positions[counts.indexOf(Math.min(...counts))]!;
+    added.push(newPlayer(`Player ${state.players.length + i + 1}`, position));
+  }
+  return withPool(state, [...state.players, ...added], rng);
+}
+/** Choose a sport: its positions become the positions of the auction, in order. */
+export function setSport(state: AuctionState, sport: string, positions: string[], rng: Rng = randomRng): AuctionState {
+  return withPool({ ...state, sport, positions, setsOrder: positions }, state.players, rng);
+}
+
 // ---- checks and output ----
 export interface Warning { kind: 'poolShort' | 'poolLong' | 'noPlayers' | 'dupes' | 'baseVsPurse'; detail?: string }
 export function setupWarnings(state: AuctionState): Warning[] {
@@ -311,7 +337,7 @@ export function cleanAuction(raw: unknown): AuctionState | null {
   const missing = players.filter((player) => !order.includes(player.id)).map((player) => player.id);
   const current = typeof raw.current === 'string' && players.some((player) => player.id === raw.current && player.status === 'pending') ? raw.current : null;
   const bids: Bid[] = current && Array.isArray(raw.bids) ? raw.bids.slice(0, 500).filter(isObj).filter((bid) => typeof bid.team === 'string' && teamIds.has(bid.team) && typeof bid.price === 'number').map((bid) => ({ team: bid.team as string, price: bid.price as number })) : [];
-  return { version: 1, title: text(raw.title, 100), organisers: text(raw.organisers, 200), settings, teams, players, setsOrder, order: [...order, ...missing], round: raw.round === 2 ? 2 : 1, current, bids };
+  return { version: 1, title: text(raw.title, 100), organisers: text(raw.organisers, 200), sport: text(raw.sport, 30), positions: Array.isArray(raw.positions) ? raw.positions.slice(0, 20).map((position) => text(position, 40)).filter(Boolean) : [], settings, teams, players, setsOrder, order: [...order, ...missing], round: raw.round === 2 ? 2 : 1, current, bids };
 }
 
 export const exportAuction = (state: AuctionState, now = new Date()) => JSON.stringify({ app: FILE_KIND, exported: now.toISOString(), ...state }, null, 2);
@@ -325,8 +351,8 @@ export function parseAuction(textValue: string): AuctionState | null {
 /** A made-up sample (5 teams, 35 players in 4 sets) so a new organiser can see how it works. */
 export function sampleAuction(rng: Rng = randomRng): AuctionState {
   const base = emptyAuction(5);
-  const sets = ['Setters', 'Attackers', 'Middles and Liberos', 'Back row'];
+  const sets = ['Setter', 'Smasher', 'Libero', 'Defence'];
   const counts = [6, 10, 10, 9];
-  const players = sets.flatMap((set, index) => Array.from({ length: counts[index]! }, (_, n) => newPlayer(`${set.split(' ')[0]!.replace(/s$/, '')} ${n + 1}`, set)));
-  return withPool({ ...base, title: 'Sample auction', teams: base.teams.map((team, index) => ({ ...team, manager: `Manager ${index + 1}`, retained: [`Captain ${index + 1}`] })) }, players, rng);
+  const players = sets.flatMap((set, index) => Array.from({ length: counts[index]! }, (_, n) => newPlayer(`${set} ${n + 1}`, set)));
+  return withPool({ ...base, title: 'Sample auction', sport: 'volleyball', positions: sets, setsOrder: sets, teams: base.teams.map((team, index) => ({ ...team, manager: `Manager ${index + 1}`, retained: [`Captain ${index + 1}`] })) }, players, rng);
 }

@@ -15,7 +15,7 @@ const PLAYING_MANAGERS: Array<[string, number]> = [['Hari Das', 0], ['Blessen', 
 export function myAuction(): AuctionState {
   const blank = emptyAuction(5);
   const teams = blank.teams.map((team, index) => ({ ...team, name: `Team ${index + 1}`, manager: MANAGERS[index]!, retained: [''] }));
-  let state = withPool({ ...blank, title: 'Mantri Volleyball Auction', organisers: 'Pradeep, Sunil', teams, setsOrder: ['Setter', 'Smasher', 'Libero', 'Defence'] }, POOL.map(([name, set]) => newPlayer(name, set)));
+  let state = withPool({ ...blank, title: 'Mantri Volleyball Auction', organisers: 'Pradeep, Sunil', sport: 'volleyball', positions: ['Setter', 'Smasher', 'Libero', 'Defence'], teams, setsOrder: ['Setter', 'Smasher', 'Libero', 'Defence'] }, POOL.map(([name, set]) => newPlayer(name, set)));
   for (const [name, teamIndex] of PLAYING_MANAGERS) {
     const player = state.players.find((item) => item.name === name);
     if (player) state = assignDirect(state, player.id, state.teams[teamIndex]!.id, state.settings.base);

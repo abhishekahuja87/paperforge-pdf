@@ -1726,6 +1726,8 @@ Not run: `tsc`, `vite build`, browser.
 
 ### Player Auction Board
 
+- Newer checks: pick a sport in Setup and the positions fill; Fill the player list adds only the missing players; hovering the narrow player strip opens it; 5 and 8 teams show with no seat overlapping; Final teams downloads a PDF and a PNG, prints and shares; the top buttons are small and Setup / Auction / Final teams are slightly larger.
+
 Not run: `tsc`, `vite build`, browser.
 
 - [ ] /player-auction-board opens on the Auction tab with the Mantri Volleyball details already filled in (Setup is the left tab, Auction the right): 5 teams with their managers, organisers Pradeep and Sunil, 35 players in Setter, Smasher, Libero and Defence, Hari Das and Blessen already in their own teams at 200. On Setup, Load a sample auction works on the first tap (Undo last step brings the details back); Clear everything and Start a new auction (bottom) take two taps.

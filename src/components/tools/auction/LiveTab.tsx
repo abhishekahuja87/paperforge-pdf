@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Gavel, Maximize2, Minimize2, SkipForward, Undo2 } from 'lucide-react';
+import { Gavel, SkipForward, Undo2, Users } from 'lucide-react';
 import ui from '../../../locales/packs/auction.ui.en.json';
 import {
   boughtBy, canStartSecondRound, checkBid, checkSellTo, currentBid, currentPlayer, isFinished, leaderId, markUnsold, maxBid, nextLot, bringToBlock, placeBid,
@@ -13,13 +13,13 @@ const btn = 'inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bo
 const primary = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-orange-600 px-4 text-sm font-bold text-white hover:bg-orange-700 disabled:opacity-40';
 const fieldCls = 'min-h-10 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
 const thin = '[scrollbar-width:thin] [scrollbar-color:#cbd5e1_transparent]';
-/** The most teams that sit around the table; with more, the teams are laid out as a grid. */
-const MAX_AROUND_TABLE = 6;
+/** Three or fewer teams sit in one row above the block; more are split over a row above and a row below it. */
+const rowsFor = (count: number) => { const top = count <= 3 ? count : Math.ceil(count / 2); return { top, cols: Math.max(1, top) }; };
 
 interface Common { state: AuctionState; act: (next: AuctionState) => void }
 
 /** One team's seat at the table: its bid button, purse, highest bid allowed and the players it has. */
-const Seat: React.FC<{ team: Team; style?: React.CSSProperties; ringed: boolean } & Common> = ({ team, state, act, style, ringed }) => {
+const Seat: React.FC<{ team: Team; place: string } & Common> = ({ team, state, act, place }) => {
   const leading = leaderId(state) === team.id;
   const check = checkBid(state, team.id);
   const squad = boughtBy(state, team.id);
@@ -27,7 +27,7 @@ const Seat: React.FC<{ team: Team; style?: React.CSSProperties; ringed: boolean 
   const names = [...retainedNames(team).map((name) => ({ key: `r-${name}`, name, price: null as number | null })), ...squad.map((player) => ({ key: player.id, name: player.name, price: player.price as number | null }))];
   const why = check.ok ? '' : check.reason === 'leading' ? t.whyLeading : check.reason === 'full' ? t.whyFull : check.reason === 'noPlayer' ? t.bidNoPlayer : fill(t.whyLimit, { price: money(maxBid(state, team.id)) });
   return (
-    <article style={style} className={`rounded-xl border bg-white p-2 shadow-sm ${ringed ? 'xl:absolute xl:left-[var(--x)] xl:top-[var(--y)] xl:z-10 xl:w-[22%] xl:-translate-x-1/2 xl:-translate-y-1/2' : ''} ${leading ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-300'}`}>
+    <article className={`min-w-0 rounded-xl border bg-white p-2 shadow-sm ${place} ${leading ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-300'}`}>
       <div className="flex items-baseline justify-between gap-1">
         <h3 className="min-w-0 truncate text-sm font-extrabold leading-tight text-slate-900">{team.name}{team.manager ? <span className="block truncate text-[11px] font-semibold text-slate-500">{team.manager}</span> : null}</h3>
         <span className="shrink-0 text-[11px] font-semibold text-slate-600">{fill(t.slots, { done: squad.length, all: squad.length + slots })}</span>
@@ -56,7 +56,7 @@ const Seat: React.FC<{ team: Team; style?: React.CSSProperties; ringed: boolean 
 };
 
 /** The player on the block, the current bid and the form that finishes the sale. */
-const Block: React.FC<{ ringed: boolean } & Common> = ({ state, act, ringed }) => {
+const Block: React.FC<Common> = ({ state, act }) => {
   const player = currentPlayer(state);
   const leader = leaderId(state);
   const bids = state.bids.length > 0;
@@ -75,7 +75,7 @@ const Block: React.FC<{ ringed: boolean } & Common> = ({ state, act, ringed }) =
     }
     done(sellTo(state, buyer, buyerPrice));
   };
-  const wrap = `rounded-2xl border border-orange-200 bg-white p-2.5 shadow ${ringed ? 'xl:absolute xl:left-1/2 xl:top-1/2 xl:z-20 xl:w-[28%] xl:min-w-[285px] xl:-translate-x-1/2 xl:-translate-y-1/2' : ''}`;
+  const wrap = 'min-w-0 rounded-2xl border border-orange-200 bg-white p-2.5 shadow sm:col-span-2 xl:col-span-full xl:row-start-2 xl:mx-auto xl:w-full xl:max-w-[640px]';
   if (!player) return <section aria-label={t.block} className={wrap}><p className="px-3 py-8 text-center text-sm text-slate-600">{t.none}</p></section>;
   return (
     <section aria-label={t.block} className={wrap}>
@@ -115,77 +115,84 @@ const Block: React.FC<{ ringed: boolean } & Common> = ({ state, act, ringed }) =
 };
 
 export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionState) => void }> = ({ state, change }) => {
-  const [expanded, setExpanded] = useState(false);
-  const act = (next: AuctionState) => { if (next.current !== state.current || next.players !== state.players) setExpanded(false); change(next); };
+  const [open, setOpen] = useState(false);
+  const act = (next: AuctionState) => { if (next.current !== state.current || next.players !== state.players) setOpen(false); change(next); };
   const teamName = (id: string | null) => state.teams.find((item) => item.id === id)?.name ?? '';
   const sets = useMemo(() => setsOf(state.players, state.setsOrder), [state.players, state.setsOrder]);
   const bids = state.bids.length > 0;
   const needed = playersStillNeeded(state);
-  const ringed = state.teams.length <= MAX_AROUND_TABLE;
+  const { top, cols } = rowsFor(state.teams.length);
   const statusOf = (item: Player) => item.status === 'sold' ? fill(t.sold, { team: teamName(item.team), price: money(item.price) }) : item.status === 'unsold' ? t.unsold : item.round === 2 ? t.round2 : t.pending;
 
   if (!state.players.length) return <p className="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-10 text-center text-sm text-slate-600">{t.empty}</p>;
 
   return (
-    <div className="relative grid gap-3 xl:h-[clamp(660px,calc(100vh_-_150px),900px)] xl:grid-cols-[240px_minmax(0,1fr)]">
-      {/* Players by position (the only part that scrolls). It can open wide over the table and close again. */}
+    <div className="grid gap-3 xl:min-h-[600px] xl:grid-cols-[56px_minmax(0,1fr)]">
+      {/* Players by position. On a wide screen this is a narrow strip that opens over the table when the pointer is on it (or when tapped). */}
       <div className="relative min-h-0">
-      <section aria-label={t.players} className={`flex min-h-0 flex-col rounded-2xl border border-slate-200 bg-white p-2 ${expanded ? 'xl:absolute xl:left-0 xl:top-0 xl:z-30 xl:h-full xl:w-[700px] xl:shadow-2xl' : 'xl:h-full'}`}>
-        <div className="mb-1 flex flex-wrap items-center gap-2 px-1">
-          <h3 className="mr-auto text-sm font-extrabold text-slate-900">{t.players}</h3>
-          <button type="button" onClick={() => setExpanded((value) => !value)} aria-pressed={expanded} aria-label={expanded ? t.collapse : t.expand} title={expanded ? t.collapse : t.expand} className="hidden h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 xl:inline-flex">{expanded ? <Minimize2 className="h-4 w-4" aria-hidden="true" /> : <Maximize2 className="h-4 w-4" aria-hidden="true" />}</button>
-          <button type="button" onClick={() => act(nextLot(state))} disabled={queue(state).filter((item) => item.id !== state.current).length === 0 || bids} className={btn}><SkipForward className="h-4 w-4" aria-hidden="true" />{t.nextInOrder}</button>
-        </div>
-        <div className={`max-h-[60vh] min-h-0 flex-1 overflow-y-auto pr-1 xl:max-h-none ${expanded ? 'xl:columns-2 xl:gap-4' : 'space-y-2'} ${thin}`}>
-          {sets.map((set) => {
-            const inSet = state.order.map((id) => state.players.find((item) => item.id === id)).filter((item): item is Player => !!item && item.set === set);
-            const left = inSet.filter((item) => item.status === 'pending').length;
-            return (
-              <div key={set || 'none'} className={expanded ? 'mb-2 xl:break-inside-avoid' : ''}>
-                <p className="sticky top-0 z-10 flex items-center justify-between bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-700"><span>{set || '—'}</span><span className="font-semibold normal-case">{fill(t.left, { n: left })}</span></p>
-                <ul className="divide-y divide-slate-100">
-                  {inSet.map((item) => {
-                    const onBlock = item.id === state.current;
-                    return (
-                      <li key={item.id} className={`flex items-center gap-1.5 px-1.5 py-1 ${onBlock ? 'bg-orange-50' : ''}`}>
-                        <div className="min-w-0 flex-1">
-                          <p className={`truncate text-[13px] font-bold leading-tight ${item.status === 'pending' ? 'text-slate-900' : 'text-slate-500'}`}>{item.name}</p>
-                          <p className={`truncate text-[10px] leading-tight ${item.status === 'sold' ? 'font-semibold text-emerald-700' : 'text-slate-500'}`}>{onBlock ? t.inBidding : statusOf(item)}</p>
-                        </div>
-                        {item.status === 'pending' ? (
-                          <button type="button" onClick={() => act(bringToBlock(state, item.id))} disabled={onBlock || bids} title={bids ? t.finishFirst : undefined} className="inline-flex min-h-8 items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 text-xs font-bold text-slate-800 hover:border-orange-400 hover:bg-orange-50 disabled:opacity-40"><Gavel className="h-3 w-3" aria-hidden="true" />{t.bid}</button>
-                        ) : (
-                          <button type="button" onClick={() => act(returnToPool(state, item.id))} disabled={bids} className="min-h-8 rounded-md border border-slate-200 px-2 text-[11px] font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">{t.putBack}</button>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
+        <section
+          aria-label={t.players}
+          onMouseEnter={() => setOpen(true)}
+          onMouseLeave={() => setOpen(false)}
+          onFocus={() => setOpen(true)}
+          className={`flex min-h-0 flex-col rounded-2xl border border-slate-200 bg-white p-2 xl:absolute xl:inset-y-0 xl:left-0 xl:z-30 xl:transition-[width] xl:duration-150 ${open ? 'xl:w-[320px] xl:shadow-2xl' : 'xl:w-14 xl:overflow-hidden'}`}
+        >
+          <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={t.players} title={t.players} className={`${open ? 'hidden' : 'hidden xl:flex'} flex-col items-center gap-2 rounded-lg py-1 text-slate-700 hover:bg-slate-50`}>
+            <Users className="h-5 w-5" aria-hidden="true" />
+            {sets.map((set) => {
+              const left = state.players.filter((item) => item.set === set && item.status === 'pending').length;
+              return <span key={set || 'none'} className="flex flex-col items-center leading-tight" title={set}><span className="max-w-[44px] truncate text-[9px] font-bold uppercase text-slate-500">{(set || '—').slice(0, 4)}</span><span className="text-xs font-extrabold tabular-nums text-slate-900">{left}</span></span>;
+            })}
+          </button>
+          <div className={`flex min-h-0 flex-1 flex-col ${open ? '' : 'xl:hidden'}`}>
+            <div className="mb-1 flex flex-wrap items-center gap-2 px-1">
+              <h3 className="mr-auto text-sm font-extrabold text-slate-900">{t.players}</h3>
+              <button type="button" onClick={() => act(nextLot(state))} disabled={queue(state).filter((item) => item.id !== state.current).length === 0 || bids} className={btn}><SkipForward className="h-4 w-4" aria-hidden="true" />{t.nextInOrder}</button>
+            </div>
+            <div className={`max-h-[60vh] min-h-0 flex-1 space-y-2 overflow-y-auto pr-1 xl:max-h-none ${thin}`}>
+              {sets.map((set) => {
+                const inSet = state.order.map((id) => state.players.find((item) => item.id === id)).filter((item): item is Player => !!item && item.set === set);
+                const left = inSet.filter((item) => item.status === 'pending').length;
+                return (
+                  <div key={set || 'none'}>
+                    <p className="sticky top-0 z-10 flex items-center justify-between bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-700"><span>{set || '—'}</span><span className="font-semibold normal-case">{fill(t.left, { n: left })}</span></p>
+                    <ul className="divide-y divide-slate-100">
+                      {inSet.map((item) => {
+                        const onBlock = item.id === state.current;
+                        return (
+                          <li key={item.id} className={`flex items-center gap-1.5 px-1.5 py-1 ${onBlock ? 'bg-orange-50' : ''}`}>
+                            <div className="min-w-0 flex-1">
+                              <p className={`truncate text-[13px] font-bold leading-tight ${item.status === 'pending' ? 'text-slate-900' : 'text-slate-500'}`}>{item.name}</p>
+                              <p className={`truncate text-[10px] leading-tight ${item.status === 'sold' ? 'font-semibold text-emerald-700' : 'text-slate-500'}`}>{onBlock ? t.inBidding : statusOf(item)}</p>
+                            </div>
+                            {item.status === 'pending' ? (
+                              <button type="button" onClick={() => act(bringToBlock(state, item.id))} disabled={onBlock || bids} title={bids ? t.finishFirst : undefined} className="inline-flex min-h-8 items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 text-xs font-bold text-slate-800 hover:border-orange-400 hover:bg-orange-50 disabled:opacity-40"><Gavel className="h-3 w-3" aria-hidden="true" />{t.bid}</button>
+                            ) : (
+                              <button type="button" onClick={() => act(returnToPool(state, item.id))} disabled={bids} className="min-h-8 rounded-md border border-slate-200 px-2 text-[11px] font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">{t.putBack}</button>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+            {canStartSecondRound(state) && (
+              <div className="mt-2 rounded-lg border border-orange-200 bg-orange-50 p-2">
+                <button type="button" onClick={() => act(startSecondRound(state))} className={`${primary} w-full`}>{t.secondRound}</button>
+                <p className="mt-1 text-[11px] text-slate-600">{t.secondRoundHelp}</p>
               </div>
-            );
-          })}
-        </div>
-        {canStartSecondRound(state) && (
-          <div className="mt-2 rounded-lg border border-orange-200 bg-orange-50 p-2">
-            <button type="button" onClick={() => act(startSecondRound(state))} className={`${primary} w-full`}>{t.secondRound}</button>
-            <p className="mt-1 text-[11px] text-slate-600">{t.secondRoundHelp}</p>
+            )}
+            {isFinished(state) && <p className="mt-2 rounded-lg bg-emerald-50 p-2 text-xs font-bold text-emerald-800">{t.finished}{needed > 0 ? ` ${fill(t.short, { n: needed })}` : ''}</p>}
           </div>
-        )}
-        {isFinished(state) && <p className="mt-2 rounded-lg bg-emerald-50 p-2 text-xs font-bold text-emerald-800">{t.finished}{needed > 0 ? ` ${fill(t.short, { n: needed })}` : ''}</p>}
-      </section>
+        </section>
       </div>
 
-      {/* The table: the player on the block in the middle, a seat for every team around it */}
-      <div className={`relative space-y-3 ${ringed ? 'xl:h-full xl:space-y-0' : ''}`}>
-        {ringed && <div aria-hidden="true" className="absolute inset-x-[15%] inset-y-[10%] hidden rounded-[50%] border-4 border-emerald-200 bg-emerald-50 xl:block" />}
-        <Block state={state} act={act} ringed={ringed} />
-        <div className={`grid gap-2 sm:grid-cols-2 ${ringed ? 'xl:contents' : 'xl:grid-cols-3'}`}>
-          {state.teams.map((team, index) => {
-            const angle = (-90 + (360 / state.teams.length) * index) * (Math.PI / 180);
-            const style = { '--x': `${50 + 43 * Math.cos(angle)}%`, '--y': `${50 + 39 * Math.sin(angle)}%` } as React.CSSProperties;
-            return <Seat key={team.id} team={team} state={state} act={act} style={ringed ? style : undefined} ringed={ringed} />;
-          })}
-        </div>
+      {/* The table: the player on the block in the middle row, the teams in a row above and a row below it (so any number of teams fits) */}
+      <div style={{ '--cols': cols } as React.CSSProperties} className="grid min-w-0 content-start gap-2 sm:grid-cols-2 xl:grid-cols-[repeat(var(--cols),minmax(0,1fr))] xl:content-center xl:rounded-[2rem] xl:border-4 xl:border-emerald-200 xl:bg-emerald-50 xl:p-3">
+        <Block state={state} act={act} />
+        {state.teams.map((team, index) => <Seat key={team.id} team={team} state={state} act={act} place={index < top ? 'xl:row-start-1' : 'xl:row-start-3'} />)}
       </div>
     </div>
   );

@@ -67,9 +67,7 @@
     "slots": "{done} of {all} players",
     "maxBidShort": "Highest bid",
     "bidNoPlayer": "Bring a player",
-    "ret": "RET",
-    "expand": "Open the player list wide",
-    "collapse": "Close the wide player list"
+    "ret": "RET"
   },
   "setup": {
     "event": "Event",
@@ -106,7 +104,15 @@
     "clear": "Clear everything",
     "squadHelp": "Counts retained players too. The final screen can still go over it.",
     "playersList": "See all {n} players",
-    "removePlayer": "Remove player"
+    "removePlayer": "Remove player",
+    "sport": "Sport",
+    "sportPick": "Which sport?",
+    "sportNone": "Choose a sport…",
+    "positionsLabel": "Positions (one a line)",
+    "positionsHelp": "Choosing a sport fills the positions. You can change them. Players are grouped by position in the auction.",
+    "fillNeeded": "Fill the player list ({n} more)",
+    "fillDone": "Player list is full",
+    "fillHelp": "Adds placeholder players until there is one for every empty place ({places} places in {teams} teams), spread over the positions. Rename them below."
   },
   "notes": [
     "Everything stays in this browser. Use Backup now and then, and Restore to carry the auction to another device.",
@@ -114,8 +120,9 @@
   ],
   "final": {
     "title": "Final teams",
-    "intro": "The last look at every team. Swap or move players, or add one more even if the team is full, then print.",
+    "intro": "The last look at every team. Swap or move players, or add one more even if the team is full, then download it as a PDF or picture, print it or share it.",
     "print": "Print",
+    "image": "Image",
     "players": "Players",
     "spent": "Spent",
     "purse": "Purse left",
