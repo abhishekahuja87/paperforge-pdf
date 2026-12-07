@@ -1726,6 +1726,7 @@ Not run: `tsc`, `vite build`, browser.
 
 ### Player Auction Board
 
+- Tags: positions show as light coloured tags in Setup (list is open by default), on the Auction seats and on Final teams, with the same colour for the same position; Setup's link row has Load a sample, Start a new auction and Clear everything.
 - Many teams: with 7 and with 10 teams (Setup, Add a team) the Auction screen shows all seats in two rows on a 1366x800 window with no vertical scroll; Bid buttons still work in the dense seats.
 - No-scroll auction: with 5 teams and full squads the whole Auction screen (block bar, all teams) fits a 1366x800 window; the Next button above the strip brings the next player without opening it; Final teams: View all teams opens a window with every team, Esc or Close closes it; fixtures points table shows boxes until scores are entered.
 - Width and fit: on a desktop the three screens use almost the full window width; with every team's squad filled in the Auction screen grows downwards and Start a new auction / Good to know stay below it; the collapsed list has a Next button; fixtures PDF and print show empty boxes in the points table until scores are entered.
