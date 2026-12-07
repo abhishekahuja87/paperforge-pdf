@@ -9,7 +9,7 @@ import { ToolNotes } from '../../common/ToolNotes';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
 import { CARD_H, CARD_W, DEFAULT_STYLE, resolveSecond, SIZE_MAX, SIZE_MIN, drawCard, type CardData, type CardPart, type CardStyle, type SizeKey } from '../../../lib/cards/cardRender';
-import { CARD_TEMPLATES, COLOUR_PAIRS, DEFAULT_CARD_TEMPLATE, RETIRED_DESIGNS, getCardTemplate, isArtLayout, isCardTemplateId } from '../../../lib/cards/cardTemplates';
+import { CARD_TEMPLATES, COLOUR_PAIRS, SINGLE_COLOURS, DEFAULT_CARD_TEMPLATE, RETIRED_DESIGNS, getCardTemplate, isArtLayout, isCardTemplateId } from '../../../lib/cards/cardTemplates';
 import { buildCardPdf, type CardPdfMode } from '../../../lib/cards/cardPdf';
 import { encodeQr } from '../../../lib/qr/encoder';
 import { contactPayload, urlPayload } from '../../../lib/qr/payloads';
@@ -64,6 +64,7 @@ function readStyle(raw: unknown, over: Partial<CardStyle> = {}): CardStyle {
     mirror: saved.mirror === true,
     art: saved.art !== false,
     second: typeof saved.second === 'string' && hexColour.test(saved.second) ? saved.second : 'own',
+    page: typeof saved.page === 'string' && hexColour.test(saved.page) ? saved.page : 'own',
     sizes, hidden, ...over,
   };
 }
@@ -172,7 +173,7 @@ export const VisitingCardMaker: React.FC = () => {
   const pick = (id: string) => {
     setTemplate(id);
     setAccent(getCardTemplate(id).accent);
-    setStyle((current) => (current.second === 'own' ? current : { ...current, second: 'own' }));
+    setStyle((current) => (current.second === 'own' && current.page === 'own' ? current : { ...current, second: 'own', page: 'own' }));
   };
 
   const setPart = (key: CardPart, shown: boolean) => setStyle((current) => ({ ...current, hidden: { ...current.hidden, [key]: shown ? undefined : true } }));
@@ -284,27 +285,47 @@ export const VisitingCardMaker: React.FC = () => {
               {spec.palette ? (
                 <div>
                   <p className="mb-1 text-xs font-semibold text-slate-700">Colours</p>
-                  <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                    {[{ name: 'Design colours', accent: spec.accent, second: resolveSecond(spec, spec.accent), own: true }, ...COLOUR_PAIRS[spec.palette].map((pair) => ({ ...pair, own: false }))].map((pair) => {
-                      const on = accent.toLowerCase() === pair.accent.toLowerCase() && (style.second === 'own' ? resolveSecond(spec, accent) : style.second).toLowerCase() === pair.second.toLowerCase();
-                      return (
-                        <li key={pair.name}>
-                          <button type="button" aria-pressed={on} onClick={() => { setAccent(pair.accent); setStyle((current) => ({ ...current, second: pair.own ? 'own' : pair.second })); }}
-                            className={`flex w-full items-center gap-2 rounded-lg border p-1.5 text-left text-[11px] font-semibold leading-tight ${on ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
-                            <span aria-hidden="true" className="flex h-7 w-10 shrink-0 overflow-hidden rounded border border-slate-300"><span className="h-full w-1/2" style={{ background: pair.accent }} /><span className="h-full w-1/2" style={{ background: pair.second }} /></span>
-                            <span>{pair.name}</span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  {([['Bold', false], ['Soft and light', true]] as const).map(([heading, light]) => {
+                    const pairs = [...(light ? [] : [{ name: 'Design colours', accent: spec.accent, second: resolveSecond(spec, spec.accent), page: undefined as string | undefined, own: true }]), ...COLOUR_PAIRS[spec.palette!].filter((pair) => Boolean(pair.light) === light).map((pair) => ({ ...pair, own: false }))];
+                    return (
+                      <div key={heading} className="mb-2">
+                        <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{heading}</p>
+                        <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                          {pairs.map((pair) => {
+                            const wantPage = (pair.page ?? spec.page).toLowerCase();
+                            const havePage = (style.page === 'own' ? spec.page : style.page).toLowerCase();
+                            const on = accent.toLowerCase() === pair.accent.toLowerCase() && (style.second === 'own' ? resolveSecond(spec, accent) : style.second).toLowerCase() === pair.second.toLowerCase() && wantPage === havePage;
+                            return (
+                              <li key={pair.name}>
+                                <button type="button" aria-pressed={on} onClick={() => { setAccent(pair.accent); setStyle((current) => ({ ...current, second: pair.own ? 'own' : pair.second, page: pair.page ?? 'own' })); }}
+                                  className={`flex w-full items-center gap-2 rounded-lg border p-1.5 text-left text-[11px] font-semibold leading-tight ${on ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                                  <span aria-hidden="true" className="flex h-7 w-10 shrink-0 overflow-hidden rounded border border-slate-300" style={{ background: pair.page ?? spec.page }}><span className="h-full w-1/3" style={{ background: pair.accent }} /><span className="h-full w-1/3" style={{ background: pair.second }} /></span>
+                                  <span>{pair.name}</span>
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    );
+                  })}
                 </div>
               ) : spec.colour && (
-                <label className="flex items-center gap-3 text-xs font-semibold text-slate-700">
-                  Colour
-                  <ColorField value={accent} onChange={setAccent} label="Card colour" className="h-10 w-14" />
-                  <button type="button" onClick={() => setAccent(spec.accent)} className="text-xs font-semibold text-orange-700 underline">Reset colour</button>
-                </label>
+                <div>
+                  <p className="mb-1 text-xs font-semibold text-slate-700">Colour</p>
+                  <ul className="mb-2 flex flex-wrap gap-1.5">
+                    {[{ name: 'Design colour', value: spec.accent }, ...SINGLE_COLOURS].map((swatch) => (
+                      <li key={swatch.name}>
+                        <button type="button" title={swatch.name} aria-label={swatch.name} aria-pressed={accent.toLowerCase() === swatch.value.toLowerCase()} onClick={() => setAccent(swatch.value)}
+                          className={`h-8 w-8 rounded-full border-2 ${accent.toLowerCase() === swatch.value.toLowerCase() ? 'border-orange-500 ring-2 ring-orange-200' : 'border-slate-300'}`} style={{ background: swatch.value }} />
+                      </li>
+                    ))}
+                  </ul>
+                  <label className="flex items-center gap-3 text-xs font-semibold text-slate-700">
+                    Any other colour
+                    <ColorField value={accent} onChange={setAccent} label="Card colour" className="h-10 w-14" />
+                  </label>
+                </div>
               )}
               {isArtLayout(spec.layout) && (
                 <>

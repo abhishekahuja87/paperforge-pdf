@@ -28,6 +28,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-07',
     path: '/visiting-card-maker',
     tool: 'Visiting Card Maker',
+    title: 'Visiting cards: eight more layouts and soft, light colour pairs',
+    summary: 'New layouts: Slash, Crest, Tab, Soft circles, Luxe frame, Sidebar, Halftone and Steps. Every two-colour design now has soft pastel pairs as well as bold ones; a pair also sets a matching paper tone, so colours always go together. One-colour designs have ready swatches, pastels included, and any other colour.',
+  },
+  {
+    date: '2026-12-07',
+    path: '/visiting-card-maker',
+    tool: 'Visiting Card Maker',
     title: 'Visiting cards: WhatsApp icons, ready-made colour pairs, and sizes that always show',
     summary: 'Say whether each number is a phone, a WhatsApp number or both, and the card shows the matching icon (or both). Designs with two colours now offer twelve ready-made colour pairs instead of two pickers. Bigger company names wrap onto a second line instead of shrinking back, and all contact lines now share one size so the list looks even.',
   },

@@ -310,6 +310,147 @@ const PAINTERS: Record<ArtLayout, Painter> = {
       qr: { cx: W - 110, cy: 130 },
     };
   },
+
+  // A colour slab cut by a slash with thin lines beside it; the person on the colour, the details on the paper.
+  slash: (a) => {
+    const { W, H, second, pad } = a;
+    a.paint((c) => {
+      a.fillA(c, 0, 0, 600, H); poly(c, [[0, 0], [600, 0], [380, H], [0, H]]); c.fill();
+      c.strokeStyle = second; c.lineWidth = 4; c.beginPath(); c.moveTo(636, 0); c.lineTo(416, H); c.stroke();
+      c.lineWidth = 2; c.beginPath(); c.moveTo(662, 0); c.lineTo(442, H); c.stroke();
+    });
+    return {
+      name: { x: pad, y: 210, align: 'left', w: 400, bg: 'accent', size: 56, wrap: true },
+      contacts: { x: 660, bottom: 470, mid: 285, span: 200, align: 'left', w: W - 660 - 40, bg: 'page' },
+      qr: { cx: W - 110, cy: 505 },
+    };
+  },
+
+  // Brand mark and company on a colour block, the person and details on the paper below.
+  crest: (a) => {
+    const { W, second, pad } = a;
+    a.paint((c) => {
+      a.fillA(c, 0, 0, W, 400); c.fillRect(0, 0, W, 400);
+      c.fillStyle = second; c.fillRect(0, 400, W, 8);
+    });
+    return {
+      mark: { cx: W / 2, cy: 135, r: 62, shape: 'circle', fill: 'page', on: 'accent' },
+      brand: { x: W / 2, y: 262, align: 'center', w: 640, bg: 'accent', size: 46, tracking: 1 },
+      name: { x: pad, y: 478, align: 'left', w: 400, bg: 'page', size: 40, accent: true, wrap: true },
+      contacts: { x: 520, bottom: 560, mid: 500, span: 150, align: 'left', w: W - 520 - pad, bg: 'page' },
+      qr: { cx: W - 110, cy: 112 },
+    };
+  },
+
+  // A raised tab on a colour block holds the brand; the person and details are below.
+  tab: (a) => {
+    const { W, H, second, pad } = a;
+    a.paint((c) => {
+      a.fillA(c, 0, 0, W, 380); c.fillRect(0, 0, W, 380);
+      c.fillStyle = second; poly(c, [[W / 2 - 126, 30], [W / 2 + 126, 30], [W / 2 + 190, 384], [W / 2 - 190, 384]]); c.fill();
+      c.fillStyle = a.page; poly(c, [[W / 2 - 110, 40], [W / 2 + 110, 40], [W / 2 + 172, 384], [W / 2 - 172, 384]]); c.fill();
+      c.fillRect(0, 380, W, H - 380);
+    });
+    return {
+      mark: { cx: W / 2, cy: 140, r: 46, shape: 'circle', stroke: 'accent', on: 'page' },
+      brand: { x: W / 2, y: 262, align: 'center', w: 270, bg: 'page', size: 34, tracking: 2 },
+      name: { x: pad, y: 478, align: 'left', w: 400, bg: 'page', size: 40, accent: true, wrap: true },
+      contacts: { x: 560, bottom: 560, mid: 495, span: 150, align: 'left', w: W - 560 - pad, bg: 'page' },
+      qr: { cx: 110, cy: 112 },
+    };
+  },
+
+  // Overlapping soft circles in the lower right and a small one at the top left.
+  blobs: (a) => {
+    const { H, accent, second, pad } = a;
+    a.paint((c) => {
+      const dot = (x: number, y: number, r: number, fill: string, alpha: number) => { c.globalAlpha = alpha; c.fillStyle = fill; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1; };
+      dot(900, 560, 230, second, 1);
+      dot(1010, 370, 130, second, 0.7);
+      a.fillA(c, 640, 400, 300, 300); c.globalAlpha = 0.92; c.beginPath(); c.arc(760, 620, 170, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;
+      dot(930, 520, 80, accent, 0.5);
+      dot(40, 36, 96, second, 0.85);
+      dot(96, 10, 38, accent, 0.35);
+    });
+    return {
+      name: { x: pad, y: 170, align: 'left', w: 600, bg: 'page', size: 58, accent: true, wrap: true },
+      contacts: { x: pad, bottom: H - 56, align: 'left', w: 540, bg: 'page', below: true },
+      qr: { cx: 860, cy: 190 },
+    };
+  },
+
+  // A double frame with corner diamonds on a dark card; everything centred.
+  luxe: (a) => {
+    const { W, H, accent } = a;
+    a.paint((c) => {
+      a.strokeA(c, 0, 0, W, H);
+      c.lineWidth = 3; c.strokeRect(26, 26, W - 52, H - 52);
+      c.lineWidth = 1.2; c.strokeRect(40, 40, W - 80, H - 80);
+      c.fillStyle = accent;
+      [[40, 40], [W - 40, 40], [40, H - 40], [W - 40, H - 40]].forEach(([x, y]) => { poly(c, [[x!, y! - 11], [x! + 11, y!], [x!, y! + 11], [x! - 11, y!]]); c.fill(); });
+    });
+    return {
+      mark: { cx: W / 2, cy: 128, r: 40, shape: 'diamond', stroke: 'accent', on: 'page' },
+      name: { x: W / 2, y: 250, align: 'center', w: 760, bg: 'page', size: 52, wrap: true },
+      contacts: { x: W / 2, bottom: H - 80, align: 'center', w: 600, bg: 'page', below: true },
+      qr: { cx: W - 120, cy: H - 130 },
+    };
+  },
+
+  // A colour bar down the left with the initials, details to the right of it.
+  sidebar: (a) => {
+    const { W, H, second } = a;
+    a.paint((c) => {
+      a.fillA(c, 0, 0, 150, H); c.fillRect(0, 0, 150, H);
+      c.fillStyle = second; c.fillRect(150, 0, 10, H);
+    });
+    return {
+      mark: { cx: 80, cy: 112, r: 44, shape: 'circle', fill: 'page', on: 'accent' },
+      name: { x: 214, y: 168, align: 'left', w: W - 214 - 60, bg: 'page', size: 58, accent: true, wrap: true },
+      contacts: { x: 214, bottom: H - 56, align: 'left', w: 560, bg: 'page', below: true },
+      qr: { cx: W - 120, cy: H - 120 },
+    };
+  },
+
+  // A halftone of dots fading out from the top right corner.
+  dots: (a) => {
+    const { W, H, pad } = a;
+    a.paint((c) => {
+      a.fillA(c, 0, 0, W, H);
+      const step = 30;
+      for (let i = 0; i * step <= W; i += 1) {
+        for (let j = 0; j * step <= H; j += 1) {
+          const x = W - i * step + (j % 2 ? step / 2 : 0);
+          const y = j * step;
+          const d = Math.hypot(W - x, y);
+          const r = 11 - d / 38;
+          if (r < 1.4) continue;
+          c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+        }
+      }
+      c.fillRect(0, H - 14, W, 14);
+    });
+    return {
+      name: { x: pad, y: 235, align: 'left', w: 560, bg: 'page', size: 58, accent: true, wrap: true },
+      contacts: { x: pad, bottom: H - 60, align: 'left', w: 560, bg: 'page', below: true },
+      qr: { cx: W - 112, cy: H - 130 },
+    };
+  },
+
+  // Three bars rising to the right, details on the left.
+  steps: (a) => {
+    const { W, H, accent, second, pad } = a;
+    a.paint((c) => {
+      c.fillStyle = second; c.fillRect(W - 250, H - 190, 80, 190);
+      a.fillA(c, W - 170, H - 330, 80, 330); c.fillRect(W - 170, H - 320, 80, 320);
+      c.fillStyle = shade(accent, -0.32); c.fillRect(W - 90, H - 450, 90, 450);
+    });
+    return {
+      name: { x: pad, y: 190, align: 'left', w: 560, bg: 'page', size: 58, accent: true, wrap: true },
+      contacts: { x: pad, bottom: H - 56, align: 'left', w: 520, bg: 'page', below: true },
+      qr: { cx: 690, cy: H - 110 },
+    };
+  },
 };
 
 /** Paints the shapes of an art design and returns where its text goes. */
