@@ -68,6 +68,7 @@
     "maxBidShort": "Highest bid",
     "bidNoPlayer": "Bring a player",
     "ret": "RET",
+    "next": "Next",
     "startWith": "Start with",
     "startWithHelp": "Pick a position to bring its players up first.",
     "first": "first"

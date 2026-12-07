@@ -143,7 +143,11 @@ export function fixtureSheets(state: AuctionState, today: string, data: FixtureD
       h: LINE,
       draw: (items, x, y, w) => {
         items.push({ t: 'text', x, y: y + 4.3, size: 8.5, text: clip(row.team, 20), c: INK, bold: true, anchor: 'start' });
-        [row.played, row.won, row.drawn, row.lost, row.points].forEach((value, i) => items.push({ t: 'text', x: x + w - 4 - (4 - i) * 8, y: y + 4.3, size: 8.5, text: data.showResults ? String(value) : '', c: INK, bold: i === 4, anchor: 'end' }));
+        [row.played, row.won, row.drawn, row.lost, row.points].forEach((value, i) => {
+          const cx = x + w - 4 - (4 - i) * 8;
+          if (data.showResults && row.played > 0) items.push({ t: 'text', x: cx, y: y + 4.3, size: 8.5, text: String(value), c: INK, bold: i === 4, anchor: 'end' });
+          else box(items, cx - 6.5, y + 0.5, 6.5, 5.2, '#94a3b8', 0.2);
+        });
         items.push({ t: 'line', x1: x, y1: y + LINE - 0.4, x2: x + w, y2: y + LINE - 0.4, w: 0.15, c: '#cbd5e1' });
       },
     }));

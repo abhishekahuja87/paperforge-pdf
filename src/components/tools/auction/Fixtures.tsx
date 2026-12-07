@@ -151,7 +151,7 @@ export const FixturesPrint: React.FC<{ fx: FixturesApi; title: string }> = ({ fx
           <table className="mt-3 w-full max-w-md border-collapse text-sm">
             <caption className="pb-1 text-left font-bold">{t.table}</caption>
             <thead><tr>{['', 'P', 'W', 'D', 'L', 'Pts'].map((label) => <th key={label} className="border border-black px-1 text-left">{label}</th>)}</tr></thead>
-            <tbody>{table.map((row) => <tr key={row.team}><td className="border border-black px-1 font-bold">{row.team}</td>{[row.played, row.won, row.drawn, row.lost, row.points].map((value, i) => <td key={i} className="border border-black px-1 text-center">{show ? value : ''}</td>)}</tr>)}</tbody>
+            <tbody>{table.map((row) => <tr key={row.team}><td className="border border-black px-1 font-bold">{row.team}</td>{[row.played, row.won, row.drawn, row.lost, row.points].map((value, i) => <td key={i} className="h-6 w-10 border border-black px-1 text-center">{show && row.played > 0 ? value : ''}</td>)}</tr>)}</tbody>
           </table>
         </>
       )}
