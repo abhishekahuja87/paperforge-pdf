@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-07',
     path: '/visiting-card-maker',
     tool: 'Visiting Card Maker',
+    title: 'Visiting cards: whole colour looks in the Layout section',
+    summary: 'A new "Whole colour look" row at the top of Layout (black and gold, espresso, black and red, rust, maroon, navy and more) sets colours, paper and the gradient or metallic shine together, for any of the 31 layouts, and every layout tile previews it. The Colours box is back to plain colour pairs only, so it no longer changes the paper or fill.',
+  },
+  {
+    date: '2026-12-07',
+    path: '/visiting-card-maker',
+    tool: 'Visiting Card Maker',
     title: 'Visiting cards: black, brown, orange and red looks with new gradients',
     summary: 'A new Dark and rich group of ready-made colour pairs (black and gold, espresso and caramel, rust orange, deep red and more) sets the paper tone for you, so recolouring a two-colour design keeps a designed look. Coloured areas can now be one colour, gradient, metallic, a two-colour blend or a soft glow. Black, brown, maroon, rust and copper join the single-colour swatches.',
   },
