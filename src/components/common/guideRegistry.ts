@@ -11,6 +11,8 @@ export const GuideRegistryContext = createContext<{
   folds: { total: number; allOpen: boolean; toggleAll: () => void };
   /** The tool uses the wide page; the guide, questions, article and related tools then match its width. */
   wide?: boolean;
+  /** Wider still: nearly the whole window (the player auction board). */
+  full?: boolean;
 }>({
   guideShowsArticle: false,
   setGuideShowsArticle: () => undefined,

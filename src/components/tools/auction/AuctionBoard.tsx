@@ -50,7 +50,7 @@ export const AuctionBoard: React.FC = () => {
   };
 
   return (
-    <div className="space-y-3 xl:relative xl:left-1/2 xl:w-[96vw] xl:-translate-x-1/2">
+    <div className="space-y-3">
       <div className="rounded-2xl border border-slate-200 bg-[var(--theme-surface)] px-2.5 py-1.5 shadow-sm">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <div role="tablist" aria-label={ui.top.untitled} className="flex gap-1.5">

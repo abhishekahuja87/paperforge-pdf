@@ -18,6 +18,8 @@ export interface PackTool {
   wide: boolean;
   /** The guide and questions under the tool are as wide as the tool (see ToolLayout wideGuide). */
   wideGuide?: boolean;
+  /** Nearly the whole window width (see ToolLayout full). */
+  full?: boolean;
 }
 
 interface PackToolSpec {
@@ -31,6 +33,8 @@ interface PackToolSpec {
   shareable?: boolean;
   wide?: boolean;
   wideGuide?: boolean;
+  /** Nearly the whole window width (see ToolLayout full). */
+  full?: boolean;
 }
 
 /**
@@ -64,6 +68,7 @@ export function definePackTool(spec: PackToolSpec, catalog: Record<string, strin
     shareable: spec.shareable ?? false,
     wide: spec.wide ?? isWideKind(spec.kind),
     wideGuide: spec.wideGuide ?? isWideKind(spec.kind),
+    full: spec.full,
     tool: { id: spec.id, title, description, category: spec.category, path: `/${spec.id}`, icon: spec.icon, isAvailable: true, tier: spec.tier, keywords: spec.keywords },
   };
 }

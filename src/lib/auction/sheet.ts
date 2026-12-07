@@ -109,6 +109,7 @@ type Entry = { h: number; draw: (items: Item[], x: number, y: number, w: number)
 export function fixtureSheets(state: AuctionState, today: string, data: FixtureData): Sheet[] {
   const LINE = 6.6;
   const entries: Entry[] = [];
+  const tableEntries: Entry[] = [];
   const head = (text: string): Entry => ({ h: LINE + 1.5, draw: (items, x, y, w) => { items.push({ t: 'text', x, y: y + 4.5, size: 9.5, text, c: ORANGE, bold: true, anchor: 'start' }, { t: 'line', x1: x, y1: y + 6, x2: x + w, y2: y + 6, w: 0.25, c: '#fdba74' }); } });
   const match = (home: string, away: string, pair: [string, string] | undefined): Entry => ({
     h: LINE,
@@ -137,18 +138,18 @@ export function fixtureSheets(state: AuctionState, today: string, data: FixtureD
       entries.push(head(`Round ${r + 1}`));
       round.forEach(([home, away], i) => entries.push(match(home, away, data.showResults ? data.scores[`${r}-${i}`] : undefined)));
     });
-    entries.push(head('Points table'));
-    entries.push({ h: LINE, draw: (items, x, y, w) => { ['P', 'W', 'D', 'L', 'Pts'].forEach((label, i) => items.push({ t: 'text', x: x + w - 4 - (4 - i) * 8, y: y + 4.3, size: 7.5, text: label, c: SOFT, bold: true, anchor: 'end' })); } });
-    data.table.forEach((row) => entries.push({
-      h: LINE,
-      draw: (items, x, y, w) => {
-        items.push({ t: 'text', x, y: y + 4.3, size: 8.5, text: clip(row.team, 20), c: INK, bold: true, anchor: 'start' });
+    tableEntries.push(head('Points table'));
+    tableEntries.push({ h: LINE, draw: (items, x, y) => { ['P', 'W', 'D', 'L', 'Pts'].forEach((label, i) => items.push({ t: 'text', x: x + 62 + i * 15 + 6, y: y + 4.3, size: 7.5, text: label, c: SOFT, bold: true, anchor: 'middle' })); } });
+    data.table.forEach((row) => tableEntries.push({
+      h: LINE + 0.8,
+      draw: (items, x, y) => {
+        items.push({ t: 'text', x, y: y + 4.6, size: 9, text: clip(row.team, 24), c: INK, bold: true, anchor: 'start' });
         [row.played, row.won, row.drawn, row.lost, row.points].forEach((value, i) => {
-          const cx = x + w - 4 - (4 - i) * 8;
-          if (data.showResults && row.played > 0) items.push({ t: 'text', x: cx, y: y + 4.3, size: 8.5, text: String(value), c: INK, bold: i === 4, anchor: 'end' });
-          else box(items, cx - 6.5, y + 0.5, 6.5, 5.2, '#94a3b8', 0.2);
+          const left = x + 62 + i * 15;
+          if (data.showResults && row.played > 0) items.push({ t: 'text', x: left + 6, y: y + 4.6, size: 9, text: String(value), c: INK, bold: i === 4, anchor: 'middle' });
+          else box(items, left, y + 0.3, 12, 6, '#94a3b8', 0.2);
         });
-        items.push({ t: 'line', x1: x, y1: y + LINE - 0.4, x2: x + w, y2: y + LINE - 0.4, w: 0.15, c: '#cbd5e1' });
+        items.push({ t: 'line', x1: x, y1: y + LINE + 0.4, x2: x + 137, y2: y + LINE + 0.4, w: 0.15, c: '#cbd5e1' });
       },
     }));
   }
@@ -161,10 +162,19 @@ export function fixtureSheets(state: AuctionState, today: string, data: FixtureD
   const pages: Item[][] = [[]];
   let column = 0;
   let y = start;
+  let lowest = start;
   for (const entry of entries) {
-    if (y + entry.h > limit) { column += 1; y = start; if (column >= PER_PAGE) { column = 0; pages.push([]); } }
+    if (y + entry.h > limit) { column += 1; y = start; if (column >= PER_PAGE) { column = 0; pages.push([]); lowest = start; } }
     entry.draw(pages[pages.length - 1]!, MARGIN + column * (colW + GAP), y, colW);
     y += entry.h;
+    lowest = Math.max(lowest, y);
+  }
+  // The points table goes below all the rounds, across the page, or on a new page when there is no room left.
+  if (tableEntries.length) {
+    const height = tableEntries.reduce((sum, entry) => sum + entry.h, 0);
+    let top = lowest + 8;
+    if (top + height > hardLimit) { pages.push([]); top = start; }
+    for (const entry of tableEntries) { entry.draw(pages[pages.length - 1]!, MARGIN, top, 137); top += entry.h; }
   }
   return pages.map((items, page) => {
     const top: Item[] = [
