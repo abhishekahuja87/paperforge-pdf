@@ -116,6 +116,10 @@
     "sportNone": "Choose a sport…",
     "positionsLabel": "Positions (one a line)",
     "positionsHelp": "Choosing a sport fills the positions. You can change them. Players are grouped by position in the auction.",
+    "sortBy": "Sort by:",
+    "sort_added": "Added",
+    "sort_name": "Name",
+    "sort_position": "Position",
     "fillNeeded": "Fill the player list ({n} more)",
     "fillDone": "Player list is full",
     "fillHelp": "Adds placeholder players until there is one for every empty place ({places} places in {teams} teams), spread over the positions. Rename them below."

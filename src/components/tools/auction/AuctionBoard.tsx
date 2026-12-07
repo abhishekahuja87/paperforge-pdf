@@ -62,6 +62,10 @@ export const AuctionBoard: React.FC = () => {
       <div className="rounded-2xl border border-slate-300 bg-[var(--theme-surface)] p-1.5 shadow-sm">
       <div className="px-1 pb-1.5">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div className="min-w-0 max-w-[24rem] shrink basis-48 pr-1">
+            <p className="truncate text-sm font-extrabold text-slate-900">{state.title || ui.top.untitled}</p>
+            <p className="hidden truncate text-[11px] text-slate-500 lg:block">{state.organisers ? `${state.organisers} · ` : ''}{ui.top.saved}</p>
+          </div>
           <div role="tablist" aria-label={ui.top.untitled} className="flex items-center gap-1">
             {(['setup', 'auction', 'final'] as const).map((id, index) => (
               <React.Fragment key={id}>
@@ -72,10 +76,6 @@ export const AuctionBoard: React.FC = () => {
                 </button>
               </React.Fragment>
             ))}
-          </div>
-          <div className="min-w-0 flex-1 basis-40">
-            <p className="truncate text-sm font-extrabold text-slate-900">{state.title || ui.top.untitled}</p>
-            <p className="hidden truncate text-[11px] text-slate-500 lg:block">{state.organisers ? `${state.organisers} · ` : ''}{ui.top.saved}</p>
           </div>
           <div className="ml-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
             <button type="button" onClick={undo} disabled={past.length === 0} className={btn}><Undo2 className="h-3 w-3" aria-hidden="true" />{ui.top.undo}</button>
