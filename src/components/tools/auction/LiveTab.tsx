@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Gavel, SkipForward, Undo2, Users } from 'lucide-react';
+import { PositionTag } from './PositionTag';
 import { teamColour } from '../../../lib/auction/colours';
 import ui from '../../../locales/packs/auction.ui.en.json';
 import {
@@ -25,7 +26,7 @@ const Seat: React.FC<{ team: Team; index: number; narrow: boolean; dense: boolea
   const check = checkBid(state, team.id);
   const squad = boughtBy(state, team.id);
   const slots = slotsLeft(state, team.id);
-  const names = [...retainedNames(team).map((name) => ({ key: `r-${name}`, name, price: null as number | null })), ...squad.map((player) => ({ key: player.id, name: player.name, price: player.price as number | null }))];
+  const names = [...retainedNames(team).map((name) => ({ key: `r-${name}`, name, set: '', price: null as number | null })), ...squad.map((player) => ({ key: player.id, name: player.name, set: player.set, price: player.price as number | null }))];
   const why = check.ok ? '' : check.reason === 'leading' ? t.whyLeading : check.reason === 'full' ? t.whyFull : check.reason === 'noPlayer' ? t.bidNoPlayer : fill(t.whyLimit, { price: money(maxBid(state, team.id)) });
   if (dense) {
     return (
@@ -40,7 +41,7 @@ const Seat: React.FC<{ team: Team; index: number; narrow: boolean; dense: boolea
         <p className="mt-0.5 flex justify-between gap-1 text-[10px] font-semibold text-slate-600"><span>{t.purse} <b className="text-orange-800">{money(purseLeft(state, team.id))}</b></span><span>{t.maxBidShort} <b className="text-slate-900">{money(maxBid(state, team.id))}</b></span></p>
         <ul className="mt-0.5 grid grid-cols-2 gap-x-1.5 text-[10px] leading-tight">
           {names.map((item) => (
-            <li key={item.key} className="flex min-w-0 justify-between gap-0.5 border-b border-slate-100 py-px"><span className="truncate font-semibold text-slate-900">{item.name}</span><span className="shrink-0 font-bold tabular-nums text-emerald-700">{item.price === null ? t.ret : money(item.price)}</span></li>
+            <li key={item.key} className="flex min-w-0 justify-between gap-0.5 border-b border-slate-100 py-px"><span className="flex min-w-0 items-center gap-1"><span className="truncate font-semibold text-slate-900">{item.name}</span><PositionTag positions={state.positions} set={item.set} /></span><span className="shrink-0 font-bold tabular-nums text-emerald-700">{item.price === null ? t.ret : money(item.price)}</span></li>
           ))}
         </ul>
       </article>
@@ -64,7 +65,7 @@ const Seat: React.FC<{ team: Team; index: number; narrow: boolean; dense: boolea
         <ul className={`mt-1 grid gap-x-2 text-[11px] leading-snug ${narrow ? 'grid-cols-1' : 'grid-cols-2'}`}>
           {names.map((item) => (
             <li key={item.key} className="flex min-w-0 justify-between gap-1 border-b border-slate-100 py-px">
-              <span className="truncate font-semibold text-slate-900">{item.name}</span>
+              <span className="flex min-w-0 items-center gap-1"><span className="truncate font-semibold text-slate-900">{item.name}</span><PositionTag positions={state.positions} set={item.set} /></span>
               <span className="shrink-0 font-bold tabular-nums text-emerald-700">{item.price === null ? t.ret : money(item.price)}</span>
             </li>
           ))}

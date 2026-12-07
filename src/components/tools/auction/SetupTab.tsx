@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Plus, Shuffle, Trash2, Users } from 'lucide-react';
+import { positionTone } from '../../../lib/auction/colours';
+import { myAuction } from '../../../lib/auction/preset';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { SPORTS, sportById } from '../../../lib/auction/sports';
 import ui from '../../../locales/packs/auction.ui.en.json';
@@ -38,6 +40,7 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
       <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 px-1 text-xs">
         <p className="mr-auto min-w-0 text-slate-600">{t.sampleHelp}</p>
         <button type="button" onClick={() => replace(sampleAuction())} className="inline-flex items-center gap-1 font-semibold text-sky-800 underline decoration-sky-300 underline-offset-2 hover:text-sky-950"><Shuffle className="h-3 w-3" aria-hidden="true" />{t.sample}</button>
+        <ConfirmButton link label={ui.top.reset} confirmLabel={ui.top.resetConfirm} onConfirm={() => replace(myAuction())} icon={<Shuffle className="h-3 w-3" aria-hidden="true" />} />
         <ConfirmButton link label={t.clear} confirmLabel={ui.top.resetConfirm} onConfirm={() => replace(emptyAuction())} icon={<Trash2 className="h-3 w-3" aria-hidden="true" />} />
       </div>
     <div className="grid gap-3 lg:grid-cols-2">
@@ -110,18 +113,18 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
           </form>
           <datalist id="auction-sets">{[...state.positions, ...sets].filter((set, index, all) => set && all.indexOf(set) === index).map((set) => <option key={set} value={set} />)}</datalist>
           {state.players.length > 0 && (
-            <details className="mt-3 rounded-lg border border-slate-200">
-              <summary className="cursor-pointer px-3 py-2 text-sm font-bold text-slate-800">{fill(t.playersList, { n: state.players.length })}</summary>
-              <ul className="max-h-72 divide-y divide-slate-100 overflow-y-auto px-3 pb-1">
+            <div className="mt-3 rounded-lg border border-slate-200">
+              <p className="px-3 py-2 text-sm font-bold text-slate-800">{fill(t.playersList, { n: state.players.length })}</p>
+              <ul className="max-h-[60vh] divide-y divide-slate-100 overflow-y-auto px-3 pb-1">
                 {state.players.map((player) => (
                   <li key={player.id} className="flex items-center gap-2 py-1 text-sm">
                     <input value={player.name} maxLength={80} aria-label={t.name} onChange={(event) => change(withPool(state, state.players.map((item) => (item.id === player.id ? { ...item, name: event.target.value } : item))))} className="min-h-8 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1 text-sm font-semibold text-slate-900 hover:border-slate-300 focus:border-orange-500 focus:bg-white focus:outline-none" />
-                    <input list="auction-sets" value={player.set} maxLength={40} aria-label={t.set} onChange={(event) => change(withPool(state, state.players.map((item) => (item.id === player.id ? { ...item, set: event.target.value } : item))))} className="min-h-8 w-28 shrink-0 rounded-md border border-transparent bg-transparent px-1 text-xs text-slate-600 hover:border-slate-300 focus:border-orange-500 focus:bg-white focus:outline-none" />
+                    <input list="auction-sets" value={player.set} maxLength={40} aria-label={t.set} onChange={(event) => change(withPool(state, state.players.map((item) => (item.id === player.id ? { ...item, set: event.target.value } : item))))} className={`min-h-7 w-28 shrink-0 rounded-full border px-2.5 text-xs font-bold outline-none focus:ring-2 focus:ring-orange-200 ${positionTone(state.positions, player.set)}`} />
                     <button type="button" onClick={() => change(withPool(state, state.players.filter((item) => item.id !== player.id)))} aria-label={`${t.removePlayer} ${player.name}`} className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-50"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
                   </li>
                 ))}
               </ul>
-            </details>
+            </div>
           )}
           {warnings.length > 0 && (
             <ul className="mt-3 space-y-1">

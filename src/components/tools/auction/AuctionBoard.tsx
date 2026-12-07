@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Download, FileSpreadsheet, Save, Undo2, Upload } from 'lucide-react';
-import { ConfirmButton } from '../shared/ConfirmButton';
 import { ToolNotes } from '../../common/ToolNotes';
 import { bytesToBlob } from '../../../lib/pdf/toBlob';
 import { saveBlob } from '../../../lib/images/canvas';
@@ -80,9 +79,6 @@ export const AuctionBoard: React.FC = () => {
 
       {tab === 'auction' ? <LiveTab state={state} change={change} /> : tab === 'final' ? <FinalTab state={state} change={change} /> : <SetupTab state={state} change={edit} replace={change} />}
 
-      <div className="flex flex-wrap items-center gap-2">
-        <ConfirmButton compact label={ui.top.reset} confirmLabel={ui.top.resetConfirm} onConfirm={() => { change(myAuction()); setTab('auction'); }} />
-      </div>
       <ToolNotes items={ui.notes} />
     </div>
   );

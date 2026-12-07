@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Download, Image as ImageIcon, Maximize2, Plus, Printer, X } from 'lucide-react';
+import { PositionTag } from './PositionTag';
 import { Overview } from './Overview';
 import { teamColour } from '../../../lib/auction/colours';
 import { ShareFileButton } from '../../common/ShareFileButton';
@@ -143,7 +144,7 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
                   ))}
                   {bought.map((player) => (
                     <li key={player.id} className="flex items-center gap-2 py-1.5">
-                      <span className="min-w-0 flex-1"><span className="block truncate text-base font-bold">{player.name}</span>{player.set && <span className="block truncate text-[11px] text-slate-500">{player.set}</span>}</span>
+                      <span className="min-w-0 flex-1"><span className="block truncate text-base font-bold">{player.name}</span>{player.set && <PositionTag positions={state.positions} set={player.set} className="mt-0.5" />}</span>
                       <span className="shrink-0 text-base font-extrabold tabular-nums text-emerald-700">{money(player.price)}</span>
                       <select value="" aria-label={`${t.exchange} ${player.name}`} onChange={(event) => exchange('player', player.id, team, event.target.value)} className={`${control} w-28 shrink-0 print:hidden`}>
                         <option value="">{t.exchange}</option>
