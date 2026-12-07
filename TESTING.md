@@ -1726,6 +1726,7 @@ Not run: `tsc`, `vite build`, browser.
 
 ### Player Auction Board
 
+- Width and fit: on a desktop the three screens use almost the full window width; with every team's squad filled in the Auction screen grows downwards and Start a new auction / Good to know stay below it; the collapsed list has a Next button; fixtures PDF and print show empty boxes in the points table until scores are entered.
 - Layout and fixtures: only Setup / Auction / Final teams are buttons, the rest are links; the centre panel keeps its size when a player is brought, bid on and sold; a position chip brings that position up first; Final teams Fixtures: enter scores, points table updates; PDF, image and print follow Include (both / teams / fixtures) and Show results; knockout winners show in the print.
 - Newer checks: pick a sport in Setup and the positions fill; Fill the player list adds only the missing players; hovering the narrow player strip opens it; 5 and 8 teams show with no seat overlapping; Final teams downloads a PDF and a PNG, prints and shares; the top buttons are small and Setup / Auction / Final teams are slightly larger.
 

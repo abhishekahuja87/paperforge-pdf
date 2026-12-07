@@ -121,13 +121,14 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
   const sets = useMemo(() => setsOf(state.players, state.setsOrder), [state.players, state.setsOrder]);
   const bids = state.bids.length > 0;
   const needed = playersStillNeeded(state);
+  const nothingNext = queue(state).filter((item) => item.id !== state.current).length === 0;
   const { top, cols } = rowsFor(state.teams.length);
   const statusOf = (item: Player) => item.status === 'sold' ? fill(t.sold, { team: teamName(item.team), price: money(item.price) }) : item.status === 'unsold' ? t.unsold : item.round === 2 ? t.round2 : t.pending;
 
   if (!state.players.length) return <p className="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-10 text-center text-sm text-slate-600">{t.empty}</p>;
 
   return (
-    <div className="grid gap-3 xl:h-[max(640px,calc(100vh-120px))] xl:grid-cols-[56px_minmax(0,1fr)]">
+    <div className="grid gap-3 xl:min-h-[640px] xl:grid-cols-[56px_minmax(0,1fr)]">
       {/* Players by position. On a wide screen this is a narrow strip that opens over the table when the pointer is on it (or when tapped). */}
       <div className="relative min-h-0">
         <section
@@ -137,6 +138,7 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
           onFocus={() => setOpen(true)}
           className={`flex min-h-0 flex-col rounded-2xl border border-slate-200 bg-white p-2 xl:absolute xl:inset-y-0 xl:left-0 xl:z-30 xl:transition-[width] xl:duration-150 ${open ? 'xl:w-[320px] xl:shadow-2xl' : 'xl:w-14 xl:overflow-hidden'}`}
         >
+          <button type="button" onClick={() => act(nextLot(state))} disabled={nothingNext || bids} aria-label={t.nextInOrder} title={t.nextInOrder} className={`${open ? 'hidden' : 'hidden xl:flex'} mb-2 min-h-12 flex-col items-center justify-center gap-0.5 rounded-lg bg-orange-600 text-white hover:bg-orange-700 disabled:opacity-40`}><SkipForward className="h-4 w-4" aria-hidden="true" /><span className="text-[10px] font-bold leading-none">{t.next}</span></button>
           <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={t.players} title={t.players} className={`${open ? 'hidden' : 'hidden xl:flex'} flex-col items-center gap-2 rounded-lg py-1 text-slate-700 hover:bg-slate-50`}>
             <Users className="h-5 w-5" aria-hidden="true" />
             {sets.map((set) => {
@@ -147,7 +149,7 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
           <div className={`flex min-h-0 flex-1 flex-col ${open ? '' : 'xl:hidden'}`}>
             <div className="mb-1 flex flex-wrap items-center gap-2 px-1">
               <h3 className="mr-auto text-sm font-extrabold text-slate-900">{t.players}</h3>
-              <button type="button" onClick={() => act(nextLot(state))} disabled={queue(state).filter((item) => item.id !== state.current).length === 0 || bids} className={btn}><SkipForward className="h-4 w-4" aria-hidden="true" />{t.nextInOrder}</button>
+              <button type="button" onClick={() => act(nextLot(state))} disabled={nothingNext || bids} className={btn}><SkipForward className="h-4 w-4" aria-hidden="true" />{t.nextInOrder}</button>
             </div>
             {sets.length > 1 && (
               <div className="mb-1.5 flex flex-wrap items-center gap-1 px-1" title={t.startWithHelp}>
@@ -198,7 +200,7 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
       </div>
 
       {/* The table: the player on the block in the middle row, the teams in a row above and a row below it (so any number of teams fits) */}
-      <div style={{ '--cols': cols } as React.CSSProperties} className="grid min-w-0 content-start gap-2 sm:grid-cols-2 xl:grid-cols-[repeat(var(--cols),minmax(0,1fr))] xl:grid-rows-[1fr_auto_1fr] xl:rounded-[2rem] xl:border-4 xl:border-emerald-200 xl:bg-emerald-50 xl:p-3">
+      <div style={{ '--cols': cols } as React.CSSProperties} className="grid min-w-0 content-start gap-2 sm:grid-cols-2 xl:grid-cols-[repeat(var(--cols),minmax(0,1fr))] xl:grid-rows-[minmax(230px,auto)_auto_minmax(230px,auto)] xl:rounded-[2rem] xl:border-4 xl:border-emerald-200 xl:bg-emerald-50 xl:p-3">
         <Block state={state} act={act} />
         {state.teams.map((team, index) => <Seat key={team.id} team={team} state={state} act={act} place={index < top ? 'xl:row-start-1 xl:self-end' : 'xl:row-start-3 xl:self-start'} />)}
       </div>
