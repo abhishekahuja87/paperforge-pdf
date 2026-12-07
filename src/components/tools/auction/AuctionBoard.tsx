@@ -1,12 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, Download, FileSpreadsheet, Save, Undo2, Upload } from 'lucide-react';
+import { Check, Save, Undo2, Upload } from 'lucide-react';
 import { ToolNotes } from '../../common/ToolNotes';
 import { bytesToBlob } from '../../../lib/pdf/toBlob';
 import { saveBlob } from '../../../lib/images/canvas';
 import { fileStamp } from '../../../lib/pdf/naming';
 import ui from '../../../locales/packs/auction.ui.en.json';
-import { cleanAuction, exportAuction, parseAuction, playersMissing, poolCsv, squadsCsv, type AuctionState } from '../../../lib/auction/engine';
-import { myAuction } from '../../../lib/auction/preset';
+import { cleanAuction, emptyAuction, exportAuction, parseAuction, playersMissing, type AuctionState } from '../../../lib/auction/engine';
 import { FinalTab } from './FinalTab';
 import { LiveTab } from './LiveTab';
 import { SetupTab } from './SetupTab';
@@ -18,11 +17,11 @@ const btn = 'inline-flex items-center gap-1 text-xs font-semibold text-slate-600
 function load(): AuctionState {
   try {
     const text = window.localStorage.getItem(STORE);
-    return (text && cleanAuction(JSON.parse(text))) || myAuction();
-  } catch { return myAuction(); }
+    return (text && cleanAuction(JSON.parse(text))) || emptyAuction();
+  } catch { return emptyAuction(); }
 }
 
-/** A simple player auction for a community or club: purses, a max-bid rule, squads, second round, backup. Saved in this browser. */
+/** A simple player auction for a community or club: points, a max-bid rule, squads, second round, backup. Saved in this browser. */
 export const AuctionBoard: React.FC = () => {
   const [state, setState] = useState<AuctionState>(load);
   const [past, setPast] = useState<AuctionState[]>([]);
@@ -83,8 +82,6 @@ export const AuctionBoard: React.FC = () => {
             <button type="button" onClick={() => save(exportAuction(state), 'backup', 'json', 'application/json')} title={ui.top.exportHelp} className={btn}><Save className="h-3 w-3" aria-hidden="true" />{ui.top.export}</button>
             <button type="button" onClick={() => fileInput.current?.click()} title={ui.top.importHelp} className={btn}><Upload className="h-3 w-3" aria-hidden="true" />{ui.top.import}</button>
             <input ref={fileInput} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} aria-label={ui.top.import} onChange={(event) => { void onFile(event.target.files?.[0]); event.target.value = ''; }} />
-            <button type="button" onClick={() => save(squadsCsv(state), 'squads', 'csv', 'text/csv')} disabled={!state.players.length} title={ui.top.csvSquadsHelp} className={btn}><FileSpreadsheet className="h-3 w-3" aria-hidden="true" />{ui.top.csvSquads}</button>
-            <button type="button" onClick={() => save(poolCsv(state), 'players', 'csv', 'text/csv')} disabled={!state.players.length} title={ui.top.csvPoolHelp} className={btn}><Download className="h-3 w-3" aria-hidden="true" />{ui.top.csvPool}</button>
           </div>
         </div>
         {(message || error) && <p role={error ? 'alert' : 'status'} className={`mt-1 text-xs font-semibold ${error ? 'text-red-700' : 'text-emerald-700'}`}>{error || message}</p>}

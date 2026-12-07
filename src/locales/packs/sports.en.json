@@ -565,7 +565,7 @@
     "player-auction-board": [
       [
         "Set up the rules and teams",
-        "Open Setup and enter the purse, base price, how much a bid goes up by, squad size and retained players. Name your teams and their managers."
+        "Open Setup and enter the points per team, base price, how much a bid goes up by, squad size and retained players. Name your teams and their managers."
       ],
       [
         "Add the players",
@@ -573,7 +573,7 @@
       ],
       [
         "Run the auction",
-        "On the Auction tab press Bid beside a player. Tap a team to raise the bid, or type the team and price and press Sold. The player moves into that team's squad and its purse drops."
+        "On the Auction tab press Bid beside a player. Tap a team to raise the bid, or type the team and price and press Sold. The player moves into that team's squad and its points drop."
       ],
       [
         "Second round and results",
@@ -1777,12 +1777,12 @@
       ]
     },
     "sportsPlayerAuction": {
-      "title": "Player Auction Board: Run a Team Auction With Purses and Max Bids",
-      "subtitle": "A simple tool for a club or community player auction. Players by position, a Bid button, every team's purse and highest allowed bid, squads that fill as players are sold, and a second round for unsold players. Free, in your browser.",
+      "title": "Player Auction Board: Run a Team Auction With Points and Max Bids",
+      "subtitle": "A simple tool for a club or community player auction. Players by position, a Bid button, every team's points and highest allowed bid, squads that fill as players are sold, and a second round for unsold players. Free, in your browser.",
       "faq": [
         [
           "What is the highest bid a team is allowed?",
-          "The purse left, minus the base price for each of its other empty places. With a 6,000 purse, a base price of 200 and 7 places to fill, the first bid can go up to 4,800. This keeps enough money to complete the squad."
+          "The points left, minus the base price for each of its other empty places. With 6,000 points per team, a base price of 200 and 7 places to fill, the first bid can go up to 4,800. This keeps enough money to complete the squad."
         ],
         [
           "How does a bid go up?",
@@ -2897,8 +2897,8 @@
         {
           "heading": "Built for small community auctions",
           "paragraphs": [
-            "This is for a club, society or friends' league that picks its teams by auction, not for a professional sale. You set a purse, a base price and a squad size, and the board keeps every team honest.",
-            "On a laptop or a projector you see the player list by position on the left, the player on the block in the middle and every team's purse on the right."
+            "This is for a club, society or friends' league that picks its teams by auction, not for a professional sale. You set the points each team gets, a base price and a squad size, and the board keeps every team honest.",
+            "On a laptop or a projector you see the player list by position on the left, the player on the block in the middle and every team's points left on the right."
           ]
         },
         {

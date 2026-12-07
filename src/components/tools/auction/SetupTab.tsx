@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Plus, Shuffle, Trash2, Users } from 'lucide-react';
 import { positionTone } from '../../../lib/auction/colours';
-import { myAuction } from '../../../lib/auction/preset';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { SPORTS, sportById } from '../../../lib/auction/sports';
 import ui from '../../../locales/packs/auction.ui.en.json';
@@ -40,7 +39,6 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
       <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 px-1 text-xs">
         <p className="mr-auto min-w-0 text-slate-600">{t.sampleHelp}</p>
         <button type="button" onClick={() => replace(sampleAuction())} className="inline-flex items-center gap-1 font-semibold text-sky-800 underline decoration-sky-300 underline-offset-2 hover:text-sky-950"><Shuffle className="h-3 w-3" aria-hidden="true" />{t.sample}</button>
-        <ConfirmButton link label={ui.top.reset} confirmLabel={ui.top.resetConfirm} onConfirm={() => replace(myAuction())} icon={<Shuffle className="h-3 w-3" aria-hidden="true" />} />
         <ConfirmButton link label={t.clear} confirmLabel={ui.top.resetConfirm} onConfirm={() => replace(emptyAuction())} icon={<Trash2 className="h-3 w-3" aria-hidden="true" />} />
       </div>
     <div className="grid gap-3 lg:grid-cols-2">
