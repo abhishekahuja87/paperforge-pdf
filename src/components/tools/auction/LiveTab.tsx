@@ -33,7 +33,7 @@ const Seat: React.FC<{ team: Team; index: number; narrow: boolean; dense: boolea
       <article style={{ borderTopColor: teamColour(index), borderTopWidth: 4 }} className={`min-w-0 rounded-lg border bg-white p-1.5 shadow-sm ${leading ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-300'}`}>
         <div className="flex items-baseline justify-between gap-1">
           <h3 className="min-w-0 truncate text-[13px] font-extrabold leading-tight text-slate-900">{team.name}{team.manager ? <span className="ml-1 text-[10px] font-semibold text-slate-500">{team.manager}</span> : null}</h3>
-          <span className="shrink-0 text-[10px] font-semibold text-slate-600">{squad.length}/{squad.length + slots}</span>
+          <span className={`shrink-0 rounded px-1 text-[10px] font-extrabold ${slots > 0 ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-800'}`}>{squad.length}/{squad.length + slots}</span>
         </div>
         <button type="button" onClick={() => act(placeBid(state, team.id))} disabled={!check.ok} className="mt-0.5 flex min-h-8 w-full items-center justify-center rounded-md border-2 border-orange-500 bg-white px-1 text-[11px] font-bold text-orange-700 hover:bg-orange-50 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-500">
           {check.ok ? fill(t.bidFor, { price: money(check.price) }) : why}
@@ -71,7 +71,7 @@ const Seat: React.FC<{ team: Team; index: number; narrow: boolean; dense: boolea
           ))}
         </ul>
       ) : <p className="mt-1 text-[11px] text-slate-500">{t.noneYet}</p>}
-      <p className="mt-0.5 text-[11px] font-semibold text-slate-600">{slots > 0 ? fill(t.toFill, { n: slots }) : t.squadFull}</p>
+      <p className="mt-1">{slots > 0 ? <span className="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-900">{fill(t.toFill, { n: slots })}</span> : <span className="inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-extrabold text-emerald-800">{t.squadFull}</span>}</p>
     </article>
   );
 };
@@ -158,7 +158,7 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
           onMouseEnter={() => setOpen(true)}
           onMouseLeave={() => setOpen(false)}
           onFocus={() => setOpen(true)}
-          className={`flex min-h-0 flex-col rounded-2xl border border-slate-200 bg-white p-2 xl:absolute xl:inset-y-0 xl:left-0 xl:top-[3.4rem] xl:z-30 xl:transition-[width] xl:duration-150 ${open ? 'xl:w-[320px] xl:shadow-2xl' : 'xl:w-14 xl:overflow-hidden'}`}
+          className={`flex min-h-0 flex-col rounded-2xl border border-slate-200 bg-white p-2 xl:absolute xl:bottom-0 xl:left-0 xl:z-30 xl:transition-[width] xl:duration-150 ${open ? 'xl:top-0 xl:w-[320px] xl:shadow-2xl' : 'xl:top-[3.4rem] xl:w-14 xl:overflow-hidden'}`}
         >
           <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={t.players} title={t.players} className={`${open ? 'hidden' : 'hidden xl:flex'} flex-col items-center gap-2 rounded-lg py-1 text-slate-700 hover:bg-slate-50`}>
             <Users className="h-5 w-5" aria-hidden="true" />
@@ -170,7 +170,7 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
           <div className={`flex min-h-0 flex-1 flex-col ${open ? '' : 'xl:hidden'}`}>
             <div className="mb-1 flex flex-wrap items-center gap-2 px-1">
               <h3 className="mr-auto text-sm font-extrabold text-slate-900">{t.players}</h3>
-              <button type="button" onClick={() => act(nextLot(state))} disabled={nothingNext || bids} className={btn}><SkipForward className="h-4 w-4" aria-hidden="true" />{t.nextInOrder}</button>
+              <button type="button" onClick={() => act(nextLot(state))} disabled={nothingNext || bids} className={`${btn} xl:hidden`}><SkipForward className="h-4 w-4" aria-hidden="true" />{t.nextInOrder}</button>
             </div>
             {sets.length > 1 && (
               <div className="mb-1.5 flex flex-wrap items-center gap-1 px-1" title={t.startWithHelp}>

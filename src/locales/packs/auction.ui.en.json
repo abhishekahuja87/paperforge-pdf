@@ -7,6 +7,10 @@
   "top": {
     "untitled": "Player auction",
     "export": "Backup",
+    "exportHelp": "Saves the whole auction (rules, teams, players, bids and results) as a file on this device. Keep it safe, or use it to move the auction to another computer.",
+    "importHelp": "Opens a backup file made with Backup and replaces the auction on this screen with it. This cannot be undone, so make a Backup first if you want to keep the current one.",
+    "csvSquadsHelp": "Downloads each team with its players and prices as an Excel (CSV) file.",
+    "csvPoolHelp": "Downloads every player with position, status, team and price as an Excel (CSV) file.",
     "import": "Restore",
     "csvSquads": "Squads (Excel)",
     "csvPool": "All players (Excel)",
