@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Download, Image as ImageIcon, Plus, Printer, X } from 'lucide-react';
+import { Download, Image as ImageIcon, Maximize2, Plus, Printer, X } from 'lucide-react';
+import { Overview } from './Overview';
+import { teamColour } from '../../../lib/auction/colours';
 import { ShareFileButton } from '../../common/ShareFileButton';
 import { buildPdfFromSheets } from '../../../lib/paper/pdf';
 import { generateFileName } from '../../../lib/pdf/naming';
@@ -61,6 +63,7 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
   const teamName = (id: string | null) => state.teams.find((item) => item.id === id)?.name ?? '';
   const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
   const [busy, setBusy] = useState(false);
+  const [all, setAll] = useState(false);
   const fx = useFixtures(state);
   const sheets = () => [
     ...(fx.saved.scope === 'fixtures' ? [] : finalSheets(state, today)),
@@ -91,6 +94,7 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
         <button type="button" onClick={() => { void download(); }} disabled={busy} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-orange-700 px-3 text-xs font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-3.5 w-3.5" aria-hidden="true" />{busy ? t.building : t.pdf}{pageCount > 1 && <span className="rounded-full bg-white/20 px-1.5 text-[10px]">{pageCount}</span>}</button>
         <button type="button" onClick={() => { void saveImage(); }} disabled={busy} className={tool}><ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />{t.image}</button>
         <button type="button" onClick={() => printAs('auction-final-teams', { base: state.title })} className={tool}><Printer className="h-3.5 w-3.5" aria-hidden="true" />{t.print}</button>
+        <button type="button" onClick={() => setAll(true)} className={tool}><Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />{t.viewAll}</button>
         <ShareFileButton getFile={async () => (await makePdf()).file} title={state.title} className={tool} />
         <label className="ml-2 inline-flex items-center gap-1 text-xs font-semibold text-slate-700">{t.include}
           <select value={fx.saved.scope} onChange={(event) => fx.setSaved({ ...fx.saved, scope: event.target.value as Scope })} className="min-h-8 rounded-lg border border-slate-300 bg-white px-1.5 text-xs font-semibold outline-none focus:border-orange-500">
@@ -108,13 +112,13 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
           <p className="text-sm font-semibold text-slate-600">{t.title}{state.organisers ? ` · ${state.organisers}` : ''} · {today}</p>
         </div>
         <div className={`grid gap-3 md:grid-cols-2 xl:grid-cols-3 print:grid-cols-3 ${fx.saved.scope === 'fixtures' ? 'print:hidden' : ''}`}>
-          {state.teams.map((team) => {
+          {state.teams.map((team, teamIndex) => {
             const bought = boughtBy(state, team.id);
             const retained = retainedNames(team);
             const total = retained.length + bought.length;
             const left = purseLeft(state, team.id);
             return (
-              <article key={team.id} className="auction-team rounded-xl border border-slate-300 p-3">
+              <article key={team.id} style={{ borderTopColor: teamColour(teamIndex), borderTopWidth: 4 }} className="auction-team rounded-xl border border-slate-300 p-3">
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="min-w-0 truncate text-lg font-extrabold">{team.name}</h3>
                   <span className="shrink-0 text-sm font-bold text-slate-600">{total} {total === 1 ? t.player : t.players.toLowerCase()}{total > state.settings.squad ? ` · ${fill(t.overLimit, { n: total - state.settings.squad })}` : ''}</span>
@@ -161,6 +165,7 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
         {fx.saved.scope !== 'teams' && <div className={fx.saved.scope === 'both' ? 'print:break-before-page' : ''}><FixturesPrint fx={fx} title={state.title || t.title} /></div>}
       </div>
       <FixturesPanel fx={fx} />
+      {all && <Overview state={state} onClose={() => setAll(false)} />}
     </div>
   );
 };

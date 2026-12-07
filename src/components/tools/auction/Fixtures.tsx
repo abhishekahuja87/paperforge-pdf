@@ -112,7 +112,7 @@ export const FixturesPanel: React.FC<{ fx: FixturesApi }> = ({ fx }) => {
           <table className="h-fit w-full text-xs">
             <caption className="pb-1 text-left text-xs font-extrabold uppercase tracking-wide text-slate-600">{t.table}</caption>
             <thead><tr className="text-slate-500">{['', 'P', 'W', 'D', 'L', 'Pts'].map((label) => <th key={label} className="px-1 text-right font-semibold first:text-left">{label}</th>)}</tr></thead>
-            <tbody>{table.map((row) => <tr key={row.team} className="border-t border-slate-100"><td className="max-w-[9rem] truncate px-1 py-0.5 font-bold">{row.team}</td>{[row.played, row.won, row.drawn, row.lost, row.points].map((value, i) => <td key={i} className={`px-1 text-right tabular-nums ${i === 4 ? 'font-extrabold' : ''}`}>{value}</td>)}</tr>)}</tbody>
+            <tbody>{table.map((row) => <tr key={row.team} className="border-t border-slate-100"><td className="max-w-[9rem] truncate px-1 py-0.5 font-bold">{row.team}</td>{[row.played, row.won, row.drawn, row.lost, row.points].map((value, i) => <td key={i} className="px-0.5 text-right tabular-nums">{row.played > 0 ? <span className={i === 4 ? 'font-extrabold' : ''}>{value}</span> : <span aria-hidden="true" className="inline-block h-4 w-6 rounded-sm border border-slate-300 align-middle" />}</td>)}</tr>)}</tbody>
           </table>
         </div>
       )}
