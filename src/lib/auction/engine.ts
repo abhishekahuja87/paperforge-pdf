@@ -163,6 +163,39 @@ export function returnToPool(state: AuctionState, id: string): AuctionState {
   return patchPlayer(state, id, { status: 'pending', team: null, price: 0, direct: false, round: state.round });
 }
 
+// ---- the final screen: changes after the auction, with no limit on squad size ----
+/** Move a bought player to another team. The price goes with the player, so both purses change. */
+export function moveToTeam(state: AuctionState, id: string, teamId: string): AuctionState {
+  const player = playerById(state, id);
+  if (!player || player.status !== 'sold' || player.team === teamId || !state.teams.some((team) => team.id === teamId)) return state;
+  return patchPlayer(state, id, { team: teamId, direct: true });
+}
+/** Two bought players change teams. Each keeps their own price. */
+export function swapPlayers(state: AuctionState, aId: string, bId: string): AuctionState {
+  const a = playerById(state, aId);
+  const b = playerById(state, bId);
+  if (!a || !b || a.status !== 'sold' || b.status !== 'sold' || a.team === b.team) return state;
+  return { ...state, players: state.players.map((player) => (player.id === aId ? { ...player, team: b.team, direct: true } : player.id === bId ? { ...player, team: a.team, direct: true } : player)) };
+}
+/** A retained name goes to another team's retained list. */
+export function moveRetained(state: AuctionState, fromTeamId: string, name: string, toTeamId: string): AuctionState {
+  if (fromTeamId === toTeamId) return state;
+  return { ...state, teams: state.teams.map((team) => (team.id === fromTeamId ? { ...team, retained: team.retained.filter((item) => item !== name) } : team.id === toTeamId ? { ...team, retained: [...retainedNames(team), name] } : team)) };
+}
+/** Add a player to a team even when the squad is already full: an existing pool player, or a new name. */
+export function addToTeam(state: AuctionState, teamId: string, who: { id: string } | { name: string }, price: number): AuctionState {
+  if (!state.teams.some((team) => team.id === teamId) || !Number.isFinite(price) || price < 0) return state;
+  if ('id' in who) {
+    const player = playerById(state, who.id);
+    if (!player || player.status === 'sold') return state;
+    return { ...state, players: state.players.map((item) => (item.id === who.id ? { ...item, status: 'sold', team: teamId, price, direct: true } : item)), current: state.current === who.id ? null : state.current, bids: state.current === who.id ? [] : state.bids };
+  }
+  const name = who.name.trim().slice(0, 80);
+  if (!name) return state;
+  const player: Player = { ...newPlayer(name), status: 'sold', team: teamId, price, direct: true };
+  return { ...state, players: [...state.players, player], order: [...state.order, player.id] };
+}
+
 export const countByStatus = (state: AuctionState, status: PlayerStatus) => state.players.filter((player) => player.status === status).length;
 export const teamsNeedingPlayers = (state: AuctionState) => state.teams.filter((team) => slotsLeft(state, team.id) > 0);
 export const canStartSecondRound = (state: AuctionState) => state.round === 1 && queue(state).length === 0 && countByStatus(state, 'unsold') > 0 && teamsNeedingPlayers(state).length > 0;

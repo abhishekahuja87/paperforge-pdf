@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Download, FileSpreadsheet, Save, Undo2, Upload } from 'lucide-react';
+import { ArrowRight, Download, FileSpreadsheet, Save, Undo2, Upload } from 'lucide-react';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { ToolNotes } from '../../common/ToolNotes';
 import { bytesToBlob } from '../../../lib/pdf/toBlob';
@@ -8,6 +8,7 @@ import { fileStamp } from '../../../lib/pdf/naming';
 import ui from '../../../locales/packs/auction.ui.en.json';
 import { cleanAuction, exportAuction, parseAuction, poolCsv, squadsCsv, type AuctionState } from '../../../lib/auction/engine';
 import { myAuction } from '../../../lib/auction/preset';
+import { FinalTab } from './FinalTab';
 import { LiveTab } from './LiveTab';
 import { SetupTab } from './SetupTab';
 
@@ -25,7 +26,7 @@ function load(): AuctionState {
 export const AuctionBoard: React.FC = () => {
   const [state, setState] = useState<AuctionState>(load);
   const [past, setPast] = useState<AuctionState[]>([]);
-  const [tab, setTab] = useState<'auction' | 'setup'>(() => (load().players.length ? 'auction' : 'setup'));
+  const [tab, setTab] = useState<'auction' | 'setup' | 'final'>(() => (load().players.length ? 'auction' : 'setup'));
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
@@ -54,8 +55,11 @@ export const AuctionBoard: React.FC = () => {
       <div className="rounded-2xl border border-slate-200 bg-[var(--theme-surface)] p-2 shadow-sm sm:p-3">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <div role="tablist" aria-label={ui.top.untitled} className="flex gap-1.5">
-            {(['setup', 'auction'] as const).map((id) => (
-              <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`min-h-10 rounded-xl px-5 text-sm font-bold ${tab === id ? 'bg-orange-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>{ui.tabs[id]}</button>
+            {(['setup', 'auction', 'final'] as const).map((id, index) => (
+              <React.Fragment key={id}>
+                {index > 0 && <ArrowRight className="h-4 w-4 shrink-0 self-center text-slate-400" aria-hidden="true" />}
+                <button type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`min-h-10 rounded-xl px-4 text-sm font-bold ${tab === id ? 'bg-orange-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}><span className="mr-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-black/10 text-xs">{index + 1}</span>{ui.tabs[id]}</button>
+              </React.Fragment>
             ))}
           </div>
           <div className="min-w-0 flex-1 basis-40">
@@ -74,7 +78,7 @@ export const AuctionBoard: React.FC = () => {
         {(message || error) && <p role={error ? 'alert' : 'status'} className={`mt-2 text-sm font-semibold ${error ? 'text-red-700' : 'text-emerald-700'}`}>{error || message}</p>}
       </div>
 
-      {tab === 'auction' ? <LiveTab state={state} change={change} /> : <SetupTab state={state} change={edit} replace={change} />}
+      {tab === 'auction' ? <LiveTab state={state} change={change} /> : tab === 'final' ? <FinalTab state={state} change={change} /> : <SetupTab state={state} change={edit} replace={change} />}
 
       <div className="flex flex-wrap items-center gap-2">
         <ConfirmButton label={ui.top.reset} confirmLabel={ui.top.resetConfirm} onConfirm={() => { change(myAuction()); setTab('auction'); }} />
