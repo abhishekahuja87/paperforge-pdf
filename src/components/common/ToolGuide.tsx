@@ -49,7 +49,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
   const stepsLanguage = hasLocalizedSteps ? i18n.language : contentLanguage;
   const isWorkshop = appearance === 'workshop';
   const articleSections = useArticleSections(guideId);
-  const { setGuideShowsArticle, wide: wideGuide = false } = useContext(GuideRegistryContext);
+  const { setGuideShowsArticle, wide: wideGuide = false, full: fullGuide = false } = useContext(GuideRegistryContext);
   // Other tools named in the text are linked once; the tool's own page is never linked to itself.
   const seen = new Set<string>();
   const showsArticle = isWorkshop && articleSections.length > 0;
@@ -75,7 +75,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
     ];
     // One column: steps (three across when wide, four steps in one row on a wide page), then the accordion, then the privacy note.
     return (
-      <div className={`@container mx-auto w-full ${wideGuide ? 'max-w-6xl' : 'max-w-3xl'}`}>
+      <div className={`@container mx-auto w-full ${fullGuide ? 'max-w-[96vw]' : wideGuide ? 'max-w-6xl' : 'max-w-3xl'}`}>
         <div className="space-y-5">
           {displayedSteps.length > 0 && (
             <section aria-label={t('howToUse')} className="space-y-2">

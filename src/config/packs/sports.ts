@@ -28,7 +28,7 @@ export const SPORTS_TOOLS: PackTool[] = [
     keywords: ['basketball scoreboard', 'basketball score counter', 'football scoreboard online', 'hockey scoreboard', 'kabaddi scoreboard', 'kabaddi score counter', 'digital scoreboard free', 'score counter for any game', 'quick scoreboard', 'scoreboard with timer', 'handball scoreboard', 'simple scoreboard for sports day'],
   }, sports.toolCatalog),
   definePackTool({
-    id: 'player-auction-board', kind: 'playerAuction', guideKey: 'sportsPlayerAuction', category: 'everyday', icon: 'hash', tier: 'popular',
+    id: 'player-auction-board', kind: 'playerAuction', guideKey: 'sportsPlayerAuction', full: true, category: 'everyday', icon: 'hash', tier: 'popular',
     keywords: ['player auction', 'sports auction tool', 'cricket auction software', 'volleyball auction', 'kabaddi auction', 'ipl style auction', 'team auction purse', 'auction tracker', 'bidding tracker', 'max bid calculator', 'community auction', 'club player auction', 'auction excel alternative'],
   }, sports.toolCatalog),
 ];
