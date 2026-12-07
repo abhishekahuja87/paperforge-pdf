@@ -1,7 +1,8 @@
 {
   "tabs": {
     "setup": "Setup",
-    "auction": "Auction"
+    "auction": "Auction",
+    "final": "Final teams"
   },
   "top": {
     "untitled": "Player auction",
@@ -65,7 +66,10 @@
     "noneYet": "No players bought yet",
     "slots": "{done} of {all} players",
     "maxBidShort": "Highest bid",
-    "bidNoPlayer": "Bring a player"
+    "bidNoPlayer": "Bring a player",
+    "ret": "RET",
+    "expand": "Open the player list wide",
+    "collapse": "Close the wide player list"
   },
   "setup": {
     "event": "Event",
@@ -75,7 +79,7 @@
     "purse": "Purse per team",
     "base": "Base price",
     "step": "Bid goes up by",
-    "squad": "Squad size",
+    "squad": "Maximum team members",
     "retained": "Places kept for retained players",
     "rulesHelp": "A team may bid at most: purse left minus the base price for each of its other empty places. This keeps enough money to fill the squad. Retained players typed for a team count as filled places.",
     "teams": "Teams",
@@ -93,27 +97,45 @@
     "set": "Position",
     "notes": "Notes",
     "remove": "Remove",
-    "count": "{n} players in {sets} positions",
-    "assign": "Give to a team now",
-    "assignTeam": "Team",
-    "assignPrice": "Price",
-    "assignGo": "Give",
-    "assigned": "{team}, {price}",
-    "setsTitle": "Order of positions",
-    "setsHelp": "Positions come up in this order. Players inside a position are shuffled.",
-    "shuffle": "Shuffle again",
-    "up": "Earlier",
-    "down": "Later",
     "sample": "Load a sample auction",
     "sampleHelp": "Five teams and 35 made-up players, to try the tool.",
     "warnNoPlayers": "No players yet.",
     "warnPoolShort": "There are fewer players ({detail}) than empty places in the squads.",
     "warnDupes": "Same name twice: {detail}",
     "warnBase": "The base price for a full squad is more than the purse.",
-    "clear": "Clear everything"
+    "clear": "Clear everything",
+    "squadHelp": "Counts retained players too. The final screen can still go over it.",
+    "playersList": "See all {n} players",
+    "removePlayer": "Remove player"
   },
   "notes": [
     "Everything stays in this browser. Use Backup now and then, and Restore to carry the auction to another device.",
     "Squads (Excel) and All players (Excel) give files that open in Excel or Google Sheets."
-  ]
+  ],
+  "final": {
+    "title": "Final teams",
+    "intro": "The last look at every team. Swap or move players, or add one more even if the team is full, then print.",
+    "print": "Print",
+    "players": "Players",
+    "spent": "Spent",
+    "purse": "Purse left",
+    "position": "Position",
+    "price": "Price",
+    "exchange": "Exchange…",
+    "moveTo": "Move to",
+    "swapWith": "Swap with",
+    "remove": "Remove from team",
+    "retained": "RET",
+    "add": "Add a player",
+    "addFrom": "From the unsold or waiting players",
+    "addNew": "or type a new name",
+    "addPrice": "Price",
+    "addGo": "Add to team",
+    "overLimit": "{n} over the usual limit",
+    "empty": "No players yet.",
+    "printed": "Printed {date}",
+    "noPlayers": "No players in this team yet.",
+    "over": "Over the purse",
+    "player": "player"
+  }
 }
