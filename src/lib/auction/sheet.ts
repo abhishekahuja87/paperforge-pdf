@@ -1,4 +1,5 @@
 import type { Item, Sheet } from '../paper/geometry';
+import { eventDates } from './dates';
 import { boughtBy, purseLeft, retainedNames, spentBy, type AuctionState } from './engine';
 
 /** The final teams as printable pages (A4 landscape, three teams across), used for the PDF and the picture. */
@@ -31,7 +32,7 @@ export function finalSheets(state: AuctionState, today: string): Sheet[] {
   for (let page = 0; page < count; page += 1) {
     const items: Item[] = [];
     items.push({ t: 'text', x: MARGIN, y: 18, size: 20, text: clip(state.title || 'Auction', 60), c: INK, bold: true, anchor: 'start' });
-    items.push({ t: 'text', x: MARGIN, y: 26, size: 10, text: `Final teams${state.organisers ? ` · ${clip(state.organisers, 50)}` : ''} · ${today}`, c: SOFT, anchor: 'start' });
+    items.push({ t: 'text', x: MARGIN, y: 26, size: 10, text: [`Final teams`, state.organisers && clip(state.organisers, 40), eventDates(state).line, today].filter(Boolean).join(' · '), c: SOFT, anchor: 'start' });
     if (count > 1) items.push({ t: 'text', x: W - MARGIN, y: 26, size: 9, text: `Page ${page + 1} of ${count}`, c: SOFT, anchor: 'end' });
     items.push({ t: 'line', x1: MARGIN, y1: 29, x2: W - MARGIN, y2: 29, w: 0.4, c: '#cbd5e1' });
     state.teams.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE).forEach((team, index) => {
@@ -179,7 +180,7 @@ export function fixtureSheets(state: AuctionState, today: string, data: FixtureD
   return pages.map((items, page) => {
     const top: Item[] = [
       { t: 'text', x: MARGIN, y: 18, size: 20, text: clip(state.title || 'Auction', 60), c: INK, bold: true, anchor: 'start' },
-      { t: 'text', x: MARGIN, y: 26, size: 10, text: `Fixtures${state.organisers ? ` · ${clip(state.organisers, 50)}` : ''} · ${today}`, c: SOFT, anchor: 'start' },
+      { t: 'text', x: MARGIN, y: 26, size: 10, text: ['Fixtures', eventDates(state).play ? `Matches ${eventDates(state).play}` : '', state.organisers && clip(state.organisers, 40), today].filter(Boolean).join(' · '), c: SOFT, anchor: 'start' },
       { t: 'line', x1: MARGIN, y1: 29, x2: W - MARGIN, y2: 29, w: 0.4, c: '#cbd5e1' },
     ];
     if (pages.length > 1) top.push({ t: 'text', x: W - MARGIN, y: 26, size: 9, text: `Page ${page + 1} of ${pages.length}`, c: SOFT, anchor: 'end' });

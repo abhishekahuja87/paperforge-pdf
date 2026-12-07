@@ -6,6 +6,7 @@ import { saveBlob } from '../../../lib/images/canvas';
 import { fileStamp } from '../../../lib/pdf/naming';
 import ui from '../../../locales/packs/auction.ui.en.json';
 import { cleanAuction, emptyAuction, exportAuction, parseAuction, playersMissing, type AuctionState } from '../../../lib/auction/engine';
+import { eventDates } from '../../../lib/auction/dates';
 import { FinalTab } from './FinalTab';
 import { LiveTab } from './LiveTab';
 import { SetupTab } from './SetupTab';
@@ -62,9 +63,9 @@ export const AuctionBoard: React.FC = () => {
       <div className="rounded-2xl border border-slate-300 bg-[var(--theme-surface)] p-1.5 shadow-sm">
       <div className="px-1 pb-1.5">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <div className="min-w-0 max-w-[24rem] shrink basis-48 pr-1">
+          <div className="min-w-0 max-w-[30rem] shrink basis-48 pr-1">
             <p className="truncate text-sm font-extrabold text-slate-900">{state.title || ui.top.untitled}</p>
-            <p className="hidden truncate text-[11px] text-slate-500 lg:block">{state.organisers ? `${state.organisers} · ` : ''}{ui.top.saved}</p>
+            <p className="hidden truncate text-[11px] text-slate-500 lg:block">{[eventDates(state).line, state.organisers, ui.top.saved].filter(Boolean).join(' · ')}</p>
           </div>
           <div role="tablist" aria-label={ui.top.untitled} className="flex items-center gap-1">
             {(['setup', 'auction', 'final'] as const).map((id, index) => (
