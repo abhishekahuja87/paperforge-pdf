@@ -1738,7 +1738,7 @@ Not run: `tsc`, `vite build`, browser.
 
 Not run: `tsc`, `vite build`, browser.
 
-- [ ] /player-auction-board opens on the Auction tab with the Mantri Volleyball details already filled in (Setup is the left tab, Auction the right): 5 teams with their managers, organisers Pradeep and Sunil, 35 players in Setter, Smasher, Libero and Defence, Hari Das and Blessen already in their own teams at 200. On Setup, Load a sample auction works on the first tap (Undo last step brings the details back); Clear everything and Start a new auction (bottom) take two taps.
+- [ ] /player-auction-board opens on Setup with an empty auction (no player names). Load a sample auction fills it on the first tap (Undo last step brings the empty one back); Clear everything takes two taps and empties it. The top bar has only Undo last step, Backup and Restore (with tooltips).
 - [ ] Setup: change purse, base, step, squad size and retained players; rename teams; paste "Name, Position" lines and Excel-copied columns; add one player; edit a name or position; remove a player; reorder positions; Shuffle again; a duplicate name and a too-short pool show a warning.
 - [ ] Give to a team now (playing manager) puts a player in that team at the price and takes the price off the purse; Put back undoes it.
 - [ ] Teams on Setup have a Retained players box, one player a line; names typed there count as filled places and appear on the team's card in italics.
@@ -1747,7 +1747,7 @@ Not run: `tsc`, `vite build`, browser.
 - [ ] Sold from the leading bid, or by choosing a team and typing a price: a price under base or over the team's limit shows an error. The player moves into the squad, the price shows, the purse, Spent and Highest bid allowed update. The block is empty until the next Bid or Next player in order.
 - [ ] Unsold only works with no bid. When the main round ends, "Start second round" offers the unsold players to teams that still need players. The finished message shows when no players are left, with the number of empty places.
 - [ ] Put back returns a sold or unsold player to the queue. Undo last step reverses a bid, a sale or an unsold.
-- [ ] Refresh keeps everything. Backup downloads a file, Restore brings it back (a wrong file shows an error). Squads (Excel) and All players (Excel) open in Excel. Start a new auction (two taps) clears it.
+- [ ] Refresh keeps everything. Backup downloads a file, Restore brings it back (a wrong file shows an error). On Final teams, Excel: squads and Excel: all players download files that open in Excel. The word Points (not purse) is used for the amount each team gets, Points left and Over the limit.
 - [ ] The tabs read 1 Setup, then an arrow, 2 Auction, then an arrow, 3 Final teams. Setup has no Shuffle tile or position order; Maximum team members is the first rule; a closed "See all players" list can remove a player.
 - [ ] Team seats show a white Bid button with an orange outline. Retained names are in the same font as players with a green RET at the right.
 - [ ] Final teams: big cards for every team with players, prices, Spent and Purse left. Exchange on a bought player moves it to another team or swaps it with a player of another team (prices stay with the players); a retained player can be moved. The cross removes a player from the team (back to the pool). Add a player works from the waiting list or a typed name and goes past the maximum (the card shows "n over the usual limit"; a negative purse shows in red). Print shows only the final sheet, without the controls.

@@ -146,7 +146,7 @@
   },
   "notes": [
     "Everything stays in this browser. Use Backup now and then, and Restore to carry the auction to another device.",
-    "Squads (Excel) and All players (Excel) give files that open in Excel or Google Sheets."
+    "On the Final teams page, Excel: squads and Excel: all players give files that open in Excel or Google Sheets."
   ],
   "final": {
     "title": "Final teams",
