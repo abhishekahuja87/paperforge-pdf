@@ -80,11 +80,11 @@ export const AuctionBoard: React.FC = () => {
           </div>
           <div className="ml-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
             <button type="button" onClick={undo} disabled={past.length === 0} className={btn}><Undo2 className="h-3 w-3" aria-hidden="true" />{ui.top.undo}</button>
-            <button type="button" onClick={() => save(exportAuction(state), 'backup', 'json', 'application/json')} className={btn}><Save className="h-3 w-3" aria-hidden="true" />{ui.top.export}</button>
-            <button type="button" onClick={() => fileInput.current?.click()} className={btn}><Upload className="h-3 w-3" aria-hidden="true" />{ui.top.import}</button>
+            <button type="button" onClick={() => save(exportAuction(state), 'backup', 'json', 'application/json')} title={ui.top.exportHelp} className={btn}><Save className="h-3 w-3" aria-hidden="true" />{ui.top.export}</button>
+            <button type="button" onClick={() => fileInput.current?.click()} title={ui.top.importHelp} className={btn}><Upload className="h-3 w-3" aria-hidden="true" />{ui.top.import}</button>
             <input ref={fileInput} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} aria-label={ui.top.import} onChange={(event) => { void onFile(event.target.files?.[0]); event.target.value = ''; }} />
-            <button type="button" onClick={() => save(squadsCsv(state), 'squads', 'csv', 'text/csv')} disabled={!state.players.length} className={btn}><FileSpreadsheet className="h-3 w-3" aria-hidden="true" />{ui.top.csvSquads}</button>
-            <button type="button" onClick={() => save(poolCsv(state), 'players', 'csv', 'text/csv')} disabled={!state.players.length} className={btn}><Download className="h-3 w-3" aria-hidden="true" />{ui.top.csvPool}</button>
+            <button type="button" onClick={() => save(squadsCsv(state), 'squads', 'csv', 'text/csv')} disabled={!state.players.length} title={ui.top.csvSquadsHelp} className={btn}><FileSpreadsheet className="h-3 w-3" aria-hidden="true" />{ui.top.csvSquads}</button>
+            <button type="button" onClick={() => save(poolCsv(state), 'players', 'csv', 'text/csv')} disabled={!state.players.length} title={ui.top.csvPoolHelp} className={btn}><Download className="h-3 w-3" aria-hidden="true" />{ui.top.csvPool}</button>
           </div>
         </div>
         {(message || error) && <p role={error ? 'alert' : 'status'} className={`mt-1 text-xs font-semibold ${error ? 'text-red-700' : 'text-emerald-700'}`}>{error || message}</p>}
