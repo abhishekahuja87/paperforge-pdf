@@ -25,7 +25,7 @@ export const NEW_TOOLS = [
 ];
 
 /** Studio-style tools shown as a slim row. Scanning and display have their own topics below. */
-export const WORKSPACES = ['master-document-studio', 'pos-invoice-studio', 'my-daily-utils-desk'];
+export const WORKSPACES = ['master-document-studio', 'pos-invoice-studio'];
 
 /** How many tools each topic shows on a phone before "Show more". Larger screens show every tool. */
 export const COLLECTION_PREVIEW = 6;
@@ -71,7 +71,7 @@ export const COLLECTIONS: CollectionSpec[] = [
     'emi-calculator', 'sip-calculator', 'lumpsum-calculator', 'fd-calculator', 'rd-calculator', 'ppf-calculator', 'cagr-calculator', 'simple-compound-interest-calculator', 'inflation-calculator',
   ] },
   { id: 'everyday', icon: 'hash', tools: [
-    'age-calculator', 'date-difference-calculator', 'percentage-calculator', 'discount-calculator', 'unit-converter', 'bill-splitter', 'time-zone-converter', 'number-to-words', 'secret-santa-generator', 'random-name-picker', 'random-team-generator'
+    'my-daily-utils-desk', 'age-calculator', 'date-difference-calculator', 'percentage-calculator', 'discount-calculator', 'unit-converter', 'bill-splitter', 'time-zone-converter', 'number-to-words', 'secret-santa-generator', 'random-name-picker', 'random-team-generator'
   ] },
   { id: 'sports', icon: 'dumbbell', tools: [
     'sports-court-size-guide', 'cricket-scorer', 'quick-scoreboard', 'match-score-keeper', 'tournament-fixtures-maker', 'cricket-run-rate-calculator', 'exercise-library', 'workout-planner', 'weekly-workout-plans', 'workout-log', 'one-rep-max-and-plate-calculator', 'running-pace-calculator', 'bmi-calculator',

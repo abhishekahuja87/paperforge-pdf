@@ -133,6 +133,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
   },
   "/everyday-tools": {
     tasks: [
+      { task: "Keep sticky notes, to-do lists and reminders on one bookmarked page", tool: "my-daily-utils-desk", name: "MyDailyUtilsDesk", note: "Six kinds of notes, saved in this browser, with Export and Import backups and an optional PIN lock. No sign-in." },
       { task: "Find an exact age", tool: "age-calculator", name: "Age Calculator", note: "Years, months and days." },
       { task: "Count days between two dates", tool: "date-difference-calculator", name: "Date Difference Calculator", note: "Days, weeks and working days." },
       { task: "Work out a percentage or a change", tool: "percentage-calculator", name: "Percentage Calculator", note: "Percent of a number, increase and decrease." },

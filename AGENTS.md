@@ -25,6 +25,7 @@ Every user-visible improvement to a tool needs an entry at the top of the list i
 
 ## Rules that stop repeat mistakes
 
+- A tool id in `WORKSPACES` (`src/config/homeSections.ts`) must also have featured copy (`isFeaturedId`, `en.json` `featured`) and a colour entry in `homePageVariants.ts`; without them the home page throws and does not open. `check-hub-coverage.mjs` does not catch this, so after touching `homeSections.ts` run the home page (or call `getWorkspaceTools()` and `getCollections()`) before opening the PR.
 - A tool's small print (what is saved in this browser, how to print, what the tool leaves out such as holidays or tax rules) goes in one `ToolNotes` box ("Good to know", `components/common/ToolNotes.tsx`) at the end of the tool, never as loose grey lines or several Note boxes between the options. Warnings about what the person just chose (a margin too small, a limit crossed) stay next to that field.
 - In a result area the order is always: main button, then the green `SaveResult` banner, then start over. Never put `SaveResult` above the main button, even when the button hides after saving: it comes back as "Re-… with new settings" when a setting changes.
 - A tool's start screen (before a file is chosen) sits inside the big surface card (`calcCard` in `CalcKit.tsx`, `MediaStartCard`, or the same `rounded-[1.75rem] … bg-[var(--theme-surface)]` classes), never a bare `FileDropZone` on the page background. When you fix one tool for either rule, check the rest of its category too.
