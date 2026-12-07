@@ -6,18 +6,19 @@ import { bytesToBlob } from '../../../lib/pdf/toBlob';
 import { saveBlob } from '../../../lib/images/canvas';
 import { fileStamp } from '../../../lib/pdf/naming';
 import ui from '../../../locales/packs/auction.ui.en.json';
-import { cleanAuction, emptyAuction, exportAuction, parseAuction, poolCsv, squadsCsv, type AuctionState } from '../../../lib/auction/engine';
+import { cleanAuction, exportAuction, parseAuction, poolCsv, squadsCsv, type AuctionState } from '../../../lib/auction/engine';
+import { myAuction } from '../../../lib/auction/preset';
 import { LiveTab } from './LiveTab';
 import { SetupTab } from './SetupTab';
 
 const STORE = 'mdu-auction-v1';
-const btn = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
+const btn = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
 
 function load(): AuctionState {
   try {
     const text = window.localStorage.getItem(STORE);
-    return (text && cleanAuction(JSON.parse(text))) || emptyAuction();
-  } catch { return emptyAuction(); }
+    return (text && cleanAuction(JSON.parse(text))) || myAuction();
+  } catch { return myAuction(); }
 }
 
 /** A simple player auction for a community or club: purses, a max-bid rule, squads, second round, backup. Saved in this browser. */
@@ -50,13 +51,18 @@ export const AuctionBoard: React.FC = () => {
 
   return (
     <div className="space-y-3">
-      <div className="rounded-[1.75rem] border border-slate-200 bg-[var(--theme-surface)] p-3 shadow-sm sm:p-4">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <div className="min-w-0 flex-1 basis-56">
-            <p className="truncate text-base font-extrabold text-slate-900">{state.title || ui.top.untitled}</p>
-            <p className="truncate text-xs text-slate-500">{state.organisers ? `${state.organisers} · ` : ''}{ui.top.saved}</p>
+      <div className="rounded-2xl border border-slate-200 bg-[var(--theme-surface)] p-2 shadow-sm sm:p-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div role="tablist" aria-label={ui.top.untitled} className="flex gap-1.5">
+            {(['setup', 'auction'] as const).map((id) => (
+              <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`min-h-10 rounded-xl px-5 text-sm font-bold ${tab === id ? 'bg-orange-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>{ui.tabs[id]}</button>
+            ))}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="min-w-0 flex-1 basis-40">
+            <p className="truncate text-sm font-extrabold text-slate-900">{state.title || ui.top.untitled}</p>
+            <p className="truncate text-[11px] text-slate-500">{state.organisers ? `${state.organisers} · ` : ''}{ui.top.saved}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
             <button type="button" onClick={undo} disabled={past.length === 0} className={btn}><Undo2 className="h-4 w-4" aria-hidden="true" />{ui.top.undo}</button>
             <button type="button" onClick={() => save(exportAuction(state), 'backup', 'json', 'application/json')} className={btn}><Save className="h-4 w-4" aria-hidden="true" />{ui.top.export}</button>
             <button type="button" onClick={() => fileInput.current?.click()} className={btn}><Upload className="h-4 w-4" aria-hidden="true" />{ui.top.import}</button>
@@ -66,17 +72,12 @@ export const AuctionBoard: React.FC = () => {
           </div>
         </div>
         {(message || error) && <p role={error ? 'alert' : 'status'} className={`mt-2 text-sm font-semibold ${error ? 'text-red-700' : 'text-emerald-700'}`}>{error || message}</p>}
-        <div role="tablist" aria-label={ui.top.untitled} className="mt-3 flex gap-1.5 border-t border-slate-100 pt-3">
-          {(['auction', 'setup'] as const).map((id) => (
-            <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`min-h-10 rounded-xl px-5 text-sm font-bold ${tab === id ? 'bg-orange-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>{ui.tabs[id]}</button>
-          ))}
-        </div>
       </div>
 
-      {tab === 'auction' ? <LiveTab state={state} change={change} /> : <SetupTab state={state} change={edit} />}
+      {tab === 'auction' ? <LiveTab state={state} change={change} /> : <SetupTab state={state} change={edit} replace={change} />}
 
       <div className="flex flex-wrap items-center gap-2">
-        <ConfirmButton label={ui.top.reset} confirmLabel={ui.top.resetConfirm} onConfirm={() => { edit(emptyAuction()); setPast([]); setTab('setup'); }} disabled={!state.players.length && !state.title} />
+        <ConfirmButton label={ui.top.reset} confirmLabel={ui.top.resetConfirm} onConfirm={() => { change(myAuction()); setTab('auction'); }} />
       </div>
       <ToolNotes items={ui.notes} />
     </div>
