@@ -27,6 +27,7 @@ const Num: React.FC<{ label: string; value: number; min: number; onChange: (valu
 export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionState) => void; replace: (next: AuctionState) => void }> = ({ state, change, replace }) => {
   const [paste, setPaste] = useState('');
   const [one, setOne] = useState({ name: '', set: '' });
+  const [sort, setSort] = useState<'added' | 'name' | 'position'>('added');
   const sets = setsOf(state.players, state.setsOrder);
   const warnings = setupWarnings(state);
   const places = placesToFill(state);
@@ -112,12 +113,25 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
           <datalist id="auction-sets">{[...state.positions, ...sets].filter((set, index, all) => set && all.indexOf(set) === index).map((set) => <option key={set} value={set} />)}</datalist>
           {state.players.length > 0 && (
             <div className="mt-3 rounded-lg border border-slate-200">
-              <p className="px-3 py-2 text-sm font-bold text-slate-800">{fill(t.playersList, { n: state.players.length })}</p>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2">
+                <p className="mr-auto text-sm font-bold text-slate-800">{fill(t.playersList, { n: state.players.length })}</p>
+                <span className="text-xs font-semibold text-slate-500">{t.sortBy}</span>
+                {(['added', 'name', 'position'] as const).map((key) => (
+                  <button key={key} type="button" onClick={() => setSort(key)} aria-pressed={sort === key} className={`text-xs font-semibold underline underline-offset-2 ${sort === key ? 'text-orange-800' : 'text-slate-600 decoration-slate-300'}`}>{t[`sort_${key}` as 'sort_added']}</button>
+                ))}
+              </div>
               <ul className="max-h-[60vh] divide-y divide-slate-100 overflow-y-auto px-3 pb-1">
-                {state.players.map((player) => (
+                {[...state.players].sort((a, b) => {
+                  if (sort === 'name') return a.name.localeCompare(b.name);
+                  if (sort === 'position') { const rank = (set: string) => { const at = state.positions.indexOf(set); return at < 0 ? 999 : at; }; return rank(a.set) - rank(b.set) || a.set.localeCompare(b.set) || a.name.localeCompare(b.name); }
+                  return 0;
+                }).map((player) => (
                   <li key={player.id} className="flex items-center gap-2 py-1 text-sm">
                     <input value={player.name} maxLength={80} aria-label={t.name} onChange={(event) => change(withPool(state, state.players.map((item) => (item.id === player.id ? { ...item, name: event.target.value } : item))))} className="min-h-8 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1 text-sm font-semibold text-slate-900 hover:border-slate-300 focus:border-orange-500 focus:bg-white focus:outline-none" />
-                    <input list="auction-sets" value={player.set} maxLength={40} aria-label={t.set} onChange={(event) => change(withPool(state, state.players.map((item) => (item.id === player.id ? { ...item, set: event.target.value } : item))))} className={`min-h-7 w-28 shrink-0 rounded-full border px-2.5 text-xs font-bold outline-none focus:ring-2 focus:ring-orange-200 ${positionTone(state.positions, player.set)}`} />
+                    <select value={player.set} aria-label={t.set} onChange={(event) => change(withPool(state, state.players.map((item) => (item.id === player.id ? { ...item, set: event.target.value } : item))))} className={`min-h-7 w-28 shrink-0 rounded-full border px-2 text-xs font-bold outline-none focus:ring-2 focus:ring-orange-200 ${positionTone(state.positions, player.set)}`}>
+                      <option value="">—</option>
+                      {[...state.positions, ...(state.positions.includes(player.set) || !player.set ? [] : [player.set])].map((set) => <option key={set} value={set}>{set}</option>)}
+                    </select>
                     <button type="button" onClick={() => change(withPool(state, state.players.filter((item) => item.id !== player.id)))} aria-label={`${t.removePlayer} ${player.name}`} className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-50"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
                   </li>
                 ))}

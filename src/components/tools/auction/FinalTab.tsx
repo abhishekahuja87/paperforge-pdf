@@ -22,6 +22,8 @@ import { addToTeam, boughtBy, moveRetained, moveToTeam, purseLeft, retainedNames
 const t = ui.final;
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 const money = (value: number) => value.toLocaleString('en-IN');
+const iconBtn = 'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 disabled:opacity-60';
+const link = 'inline-flex items-center gap-1 text-xs font-semibold text-slate-600 underline decoration-slate-300 underline-offset-2 hover:text-orange-800 disabled:no-underline disabled:opacity-40';
 const tool = 'inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-60';
 const control = 'min-h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
 const PRINT_ID = 'auction-final-sheet';
@@ -98,18 +100,20 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 rounded-2xl border border-slate-200 bg-white px-2.5 py-1.5 print:hidden">
         <button type="button" onClick={() => { void download(); }} disabled={busy} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-orange-700 px-3 text-xs font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-3.5 w-3.5" aria-hidden="true" />{busy ? t.building : t.pdf}{pageCount > 1 && <span className="rounded-full bg-white/20 px-1.5 text-[10px]">{pageCount}</span>}</button>
         <button type="button" onClick={() => { void saveImage(); }} disabled={busy} className={tool}><ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />{t.image}</button>
-        <button type="button" onClick={() => printAs('auction-final-teams', { base: state.title })} className={tool}><Printer className="h-3.5 w-3.5" aria-hidden="true" />{t.print}</button>
-        <button type="button" onClick={() => setAll(true)} className={tool}><Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />{t.viewAll}</button>
-        <button type="button" onClick={() => saveCsv(squadsCsv(state), 'squads')} disabled={!state.players.length} title={ui.top.csvSquadsHelp} className={tool}><FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />{t.excelSquads}</button>
-        <button type="button" onClick={() => saveCsv(poolCsv(state), 'players')} disabled={!state.players.length} title={ui.top.csvPoolHelp} className={tool}><FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />{t.excelPlayers}</button>
-        <ShareFileButton getFile={async () => (await makePdf()).file} title={state.title} className={tool} />
+        <button type="button" onClick={() => printAs('auction-final-teams', { base: state.title })} title={t.print} aria-label={t.print} className={iconBtn}><Printer className="h-4 w-4" aria-hidden="true" /></button>
+        <button type="button" onClick={() => setAll(true)} title={t.viewAll} aria-label={t.viewAll} className={iconBtn}><Maximize2 className="h-4 w-4" aria-hidden="true" /></button>
+        <ShareFileButton getFile={async () => (await makePdf()).file} title={state.title} className={iconBtn} iconOnly />
         <label className="ml-2 inline-flex items-center gap-1 text-xs font-semibold text-slate-700">{t.include}
           <select value={fx.saved.scope} onChange={(event) => fx.setSaved({ ...fx.saved, scope: event.target.value as Scope })} className="min-h-8 rounded-lg border border-slate-300 bg-white px-1.5 text-xs font-semibold outline-none focus:border-orange-500">
             <option value="both">{t.both}</option><option value="teams">{t.onlyTeams}</option><option value="fixtures">{t.onlyFixtures}</option>
           </select>
         </label>
         {fx.saved.scope !== 'teams' && <label className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700"><input type="checkbox" checked={fx.saved.showResults} onChange={(event) => fx.setSaved({ ...fx.saved, showResults: event.target.checked })} />{t.results}</label>}
-        <span className="ml-auto"><PrintCreditToggle compact /></span>
+        <span className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-1">
+        <button type="button" onClick={() => saveCsv(squadsCsv(state), 'squads')} disabled={!state.players.length} title={ui.top.csvSquadsHelp} className={link}><FileSpreadsheet className="h-3 w-3" aria-hidden="true" />{t.excelSquads}</button>
+        <button type="button" onClick={() => saveCsv(poolCsv(state), 'players')} disabled={!state.players.length} title={ui.top.csvPoolHelp} className={link}><FileSpreadsheet className="h-3 w-3" aria-hidden="true" />{t.excelPlayers}</button>
+          <PrintCreditToggle compact />
+        </span>
       </div>
 
       <div id={PRINT_ID} className="rounded-2xl bg-white p-3 text-slate-900 sm:p-4">
