@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp, Plus, Shuffle, Trash2 } from 'lucide-react';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import ui from '../../../locales/packs/auction.ui.en.json';
-import { newId, newPlayer, parsePlayerList, randomRng, reshuffle, sampleAuction, setsOf, setupWarnings, shuffled, withPool, assignDirect, returnToPool, type AuctionSettings, type AuctionState, type Team } from '../../../lib/auction/engine';
+import { newId, newPlayer, parsePlayerList, emptyAuction, reshuffle, sampleAuction, setsOf, setupWarnings, withPool, assignDirect, returnToPool, type AuctionSettings, type AuctionState, type Team } from '../../../lib/auction/engine';
 
 const t = ui.setup;
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
@@ -21,48 +21,8 @@ const Num: React.FC<{ label: string; value: number; min: number; onChange: (valu
   );
 };
 
-const CaptainDraw: React.FC<{ state: AuctionState; change: (next: AuctionState) => void }> = ({ state, change }) => {
-  const [names, setNames] = useState('');
-  const [plan, setPlan] = useState<string[]>([]);
-  const [done, setDone] = useState(0);
-  const [rolling, setRolling] = useState<string | null>(null);
-  const timer = useRef<number | null>(null);
-  useEffect(() => () => { if (timer.current) window.clearInterval(timer.current); }, []);
-  const list = names.split(/\r?\n/).map((name) => name.trim()).filter(Boolean);
-  const start = () => { setPlan(shuffled(list, randomRng)); setDone(0); setRolling(null); };
-  const next = () => {
-    const team = state.teams[done];
-    const winner = plan[done];
-    if (!team || winner === undefined || rolling) return;
-    let ticks = 0;
-    timer.current = window.setInterval(() => {
-      ticks += 1;
-      if (ticks < 14) { setRolling(list[Math.floor(randomRng() * list.length)] ?? ''); return; }
-      if (timer.current) window.clearInterval(timer.current);
-      setRolling(null); setDone((value) => value + 1);
-      change({ ...state, teams: state.teams.map((item) => (item.id === team.id ? { ...item, retained: [winner, ...item.retained.slice(1)] } : item)) });
-    }, 90);
-  };
-  const ready = plan.length === state.teams.length && list.length === state.teams.length;
-  return (
-    <div className={card}>
-      <h3 className={heading}>{t.draw}</h3>
-      <p className="mb-2 text-xs text-slate-600">{t.drawHelp}</p>
-      <label className="text-xs font-semibold text-slate-700">{t.drawNames}
-        <textarea value={names} onChange={(event) => { setNames(event.target.value); setPlan([]); setDone(0); }} rows={Math.max(3, state.teams.length)} className={`${field} mt-1 py-2`} />
-      </label>
-      <div className="mt-2 flex flex-wrap items-center gap-2">
-        <button type="button" onClick={start} disabled={list.length !== state.teams.length} className={btn}><Shuffle className="h-4 w-4" aria-hidden="true" />{plan.length ? t.drawAgain : t.drawStart}</button>
-        {ready && done < state.teams.length && <button type="button" onClick={next} disabled={rolling !== null} className="inline-flex min-h-10 items-center rounded-xl bg-orange-600 px-4 text-sm font-bold text-white hover:bg-orange-700 disabled:opacity-60">{fill(t.drawNext, { team: state.teams[done]?.name ?? '' })}</button>}
-        {rolling !== null && <p className="text-2xl font-extrabold text-orange-700" aria-live="polite">{rolling || t.drawRoll}</p>}
-        {ready && done === state.teams.length && <p className="text-sm font-bold text-emerald-700">{t.drawDone}</p>}
-      </div>
-      {list.length > 0 && list.length !== state.teams.length && <p className="mt-1 text-xs text-slate-500">{list.length} / {state.teams.length}</p>}
-    </div>
-  );
-};
-
-export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionState) => void }> = ({ state, change }) => {
+/** `change` is for typing (not undone step by step); `replace` swaps the whole auction and can be undone. */
+export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionState) => void; replace: (next: AuctionState) => void }> = ({ state, change, replace }) => {
   const [paste, setPaste] = useState('');
   const [one, setOne] = useState({ name: '', set: '' });
   const sets = setsOf(state.players, state.setsOrder);
@@ -80,6 +40,12 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
   const [assign, setAssign] = useState<Record<string, { team: string; price: string }>>({});
 
   return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3">
+        <button type="button" onClick={() => replace(sampleAuction())} className={btn}><Shuffle className="h-4 w-4" aria-hidden="true" />{t.sample}</button>
+        <ConfirmButton label={t.clear} confirmLabel={ui.top.resetConfirm} onConfirm={() => replace(emptyAuction())} icon={<Trash2 className="h-4 w-4" aria-hidden="true" />} />
+        <p className="min-w-0 flex-1 basis-60 text-xs text-slate-600">{t.sampleHelp}</p>
+      </div>
     <div className="grid gap-3 lg:grid-cols-2">
       <div className="space-y-3">
         <div className={card}>
@@ -104,20 +70,15 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
           <h3 className={heading}>{t.teams}</h3>
           <ul className="space-y-2">
             {state.teams.map((team) => (
-              <li key={team.id} className="grid grid-cols-[1fr_1fr_1fr_auto] items-end gap-1.5">
+              <li key={team.id} className="grid grid-cols-[1fr_1fr_1.2fr_auto] items-start gap-1.5">
                 <label className="text-[11px] font-semibold text-slate-600">{t.teamName}<input value={team.name} maxLength={60} onChange={(event) => setTeam(team.id, { name: event.target.value })} className={`${field} mt-0.5`} /></label>
                 <label className="text-[11px] font-semibold text-slate-600">{t.manager}<input value={team.manager} maxLength={60} onChange={(event) => setTeam(team.id, { manager: event.target.value })} className={`${field} mt-0.5`} /></label>
-                <label className="text-[11px] font-semibold text-slate-600">{t.captain}<input value={team.retained[0] ?? ''} maxLength={80} onChange={(event) => setTeam(team.id, { retained: [event.target.value, ...team.retained.slice(1)] })} className={`${field} mt-0.5`} /></label>
-                <button type="button" onClick={() => change({ ...state, teams: state.teams.filter((item) => item.id !== team.id), players: state.players.map((player) => (player.team === team.id ? { ...player, status: 'pending', team: null, price: 0, direct: false } : player)) })} disabled={state.teams.length <= 2} aria-label={t.removeTeam} className="mb-0.5 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-30"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+                <label className="text-[11px] font-semibold text-slate-600">{t.captain}<textarea value={team.retained.join('\n')} rows={2} onChange={(event) => setTeam(team.id, { retained: event.target.value.split('\n').slice(0, 20) })} className={`${field} mt-0.5 py-1.5`} /></label>
+                <button type="button" onClick={() => change({ ...state, teams: state.teams.filter((item) => item.id !== team.id), players: state.players.map((player) => (player.team === team.id ? { ...player, status: 'pending', team: null, price: 0, direct: false } : player)) })} disabled={state.teams.length <= 2} aria-label={t.removeTeam} className="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-30"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
               </li>
             ))}
           </ul>
           <button type="button" onClick={() => change({ ...state, teams: [...state.teams, { id: newId(), name: `Team ${state.teams.length + 1}`, manager: '', retained: [] }] })} disabled={state.teams.length >= 30} className={`${btn} mt-2`}><Plus className="h-4 w-4" aria-hidden="true" />{t.addTeam}</button>
-        </div>
-        <CaptainDraw state={state} change={change} />
-        <div className={card}>
-          <p className="mb-2 text-xs text-slate-600">{t.sampleHelp}</p>
-          <ConfirmButton label={t.sample} confirmLabel={ui.top.resetConfirm} onConfirm={() => change(sampleAuction())} icon={<Shuffle className="h-4 w-4" aria-hidden="true" />} />
         </div>
       </div>
 
@@ -196,6 +157,7 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
           </div>
         )}
       </div>
+    </div>
     </div>
   );
 };

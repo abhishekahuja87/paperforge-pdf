@@ -68,7 +68,10 @@ export const currentPlayer = (state: AuctionState) => playerById(state, state.cu
 export const boughtBy = (state: AuctionState, teamId: string) => state.players.filter((player) => player.status === 'sold' && player.team === teamId);
 export const spentBy = (state: AuctionState, teamId: string) => boughtBy(state, teamId).reduce((total, player) => total + player.price, 0);
 export const purseLeft = (state: AuctionState, teamId: string) => state.settings.purse - spentBy(state, teamId);
-export const slotsLeft = (state: AuctionState, teamId: string) => Math.max(0, state.settings.squad - state.settings.retained - boughtBy(state, teamId).length);
+/** Retained players of a team: the names typed for it (one a line), but never fewer than the places kept for them in the rules. */
+export const retainedNames = (team: Team): string[] => team.retained.map((name) => name.trim()).filter(Boolean);
+export const retainedCount = (state: AuctionState, teamId: string): number => Math.max(state.settings.retained, retainedNames(state.teams.find((team) => team.id === teamId) ?? { id: '', name: '', manager: '', retained: [] }).length);
+export const slotsLeft = (state: AuctionState, teamId: string) => Math.max(0, state.settings.squad - retainedCount(state, teamId) - boughtBy(state, teamId).length);
 /** The most a team may bid now: the purse left, less the base price for each of the other empty slots. */
 export function maxBid(state: AuctionState, teamId: string): number {
   const slots = slotsLeft(state, teamId);
@@ -210,9 +213,10 @@ export function setupWarnings(state: AuctionState): Warning[] {
   const out: Warning[] = [];
   const { settings } = state;
   if (!state.players.length) out.push({ kind: 'noPlayers' });
-  const need = state.teams.length * (settings.squad - settings.retained) - state.players.filter((player) => player.status === 'sold' && player.direct).length;
+  const need = state.teams.reduce((total, team) => total + settings.squad - retainedCount(state, team.id), 0) - state.players.filter((player) => player.status === 'sold' && player.direct).length;
   if (state.players.length && state.players.filter((player) => player.status === 'pending').length < need - 0 && state.round === 1 && countByStatus(state, 'sold') === state.players.filter((player) => player.direct).length) {
-    if (state.players.length < state.teams.length * (settings.squad - settings.retained)) out.push({ kind: 'poolShort', detail: `${state.players.length}/${state.teams.length * (settings.squad - settings.retained)}` });
+    const places = state.teams.reduce((total, team) => total + settings.squad - retainedCount(state, team.id), 0);
+    if (state.players.length < places) out.push({ kind: 'poolShort', detail: `${state.players.length}/${places}` });
   }
   const names = state.players.map((player) => player.name.trim().toLowerCase());
   const dupes = names.filter((name, index) => names.indexOf(name) !== index);
@@ -238,8 +242,7 @@ export function poolCsv(state: AuctionState): string {
 export function squadsCsv(state: AuctionState): string {
   const rows: Array<Array<string | number>> = [['Team', 'Manager', 'Slot', 'Player', 'Price']];
   state.teams.forEach((team) => {
-    const retained = Array.from({ length: state.settings.retained }, (_, index) => team.retained[index] ?? '');
-    retained.forEach((name, index) => rows.push([team.name, team.manager, `Retained ${index + 1}`, name, 0]));
+    retainedNames(team).forEach((name, index) => rows.push([team.name, team.manager, `Retained ${index + 1}`, name, 0]));
     boughtBy(state, team.id).forEach((player, index) => rows.push([team.name, team.manager, index + 1, player.name, player.price]));
     rows.push([team.name, team.manager, 'Total spent', '', spentBy(state, team.id)], [team.name, team.manager, 'Purse left', '', purseLeft(state, team.id)]);
   });
@@ -258,9 +261,9 @@ export function cleanAuction(raw: unknown): AuctionState | null {
   const s = raw.settings;
   const settings: AuctionSettings = {
     purse: whole(s.purse, DEFAULT_SETTINGS.purse, 1, 100000000), base: whole(s.base, DEFAULT_SETTINGS.base, 1, 100000000), step: whole(s.step, DEFAULT_SETTINGS.step, 1, 100000000),
-    squad: whole(s.squad, DEFAULT_SETTINGS.squad, 1, 40), retained: whole(s.retained, DEFAULT_SETTINGS.retained, 0, 10),
+    squad: whole(s.squad, DEFAULT_SETTINGS.squad, 1, 40), retained: whole(s.retained, DEFAULT_SETTINGS.retained, 0, 20),
   };
-  const teams: Team[] = raw.teams.slice(0, 30).filter(isObj).map((team) => ({ id: text(team.id, 40) || newId(), name: text(team.name, 60), manager: text(team.manager, 60), retained: Array.isArray(team.retained) ? team.retained.slice(0, 10).map((name) => text(name, 80)) : [] }));
+  const teams: Team[] = raw.teams.slice(0, 30).filter(isObj).map((team) => ({ id: text(team.id, 40) || newId(), name: text(team.name, 60), manager: text(team.manager, 60), retained: Array.isArray(team.retained) ? team.retained.slice(0, 20).map((name) => text(name, 80)) : [] }));
   if (!teams.length) return null;
   const teamIds = new Set(teams.map((team) => team.id));
   const players: Player[] = raw.players.slice(0, 1000).filter(isObj).map((player) => {

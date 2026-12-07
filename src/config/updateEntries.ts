@@ -22,7 +22,7 @@ export const ENTRIES: SiteUpdate[] = [
     path: '/player-auction-board',
     tool: 'Player Auction Board',
     title: 'New: Player Auction Board for club and community auctions',
-    summary: 'Run a team auction on one screen: players listed by position with a Bid button, a big bidding panel, and a card for every team showing purse left, highest bid allowed and the squad as players are sold. Includes a captain lucky draw, a second round for unsold players, Undo, backup files and Excel downloads.',
+    summary: 'Run a team auction on one screen: players listed by position with a Bid button, a big bidding panel, and a card for every team showing purse left, highest bid allowed and the squad as players are sold. Includes a second round for unsold players, Undo, backup files and Excel downloads.',
   },
   {
     date: '2026-12-07',

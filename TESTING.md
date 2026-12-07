@@ -1728,11 +1728,11 @@ Not run: `tsc`, `vite build`, browser.
 
 Not run: `tsc`, `vite build`, browser.
 
-- [ ] /player-auction-board opens on Setup. Load a sample auction (two taps): 5 teams, 35 players in 4 positions, captains filled, purse 6,000 each.
+- [ ] /player-auction-board opens on the Auction tab with the Mantri Volleyball details already filled in (Setup is the left tab, Auction the right): 5 teams with their managers, organisers Pradeep and Sunil, 35 players in Setter, Smasher, Libero and Defence, Hari Das and Blessen already in their own teams at 200. On Setup, Load a sample auction works on the first tap (Undo last step brings the details back); Clear everything and Start a new auction (bottom) take two taps.
 - [ ] Setup: change purse, base, step, squad size and retained players; rename teams; paste "Name, Position" lines and Excel-copied columns; add one player; edit a name or position; remove a player; reorder positions; Shuffle again; a duplicate name and a too-short pool show a warning.
 - [ ] Give to a team now (playing manager) puts a player in that team at the price and takes the price off the purse; Put back undoes it.
-- [ ] Captain lucky draw: type 5 names, Start, then Draw for each team in turn; every captain lands once and appears as that team's retained player.
-- [ ] Auction tab (desktop: players left, bidding in the middle, teams right): Bid beside a player puts them on the block at the base price; a team button bids the base price first, then step higher; a team cannot outbid itself; Undo last bid works.
+- [ ] Teams on Setup have a Retained players box, one player a line; names typed there count as filled places and appear on the team's card in italics.
+- [ ] Auction tab on a laptop screen: a thin player list on the left (only it scrolls) and the teams sitting around a round table with the player on the block in the middle; nothing overlaps and no page scrolling is needed for 5 teams. On a phone the player list, the block and the teams stack. Bid beside a player (a quiet button) puts them on the block at the base price; each team's own Bid button bids the base price first, then a step higher; a team cannot outbid itself; Undo last bid works.
 - [ ] Highest bid allowed is purse left minus base for each other empty place (6,000 purse, base 200, 7 places: 4,800). A team over its limit or with a full squad has its button off with the reason.
 - [ ] Sold from the leading bid, or by choosing a team and typing a price: a price under base or over the team's limit shows an error. The player moves into the squad, the price shows, the purse, Spent and Highest bid allowed update. The block is empty until the next Bid or Next player in order.
 - [ ] Unsold only works with no bid. When the main round ends, "Start second round" offers the unsold players to teams that still need players. The finished message shows when no players are left, with the number of empty places.
