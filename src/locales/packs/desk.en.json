@@ -1,0 +1,51 @@
+{
+  "guideSteps": {
+    "my-daily-utils-desk": [
+      ["Bookmark this page", "Add the page to your bookmarks or set it as your home page. The desk opens with your notes exactly as you left them."],
+      ["Add a note", "Pick a kind: sticky note, to-do list, shopping or packing list, page, numbers or reminder. Type in the card; it saves a moment after you stop."],
+      ["Organise", "Choose a colour, pin a note to the top, move it earlier or later, search all your notes, or archive one you do not need now."],
+      ["Back up and lock", "Tap Export to save a backup file, and Import to bring it back on another phone or computer. Set a PIN if others use your device."]
+    ]
+  },
+  "pageGuides": {
+    "deskGuide": {
+      "title": "MyDailyUtilsDesk: Free Notes and To-do Desk in Your Browser",
+      "subtitle": "Sticky notes, to-do lists, shopping lists, pages, number notes and reminders on one bookmarkable page. Saved in this browser, with backups and an optional PIN lock. Free, with no sign-in.",
+      "faq": [
+        ["Where are my notes stored?", "Only in this browser on this device. Nothing is uploaded and there is no account. That also means another phone or computer does not see them until you Export a backup and Import it there."],
+        ["What happens if I clear my browser data?", "The desk goes with it. Tap Export now and then to save a backup file, and Import it to get everything back. The page reminds you when the last backup is old."],
+        ["How does the PIN lock work?", "When you set a PIN, the notes are scrambled in this browser and need the PIN to open, and the desk locks itself after a few minutes of no use. If you forget the PIN it cannot be recovered. Erase the desk and Import a backup file."],
+        ["Is the backup file locked too?", "No. The backup file is plain text that anyone can read, so keep it somewhere safe."],
+        ["What kinds of notes are there?", "Sticky notes, to-do lists with progress, shopping or packing lists with quantities, long pages, number notes that add themselves up, and reminders with a date that show how many days are left."],
+        ["Can I put the desk on my phone's home screen?", "Yes. Open the page in your browser and use Add to Home Screen, or bookmark it. More tabs for your favourite tools, links and widgets are planned."]
+      ]
+    }
+  },
+  "toolArticles": {
+    "my-daily-utils-desk": {
+      "sections": [
+        {
+          "heading": "What MyDailyUtilsDesk is",
+          "paragraphs": [
+            "A small personal desk that opens in your browser and keeps your notes where you left them. Bookmark it or make it your home page.",
+            "It works without an account and nothing leaves your device. It is built for a phone first, so the cards stack in one column and every button is a comfortable size."
+          ]
+        },
+        {
+          "heading": "Six kinds of notes",
+          "paragraphs": [
+            "Sticky notes for short thoughts, to-do lists that move finished items down and show your progress, and shopping or packing lists with a quantity for each item.",
+            "Pages are for longer writing with a word count. Number notes add up amounts as you type, handy for a quick budget. Reminders carry a date and show whether they are today, coming up or late."
+          ]
+        },
+        {
+          "heading": "Keeping your notes safe",
+          "paragraphs": [
+            "Because the notes live in the browser, Export saves a backup file and Import restores it, adding to what is there or replacing it. The page shows when you last backed up.",
+            "An optional PIN scrambles the notes in the browser and locks the desk after a few minutes without use. There is no way to recover a forgotten PIN, so keep a backup."
+          ]
+        }
+      ]
+    }
+  }
+}

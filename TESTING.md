@@ -1709,3 +1709,17 @@ Needs `pnpm add @breezystack/lamejs` first (MP3). Use a 20-second MP3 and a shor
 - [ ] Pre-writing patterns (/pre-writing-practice-sheet-printable): mix and single strokes, three row heights, pages, name and date lines.
 - [ ] Tracing sheet (/handwriting-tracing-sheet-printable) has only rows, size, rows style and name lines. OLD: a class list gives one page per child with the name traced; reload keeps the rows but not the names; pre-writing patterns appear at the top (every child's page with a class list, first page otherwise); without a class list the rows work as before.
 - [ ] Display & Presentation with PowerPoint (/display-studio): add a .pptx and each slide appears with its text, bullets, pictures, shapes and table close to the original; a deck with a chart shows a grey box and the notice says so; a hidden slide is added switched off; an old .ppt gives a clear message to save as .pptx; Start show with a timer and with arrow keys works; the PowerPoint maker pages show the line linking to Display & Presentation; the PowerPoint category page shows the new first task, FAQ and section.
+
+### MyDailyUtilsDesk
+
+Not run: `tsc`, `vite build`, browser.
+
+- [ ] /my-daily-utils-desk opens with the header (name, last backup, Export, Share backup, Import, Set a PIN), the tab row (Notes active; My Tools, My Links and Widgets marked Soon) and the six "Add a note" buttons.
+- [ ] Add one note of each kind. Type in each: it is still there after a refresh. The new note appears first.
+- [ ] To-do and shopping lists: ticking moves the item down and the "x of y done" count changes; Enter in the "Add an item" box adds a row; the quantity box is on shopping lists only.
+- [ ] Numbers note: amounts add up in the Total; a Reminder shows Today, Tomorrow, In n days or n days late (red).
+- [ ] Colour dots, Pin (pinned notes show first), Move earlier/later, Archive (Archived button lists them, Restore brings one back, Delete asks "Tap again"), and Search finds text in titles, bodies and list items.
+- [ ] Export downloads my-daily-utils-desk_<date>.json and the header then says Last backup today. Import the file on an empty desk: the notes come back. Import again on a desk with notes: choose Add (no duplicates) or Replace (asks "Tap again"). A random .json file shows a plain error.
+- [ ] Set a PIN (4+ characters, both boxes equal): the header says Locked with a PIN. Refresh: the locked screen appears and the notes are not in local storage as text. A wrong PIN says so; the right one opens the desk. Lock now and the automatic lock after about 5 minutes without use both return to the locked screen. Remove PIN stores the desk plainly again.
+- [ ] Forgot the PIN: Erase the desk (asks "Tap again") clears everything and you can Import a backup.
+- [ ] Erase everything (two taps) clears the desk; it is disabled when there are no notes. On a phone the page fits without sideways scrolling and every button is easy to tap.

@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-07',
+    path: '/my-daily-utils-desk',
+    tool: 'MyDailyUtilsDesk',
+    title: 'New: MyDailyUtilsDesk, a bookmarkable notes desk',
+    summary: 'Sticky notes, to-do lists, shopping lists, pages, number notes and reminders on one page that stays in your browser. Export and Import a backup file, and turn on an optional PIN lock. Tabs for your own tools, links and widgets are coming next.',
+  },
+  {
+    date: '2026-12-07',
     path: '/visiting-card-maker',
     tool: 'Visiting Card Maker',
     title: 'Visiting cards: whole colour looks in the Layout section',

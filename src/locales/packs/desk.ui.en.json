@@ -1,0 +1,25 @@
+{
+  "name": "MyDailyUtilsDesk",
+  "tagline": "Your notes, kept in this browser",
+  "tabs": { "notes": "Notes", "tools": "My Tools", "links": "My Links", "widgets": "Widgets", "soon": "Soon" },
+  "backup": { "export": "Export", "import": "Import", "never": "Not backed up yet", "last": "Last backup {date}", "stale": "Last backup {date}. Export again to keep your latest notes safe.", "saved": "Backup saved to your device.", "importBad": "This file is not a MyDailyUtilsDesk backup.", "importEmpty": "That backup has no notes.", "importAsk": "The backup has {count} notes. What should happen?", "importAdd": "Add to my desk", "importReplace": "Replace my desk", "importCancel": "Cancel", "imported": "Backup added: {count} notes.", "replaced": "Desk replaced with the backup.", "plainWarning": "The backup file is not locked. Keep it somewhere safe.", "share": "Share backup" },
+  "lock": { "set": "Set a PIN", "lockNow": "Lock now", "remove": "Remove PIN", "title": "Lock this desk", "explain": "Everything on the desk is scrambled in this browser and needs the PIN to open. If you forget the PIN it cannot be recovered; only a backup file can bring your notes back.", "pin": "PIN or password (4 or more characters)", "again": "Type it again", "mismatch": "The two do not match.", "short": "Use at least 4 characters.", "save": "Turn on the lock", "cancel": "Cancel", "on": "Locked with a PIN", "unsupported": "This browser cannot lock the desk.", "unlockTitle": "Your desk is locked", "unlockPin": "PIN or password", "unlock": "Open the desk", "wrong": "That PIN is not right.", "forgot": "Forgot the PIN?", "forgotHelp": "The notes cannot be opened without it. You can erase the desk and start again, then Import a backup file.", "erase": "Erase the desk", "eraseConfirm": "Tap again to erase", "autoLocked": "Locked after a few minutes without use.", "opening": "Opening…" },
+  "start": { "erase": "Erase everything", "eraseConfirm": "Tap again to erase" },
+  "keep": { "saved": "Your browser is asked to keep this desk even when space is short.", "notSure": "If you clear your browser data the desk goes with it, so export a backup now and then." },
+  "notes": {
+    "add": "Add a note",
+    "kinds": { "sticky": "Sticky note", "todo": "To-do list", "list": "Shopping or packing list", "page": "Page", "sums": "Numbers", "reminder": "Reminder" },
+    "blurbs": { "sticky": "A short coloured note", "todo": "Tick things off", "list": "Items with quantities", "page": "Longer writing", "sums": "Adds itself up", "reminder": "A note with a date" },
+    "search": "Search notes",
+    "showArchived": "Archived", "showActive": "Back to notes",
+    "empty": "No notes yet. Pick a kind above to add your first one.",
+    "emptySearch": "No note matches your search.",
+    "emptyArchive": "Nothing archived.",
+    "title": "Title", "titleHint": "Title (optional)", "body": "Write here", "item": "Item", "qty": "Qty", "label": "What for", "amount": "Amount", "addItem": "Add an item", "addLine": "Add a line",
+    "total": "Total", "progress": "{done} of {all} done",
+    "due": "Date", "overdue": "{n} days late", "overdue1": "1 day late", "today": "Today", "tomorrow": "Tomorrow", "inDays": "In {n} days",
+    "pin": "Pin", "unpin": "Unpin", "up": "Move earlier", "down": "Move later", "archive": "Archive", "restore": "Restore", "delete": "Delete", "deleteConfirm": "Tap again", "removeItem": "Remove item", "colour": "Colour",
+    "colours": { "yellow": "Yellow", "peach": "Peach", "pink": "Pink", "mint": "Mint", "sky": "Sky", "lilac": "Lilac", "white": "White" },
+    "words": "{n} words", "count": "{n} notes", "tick": "Mark as done"
+  }
+}

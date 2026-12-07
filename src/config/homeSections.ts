@@ -25,7 +25,7 @@ export const NEW_TOOLS = [
 ];
 
 /** Studio-style tools shown as a slim row. Scanning and display have their own topics below. */
-export const WORKSPACES = ['master-document-studio', 'pos-invoice-studio'];
+export const WORKSPACES = ['master-document-studio', 'pos-invoice-studio', 'my-daily-utils-desk'];
 
 /** How many tools each topic shows on a phone before "Show more". Larger screens show every tool. */
 export const COLLECTION_PREVIEW = 6;
