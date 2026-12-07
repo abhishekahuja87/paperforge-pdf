@@ -1726,6 +1726,7 @@ Not run: `tsc`, `vite build`, browser.
 
 ### Player Auction Board
 
+- Steps frame: the three steps sit in one frame with the page inside, joined by a line; each step shows a status line; ticks appear when Setup is full and when no player is waiting; Auction still fits 1366x800 for 5 and 10 teams.
 - Focus mode (any tool): turn focus mode on and the Good to know box is gone; turn it off and it returns.
 - Page width: on a desktop the heading, back link, tool, How to use and questions all share the same wide width with a little space each side; other tools keep their old width. Fixtures PDF: the points table sits below all the rounds, never inside a round column.
 - Tags: positions show as light coloured tags in Setup (list is open by default), on the Auction seats and on Final teams, with the same colour for the same position; Setup's link row has Load a sample, Start a new auction and Clear everything.

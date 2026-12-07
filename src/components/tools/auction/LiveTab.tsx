@@ -221,7 +221,7 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
       </div>
 
       {/* The table: the player on the block in the middle row, the teams in a row above and a row below it (so any number of teams fits) */}
-      <div style={{ '--cols': cols } as React.CSSProperties} className="grid min-w-0 content-start gap-2 sm:grid-cols-2 xl:grid-cols-[repeat(var(--cols),minmax(0,1fr))] xl:rounded-2xl xl:bg-slate-100 xl:p-2">
+      <div style={{ '--cols': cols } as React.CSSProperties} className="grid min-w-0 content-start gap-2 sm:grid-cols-2 xl:grid-cols-[repeat(var(--cols),minmax(0,1fr))] ">
         <Block state={state} act={act} />
         {state.teams.map((team, index) => <Seat key={team.id} team={team} index={index} narrow={cols >= 4} dense={state.teams.length > 6} state={state} act={act} />)}
       </div>
