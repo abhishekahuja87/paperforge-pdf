@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Gavel, SkipForward, Undo2, Users } from 'lucide-react';
+import { teamColour } from '../../../lib/auction/colours';
 import ui from '../../../locales/packs/auction.ui.en.json';
 import {
   boughtBy, canStartSecondRound, checkBid, checkSellTo, currentBid, currentPlayer, isFinished, leaderId, markUnsold, maxBid, nextLot, bringToBlock, placeBid,
@@ -14,12 +15,12 @@ const primary = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-
 const fieldCls = 'min-h-10 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
 const thin = '[scrollbar-width:thin] [scrollbar-color:#cbd5e1_transparent]';
 /** Three or fewer teams sit in one row above the block; more are split over a row above and a row below it. */
-const rowsFor = (count: number) => { const top = count <= 3 ? count : Math.ceil(count / 2); return { top, cols: Math.max(1, top) }; };
+const colsFor = (count: number) => Math.max(1, count <= 6 ? count : Math.ceil(count / 2));
 
 interface Common { state: AuctionState; act: (next: AuctionState) => void }
 
 /** One team's seat at the table: its bid button, purse, highest bid allowed and the players it has. */
-const Seat: React.FC<{ team: Team; place: string } & Common> = ({ team, state, act, place }) => {
+const Seat: React.FC<{ team: Team; index: number; narrow: boolean } & Common> = ({ team, state, act, index, narrow }) => {
   const leading = leaderId(state) === team.id;
   const check = checkBid(state, team.id);
   const squad = boughtBy(state, team.id);
@@ -27,7 +28,7 @@ const Seat: React.FC<{ team: Team; place: string } & Common> = ({ team, state, a
   const names = [...retainedNames(team).map((name) => ({ key: `r-${name}`, name, price: null as number | null })), ...squad.map((player) => ({ key: player.id, name: player.name, price: player.price as number | null }))];
   const why = check.ok ? '' : check.reason === 'leading' ? t.whyLeading : check.reason === 'full' ? t.whyFull : check.reason === 'noPlayer' ? t.bidNoPlayer : fill(t.whyLimit, { price: money(maxBid(state, team.id)) });
   return (
-    <article className={`min-w-0 rounded-xl border bg-white p-2 shadow-sm ${place} ${leading ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-300'}`}>
+    <article style={{ borderTopColor: teamColour(index), borderTopWidth: 4 }} className={`min-w-0 rounded-xl border bg-white p-2 shadow-sm ${leading ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-300'}`}>
       <div className="flex items-baseline justify-between gap-1">
         <h3 className="min-w-0 truncate text-sm font-extrabold leading-tight text-slate-900">{team.name}{team.manager ? <span className="block truncate text-[11px] font-semibold text-slate-500">{team.manager}</span> : null}</h3>
         <span className="shrink-0 text-[11px] font-semibold text-slate-600">{fill(t.slots, { done: squad.length, all: squad.length + slots })}</span>
@@ -41,7 +42,7 @@ const Seat: React.FC<{ team: Team; place: string } & Common> = ({ team, state, a
         <div className="rounded-md bg-slate-50 py-0.5"><p className="text-[9px] font-semibold leading-tight text-slate-600">{t.maxBidShort}</p><p className="text-sm font-extrabold tabular-nums text-slate-900">{money(maxBid(state, team.id))}</p></div>
       </div>
       {names.length > 0 ? (
-        <ul className="mt-1 grid grid-cols-2 gap-x-2 text-[11px] leading-snug">
+        <ul className={`mt-1 grid gap-x-2 text-[11px] leading-snug ${narrow ? 'grid-cols-1' : 'grid-cols-2'}`}>
           {names.map((item) => (
             <li key={item.key} className="flex min-w-0 justify-between gap-1 border-b border-slate-100 py-px">
               <span className="truncate font-semibold text-slate-900">{item.name}</span>
@@ -75,11 +76,11 @@ const Block: React.FC<Common> = ({ state, act }) => {
     }
     done(sellTo(state, buyer, buyerPrice));
   };
-  const wrap = 'min-w-0 xl:h-[320px] rounded-2xl border border-orange-200 bg-white p-2.5 shadow sm:col-span-2 xl:col-span-full xl:row-start-2 xl:mx-auto xl:w-full xl:max-w-[640px] xl:self-center';
-  if (!player) return <section aria-label={t.block} className={wrap}><p className="flex min-h-[245px] items-center justify-center px-3 xl:h-full text-center text-sm text-slate-600">{t.none}</p></section>;
+  const wrap = 'min-w-0 rounded-2xl border border-orange-200 bg-white p-2 shadow sm:col-span-2 xl:col-span-full xl:grid xl:h-[176px] xl:grid-cols-2 xl:gap-2 xl:overflow-hidden';
+  if (!player) return <section aria-label={t.block} className={wrap}><p className="flex min-h-[120px] items-center justify-center px-3 text-center xl:col-span-2 xl:h-full text-sm text-slate-600">{t.none}</p></section>;
   return (
     <section aria-label={t.block} className={wrap}>
-      <div className="rounded-xl bg-slate-900 p-3 text-white">
+      <div className="rounded-xl bg-slate-900 p-3 text-white xl:flex xl:flex-col xl:justify-between">
         <p className="truncate text-[11px] font-bold uppercase tracking-wide text-orange-300">{t.block}{player.set ? ` · ${player.set}` : ''}{state.round === 2 ? ` · ${t.round2}` : ''}</p>
         <p className="truncate text-2xl font-extrabold leading-tight">{player.name}</p>
         <div className="mt-1 flex items-end justify-between gap-2">
@@ -90,7 +91,7 @@ const Block: React.FC<Common> = ({ state, act }) => {
           <p className="min-w-0 truncate text-right text-sm font-bold">{leader ? fill(t.leading, { team: teamName(leader) }) : t.noBid}</p>
         </div>
       </div>
-      <div className="mt-1.5 rounded-xl border border-slate-200 bg-slate-50 p-2">
+      <div className="mt-1.5 rounded-xl border border-slate-200 bg-slate-50 p-2 xl:mt-0">
         <p className="mb-1 text-xs font-extrabold text-slate-900">{t.finish}</p>
         <div className="grid grid-cols-2 gap-1.5">
           <label className="text-[11px] font-semibold text-slate-700">{t.buyer}
@@ -122,23 +123,23 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
   const bids = state.bids.length > 0;
   const needed = playersStillNeeded(state);
   const nothingNext = queue(state).filter((item) => item.id !== state.current).length === 0;
-  const { top, cols } = rowsFor(state.teams.length);
+  const cols = colsFor(state.teams.length);
   const statusOf = (item: Player) => item.status === 'sold' ? fill(t.sold, { team: teamName(item.team), price: money(item.price) }) : item.status === 'unsold' ? t.unsold : item.round === 2 ? t.round2 : t.pending;
 
   if (!state.players.length) return <p className="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-10 text-center text-sm text-slate-600">{t.empty}</p>;
 
   return (
-    <div className="grid gap-3 xl:min-h-[640px] xl:grid-cols-[56px_minmax(0,1fr)]">
+    <div className="grid gap-3  xl:grid-cols-[56px_minmax(0,1fr)]">
       {/* Players by position. On a wide screen this is a narrow strip that opens over the table when the pointer is on it (or when tapped). */}
       <div className="relative min-h-0">
+        <button type="button" onClick={() => act(nextLot(state))} disabled={nothingNext || bids} aria-label={t.nextInOrder} title={t.nextInOrder} className={`hidden xl:flex mb-1.5 min-h-12 w-14 flex-col items-center justify-center gap-0.5 rounded-lg bg-orange-600 text-white hover:bg-orange-700 disabled:opacity-40`}><SkipForward className="h-4 w-4" aria-hidden="true" /><span className="text-[10px] font-bold leading-none">{t.next}</span></button>
         <section
           aria-label={t.players}
           onMouseEnter={() => setOpen(true)}
           onMouseLeave={() => setOpen(false)}
           onFocus={() => setOpen(true)}
-          className={`flex min-h-0 flex-col rounded-2xl border border-slate-200 bg-white p-2 xl:absolute xl:inset-y-0 xl:left-0 xl:z-30 xl:transition-[width] xl:duration-150 ${open ? 'xl:w-[320px] xl:shadow-2xl' : 'xl:w-14 xl:overflow-hidden'}`}
+          className={`flex min-h-0 flex-col rounded-2xl border border-slate-200 bg-white p-2 xl:absolute xl:inset-y-0 xl:left-0 xl:top-[3.4rem] xl:z-30 xl:transition-[width] xl:duration-150 ${open ? 'xl:w-[320px] xl:shadow-2xl' : 'xl:w-14 xl:overflow-hidden'}`}
         >
-          <button type="button" onClick={() => act(nextLot(state))} disabled={nothingNext || bids} aria-label={t.nextInOrder} title={t.nextInOrder} className={`${open ? 'hidden' : 'hidden xl:flex'} mb-2 min-h-12 flex-col items-center justify-center gap-0.5 rounded-lg bg-orange-600 text-white hover:bg-orange-700 disabled:opacity-40`}><SkipForward className="h-4 w-4" aria-hidden="true" /><span className="text-[10px] font-bold leading-none">{t.next}</span></button>
           <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={t.players} title={t.players} className={`${open ? 'hidden' : 'hidden xl:flex'} flex-col items-center gap-2 rounded-lg py-1 text-slate-700 hover:bg-slate-50`}>
             <Users className="h-5 w-5" aria-hidden="true" />
             {sets.map((set) => {
@@ -200,9 +201,9 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
       </div>
 
       {/* The table: the player on the block in the middle row, the teams in a row above and a row below it (so any number of teams fits) */}
-      <div style={{ '--cols': cols } as React.CSSProperties} className="grid min-w-0 content-start gap-2 sm:grid-cols-2 xl:grid-cols-[repeat(var(--cols),minmax(0,1fr))] xl:grid-rows-[minmax(230px,auto)_auto_minmax(230px,auto)] xl:rounded-[2rem] xl:border-4 xl:border-emerald-200 xl:bg-emerald-50 xl:p-3">
+      <div style={{ '--cols': cols } as React.CSSProperties} className="grid min-w-0 content-start gap-2 sm:grid-cols-2 xl:grid-cols-[repeat(var(--cols),minmax(0,1fr))] xl:rounded-2xl xl:bg-slate-100 xl:p-2">
         <Block state={state} act={act} />
-        {state.teams.map((team, index) => <Seat key={team.id} team={team} state={state} act={act} place={index < top ? 'xl:row-start-1 xl:self-end' : 'xl:row-start-3 xl:self-start'} />)}
+        {state.teams.map((team, index) => <Seat key={team.id} team={team} index={index} narrow={cols >= 4} state={state} act={act} />)}
       </div>
     </div>
   );
