@@ -1726,6 +1726,7 @@ Not run: `tsc`, `vite build`, browser.
 
 ### Player Auction Board
 
+- Focus mode (any tool): turn focus mode on and the Good to know box is gone; turn it off and it returns.
 - Page width: on a desktop the heading, back link, tool, How to use and questions all share the same wide width with a little space each side; other tools keep their old width. Fixtures PDF: the points table sits below all the rounds, never inside a round column.
 - Tags: positions show as light coloured tags in Setup (list is open by default), on the Auction seats and on Final teams, with the same colour for the same position; Setup's link row has Load a sample, Start a new auction and Clear everything.
 - Many teams: with 7 and with 10 teams (Setup, Add a team) the Auction screen shows all seats in two rows on a 1366x800 window with no vertical scroll; Bid buttons still work in the dense seats.
