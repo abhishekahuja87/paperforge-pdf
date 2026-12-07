@@ -4,7 +4,7 @@ import { positionTone } from '../../../lib/auction/colours';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { SPORTS, sportById } from '../../../lib/auction/sports';
 import ui from '../../../locales/packs/auction.ui.en.json';
-import { newId, newPlayer, parsePlayerList, emptyAuction, fillPool, placesToFill, playersMissing, sampleAuction, setSport, setsOf, setupWarnings, withPool, type AuctionSettings, type AuctionState, type Team } from '../../../lib/auction/engine';
+import { newId, newPlayer, parsePlayerList, emptyAuction, hasResults, resetResults, fillPool, placesToFill, playersMissing, sampleAuction, setSport, setsOf, setupWarnings, withPool, type AuctionSettings, type AuctionState, type Team } from '../../../lib/auction/engine';
 
 const t = ui.setup;
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
@@ -40,6 +40,7 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
       <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 px-1 text-xs">
         <p className="mr-auto min-w-0 text-slate-600">{t.sampleHelp}</p>
         <button type="button" onClick={() => replace(sampleAuction())} className="inline-flex items-center gap-1 font-semibold text-sky-800 underline decoration-sky-300 underline-offset-2 hover:text-sky-950"><Shuffle className="h-3 w-3" aria-hidden="true" />{t.sample}</button>
+        {hasResults(state) && <ConfirmButton link label={t.resetResults} confirmLabel={ui.top.resetConfirmKeep} onConfirm={() => replace(resetResults(state))} icon={<Shuffle className="h-3 w-3" aria-hidden="true" />} />}
         <ConfirmButton link label={t.clear} confirmLabel={ui.top.resetConfirm} onConfirm={() => replace(emptyAuction())} icon={<Trash2 className="h-3 w-3" aria-hidden="true" />} />
       </div>
     <div className="grid gap-3 lg:grid-cols-2">
