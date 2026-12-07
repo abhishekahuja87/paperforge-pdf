@@ -230,6 +230,15 @@ export function withPool(state: AuctionState, players: Player[], rng: Rng = rand
   const current = players.some((player) => player.id === state.current && player.status === 'pending') ? state.current : null;
   return { ...state, players, setsOrder, order, current, bids: current === state.current ? state.bids : [] };
 }
+/** Put one position first: players of that position come up before the others (the order inside each position is kept). */
+export function startWithSet(state: AuctionState, set: string): AuctionState {
+  const present = setsOf(state.players, state.setsOrder);
+  if (!present.includes(set)) return state;
+  const setsOrder = [set, ...present.filter((item) => item !== set)];
+  const rank = (id: string) => setsOrder.indexOf(playerById(state, id)?.set ?? '');
+  const order = state.order.map((id, index) => ({ id, index })).sort((a, b) => rank(a.id) - rank(b.id) || a.index - b.index).map((item) => item.id);
+  return { ...state, setsOrder, order };
+}
 export const reshuffle = (state: AuctionState, rng: Rng = randomRng): AuctionState => ({ ...state, order: orderFor(state.players, state.setsOrder, rng), current: null, bids: [] });
 
 export function newPlayer(name: string, set = '', notes = ''): Player {

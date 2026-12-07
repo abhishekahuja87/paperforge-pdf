@@ -93,3 +93,82 @@ export function sheetsToCanvas(sheets: Sheet[], pxPerMm = 6): HTMLCanvasElement 
   }
   return canvas;
 }
+
+/** What the fixture pages need: matches (or knockout rounds), the scores and winners entered, and the table. */
+export interface FixtureData {
+  robin: Array<Array<[string, string]>>;
+  scores: Record<string, [string, string]>;
+  bracket: Array<{ name: string; ties: Array<{ a: string; b: string; winner: string }> }>;
+  table: Array<{ team: string; played: number; won: number; drawn: number; lost: number; for: number; against: number; points: number }>;
+  showResults: boolean;
+}
+
+type Entry = { h: number; draw: (items: Item[], x: number, y: number, w: number) => void };
+
+/** Fixtures pages (A4 landscape, three columns): every match with score boxes, then the points table; results are written in when asked for. */
+export function fixtureSheets(state: AuctionState, today: string, data: FixtureData): Sheet[] {
+  const LINE = 6.6;
+  const entries: Entry[] = [];
+  const head = (text: string): Entry => ({ h: LINE + 1.5, draw: (items, x, y, w) => { items.push({ t: 'text', x, y: y + 4.5, size: 9.5, text, c: ORANGE, bold: true, anchor: 'start' }, { t: 'line', x1: x, y1: y + 6, x2: x + w, y2: y + 6, w: 0.25, c: '#fdba74' }); } });
+  const match = (home: string, away: string, pair: [string, string] | undefined): Entry => ({
+    h: LINE,
+    draw: (items, x, y, w) => {
+      const mid = x + w / 2;
+      items.push({ t: 'text', x: mid - 8, y: y + 4.3, size: 8.5, text: clip(home, 17), c: INK, bold: true, anchor: 'end' }, { t: 'text', x: mid + 8, y: y + 4.3, size: 8.5, text: clip(away, 17), c: INK, bold: true, anchor: 'start' });
+      box(items, mid - 6.5, y + 0.4, 5.5, 5.4, '#475569'); box(items, mid + 1, y + 0.4, 5.5, 5.4, '#475569');
+      items.push({ t: 'text', x: mid, y: y + 4.2, size: 8, text: '-', c: SOFT, anchor: 'middle' });
+      if (pair && pair[0] !== '' && pair[1] !== '') items.push({ t: 'text', x: mid - 3.75, y: y + 4.3, size: 8.5, text: pair[0], c: GREEN, bold: true, anchor: 'middle' }, { t: 'text', x: mid + 3.75, y: y + 4.3, size: 8.5, text: pair[1], c: GREEN, bold: true, anchor: 'middle' });
+    },
+  });
+  if (data.bracket.length) {
+    data.bracket.forEach((round) => {
+      entries.push(head(round.name));
+      round.ties.forEach((tie) => entries.push({
+        h: LINE + 1.5,
+        draw: (items, x, y, w) => {
+          items.push({ t: 'text', x, y: y + 4.3, size: 8.5, text: `${clip(tie.a || 'Bye', 15)}  vs  ${clip(tie.b || 'Bye', 15)}`, c: INK, bold: true, anchor: 'start' });
+          const won = data.showResults && tie.winner;
+          items.push({ t: 'text', x: x + w, y: y + 4.3, size: 8.5, text: won ? `Winner: ${clip(tie.winner, 14)}` : 'Winner: ________', c: won ? GREEN : SOFT, bold: !!won, anchor: 'end' });
+        },
+      }));
+    });
+  } else {
+    data.robin.forEach((round, r) => {
+      entries.push(head(`Round ${r + 1}`));
+      round.forEach(([home, away], i) => entries.push(match(home, away, data.showResults ? data.scores[`${r}-${i}`] : undefined)));
+    });
+    entries.push(head('Points table'));
+    entries.push({ h: LINE, draw: (items, x, y, w) => { ['P', 'W', 'D', 'L', 'Pts'].forEach((label, i) => items.push({ t: 'text', x: x + w - 4 - (4 - i) * 8, y: y + 4.3, size: 7.5, text: label, c: SOFT, bold: true, anchor: 'end' })); } });
+    data.table.forEach((row) => entries.push({
+      h: LINE,
+      draw: (items, x, y, w) => {
+        items.push({ t: 'text', x, y: y + 4.3, size: 8.5, text: clip(row.team, 20), c: INK, bold: true, anchor: 'start' });
+        [row.played, row.won, row.drawn, row.lost, row.points].forEach((value, i) => items.push({ t: 'text', x: x + w - 4 - (4 - i) * 8, y: y + 4.3, size: 8.5, text: data.showResults ? String(value) : '', c: INK, bold: i === 4, anchor: 'end' }));
+        items.push({ t: 'line', x1: x, y1: y + LINE - 0.4, x2: x + w, y2: y + LINE - 0.4, w: 0.15, c: '#cbd5e1' });
+      },
+    }));
+  }
+  const colW = (W - MARGIN * 2 - GAP * (PER_PAGE - 1)) / PER_PAGE;
+  const start = 34;
+  const hardLimit = H - 12;
+  const total = entries.reduce((sum, entry) => sum + entry.h, 0);
+  const pagesNeeded = Math.max(1, Math.ceil(total / (PER_PAGE * (hardLimit - start))));
+  const limit = Math.min(hardLimit, start + total / (pagesNeeded * PER_PAGE) + LINE * 2);
+  const pages: Item[][] = [[]];
+  let column = 0;
+  let y = start;
+  for (const entry of entries) {
+    if (y + entry.h > limit) { column += 1; y = start; if (column >= PER_PAGE) { column = 0; pages.push([]); } }
+    entry.draw(pages[pages.length - 1]!, MARGIN + column * (colW + GAP), y, colW);
+    y += entry.h;
+  }
+  return pages.map((items, page) => {
+    const top: Item[] = [
+      { t: 'text', x: MARGIN, y: 18, size: 20, text: clip(state.title || 'Auction', 60), c: INK, bold: true, anchor: 'start' },
+      { t: 'text', x: MARGIN, y: 26, size: 10, text: `Fixtures${state.organisers ? ` · ${clip(state.organisers, 50)}` : ''} · ${today}`, c: SOFT, anchor: 'start' },
+      { t: 'line', x1: MARGIN, y1: 29, x2: W - MARGIN, y2: 29, w: 0.4, c: '#cbd5e1' },
+    ];
+    if (pages.length > 1) top.push({ t: 'text', x: W - MARGIN, y: 26, size: 9, text: `Page ${page + 1} of ${pages.length}`, c: SOFT, anchor: 'end' });
+    return { width: W, height: H, area: { x: MARGIN, y: MARGIN, w: W - MARGIN * 2, h: H - MARGIN * 2 }, fixed: [...top, ...items], pageNumber: null } as Sheet;
+  });
+}
