@@ -1723,3 +1723,18 @@ Not run: `tsc`, `vite build`, browser.
 - [ ] Set a PIN (4+ characters, both boxes equal): the header says Locked with a PIN. Refresh: the locked screen appears and the notes are not in local storage as text. A wrong PIN says so; the right one opens the desk. Lock now and the automatic lock after about 5 minutes without use both return to the locked screen. Remove PIN stores the desk plainly again.
 - [ ] Forgot the PIN: Erase the desk (asks "Tap again") clears everything and you can Import a backup.
 - [ ] Erase everything (two taps) clears the desk; it is disabled when there are no notes. On a phone the page fits without sideways scrolling and every button is easy to tap.
+
+### Player Auction Board
+
+Not run: `tsc`, `vite build`, browser.
+
+- [ ] /player-auction-board opens on Setup. Load a sample auction (two taps): 5 teams, 35 players in 4 positions, captains filled, purse 6,000 each.
+- [ ] Setup: change purse, base, step, squad size and retained players; rename teams; paste "Name, Position" lines and Excel-copied columns; add one player; edit a name or position; remove a player; reorder positions; Shuffle again; a duplicate name and a too-short pool show a warning.
+- [ ] Give to a team now (playing manager) puts a player in that team at the price and takes the price off the purse; Put back undoes it.
+- [ ] Captain lucky draw: type 5 names, Start, then Draw for each team in turn; every captain lands once and appears as that team's retained player.
+- [ ] Auction tab (desktop: players left, bidding in the middle, teams right): Bid beside a player puts them on the block at the base price; a team button bids the base price first, then step higher; a team cannot outbid itself; Undo last bid works.
+- [ ] Highest bid allowed is purse left minus base for each other empty place (6,000 purse, base 200, 7 places: 4,800). A team over its limit or with a full squad has its button off with the reason.
+- [ ] Sold from the leading bid, or by choosing a team and typing a price: a price under base or over the team's limit shows an error. The player moves into the squad, the price shows, the purse, Spent and Highest bid allowed update. The block is empty until the next Bid or Next player in order.
+- [ ] Unsold only works with no bid. When the main round ends, "Start second round" offers the unsold players to teams that still need players. The finished message shows when no players are left, with the number of empty places.
+- [ ] Put back returns a sold or unsold player to the queue. Undo last step reverses a bid, a sale or an unsold.
+- [ ] Refresh keeps everything. Backup downloads a file, Restore brings it back (a wrong file shows an error). Squads (Excel) and All players (Excel) open in Excel. Start a new auction (two taps) clears it.
