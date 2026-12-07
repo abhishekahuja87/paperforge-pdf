@@ -29,6 +29,6 @@ export const SPORTS_TOOLS: PackTool[] = [
   }, sports.toolCatalog),
   definePackTool({
     id: 'player-auction-board', kind: 'playerAuction', guideKey: 'sportsPlayerAuction', full: true, category: 'everyday', icon: 'hash', tier: 'popular',
-    keywords: ['player auction', 'sports auction tool', 'cricket auction software', 'volleyball auction', 'kabaddi auction', 'ipl style auction', 'team auction purse', 'auction tracker', 'bidding tracker', 'max bid calculator', 'community auction', 'club player auction', 'auction excel alternative'],
+    keywords: ['player auction', 'sports auction tool', 'cricket auction software', 'volleyball auction', 'kabaddi auction', 'ipl style auction', 'team auction points', 'free player auction', 'free auction tool', 'no signup auction', 'quick start auction', 'sports auction app', 'auction fixtures pdf', 'auction tracker', 'bidding tracker', 'max bid calculator', 'community auction', 'club player auction', 'auction excel alternative'],
   }, sports.toolCatalog),
 ];
