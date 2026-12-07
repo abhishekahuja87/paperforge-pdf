@@ -9,7 +9,7 @@ import { ToolNotes } from '../../common/ToolNotes';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
 import { CARD_H, CARD_W, DEFAULT_STYLE, resolveSecond, SIZE_MAX, SIZE_MIN, drawCard, type CardData, type CardPart, type CardStyle, type SizeKey } from '../../../lib/cards/cardRender';
-import { CARD_TEMPLATES, COLOUR_PAIRS, SINGLE_COLOURS, DEFAULT_CARD_TEMPLATE, RETIRED_DESIGNS, getCardTemplate, isArtLayout, isCardTemplateId } from '../../../lib/cards/cardTemplates';
+import { CARD_TEMPLATES, COLOUR_PAIRS, COLOURWAYS, SINGLE_COLOURS, DEFAULT_CARD_TEMPLATE, RETIRED_DESIGNS, getCardTemplate, isArtLayout, isCardTemplateId } from '../../../lib/cards/cardTemplates';
 import { buildCardPdf, type CardPdfMode } from '../../../lib/cards/cardPdf';
 import { encodeQr } from '../../../lib/qr/encoder';
 import { contactPayload, urlPayload } from '../../../lib/qr/payloads';
@@ -266,6 +266,24 @@ export const VisitingCardMaker: React.FC = () => {
           </MakerSection>
 
           <MakerSection step={2} title="Layout" summary={designName} openOnDesktop rememberAs="vcard-design">
+            <div className="mb-3">
+              <p className="mb-1 text-xs font-semibold text-slate-700">Whole colour look <span className="font-normal text-slate-500">(colours, paper and shine together, for any layout)</span></p>
+              <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                {[{ name: 'As the layout', accent: spec.accent, second: 'own', page: 'own', fill: 'own', swatch: spec.page }, ...COLOURWAYS.map((way) => ({ ...way, swatch: way.page }))].map((way) => {
+                  const own = way.second === 'own';
+                  const on = own ? style.second === 'own' && style.page === 'own' && style.fill === 'own' : accent.toLowerCase() === way.accent.toLowerCase() && String(style.second).toLowerCase() === way.second.toLowerCase() && String(style.page).toLowerCase() === way.page.toLowerCase() && style.fill === way.fill;
+                  return (
+                    <li key={way.name}>
+                      <button type="button" aria-pressed={on} onClick={() => { setAccent(way.accent); setStyle((current) => ({ ...current, second: way.second, page: way.page, fill: way.fill } as CardStyle)); }}
+                        className={`flex w-full items-center gap-2 rounded-lg border p-1.5 text-left text-[11px] font-semibold leading-tight ${on ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                        <span aria-hidden="true" className="flex h-7 w-10 shrink-0 overflow-hidden rounded border border-slate-300" style={{ background: way.swatch }}>{!own && <><span className="h-full w-1/3" style={{ background: way.accent }} /><span className="h-full w-1/3" style={{ background: way.second }} /></>}</span>
+                        <span>{way.name}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
               {CARD_TEMPLATES.map((item) => (
                 <li key={item.id}>
@@ -285,8 +303,8 @@ export const VisitingCardMaker: React.FC = () => {
               {spec.palette ? (
                 <div>
                   <p className="mb-1 text-xs font-semibold text-slate-700">Colours</p>
-                  {([['Bold', 'bold'], ['Soft and light', 'light'], ['Dark and rich', 'rich']] as const).map(([heading, group]) => {
-                    const pairs = [...(group === 'bold' ? [{ name: 'Design colours', accent: spec.accent, second: resolveSecond(spec, spec.accent), page: undefined as string | undefined, fill: undefined as CardStyle['fill'] | undefined, own: true }] : []), ...COLOUR_PAIRS[spec.palette!].filter((pair) => (group === 'light' ? pair.light : group === 'rich' ? pair.rich : !pair.light && !pair.rich)).map((pair) => ({ ...pair, own: false }))];
+                  {([['Bold', 'bold'], ['Soft and light', 'light']] as const).map(([heading, group]) => {
+                    const pairs = [...(group === 'bold' ? [{ name: 'Design colours', accent: spec.accent, second: resolveSecond(spec, spec.accent), page: undefined as string | undefined, fill: undefined as CardStyle['fill'] | undefined, own: true }] : []), ...COLOUR_PAIRS[spec.palette!].filter((pair) => (group === 'light' ? pair.light : !pair.light)).map((pair) => ({ ...pair, own: false }))];
                     return (
                       <div key={heading} className="mb-2">
                         <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{heading}</p>

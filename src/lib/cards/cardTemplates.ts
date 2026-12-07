@@ -58,8 +58,28 @@ export interface CardTemplateSpec {
   palette?: 'dark' | 'light' | 'contrast';
 }
 
-export interface ColourPair { name: string; accent: string; second: string; /** A paper colour that goes with the pair; the design's own when not set. */ page?: string; /** A soft, pastel pair. */ light?: true; /** A dark, rich pair (black, brown, deep red and the like). */ rich?: true; /** The way coloured areas are filled with this pair. */ fill?: CardFillChoice }
+export interface ColourPair { name: string; accent: string; second: string; /** A paper colour that goes with the pair; the design's own when not set. */ page?: string; /** A soft, pastel pair. */ light?: true; /** The way coloured areas are filled with this pair. */ fill?: CardFillChoice }
 /** Ready-made pairs for the designs with two colours, so the two never have to be matched by hand. */
+/** Whole looks for any layout: the two colours, the paper and the way coloured areas are filled, chosen together in the Layout section. */
+export const COLOURWAYS: Required<Pick<ColourPair, 'name' | 'accent' | 'second' | 'page' | 'fill'>>[] = [
+    { name: 'Black and gold', accent: '#d4a72c', second: '#2a2210', page: '#0e0e0f', fill: 'metal' },
+    { name: 'Black and silver', accent: '#c0c7d1', second: '#2b2f36', page: '#0d0e10', fill: 'metal' },
+    { name: 'Espresso and caramel', accent: '#c68642', second: '#5a3a22', page: '#1c120c', fill: 'glow' },
+    { name: 'Chocolate and cream', accent: '#e8d5b7', second: '#6b4226', page: '#2a1a10', fill: 'gradient' },
+    { name: 'Black and red', accent: '#e11d48', second: '#4c0519', page: '#0f0f10', fill: 'blend' },
+    { name: 'Midnight and orange', accent: '#fb923c', second: '#9a3412', page: '#0b1220', fill: 'blend' },
+    { name: 'Charcoal and amber', accent: '#fbbf24', second: '#78350f', page: '#1f2024', fill: 'gradient' },
+    { name: 'Maroon and gold', accent: '#d4a72c', second: '#7f1d1d', page: '#3b0a10', fill: 'metal' },
+    { name: 'Forest and lime', accent: '#a3e635', second: '#14532d', page: '#0b1f14', fill: 'glow' },
+    { name: 'Navy and sky', accent: '#38bdf8', second: '#1e3a8a', page: '#0b1630', fill: 'blend' },
+    { name: 'Plum and pink', accent: '#f472b6', second: '#6b21a8', page: '#1e0b2b', fill: 'blend' },
+    { name: 'Rust and sand', accent: '#e9a06b', second: '#9a3412', page: '#2a1408', fill: 'gradient' },
+    { name: 'Sunset orange', accent: '#f97316', second: '#dc2626', page: '#fff7ed', fill: 'blend' },
+    { name: 'Red hot', accent: '#dc2626', second: '#7f1d1d', page: '#ffffff', fill: 'gradient' },
+    { name: 'Orange and brown', accent: '#ea580c', second: '#7c2d12', page: '#fffaf5', fill: 'blend' },
+    { name: 'Brown and tan', accent: '#a16207', second: '#422006', page: '#fefce8', fill: 'gradient' },
+];
+
 export const COLOUR_PAIRS: Record<'dark' | 'light' | 'contrast', ColourPair[]> = {
   dark: [
     { name: 'Sunshine and charcoal', accent: '#f4c542', second: '#2b2b2b' }, { name: 'Green and navy', accent: '#43a047', second: '#0b3954' },
@@ -72,22 +92,6 @@ export const COLOUR_PAIRS: Record<'dark' | 'light' | 'contrast', ColourPair[]> =
     { name: 'Sky and navy', accent: '#93c5fd', second: '#1e3a8a', page: '#f1f7ff', light: true }, { name: 'Lilac and plum', accent: '#c4b5fd', second: '#4c1d95', page: '#f6f3ff', light: true },
     { name: 'Blush and wine', accent: '#fda4af', second: '#881337', page: '#fff1f2', light: true }, { name: 'Butter and umber', accent: '#fde68a', second: '#78350f', page: '#fffbeb', light: true },
     { name: 'Aqua and teal', accent: '#99f6e4', second: '#134e4a', page: '#f0fdfa', light: true }, { name: 'Orchid and grape', accent: '#e9a8fd', second: '#581c87', page: '#fdf4ff', light: true },
-    { name: 'Black and gold', accent: '#d4a72c', second: '#2a2210', page: '#0e0e0f', rich: true, fill: 'metal' },
-    { name: 'Black and silver', accent: '#c0c7d1', second: '#2b2f36', page: '#0d0e10', rich: true, fill: 'metal' },
-    { name: 'Espresso and caramel', accent: '#c68642', second: '#5a3a22', page: '#1c120c', rich: true, fill: 'glow' },
-    { name: 'Chocolate and cream', accent: '#e8d5b7', second: '#6b4226', page: '#2a1a10', rich: true, fill: 'gradient' },
-    { name: 'Black and red', accent: '#e11d48', second: '#4c0519', page: '#0f0f10', rich: true, fill: 'blend' },
-    { name: 'Midnight and orange', accent: '#fb923c', second: '#9a3412', page: '#0b1220', rich: true, fill: 'blend' },
-    { name: 'Charcoal and amber', accent: '#fbbf24', second: '#78350f', page: '#1f2024', rich: true, fill: 'gradient' },
-    { name: 'Maroon and gold', accent: '#d4a72c', second: '#7f1d1d', page: '#3b0a10', rich: true, fill: 'metal' },
-    { name: 'Forest and lime', accent: '#a3e635', second: '#14532d', page: '#0b1f14', rich: true, fill: 'glow' },
-    { name: 'Navy and sky', accent: '#38bdf8', second: '#1e3a8a', page: '#0b1630', rich: true, fill: 'blend' },
-    { name: 'Plum and pink', accent: '#f472b6', second: '#6b21a8', page: '#1e0b2b', rich: true, fill: 'blend' },
-    { name: 'Rust and sand', accent: '#e9a06b', second: '#9a3412', page: '#2a1408', rich: true, fill: 'gradient' },
-    { name: 'Sunset orange', accent: '#f97316', second: '#dc2626', page: '#fff7ed', rich: true, fill: 'blend' },
-    { name: 'Red hot', accent: '#dc2626', second: '#7f1d1d', page: '#ffffff', rich: true, fill: 'gradient' },
-    { name: 'Orange and brown', accent: '#ea580c', second: '#7c2d12', page: '#fffaf5', rich: true, fill: 'blend' },
-    { name: 'Brown and tan', accent: '#a16207', second: '#422006', page: '#fefce8', rich: true, fill: 'gradient' },
   ],
   light: [
     { name: 'Green and mint', accent: '#2e7d32', second: '#c5e1a5' }, { name: 'Blue and ice', accent: '#1d4ed8', second: '#bfdbfe' },
@@ -100,14 +104,6 @@ export const COLOUR_PAIRS: Record<'dark' | 'light' | 'contrast', ColourPair[]> =
     { name: 'Sky and frost', accent: '#38bdf8', second: '#e0f2fe', page: '#fbfdff', light: true }, { name: 'Lilac and mist', accent: '#a78bfa', second: '#ede9fe', page: '#fdfcff', light: true },
     { name: 'Pink and petal', accent: '#f472b6', second: '#fce7f3', page: '#fffcfe', light: true }, { name: 'Butter and cream', accent: '#facc15', second: '#fef9c3', page: '#fffef7', light: true },
     { name: 'Coral and sand', accent: '#fb7185', second: '#fde4d0', page: '#fffaf6', light: true }, { name: 'Sage and linen', accent: '#84a98c', second: '#e6efe3', page: '#fafcf8', light: true },
-    { name: 'Black and gold', accent: '#d4a72c', second: '#f3e3a3', page: '#101010', rich: true, fill: 'metal' },
-    { name: 'Black and silver', accent: '#cbd5e1', second: '#ffffff', page: '#111111', rich: true, fill: 'metal' },
-    { name: 'Espresso and cream', accent: '#c68642', second: '#f5e6d3', page: '#24160e', rich: true, fill: 'glow' },
-    { name: 'Red and blush', accent: '#e11d48', second: '#ffe4e6', page: '#1a0b0e', rich: true, fill: 'blend' },
-    { name: 'Orange and cream', accent: '#f97316', second: '#fff1e0', page: '#1c0f06', rich: true, fill: 'gradient' },
-    { name: 'Brown and sand', accent: '#b0713a', second: '#f1dfc6', page: '#fbf5ec', rich: true, fill: 'gradient' },
-    { name: 'Sunset glow', accent: '#ef4444', second: '#fbbf24', page: '#fffaf0', rich: true, fill: 'blend' },
-    { name: 'Red and orange', accent: '#dc2626', second: '#fed7aa', page: '#ffffff', rich: true, fill: 'gradient' },
   ],
   contrast: [
     { name: 'Navy and green', accent: '#1a1464', second: '#00a651' }, { name: 'Navy and gold', accent: '#0f3d5e', second: '#c9a227' },
@@ -120,14 +116,6 @@ export const COLOUR_PAIRS: Record<'dark' | 'light' | 'contrast', ColourPair[]> =
     { name: 'Sky and coral', accent: '#7dd3fc', second: '#fb7185', page: '#f7fcff', light: true }, { name: 'Lilac and mint', accent: '#c4b5fd', second: '#34d399', page: '#fbfaff', light: true },
     { name: 'Butter and blue', accent: '#fde68a', second: '#3b82f6', page: '#fffdf3', light: true }, { name: 'Pink and teal', accent: '#f9a8d4', second: '#0d9488', page: '#fff8fc', light: true },
     { name: 'Lemon and violet', accent: '#fef08a', second: '#7c3aed', page: '#fffff2', light: true }, { name: 'Blush and slate', accent: '#fecdd3', second: '#475569', page: '#fff8f9', light: true },
-    { name: 'Black and gold', accent: '#111111', second: '#d4a72c', page: '#ffffff', rich: true, fill: 'metal' },
-    { name: 'Black and red', accent: '#111827', second: '#ef4444', page: '#ffffff', rich: true, fill: 'gradient' },
-    { name: 'Brown and orange', accent: '#5a3e36', second: '#f97316', page: '#fffaf5', rich: true, fill: 'gradient' },
-    { name: 'Red and black', accent: '#b91c1c', second: '#111827', page: '#ffffff', rich: true, fill: 'gradient' },
-    { name: 'Orange and navy', accent: '#ea580c', second: '#0f172a', page: '#ffffff', rich: true, fill: 'blend' },
-    { name: 'Chocolate and gold', accent: '#4a2c17', second: '#e0a526', page: '#fdf8ef', rich: true, fill: 'gradient' },
-    { name: 'Maroon and cream', accent: '#7f1d1d', second: '#f5e6c8', page: '#fffaf0', rich: true, fill: 'gradient' },
-    { name: 'Sunset blend', accent: '#f97316', second: '#be123c', page: '#ffffff', rich: true, fill: 'blend' },
   ],
 };
 
