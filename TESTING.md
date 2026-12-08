@@ -1754,3 +1754,7 @@ Not run: `tsc`, `vite build`, browser.
 - [ ] The tabs read 1 Setup, then an arrow, 2 Auction, then an arrow, 3 Final teams. Setup has no Shuffle tile or position order; Maximum team members is the first rule; a closed "See all players" list can remove a player.
 - [ ] Team seats show a white Bid button with an orange outline. Retained names are in the same font as players with a green RET at the right.
 - [ ] Final teams: big cards for every team with players, prices, Spent and Purse left. Exchange on a bought player moves it to another team or swaps it with a player of another team (prices stay with the players); a retained player can be moved. The cross removes a player from the team (back to the pool). Add a player works from the waiting list or a typed name and goes past the maximum (the card shows "n over the usual limit"; a negative purse shows in red). Print shows only the final sheet, without the controls.
+
+### Kho kho court drawing (8 Dec)
+- [ ] `/kho-kho-court-size`: the drawing shows two free zones, post lines, a central lane between them and 8 cross lanes, not a plain rectangle. Facts list free zone 1.5 m, pole distance 24 m, lane gap 2.3 m and pole to first lane 2.55 m.
+- [ ] The "set out the court" section shows the same lines numbered; PNG and PDF downloads show them too.

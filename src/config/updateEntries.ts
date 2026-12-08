@@ -18,6 +18,13 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-08',
+    path: '/kho-kho-court-size',
+    tool: 'Kho Kho Court Size',
+    title: 'Kho kho court now drawn properly',
+    summary: 'The drawing now shows the two free zones, the post lines, the 24 m central lane and the 8 cross lanes, with their distances, instead of a plain rectangle.',
+  },
+  {
     date: '2026-12-07',
     path: '/player-auction-board',
     tool: 'Player Auction Board',
