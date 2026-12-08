@@ -69,6 +69,7 @@ export function buildDiagram(variant: Variant, margin: Margin, clearCaption: str
     ? `<ellipse cx="${num(L / 2)}" cy="${num(W / 2)}" rx="${num(L / 2)}" ry="${num(W / 2)}" fill="#d1fae5"/>`
     : `<rect x="0" y="0" width="${num(L)}" height="${num(W)}" fill="#d1fae5"/>`;
   body += `<g fill="none" stroke="#065f46" stroke-linejoin="round" stroke-width="${line}">${variant.lines.map((d) => `<path d="${d}"/>`).join('')}`;
+  if (variant.strips) body += `<g fill="#ffffff" stroke="#065f46" stroke-width="${num(f * 0.05)}">${variant.strips.map((d) => `<path d="${d}"/>`).join('')}</g>`;
   body += (variant.dashed ?? []).map((d) => `<path d="${d}" stroke="#b45309" stroke-dasharray="${dash(0.7, 0.45)}"/>`).join('') + '</g>';
 
   // Length and width, with feet and inches.
