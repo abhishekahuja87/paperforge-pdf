@@ -546,3 +546,7 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 | L205 | Player Auction Board: sport picker fills positions, Fill the player list, hover-open player strip, 5 and 8 teams without overlap, Final teams PDF / image / print / share | | |
 | L206 | Player Auction Board: link-style utility buttons, steady centre panel, start with a position, fixtures (round robin, knockout), fixtures PDF / image / print with results | | |
 | L202 | Visiting Card Maker: Dark and rich colour pairs (black, brown, orange, red) and gradient, metallic, blend and glow fills; phone/WhatsApp type per number, ready-made colour pairs, size sliders in every layout; 31 layouts, 13 with shapes (second colour, shapes on/off, swap sides), icon styles, Look options (colour, font, paper, fill, margins, name weight, capitals), per-part sizes, Show toggles, line under company or shop name in every layout, saved cards with retired designs open correctly | | |
+
+### Kho kho court drawing (8 Dec)
+- [ ] `/kho-kho-court-size`: free zones, post lines, central lane and 8 cross lanes are drawn, with the new facts listed.
+- [ ] Set-out section, PNG and PDF show the same lines.

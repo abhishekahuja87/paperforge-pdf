@@ -295,6 +295,21 @@ function kabaddi(id: string, L: number, W: number, baulk: number): Variant {
   };
 }
 
+/** Kho kho: 27 x 16 m, a free zone 1.5 m deep behind each post, a 24 m central lane between the posts and 8 cross lanes 2.30 m apart. */
+function khoKho(): Variant {
+  const L = 27, W = 16, free = 1.5, first = 2.55, laneW = 0.35, gap = 2.3, centre = 0.3;
+  // Lanes are drawn as centre lines (a 30-35 cm strip is thinner than the drawn line), so measurements run to the middle of each lane.
+  const lanes = Array.from({ length: 8 }, (_, i) => line(free + first + laneW / 2 + i * (laneW + gap), 0, free + first + laneW / 2 + i * (laneW + gap), W));
+  return {
+    id: 'ground', length: L, width: W,
+    lines: [rect(0, 0, L, W), line(free, 0, free, W), line(L - free, 0, L - free, W), line(free, W / 2, L - free, W / 2), ...lanes],
+    facts: [{ id: 'length', m: L }, { id: 'width', m: W }, { id: 'freeZone', m: free }, { id: 'poleDistance', m: L - 2 * free }, { id: 'centralLane', m: centre }, { id: 'crossLane', m: laneW }, { id: 'crossGap', m: gap }, { id: 'poleToCross', m: first }, { id: 'poleHeight', m: 1.2 }],
+    marks: [{ id: 'postLine', m: free, from: 'end', ref: 'end' }, { id: 'firstCross', m: free + first + laneW / 2, from: 'end', ref: 'end' }],
+    parts: [{ id: 'centralLane', kind: 'note', at: 'footer', values: [0.3] }, { id: 'crossLane', kind: 'note', at: 'footer', values: [0.35] }, { id: 'poleHeight', kind: 'note', at: 'footer', values: [1.2] }],
+    margins: [{ id: 'none', ends: 0, sides: 0, source: 'khoKho' }], sources: ['khoKho'],
+  };
+}
+
 function tableTennis(): Variant[] {
   const T = { L: 2.74, W: 1.525 };
   const table = (cx: number, cy: number): string[] => [rect(cx - T.L / 2, cy - T.W / 2, T.L, T.W), line(cx - T.L / 2, cy, cx + T.L / 2, cy)];
@@ -341,16 +356,7 @@ export const SPORTS: Sport[] = [
   { id: 'cricket', variants: [cricketPitch(), cricketGround('menMin', 65), cricketGround('menMax', 90), cricketGround('womenMin', 60), cricketGround('womenMax', 70)] },
   { id: 'hockey', variants: [hockey()] },
   { id: 'kabaddi', variants: [kabaddi('men', 13, 10, 3.75), kabaddi('women', 12, 8, 3), kabaddi('subJunior', 11, 8, 3)] },
-  {
-    id: 'khoKho',
-    variants: [{
-      id: 'ground', length: 27, width: 16, lines: [rect(0, 0, 27, 16)],
-      facts: [{ id: 'length', m: 27 }, { id: 'width', m: 16 }, { id: 'centralLane', m: 0.3 }, { id: 'crossLane', m: 0.35 }, { id: 'poleHeight', m: 1.2 }],
-      marks: [],
-      parts: [{ id: 'centralLane', kind: 'note', at: 'footer', values: [0.3] }, { id: 'crossLane', kind: 'note', at: 'footer', values: [0.35] }, { id: 'poleHeight', kind: 'note', at: 'footer', values: [1.2] }],
-      margins: [{ id: 'none', ends: 0, sides: 0, source: 'khoKho' }], sources: ['khoKho'],
-    }],
-  },
+  { id: 'khoKho', variants: [khoKho()] },
   { id: 'tableTennis', variants: tableTennis() },
   {
     id: 'squash',

@@ -491,11 +491,18 @@
       "facts": {
         "length": "Ground length",
         "width": "Ground width",
+        "freeZone": "Free zone behind each pole (full width)",
+        "poleDistance": "Distance between the two poles (central lane length)",
         "centralLane": "Central lane width",
-        "crossLane": "Width of each of the 8 cross lanes",
+        "crossLane": "Width of each of the 8 cross lanes (each 16 m long)",
+        "crossGap": "Gap between one cross lane and the next",
+        "poleToCross": "Distance from each pole to the nearest cross lane",
         "poleHeight": "Pole height (120-125 cm; lower value shown)"
       },
-      "marks": {},
+      "marks": {
+        "postLine": "Post line (through the poles)",
+        "firstCross": "Centre of the first cross lane"
+      },
       "margins": {
         "none": "No clear space listed on the page we used"
       },
@@ -507,7 +514,7 @@
         "The team that scores more points by tagging out runners wins."
       ],
       "notes": [
-        "Only the outer size is drawn. The positions of the cross lanes and poles are not shown because the source we checked gave the number and width, not the spacing.",
+        "Lanes are drawn as single lines, and distances on the drawing run to the middle of each lane. The drawing shows the free zones, the central lane between the poles and the 8 cross lanes. The 8 squares where the chasers sit are where the central lane meets each cross lane. Poles stand on the central lane at the inner edge of each free zone. Spacing follows the current rules (2.55 m from pole to first cross lane, 2.30 m between lanes); older rulebooks used slightly different numbers.",
         "This guide has not confirmed whether the 9-a-side or 7-a-side format applies in your league; the World Cup uses 7-a-side.",
         "Check the Kho Kho Federation of India rulebook for competitions."
       ],
