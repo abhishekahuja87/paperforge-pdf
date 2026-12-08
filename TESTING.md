@@ -1762,3 +1762,6 @@ Not run: `tsc`, `vite build`, browser.
 ### Kho kho court: sizes on the drawing (8 Dec)
 - [ ] `/kho-kho-court-size`: arrows across the top read 1.5, 2.55, 2.3 (x7), 2.55, 1.5 m; "30 cm" points at the central lane and "35 cm" at a cross lane; two poles and 8 amber squares show; nothing overlaps.
 - [ ] The same details show in the set-out drawing and in the PNG and PDF downloads.
+
+### Report link is a button (8 Dec)
+- [ ] On any tool page, "Report a problem or suggest an idea" opens the contact form with that tool filled in, and Back returns to the tool. View the page source: no `href` contains `/contact?tool=`.
