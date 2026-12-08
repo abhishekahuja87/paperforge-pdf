@@ -550,3 +550,6 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 ### Kho kho court drawing (8 Dec)
 - [ ] `/kho-kho-court-size`: free zones, post lines, central lane and 8 cross lanes are drawn, with the new facts listed.
 - [ ] Set-out section, PNG and PDF show the same lines.
+
+### Kho kho court: sizes on the drawing (8 Dec)
+- [ ] Gap arrows, 30 cm and 35 cm tags, poles and 8 squares show and do not overlap, on screen, PNG and PDF.

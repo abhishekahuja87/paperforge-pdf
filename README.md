@@ -496,3 +496,6 @@ Where tools go: PDF files, PDF tools. Photos, image tools. Tax, pay, GST, EPF, t
 
 ### Kho kho court drawing (8 Dec)
 - `khoKho()` in `src/lib/sports/courtData.ts` now draws the 27 x 16 m ground with 1.5 m free zones, post lines, the 24 m central lane (centre line) and 8 cross lanes 2.30 m apart, 2.55 m from each pole. Lanes are drawn at true width (`strips`), and distances run to the middle of each lane. New facts: free zone, pole distance, lane gap, pole to first lane.
+
+### Kho kho court: sizes on the drawing (8 Dec)
+- Court variants can carry `details` (`Detail` in `courtData.ts`): arrows with a label, poles, highlighted squares and tags. `buildDiagram` draws them for every drawing, so the screen, PNG and PDF match. Kho kho uses them for free zone, pole to lane, lane gaps, 30 cm and 35 cm widths, poles and the 8 squares.

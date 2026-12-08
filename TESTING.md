@@ -1758,3 +1758,7 @@ Not run: `tsc`, `vite build`, browser.
 ### Kho kho court drawing (8 Dec)
 - [ ] `/kho-kho-court-size`: the drawing shows two free zones, post lines, a central lane between them and 8 cross lanes, not a plain rectangle. Facts list free zone 1.5 m, pole distance 24 m, lane gap 2.3 m and pole to first lane 2.55 m.
 - [ ] The "set out the court" section shows the same lines numbered; PNG and PDF downloads show them too.
+
+### Kho kho court: sizes on the drawing (8 Dec)
+- [ ] `/kho-kho-court-size`: arrows across the top read 1.5, 2.55, 2.3 (x7), 2.55, 1.5 m; "30 cm" points at the central lane and "35 cm" at a cross lane; two poles and 8 amber squares show; nothing overlaps.
+- [ ] The same details show in the set-out drawing and in the PNG and PDF downloads.

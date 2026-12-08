@@ -70,7 +70,27 @@ export function buildDiagram(variant: Variant, margin: Margin, clearCaption: str
     : `<rect x="0" y="0" width="${num(L)}" height="${num(W)}" fill="#d1fae5"/>`;
   body += `<g fill="none" stroke="#065f46" stroke-linejoin="round" stroke-width="${line}">${variant.lines.map((d) => `<path d="${d}"/>`).join('')}`;
   if (variant.strips) body += `<g fill="#ffffff" stroke="#065f46" stroke-width="${num(f * 0.05)}">${variant.strips.map((d) => `<path d="${d}"/>`).join('')}</g>`;
+  const detail = (variant.details ?? []).map((d) => {
+    const size = d.kind === 'span' ? Math.min(f * 0.62, (d.x1 - d.x0) / (d.label.length * 0.62)) : f * 0.62;
+    const fs = num(size);
+    const font = `font-size="${fs}" font-weight="700" fill="#065f46" font-family="Arial, Helvetica, sans-serif"`;
+    const arrow = `stroke="#b45309" stroke-width="${thin}" fill="none"`;
+    const head = f * 0.22;
+    if (d.kind === 'square') return `<rect x="${num(d.x)}" y="${num(d.y)}" width="${num(d.w)}" height="${num(d.h)}" fill="#fbbf24" stroke="#b45309" stroke-width="${num(f * 0.03)}"/>`;
+    if (d.kind === 'pole') return `<circle cx="${num(d.x)}" cy="${num(d.y)}" r="${num(f * 0.3)}" fill="#ffffff" stroke="#065f46" stroke-width="${thin}"/>`;
+    if (d.kind === 'span') {
+      const m = (d.x0 + d.x1) / 2;
+      return `<path ${arrow} d="M${num(d.x0 + 0.05)} ${num(d.y)}H${num(d.x1 - 0.05)}M${num(d.x0 + 0.05 + head)} ${num(d.y - head / 2)}L${num(d.x0 + 0.05)} ${num(d.y)}L${num(d.x0 + 0.05 + head)} ${num(d.y + head / 2)}M${num(d.x1 - 0.05 - head)} ${num(d.y - head / 2)}L${num(d.x1 - 0.05)} ${num(d.y)}L${num(d.x1 - 0.05 - head)} ${num(d.y + head / 2)}"/><text x="${num(m)}" y="${num(d.y - f * 0.25)}" text-anchor="middle" ${font}>${xml(d.label)}</text>`;
+    }
+    if (d.kind === 'vspan') {
+      const m = (d.y0 + d.y1) / 2;
+      return `<path ${arrow} d="M${num(d.x)} ${num(d.y0 + 0.05)}V${num(d.y1 - 0.05)}M${num(d.x - head / 2)} ${num(d.y0 + 0.05 + head)}L${num(d.x)} ${num(d.y0 + 0.05)}L${num(d.x + head / 2)} ${num(d.y0 + 0.05 + head)}M${num(d.x - head / 2)} ${num(d.y1 - 0.05 - head)}L${num(d.x)} ${num(d.y1 - 0.05)}L${num(d.x + head / 2)} ${num(d.y1 - 0.05 - head)}"/><text x="${num(d.x - f * 0.25)}" y="${num(m)}" text-anchor="middle" ${font} transform="rotate(-90 ${num(d.x - f * 0.25)} ${num(m)})">${xml(d.label)}</text>`;
+    }
+    if (d.side) return `<path ${arrow} d="M${num(d.x - 0.15)} ${num(d.to[1])}L${num(d.to[0])} ${num(d.to[1])}"/><text x="${num(d.x)}" y="${num(d.y)}" text-anchor="start" ${font}>${xml(d.label)}</text>`;
+    return `<path ${arrow} d="M${num(d.x)} ${num(d.y + f * 0.15)}L${num(d.to[0])} ${num(d.to[1])}"/><text x="${num(d.x)}" y="${num(d.y)}" text-anchor="middle" ${font}>${xml(d.label)}</text>`;
+  }).join('');
   body += (variant.dashed ?? []).map((d) => `<path d="${d}" stroke="#b45309" stroke-dasharray="${dash(0.7, 0.45)}"/>`).join('') + '</g>';
+  body += detail;
 
   // Length and width, with feet and inches.
   const dim = `stroke="#0f172a" stroke-width="${thin}"`;

@@ -31,6 +31,7 @@ export interface Variant {
   lines: string[];
   /** Strips with a real width (lanes), drawn as two parallel lines over the centre line in `lines`, which carries the measurements. */
   strips?: string[];
+  details?: Detail[];
   dashed?: string[];
   facts: Fact[];
   marks: Mark[];
@@ -41,6 +42,13 @@ export interface Variant {
   clearHeight?: number;
   sources: string[];
 }
+/** Extra drawing on the court: sizes between lines (arrows with a label), poles and squares. Labels are numbers and units only. */
+export type Detail =
+  | { kind: 'span'; x0: number; x1: number; y: number; label: string }
+  | { kind: 'vspan'; y0: number; y1: number; x: number; label: string }
+  | { kind: 'pole'; x: number; y: number }
+  | { kind: 'square'; x: number; y: number; w: number; h: number }
+  | { kind: 'tag'; x: number; y: number; to: [number, number]; label: string; side?: boolean };
 export interface Sport { id: string; variants: Variant[] }
 export interface Source { name: string; url: string }
 
@@ -297,6 +305,22 @@ function kabaddi(id: string, L: number, W: number, baulk: number): Variant {
   };
 }
 
+const metres = (v: number) => `${Number(v.toFixed(3))} m`;
+function khoDetails(L: number, W: number, free: number, first: number, laneW: number, gap: number, centre: number): Detail[] {
+  const out: Detail[] = [];
+  const y = 1.9;
+  out.push({ kind: 'span', x0: 0, x1: free, y, label: metres(free) }, { kind: 'span', x0: free, x1: free + first, y, label: metres(first) });
+  for (let i = 0; i < 7; i++) { const a = free + first + laneW + i * (laneW + gap); out.push({ kind: 'span', x0: a, x1: a + gap, y, label: metres(gap) }); }
+  const last = free + first + 7 * (laneW + gap) + laneW;
+  out.push({ kind: 'span', x0: last, x1: L - free, y, label: metres(first) }, { kind: 'span', x0: L - free, x1: L, y, label: metres(free) });
+  const half = (W - centre) / 2;
+  for (let i = 0; i < 8; i++) out.push({ kind: 'square', x: free + first + i * (laneW + gap), y: half, w: laneW, h: centre });
+  out.push({ kind: 'pole', x: free, y: W / 2 }, { kind: 'pole', x: L - free, y: W / 2 });
+  out.push({ kind: 'tag', x: free + first / 2, y: half - 1.1, to: [free + first / 2, half], label: `${Math.round(centre * 100)} cm` });
+  out.push({ kind: 'tag', x: free + first + laneW + 1.1, y: W - 1.6, to: [free + first + laneW, W - 1.6 - 0.2], side: true, label: `${Math.round(laneW * 100)} cm` });
+  return out;
+}
+
 /** Kho kho: 27 x 16 m, a free zone 1.5 m deep behind each post, a 24 m central lane between the posts and 8 cross lanes 2.30 m apart. */
 function khoKho(): Variant {
   const L = 27, W = 16, free = 1.5, first = 2.55, laneW = 0.35, gap = 2.3, centre = 0.3;
@@ -305,6 +329,7 @@ function khoKho(): Variant {
   return {
     id: 'ground', length: L, width: W,
     lines: [rect(0, 0, L, W), line(free, 0, free, W), line(L - free, 0, L - free, W), line(free, W / 2, L - free, W / 2), ...lanes],
+    details: khoDetails(L, W, free, first, laneW, gap, centre),
     strips: [rect(free, (W - centre) / 2, L - 2 * free, centre), ...Array.from({ length: 8 }, (_, i) => rect(free + first + i * (laneW + gap), 0, laneW, W))],
     facts: [{ id: 'length', m: L }, { id: 'width', m: W }, { id: 'freeZone', m: free }, { id: 'poleDistance', m: L - 2 * free }, { id: 'centralLane', m: centre }, { id: 'crossLane', m: laneW }, { id: 'crossGap', m: gap }, { id: 'poleToCross', m: first }, { id: 'poleHeight', m: 1.2 }],
     marks: [{ id: 'postLine', m: free, from: 'end', ref: 'end' }, { id: 'firstCross', m: free + first + laneW / 2, from: 'end', ref: 'end' }],
