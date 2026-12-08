@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-08',
     path: '/kho-kho-court-size',
     tool: 'Kho Kho Court Size',
+    title: 'Kho kho court: sizes written on the drawing',
+    summary: 'The drawing now writes the free zone, the gap from pole to first lane, the 2.3 m between lanes, the 30 cm central lane and 35 cm cross lanes, with the poles and the 8 squares marked, so the ground is easy to mark out.',
+  },
+  {
+    date: '2026-12-08',
+    path: '/kho-kho-court-size',
+    tool: 'Kho Kho Court Size',
     title: 'Kho kho court now drawn properly',
     summary: 'The drawing now shows the two free zones, the post lines, the 24 m central lane and the 8 cross lanes, with their distances, instead of a plain rectangle.',
   },
