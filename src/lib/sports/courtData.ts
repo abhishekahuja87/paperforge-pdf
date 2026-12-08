@@ -29,6 +29,8 @@ export interface Variant {
   round?: boolean;
   /** Lines to draw: solid, and dashed (nets). */
   lines: string[];
+  /** Strips with a real width (lanes), drawn as two parallel lines over the centre line in `lines`, which carries the measurements. */
+  strips?: string[];
   dashed?: string[];
   facts: Fact[];
   marks: Mark[];
@@ -298,11 +300,12 @@ function kabaddi(id: string, L: number, W: number, baulk: number): Variant {
 /** Kho kho: 27 x 16 m, a free zone 1.5 m deep behind each post, a 24 m central lane between the posts and 8 cross lanes 2.30 m apart. */
 function khoKho(): Variant {
   const L = 27, W = 16, free = 1.5, first = 2.55, laneW = 0.35, gap = 2.3, centre = 0.3;
-  // Lanes are drawn as centre lines (a 30-35 cm strip is thinner than the drawn line), so measurements run to the middle of each lane.
+  // Measurements run to the middle of each lane; the strips below draw each lane at its true width over those centre lines.
   const lanes = Array.from({ length: 8 }, (_, i) => line(free + first + laneW / 2 + i * (laneW + gap), 0, free + first + laneW / 2 + i * (laneW + gap), W));
   return {
     id: 'ground', length: L, width: W,
     lines: [rect(0, 0, L, W), line(free, 0, free, W), line(L - free, 0, L - free, W), line(free, W / 2, L - free, W / 2), ...lanes],
+    strips: [rect(free, (W - centre) / 2, L - 2 * free, centre), ...Array.from({ length: 8 }, (_, i) => rect(free + first + i * (laneW + gap), 0, laneW, W))],
     facts: [{ id: 'length', m: L }, { id: 'width', m: W }, { id: 'freeZone', m: free }, { id: 'poleDistance', m: L - 2 * free }, { id: 'centralLane', m: centre }, { id: 'crossLane', m: laneW }, { id: 'crossGap', m: gap }, { id: 'poleToCross', m: first }, { id: 'poleHeight', m: 1.2 }],
     marks: [{ id: 'postLine', m: free, from: 'end', ref: 'end' }, { id: 'firstCross', m: free + first + laneW / 2, from: 'end', ref: 'end' }],
     parts: [{ id: 'centralLane', kind: 'note', at: 'footer', values: [0.3] }, { id: 'crossLane', kind: 'note', at: 'footer', values: [0.35] }, { id: 'poleHeight', kind: 'note', at: 'footer', values: [1.2] }],
