@@ -499,3 +499,6 @@ Where tools go: PDF files, PDF tools. Photos, image tools. Tax, pay, GST, EPF, t
 
 ### Kho kho court: sizes on the drawing (8 Dec)
 - Court variants can carry `details` (`Detail` in `courtData.ts`): arrows with a label, poles, highlighted squares and tags. `buildDiagram` draws them for every drawing, so the screen, PNG and PDF match. Kho kho uses them for free zone, pole to lane, lane gaps, 30 cm and 35 cm widths, poles and the 8 squares.
+
+### Report link is a button (8 Dec)
+- "Report a problem or suggest an idea" (`ShareToolBar`) is a button that navigates in the app, not an `<a href>`. Google had crawled `/contact?tool=…` as a separate page for every tool (79 noindex and 10 robots-blocked pages in Search Console), even with `rel="nofollow"`. People see no difference.

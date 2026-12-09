@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Link2, MessageSquarePlus, Share2 } from 'lucide-react';
 import { copyText } from '../../lib/browserTools';
 
@@ -7,6 +7,7 @@ import { copyText } from '../../lib/browserTools';
 export const ShareToolBar: React.FC<{ title: string }> = ({ title }) => {
   const [copied, setCopied] = useState(false);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   const url = () => `${window.location.origin}${window.location.pathname}`;
   const share = async () => {
@@ -26,7 +27,8 @@ export const ShareToolBar: React.FC<{ title: string }> = ({ title }) => {
           {canShare ? <Share2 className="h-3.5 w-3.5" aria-hidden="true" /> : <Link2 className="h-3.5 w-3.5" aria-hidden="true" />}
           {copied ? 'Link copied' : canShare ? 'Share this tool' : 'Copy link'}
         </button>
-        <Link to={`/contact?tool=${encodeURIComponent(title)}&path=${encodeURIComponent(pathname)}`} rel="nofollow" className={button}><MessageSquarePlus className="h-3.5 w-3.5" aria-hidden="true" />Report a problem or suggest an idea</Link>
+        {/* A button, not a link: a link was crawled by Google as a separate page for every tool. */}
+        <button type="button" onClick={() => navigate(`/contact?tool=${encodeURIComponent(title)}&path=${encodeURIComponent(pathname)}`)} className={button}><MessageSquarePlus className="h-3.5 w-3.5" aria-hidden="true" />Report a problem or suggest an idea</button>
       </div>
     </div>
   );

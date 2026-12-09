@@ -553,3 +553,6 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 
 ### Kho kho court: sizes on the drawing (8 Dec)
 - [ ] Gap arrows, 30 cm and 35 cm tags, poles and 8 squares show and do not overlap, on screen, PNG and PDF.
+
+### Report link is a button (8 Dec)
+- [ ] The report button opens the contact form for that tool; no crawlable `/contact?tool=` link remains.
