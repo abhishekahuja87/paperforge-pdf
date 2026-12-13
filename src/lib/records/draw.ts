@@ -3,6 +3,7 @@ import type { Logo } from '../paper/image';
 import { PAGE_SIZES, TONES, WEIGHTS } from '../paper/types';
 import { FONTS, THEMES } from './theme';
 import { LIST_CHARS_PER_LINE, type Common, type Values } from './types';
+import { bindingInset } from '../paper/brand';
 
 export const TEXT = '#444444';
 export const INK = '#111111';
@@ -103,9 +104,10 @@ export function table(c: Ctx, top: number, bottom: number, columns: { label: str
 export function pageBox(common: Common): { w: number; h: number } {
   const size = PAGE_SIZES[common.page];
   const margin = Math.min(30, Math.max(4, common.margin));
+  const bind = bindingInset(common.binding, common.landscape);
   const width = common.landscape ? size.height : size.width;
   const height = common.landscape ? size.width : size.height;
-  return { w: width - 2 * margin, h: height - 2 * margin };
+  return { w: width - 2 * margin - bind.left, h: height - 2 * margin - bind.top };
 }
 
 /** Builds `count` pages with the paper settings, calling `draw` for each. */
@@ -114,15 +116,16 @@ export function makePages(common: Common, count: number, draw: (c: Ctx, index: n
   const width = common.landscape ? size.height : size.width;
   const height = common.landscape ? size.width : size.height;
   const margin = Math.min(30, Math.max(4, common.margin));
+  const bind = bindingInset(common.binding, common.landscape);
   const theme = common.theme ? THEMES[common.theme] : undefined;
   const color = theme ? theme.ink : TONES[common.tone].color;
   const face: FontId = common.font ?? 'sans';
   const weight = WEIGHTS[common.weight].mm;
   const pages: Sheet[] = [];
   for (let i = 0; i < count; i += 1) {
-    const ctx: Ctx = { x: margin, y: margin, w: width - 2 * margin, h: height - 2 * margin, color, weight, heading: common.heading, items: [], accent: theme ? theme.accent : INK, tint: theme ? theme.tint : '#f1f1f1', fill: theme ? theme.fill : false, font: face, cw: FONTS[face].cw, logo: common.logo };
+    const ctx: Ctx = { x: margin + bind.left, y: margin + bind.top, w: width - 2 * margin - bind.left, h: height - 2 * margin - bind.top, color, weight, heading: common.heading, items: [], accent: theme ? theme.accent : INK, tint: theme ? theme.tint : '#f1f1f1', fill: theme ? theme.fill : false, font: face, cw: FONTS[face].cw, logo: common.logo };
     draw(ctx, i);
-    pages.push({ width, height, area: { x: margin, y: margin, w: ctx.w, h: ctx.h }, fixed: ctx.items, pageNumber: null });
+    pages.push({ width, height, area: { x: ctx.x, y: ctx.y, w: ctx.w, h: ctx.h }, fixed: ctx.items, pageNumber: null });
   }
   return pages;
 }

@@ -5,7 +5,7 @@ import type { ThemeId } from './theme';
 
 /** What can be remembered on this device when the person ticks "Remember": the look, the logo and the name for each family of sheets. Nothing else is stored and nothing is sent anywhere. */
 export interface Profile {
-  look?: { page: PageSizeId; margin: number; tone: ToneId; weight: Weight; theme: ThemeId; font: FontId };
+  look?: { page: PageSizeId; margin: number; binding?: boolean; tone: ToneId; weight: Weight; theme: ThemeId; font: FontId };
   logo?: Logo | null;
   headings?: Record<string, string>;
 }

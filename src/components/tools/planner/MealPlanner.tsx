@@ -24,6 +24,9 @@ import { saveBlob } from '../../../lib/images/canvas';
 import { toFile } from '../../../lib/share/shareFile';
 import { ShareFileButton } from '../../common/ShareFileButton';
 import { PrintCreditToggle } from '../../common/PrintCredit';
+import { useBrand } from '../paper/useBrand';
+import { BrandFields } from '../paper/BrandFields';
+import { applyBrand, brandFits } from '../../../lib/paper/brand';
 import { printAs } from '../../../lib/pdf/printName';
 import { useSavedSettings } from '../../../lib/persist/useSavedSettings';
 
@@ -52,7 +55,9 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
   const [message, setMessage] = useState('');
   const update = (patch: Partial<MealSettings>) => { setSettings((current) => ({ ...current, ...patch })); setIndex(0); };
 
-  const pages = useMemo(() => buildMealPages(settings), [settings]);
+  const [brand, setBrand] = useBrand();
+  const built = useMemo(() => buildMealPages(settings), [settings]);
+  const pages = useMemo(() => applyBrand(built, brand), [built, brand]);
   const current = pages[Math.min(index, pages.length - 1)];
   const maxCount = MAX_COUNT[settings.kind];
   const countLabel = settings.kind === 'month' ? 'months' : settings.kind === 'week' ? 'weeks' : 'days';
@@ -189,13 +194,18 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
                   <SelectField label="Orientation" value={settings.landscape ? 'landscape' : 'portrait'} onChange={(value) => update({ landscape: value === 'landscape' })} options={[{ value: 'landscape', label: 'Landscape' }, { value: 'portrait', label: 'Portrait' }]} />
                 </div>
                 <Slider label="Margin" value={settings.margin} min={4} max={30} step={1} onChange={(margin) => update({ margin })} />
+                <Toggle label="Binding edge" checked={Boolean(settings.binding)} onChange={(binding) => update({ binding })} hint={settings.landscape ? 'Adds 12 mm at the top for spiral or wire binding' : 'Adds 12 mm on the left for punch holes or a file'} />
                 {settings.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
               </div>
             </div>
           </MakerSection>
 
+          <MakerSection step={5} title="Your name and logo" summary={brand.name.trim() || (brand.logo ? 'Logo' : 'Optional')} rememberAs="meal-brand">
+            <BrandFields brand={brand} onChange={setBrand} fits={brandFits(built)} />
+          </MakerSection>
+
           {typesDishes && (
-            <MakerSection step={5} title="Type the dishes (optional)" summary={dishSummary} rememberAs="meal-dishes">
+            <MakerSection step={6} title="Type the dishes (optional)" summary={dishSummary} rememberAs="meal-dishes">
               {isParty ? (
                 <>
                   <p className="text-[11px] text-slate-500">One dish per line. Leave a course empty to print lines to write on.</p>

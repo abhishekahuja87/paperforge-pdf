@@ -26,6 +26,7 @@ import { saveBlob } from '../../../lib/images/canvas';
 import { toFile } from '../../../lib/share/shareFile';
 import { ShareFileButton } from '../../common/ShareFileButton';
 import { PrintCreditToggle } from '../../common/PrintCredit';
+import { useSavedLook } from '../../../lib/persist/useSavedLook';
 import { printAs } from '../../../lib/pdf/printName';
 
 const presetButtons = (spacings: { label: string; value: number }[], current: number, onPick: (value: number) => void) => (
@@ -35,6 +36,9 @@ const presetButtons = (spacings: { label: string; value: number }[], current: nu
     ))}
   </div>
 );
+
+/** What is kept in this browser: how the sheet looks. Margins and orientation are not kept, because some paper styles start with their own. */
+const LOOK_KEYS = ['page', 'binding', 'bindingAlternate', 'tone', 'theme', 'font', 'weight', 'header', 'headerFields', 'stamp'] as const;
 
 /** Small outlined buttons for the settings file row. */
 const smallButton = 'inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50';
@@ -73,13 +77,15 @@ interface Carry { style: PaperStyle; page: PaperSettings['page']; pages: number;
 /** One paper maker. Every paper style has an address; picking a style goes to its address, and the heading, guide and FAQ on the page match it. */
 export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialStyle }) => {
   const location = useLocation();
-  const [settings, setSettings] = useState<PaperSettings>(() => {
+  const arrivedByLink = typeof window !== 'undefined' && decodeShare(window.location.hash) !== null;
+  // Page size, colour, font, line weight, binding and header are kept in this browser; a shared link always wins.
+  const [settings, setSettings, clearLook] = useSavedLook<PaperSettings, (typeof LOOK_KEYS)[number]>('mdu_saved_paper_look_v1', () => {
     const shared = typeof window !== 'undefined' ? decodeShare(window.location.hash) : null;
     if (shared) return shared;
     const carry = (location.state as { carry?: Carry } | null)?.carry;
     const base = carry ? { ...DEFAULT_SETTINGS, page: carry.page, pages: carry.pages, landscape: carry.landscape, binding: carry.binding, bindingAlternate: carry.bindingAlternate } : DEFAULT_SETTINGS;
     return forStyle(base, carry?.style ?? initialStyle ?? DEFAULT_SETTINGS.style);
-  });
+  }, LOOK_KEYS, !arrivedByLink);
   const [side, setSide] = useState<'front' | 'back'>('front');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -349,7 +355,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
               />
             )}
             fullView={<SheetPreview sheet={sheet} id="paper-full" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={() => { setSettings(forStyle(DEFAULT_SETTINGS, initialStyle ?? DEFAULT_SETTINGS.style)); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={() => { clearLook(); setSettings(forStyle(DEFAULT_SETTINGS, initialStyle ?? DEFAULT_SETTINGS.style)); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="paper-print" className="mx-auto w-full max-w-xl">
               <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} desktopHeight={PREVIEW_HEIGHT} />

@@ -556,3 +556,9 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 
 ### Report link is a button (8 Dec)
 - [ ] The report button opens the contact form for that tool; no crawlable `/contact?tool=` link remains.
+
+### Printable tools: remembered settings, name and logo, binding (13 Dec)
+- [ ] Paper maker and health log keep their look after a refresh; Start again clears it; typed health details are never kept.
+- [ ] Flashcard deck survives a refresh; Start again restores the sample.
+- [ ] Name and logo print on every page of the planner, meal planner and health log; no room message below 10 mm margin.
+- [ ] Binding edge shifts content 12 mm on meal planner, health log and record sheets (preview and PDF).

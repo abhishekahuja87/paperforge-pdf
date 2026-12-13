@@ -18,6 +18,48 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-13',
+    path: '/printable-paper-maker',
+    tool: 'Printable Paper Maker',
+    title: 'Remembers your paper settings',
+    summary: 'Page size, colour, font, line weight and binding are kept in this browser, so the next sheet starts the way you left it. Start again clears them.',
+  },
+  {
+    date: '2026-12-13',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar and Planner Maker',
+    title: 'Your name and logo on every page',
+    summary: 'Add your name or business and a logo once. They print small at the top of every planner page and are remembered on this device.',
+  },
+  {
+    date: '2026-12-13',
+    path: '/printable-meal-planner',
+    tool: 'Printable Meal Planner',
+    title: 'Binding edge, name and logo',
+    summary: 'Leave 12 mm for punch holes or spiral binding, and print your own name and logo at the top of each page.',
+  },
+  {
+    date: '2026-12-13',
+    path: '/health-log-sheet-printable',
+    tool: 'Health Log Sheet Printable',
+    title: 'Binding edge, name and logo, remembered look',
+    summary: 'Leave room for punch holes, add a clinic or family name and logo, and the page size, colour and font come back next time. Medicines and names are never saved.',
+  },
+  {
+    date: '2026-12-13',
+    path: '/daily-cash-sales-sheet-printable',
+    tool: 'Daily Cash Sales Sheet Printable',
+    title: 'Binding edge for record sheets',
+    summary: 'Every record sheet can leave 12 mm on the binding edge for punch holes or a file, and it is remembered when you tick Remember.',
+  },
+  {
+    date: '2026-12-13',
+    path: '/printable-flashcard-maker',
+    tool: 'Printable Flashcard Maker',
+    title: 'Your deck is kept in this browser',
+    summary: 'The cards and layout come back after a refresh. Start again goes back to the sample deck.',
+  },
+  {
     date: '2026-12-08',
     path: '/kho-kho-court-size',
     tool: 'Kho Kho Court Size',

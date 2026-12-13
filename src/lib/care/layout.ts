@@ -4,6 +4,7 @@ import { inkOf, restyle } from '../paper/style';
 import { FONTS } from '../records/theme';
 import { addDays, parseIso, shortDate, weekdayName } from '../planner/dates';
 import { LOG_COLUMNS, MAX_DAYS, MAX_LOG_PAGES, MAX_WEEKS, SLOTS, type CareSettings, type MedicineRow } from './types';
+import { bindingInset } from '../paper/brand';
 
 const TEXT = '#444444';
 const INK = '#111111';
@@ -267,12 +268,13 @@ export function buildCarePages(s: CareSettings): Sheet[] {
   const width = s.landscape ? size.height : size.width;
   const height = s.landscape ? size.width : size.height;
   const margin = Math.min(30, Math.max(4, s.margin));
+  const bind = bindingInset(s.binding, s.landscape);
   const color = inkOf(s);
   const weight = WEIGHTS[s.weight].mm;
   const make = (draw: (ctx: Ctx) => void): Sheet => {
-    const ctx: Ctx = { s, x: margin, y: margin, w: width - 2 * margin, h: height - 2 * margin, color, weight, items: [] };
+    const ctx: Ctx = { s, x: margin + bind.left, y: margin + bind.top, w: width - 2 * margin - bind.left, h: height - 2 * margin - bind.top, color, weight, items: [] };
     draw(ctx);
-    return { width, height, area: { x: margin, y: margin, w: ctx.w, h: ctx.h }, fixed: ctx.items, pageNumber: null };
+    return { width, height, area: { x: ctx.x, y: ctx.y, w: ctx.w, h: ctx.h }, fixed: ctx.items, pageNumber: null };
   };
   const start = parseIso(s.startDate) ?? new Date();
   const pages: Sheet[] = [];

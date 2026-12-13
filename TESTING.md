@@ -1765,3 +1765,10 @@ Not run: `tsc`, `vite build`, browser.
 
 ### Report link is a button (8 Dec)
 - [ ] On any tool page, "Report a problem or suggest an idea" opens the contact form with that tool filled in, and Back returns to the tool. View the page source: no `href` contains `/contact?tool=`.
+
+### Printable tools: remembered settings, name and logo, binding (13 Dec)
+- [ ] Paper maker (`/printable-paper-maker`): change page size, colour and binding, refresh, open `/graph-paper-generator`: they are kept. Start again returns to the defaults and the next refresh stays default. A shared `#` link still opens exactly as shared.
+- [ ] Health log sheet: change page size and colour, refresh: kept. Type a person and medicine, refresh: they are empty again (never saved).
+- [ ] Flashcards: type cards, refresh: still there. Start again brings the sample deck back.
+- [ ] Planner, meal planner, health log: add a name and a logo under "Your name and logo" (or in the planner's page options): it shows small at the top of every page, in the preview and in the PDF, and is the same in the other printable tools. With a margin under 10 mm the panel says there is no room and the pages are unchanged.
+- [ ] Meal planner, health log, a record sheet (for example `/daily-cash-sales-sheet-printable`): "Binding edge" moves the content 12 mm right in portrait (down in landscape) in the preview and PDF.

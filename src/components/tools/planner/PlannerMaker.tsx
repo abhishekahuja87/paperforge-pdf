@@ -28,6 +28,9 @@ import { saveBlob } from '../../../lib/images/canvas';
 import { toFile } from '../../../lib/share/shareFile';
 import { ShareFileButton } from '../../common/ShareFileButton';
 import { PrintCreditToggle } from '../../common/PrintCredit';
+import { useBrand } from '../paper/useBrand';
+import { BrandFields } from '../paper/BrandFields';
+import { applyBrand, brandFits } from '../../../lib/paper/brand';
 import { printAs } from '../../../lib/pdf/printName';
 
 /** 2026-11-30 as "30 Nov 2026" for the section summary. */
@@ -85,7 +88,9 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
   }, [setSettings]);
   const update = (patch: Partial<PlannerSettings>) => { setSettings((current) => ({ ...current, ...patch })); setIndex(0); };
 
-  const pages = useMemo(() => buildPlannerPages(settings, { photo, marks }), [settings, photo, marks]);
+  const [brand, setBrand] = useBrand();
+  const built = useMemo(() => buildPlannerPages(settings, { photo, marks }), [settings, photo, marks]);
+  const pages = useMemo(() => applyBrand(built, brand), [built, brand]);
   const current = pages[Math.min(index, pages.length - 1)];
   const maxCount = MAX_COUNT[settings.kind];
   const countLabel = settings.kind === 'month' ? 'months' : settings.kind === 'week' ? 'weeks' : settings.kind === 'day' ? 'days' : 'pages';
@@ -376,6 +381,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                 {settings.page !== 'phone' && <SelectField label="Orientation" value={settings.landscape ? 'landscape' : 'portrait'} onChange={(value) => update({ landscape: value === 'landscape' })} options={[{ value: 'landscape', label: 'Landscape' }, { value: 'portrait', label: 'Portrait' }]} />}
               </div>
               <Slider label="Margin" value={settings.margin} min={4} max={30} step={1} onChange={(margin) => update({ margin })} />
+              <BrandFields brand={brand} onChange={setBrand} fits={brandFits(built)} />
               <SelectField label="Binding" value={settings.binding ?? 'none'} onChange={(value) => update({ binding: value === 'none' ? undefined : (value as 'left' | 'top') })} options={[{ value: 'none', label: 'None' }, { value: 'left', label: 'Left, with punch hole marks' }, { value: 'top', label: 'Top, with spiral or wire marks' }]} />
               {settings.kind === 'month' && <Toggle label="Cover page" checked={Boolean(settings.cover)} onChange={(cover) => update({ cover })} hint="A front page with the year, your title and your photo" />}
               {settings.kind === 'month' && <Toggle label="Year page at the end" checked={Boolean(settings.overview)} onChange={(overview) => update({ overview })} hint="All twelve months on one page" />}
