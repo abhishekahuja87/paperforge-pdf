@@ -63,7 +63,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
   useEffect(() => {
     if (!remember) return;
     const saved = loadProfile();
-    saveProfile({ look: { page: paper.page, margin: paper.margin, tone: paper.tone, weight: paper.weight, theme: paper.theme ?? 'classic', font: paper.font ?? 'sans' }, logo: paper.logo ?? null, headings: { ...saved?.headings, [family.key]: paper.heading } });
+    saveProfile({ look: { page: paper.page, margin: paper.margin, binding: Boolean(paper.binding), tone: paper.tone, weight: paper.weight, theme: paper.theme ?? 'classic', font: paper.font ?? 'sans' }, logo: paper.logo ?? null, headings: { ...saved?.headings, [family.key]: paper.heading } });
   }, [remember, paper, family.key]);
   const [landscapeFor, setLandscapeFor] = useState<Record<string, boolean>>({});
   const [index, setIndex] = useState(0);
@@ -154,7 +154,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
           <MakerSection step={1} title="Which sheet" summary={def.label} openAlways openOnDesktop rememberAs={`rec-what-${family.key}`}>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {family.sheets.map((item) => {
-                const carry: Carry = { common: { page: paper.page, margin: paper.margin, tone: paper.tone, weight: paper.weight, heading: paper.heading, theme: paper.theme, font: paper.font, logo: paper.logo }, valuesById };
+                const carry: Carry = { common: { page: paper.page, margin: paper.margin, binding: paper.binding, tone: paper.tone, weight: paper.weight, heading: paper.heading, theme: paper.theme, font: paper.font, logo: paper.logo }, valuesById };
                 return (
                   <Link
                     key={item.id}
@@ -198,6 +198,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
               </div>
               <div className="space-y-2">
                 <Slider label="Margin" value={paper.margin} min={4} max={30} step={1} onChange={(margin) => setPaperValue({ margin })} />
+                <Toggle label="Binding edge" checked={Boolean(paper.binding)} onChange={(binding) => setPaperValue({ binding })} hint={landscape ? 'Adds 12 mm at the top for spiral or wire binding' : 'Adds 12 mm on the left for punch holes or a file'} />
                 {paper.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
               </div>
             </div>

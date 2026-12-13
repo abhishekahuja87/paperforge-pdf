@@ -4,6 +4,7 @@ import { inkOf, resolveTheme, restyle } from '../paper/style';
 import { FONTS } from '../records/theme';
 import { addDays, daysInMonth, firstWeekday, longDate, monthName, parseIso, shortDate, startOfWeek, weekdayName } from '../planner/dates';
 import { MAX_COUNT, type MealSettings } from './types';
+import { bindingInset } from '../paper/brand';
 
 const TEXT = '#444444';
 const INK = '#222222';
@@ -191,6 +192,7 @@ export function buildMealPages(s: MealSettings): Sheet[] {
   const width = s.landscape ? size.height : size.width;
   const height = s.landscape ? size.width : size.height;
   const margin = Math.min(30, Math.max(4, s.margin));
+  const bind = bindingInset(s.binding, s.landscape);
   const color = inkOf(s);
   const weight = WEIGHTS[s.weight].mm;
   const count = Math.min(MAX_COUNT[s.kind], Math.max(1, Math.round(s.count)));
@@ -199,7 +201,7 @@ export function buildMealPages(s: MealSettings): Sheet[] {
   const start = parseIso(s.startDate) ?? new Date(Date.UTC(s.year, s.month - 1, 1));
   const pages: Sheet[] = [];
   for (let i = 0; i < count; i += 1) {
-    const ctx: Ctx = { s: settings, x: margin, y: margin, w: width - 2 * margin, h: height - 2 * margin, color, weight, items: [] };
+    const ctx: Ctx = { s: settings, x: margin + bind.left, y: margin + bind.top, w: width - 2 * margin - bind.left, h: height - 2 * margin - bind.top, color, weight, items: [] };
     if (s.kind === 'week') weekPage(ctx, addDays(startOfWeek(start, s.weekStart), i * 7));
     else if (s.kind === 'day') dayPage(ctx, addDays(start, i));
     else if (s.kind === 'party') partyPage(ctx);
@@ -207,7 +209,7 @@ export function buildMealPages(s: MealSettings): Sheet[] {
       const index = s.month - 1 + i;
       monthPage(ctx, s.year + Math.floor(index / 12), (index % 12) + 1);
     }
-    pages.push({ width, height, area: { x: margin, y: margin, w: ctx.w, h: ctx.h }, fixed: ctx.items, pageNumber: null });
+    pages.push({ width, height, area: { x: ctx.x, y: ctx.y, w: ctx.w, h: ctx.h }, fixed: ctx.items, pageNumber: null });
   }
   return restyle(pages, s);
 }

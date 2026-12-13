@@ -27,6 +27,10 @@ import { saveBlob } from '../../../lib/images/canvas';
 import { toFile } from '../../../lib/share/shareFile';
 import { ShareFileButton } from '../../common/ShareFileButton';
 import { PrintCreditToggle } from '../../common/PrintCredit';
+import { useBrand } from '../paper/useBrand';
+import { BrandFields } from '../paper/BrandFields';
+import { applyBrand, brandFits } from '../../../lib/paper/brand';
+import { useSavedLook } from '../../../lib/persist/useSavedLook';
 import { printAs } from '../../../lib/pdf/printName';
 
 /** The address each sheet opens on. */
@@ -37,6 +41,9 @@ const KIND_PAGES: Record<CareKind, string> = {
   visit: '/doctor-visit-sheet-printable',
   caregiver: '/caregiver-daily-log-printable',
 };
+
+/** What is kept in this browser: how the sheet looks, never what is typed on it. */
+const CARE_LOOK = ['page', 'landscape', 'margin', 'binding', 'tone', 'theme', 'font', 'weight', 'large'] as const;
 
 /** What a page change carries over, so picking another sheet keeps the name, doctor, medicines and paper already chosen. */
 type Carry = Pick<CareSettings, 'kind' | 'page' | 'landscape' | 'margin' | 'tone' | 'theme' | 'font' | 'weight' | 'person' | 'doctor' | 'large' | 'medicines' | 'blood' | 'allergies' | 'conditions' | 'takes' | 'contact1' | 'contact2'>;
@@ -54,13 +61,16 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
     const carry = (location.state as { carry?: Carry } | null)?.carry;
     return { ...defaultCare(), ...carry, kind: carry?.kind ?? initialKind ?? 'medicine' };
   };
-  const [settings, setSettings] = useState<CareSettings>(make);
+  // Only how the sheet looks is kept in this browser (paper, colour, font, binding). Names, medicines and doctors are never saved.
+  const [settings, setSettings, clearLook] = useSavedLook<CareSettings, (typeof CARE_LOOK)[number]>('mdu_saved_care_look_v1', make, CARE_LOOK);
+  const [brand, setBrand] = useBrand();
   const [index, setIndex] = useState(0);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const update = (patch: Partial<CareSettings>) => { setSettings((current) => ({ ...current, ...patch })); setIndex(0); };
 
-  const pages = useMemo(() => buildCarePages(settings), [settings]);
+  const built = useMemo(() => buildCarePages(settings), [settings]);
+  const pages = useMemo(() => applyBrand(built, brand), [built, brand]);
   const current = pages[Math.min(index, pages.length - 1)];
   const s = settings;
 
@@ -238,9 +248,14 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
               </div>
               <div className="space-y-2">
                 <Slider label="Margin" value={s.margin} min={4} max={30} step={1} onChange={(margin) => update({ margin })} />
+                <Toggle label="Binding edge" checked={Boolean(s.binding)} onChange={(binding) => update({ binding })} hint={s.landscape ? 'Adds 12 mm at the top for spiral or wire binding' : 'Adds 12 mm on the left for punch holes or a file'} />
                 {s.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
               </div>
             </div>
+          </MakerSection>
+
+          <MakerSection step={5} title="Your name and logo" summary={brand.name.trim() || (brand.logo ? 'Logo' : 'Optional')} rememberAs="care-brand">
+            <BrandFields brand={brand} onChange={setBrand} fits={brandFits(built)} />
           </MakerSection>
 
           <ToolNotes folded items={[
@@ -264,7 +279,7 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
               />
             )}
             fullView={<SheetPreview sheet={current} id="care-full" pageLabel={null} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={() => { setSettings(make()); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={() => { clearLook(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="care-print" className="mx-auto w-full max-w-3xl">
               <SheetPreview sheet={current} id="care-svg" pageLabel={null} desktopHeight={PREVIEW_HEIGHT} />

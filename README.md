@@ -502,3 +502,8 @@ Where tools go: PDF files, PDF tools. Photos, image tools. Tax, pay, GST, EPF, t
 
 ### Report link is a button (8 Dec)
 - "Report a problem or suggest an idea" (`ShareToolBar`) is a button that navigates in the app, not an `<a href>`. Google had crawled `/contact?tool=…` as a separate page for every tool (79 noindex and 10 robots-blocked pages in Search Console), even with `rel="nofollow"`. People see no difference.
+
+### Printable tools: remembered settings, name and logo, binding (13 Dec)
+- `src/lib/persist/useSavedLook.ts` keeps only the look keys of a settings object in this browser (never names, medicines or dates). Used by the paper maker (`mdu_saved_paper_look_v1`: page size, colour, font, weight, binding, header, stamp) and the care sheets (`mdu_saved_care_look_v1`). The flashcard maker keeps its deck and layout with `useSavedSettings` (`mdu_saved_flashcards_v1`). The planner, meal planner, price tags and records already remembered. Each tool's Start again button clears its own key.
+- `src/lib/paper/brand.ts` + `components/tools/paper/{BrandFields,useBrand}`: one name and logo (`mdu_saved_brand_v1`, shared by every printable tool) printed small at the top of each page of the planner, meal planner and care sheets, or along the bottom edge when only that margin is 10 mm or more. Nothing is drawn when neither margin has room; the panel says so.
+- Binding edge (`binding` on `MealSettings`, `CareSettings` and records `Common`, via `bindingInset`): 12 mm extra on the left of a portrait page or the top of a landscape one. The paper maker and planner already had binding.

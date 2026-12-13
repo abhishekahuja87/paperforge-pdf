@@ -21,6 +21,7 @@ import { saveBlob } from '../../../lib/images/canvas';
 import { toFile } from '../../../lib/share/shareFile';
 import { ShareFileButton } from '../../common/ShareFileButton';
 import { PrintCreditToggle } from '../../common/PrintCredit';
+import { useSavedSettings } from '../../../lib/persist/useSavedSettings';
 import { printAs } from '../../../lib/pdf/printName';
 
 const PREVIEW_PX_PER_MM = 3;
@@ -56,9 +57,13 @@ const Swatches: React.FC<{ label: string; value: string; onChange: (value: strin
 );
 
 export const FlashcardMaker: React.FC = () => {
-  const [text, setText] = useState(SAMPLE_DECK);
-  const [settings, setSettings] = useState<FlashSettings>(DEFAULT_FLASH);
-  const [hasHeader, setHasHeader] = useState(false);
+  // The deck and the layout are kept in this browser, so a refresh does not wipe them. Start again goes back to the sample deck.
+  const [kept, setKept, clearKept] = useSavedSettings<{ text: string; settings: FlashSettings; hasHeader: boolean }>('mdu_saved_flashcards_v1', () => ({ text: SAMPLE_DECK, settings: DEFAULT_FLASH, hasHeader: false }));
+  const { text, hasHeader } = kept;
+  const settings: FlashSettings = { ...DEFAULT_FLASH, ...kept.settings };
+  const setText = (value: string) => setKept((current) => ({ ...current, text: value }));
+  const setHasHeader = (value: boolean) => setKept((current) => ({ ...current, hasHeader: value }));
+  const setSettings = (next: (current: FlashSettings) => FlashSettings) => setKept((current) => ({ ...current, settings: next({ ...DEFAULT_FLASH, ...current.settings }) }));
   const [index, setIndex] = useState(0);
   const [busy, setBusy] = useState<number | null>(null);
   const [message, setMessage] = useState('');
@@ -214,7 +219,7 @@ export const FlashcardMaker: React.FC = () => {
               />
             )}
             fullView={<CanvasPage page={current} settings={settings} fit="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={() => { setText(SAMPLE_DECK); setSettings(DEFAULT_FLASH); setHasHeader(false); setIndex(0); setMessage(''); }} />{busy !== null && <p role="status" className="w-full text-xs text-slate-700">Building {Math.round(busy * 100)}%</p>}{message && <p role="alert" className="w-full text-xs font-semibold text-red-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={() => { clearKept(); setIndex(0); setMessage(''); }} />{busy !== null && <p role="status" className="w-full text-xs text-slate-700">Building {Math.round(busy * 100)}%</p>}{message && <p role="alert" className="w-full text-xs font-semibold text-red-700">{message}</p>}</>}
           >
             <div id="flash-print" className="mx-auto w-full" style={{ maxWidth: `calc((100vh - 17rem) * ${(dims.w / dims.h).toFixed(4)})` }}>
               <CanvasPage page={current} settings={settings} />

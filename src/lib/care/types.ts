@@ -50,6 +50,8 @@ export interface CareSettings {
   page: PageSizeId;
   landscape: boolean;
   margin: number;
+  /** Extra room on the binding edge (12 mm on the left of a portrait page, on the top of a landscape one) for punching holes or spiral rings. */
+  binding?: boolean;
   tone: ToneId;
   /** Optional colour theme and typeface; without them the ink tone and sans are used. */
   theme?: ThemeId;
