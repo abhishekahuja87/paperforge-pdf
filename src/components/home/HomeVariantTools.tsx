@@ -25,7 +25,7 @@ export const HomeToolCard: React.FC<{
       <span className={`block text-sm font-semibold leading-5 text-stone-900`}>{homeTitle(copy.title)}</span>
       {!compact && <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-stone-600">{copy.description}</span>}
     </span>
-    {isNew && <span className="shrink-0 rounded-md bg-orange-700 px-1.5 py-0.5 text-xs font-semibold text-white">{t('homeSections.newBadge')}</span>}
+    {isNew && <span className="shrink-0 text-xs font-semibold text-orange-700">{t('homeSections.newBadge')}</span>}
   </Link>
   );
 };
@@ -41,7 +41,7 @@ export const HomePopularTile: React.FC<{ tool: ToolItem }> = ({ tool }) => {
       className={`group flex min-w-0 flex-col gap-2 rounded-xl border bg-white p-3.5 shadow-sm transition hover:shadow-md ${HOME_COLLECTION_CARD[topic] ?? HOME_COLLECTION_CARD.other} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700`}
     >
       <div className="flex items-center gap-2.5">
-        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${HOME_COLLECTION_SOLID[topic] ?? HOME_COLLECTION_SOLID.other}`}>
+        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${HOME_COLLECTION_STYLES[topic] ?? HOME_COLLECTION_STYLES.other}`}>
           <ToolIcon name={tool.icon} className="h-4 w-4" />
         </span>
         <h3 lang={copy.language} className="min-w-0 line-clamp-2 text-sm font-semibold leading-tight text-stone-900 group-hover:text-orange-800">{homeTitle(copy.title)}</h3>
@@ -57,7 +57,7 @@ export const HomeWorkspaceCard: React.FC<{ tool: ToolItem; info: FeaturedTool }>
   return (
     <Link
       to={tool.path}
-      className={`group flex min-w-0 flex-col gap-2 rounded-xl border bg-white p-4 shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 ${style.card} ${style.focus}`}
+      className={`group flex min-w-0 flex-col gap-2 rounded-xl border bg-white p-4 shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 border-stone-200 hover:border-stone-500 ${style.focus}`}
     >
       <div className="flex items-center gap-2.5">
         <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition ${style.icon}`}>

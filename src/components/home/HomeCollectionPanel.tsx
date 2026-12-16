@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { COLLECTION_PREVIEW } from '../../config/homeSections';
-import { HOME_COLLECTION_TINT, type HomeCollection } from '../../lib/homePageVariants';
+import type { HomeCollection } from '../../lib/homePageVariants';
 import { getToolCopy } from '../../lib/localizedTool';
 import { HomeCollectionHeading, HomeToolCard } from './HomeVariantTools';
 
@@ -20,7 +20,7 @@ export const HomeCollectionPanel: React.FC<{ collection: HomeCollection; newIds:
   const foldedCount = Math.max(0, collection.tools.length - COLLECTION_PREVIEW);
 
   return (
-    <section id={`topic-${collection.id}`} className={`scroll-mt-[69px] rounded-2xl border ${HOME_COLLECTION_TINT[collection.id] ?? HOME_COLLECTION_TINT.other} p-4 sm:p-5 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8 lg:p-6`}>
+    <section id={`topic-${collection.id}`} className="scroll-mt-[69px] border-t border-stone-300 pt-5 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
       <HomeCollectionHeading collection={collection} count={collection.tools.length + collection.presets.length} />
       <div className="min-w-0">
       <div id={listId} className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-2.5 xl:grid-cols-3">
