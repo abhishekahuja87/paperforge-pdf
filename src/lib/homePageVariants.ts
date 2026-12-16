@@ -34,6 +34,72 @@ export const HOME_COLLECTION_STYLES: Record<string, string> = {
   other: 'bg-stone-100 text-stone-800',
 };
 
+/** Soft ground of a topic: its tile in the hero and the panel its tools sit on. */
+export const HOME_COLLECTION_TINT: Record<string, string> = {
+  sports: 'bg-sky-50 border-sky-200',
+  present: 'bg-indigo-50 border-indigo-200',
+  pdf: 'bg-red-50 border-red-200',
+  images: 'bg-cyan-50 border-cyan-200',
+  tax: 'bg-emerald-50 border-emerald-200',
+  invest: 'bg-teal-50 border-teal-200',
+  everyday: 'bg-blue-50 border-blue-200',
+  printables: 'bg-fuchsia-50 border-fuchsia-200',
+  work: 'bg-amber-50 border-amber-200',
+  excel: 'bg-green-50 border-green-200',
+  word: 'bg-purple-50 border-purple-200',
+  ppt: 'bg-orange-50 border-orange-200',
+  study: 'bg-lime-50 border-lime-200',
+  kids: 'bg-rose-50 border-rose-200',
+  sharing: 'bg-violet-50 border-violet-200',
+  dev: 'bg-slate-100 border-slate-200',
+  media: 'bg-yellow-50 border-yellow-200',
+  other: 'bg-stone-100 border-stone-200',
+};
+
+/** Solid icon badge of a topic, white on its own colour. */
+export const HOME_COLLECTION_SOLID: Record<string, string> = {
+  sports: 'bg-sky-700 text-white',
+  present: 'bg-indigo-700 text-white',
+  pdf: 'bg-red-700 text-white',
+  images: 'bg-cyan-700 text-white',
+  tax: 'bg-emerald-700 text-white',
+  invest: 'bg-teal-700 text-white',
+  everyday: 'bg-blue-700 text-white',
+  printables: 'bg-fuchsia-700 text-white',
+  work: 'bg-amber-800 text-white',
+  excel: 'bg-green-700 text-white',
+  word: 'bg-purple-700 text-white',
+  ppt: 'bg-orange-700 text-white',
+  study: 'bg-lime-800 text-white',
+  kids: 'bg-rose-700 text-white',
+  sharing: 'bg-violet-700 text-white',
+  dev: 'bg-slate-700 text-white',
+  media: 'bg-yellow-800 text-white',
+  other: 'bg-stone-700 text-white',
+};
+
+/** A tool card takes its topic colour on hover. */
+export const HOME_COLLECTION_CARD: Record<string, string> = {
+  sports: 'border-sky-200 hover:border-sky-700',
+  present: 'border-indigo-200 hover:border-indigo-700',
+  pdf: 'border-red-200 hover:border-red-700',
+  images: 'border-cyan-200 hover:border-cyan-700',
+  tax: 'border-emerald-200 hover:border-emerald-700',
+  invest: 'border-teal-200 hover:border-teal-700',
+  everyday: 'border-blue-200 hover:border-blue-700',
+  printables: 'border-fuchsia-200 hover:border-fuchsia-700',
+  work: 'border-amber-200 hover:border-amber-800',
+  excel: 'border-green-200 hover:border-green-700',
+  word: 'border-purple-200 hover:border-purple-700',
+  ppt: 'border-orange-200 hover:border-orange-700',
+  study: 'border-lime-200 hover:border-lime-800',
+  kids: 'border-rose-200 hover:border-rose-700',
+  sharing: 'border-violet-200 hover:border-violet-700',
+  dev: 'border-slate-200 hover:border-slate-700',
+  media: 'border-yellow-200 hover:border-yellow-800',
+  other: 'border-stone-200 hover:border-stone-700',
+};
+
 /** The topic a tool is listed under, so "Most used" tiles can wear their topic's colour. Tools in no topic use "other". */
 export function topicOfTool(toolId: string): string {
   return COLLECTIONS.find((spec) => spec.tools.includes(toolId))?.id ?? 'other';

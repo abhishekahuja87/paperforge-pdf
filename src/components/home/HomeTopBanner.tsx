@@ -6,7 +6,7 @@ import { COLLECTIONS } from '../../config/homeSections';
 import { HERO_TILES, type HeroTile } from '../../config/heroTiles';
 import { PromiseTags } from '../common/PromiseTags';
 import { TOOLS } from '../../config/tools';
-import { HOME_COLLECTION_STYLES } from '../../lib/homePageVariants';
+import { HOME_COLLECTION_SOLID, HOME_COLLECTION_TINT } from '../../lib/homePageVariants';
 
 interface HomeTopBannerProps {
   query: string;
@@ -59,14 +59,14 @@ export const HomeTopBanner: React.FC<HomeTopBannerProps> = ({ query, onQueryChan
               const Icon = ICONS[tile.icon];
               return (
                 <li key={tile.to}>
-                  <Link to={tile.to} className="group flex h-full flex-col gap-2 rounded-xl border border-stone-200 bg-white p-3 transition hover:border-stone-400 hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">
+                  <Link to={tile.to} className={`group flex h-full flex-col gap-2 rounded-xl border ${HOME_COLLECTION_TINT[tile.collection] ?? HOME_COLLECTION_TINT.other} p-3 transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700`}>
                     <span className="flex items-center justify-between">
-                      <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${HOME_COLLECTION_STYLES[tile.collection] ?? HOME_COLLECTION_STYLES.other}`}><Icon className="h-4 w-4" aria-hidden="true" /></span>
-                      <span className="text-xs tabular-nums text-stone-500">{counts.get(tile.collection) ?? 0}</span>
+                      <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${HOME_COLLECTION_SOLID[tile.collection] ?? HOME_COLLECTION_SOLID.other}`}><Icon className="h-4 w-4" aria-hidden="true" /></span>
+                      <span className="text-sm font-semibold tabular-nums text-stone-700">{counts.get(tile.collection) ?? 0}</span>
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold leading-5 text-stone-900">{t(`homeCollections.${tile.collection}.name`, { defaultValue: tile.label })}</span>
-                      <span className="mt-0.5 hidden text-xs leading-4 text-stone-600 sm:block">{t(`homeCollections.${tile.collection}.blurb`, { defaultValue: tile.blurb })}</span>
+                      <span className="mt-0.5 hidden text-xs leading-4 text-stone-700 sm:block">{t(`homeCollections.${tile.collection}.blurb`, { defaultValue: tile.blurb })}</span>
                     </span>
                   </Link>
                 </li>

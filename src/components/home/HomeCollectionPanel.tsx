@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { COLLECTION_PREVIEW } from '../../config/homeSections';
-import type { HomeCollection } from '../../lib/homePageVariants';
+import { HOME_COLLECTION_TINT, type HomeCollection } from '../../lib/homePageVariants';
 import { getToolCopy } from '../../lib/localizedTool';
 import { HomeCollectionHeading, HomeToolCard } from './HomeVariantTools';
 
@@ -20,10 +20,10 @@ export const HomeCollectionPanel: React.FC<{ collection: HomeCollection; newIds:
   const foldedCount = Math.max(0, collection.tools.length - COLLECTION_PREVIEW);
 
   return (
-    <section id={`topic-${collection.id}`} className={`scroll-mt-[69px] px-4 py-5 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8 lg:p-6`}>
+    <section id={`topic-${collection.id}`} className={`scroll-mt-[69px] rounded-2xl border ${HOME_COLLECTION_TINT[collection.id] ?? HOME_COLLECTION_TINT.other} p-4 sm:p-5 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8 lg:p-6`}>
       <HomeCollectionHeading collection={collection} count={collection.tools.length + collection.presets.length} />
       <div className="min-w-0">
-      <div id={listId} className="-mx-2 grid grid-cols-1 gap-x-3 sm:grid-cols-2 lg:mx-0 xl:grid-cols-3">
+      <div id={listId} className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-2.5 xl:grid-cols-3">
         {collection.tools.map((tool, index) => (
           <div key={tool.id} className={`min-w-0 ${index >= COLLECTION_PREVIEW && !expanded ? 'hidden sm:block' : ''}`}>
             <HomeToolCard tool={tool} compact isNew={newIds.has(tool.id)} />
@@ -36,7 +36,7 @@ export const HomeCollectionPanel: React.FC<{ collection: HomeCollection; newIds:
           aria-expanded={expanded}
           aria-controls={listId}
           onClick={() => setExpanded((open) => !open)}
-          className="mt-2 flex min-h-11 w-full sm:hidden items-center justify-center gap-1.5 rounded-lg border border-stone-300 px-3 py-2 text-sm font-semibold text-stone-600 transition hover:border-orange-300 hover:text-orange-800"
+          className="mt-2 flex min-h-11 w-full sm:hidden items-center justify-center gap-1.5 rounded-lg border border-stone-400 bg-white px-3 py-2 text-sm font-semibold text-stone-600 transition hover:border-orange-300 hover:text-orange-800"
         >
           {expanded ? t('homeSections.showFewer') : t('homeSections.showMore', { count: foldedCount })}
           <ChevronDown className={`h-3.5 w-3.5 transition ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />

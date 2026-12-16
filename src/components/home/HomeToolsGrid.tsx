@@ -81,7 +81,7 @@ export const HomeToolsGrid: React.FC<HomeToolsGridProps> = ({ query }) => {
 
       <section aria-label={t('moreTools')} className="space-y-3">
         <h2 className={sectionTitle}>{t('moreTools')}</h2>
-        <div className="divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white">
+        <div className="space-y-4">
           {collections.map((group) => <HomeCollectionPanel key={group.id} collection={group} newIds={newIds} />)}
         </div>
       </section>

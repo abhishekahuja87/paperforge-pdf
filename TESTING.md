@@ -1775,5 +1775,5 @@ Not run: `tsc`, `vite build`, browser.
 
 ## Site look: shared styles and home page (2026-12-16)
 
-- [ ] Home page at 1440 and 375: one-colour headline, search box under it, 17 topic tiles and a request tile, popular tools, then one list per topic. No sideways scroll. Typing in the search box still filters the tools.
+- [ ] Home page at 1440 and 375: one-colour headline, search box under it, 17 topic tiles and a request tile, popular tools, then one tinted panel per topic with a white card for every tool, all in the topic colour. No sideways scroll. Typing in the search box still filters the tools.
 - [ ] Any tool page: Focus mode is a plain button beside Pin, the main button is the only solid orange one, How to use steps have dark numbers. The tool itself works as before.
