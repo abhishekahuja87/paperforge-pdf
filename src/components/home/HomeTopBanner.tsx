@@ -50,7 +50,7 @@ export const HomeTopBanner: React.FC<HomeTopBannerProps> = ({ query, onQueryChan
           <PromiseTags className="mt-4 justify-center" />
         </div>
 
-        <nav className="mt-8 sm:mt-10" aria-label={`Browse ${toolTotal}+ tools and templates`}>
+        <nav hidden={query.trim() !== ''} className="mt-8 sm:mt-10" aria-label={`Browse ${toolTotal}+ tools and templates`}>
           <p className="mb-3 text-lg font-bold tracking-tight text-stone-900">
             {t('homeBrowse.heading', { defaultValue: 'Browse' })} {toolTotal}+ {t('homeBrowse.tools', { defaultValue: 'tools and templates' })}
           </p>
