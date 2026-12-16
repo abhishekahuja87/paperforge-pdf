@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ArrowRight, Baby, Briefcase, Calculator, Code2, Music, Dumbbell, FileText, GraduationCap, Image as ImageIcon, MonitorPlay, Presentation, Printer, Receipt, Search, Share2, Table2, TrendingUp, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Baby, Briefcase, Calculator, Code2, Music, Dumbbell, FileText, GraduationCap, Image as ImageIcon, MonitorPlay, Plus, Presentation, Printer, Receipt, Search, Share2, Table2, TrendingUp, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { COLLECTIONS } from '../../config/homeSections';
@@ -32,7 +32,7 @@ export const HomeTopBanner: React.FC<HomeTopBannerProps> = ({ query, onQueryChan
   return (
     <section aria-label={t('findTool')}>
       <div className={`bg-orange-800 pt-8 sm:pt-10 ${searching ? 'pb-8 sm:pb-10' : 'pb-24 sm:pb-28'}`}>
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="min-w-0">
           <h1 className="text-balance text-[1.75rem] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-[2.5rem]">
             {t('homeHeading')} {t('homeHeadingAccent')}
@@ -79,11 +79,14 @@ export const HomeTopBanner: React.FC<HomeTopBannerProps> = ({ query, onQueryChan
               );
             })}
             <li>
-              <Link to="/contact" className="group flex h-full flex-col justify-between gap-2 rounded-xl border border-dashed border-stone-400 bg-stone-50 p-3 transition hover:border-orange-700 hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">
-                <ArrowRight className="h-4 w-4 text-orange-700" aria-hidden="true" />
+              <Link to="/contact" className="group flex h-full flex-col justify-between gap-2 rounded-xl bg-orange-700 p-3 text-white shadow-md transition hover:bg-orange-800 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">
+                <span className="flex items-center justify-between">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-orange-700"><Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" /></span>
+                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
                 <span>
-                  <span className="block text-sm font-semibold leading-5 text-stone-900">{t('requestPrompt')}</span>
-                  <span className="mt-0.5 block text-xs leading-4 text-orange-800">{t('requestLink')}</span>
+                  <span className="block text-sm font-bold leading-5">{t('requestPrompt')}</span>
+                  <span className="mt-0.5 block text-xs font-medium leading-4">{t('requestLink')}</span>
                 </span>
               </Link>
             </li>
