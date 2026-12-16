@@ -920,6 +920,7 @@
     }
   },
   "homeSections": {
+    "allUpdates": "All updates",
     "newBadge": "New",
     "jumpTo": "Jump to a topic",
     "showMore": "Show {{count}} more",

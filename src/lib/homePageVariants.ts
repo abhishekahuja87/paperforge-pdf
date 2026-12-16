@@ -56,6 +56,28 @@ export const HOME_COLLECTION_SOLID: Record<string, string> = {
   other: 'bg-stone-700 text-white',
 };
 
+/** The line above each topic, in the topic's colour. */
+export const HOME_COLLECTION_RULE: Record<string, string> = {
+  sports: 'border-sky-700',
+  present: 'border-indigo-700',
+  pdf: 'border-red-700',
+  images: 'border-cyan-700',
+  tax: 'border-emerald-700',
+  invest: 'border-teal-700',
+  everyday: 'border-blue-700',
+  printables: 'border-fuchsia-700',
+  work: 'border-amber-800',
+  excel: 'border-green-700',
+  word: 'border-purple-700',
+  ppt: 'border-orange-700',
+  study: 'border-lime-800',
+  kids: 'border-rose-700',
+  sharing: 'border-violet-700',
+  dev: 'border-slate-700',
+  media: 'border-yellow-800',
+  other: 'border-stone-700',
+};
+
 /** A tool card takes its topic colour on hover. */
 export const HOME_COLLECTION_CARD: Record<string, string> = {
   sports: 'border-stone-200 hover:border-sky-700',

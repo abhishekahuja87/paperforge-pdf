@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { COLLECTIONS } from '../../config/homeSections';
 import { HERO_TILES, type HeroTile } from '../../config/heroTiles';
+import { HeroArt } from './HeroArt';
 import { PromiseTags } from '../common/PromiseTags';
 import { TOOLS } from '../../config/tools';
 import { HOME_COLLECTION_CARD, HOME_COLLECTION_SOLID } from '../../lib/homePageVariants';
@@ -20,6 +21,7 @@ const ICONS: Record<HeroTile['icon'], LucideIcon> = {
 
 export const HomeTopBanner: React.FC<HomeTopBannerProps> = ({ query, onQueryChange }) => {
   const { t } = useTranslation();
+  const searching = query.trim() !== '';
   // Every working tool page: the main tools plus the ready-made sheets and templates (the same list that fills the sitemap), rounded down to ten.
   const { counts, toolTotal } = useMemo(() => {
     const available = new Set(TOOLS.filter((tool) => tool.isAvailable).map((tool) => tool.id));
@@ -28,14 +30,15 @@ export const HomeTopBanner: React.FC<HomeTopBannerProps> = ({ query, onQueryChan
   }, []);
 
   return (
-    <section className="border-b border-stone-200 bg-white" aria-label={t('findTool')}>
-      <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:pt-12">
-        <div className="mx-auto max-w-3xl text-center">
-          <h1 className="text-balance text-[1.75rem] font-bold leading-[1.15] tracking-[-0.025em] text-stone-900 sm:text-[2.5rem]">
+    <section aria-label={t('findTool')}>
+      <div className={`bg-orange-800 pt-8 sm:pt-10 ${searching ? 'pb-8 sm:pb-10' : 'pb-24 sm:pb-28'}`}>
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
+          <h1 className="text-balance text-[1.75rem] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-[2.5rem]">
             {t('homeHeading')} {t('homeHeadingAccent')}
           </h1>
 
-          <label className="relative mx-auto mt-6 block max-w-2xl text-left">
+          <label className="relative mt-6 block max-w-2xl">
             <span className="sr-only">{t('searchTools')}</span>
             <Search className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500" aria-hidden="true" />
             <input
@@ -43,15 +46,18 @@ export const HomeTopBanner: React.FC<HomeTopBannerProps> = ({ query, onQueryChan
               value={query}
               onChange={(event) => onQueryChange(event.target.value)}
               placeholder={t('searchPlaceholder')}
-              className="h-14 w-full rounded-xl border border-stone-400 bg-white pl-13 pr-4 text-base text-stone-900 shadow-sm outline-none transition placeholder:text-stone-500 hover:border-stone-500 focus:border-orange-700 focus:ring-4 focus:ring-orange-100"
+              className="h-14 w-full rounded-xl border border-transparent bg-white pl-13 pr-4 text-base text-stone-900 shadow-lg shadow-orange-950/30 outline-none transition placeholder:text-stone-500 focus:ring-4 focus:ring-orange-300"
             />
           </label>
 
-          <PromiseTags className="mt-4 justify-center" />
+          <PromiseTags className="mt-5" onDark />
         </div>
+        <HeroArt className="hidden h-auto w-full max-w-[30rem] justify-self-end lg:block" />
+        </div>
+      </div>
 
-        <nav hidden={query.trim() !== ''} className="mt-8 sm:mt-10" aria-label={`Browse ${toolTotal}+ tools and templates`}>
-          <p className="mb-3 text-lg font-bold tracking-tight text-stone-900">
+        <nav hidden={searching} className="mx-auto -mt-16 max-w-7xl px-4 sm:-mt-20" aria-label={`Browse ${toolTotal}+ tools and templates`}>
+          <p className="mb-3 text-lg font-bold tracking-tight text-white">
             {t('homeBrowse.heading', { defaultValue: 'Browse' })} {toolTotal}+ {t('homeBrowse.tools', { defaultValue: 'tools and templates' })}
           </p>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
@@ -59,7 +65,7 @@ export const HomeTopBanner: React.FC<HomeTopBannerProps> = ({ query, onQueryChan
               const Icon = ICONS[tile.icon];
               return (
                 <li key={tile.to}>
-                  <Link to={tile.to} className={`group flex h-full flex-col gap-2 rounded-xl border ${HOME_COLLECTION_CARD[tile.collection] ?? HOME_COLLECTION_CARD.other} bg-white p-3 transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700`}>
+                  <Link to={tile.to} className={`group flex h-full flex-col gap-2 rounded-xl border ${HOME_COLLECTION_CARD[tile.collection] ?? HOME_COLLECTION_CARD.other} bg-white p-3 shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700`}>
                     <span className="flex items-center justify-between">
                       <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${HOME_COLLECTION_SOLID[tile.collection] ?? HOME_COLLECTION_SOLID.other}`}><Icon className="h-4 w-4" aria-hidden="true" /></span>
                       <span className="text-sm tabular-nums text-stone-500">{counts.get(tile.collection) ?? 0}</span>
@@ -73,7 +79,7 @@ export const HomeTopBanner: React.FC<HomeTopBannerProps> = ({ query, onQueryChan
               );
             })}
             <li>
-              <Link to="/contact" className="group flex h-full flex-col justify-between gap-2 rounded-xl border border-dashed border-stone-400 p-3 transition hover:border-orange-700 hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">
+              <Link to="/contact" className="group flex h-full flex-col justify-between gap-2 rounded-xl border border-dashed border-stone-400 bg-stone-50 p-3 transition hover:border-orange-700 hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">
                 <ArrowRight className="h-4 w-4 text-orange-700" aria-hidden="true" />
                 <span>
                   <span className="block text-sm font-semibold leading-5 text-stone-900">{t('requestPrompt')}</span>
@@ -82,9 +88,7 @@ export const HomeTopBanner: React.FC<HomeTopBannerProps> = ({ query, onQueryChan
               </Link>
             </li>
           </ul>
-          <p className="mt-5 max-w-4xl text-sm leading-6 text-stone-600">{t('homeDescription')}</p>
         </nav>
-      </div>
     </section>
   );
 };
