@@ -23,7 +23,7 @@ export const HomeCollectionPanel: React.FC<{ collection: HomeCollection; newIds:
     <section id={`topic-${collection.id}`} className="scroll-mt-[69px] border-t border-stone-300 pt-5 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
       <HomeCollectionHeading collection={collection} count={collection.tools.length + collection.presets.length} />
       <div className="min-w-0">
-      <div id={listId} className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-2.5 xl:grid-cols-3">
+      <div id={listId} className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {collection.tools.map((tool, index) => (
           <div key={tool.id} className={`min-w-0 ${index >= COLLECTION_PREVIEW && !expanded ? 'hidden sm:block' : ''}`}>
             <HomeToolCard tool={tool} compact isNew={newIds.has(tool.id)} />

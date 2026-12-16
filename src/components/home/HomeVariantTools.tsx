@@ -18,9 +18,9 @@ export const HomeToolCard: React.FC<{
   <Link
     to={tool.path}
     title={copy.description}
-    className={`group flex h-full min-w-0 items-center gap-3 rounded-xl border bg-white shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-orange-700 ${compact ? 'min-h-14 px-3 py-2.5' : 'min-h-[72px] px-3.5 py-3'} ${HOME_COLLECTION_CARD[topic] ?? HOME_COLLECTION_CARD.other}`}
+    className={`group flex h-full min-w-0 items-center gap-2.5 rounded-lg border bg-white shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-orange-700 ${compact ? 'min-h-11 px-2.5 py-1.5' : 'min-h-16 px-3 py-2.5'} ${HOME_COLLECTION_CARD[topic] ?? HOME_COLLECTION_CARD.other}`}
   >
-    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${HOME_COLLECTION_STYLES[topic] ?? HOME_COLLECTION_STYLES.other}`}><ToolIcon name={tool.icon} className="h-[18px] w-[18px]" /></span>
+    <span className={`flex ${compact ? 'h-7 w-7' : 'h-8 w-8'} shrink-0 items-center justify-center rounded-md ${HOME_COLLECTION_STYLES[topic] ?? HOME_COLLECTION_STYLES.other}`}><ToolIcon name={tool.icon} className="h-4 w-4" /></span>
     <span lang={copy.language} className="min-w-0 flex-1">
       <span className={`block text-sm font-semibold leading-5 text-stone-900`}>{homeTitle(copy.title)}</span>
       {!compact && <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-stone-600">{copy.description}</span>}
@@ -38,7 +38,7 @@ export const HomePopularTile: React.FC<{ tool: ToolItem }> = ({ tool }) => {
   return (
     <Link
       to={tool.path}
-      className={`group flex min-w-0 flex-col gap-2 rounded-xl border bg-white p-3.5 shadow-sm transition hover:shadow-md ${HOME_COLLECTION_CARD[topic] ?? HOME_COLLECTION_CARD.other} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700`}
+      className={`group flex min-w-0 flex-col gap-1.5 rounded-lg border bg-white p-3 shadow-sm transition hover:shadow-md ${HOME_COLLECTION_CARD[topic] ?? HOME_COLLECTION_CARD.other} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700`}
     >
       <div className="flex items-center gap-2.5">
         <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${HOME_COLLECTION_STYLES[topic] ?? HOME_COLLECTION_STYLES.other}`}>
