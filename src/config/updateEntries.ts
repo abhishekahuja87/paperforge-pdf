@@ -5,7 +5,7 @@
 export interface SiteUpdate {
   /** ISO date, for example 2026-11-10. */
   date: string;
-  /** Route of the tool that changed, for example /compress-pdf. */
+  /** Route of the tool or page that changed, for example /compress-pdf, or / for the home page and site-wide changes. */
   path: string;
   /** Tool name shown beside the update. */
   tool: string;
@@ -17,6 +17,20 @@ export interface SiteUpdate {
 
 
 export const ENTRIES: SiteUpdate[] = [
+  {
+    date: '2026-12-16',
+    path: '/',
+    tool: 'Home page',
+    title: 'New design with every tool easier to spot',
+    summary: 'A large search box at the top, a tile for each topic, and every tool on a compact card, four in a row on a laptop. Search results now show right under the search box.',
+  },
+  {
+    date: '2026-12-16',
+    path: '/pdf-tools',
+    tool: 'PDF tools and all other topic pages',
+    title: 'All the tools come first',
+    summary: 'Open any topic, such as PDF, photo or Excel, and its tools are at the top of the page instead of the bottom. The table of what each one does, ideas, guides and common questions follow below.',
+  },
   {
     date: '2026-12-13',
     path: '/printable-paper-maker',
