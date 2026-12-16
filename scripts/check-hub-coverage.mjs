@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
  *  2. every tool has search phrases in src/config/searchTerms.ts (tools with none rely only on their title and keywords)
  *  3. every topic page description in src/content/hubs.ts is at most 160 characters (it becomes the meta description)
  *  4. every hero tile in src/config/heroTiles.ts has a blurb
- * Exit code is 1 when check 1, 3 or 4 fails. Check 2 is advice only.
+ *  5. a branch that changes pages, components or styles also adds a What's new entry (compared with origin/main; skipped without git)
+ * Exit code is 1 when check 1, 3 or 4 fails. Checks 2 and 5 are advice only; 5 is printed last so it is not missed.
  */
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -63,5 +64,19 @@ if (credit.status !== 0) failed = true;
 }
 
 say(failed ? '\nSome checks failed.' : '\nAll required checks passed.');
+
+// A change people can see needs a What's new entry in the same branch, design changes included. Advice only: a pure clean-up needs none.
+{
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const git = (...args) => spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+  const base = git('merge-base', 'origin/main', 'HEAD');
+  if (base.status === 0) {
+    const since = base.stdout.trim();
+    const changed = git('diff', '--name-only', since).stdout.split('\n');
+    const visible = changed.filter((file) => /^src\/(pages|components|index\.css|config\/theme\.json)/.test(file));
+    const added = /^\+\s+date: '/m.test(git('diff', since, '--', 'src/config/updateEntries.ts').stdout);
+    if (visible.length && !added) say(`REMINDER: ${visible.length} page or component files changed but src/config/updateEntries.ts has no new entry. Add one if people can see the change.`);
+  }
+}
 
 process.exit(failed ? 1 : 0);
