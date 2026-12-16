@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Site-wide type. 800 and 900 use the same bold as 700: the heaviest system weights (Segoe UI Black on Windows) look clumsy in headings. */
+@theme {
+  --font-weight-extrabold: 700;
+  --font-weight-black: 700;
+}
+
 .tool-workshop-controls,
 .info-page-content {
   --color-slate-50: var(--theme-workshop-slate-50);

@@ -1772,3 +1772,8 @@ Not run: `tsc`, `vite build`, browser.
 - [ ] Flashcards: type cards, refresh: still there. Start again brings the sample deck back.
 - [ ] Planner, meal planner, health log: add a name and a logo under "Your name and logo" (or in the planner's page options): it shows small at the top of every page, in the preview and in the PDF, and is the same in the other printable tools. With a margin under 10 mm the panel says there is no room and the pages are unchanged.
 - [ ] Meal planner, health log, a record sheet (for example `/daily-cash-sales-sheet-printable`): "Binding edge" moves the content 12 mm right in portrait (down in landscape) in the preview and PDF.
+
+## Site look: shared styles and home page (2026-12-16)
+
+- [ ] Home page at 1440 and 375: one-colour headline, search box under it, 17 topic tiles and a request tile, popular tools, then one list per topic. No sideways scroll. Typing in the search box still filters the tools.
+- [ ] Any tool page: Focus mode is a plain button beside Pin, the main button is the only solid orange one, How to use steps have dark numbers. The tool itself works as before.

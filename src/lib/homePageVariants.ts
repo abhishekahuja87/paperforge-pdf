@@ -34,50 +34,6 @@ export const HOME_COLLECTION_STYLES: Record<string, string> = {
   other: 'bg-stone-100 text-stone-800',
 };
 
-/** Light border of each topic's panel, the same hue as its icon, so panels stay distinct while scrolling fast. */
-export const HOME_COLLECTION_BORDER: Record<string, string> = {
-  sports: 'border-sky-200',
-  present: 'border-indigo-200',
-  pdf: 'border-red-200',
-  images: 'border-cyan-200',
-  tax: 'border-emerald-200',
-  invest: 'border-teal-200',
-  everyday: 'border-blue-200',
-  printables: 'border-fuchsia-200',
-  work: 'border-amber-200',
-  excel: 'border-green-300',
-  word: 'border-purple-200',
-  ppt: 'border-orange-200',
-  study: 'border-lime-300',
-  kids: 'border-rose-200',
-  sharing: 'border-violet-200',
-  dev: 'border-slate-300',
-  media: 'border-yellow-300',
-  other: 'border-stone-200',
-};
-
-/** Hover colour of a tile's icon in each topic: a darker shade of the topic colour, with a white icon. */
-export const HOME_COLLECTION_HOVER: Record<string, string> = {
-  sports: 'group-hover:bg-sky-700 group-hover:text-white',
-  present: 'group-hover:bg-indigo-700 group-hover:text-white',
-  pdf: 'group-hover:bg-red-700 group-hover:text-white',
-  images: 'group-hover:bg-cyan-700 group-hover:text-white',
-  tax: 'group-hover:bg-emerald-700 group-hover:text-white',
-  invest: 'group-hover:bg-teal-700 group-hover:text-white',
-  everyday: 'group-hover:bg-blue-700 group-hover:text-white',
-  printables: 'group-hover:bg-fuchsia-700 group-hover:text-white',
-  work: 'group-hover:bg-amber-800 group-hover:text-white',
-  excel: 'group-hover:bg-green-700 group-hover:text-white',
-  word: 'group-hover:bg-purple-700 group-hover:text-white',
-  ppt: 'group-hover:bg-orange-700 group-hover:text-white',
-  study: 'group-hover:bg-lime-800 group-hover:text-white',
-  kids: 'group-hover:bg-rose-700 group-hover:text-white',
-  sharing: 'group-hover:bg-violet-700 group-hover:text-white',
-  dev: 'group-hover:bg-slate-700 group-hover:text-white',
-  media: 'group-hover:bg-yellow-700 group-hover:text-white',
-  other: 'group-hover:bg-stone-700 group-hover:text-white',
-};
-
 /** The topic a tool is listed under, so "Most used" tiles can wear their topic's colour. Tools in no topic use "other". */
 export function topicOfTool(toolId: string): string {
   return COLLECTIONS.find((spec) => spec.tools.includes(toolId))?.id ?? 'other';

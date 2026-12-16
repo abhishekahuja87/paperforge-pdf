@@ -79,14 +79,14 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
         <div className="space-y-5">
           {displayedSteps.length > 0 && (
             <section aria-label={t('howToUse')} className="space-y-2">
-              <h2 className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-stone-500">{t('howToUse')}</h2>
+              <h2 className="px-1 text-lg font-bold tracking-tight text-stone-900">{t('howToUse')}</h2>
               <ol lang={stepsLanguage} className={`grid gap-3 @xl:grid-cols-3 ${displayedSteps.length === 4 ? "@5xl:grid-cols-4" : ""}`}>
                 {displayedSteps.map((step, index) => (
-                  <li key={step.title} className="flex items-start gap-3 rounded-lg border-l-4 border-orange-500 bg-white px-3 py-3 shadow-sm">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-100 text-xs font-bold text-orange-800">{index + 1}</span>
+                  <li key={step.title} className="flex items-start gap-3 rounded-xl border border-stone-200 bg-white p-4">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xs font-semibold text-white">{index + 1}</span>
                     <div>
                       <p className="text-sm font-extrabold text-stone-900">{step.title}</p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-stone-600">{step.description}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-stone-600">{step.description}</p>
                     </div>
                   </li>
                 ))}
@@ -96,7 +96,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
           {items.length > 0 && (
             <section aria-label={t('guideAndQuestions', { defaultValue: 'About this tool and questions' })} className="space-y-2">
               <div className="flex items-center justify-between gap-3">
-                <h2 className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-stone-500">{t('guideAndQuestions', { defaultValue: 'About this tool and questions' })}</h2>
+                <h2 className="px-1 text-lg font-bold tracking-tight text-stone-900">{t('guideAndQuestions', { defaultValue: 'About this tool and questions' })}</h2>
                 <FoldToggle />
               </div>
               <AccordionList items={items} lang={contentLanguage} columns={wideGuide} />

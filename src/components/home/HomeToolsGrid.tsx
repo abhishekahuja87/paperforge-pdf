@@ -18,7 +18,7 @@ const FEATURED_GUIDE_SLUGS = [
   'how-to-check-a-tool-keeps-your-files-private',
 ];
 
-const sectionTitle = 'text-lg font-black tracking-tight text-stone-900 sm:text-xl';
+const sectionTitle = 'text-xl font-bold tracking-tight text-stone-900';
 
 export const HomeToolsGrid: React.FC<HomeToolsGridProps> = ({ query }) => {
   const { t, i18n } = useTranslation();
@@ -56,7 +56,7 @@ export const HomeToolsGrid: React.FC<HomeToolsGridProps> = ({ query }) => {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-7 px-4 pb-8">
+    <div className="mx-auto max-w-7xl space-y-10 px-4 pb-8">
       <nav aria-label={t('homeSections.jumpTo')} className="-mt-2 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:hidden">
         {collections.map((group) => (
           <a key={group.id} href={`#topic-${group.id}`} className="shrink-0 whitespace-nowrap rounded-full border border-stone-200 bg-white/90 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-orange-300 hover:text-orange-800">
@@ -67,21 +67,21 @@ export const HomeToolsGrid: React.FC<HomeToolsGridProps> = ({ query }) => {
 
       <section aria-label={t('mostUsed')} className="space-y-3">
         <h2 className={sectionTitle}>{t('mostUsed')}</h2>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           {mostUsed.map((tool) => <HomePopularTile key={tool.id} tool={tool} />)}
         </div>
       </section>
 
       <section aria-label={t('workspaces')} className="space-y-2.5">
         <h2 className={sectionTitle}>{t('workspaces')}</h2>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-2 sm:grid-cols-2">
           {workspaces.map(({ tool, info }) => <HomeWorkspaceCard key={tool.id} tool={tool} info={info} />)}
         </div>
       </section>
 
       <section aria-label={t('moreTools')} className="space-y-3">
         <h2 className={sectionTitle}>{t('moreTools')}</h2>
-        <div className="space-y-3">
+        <div className="divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white">
           {collections.map((group) => <HomeCollectionPanel key={group.id} collection={group} newIds={newIds} />)}
         </div>
       </section>
@@ -89,10 +89,10 @@ export const HomeToolsGrid: React.FC<HomeToolsGridProps> = ({ query }) => {
       {recentUpdates.length > 0 && (
         <section aria-label={t('whatsNew')} className="space-y-2">
           <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-sm font-bold text-stone-900">{t('whatsNew')}</h2>
-            <Link to="/whats-new" className="text-xs font-semibold text-orange-800 underline">{t('whatsNew')} &rarr;</Link>
+            <h2 className="text-xl font-bold tracking-tight text-stone-900">{t('whatsNew')}</h2>
+            <Link to="/whats-new" className="text-sm font-semibold text-orange-800 underline underline-offset-4">{t('whatsNew')} &rarr;</Link>
           </div>
-          <ul lang="en" className="space-y-1 text-xs text-stone-700">
+          <ul lang="en" className="space-y-2 text-sm text-stone-700">
             {recentUpdates.map((update) => (
               <li key={`${update.path}-${update.title}`}>
                 <Link to={update.path} className="hover:text-orange-800">
@@ -106,10 +106,10 @@ export const HomeToolsGrid: React.FC<HomeToolsGridProps> = ({ query }) => {
 
       <section aria-label="Guides" className="space-y-2">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-sm font-bold text-stone-900">Guides</h2>
-          <Link to="/guides" className="text-xs font-semibold text-orange-800 underline">All {GUIDES.length} guides &rarr;</Link>
+          <h2 className="text-xl font-bold tracking-tight text-stone-900">Guides</h2>
+          <Link to="/guides" className="text-sm font-semibold text-orange-800 underline underline-offset-4">All {GUIDES.length} guides &rarr;</Link>
         </div>
-        <ul lang="en" className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+        <ul lang="en" className="grid gap-2 text-sm sm:grid-cols-2">
           {featuredGuides.map((guide) => (
             <li key={guide.slug}>
               <Link to={`/guides/${guide.slug}`} className="font-semibold text-orange-800 underline decoration-orange-300 underline-offset-2 hover:text-orange-900">{guide.title}</Link>
