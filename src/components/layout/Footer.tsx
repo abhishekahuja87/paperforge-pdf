@@ -19,10 +19,10 @@ export const Footer: React.FC = () => {
   if (focusActive) return null;
 
   return (
-    <footer className="print:hidden bg-stone-900 text-stone-300 text-xs border-t border-stone-800 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 py-4 space-y-3">
+    <footer className="print:hidden bg-stone-900 text-stone-300 text-sm border-t border-stone-800 mt-auto">
+      <div className="max-w-7xl mx-auto px-4 py-8 space-y-5">
         {/* Company links: always visible, compact */}
-        <nav aria-label={t('company')} className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 sm:justify-start">
+        <nav aria-label={t('company')} className="flex flex-wrap justify-center gap-x-5 gap-y-2.5 sm:justify-start">
           <Link to="/guides" className={linkClass}>{t('guides')}</Link>
           <Link to="/pdf-tools" className={linkClass}>{t('hubPdf', { defaultValue: 'PDF tools' })}</Link>
           <Link to="/photo-and-image-tools" className={linkClass}>{t('hubImages', { defaultValue: 'Photo tools' })}</Link>
@@ -41,8 +41,8 @@ export const Footer: React.FC = () => {
 
         {/* All tools: one line until opened. The links stay in the page either way. */}
         <details className="group rounded-lg border border-stone-700/70">
-          <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-stone-200 marker:content-none [&::-webkit-details-marker]:hidden">
-            <span>{t('allTools')} <span className="font-normal normal-case tracking-normal text-stone-500">({toolCount})</span></span>
+          <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-sm font-semibold text-stone-200 marker:content-none [&::-webkit-details-marker]:hidden">
+            <span>{t('allTools')} <span className="font-normal text-stone-400">({toolCount})</span></span>
             <ChevronDown className="h-3.5 w-3.5 shrink-0 text-stone-400 transition group-open:rotate-180" aria-hidden="true" />
           </summary>
           <nav aria-label={t('footerNav')} className="grid grid-cols-2 gap-2 border-t border-stone-700/70 p-2 sm:grid-cols-3 lg:grid-cols-7 lg:gap-x-6 lg:gap-y-6 lg:p-4">
@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
           </nav>
         </details>
 
-        <p className="text-center text-[11px] text-stone-400 sm:text-left">
+        <p className="text-center text-xs text-stone-400 sm:text-left">
           <span className="font-bold text-stone-200">{siteConfig.name}</span> &copy; {new Date().getFullYear()} &middot; {siteConfig.location}
           <span className="hidden sm:inline"> &middot; {t('networkNote')}</span>
         </p>

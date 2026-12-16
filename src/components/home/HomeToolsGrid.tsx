@@ -18,7 +18,12 @@ const FEATURED_GUIDE_SLUGS = [
   'how-to-check-a-tool-keeps-your-files-private',
 ];
 
-const sectionTitle = 'text-lg font-black tracking-tight text-stone-900 sm:text-xl';
+const sectionTitle = 'text-xl font-bold tracking-tight text-stone-900';
+
+const infoCard = 'rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5';
+const infoTitle = 'text-lg font-bold tracking-tight text-stone-900';
+const infoMore = 'shrink-0 text-sm font-medium text-orange-800 hover:underline';
+const infoList = 'mt-2 divide-y divide-stone-200';
 
 export const HomeToolsGrid: React.FC<HomeToolsGridProps> = ({ query }) => {
   const { t, i18n } = useTranslation();
@@ -56,7 +61,7 @@ export const HomeToolsGrid: React.FC<HomeToolsGridProps> = ({ query }) => {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-7 px-4 pb-8">
+    <div className="mx-auto max-w-7xl space-y-10 px-4 pb-8">
       <nav aria-label={t('homeSections.jumpTo')} className="-mt-2 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:hidden">
         {collections.map((group) => (
           <a key={group.id} href={`#topic-${group.id}`} className="shrink-0 whitespace-nowrap rounded-full border border-stone-200 bg-white/90 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-orange-300 hover:text-orange-800">
@@ -67,56 +72,59 @@ export const HomeToolsGrid: React.FC<HomeToolsGridProps> = ({ query }) => {
 
       <section aria-label={t('mostUsed')} className="space-y-3">
         <h2 className={sectionTitle}>{t('mostUsed')}</h2>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           {mostUsed.map((tool) => <HomePopularTile key={tool.id} tool={tool} />)}
         </div>
       </section>
 
       <section aria-label={t('workspaces')} className="space-y-2.5">
         <h2 className={sectionTitle}>{t('workspaces')}</h2>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-2 sm:grid-cols-2">
           {workspaces.map(({ tool, info }) => <HomeWorkspaceCard key={tool.id} tool={tool} info={info} />)}
         </div>
       </section>
 
       <section aria-label={t('moreTools')} className="space-y-3">
         <h2 className={sectionTitle}>{t('moreTools')}</h2>
-        <div className="space-y-3">
+        <div className="space-y-8">
           {collections.map((group) => <HomeCollectionPanel key={group.id} collection={group} newIds={newIds} />)}
         </div>
       </section>
 
-      {recentUpdates.length > 0 && (
-        <section aria-label={t('whatsNew')} className="space-y-2">
+      <div className="grid gap-4 lg:grid-cols-2">
+        {recentUpdates.length > 0 && (
+          <section aria-label={t('whatsNew')} className={infoCard}>
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className={infoTitle}>{t('whatsNew')}</h2>
+              <Link to="/whats-new" className={infoMore}>{t('homeSections.allUpdates', { defaultValue: 'All updates' })} &rarr;</Link>
+            </div>
+            <ul lang="en" className={infoList}>
+              {recentUpdates.map((update) => (
+                <li key={`${update.path}-${update.title}`}>
+                  <Link to={update.path} className="block py-2.5 text-sm leading-5 text-stone-700 hover:text-orange-800">
+                    <span className="font-semibold text-stone-900">{update.tool}</span>: {update.title} <span className="whitespace-nowrap text-stone-500">({formatUpdateDate(update.date)})</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <section aria-label="Guides" className={infoCard}>
           <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-sm font-bold text-stone-900">{t('whatsNew')}</h2>
-            <Link to="/whats-new" className="text-xs font-semibold text-orange-800 underline">{t('whatsNew')} &rarr;</Link>
+            <h2 className={infoTitle}>Guides</h2>
+            <Link to="/guides" className={infoMore}>All {GUIDES.length} guides &rarr;</Link>
           </div>
-          <ul lang="en" className="space-y-1 text-xs text-stone-700">
-            {recentUpdates.map((update) => (
-              <li key={`${update.path}-${update.title}`}>
-                <Link to={update.path} className="hover:text-orange-800">
-                  <strong className="font-semibold text-stone-900">{update.tool}</strong>: {update.title} <span className="text-stone-500">({formatUpdateDate(update.date)})</span>
-                </Link>
+          <ul lang="en" className={infoList}>
+            {featuredGuides.map((guide) => (
+              <li key={guide.slug}>
+                <Link to={`/guides/${guide.slug}`} className="block py-2.5 text-sm font-medium leading-5 text-stone-900 hover:text-orange-800">{guide.title}</Link>
               </li>
             ))}
           </ul>
         </section>
-      )}
+      </div>
 
-      <section aria-label="Guides" className="space-y-2">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-sm font-bold text-stone-900">Guides</h2>
-          <Link to="/guides" className="text-xs font-semibold text-orange-800 underline">All {GUIDES.length} guides &rarr;</Link>
-        </div>
-        <ul lang="en" className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
-          {featuredGuides.map((guide) => (
-            <li key={guide.slug}>
-              <Link to={`/guides/${guide.slug}`} className="font-semibold text-orange-800 underline decoration-orange-300 underline-offset-2 hover:text-orange-900">{guide.title}</Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <p className="max-w-4xl text-sm leading-6 text-stone-600">{t('homeDescription')}</p>
     </div>
   );
 };

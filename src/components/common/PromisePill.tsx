@@ -17,9 +17,9 @@ export const PromisePill: React.FC<PromisePillProps> = ({ toolId }) => {
   return (
     <Link
       to={full ? '/free-no-limits' : '/why-trust-us'}
-      className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-white/80 px-2.5 py-1 text-[11px] font-bold text-stone-700 transition hover:border-orange-400 print:hidden"
+      className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 transition hover:text-orange-800 print:hidden"
     >
-      <ShieldCheck className="h-3.5 w-3.5 text-orange-600" aria-hidden="true" />
+      <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
       {full ? PROMISE.badge : PROMISE.stays}
     </Link>
   );

@@ -111,14 +111,14 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
               <button
                 type="button"
                 onClick={() => setFocus(true)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 print:hidden"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition hover:border-stone-500 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 print:hidden"
               >
                 <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                 {t('focusMode', { defaultValue: 'Focus mode' })}
               </button>
               </div>
             </div>
-            <p lang={contentLanguage} className="text-sm leading-6 text-stone-600">{subtitle}</p>
+            <p lang={contentLanguage} className="max-w-3xl text-base leading-6 text-stone-600">{subtitle}</p>
           </header>
         ) : (
           <div className="space-y-2 text-center">
@@ -155,7 +155,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
           aria-label={t('advertisements')}
           className="w-full max-w-4xl mx-auto py-4 print:hidden"
         >
-          <p className="mb-2 text-center text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          <p className="mb-2 text-center text-xs text-slate-500">
             {t('advertisements')}
           </p>
           <AdBanner slot={ADS_CONFIG.slots.toolBottomBanner} />

@@ -1,7 +1,7 @@
 {
-  "surface": "#fffdf8",
-  "background": "#f7f3eb",
-  "card-shadow-color": "rgba(74,54,30,0.55)",
+  "surface": "#ffffff",
+  "background": "#f6f6f5",
+  "card-shadow-color": "rgba(28,25,23,0.22)",
   "workshop-slate-50": "#fafaf9",
   "workshop-slate-100": "#f5f5f4",
   "workshop-slate-200": "#e7e5e4",

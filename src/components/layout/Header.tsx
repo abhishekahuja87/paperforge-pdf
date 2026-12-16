@@ -59,11 +59,11 @@ export const Header: React.FC = () => {
         </Link>
 
         <nav className="flex items-center gap-3 sm:gap-5 text-sm font-medium text-stone-600">
-          <Link to="/" className="hidden sm:inline hover:text-orange-700 transition text-xs font-semibold">
+          <Link to="/" className="hidden sm:inline hover:text-orange-700 transition text-sm font-medium">
             {t('allTools')}
           </Link>
 
-          <Link to="/guides" className="hidden sm:inline hover:text-orange-700 transition text-xs font-semibold">
+          <Link to="/guides" className="hidden sm:inline hover:text-orange-700 transition text-sm font-medium">
             {t('guides')}
           </Link>
 
@@ -72,7 +72,7 @@ export const Header: React.FC = () => {
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
               aria-expanded={isDropdownOpen}
               aria-controls="explore-tools-menu"
-              className="flex items-center space-x-1 hover:text-orange-700 transition py-1 text-xs font-semibold"
+              className="flex items-center space-x-1 hover:text-orange-700 transition py-2 text-sm font-medium"
             >
               <span className="max-w-32 truncate sm:max-w-none">{t('exploreTools')}</span>
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
