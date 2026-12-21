@@ -81,7 +81,7 @@ const walk = (dir, out = []) => {
   return out;
 };
 
-const files = [...walk(join(root, 'src')), join(root, 'index.html'), join(root, 'public', 'sw.js')];
+const files = [...walk(join(root, 'src')), ...walk(join(root, 'standalone')), join(root, 'index.html'), join(root, 'public', 'sw.js')];
 const found = new Map();
 for (const file of files) {
   const text = readFileSync(file, 'utf8');

@@ -23,6 +23,9 @@ const formatDate = (iso: string): string => {
   return new Date(Date.UTC(year!, month! - 1, day!)).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 };
 
+export const OFFLINE_SAMPLE_HEADING = 'Try one tool now';
+export const OFFLINE_SAMPLE_FILE = '/downloads/image-resizer-offline.html';
+
 export const OFFLINE_FORM_TOPIC_NOTE = 'Not sure which tools you need? Choose all of them. You can also name tools in the box below.';
 
 /** The written part of the page, in order. The request form follows it on the page. */
@@ -56,6 +59,13 @@ export function offlineSections(): OfflineSection[] {
       paragraphs: [
         'Open any tool and wait for the page to finish loading, then switch off your Wi-Fi or unplug the network cable. Choose a file and use the tool. It keeps working, because the file is handled on your computer and not on a server.',
         'To look closer, open your browser\'s developer tools (press F12), go to the Network tab and use a tool. You will see the page files load, and no request carrying your file. On the live website you will also see requests for advertising and visit counts, and none of them carries your file. You do not have to take our word for it.',
+      ],
+    },
+    {
+      heading: OFFLINE_SAMPLE_HEADING,
+      paragraphs: [
+        'Download the Image resizer as one file and open it by double-click in your browser. Switch your Wi-Fi off, choose a photo and resize it. It works the same with the internet on or off, and the photo stays on your computer.',
+        'This is a sample of one tool in one file. It has none of the advertising or visit counting of the website. The full offline version holds all the tools you ask for and is placed on a computer or a server, so it is more than one file.',
       ],
     },
     {

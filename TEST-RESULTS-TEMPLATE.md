@@ -577,3 +577,7 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 
 ### Globe picture disclosure (21 Dec)
 - [ ] Globe question, Privacy Policy and the offline page all describe the place picture button the same way.
+
+### Offline sample: Image resizer in one file (21 Dec)
+- [ ] Built file exists, opens by double-click with styles, resizes a photo with Wi-Fi off, and shows no network requests.
+- [ ] The download button on /offline-website-version gives the same file.

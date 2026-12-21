@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/copy-pdfjs-assets.mjs && node scripts/build-content-index.mjs && vite",
-    "build": "node scripts/copy-pdfjs-assets.mjs && node scripts/build-content-index.mjs && node scripts/check-offline.mjs && tsc -b && vite build && pnpm run build:static",
+    "build": "node scripts/copy-pdfjs-assets.mjs && node scripts/build-content-index.mjs && node scripts/check-offline.mjs && tsc -b && vite build && pnpm run build:static && pnpm run build:sample",
     "check:content": "node scripts/build-content-index.mjs --check && vite build --ssr src/prerender/shellData.ts --outDir dist-ssr --emptyOutDir && node scripts/check-content-split.mjs",
     "check:text": "vite build --ssr src/prerender/shellData.ts --outDir dist-ssr --emptyOutDir && node scripts/check-page-text.mjs",
     "build:static": "vite build --ssr src/prerender/shellData.ts --outDir dist-ssr --emptyOutDir && node scripts/check-content-split.mjs && node scripts/prerender-shell.mjs",
+    "build:sample": "node scripts/build-sample.mjs",
     "check:offline": "node scripts/check-offline.mjs --check",
     "lint": "oxlint",
     "preview": "vite preview"

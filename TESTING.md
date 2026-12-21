@@ -1799,3 +1799,15 @@ Not run: `tsc`, `vite build`, browser.
 
 - [ ] The Globe video maker privacy question and the Privacy Policy (section 1) say the place picture button sends only the place name to Wikipedia and Wikimedia Commons, and that they can see your internet address.
 - [ ] `/offline-website-version` lists the same wording under "What we checked".
+
+## Offline sample: Image resizer in one file (2026-12-21)
+
+Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does not serve it).
+
+- [ ] `dist/downloads/image-resizer-offline.html` exists and is a single file (no other files beside it needed). Note its size.
+- [ ] Double-click the file: it opens from `file://` with the page styles, the Image resizer heading, presets and the drop area, in a normal browser.
+- [ ] Switch Wi-Fi off. Choose a photo, pick "Passport photo", press Resize: the result shows 413 × 531 px under the limit and Download saves a .jpg.
+- [ ] DevTools Network tab (F12) while using it: no request other than the file itself.
+- [ ] On `/offline-website-version` the "Try one tool now" section shows the download button, and the downloaded file is the same one.
+- [ ] The result looks the same as the Image resizer on the website (fields, presets, wording).
+

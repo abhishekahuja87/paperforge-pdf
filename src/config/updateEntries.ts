@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-21',
+    path: '/offline-website-version',
+    tool: 'Offline website version',
+    title: 'Download the Image resizer as one offline file',
+    summary: 'A single file that opens by double-click and resizes photos to a KB limit with no internet. Try it with your Wi-Fi off before asking for the full offline version.',
+  },
+  {
+    date: '2026-12-21',
     path: '/globe-video-maker',
     tool: 'Globe video maker',
     title: 'Clearer note on the place picture button',
