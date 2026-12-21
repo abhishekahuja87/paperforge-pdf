@@ -22,6 +22,9 @@ export const PrivacyPage: React.FC = () => {
         <p>
           Calculators, converters, the word counter and the password generator run entirely in your browser: the numbers and text you enter are not sent to MyDailyUtils, and generated passwords are neither sent nor stored. Document digitization downloads its OCR worker, engine and English language model from this site. Recognition runs in the browser on the edited document; images and recognized text are not uploaded for OCR. Browser or network caches may retain the downloaded engine and model, but not the selected document through this feature.
         </p>
+        <p>
+          If your school, office or business cannot send documents to outside websites at all, you can ask for an <Link to="/offline-website-version" className="font-semibold text-indigo-700 underline">offline website version</Link>: a copy of the tools kept on your own computer or server, which loads nothing from other sites.
+        </p>
       </section>
 
       <section className="space-y-3">

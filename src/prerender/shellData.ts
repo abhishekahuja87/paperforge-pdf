@@ -16,6 +16,7 @@ import { getTopics } from '../config/topics';
 import { EDITORIAL } from '../content/editorial';
 import { TRUST } from '../content/trust';
 import { FREE_NO_LIMITS } from '../content/freeNoLimits';
+import { OFFLINE_VERSION, offlineSections } from '../content/offlineVersion';
 import { HUB_EXTRAS } from '../content/hubExtras';
 import { HUBS } from '../content/hubs';
 import { HUB_FAQS } from '../content/hubFaqs';
@@ -454,6 +455,10 @@ function buildShellPages(): ShellPage[] {
     info('/editorial-policy', EDITORIAL.title, EDITORIAL.subtitle, EDITORIAL.description, EDITORIAL.sections),
     info('/why-trust-us', TRUST.title, TRUST.subtitle, TRUST.description, TRUST.sections),
     info(FREE_NO_LIMITS.path, FREE_NO_LIMITS.title, FREE_NO_LIMITS.subtitle, FREE_NO_LIMITS.description, FREE_NO_LIMITS.sections),
+    info(OFFLINE_VERSION.path, OFFLINE_VERSION.title, OFFLINE_VERSION.subtitle, OFFLINE_VERSION.description, [
+      ...offlineSections(),
+      { heading: 'Ask for the offline version', paragraphs: ['Use the request form on this page: your name, email, the kind of place, how many computers and which tools you need, either all of them or chosen topics. We reply by email.'] },
+    ]),
     ...HUBS.map((hub) => {
       const ids = COLLECTIONS.find((collection) => collection.id === hub.collection)?.tools ?? [];
       const listed = ids.map((id) => TOOLS.find((tool) => tool.id === id)).filter((tool): tool is ToolItem => Boolean(tool && tool.isAvailable));

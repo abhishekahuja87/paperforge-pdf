@@ -52,6 +52,7 @@ const DisplayStudioPage = lazy(() => import('./pages/DisplayStudioPage').then((m
 const PosInvoiceStudioPage = lazy(() => import('./pages/PosInvoiceStudioPage').then((m) => ({ default: m.PosInvoiceStudioPage })));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
 const HubPage = lazy(() => import('./pages/HubPage').then((m) => ({ default: m.HubPage })));
+const OfflineVersionPage = lazy(() => import('./pages/OfflineVersionPage').then((m) => ({ default: m.OfflineVersionPage })));
 const FreeNoLimitsPage = lazy(() => import('./pages/FreeNoLimitsPage').then((m) => ({ default: m.FreeNoLimitsPage })));
 const TrustPage = lazy(() => import('./pages/TrustPage').then((m) => ({ default: m.TrustPage })));
 const EditorialPolicyPage = lazy(() => import('./pages/EditorialPolicyPage').then((m) => ({ default: m.EditorialPolicyPage })));
@@ -152,6 +153,7 @@ export const App: React.FC = () => {
               <Route path="/editorial-policy" element={<EditorialPolicyPage />} />
               <Route path="/why-trust-us" element={<TrustPage />} />
               <Route path="/free-no-limits" element={<FreeNoLimitsPage />} />
+              <Route path="/offline-website-version" element={<OfflineVersionPage />} />
               {COURT_PAGES.map((page) => <Route key={page.path} path={page.path} element={<CourtSportPage page={page} />} />)}
               {FIXTURE_PAGES.map((page) => <Route key={page.path} path={page.path} element={<FixturePage page={page} />} />)}
               {GLOBE_PAGES.map((page) => <Route key={page.path} path={page.path} element={<GlobePurposePage key={page.path} page={page} />} />)}

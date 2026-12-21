@@ -1785,3 +1785,13 @@ Not run: `tsc`, `vite build`, browser.
 - [ ] `/guides/how-to-print-a-pdf-as-a-booklet` and `/guides/how-to-fill-out-a-pdf-form-on-your-computer` open, show their "Try it" tool links, and every statement matches the tool.
 - [ ] `/resize-pdf-page-size` has the "Legal or Letter PDF to A4" question; `/tambola-ticket-generator` has the "random tambola number generator" question; `/make-pdf-fillable` has "Filling in a form, not building one".
 - [ ] Home search finds Fill PDF for "fill out pdf on computer", Tambola for "housie ticket generator", the circular tool for "staff circular", the address label sheet for "address labels", and Resize PDF for "legal to a4 converter".
+
+## Offline website version page (2026-12-21)
+
+- [ ] `/offline-website-version` opens from the footer ("Offline website version"), the home page line under the promise tags, the Privacy Policy (section 1) and the "Why trust us" page.
+- [ ] The "What we checked" section shows today's date, the file count and four items that reach other sites, each with what is sent and what the offline version does about it.
+- [ ] Request form: "All tools" is the default; "Only some topics" shows one tick box per topic; sending with name and email shows "Request sent" and the form clears; a failed send shows a message and keeps what was typed.
+- [ ] Switch the internet off after a tool has loaded and use it with a file: it still works (the page's own test).
+- [ ] `node scripts/check-offline.mjs --check` passes; adding a `fetch('https://...')` to any file makes it fail until the file is listed.
+- [ ] View source of the built `/offline-website-version/index.html`: the text and the check result are in the page, and the page is in `sitemap.xml`.
+
