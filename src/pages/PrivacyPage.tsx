@@ -20,6 +20,9 @@ export const PrivacyPage: React.FC = () => {
           The website loads pages and third-party resources. PDF tools load the PDF library’s supporting files (font maps, standard fonts and image decoders) from MyDailyUtils itself when a document needs them; they are not requested from another site, and the selected PDF is not sent anywhere for processing. Local file processing does not mean the website is offline or makes no network requests.
         </p>
         <p>
+          One tool has an optional button that contacts another site. In the Globe video maker, “Use a picture of this place” sends only the place name to Wikipedia and Wikimedia Commons to find a free picture, and only when you tap it. Like any website you open, they can also see your internet address. Nothing else from that tool is sent.
+        </p>
+        <p>
           Calculators, converters, the word counter and the password generator run entirely in your browser: the numbers and text you enter are not sent to MyDailyUtils, and generated passwords are neither sent nor stored. Document digitization downloads its OCR worker, engine and English language model from this site. Recognition runs in the browser on the edited document; images and recognized text are not uploaded for OCR. Browser or network caches may retain the downloaded engine and model, but not the selected document through this feature.
         </p>
         <p>

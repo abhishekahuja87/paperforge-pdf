@@ -1795,3 +1795,7 @@ Not run: `tsc`, `vite build`, browser.
 - [ ] `node scripts/check-offline.mjs --check` passes; adding a `fetch('https://...')` to any file makes it fail until the file is listed.
 - [ ] View source of the built `/offline-website-version/index.html`: the text and the check result are in the page, and the page is in `sitemap.xml`.
 
+## Globe picture disclosure (2026-12-21)
+
+- [ ] The Globe video maker privacy question and the Privacy Policy (section 1) say the place picture button sends only the place name to Wikipedia and Wikimedia Commons, and that they can see your internet address.
+- [ ] `/offline-website-version` lists the same wording under "What we checked".
