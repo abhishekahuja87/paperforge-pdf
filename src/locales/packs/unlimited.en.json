@@ -366,6 +366,12 @@
             "Draw the fields slightly smaller than the space on the page, give each field a short, clear name, and group tick boxes by name such as Option1 and Option2. For a long answer turn on several lines.",
             "Test the file before you send it: open it, type in every field, and check that nothing overlaps the printed text. Use Fill PDF to try it, then share the original fillable version."
           ]
+        },
+        {
+          "heading": "Filling in a form, not building one",
+          "paragraphs": [
+            "Make PDF Fillable builds the boxes. To type into a form that someone else sent you, to fill out a PDF on your computer or to add text to a scan, open Fill PDF instead. If you make a form fillable here, you can then fill it in with Fill PDF and send it."
+          ]
         }
       ]
     },

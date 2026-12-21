@@ -129,6 +129,10 @@
           "Yes. Choose Custom (mm) and type the width and height, for example a local legal or foolscap size your office uses. Measure a sheet of the paper if you are not sure."
         ],
         [
+          "How do I change a Legal or Letter PDF to A4?",
+          "Choose the PDF, pick A4 under the paper size and leave the fit on Fit, so the whole page is kept and nothing is trimmed. Every page is placed on an A4 sheet. A Legal page is taller than A4, so Fit shrinks it slightly and leaves empty space at the sides. Fill would cover the sheet but trim the edges. Open the result once to check the small text."
+        ],
+        [
           "Is my file uploaded anywhere?",
           "No. Resize PDF Page Size runs in your browser on your own device, so your file is not sent to {{siteName}} or anyone else."
         ]

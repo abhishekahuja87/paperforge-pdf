@@ -562,3 +562,9 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 - [ ] Flashcard deck survives a refresh; Start again restores the sample.
 - [ ] Name and logo print on every page of the planner, meal planner and health log; no room message below 10 mm margin.
 - [ ] Binding edge shifts content 12 mm on meal planner, health log and record sheets (preview and PDF).
+
+### Search Console follow-up: copy and guides (21 Dec)
+- [ ] Kho kho page text gives the free zone, first cross lane and lane spacing and matches the drawing.
+- [ ] The booklet and fill-out-a-PDF guides open with working "Try it" links.
+- [ ] New FAQs on Resize PDF Page Size, Tambola and Make PDF Fillable show on those pages.
+- [ ] Home search finds the tools by the new phrases (fill out pdf on computer, housie ticket generator, staff circular, address labels, legal to a4 converter).

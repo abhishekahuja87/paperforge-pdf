@@ -539,4 +539,54 @@ export const TOOL_GUIDES: Guide[] = [
       ] },
     ],
   },
+  {
+    slug: "how-to-print-a-pdf-as-a-booklet",
+    title: "How to print a PDF as a booklet: A5 from A4 paper, folded and stapled",
+    description: "Put a PDF in booklet order, print it double-sided on A4 or Letter, then fold and staple it into a booklet. Free, with no sign-up.",
+    tools: ["pdf-booklet-maker", "resize-pdf-page-size", "organize-pdf"],
+    sections: [
+      { heading: "Why a normal print does not work", paragraphs: [
+        "A booklet is a stack of sheets folded in half, so the pages cannot be printed in their reading order. The first and last pages share a sheet, then the second and the second-to-last, and so on. Printing pages 1 and 2 side by side would give a booklet that reads in the wrong order once it is folded.",
+      ] },
+      { heading: "Steps", paragraphs: [
+        "Open the Booklet Maker and choose your PDF. Pick the paper you will print on, such as A4 or Letter. Each sheet is printed landscape with two pages on a side, and folding it in half gives pages half that size, so A4 sheets make an A5 booklet and Letter sheets make a half-letter booklet.",
+        "Look at the page list before you print. It shows which pages fall on the front and the back of every sheet, so a 16-page booklet starts with 16 and 1 on the first front and 2 and 15 on its back. Then tap Make booklet and Save PDF.",
+      ] },
+      { heading: "Printing it right", paragraphs: [
+        "Choose double-sided printing and flip on the short edge. Print at 100% or Actual size, not Fit to page, so the pages are not shrunk a second time. Fold the whole stack in half and staple along the fold.",
+        "If your printer prints one side only, choose One side only. The file puts all the fronts first and all the backs after them, and the tool gives the page ranges to print in two runs. Print one test sheet first; if the back comes out upside down, use the switches that appear and make the booklet again.",
+      ] },
+      { heading: "Page counts, thick booklets and a back cover", paragraphs: [
+        "Each sheet holds four pages, so the count is rounded up to a multiple of 4 and blank pages are added at the end. The tool tells you how many pages to add or remove so that none is left blank. If your last page is a back cover, turn on Keep the last page as the back cover and the blanks go just before it.",
+        "More than about 8 to 10 sheets folded together will not lie flat. For a thick booklet, choose Fold as sets of 4 to 8 sheets. Each set is folded on its own and the sets are stacked in order, which is how printed books are bound.",
+      ] },
+      { heading: "Privacy", paragraphs: [
+        "The PDF is read and arranged in your browser and is never uploaded. There is no page limit or file size limit.",
+      ] },
+    ],
+  },
+  {
+    slug: "how-to-fill-out-a-pdf-form-on-your-computer",
+    title: "How to fill out a PDF form on your computer, even a scanned one",
+    description: "Type into a PDF form, tick boxes, add today's date, or place text on a flat PDF or scan, then save the filled file. Free, with no sign-up.",
+    tools: ["fill-pdf", "sign-pdf", "make-pdf-fillable"],
+    sections: [
+      { heading: "Two kinds of PDF form", paragraphs: [
+        "A fillable PDF has boxes built into the file, so most PDF viewers let you type into them. A flat PDF or a scan has no boxes: the lines are only printed on the page, and most viewers cannot type on those at all. Fill PDF handles both.",
+      ] },
+      { heading: "Steps", paragraphs: [
+        "Open Fill PDF and choose the form from your computer or phone. It opens in the page and is not uploaded. If the form has fields, they are listed: type into each one, tick the boxes and pick from the lists. If it is a flat PDF or a scan, pick Text, Tick or Cross and tap the page where the answer goes.",
+        "Use the Today's date button to avoid typing the date. Zoom in for small boxes, and drag anything you placed if it needs to move. Keep Lock the filled fields on so every viewer shows your answers.",
+      ] },
+      { heading: "Before you send it", paragraphs: [
+        "Download the filled PDF and open it once to check every page. If the form also needs a signature, use Sign PDF on the filled file.",
+      ] },
+      { heading: "If you send the same form often", paragraphs: [
+        "Make it fillable once with Make PDF Fillable, so the people who fill it in get real boxes to type in. That is the opposite job: it builds a form, while Fill PDF fills one in.",
+      ] },
+      { heading: "Privacy", paragraphs: [
+        "The form stays in your browser and the new PDF is made on your device. Nothing is uploaded to MyDailyUtils.",
+      ] },
+    ],
+  },
 ];
