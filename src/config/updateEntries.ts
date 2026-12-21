@@ -18,6 +18,20 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-21',
+    path: '/kho-kho-court-size',
+    tool: 'Kho kho court size',
+    title: 'Lane spacing and free zone now written in the text',
+    summary: 'The page now gives the 1.5 m free zone, the first cross lane 2.55 m from the post line and 2.3 m between lanes, in metres and feet, to match the drawing.',
+  },
+  {
+    date: '2026-12-21',
+    path: '/guides',
+    tool: 'Guides',
+    title: 'How to print a PDF as a booklet, and how to fill out a PDF form',
+    summary: 'Two step-by-step guides with links to the Booklet Maker and Fill PDF. The Legal-to-A4 and tambola number generator questions are answered on their tool pages, and Make PDF Fillable points to Fill PDF.',
+  },
+  {
     date: '2026-12-16',
     path: '/',
     tool: 'Home page',

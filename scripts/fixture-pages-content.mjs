@@ -102,8 +102,8 @@ function knockoutContent(page) {
   const first = knockoutFirstRound(teams);
   const roundsInfo = Array.from({ length: totalRounds }, (_, r) => ({ ties: size / 2 ** (r + 1) })).map((x) => ({ ...x, name: roundName(x.ties) }));
   const realFirst = first.filter((t) => t.a && t.b);
-  const title = `Knockout Bracket for ${n} Teams: Draw, Byes and Match List`;
-  const subtitle = `Knockout bracket for ${n} teams: ${n - 1} matches in ${totalRounds} rounds${byes ? `, with ${byes} ${byes === 1 ? 'bye' : 'byes'}` : ''}. Seeded so the top teams meet late. Copy it and pick the winners.`;
+  const title = `Knockout Fixture for ${n} Teams: Bracket, Byes and Match List`;
+  const subtitle = `Knockout fixture and bracket for ${n} teams: ${n - 1} matches in ${totalRounds} rounds${byes ? `, with ${byes} ${byes === 1 ? 'bye' : 'byes'}` : ''}. Seeded so the top teams meet late. Copy it and pick the winners.`;
   const steps = [
     ['Type your team names', `Open the Format list and choose Knockout bracket. Type your ${n} teams, one on each line, strongest first, because the order is the seeding.`],
     ['Read the first round', byes ? `The top ${byes} ${byes === 1 ? 'seed has' : 'seeds have'} a bye and go straight to the second round. The other teams play in the first round.` : `${n} is a power of 2, so every team plays in the first round and no one has a bye.`],

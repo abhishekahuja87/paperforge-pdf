@@ -1778,3 +1778,10 @@ Not run: `tsc`, `vite build`, browser.
 - [ ] Home page at 1440 and 375: brand-coloured band with the headline, search box and (on a laptop) the drawing, the five white promise tags on one row (laptop), 17 topic tiles and a solid orange request tile over its lower edge, popular tools, then one section per topic with a white card for every tool; colour only on the icons, and on the card border on hover. No sideways scroll. Typing in the search box still filters the tools.
 - [ ] Every topic page (17, from the home tiles) at 1440 and 375: coloured band with the headline, tags and (on a laptop) the topic's drawing; all tools come straight after it, four in a row on a laptop and one on a phone; then the task table (stacked on a phone), ideas, text, guides, questions that open and close, and related topics. No sideways scroll.
 - [ ] Any tool page: Focus mode is a plain button beside Pin, the main button is the only solid orange one, How to use steps have dark numbers. The tool itself works as before.
+
+## Search Console follow-up: copy and guides (2026-12-21)
+
+- [ ] `/kho-kho-court-size`: the FAQ, the "at a glance" text and the marking steps give the 1.5 m free zone, 2.55 m to the first cross lane and 2.3 m between lanes, and no text says the drawing shows only the outer rectangle.
+- [ ] `/guides/how-to-print-a-pdf-as-a-booklet` and `/guides/how-to-fill-out-a-pdf-form-on-your-computer` open, show their "Try it" tool links, and every statement matches the tool.
+- [ ] `/resize-pdf-page-size` has the "Legal or Letter PDF to A4" question; `/tambola-ticket-generator` has the "random tambola number generator" question; `/make-pdf-fillable` has "Filling in a form, not building one".
+- [ ] Home search finds Fill PDF for "fill out pdf on computer", Tambola for "housie ticket generator", the circular tool for "staff circular", the address label sheet for "address labels", and Resize PDF for "legal to a4 converter".

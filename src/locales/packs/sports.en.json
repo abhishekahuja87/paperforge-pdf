@@ -123,7 +123,7 @@
       ],
       [
         "Add the lanes and poles",
-        "Mark the central lane 0.3 m wide and the 8 cross lanes 0.35 m wide each. Fix the two poles 1.2 m high, which is the lower value of the 120 to 125 cm range."
+        "Mark a free zone 1.5 m deep at each end, then the central lane 0.3 m wide. Mark the first cross lane 2.55 m from each post line and the 8 cross lanes 0.35 m wide each, 2.3 m apart. Fix the two poles 1.2 m high, which is the lower value of the 120 to 125 cm range."
       ],
       [
         "Check against your rules",
@@ -828,7 +828,7 @@
         ],
         [
           "How wide are the central lane and the cross lanes?",
-          "The central lane is 0.3 m (11.8 in) wide and each of the 8 cross lanes is 0.35 m (1 ft 1.8 in) wide. The source we used gives the number and width of the cross lanes, but not the spacing between them, so the drawing shows only the outer rectangle."
+          "The central lane is 0.3 m (11.8 in) wide and each of the 8 cross lanes is 0.35 m (1 ft 1.8 in) wide. The first cross lane is 2.55 m (8 ft 4.4 in) from each post line, and the cross lanes are 2.3 m (7 ft 6.6 in) apart. The drawing shows every lane at its true width with these sizes written on it."
         ],
         [
           "How high are the kho kho poles?",
@@ -1979,7 +1979,7 @@
           "paragraphs": [
             "A kho kho ground is a rectangle 27 m (88 ft 7 in) long and 16 m (52 ft 5.9 in) wide. The central lane is 0.3 m (11.8 in) wide, each of the 8 cross lanes is 0.35 m (1 ft 1.8 in) wide, and the two poles are 120 to 125 cm high. The diagonal of the ground is 31.38 m (102 ft 11.6 in).",
             "In area, the ground is 432 square metres, or about 4,650 square feet. Leave extra room around it for the players and officials, because the playing area alone needs a plot of about 90 ft by 55 ft.",
-            "These figures come from the source listed at the end of the guide, and the date they were checked is shown there. The source gives the number and width of the cross lanes but not the spacing between them, so this page does not show it."
+            "These figures come from the source listed at the end of the guide, and the date they were checked is shown there. Behind each pole there is a free zone 1.5 m (4 ft 11.1 in) deep. The first cross lane is 2.55 m (8 ft 4.4 in) from the post line, and the 8 cross lanes are 2.3 m (7 ft 6.6 in) apart. Check: 2 × 2.55 m + 8 × 0.35 m + 7 × 2.3 m = 24 m, the length between the two post lines."
           ]
         },
         {

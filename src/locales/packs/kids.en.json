@@ -187,6 +187,10 @@
           "Press Call next number. A random number from 1 to 90 that has not been called is shown large, with a traditional call for many numbers such as Two little ducks for 22. The board shows everything called so far. You can undo the last number if you called one by mistake."
         ],
         [
+          "Can I use this as a random tambola number generator?",
+          "Yes. Press Call next number and a random number from 1 to 90 that has not been called yet is shown, so no number repeats in a game. It is the same as drawing from a bag, and the board shows everything called so far. Use the tickets from the same page, or any printed tickets."
+        ],
+        [
           "Can the caller read the numbers aloud?",
           "Yes, if your browser supports it. Switch on Voice and each new number is spoken. It is off to begin with so that it does not make a noise unexpectedly."
         ],
