@@ -51,6 +51,10 @@ export const HomeTopBanner: React.FC<HomeTopBannerProps> = ({ query, onQueryChan
           </label>
 
           <PromiseTags className="mt-5" onDark />
+          <p className="mt-3 text-sm text-orange-100">
+            {t('homeOffline.text', { defaultValue: 'Need the tools with no internet?' })}{' '}
+            <Link to="/offline-website-version" className="font-semibold text-white underline underline-offset-2">{t('homeOffline.link', { defaultValue: 'Get the offline website version' })}</Link>
+          </p>
         </div>
         <HeroArt className="hidden h-auto w-full max-w-[30rem] justify-self-end lg:block" />
         </div>

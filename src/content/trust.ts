@@ -61,6 +61,7 @@ export const TRUST = {
       heading: 'What the offline copy is',
       paragraphs: [
         'If you install the site on your phone, a small background script saves copies of this site\'s own pages and files in your browser so tools can open without a connection. It never saves the files you choose and never touches content from other sites such as advertising or analytics. Clearing your browser\'s site data removes it.',
+        'Schools, offices and other organisations that cannot send documents to outside websites can ask for an offline website version: a copy of the tools to keep on their own computer or server, with a dated check of what the code can reach. See the Offline website version page.',
       ],
     },
   ] as TrustSection[],

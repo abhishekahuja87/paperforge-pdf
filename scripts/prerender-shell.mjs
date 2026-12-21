@@ -120,6 +120,7 @@ function shellBody(page, groups, text, site) {
     ...(page.path === '/guides' ? [] : [{ path: '/guides', title: 'Guides', description: '' }]),
     { path: '/about', title: text.about, description: '' },
     { path: '/free-no-limits', title: 'Free, no limits', description: '' },
+    { path: '/offline-website-version', title: 'Offline website version', description: '' },
     { path: '/whats-new', title: text.whatsNew, description: '' },
     { path: '/editorial-policy', title: text.editorialPolicy, description: '' },
     { path: '/why-trust-us', title: text.whyTrustUs || 'Why trust us', description: '' },

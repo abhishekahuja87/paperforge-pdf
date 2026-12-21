@@ -568,3 +568,9 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 - [ ] The booklet and fill-out-a-PDF guides open with working "Try it" links.
 - [ ] New FAQs on Resize PDF Page Size, Tambola and Make PDF Fillable show on those pages.
 - [ ] Home search finds the tools by the new phrases (fill out pdf on computer, housie ticket generator, staff circular, address labels, legal to a4 converter).
+
+### Offline website version page (21 Dec)
+- [ ] Page opens from the footer, home page, Privacy Policy and Why trust us; the check result shows the date and four outside items.
+- [ ] Request form sends (all tools and chosen topics) and shows the sent message; errors keep what was typed.
+- [ ] Tools keep working with the internet switched off after loading.
+- [ ] `node scripts/check-offline.mjs --check` passes.

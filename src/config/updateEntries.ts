@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-21',
+    path: '/offline-website-version',
+    tool: 'Offline website version',
+    title: 'Ask for an offline copy of the tools',
+    summary: 'Schools, offices and anyone who cannot send files to outside websites can request a copy to keep on their own computer or server. The page shows a dated check of what the code can reach and how to test it with the internet off.',
+  },
+  {
+    date: '2026-12-21',
     path: '/kho-kho-court-size',
     tool: 'Kho kho court size',
     title: 'Lane spacing and free zone now written in the text',

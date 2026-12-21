@@ -13,6 +13,7 @@ export const TrustPage: React.FC = () => (
     ))}
     <p>
       See also <Link to="/guides/how-to-check-a-tool-keeps-your-files-private" className="font-semibold text-indigo-700 underline">how to check a tool keeps your files private</Link>,{' '}
+      <Link to="/offline-website-version" className="font-semibold text-indigo-700 underline">the offline website version</Link>,{' '}
       <Link to="/privacy" className="font-semibold text-indigo-700 underline">Privacy Policy</Link>,{' '}
       <Link to="/editorial-policy" className="font-semibold text-indigo-700 underline">how we check our tools</Link>,{' '}
       <Link to="/whats-new" className="font-semibold text-indigo-700 underline">What&apos;s new</Link> and{' '}
