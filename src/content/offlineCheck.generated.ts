@@ -52,7 +52,7 @@ export const OFFLINE_CHECK = {
     },
     {
       "file": "src/lib/globe/placePicture.ts",
-      "what": "Only when you tap the button in the Globe video maker, asks Wikipedia and Wikimedia Commons for a picture of the place you named. Only the place name is sent.",
+      "what": "Only when you tap the button in the Globe video maker, asks Wikipedia and Wikimedia Commons for a picture of the place you named. Only the place name is sent, though like any website they can also see your internet address.",
       "offline": "Left out; you add your own pictures."
     }
   ]

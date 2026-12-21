@@ -574,3 +574,6 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 - [ ] Request form sends (all tools and chosen topics) and shows the sent message; errors keep what was typed.
 - [ ] Tools keep working with the internet switched off after loading.
 - [ ] `node scripts/check-offline.mjs --check` passes.
+
+### Globe picture disclosure (21 Dec)
+- [ ] Globe question, Privacy Policy and the offline page all describe the place picture button the same way.

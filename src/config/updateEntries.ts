@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-21',
+    path: '/globe-video-maker',
+    tool: 'Globe video maker',
+    title: 'Clearer note on the place picture button',
+    summary: 'The page and the Privacy Policy now say that "Use a picture of this place" sends only the place name to Wikipedia and Wikimedia Commons, only when you tap it, and that they can see your internet address.',
+  },
+  {
+    date: '2026-12-21',
     path: '/offline-website-version',
     tool: 'Offline website version',
     title: 'Ask for an offline copy of the tools',

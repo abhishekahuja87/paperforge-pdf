@@ -54,7 +54,7 @@
         ],
         [
           "Is anything uploaded anywhere?",
-          "No. The globe is drawn and the video is recorded on your own device, so your places and video are not sent to {{siteName}} or anyone else. The one exception is the Use a picture of this place button: it sends only the place name to Wikipedia to find a free picture, and only when you tap it."
+          "No. The globe is drawn and the video is recorded on your own device, so your places and video are not sent to {{siteName}} or anyone else. The one exception is the Use a picture of this place button: it sends only the place name to Wikipedia and Wikimedia Commons to find a free picture, and only when you tap it. As with any website you open, they can also see your internet address."
         ]
       ]
     }
