@@ -1811,3 +1811,13 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] On `/offline-website-version` the "Try one tool now" section shows the download button, and the downloaded file is the same one.
 - [ ] The result looks the same as the Image resizer on the website (fields, presets, wording).
 
+## Address labels: From name and templates (2026-12-22)
+
+- [ ] /address-label-printable: type "Sharma Stores" in the From box (in the options, not Name and logo); every label shows a thin line and "From: Sharma Stores" at the bottom, and the preview and the PDF match.
+- [ ] Add a logo under Name and logo: it prints top right; with Black band or Fresh green it moves to the bottom right and the From line stops before it.
+- [ ] Six templates appear above the options (Classic, Soft grey, Black band greyscale; Business blue, Festive maroon, Fresh green in colour). Picking one changes colours, typeface, border, accent and size but keeps the typed addresses; the picked one is highlighted until any of those is changed.
+- [ ] Print Classic, Soft grey and Black band on a black and white printer or preview: all text readable, the band is dark grey with white "TO:".
+- [ ] Colour accent select (None, Band at the top, Stripe on the left, Line under the heading) works on other label sheets too (name tags, spice jars, gift tags, place cards): nothing overlaps at small, medium and large text.
+- [ ] A long address (6 slash parts, or one very long line) stays inside the label and never touches the From line.
+- [ ] 375px: the template cards wrap two per row and the section opens with the others.
+

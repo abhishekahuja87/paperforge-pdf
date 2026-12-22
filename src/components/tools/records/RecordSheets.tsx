@@ -20,7 +20,8 @@ import { kindLinkState, showPreviewSoon, useShowPreviewOnArrival } from '../../.
 import { resolveTheme } from '../../../lib/paper/style';
 import { FONTS, THEMES } from '../../../lib/records/theme';
 import type { Common, Family, Field, SheetDef, Values } from '../../../lib/records';
-import { LIST_CHARS_PER_LINE, MAX_TEXT } from '../../../lib/records/types';
+import { LIST_CHARS_PER_LINE, MAX_TEXT, type SheetTemplate } from '../../../lib/records/types';
+import { TemplatePicker } from './TemplatePicker';
 import { Slider, Toggle } from '../../common/PanelKit';
 import { SheetPreview } from '../paper/SheetPreview';
 import { generateFileName } from '../../../lib/pdf/naming';
@@ -74,9 +75,17 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
   const landscape = landscapeFor[def.id] ?? def.landscape;
   const common: Common = { ...paper, landscape };
   const pages = useMemo(() => def.build(values, common), [def, values, paper, landscape]); // eslint-disable-line react-hooks/exhaustive-deps
+  /** The template that matches the current look and options exactly, if any; changing anything afterwards un-highlights it. */
+  const activeTemplate = def.templates?.find((template) => template.look.theme === paper.theme && template.look.font === (paper.font ?? 'sans') && template.look.weight === paper.weight && Object.entries(template.values).every(([key, value]) => values[key] === value))?.id;
   const current = pages[Math.min(index, pages.length - 1)]!;
   const setValue = (key: string, value: string | number | boolean) => { setValuesById((all) => { const next = { ...all[def.id]!, [key]: value }; saveValues(def, next); return { ...all, [def.id]: next }; }); setIndex(0); };
   const setPaperValue = (patch: Partial<typeof paper>) => { setPaper((p) => ({ ...p, ...patch })); setIndex(0); };
+  /** Sets a template's colours, typeface and line weight, and its options for this sheet. Typed text is left alone. */
+  const applyTemplate = (template: SheetTemplate) => {
+    setPaper((p) => ({ ...p, ...template.look }));
+    setValuesById((all) => { const next = { ...all[def.id]!, ...template.values }; saveValues(def, next); return { ...all, [def.id]: next }; });
+    setIndex(0);
+  };
 
   useShowPreviewOnArrival('rec-print');
   const themeId = resolveTheme({ tone: paper.tone, theme: paper.theme, font: paper.font }).id;
@@ -177,6 +186,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
           </MakerSection>
 
           <MakerSection step={2} title={def.label} summary={fieldSummary} openOnDesktop rememberAs="rec-fields">
+            {def.templates && <TemplatePicker templates={def.templates} activeId={activeTemplate} onPick={applyTemplate} />}
             <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2 xl:grid-cols-3">
               {def.fields.map(renderField)}
             </div>
