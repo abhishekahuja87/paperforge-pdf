@@ -239,6 +239,17 @@
       "placeholder": "https://...",
       "hint": "Paste any web address, such as a form, a booking page or an offer page.",
       "figures": "none"
+    },
+    "upi": {
+      "label": "Pay us (UPI ID)",
+      "headline": "Pay us here",
+      "scanLabel": "Scan with any UPI app",
+      "subline": "Check the name before you pay",
+      "caption": "Pay us",
+      "reviewsWord": "Reviews",
+      "placeholder": "yourshop@upi",
+      "hint": "Type your UPI ID exactly as it shows in your payment app. The name on the sign comes from your business name, so fill that in too. The UPI ID is not saved on this device.",
+      "figures": "none"
     }
   },
   "follow": {
@@ -278,5 +289,365 @@
       "instagram",
       "whatsapp"
     ]
+  },
+  "cafe": {
+    "label": "Cafe and restaurant",
+    "hint": "Four codes: Google review, Zomato rating, Instagram and your menu. Cream and brown, printed on A5.",
+    "theme": "cream",
+    "border": "corners",
+    "headline": "Loved the food?",
+    "scanLabel": "Scan to review, follow or see the menu",
+    "subline": "Tell us what you think and see what is new",
+    "tagline": "Thank you for dining with us",
+    "platforms": [
+      "google",
+      "zomato",
+      "instagram",
+      "menu"
+    ],
+    "captions": [
+      "Review us on Google",
+      "Rate us on Zomato",
+      "Follow on Instagram",
+      "See our menu"
+    ],
+    "size": "a5"
+  },
+  "salon": {
+    "label": "Salon and spa",
+    "hint": "Three codes: Google review, Instagram and WhatsApp booking. Plum and gold.",
+    "theme": "plum",
+    "border": "double",
+    "headline": "Looking good? Tell the world!",
+    "scanLabel": "Scan to review, follow or book",
+    "subline": "Offers, styles and appointments",
+    "tagline": "Thank you for visiting us",
+    "platforms": [
+      "google",
+      "instagram",
+      "whatsapp"
+    ],
+    "captions": [
+      "Review us on Google",
+      "Follow on Instagram",
+      "Book on WhatsApp"
+    ]
+  },
+  "clinic": {
+    "label": "Clinic and dental",
+    "hint": "Two codes: Google review and WhatsApp appointment. Calm blue.",
+    "theme": "sky",
+    "border": "rounded",
+    "headline": "Your feedback helps us care better",
+    "scanLabel": "Scan to review or book",
+    "subline": "Reviews help others find us",
+    "tagline": "Thank you for trusting us",
+    "platforms": [
+      "google",
+      "whatsapp"
+    ],
+    "captions": [
+      "Review us on Google",
+      "Book on WhatsApp"
+    ]
+  },
+  "shop": {
+    "label": "Shop and showroom",
+    "hint": "Four codes: Google review, Facebook, Instagram and WhatsApp. Orange and white, printed on A5.",
+    "theme": "orange",
+    "border": "dotted",
+    "headline": "Loved it here?",
+    "scanLabel": "Scan to review, follow or chat",
+    "subline": "New arrivals and offers every week",
+    "tagline": "Thank you for shopping with us",
+    "platforms": [
+      "google",
+      "facebook",
+      "instagram",
+      "whatsapp"
+    ],
+    "captions": [
+      "Review us on Google",
+      "Follow on Facebook",
+      "Follow on Instagram",
+      "Chat on WhatsApp"
+    ],
+    "size": "a5"
+  },
+  "gym": {
+    "label": "Gym and fitness",
+    "hint": "Four codes: Google review, Instagram, YouTube and WhatsApp enquiry. Black and gold, printed on A5.",
+    "theme": "black",
+    "border": "single",
+    "headline": "Train with us",
+    "scanLabel": "Scan to review, follow or enquire",
+    "subline": "Reviews, workouts and updates",
+    "tagline": "Show up. Train. Repeat.",
+    "platforms": [
+      "google",
+      "instagram",
+      "youtube",
+      "whatsapp"
+    ],
+    "captions": [
+      "Review us on Google",
+      "Follow on Instagram",
+      "Watch on YouTube",
+      "Enquire on WhatsApp"
+    ],
+    "size": "a5"
+  },
+  "classes": {
+    "label": "Coaching, school and classes",
+    "hint": "Three codes: Google review, WhatsApp enquiry and Instagram. Green and gold.",
+    "theme": "green",
+    "border": "double",
+    "headline": "Help other parents find us",
+    "scanLabel": "Scan to review or enquire",
+    "subline": "Batches, admissions and updates",
+    "tagline": "Thank you for your trust",
+    "platforms": [
+      "google",
+      "whatsapp",
+      "instagram"
+    ],
+    "captions": [
+      "Review us on Google",
+      "Enquire on WhatsApp",
+      "Follow on Instagram"
+    ]
+  },
+  "stay": {
+    "label": "Hotel and homestay",
+    "hint": "Four codes: Google review, TripAdvisor, Instagram and WhatsApp. Navy and gold, printed on A5.",
+    "theme": "darkgold",
+    "border": "double",
+    "headline": "How was your stay?",
+    "scanLabel": "Scan to review, follow or message",
+    "subline": "Your review helps future guests",
+    "tagline": "Thank you for staying with us",
+    "platforms": [
+      "google",
+      "tripadvisor",
+      "instagram",
+      "whatsapp"
+    ],
+    "captions": [
+      "Review us on Google",
+      "Review on TripAdvisor",
+      "Follow on Instagram",
+      "Message on WhatsApp"
+    ],
+    "size": "a5"
+  },
+  "desk": {
+    "label": "Freelancer and office desk",
+    "hint": "Four codes: LinkedIn, WhatsApp, website and Google review. Teal and gold, printed on A5.",
+    "theme": "teal",
+    "border": "rounded",
+    "headline": "Let us connect",
+    "scanLabel": "Scan to connect or review",
+    "subline": "Work, updates and contact",
+    "tagline": "Thank you",
+    "platforms": [
+      "linkedin",
+      "whatsapp",
+      "website",
+      "google"
+    ],
+    "captions": [
+      "Follow on LinkedIn",
+      "Message on WhatsApp",
+      "Visit our website",
+      "Review us on Google"
+    ],
+    "size": "a5"
+  },
+  "social": {
+    "label": "Follow us everywhere",
+    "hint": "Four codes: Instagram, Facebook, YouTube and WhatsApp. Pink and white, printed on A5.",
+    "theme": "pink",
+    "border": "rounded",
+    "headline": "Follow us everywhere!",
+    "scanLabel": "Scan any code to follow",
+    "subline": "News, offers and updates",
+    "tagline": "Thank you for your support",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube",
+      "whatsapp"
+    ],
+    "captions": [
+      "Follow on Instagram",
+      "Follow on Facebook",
+      "Subscribe on YouTube",
+      "Message on WhatsApp"
+    ],
+    "size": "a5"
+  },
+  "strips2": {
+    "label": "Review + follow strips",
+    "hint": "Two colour strips: Google review and Instagram. Dark with a gold ring, a script heading and five stars. Fits a tent or A6.",
+    "theme": "darkgold",
+    "border": "single",
+    "layout": "columns",
+    "frame": true,
+    "script": true,
+    "stars": true,
+    "headline": "Connect with us",
+    "scanLabel": "",
+    "subline": "Your reviews are greatly appreciated",
+    "tagline": "",
+    "platforms": [
+      "google",
+      "instagram"
+    ],
+    "captions": [
+      "Review Us",
+      "Follow Us"
+    ]
+  },
+  "strips3": {
+    "label": "Follow, review, visit strips",
+    "hint": "Three colour strips: Instagram, Google review and your website. Navy and gold, printed on A5.",
+    "theme": "royal",
+    "border": "corners",
+    "layout": "columns",
+    "frame": true,
+    "script": true,
+    "stars": true,
+    "headline": "Connect with us",
+    "scanLabel": "",
+    "subline": "Your reviews are greatly appreciated",
+    "tagline": "",
+    "platforms": [
+      "instagram",
+      "google",
+      "website"
+    ],
+    "captions": [
+      "Follow Us",
+      "Review Us",
+      "Visit our website"
+    ],
+    "size": "a5"
+  },
+  "strips_pay": {
+    "label": "Follow, review, pay strips",
+    "hint": "Three colour strips: Instagram, Google review and a UPI payment code. Needs your business name, which is printed as the name to check before paying. A5.",
+    "theme": "plum",
+    "border": "double",
+    "layout": "columns",
+    "frame": true,
+    "script": true,
+    "stars": false,
+    "headline": "Connect with us",
+    "scanLabel": "",
+    "subline": "Your feedback means the world to us",
+    "tagline": "",
+    "platforms": [
+      "instagram",
+      "google",
+      "upi"
+    ],
+    "captions": [
+      "Follow Us",
+      "Review Us",
+      "Pay Us"
+    ],
+    "size": "a5"
+  },
+  "rows2": {
+    "label": "Review + follow rows",
+    "hint": "Two rows with a big icon, a label and a framed code. Black and gold with a script heading.",
+    "theme": "blackgold",
+    "border": "single",
+    "layout": "rows",
+    "frame": true,
+    "script": true,
+    "stars": true,
+    "headline": "Connect with us",
+    "scanLabel": "",
+    "subline": "Leave us a feedback",
+    "tagline": "",
+    "platforms": [
+      "google",
+      "instagram"
+    ],
+    "captions": [
+      "Review Us",
+      "Follow Us"
+    ]
+  },
+  "rows3": {
+    "label": "Get social rows",
+    "hint": "Three rows: Google review, Instagram and WhatsApp. Navy and gold, printed on A5.",
+    "theme": "royal",
+    "border": "double",
+    "layout": "rows",
+    "frame": true,
+    "script": true,
+    "stars": true,
+    "headline": "Let's get social...",
+    "scanLabel": "",
+    "subline": "Leave us a feedback",
+    "tagline": "",
+    "platforms": [
+      "google",
+      "instagram",
+      "whatsapp"
+    ],
+    "captions": [
+      "Review us",
+      "Follow us",
+      "Chat with us"
+    ],
+    "size": "a5"
+  },
+  "bigfollow": {
+    "label": "One big code: follow",
+    "hint": "One large Instagram code with a big icon, an arch top and five stars. Cut along the arch line. Black and gold.",
+    "theme": "blackgold",
+    "border": "arch",
+    "layout": "feature",
+    "frame": true,
+    "script": true,
+    "stars": true,
+    "headline": "",
+    "scanLabel": "",
+    "subline": "Your reviews are greatly appreciated! We hope you enjoyed your visit",
+    "tagline": "",
+    "platforms": [
+      "instagram"
+    ],
+    "captions": [
+      "Follow us on Instagram"
+    ]
+  },
+  "bigreview": {
+    "label": "One big code: review",
+    "hint": "A large Google review code with two small codes below it, in an arch. Dark and gold, printed on A5.",
+    "theme": "darkgold",
+    "border": "arch",
+    "layout": "feature",
+    "frame": true,
+    "script": true,
+    "stars": true,
+    "headline": "",
+    "scanLabel": "",
+    "subline": "Your reviews are greatly appreciated",
+    "tagline": "",
+    "platforms": [
+      "google",
+      "instagram",
+      "whatsapp"
+    ],
+    "captions": [
+      "Review us on Google",
+      "Follow us",
+      "Chat with us"
+    ],
+    "size": "a5"
   }
 }

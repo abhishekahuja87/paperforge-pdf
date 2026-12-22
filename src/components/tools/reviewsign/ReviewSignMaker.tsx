@@ -17,17 +17,23 @@ import { selfCheck } from '../../../lib/qr/render';
 import ui from '../../../locales/packs/reviewsign.ui.en.json';
 import ex from '../../../locales/packs/reviewsign.examples.en.json';
 import '../shops/posterFonts.css';
-import { SIZES, drawPage, drawSign, type BorderId, type SignInput, type SizeId, type ThemeId } from '../../../lib/reviewsign/draw';
+import { SIZES, drawPage, drawSign, type BorderId, type LayoutId, type SignInput, type SizeId, type ThemeId } from '../../../lib/reviewsign/draw';
+import type { IconImage } from '../../../lib/reviewsign/canvasKit';
 import { PLATFORM_IDS, linkFor, type PlatformId } from '../../../lib/reviewsign/platforms';
 import { buttonClass, inputClass } from '../../common/styles';
 
 const STORAGE_KEY = 'mdu_review_sign_v2';
 const SAMPLE_URL = 'https://example.com/review', MAX_QR = 4;
-type StarterId = 'listening' | 'enjoyed' | 'how' | 'hindi' | 'follow' | 'zomato' | 'connect';
-const STARTER_IDS: StarterId[] = ['listening', 'enjoyed', 'how', 'hindi', 'follow', 'zomato', 'connect'];
+type StarterId = 'listening' | 'enjoyed' | 'how' | 'hindi' | 'follow' | 'zomato' | 'connect' | 'cafe' | 'salon' | 'clinic' | 'shop' | 'gym' | 'classes' | 'stay' | 'desk' | 'social' | 'strips2' | 'strips3' | 'strips_pay' | 'rows2' | 'rows3' | 'bigfollow' | 'bigreview';
+const QUICK_IDS: StarterId[] = ['listening', 'enjoyed', 'how', 'hindi', 'follow', 'zomato', 'connect'];
+/** Starters for one kind of business, each with two to four codes and its own captions. */
+const BUSINESS_IDS: StarterId[] = ['cafe', 'salon', 'clinic', 'shop', 'gym', 'classes', 'stay', 'desk', 'social'];
+/** Looks that copy a counter stand: colour strips, icon rows or one big code, with a ring round each code. */
+const STAND_IDS: StarterId[] = ['strips2', 'strips3', 'strips_pay', 'rows2', 'rows3', 'bigfollow', 'bigreview'];
+const STARTER_IDS: StarterId[] = [...QUICK_IDS, ...BUSINESS_IDS, ...STAND_IDS];
 type OutputId = 'pdf' | 'png';
 interface Item { platform: PlatformId; link: string; caption: string }
-interface Saved { theme: ThemeId; border: BorderId; showRating: boolean; sampleFigures: boolean; headline: string; scanLabel: string; subline: string; tagline: string; business: string; address: string; items: Item[]; rating: string; count: string; reviewsWord: string; caps: boolean; size: SizeId; output: OutputId }
+interface Saved { theme: ThemeId; border: BorderId; layout: LayoutId; frame: boolean; script: boolean; stars: boolean; showRating: boolean; sampleFigures: boolean; headline: string; scanLabel: string; subline: string; tagline: string; business: string; address: string; items: Item[]; rating: string; count: string; reviewsWord: string; caps: boolean; size: SizeId; output: OutputId }
 
 const info = (id: PlatformId) => ex.platforms[id];
 /** The star rating or follower count a platform shows by default, as sample figures the owner replaces. */
@@ -37,12 +43,13 @@ const figuresFor = (ids: PlatformId[]): Partial<Saved> => {
   if (first?.figures === 'count') return { showRating: true, sampleFigures: true, rating: '', count: '2500', reviewsWord: first.reviewsWord };
   return { showRating: false, sampleFigures: false };
 };
-const itemsFor = (ids: PlatformId[], current: Item[]): Item[] => ids.map((platform, i) => ({ platform, link: current[i]?.platform === platform ? current[i]!.link : '', caption: info(platform).caption }));
+const itemsFor = (ids: PlatformId[], current: Item[], captions: string[] = []): Item[] => ids.map((platform, i) => ({ platform, link: current[i]?.platform === platform ? current[i]!.link : '', caption: captions[i] ?? info(platform).caption }));
 const fromStarter = (id: StarterId, current: Item[] = []): Partial<Saved> => {
   const s = ex[id], ids = s.platforms as PlatformId[];
-  return { theme: s.theme as ThemeId, headline: s.headline, scanLabel: s.scanLabel, subline: s.subline, tagline: s.tagline, caps: id !== 'hindi', items: itemsFor(ids, current), ...figuresFor(ids) };
+  const more = s as { border?: string; size?: string; captions?: string[]; layout?: string; frame?: boolean; script?: boolean; stars?: boolean };
+  return { theme: s.theme as ThemeId, border: (more.border ?? 'auto') as BorderId, layout: (more.layout ?? 'classic') as LayoutId, frame: more.frame ?? false, script: more.script ?? false, stars: more.stars ?? false, headline: s.headline, scanLabel: s.scanLabel, subline: s.subline, tagline: s.tagline, caps: id !== 'hindi', items: itemsFor(ids, current, more.captions), ...(more.size ? { size: more.size as SizeId } : {}), ...figuresFor(ids) };
 };
-const DEFAULTS: Saved = { business: '', address: '', rating: '', count: '', reviewsWord: 'Reviews', size: 'tent', output: 'pdf', theme: 'darkgold', border: 'auto', headline: '', scanLabel: '', subline: '', tagline: '', caps: true, showRating: true, sampleFigures: true, items: [], ...fromStarter('listening') } as Saved;
+const DEFAULTS: Saved = { business: '', address: '', rating: '', count: '', reviewsWord: 'Reviews', size: 'tent', output: 'pdf', theme: 'darkgold', border: 'auto', layout: 'classic', frame: false, script: false, stars: false, headline: '', scanLabel: '', subline: '', tagline: '', caps: true, showRating: true, sampleFigures: true, items: [], ...fromStarter('listening') } as Saved;
 const names = <T extends Record<string, string>>(map: T) => (Object.keys(map) as (keyof T & string)[]).map((value) => ({ value, label: map[value]! }));
 
 function load(): Saved {
@@ -54,6 +61,7 @@ function load(): Saved {
 export const ReviewSignMaker: React.FC = () => {
   const [saved, setSaved] = useState<Saved>(load);
   const [logo, setLogo] = useState<SignInput['logo']>(null);
+  const [icons, setIcons] = useState<IconImage[]>([]);
   const [message, setMessage] = useState('');
   const [check, setCheck] = useState('');
   const [busy, setBusy] = useState(false);
@@ -61,18 +69,20 @@ export const ReviewSignMaker: React.FC = () => {
   const canvas = useRef<HTMLCanvasElement>(null);
   const output = useResultFile();
 
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch { /* storage blocked */ } }, [saved]);
+  useEffect(() => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...saved, items: saved.items.map((item) => (item.platform === 'upi' ? { ...item, link: '' } : item)) })); } catch { /* storage blocked */ } }, [saved]);
   useEffect(() => { let live = true; void loadPosterFonts().catch(() => undefined).then(() => { if (live) setFontTick((n) => n + 1); }); return () => { live = false; }; }, []);
 
-  const resolved = saved.items.map((item) => ({ ...item, url: linkFor(item.platform, item.link), empty: item.link.trim() === '' }));
+  const payee = saved.business.trim();
+  const resolved = saved.items.map((item) => ({ ...item, url: linkFor(item.platform, item.link, payee), empty: item.link.trim() === '' }));
+  const upiOn = resolved.some((item) => item.platform === 'upi' && !item.empty), upiBlocked = upiOn && !payee;
   const anyFilled = resolved.some((item) => !item.empty), allGood = resolved.every((item) => !item.empty && item.url !== ''), usingSample = !anyFilled;
-  const canMake = usingSample || allGood;
+  const canMake = (usingSample || allGood) && !upiBlocked;
   const many = saved.items.length > 1;
   const input: SignInput = useMemo(() => ({
-    theme: saved.theme, border: saved.border, showRating: saved.showRating, headline: saved.headline, scanLabel: saved.scanLabel, subline: saved.subline, tagline: saved.tagline,
+    theme: saved.theme, border: saved.border, layout: saved.layout, frame: saved.frame, script: saved.script, stars: saved.stars, payNote: upiOn && payee ? ui.payNote.replace('{name}', payee) : '', showRating: saved.showRating, headline: saved.headline, scanLabel: saved.scanLabel, subline: saved.subline, tagline: saved.tagline,
     business: saved.business.trim() || (usingSample ? ex.sample.business : ''), address: saved.address.trim() || (usingSample && !saved.business.trim() ? ex.sample.address : saved.address),
-    qrs: saved.items.map((item) => ({ url: linkFor(item.platform, item.link) || SAMPLE_URL, caption: item.caption })), rating: saved.rating, count: saved.count, reviewsWord: saved.reviewsWord, caps: saved.caps, logo,
-  }), [saved, logo, usingSample]);
+    qrs: saved.items.map((item, i) => ({ url: linkFor(item.platform, item.link, payee) || SAMPLE_URL, caption: item.caption, platform: item.platform, icon: icons[i] ?? null })), rating: saved.rating, count: saved.count, reviewsWord: saved.reviewsWord, caps: saved.caps, logo,
+  }), [saved, logo, icons, usingSample, upiOn, payee]);
   const previewSize: SizeId = saved.size === 'four' || saved.size === 'tent' ? 'a6' : saved.size;
 
   useEffect(() => { if (canvas.current) { const c = drawSign(input, previewSize, 420); const t = canvas.current; t.width = c.width; t.height = c.height; t.getContext('2d')!.drawImage(c, 0, 0); } }, [input, previewSize, fontTick]);
@@ -89,12 +99,18 @@ export const ReviewSignMaker: React.FC = () => {
   const sample = () => change({ business: ex.sample.business, address: ex.sample.address, ...figuresFor(saved.items.map((i) => i.platform)) });
   const setItem = (index: number, patch: Partial<Item>) => change({ items: saved.items.map((item, i) => (i === index ? { ...item, ...patch } : item)) });
   const pickPlatform = (index: number, platform: PlatformId) => {
+    setIcons((list) => list.map((icon, i) => (i === index ? null : icon)));
     const items = saved.items.map((item, i) => (i === index ? { ...item, platform, caption: info(platform).caption } : item));
     if (items.length === 1) { const p = info(platform); change({ items, headline: p.headline, scanLabel: p.scanLabel, subline: p.subline, ...figuresFor([platform]) }); } else change({ items });
   };
   const addItem = () => { const used = new Set(saved.items.map((i) => i.platform)), platform = PLATFORM_IDS.find((id) => !used.has(id)) ?? 'other'; change({ items: [...saved.items, { platform, link: '', caption: info(platform).caption }], ...figuresFor([]) }); };
-  const removeItem = (index: number) => { const items = saved.items.filter((_, i) => i !== index); change({ items, ...(items.length === 1 ? figuresFor([items[0]!.platform]) : {}) }); };
+  const removeItem = (index: number) => { setIcons((list) => list.filter((_, i) => i !== index)); const items = saved.items.filter((_, i) => i !== index); change({ items, ...(items.length === 1 ? figuresFor([items[0]!.platform]) : {}) }); };
 
+  const pickIcon = async (index: number, file: File | undefined) => {
+    if (!file) return; setMessage(''); output.clear();
+    try { const image = await loadPhoto(file, 600); setIcons((list) => { const next = [...list]; while (next.length < saved.items.length) next.push(null); next[index] = image; return next; }); } catch { setMessage(ui.iconFailed); }
+  };
+  const applyStarter = (id: StarterId) => { setIcons([]); change(fromStarter(id, saved.items)); };
   const pickLogo = async (file: File | undefined) => {
     if (!file) return; setMessage(''); output.clear();
     try { setLogo(await loadPhoto(file)); } catch { setMessage(ui.logoFailed); }
@@ -116,15 +132,20 @@ export const ReviewSignMaker: React.FC = () => {
       }
     } catch { setMessage(ui.failed); } finally { setBusy(false); }
   };
-  const startAgain = () => { output.clear(); setMessage(''); setCheck(''); setLogo(null); setSaved(DEFAULTS); };
+  const startAgain = () => { output.clear(); setMessage(''); setCheck(''); setLogo(null); setIcons([]); setSaved(DEFAULTS); };
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <section className={`${card} space-y-3`}>
         <h2 className={heading}>{ui.start}</h2>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
-          <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(v) => change(fromStarter(v as StarterId, saved.items))} options={STARTER_IDS.map((id) => ({ value: id, label: ex[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? ex[activeStarter].hint : ui.startersHint}</p></div>
+          <ChoiceButtons label={ui.starters} value={QUICK_IDS.includes(activeStarter as StarterId) ? activeStarter : ''} onChange={(v) => applyStarter(v as StarterId)} options={QUICK_IDS.map((id) => ({ value: id, label: ex[id].label }))} /></div>
+        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.businessStarters}</p>
+          <ChoiceButtons label={ui.businessStarters} value={BUSINESS_IDS.includes(activeStarter as StarterId) ? activeStarter : ''} onChange={(v) => applyStarter(v as StarterId)} options={BUSINESS_IDS.map((id) => ({ value: id, label: ex[id].label }))} />
+        </div>
+        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.standStarters}</p>
+          <ChoiceButtons label={ui.standStarters} value={STAND_IDS.includes(activeStarter as StarterId) ? activeStarter : ''} onChange={(v) => applyStarter(v as StarterId)} options={STAND_IDS.map((id) => ({ value: id, label: ex[id].label }))} />
+          <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? ex[activeStarter as StarterId].hint : `${ui.startersHint} ${ui.businessStartersHint} ${ui.standStartersHint}`}</p></div>
       </section>
 
       <section className={`${card} space-y-3`}>
@@ -138,6 +159,7 @@ export const ReviewSignMaker: React.FC = () => {
       <section className={`${card} space-y-4`}>
         <h2 className={heading}>{ui.what}</h2>
         <p className="text-[11px] text-slate-500">{ui.whatHint}</p>
+        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.layout}</p><ChoiceButtons label={ui.layout} value={saved.layout} onChange={(v) => change({ layout: v as LayoutId })} options={names(ui.layouts)} /><p className="mt-1 text-[11px] text-slate-500">{ui.layoutHint}</p></div>
         {saved.items.map((item, index) => {
           const r = resolved[index]!, p = info(item.platform);
           return (
@@ -151,10 +173,18 @@ export const ReviewSignMaker: React.FC = () => {
               {!r.empty && <p className={`text-[11px] font-semibold ${r.url ? 'text-green-800' : 'text-red-700'}`}>{r.url ? ui.linkOk : ui.linkBad}</p>}
               {many && <label className="block text-xs font-semibold text-slate-700">{ui.caption}
                 <input type="text" value={item.caption} maxLength={40} onChange={(e) => setItem(index, { caption: e.target.value })} className={inputClass} /></label>}
+              {saved.layout !== 'classic' && (
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.icon}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <label className={`${buttonClass} cursor-pointer`}>{ui.iconChoose}<input type="file" accept="image/*" className="sr-only" onChange={(e) => { void pickIcon(index, e.target.files?.[0]); e.target.value = ''; }} /></label>
+                    {icons[index] && <button type="button" onClick={() => { output.clear(); setIcons((list) => list.map((icon, i) => (i === index ? null : icon))); }} className={buttonClass}>{ui.iconRemove}</button>}</div>
+                  <p className="mt-1 text-[11px] text-slate-500">{ui.iconHint}</p></div>
+              )}
               {many && <button type="button" onClick={() => removeItem(index)} className={buttonClass}>{ui.removeQr}</button>}
             </div>
           );
         })}
+        {upiBlocked && <p className="text-[11px] font-semibold text-red-700">{ui.upiNeedsName}</p>}
         {usingSample && <p className="text-[11px] font-semibold text-slate-700">{ui.linkSample}</p>}
         {anyFilled && !allGood && many && <p className="text-[11px] font-semibold text-slate-700">{ui.linkSampleMany}</p>}
         {saved.items.length < MAX_QR && <button type="button" onClick={addItem} className={buttonClass}>{ui.addQr}</button>}
@@ -179,6 +209,9 @@ export const ReviewSignMaker: React.FC = () => {
                 {logo && <button type="button" onClick={() => { output.clear(); setLogo(null); }} className={buttonClass}>{ui.logoRemove}</button>}</div>
               <p className="mt-1 text-[11px] text-slate-500">{ui.logoHint}</p></div>
             <Toggle label={ui.caps} checked={saved.caps} onChange={(v: boolean) => change({ caps: v })} />
+            <Toggle label={ui.frame} checked={saved.frame} onChange={(v: boolean) => change({ frame: v })} hint={ui.frameHint} />
+            <Toggle label={ui.script} checked={saved.script} onChange={(v: boolean) => change({ script: v })} />
+            <Toggle label={ui.stars} checked={saved.stars} onChange={(v: boolean) => change({ stars: v })} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.theme}</p><ChoiceButtons label={ui.theme} value={saved.theme} onChange={(v) => change({ theme: v as ThemeId })} options={names(ui.themes)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.border}</p><ChoiceButtons label={ui.border} value={saved.border} onChange={(v) => change({ border: v as BorderId })} options={names(ui.borders)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p><ChoiceButtons label={ui.size} value={saved.size} onChange={(v) => change({ size: v as SizeId })} options={names(ui.sizes)} /><p className="mt-1 text-[11px] text-slate-500">{ui.sizeHint}</p></div>
