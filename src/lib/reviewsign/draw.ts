@@ -88,7 +88,7 @@ export function drawSign(input: SignInput, size: SizeId, px: number): HTMLCanvas
   const headH = lines.length * headSize * 1.14;
   const addressLines = (() => { ctx.font = `400 ${3 * u}px ${FONT}`; return input.address.trim() ? wrap(ctx, input.address.trim(), 76 * u).slice(0, 4) : []; })();
   // Everything below the headline, measured so the tile can shrink when the details are long.
-  let tile = (n === 1 ? 50 : n === 2 ? 38 : n === 3 ? 25 : 33) * u;
+  let tile = (n === 1 ? 50 : n === 2 ? 38 : n === 3 ? 25 : 37) * u;
   const blockH = (tileSize: number) => rows * (tileSize + capH) + (rows - 1) * 3 * u;
   const need = (tileSize: number) => 12 * u + headH + 4 * u + 5 * u + blockH(tileSize) + 5 * u + 3.4 * u + 6 * u + 7 * u + addressLines.length * 4.1 * u + (rating ? (count ? 17 * u : 11 * u) : count ? 8 * u : 0) + 10 * u;
   while (tile > (multi ? 20 : 28) * u && need(tile) > H) tile -= 2 * u;

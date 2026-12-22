@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-22',
+    path: '/review-us-sign-maker',
+    tool: 'Review us sign maker',
+    title: 'Ready designs for cafes, salons, shops, gyms and more, with two to four QR codes',
+    summary: 'New starters for your business: cafe and restaurant, salon and spa, clinic, shop, gym, coaching and classes, hotel and homestay, freelancer desk, and follow us everywhere. Each sets two to four QR codes (Google review, Zomato, Instagram, Facebook, YouTube, WhatsApp, menu and more), their captions, the colours, the border and the wording. Four-code signs now use larger codes.',
+  },
+  {
+    date: '2026-12-22',
     path: '/revision-planner-printable',
     tool: 'Revision planner, flashcards, planner maker, audio cutter',
     title: 'Exam date fills the revision planner; ready flashcard decks; clearer help',

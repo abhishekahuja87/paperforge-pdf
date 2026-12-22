@@ -98,5 +98,7 @@
   "addQr": "Add another QR code",
   "removeQr": "Remove this QR code",
   "linkSampleMany": "Some links are empty, so those codes show a sample address. Add your links before you print.",
-  "ratingHintFollow": "For follow signs, type your follower count and leave the stars empty."
+  "ratingHintFollow": "For follow signs, type your follower count and leave the stars empty.",
+  "businessStarters": "Starters for your business (2 to 4 codes)",
+  "businessStartersHint": "Pick the one nearest to your business. It sets the codes, captions, colours and wording, and you can change every part."
 }

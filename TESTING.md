@@ -1850,3 +1850,10 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] /kho-kho-court-size: FAQ now has 13 questions, including sub-junior size (23 m by 14 m), total space (30 m by 19 m) and what to bring to mark a ground; the last one is still the privacy answer. The article's third section mentions the sub-junior ground. The drawing is unchanged.
 - [ ] /kabaddi-court-size: FAQ explains 12.5 m by 10 m against 13 m by 10 m.
 - [ ] /knockout-bracket-12-teams (and 6, 8, 10, 16): three new questions (unknown strength, more matches, print).
+
+## Review us sign maker: business starters (2026-12-22)
+
+- [ ] /review-us-sign-maker: a second row, Starters for your business, lists cafe, salon, clinic, shop, gym, classes, stay, desk and social; picking one sets the codes (2 to 4), their captions, theme, border and wording and keeps links already pasted for the same place; the hint under the row names the codes.
+- [ ] Four-code starters switch the paper to A5; three and two codes keep the chosen paper. All preview and PDF outputs match.
+- [ ] A four-code sign is readable and the codes scan (the scan check after Make passes); the codes are larger than before.
+- [ ] Quick starters still work; the highlighted button is the one that matches the sign; changing any line clears the highlight.

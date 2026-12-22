@@ -23,8 +23,11 @@ import { buttonClass, inputClass } from '../../common/styles';
 
 const STORAGE_KEY = 'mdu_review_sign_v2';
 const SAMPLE_URL = 'https://example.com/review', MAX_QR = 4;
-type StarterId = 'listening' | 'enjoyed' | 'how' | 'hindi' | 'follow' | 'zomato' | 'connect';
-const STARTER_IDS: StarterId[] = ['listening', 'enjoyed', 'how', 'hindi', 'follow', 'zomato', 'connect'];
+type StarterId = 'listening' | 'enjoyed' | 'how' | 'hindi' | 'follow' | 'zomato' | 'connect' | 'cafe' | 'salon' | 'clinic' | 'shop' | 'gym' | 'classes' | 'stay' | 'desk' | 'social';
+const QUICK_IDS: StarterId[] = ['listening', 'enjoyed', 'how', 'hindi', 'follow', 'zomato', 'connect'];
+/** Starters for one kind of business, each with two to four codes and its own captions. */
+const BUSINESS_IDS: StarterId[] = ['cafe', 'salon', 'clinic', 'shop', 'gym', 'classes', 'stay', 'desk', 'social'];
+const STARTER_IDS: StarterId[] = [...QUICK_IDS, ...BUSINESS_IDS];
 type OutputId = 'pdf' | 'png';
 interface Item { platform: PlatformId; link: string; caption: string }
 interface Saved { theme: ThemeId; border: BorderId; showRating: boolean; sampleFigures: boolean; headline: string; scanLabel: string; subline: string; tagline: string; business: string; address: string; items: Item[]; rating: string; count: string; reviewsWord: string; caps: boolean; size: SizeId; output: OutputId }
@@ -37,10 +40,11 @@ const figuresFor = (ids: PlatformId[]): Partial<Saved> => {
   if (first?.figures === 'count') return { showRating: true, sampleFigures: true, rating: '', count: '2500', reviewsWord: first.reviewsWord };
   return { showRating: false, sampleFigures: false };
 };
-const itemsFor = (ids: PlatformId[], current: Item[]): Item[] => ids.map((platform, i) => ({ platform, link: current[i]?.platform === platform ? current[i]!.link : '', caption: info(platform).caption }));
+const itemsFor = (ids: PlatformId[], current: Item[], captions: string[] = []): Item[] => ids.map((platform, i) => ({ platform, link: current[i]?.platform === platform ? current[i]!.link : '', caption: captions[i] ?? info(platform).caption }));
 const fromStarter = (id: StarterId, current: Item[] = []): Partial<Saved> => {
   const s = ex[id], ids = s.platforms as PlatformId[];
-  return { theme: s.theme as ThemeId, headline: s.headline, scanLabel: s.scanLabel, subline: s.subline, tagline: s.tagline, caps: id !== 'hindi', items: itemsFor(ids, current), ...figuresFor(ids) };
+  const more = s as { border?: string; size?: string; captions?: string[] };
+  return { theme: s.theme as ThemeId, border: (more.border ?? 'auto') as BorderId, headline: s.headline, scanLabel: s.scanLabel, subline: s.subline, tagline: s.tagline, caps: id !== 'hindi', items: itemsFor(ids, current, more.captions), ...(more.size ? { size: more.size as SizeId } : {}), ...figuresFor(ids) };
 };
 const DEFAULTS: Saved = { business: '', address: '', rating: '', count: '', reviewsWord: 'Reviews', size: 'tent', output: 'pdf', theme: 'darkgold', border: 'auto', headline: '', scanLabel: '', subline: '', tagline: '', caps: true, showRating: true, sampleFigures: true, items: [], ...fromStarter('listening') } as Saved;
 const names = <T extends Record<string, string>>(map: T) => (Object.keys(map) as (keyof T & string)[]).map((value) => ({ value, label: map[value]! }));
@@ -123,8 +127,10 @@ export const ReviewSignMaker: React.FC = () => {
       <section className={`${card} space-y-3`}>
         <h2 className={heading}>{ui.start}</h2>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
-          <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(v) => change(fromStarter(v as StarterId, saved.items))} options={STARTER_IDS.map((id) => ({ value: id, label: ex[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? ex[activeStarter].hint : ui.startersHint}</p></div>
+          <ChoiceButtons label={ui.starters} value={QUICK_IDS.includes(activeStarter as StarterId) ? activeStarter : ''} onChange={(v) => change(fromStarter(v as StarterId, saved.items))} options={QUICK_IDS.map((id) => ({ value: id, label: ex[id].label }))} /></div>
+        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.businessStarters}</p>
+          <ChoiceButtons label={ui.businessStarters} value={BUSINESS_IDS.includes(activeStarter as StarterId) ? activeStarter : ''} onChange={(v) => change(fromStarter(v as StarterId, saved.items))} options={BUSINESS_IDS.map((id) => ({ value: id, label: ex[id].label }))} />
+          <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? ex[activeStarter as StarterId].hint : `${ui.startersHint} ${ui.businessStartersHint}`}</p></div>
       </section>
 
       <section className={`${card} space-y-3`}>

@@ -3,7 +3,7 @@
     "review-us-sign-maker": [
       [
         "Pick a starter",
-        "Choose We are listening, Enjoyed your visit, How did we do or the Hindi starter. A starter sets the colours and the wording, and you can change every line later."
+        "Choose a quick starter such as We are listening or Enjoyed your visit, or a design for your business such as cafe, salon, shop or gym. A starter sets the colours, the wording and the QR codes, and you can change every line later."
       ],
       [
         "Add your name and review link",
@@ -40,7 +40,7 @@
   "pageGuides": {
     "reviewSignGuide": {
       "title": "Review Us Sign Maker: Print a Scan-to-Review or Follow-Us QR Sign",
-      "subtitle": "Make a counter sign with QR codes for Google reviews, Instagram or Facebook follows, Zomato ratings and more. Free, no sign-up, nothing uploaded.",
+      "subtitle": "Make a counter or desk standee with one to four QR codes: Google review, Instagram, Facebook, WhatsApp, menu and more. Ready designs for cafes, salons, shops, gyms and more. Free, nothing uploaded.",
       "faq": [
         [
           "Is the Review Us Sign Maker free?",
@@ -52,7 +52,7 @@
         ],
         [
           "Can I put more than one QR code on a sign?",
-          "Yes. Add up to four codes, each with its own place and a short label under it, for example Google review, Instagram, WhatsApp and menu. With one code the sign is bigger and easiest to scan. With four, each code is smaller, so print on A5 or larger when you can."
+          "Yes. Add up to four codes, each with its own place and a short label under it, for example Google review, Instagram, WhatsApp and menu. Or start from a ready design under Starters for your business: cafe, salon, clinic, shop, gym, coaching class, hotel, freelancer desk or a follow-us sign. With one code the sign is biggest and easiest to scan. With three or four codes, print on A5 or larger so each code stays easy to scan."
         ],
         [
           "How does the stand-up tent work?",
@@ -69,6 +69,14 @@
         [
           "Can I offer a discount or a gift for a review?",
           "Google asks businesses not to offer rewards in exchange for reviews, and to invite reviews from all customers, not only happy ones. Other sites have their own rules, so check them. Keep the sign simple and honest."
+        ],
+        [
+          "Which design should I pick for my business?",
+          "Choose the one nearest to you: Cafe and restaurant (Google, Zomato, Instagram, menu), Salon and spa (Google, Instagram, WhatsApp booking), Clinic (Google, WhatsApp appointment), Shop (Google, Facebook, Instagram, WhatsApp), Gym (Google, Instagram, YouTube, WhatsApp enquiry), Coaching and classes, Hotel and homestay, Freelancer desk or Follow us everywhere. Each sets the codes, the captions, the colours and the wording, and you paste your own links."
+        ],
+        [
+          "Can one sign have a payment QR code too?",
+          "Not on this sign. A payment code with a wrong ID sends money to the wrong person, so use the UPI payment stand printable for that and keep it as its own sign."
         ],
         [
           "Are my details uploaded or saved on a server?",

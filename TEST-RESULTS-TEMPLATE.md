@@ -599,3 +599,6 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 - [ ] Revision planner exam date fills target dates; flashcard ready decks and Undo work; planner and audio cutter FAQs match the tools.
 ### Sports pages: persona questions (22 Dec)
 - [ ] Kho kho, kabaddi and knockout bracket pages show the new FAQs; privacy answer still last; drawings unchanged.
+
+### Review us sign maker: business starters (22 Dec)
+- [ ] Nine business starters set 2 to 4 codes, captions, colours and wording; four-code signs are on A5 and the codes scan.
