@@ -1814,9 +1814,10 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 ## Address labels: From name and address, ready-made looks (2026-12-22)
 
 - [ ] /address-label-printable: the To box says "To: name and address"; the From box takes up to 3 lines (name, then address). Every label shows a thin line and "From: Sharma Stores" with the address lines under it; preview and PDF match; 3 lines never touch the address above.
-- [ ] Add a logo under Name and logo: it prints top right; with Courier bold or Home business it moves to the bottom right and the last From line stops before it.
+- [ ] Add a logo in the Logo section (address labels show no name box there): it prints top right; with Courier bold or Home business it moves to the bottom right and the last From line stops before it.
 - [ ] Six looks appear at the top of Colour, font and lines (Everyday parcel, Economy, Courier bold in black and white; Shop and office, Festival and wedding, Home business in colour). Picking one fills the colour, typeface, lines, border, accent and size; the "Set now" line lists them; typed addresses stay; the picked card is highlighted until something is changed.
 - [ ] Print the three black and white looks on a black and white printer or preview: all text readable, the band is dark grey with white "TO:".
 - [ ] Colour accent select (None, Band at the top, Stripe on the left, Line under the heading) works on other label sheets too (name tags, spice jars, gift tags, place cards): nothing overlaps at small, medium and large text.
 - [ ] A long address (6 slash parts, or one very long line) stays inside the label and never touches the From lines.
 - [ ] 375px: the look cards wrap two per row.
+- [ ] Address labels open with sample To addresses and a sample From already filled, so the preview shows full labels; clearing them gives blank labels. Nothing typed is kept after reload.
