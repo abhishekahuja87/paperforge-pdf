@@ -398,16 +398,12 @@
     ],
     "address-label-printable": [
       [
-        "Add your name and logo",
-        "Optionally type a name, such as \"Sharma Stores\", to print as From: on every label, and add a logo for the corner."
-      ],
-      [
         "Pick a template",
         "Start from Classic, Soft grey, Black band, Business blue, Festive maroon or Fresh green. Then change any colour, border or size you like."
       ],
       [
-        "Type the addresses",
-        "Type one address per line, separate the lines with a slash, or repeat the first address."
+        "Type the addresses and your name",
+        "Type one address per line, separate the lines with a slash, and put your name or shop in the From box. Add a logo under Name and logo if you like."
       ],
       [
         "Pick paper and ink",
@@ -1646,7 +1642,7 @@
         ],
         [
           "What can I choose before printing?",
-          "Type one address per line, separate the lines with a slash, or repeat the first address. You can also pick a template, add your name and logo, and choose the colours, typeface, border, colour accent and text size."
+          "Type one address per line, separate the lines with a slash, or repeat the first address. You can also pick a template, type who the parcel is from, and choose the colours, typeface, border, colour accent and text size."
         ],
         [
           "How do I write an address?",
@@ -1662,7 +1658,7 @@
         ],
         [
           "How do I print my own name or shop name on the labels?",
-          "Type it under Name and logo, for example Sharma Stores. It prints as From: Sharma Stores in small type at the bottom of every label, and your logo prints in the corner. You can also type your full address once and tick repeat to fill the sheet."
+          "Type it in the From box, for example Sharma Stores. It prints as From: Sharma Stores in small type at the bottom of every label. A logo from Name and logo prints in the corner. You can also type your full address once and tick repeat to fill the sheet."
         ],
         [
           "Is it good for small online sellers?",
@@ -3094,7 +3090,7 @@
           "heading": "Templates, colours and black and white",
           "paragraphs": [
             "Six templates are built in. Classic is plain black lines, Soft grey uses light dashed cut lines to save ink, and Black band puts \"To:\" in white on a dark band. These three look right on a black and white printer. Business blue adds a blue line under \"To:\", Festive maroon has a maroon stripe, a double line and elegant type for festival and wedding parcels, and Fresh green has a green band, rounded type and larger text.",
-            "Each template only fills in the options below it, so you can start from one and change the border, accent, typeface, colours or text size. Your logo stays in the top right corner, or in the bottom right when the label has a band. Your name prints as From: at the bottom of every label, so the buyer can see who sent the parcel."
+            "Each template only fills in the options below it, so you can start from one and change the border, accent, typeface, colours or text size. Your logo stays in the top right corner, or in the bottom right when the label has a band. The name in the From box prints at the bottom of every label, so the buyer can see who sent the parcel."
           ]
         },
         {

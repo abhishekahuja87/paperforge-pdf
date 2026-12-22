@@ -42,6 +42,7 @@ export function labelSheet(s: LabelSpec): SheetDef {
   const fields: Field[] = [];
   if (s.kind === 'text') {
     fields.push({ type: 'list', key: 'items', label: s.items?.label ?? 'Text for each label', hint: s.items?.hint ?? 'One per line. Each line is one label. Paste a column or rows from Excel or Sheets; extra columns become extra lines on the label.', max: per * 12 });
+    if (s.sender) fields.push({ type: 'text', key: 'from', label: 'From: your name or shop (printed small on every label)', placeholder: 'Sharma Stores', max: 40 });
     if (s.subLabel) fields.push({ type: 'text', key: 'sub', label: `${s.subLabel} (printed on every label)`, placeholder: '', max: 30 });
     fields.push({ type: 'toggle', key: 'repeat', label: 'Repeat the first label to fill the sheet', hint: 'Useful when you need many of the same label.' });
   } else {
@@ -52,7 +53,7 @@ export function labelSheet(s: LabelSpec): SheetDef {
   fields.push({ type: 'select', key: 'border', label: 'Border', options: [{ value: 'plain', label: 'Plain line' }, { value: 'double', label: 'Double line' }, { value: 'dashed', label: 'Dashed cut line' }, { value: 'filled', label: 'Tinted with a line' }, { value: 'none', label: 'None' }] });
   fields.push({ type: 'select', key: 'accent', label: 'Colour accent', options: [{ value: 'none', label: 'None' }, { value: 'band', label: 'Band at the top' }, { value: 'stripe', label: 'Stripe on the left' }, { value: 'rule', label: 'Line under the heading' }] });
   fields.push({ type: 'number', key: 'pages', label: 'Pages (when repeating)', min: 1, max: 6, step: 1, unit: 'pages' });
-  const defaults: Record<string, string | number | boolean> = { size: s.size, border: s.border, repeat: s.kind === 'form', accent: 'none', pages: 1, items: s.items?.defaults ?? '', sub: '' };
+  const defaults: Record<string, string | number | boolean> = { size: s.size, border: s.border, repeat: s.kind === 'form', accent: 'none', pages: 1, items: s.items?.defaults ?? '', sub: '', from: '' };
   return {
     id: s.id, label: s.label, hint: s.hint, path: `/${s.id}`, landscape: false, fields, defaults, ...(s.templates ? { templates: s.templates } : {}),
     build: (v, common) => {
@@ -77,7 +78,7 @@ export function labelSheet(s: LabelSpec): SheetDef {
           const logoBelow = Boolean(c.logo) && banded;
           if (accent === 'rule') fillRect(c, x + 3, y + (s.header ? 6.8 : 3.6), w - 6 - (c.logo ? logoBox + 1 : 0), 0.7, shade);
           if (c.logo && !banded) drawLogo(c, x + w - logoBox - 2, y + 2, logoBox, Math.min(8, h * 0.28), 'end');
-          const sender = s.sender ? c.heading.trim() : '';
+          const sender = s.sender ? str(v, 'from').trim() : '';
           const tail = sender || logoBelow ? 6 : 0;
           if (logoBelow) drawLogo(c, x + w - logoBox - 2, y + h - 6.4, logoBox, 5, 'end');
           if (sender) {
@@ -199,7 +200,7 @@ const seatingChart: SheetDef = {
 
 export const LABEL_FAMILY: Family = {
   key: 'label',
-  headingLabel: 'Business or home name (printed on door signs and as "From:" on address labels)',
+  headingLabel: 'Business or home name (printed on door signs)',
   headingPlaceholder: 'Sharma Stores',
   note: 'Print on plain paper and cut, or on sticker sheets. Check one sheet before printing many, since printers differ.',
   sheets: [...SPECS.map(labelSheet), doorSign, seatingChart],

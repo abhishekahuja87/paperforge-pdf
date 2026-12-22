@@ -21,8 +21,8 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-22',
     path: '/address-label-printable',
     tool: 'Address labels',
-    title: 'Your name prints as "From:", plus six ready-made templates',
-    summary: 'The name you type under Name and logo now prints as "From: Sharma Stores" on every label, next to your logo. Start from Classic, Soft grey, Black band, Business blue, Festive maroon or Fresh green (three print well in black and white) and change anything. New colour accent choice: band, left stripe or a line under "To:". With a band, the logo now moves to the bottom corner instead of disappearing.',
+    title: 'A "From" name box and six ready-made templates',
+    summary: 'The new From box in the options prints as "From: Sharma Stores" on every label, next to your logo. Start from Classic, Soft grey, Black band, Business blue, Festive maroon or Fresh green (three print well in black and white) and change anything. New colour accent choice: band, left stripe or a line under "To:". With a band, the logo now moves to the bottom corner instead of disappearing.',
   },
   {
     date: '2026-12-21',
