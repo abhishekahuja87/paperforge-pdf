@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Download, Loader2, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { InfoPageLayout } from '../components/layout/InfoPageLayout';
-import { OFFLINE_FORM_TOPIC_NOTE, OFFLINE_VERSION, offlineSections } from '../content/offlineVersion';
+import { OFFLINE_FORM_TOPIC_NOTE, OFFLINE_SAMPLE_FILE, OFFLINE_SAMPLE_HEADING, OFFLINE_VERSION, offlineSections } from '../content/offlineVersion';
 import { getListedTopics, topicNameKey } from '../config/topics';
 
 const FIELD = 'w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500';
@@ -54,6 +54,11 @@ export const OfflineVersionPage: React.FC = () => {
         <section key={section.heading} className="space-y-3">
           <h2 className="text-xl font-bold text-slate-900">{section.heading}</h2>
           {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {section.heading === OFFLINE_SAMPLE_HEADING && (
+            <a href={OFFLINE_SAMPLE_FILE} download="image-resizer-offline.html" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+              <Download className="h-4 w-4" aria-hidden="true" />Download the Image resizer (one file)
+            </a>
+          )}
         </section>
       ))}
 
