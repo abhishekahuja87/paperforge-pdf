@@ -1838,3 +1838,9 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Handling note: FRAGILE, HANDLE WITH CARE, THIS SIDE UP and KEEP DRY print at the top right of each label, left of the logo; with a band the note is white in the band and "TO:" moves left. None prints nothing.
 - [ ] A long address (6 slash parts) stays inside the label in every layout and never touches the From lines.
 - [ ] Other label sheets (name tags, gift tags and so on) are unchanged.
+
+## Sports pages: persona questions (2026-12-22)
+
+- [ ] /kho-kho-court-size: FAQ now has 13 questions, including sub-junior size (23 m by 14 m), total space (30 m by 19 m) and what to bring to mark a ground; the last one is still the privacy answer. The article's third section mentions the sub-junior ground. The drawing is unchanged.
+- [ ] /kabaddi-court-size: FAQ explains 12.5 m by 10 m against 13 m by 10 m.
+- [ ] /knockout-bracket-12-teams (and 6, 8, 10, 16): three new questions (unknown strength, more matches, print).

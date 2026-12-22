@@ -139,6 +139,9 @@ function knockoutContent(page) {
     ['How are the teams seeded?', `The order of your list is the seeding. The top seeds are placed so they cannot meet until the latest round possible, using the slot order ${seedOrder(size).join(', ')}.`],
     ['Does it make a third place match?', 'No. If you want one, add a match between the two losing semi-finalists before the final.'],
     ['Can I use my own team names and save the winners?', `Yes. Replace Team 1 to Team ${n} with your own names. The winners you pick are kept on this device until you clear them.`],
+    ['What if I do not know which teams are strongest?', `Type the names in the order they come out of a draw. The order of the list is the seeding, so a random order gives a random draw. Anyone who gets a bye is simply the first names on your list.`],
+    ['Can every team play at least two matches?', `Not in a knockout, because a team that loses goes out. If you want everyone to play more, use a round robin or play a consolation bracket for the teams that lose early.`],
+    ['Can I print the bracket for a notice board?', `Yes. Use Print the fixture sheet on this page to print the match list, with room to write the scores by hand.`],
     PRIVACY,
   ];
   return { title, subtitle, steps, article, faqs };
