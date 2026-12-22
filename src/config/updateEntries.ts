@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-22',
+    path: '/kho-kho-court-size',
+    tool: 'Kho kho and kabaddi court size',
+    title: 'Sub-junior ground, total space and a school marking list',
+    summary: 'The kho kho page now answers the questions school teachers and coaches ask: the smaller sub-junior ground (23 m by 14 m), how much total space to keep (30 m by 19 m), pole thickness, and what you need to mark a ground. The kabaddi page explains why some sites show 12.5 m by 10 m. Knockout bracket pages now explain how to seed without rankings, what to do if teams want more matches, and how to print the sheet.',
+  },
+  {
+    date: '2026-12-22',
     path: '/address-label-printable',
     tool: 'Address labels',
     title: '1, 2, 4, 8, 14 or 21 address labels to a page, with an optional FRAGILE note',
