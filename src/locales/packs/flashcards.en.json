@@ -3,7 +3,7 @@
     "printable-flashcard-maker": [
       [
         "Add your cards",
-        "Type one card per line as question | answer, or import a CSV, TSV or text file from a spreadsheet, Anki or Quizlet. Use \\n for a line break."
+        "Type one card per line, front then back, or tap a ready deck such as times tables or states and capitals. You can also import a CSV from a spreadsheet, Anki or Quizlet."
       ],
       [
         "Choose the layout",
@@ -79,6 +79,18 @@
         [
           "What size are the cards?",
           "The tool shows the size for your layout. Eight cards on A4 are about 97 by 70 mm, and six per page are about 97 by 93 mm. Index-card size is 76 by 127 mm."
+        ],
+        [
+          "Are there ready-made decks I can start from?",
+          "Yes. Above the card box there are four ready decks: times tables 2 to 10, Indian states and capitals, the first 20 elements and Hindi numbers 1 to 10. Tap one to fill the box, then edit any card. Undo brings your own cards back. Check the facts against your textbook before an exam."
+        ],
+        [
+          "How do I make flashcards for a class or for my child?",
+          "Type or paste one card per line, with the question first and the answer after a bar, for example 7 × 8 | 56. Choose a large font and 6 or 8 cards on a page for younger children, print double-sided, cut along the lines and keep each set in an envelope or a rubber band."
+        ],
+        [
+          "Can I make cards for exam revision, such as formulas, dates and definitions?",
+          "Yes. Put the term or question on the front and the formula, date or definition on the back. Use the line-break code for a longer answer, and print the revision cards on thicker paper so they last through the exam season."
         ],
         [
           "Is my information uploaded?",

@@ -24,8 +24,8 @@
         "Optionally type a name such as \"Riya Sharma, Class 9\" to print at the top right of every page."
       ],
       [
-        "Add the topics",
-        "Type them one per line if you want them printed, then choose the rows and pages. You can edit them later."
+        "Add the topics and exam date",
+        "Type the topics one per line and, if you like, pick the exam date. The Target date column is filled in for you. Then choose the rows and pages."
       ],
       [
         "Pick paper and ink",
@@ -754,7 +754,7 @@
     },
     "revisionPlannerGuide": {
       "title": "Revision Planner Printable: Topic-wise Study Tracker for Exams",
-      "subtitle": "Print a revision planner: list topics, set a target date and tick three revision rounds with a confidence mark. Free, private and made in your browser.",
+      "subtitle": "Print a revision planner: list your topics, add the exam date to spread target dates, tick three revision rounds and mark how sure you are. Free and private.",
       "faq": [
         [
           "What columns does the revision planner have?",
@@ -779,6 +779,18 @@
         [
           "Does it tell me how much to study?",
           "No. It holds your own plan. You choose the topics, the dates and how many rounds to do."
+        ],
+        [
+          "Can it fill in the target dates for me?",
+          "Yes. Type your topics, one per line, and choose the exam date. The Target date column is filled with dates spread evenly from today (or the start date you pick) to three days before the exam, so the last days are free for a final round. You can still write over any date by hand."
+        ],
+        [
+          "When should I do the three rounds?",
+          "A common pattern is to do round 1 within a day or two of studying a topic, round 2 about a week later, and round 3 in the last week before the exam. Your own timetable matters more, so use the boxes to record what you actually did."
+        ],
+        [
+          "I have a board exam or a semester exam with many subjects. How do I use it?",
+          "Print one sheet for each subject, type the subject and exam at the top, and list the chapters. Use a different exam date for each subject so the dates match your timetable, then pin the sheets together."
         ],
         [
           "Is my information uploaded or stored?",

@@ -178,7 +178,15 @@
         ],
         [
           "Does it print public holidays?",
-          "No. Holidays and school terms differ by country, region and year, so the pages are left blank for you to write them in. This also keeps the planner usable in any country."
+          "Not automatically. Holidays and school terms differ by country, state and year, so the pages are left blank for you. You can add your own under Marked dates: pick a date or a range, type a short label such as Diwali holiday or Maths exam, and it prints in the date boxes."
+        ],
+        [
+          "Can I mark exam dates, birthdays and holidays on the calendar?",
+          "Yes. On a monthly calendar open Marked dates, choose a date (and an end date for a range), type a label of up to 30 characters and pick a colour. Marks stay only while the page is open and are not saved or uploaded, because they can contain names."
+        ],
+        [
+          "Can I use it as a study timetable or a school-year planner?",
+          "Yes. Make a monthly calendar for each month of the term and mark the exams, then a weekly planner for the busy weeks and a daily planner with hourly slots (for example 6:00 to 22:00) for exam days. For a fixed timetable of periods and subjects, use the class timetable printable."
         ],
         [
           "How do I print all the pages?",

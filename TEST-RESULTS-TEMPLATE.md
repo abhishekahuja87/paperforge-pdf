@@ -595,5 +595,7 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 - [ ] 1, 2, 4, 8, 14 and 21 per page all fit, scale their text and match the PDF.
 - [ ] Handling note prints at the top right (white in a band); other label sheets unchanged.
 
+### Study tools and audio cutter (22 Dec)
+- [ ] Revision planner exam date fills target dates; flashcard ready decks and Undo work; planner and audio cutter FAQs match the tools.
 ### Sports pages: persona questions (22 Dec)
 - [ ] Kho kho, kabaddi and knockout bracket pages show the new FAQs; privacy answer still last; drawings unchanged.

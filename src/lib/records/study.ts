@@ -85,6 +85,7 @@ const revisionPlanner: SheetDef = tableSheet({
     "Subject:",
     "Exam:"
   ],
+  "spread": { "column": 2, "label": "Exam date (optional): fills the Target date column for you" },
   "list": {
     "label": "Topics (optional)",
     "hint": "One per line, up to 30. Each is printed in the topic column.",

@@ -56,6 +56,19 @@ export const DEFAULT_FLASH: FlashSettings = {
   frontColor: '#ffffff', backColor: '#fff8e7', textColor: '#1f2937', numbers: false, label: '',
 };
 
+const TIMES_TABLES = Array.from({ length: 9 }, (_, i) => i + 2).flatMap((a) => Array.from({ length: 11 - a }, (_, j) => `${a} × ${a + j} | ${a * (a + j)}`)).join('\n');
+const STATES = ['Andhra Pradesh | Amaravati', 'Arunachal Pradesh | Itanagar', 'Assam | Dispur', 'Bihar | Patna', 'Chhattisgarh | Raipur', 'Goa | Panaji', 'Gujarat | Gandhinagar', 'Haryana | Chandigarh', 'Himachal Pradesh | Shimla', 'Jharkhand | Ranchi', 'Karnataka | Bengaluru', 'Kerala | Thiruvananthapuram', 'Madhya Pradesh | Bhopal', 'Maharashtra | Mumbai', 'Manipur | Imphal', 'Meghalaya | Shillong', 'Mizoram | Aizawl', 'Nagaland | Kohima', 'Odisha | Bhubaneswar', 'Punjab | Chandigarh', 'Rajasthan | Jaipur', 'Sikkim | Gangtok', 'Tamil Nadu | Chennai', 'Telangana | Hyderabad', 'Tripura | Agartala', 'Uttar Pradesh | Lucknow', 'Uttarakhand | Dehradun', 'West Bengal | Kolkata'].join('\n');
+const ELEMENTS = ['H | Hydrogen (1)', 'He | Helium (2)', 'Li | Lithium (3)', 'Be | Beryllium (4)', 'B | Boron (5)', 'C | Carbon (6)', 'N | Nitrogen (7)', 'O | Oxygen (8)', 'F | Fluorine (9)', 'Ne | Neon (10)', 'Na | Sodium (11)', 'Mg | Magnesium (12)', 'Al | Aluminium (13)', 'Si | Silicon (14)', 'P | Phosphorus (15)', 'S | Sulphur (16)', 'Cl | Chlorine (17)', 'Ar | Argon (18)', 'K | Potassium (19)', 'Ca | Calcium (20)'].join('\n');
+const HINDI_NUMBERS = ['1 | एक (ek)', '2 | दो (do)', '3 | तीन (teen)', '4 | चार (chaar)', '5 | पाँच (paanch)', '6 | छह (chhah)', '7 | सात (saat)', '8 | आठ (aath)', '9 | नौ (nau)', '10 | दस (das)'].join('\n');
+
+/** Ready decks for the buttons above the card box. Each replaces the cards; the person can undo and edit it afterwards. */
+export const STARTER_DECKS: { id: string; label: string; text: string }[] = [
+  { id: 'tables', label: 'Times tables 2 to 10', text: TIMES_TABLES },
+  { id: 'states', label: 'Indian states and capitals', text: STATES },
+  { id: 'elements', label: 'First 20 elements', text: ELEMENTS },
+  { id: 'hindi', label: 'Hindi numbers 1 to 10', text: HINDI_NUMBERS },
+];
+
 export const SAMPLE_DECK = `Bonjour | Hello
 Merci | Thank you
 S'il vous plaît | Please

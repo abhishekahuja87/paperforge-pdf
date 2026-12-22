@@ -309,8 +309,8 @@
           "Yes. Set a start and end, tap Add this part to the list, then pick the next one. Each part appears as a coloured, numbered band on the wave and in a list where you can tick, untick, play, change, reorder or remove it. Choose the join between parts (straight, crossfade or a silent gap). In Cut the part out mode, every ticked part is removed instead."
         ],
         [
-          "Can I use the result as a phone ringtone?",
-          "Most phones accept WAV or need MP3 or M4A for ringtones. If yours does not take WAV, convert the saved file with your phone's own tools."
+          "How do I make a phone ringtone?",
+          "Pick the part you like, keep it short (an iPhone ringtone can be up to 40 seconds), and save it as iPhone ringtone (M4R) for an iPhone or MP3 or M4A for an Android phone. On Android, copy the file to the phone and choose it under Settings, Sound, Phone ringtone. On an iPhone, the M4R file goes in through a computer (Finder or iTunes) or the GarageBand app, because iOS has no direct way to set a downloaded file."
         ],
         [
           "How long can the audio be?",
@@ -319,6 +319,18 @@
         [
           "Is there a way to listen before I save?",
           "Yes. Play everything plays the whole joined recording, Play selection plays only the part between the handles, and Play my parts plays the parts you ticked in order. Each file and each part in the lists also has its own play button. While it plays, a bar names what you hear (for example part 2 of 3, from file 2) and the part is highlighted in the list and on the wave."
+        ],
+        [
+          "Can I cut a song for a WhatsApp status or a reel?",
+          "Yes. Choose the 20 or 30 seconds you want with the two handles, add a short fade at the start and end so it does not stop suddenly, and save as MP3 or M4A. Use music you have the right to use, because platforms can mute or remove clips that are not licensed."
+        ],
+        [
+          "Can I trim a WhatsApp voice note, a lecture or a call recording?",
+          "Yes. Open the file (voice notes are usually OGG or Opus, lectures MP3 or M4A), drag the handles to keep the useful part or use Cut the part out to remove a cough or a pause, then save. Trim silence removes the quiet at the start and the end for you."
+        ],
+        [
+          "How do I join an aarti, bhajan or song playlist into one file?",
+          "Add the files in the order you want, choose a crossfade so one song flows into the next, and save one MP3 or M4A. This is handy for puja, events and wedding functions where you do not want to switch tracks by hand. Up to 30 minutes in total can be joined at once."
         ],
         [
           "Is my file uploaded anywhere?",
