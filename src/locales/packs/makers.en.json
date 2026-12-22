@@ -394,6 +394,10 @@
         "Put each recipient on one line, name first and then the address, with a slash between the lines. Type your own name and address in the From box."
       ],
       [
+        "Choose labels on a page",
+        "Pick 1, 2, 4, 8, 14 or 21 to a page to match your sticker paper, an envelope, or courier slips. Add a handling note such as FRAGILE if you want one."
+      ],
+      [
         "Pick a ready-made look",
         "Choose Everyday parcel, Economy, Courier bold, Shop and office, Festival and wedding or Home business, then change any colour, border or size you like."
       ],
@@ -1634,7 +1638,7 @@
         ],
         [
           "What can I choose before printing?",
-          "Type who each label is to (name and address), who it is from (your name and address), and pick a ready-made look. You can also change the colours, typeface, border, accent and text size."
+          "Type who each label is to (name and address) and who it is from, then choose how many labels to a page, an optional note such as FRAGILE, and a ready-made look. You can also change the colours, typeface, border, accent and text size."
         ],
         [
           "How do I write an address?",
@@ -1642,7 +1646,11 @@
         ],
         [
           "How many labels are on a sheet?",
-          "Fourteen, in two columns of seven."
+          "You choose: 1, 2, 4, 8, 14 or 21 to a page. Fourteen (two columns of seven) is the usual sticker sheet. Text, the From lines and your logo grow or shrink with the label size."
+        ],
+        [
+          "How do I print one address on a full page or an envelope?",
+          "Choose 1 per page under Labels on a page. For an envelope, also choose Landscape under Page. For courier slips, cut an A4 sheet into four with 4 per page. Add FRAGILE or HANDLE WITH CARE if the parcel needs it."
         ],
         [
           "Are there ready-made designs, and do they print in black and white?",
@@ -3068,7 +3076,7 @@
         {
           "heading": "What the address labels is",
           "paragraphs": [
-            "It is a sheet of 14 address labels. Each has a To: at the top and up to six lines of address.",
+            "It prints address labels with a To: and a From: on each. Choose 1, 2, 4, 8, 14 or 21 to a page, each with up to six lines of address.",
             "It is drawn in your browser, and nothing you type is uploaded."
           ]
         },

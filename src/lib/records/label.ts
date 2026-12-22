@@ -24,7 +24,15 @@ export interface LabelSpec {
   sender?: boolean;
   /** Ready-made looks (colours, border, accent, size) shown above the options. Everything stays editable. */
   templates?: SheetTemplate[];
+  /** Offers "Labels on a page": other grids than `cols` x `rows`. Text, spacing and logo grow with the label. */
+  layouts?: { value: string; label: string; cols: number; rows: number }[];
+  /** Offers an optional handling note such as FRAGILE at the top right of each label. */
+  note?: boolean;
 }
+
+const HANDLING = [{ value: 'none', label: 'None' }, { value: 'FRAGILE', label: 'FRAGILE' }, { value: 'HANDLE WITH CARE', label: 'HANDLE WITH CARE' }, { value: 'THIS SIDE UP', label: 'THIS SIDE UP' }, { value: 'KEEP DRY', label: 'KEEP DRY' }];
+/** A label about the size of the 14 to a sheet grid; bigger or smaller labels scale their text from this. */
+const REF_W = 92.6; const REF_H = 37.2;
 
 const SIZES = { small: 11, medium: 15, large: 22 };
 
@@ -40,13 +48,20 @@ function frameLabel(c: Ctx, x: number, y: number, w: number, h: number, border: 
 
 /** A sheet of stickers or tags in a grid: typed text for each label, or lines to fill in by hand. */
 export function labelSheet(s: LabelSpec): SheetDef {
-  const per = s.cols * s.rows;
+  const gridOf = (v: Record<string, string | number | boolean>) => {
+    const pick = s.layouts?.find((l) => l.value === String(v.layout ?? ''));
+    return { cols: pick?.cols ?? s.cols, rows: pick?.rows ?? s.rows };
+  };
+  const maxPer = Math.max(s.cols * s.rows, ...(s.layouts ?? []).map((l) => l.cols * l.rows));
+  const per = maxPer;
   const fields: Field[] = [];
   if (s.kind === 'text') {
     fields.push({ type: 'list', key: 'items', label: s.items?.label ?? 'Text for each label', hint: s.items?.hint ?? 'One per line. Each line is one label. Paste a column or rows from Excel or Sheets; extra columns become extra lines on the label.', max: per * 12 });
     if (s.sender) fields.push({ type: 'list', key: 'from', label: 'From: your name and address (printed small on every label)', hint: 'Name on the first line, then your address. Up to three short lines, for example Sharma Stores / 12 Market Road / Pune 411001.', placeholder: 'Sharma Stores\n12 Market Road\nPune 411001', max: 3, noSave: true });
     if (s.subLabel) fields.push({ type: 'text', key: 'sub', label: `${s.subLabel} (printed on every label)`, placeholder: '', max: 30 });
     fields.push({ type: 'toggle', key: 'repeat', label: 'Repeat the first label to fill the sheet', hint: 'Useful when you need many of the same label.' });
+    if (s.layouts) fields.push({ type: 'select', key: 'layout', label: 'Labels on a page', options: s.layouts.map((l) => ({ value: l.value, label: l.label })) });
+    if (s.note) fields.push({ type: 'select', key: 'note', label: 'Handling note (optional)', options: HANDLING });
   } else {
     (s.formLines ?? []).forEach((lab, i) => fields.push({ type: 'text', key: `f${i}`, label: `${lab} (optional)`, placeholder: '', max: 30 }));
     fields.push({ type: 'toggle', key: 'repeat', label: 'Fill in the typed details on every label', hint: 'Turn off to print blank labels.' });
@@ -55,38 +70,49 @@ export function labelSheet(s: LabelSpec): SheetDef {
   fields.push({ type: 'select', key: 'border', label: 'Border', options: [{ value: 'plain', label: 'Plain line' }, { value: 'double', label: 'Double line' }, { value: 'dashed', label: 'Dashed cut line' }, { value: 'filled', label: 'Tinted with a line' }, { value: 'none', label: 'None' }] });
   fields.push({ type: 'select', key: 'accent', label: 'Colour accent', options: [{ value: 'none', label: 'None' }, { value: 'band', label: 'Band at the top' }, { value: 'stripe', label: 'Stripe on the left' }, { value: 'rule', label: 'Line under the heading' }] });
   fields.push({ type: 'number', key: 'pages', label: 'Pages (when repeating)', min: 1, max: 6, step: 1, unit: 'pages' });
-  const defaults: Record<string, string | number | boolean> = { size: s.size, border: s.border, repeat: s.kind === 'form', accent: 'none', pages: 1, items: s.items?.defaults ?? '', sub: '', from: s.sender ? 'Sharma Stores\n12 Market Road\nPune 411001' : '' };
+  const defaults: Record<string, string | number | boolean> = { size: s.size, border: s.border, repeat: s.kind === 'form', accent: 'none', pages: 1, layout: s.layouts ? String(s.cols * s.rows) : '', note: 'none', items: s.items?.defaults ?? '', sub: '', from: s.sender ? 'Sharma Stores\n12 Market Road\nPune 411001' : '' };
   return {
     id: s.id, label: s.label, hint: s.hint, path: `/${s.id}`, landscape: false, fields, defaults, ...((s.templates ?? LOOKS[s.id]) ? { templates: s.templates ?? LOOKS[s.id] } : {}), noHeading: true,
     build: (v, common) => {
-      const typed = s.kind === 'text' ? lines(v, 'items', per * 12) : [];
+      const grid = gridOf(v);
+      const per = grid.cols * grid.rows;
+      const typed = s.kind === 'text' ? lines(v, 'items', maxPer * 12) : [];
       const repeat = flag(v, 'repeat');
       const pages = repeat || typed.length === 0 ? clamp(num(v, 'pages', 1), 1, 6) : Math.max(1, Math.min(12, Math.ceil(typed.length / per)));
-      const size = SIZES[(str(v, 'size') || s.size) as keyof typeof SIZES] ?? 15;
+      const baseSize = SIZES[(str(v, 'size') || s.size) as keyof typeof SIZES] ?? 15;
       return makePages(common, pages, (c, pi) => {
-        const cw = c.w / s.cols; const ch = c.h / s.rows;
-        for (let k = 0; k < per; k += 1) {
-          const x = c.x + (k % s.cols) * cw + 1.2; const y = c.y + Math.floor(k / s.cols) * ch + 1.2; const w = cw - 2.4; const h = ch - 2.4;
+        const cw = c.w / grid.cols; const ch = c.h / grid.rows;
+        /** Everything below is in millimetres for a label of the usual size and grows or shrinks with the label. */
+        const k = s.layouts ? clamp(Math.sqrt(((cw - 2.4) / REF_W) * ((ch - 2.4) / REF_H)), 0.7, 2.4) : 1;
+        const size = baseSize * k;
+        for (let slot = 0; slot < per; slot += 1) {
+          const x = c.x + (slot % grid.cols) * cw + 1.2; const y = c.y + Math.floor(slot / grid.cols) * ch + 1.2; const w = cw - 2.4; const h = ch - 2.4;
           frameLabel(c, x, y, w, h, str(v, 'border') || s.border);
           const accent = str(v, 'accent') || 'none';
           const banded = accent === 'band';
           const shade = c.fill ? c.accent : c.color;
           /** Room taken by a stripe on the left, so the text does not run over it. */
-          const pad = accent === 'stripe' ? 4.5 : 0;
-          if (banded) { fillRect(c, x, y, w, 8, shade); if (s.header) text(c, x + w / 2, y + 5.6, 7.5, s.header.toUpperCase(), true, 'middle', '#ffffff'); }
-          if (accent === 'stripe') fillRect(c, x, y, 3, h, shade);
-          const logoBox = Math.min(14, w * 0.3);
+          const pad = accent === 'stripe' ? 4.5 * k : 0;
+          if (banded) { fillRect(c, x, y, w, 8 * k, shade); if (s.header) { const withNote = s.note && str(v, 'note') !== 'none'; text(c, withNote ? x + 3 * k + pad : x + w / 2, y + 5.6 * k, 7.5 * k, s.header.toUpperCase(), true, withNote ? 'start' : 'middle', '#ffffff'); } }
+          if (accent === 'stripe') fillRect(c, x, y, 3 * k, h, shade);
+          const logoBox = Math.min(14 * k, w * 0.3);
           /** The top band covers the usual logo spot, so with a band the logo moves to the bottom right corner. */
           const logoBelow = Boolean(c.logo) && banded;
-          if (accent === 'rule') fillRect(c, x + 3, y + (s.header ? 6.8 : 3.6), w - 6 - (c.logo ? logoBox + 1 : 0), 0.7, shade);
-          if (c.logo && !banded) drawLogo(c, x + w - logoBox - 2, y + 2, logoBox, Math.min(8, h * 0.28), 'end');
+          if (accent === 'rule') fillRect(c, x + 3 * k, y + (s.header ? 6.8 : 3.6) * k, w - 6 * k - (c.logo ? logoBox + 1 : 0), 0.7 * k, shade);
+          if (c.logo && !banded) drawLogo(c, x + w - logoBox - 2 * k, y + 2 * k, logoBox, Math.min(8 * k, h * 0.28), 'end');
           /** "From": name first, then the address, up to three small lines at the bottom. */
           const sender = s.sender ? lines(v, 'from', 3) : [];
-          const tail = sender.length ? 2.8 + sender.length * 3.3 : logoBelow ? 6 : 0;
-          if (logoBelow) drawLogo(c, x + w - logoBox - 2, y + h - 6.4, logoBox, 5, 'end');
+          const tail = sender.length ? (2.8 + sender.length * 3.3) * k : logoBelow ? 6 * k : 0;
+          if (logoBelow) drawLogo(c, x + w - logoBox - 2 * k, y + h - 6.4 * k, logoBox, 5 * k, 'end');
           if (sender.length) {
-            line(c, x + 3 + pad, y + h - tail - 1, x + w - 3, y + h - tail - 1, c.weight * 0.5, '#bdbdbd');
-            sender.forEach((part, i) => fitText(c, x + 3 + pad, y + h - 3 - (sender.length - 1 - i) * 3.3, w - 6 - pad - (logoBelow && i === sender.length - 1 ? logoBox + 2 : 0), 3, i === 0 ? `From: ${part}` : part, 7, false, 'start', '#444444'));
+            line(c, x + 3 * k + pad, y + h - tail - k, x + w - 3 * k, y + h - tail - k, c.weight * 0.5, '#bdbdbd');
+            sender.forEach((part, i) => fitText(c, x + 3 * k + pad, y + h - 3 * k - (sender.length - 1 - i) * 3.3 * k, w - 6 * k - pad - (logoBelow && i === sender.length - 1 ? logoBox + 2 * k : 0), 3 * k, i === 0 ? `From: ${part}` : part, 7 * k, false, 'start', '#444444'));
+          }
+          const note = s.note ? str(v, 'note') : '';
+          if (note && note !== 'none') {
+            const room = w * 0.5 - (c.logo && !banded ? logoBox + 3 * k : 0);
+            const noteSize = Math.min(7.5 * k, room / (note.length * c.cw));
+            text(c, x + w - 3 * k - (c.logo && !banded ? logoBox + 2 * k : 0), y + (banded ? 5.6 : 5) * k, noteSize, note, true, 'end', banded ? '#ffffff' : shade);
           }
           if (s.kind === 'form') {
             const formLines = s.formLines ?? [];
@@ -101,21 +127,21 @@ export function labelSheet(s: LabelSpec): SheetDef {
               if (value) fitText(c, at + 1, ly - 0.6, x + w - at - 4, Math.min(9, step * 0.7), value, Math.min(11, step * 0.7));
             });
           } else {
-            const entry = (repeat ? (typed[0] ?? '') : (typed[pi * per + k] ?? '')).replace(/\t+/g, ' / ');
-            if (s.header && !banded) text(c, x + 3 + pad, y + 5, 7.5, s.header, true, 'start', '#666666');
+            const entry = (repeat ? (typed[0] ?? '') : (typed[pi * per + slot] ?? '')).replace(/\t+/g, ' / ');
+            if (s.header && !banded) text(c, x + 3 * k + pad, y + 5 * k, 7.5 * k, s.header, true, 'start', '#666666');
             if (entry) {
               const parts = entry.split('/').map((p) => p.trim()).filter(Boolean);
               if (parts.length > 1) {
-                const top = y + (s.header || banded ? 9 : accent === 'rule' ? 7 : 4);
-                const stepY = Math.min(size * 0.45, (h - (top - y) - 3 - tail) / parts.length);
-                parts.slice(0, 6).forEach((part, i) => fitText(c, x + 3 + pad, top + stepY * (i + 0.8), w - 6 - pad, Math.min(stepY, 4.5), part, Math.min(size, stepY * 2.2), i === 0));
+                const top = y + (s.header || banded ? 9 : accent === 'rule' ? 7 : 4) * k;
+                const stepY = Math.min(size * 0.45, (h - (top - y) - 3 * k - tail) / parts.length);
+                parts.slice(0, 6).forEach((part, i) => fitText(c, x + 3 * k + pad, top + stepY * (i + 0.8), w - 6 * k - pad, Math.min(stepY, 4.5 * k), part, Math.min(size, stepY * 2.2), i === 0));
               } else {
-                const head = s.header || banded ? 10 : accent === 'rule' ? 7 : 4;
-                const box = h - head - (str(v, 'sub') ? 7 : 0) - tail;
-                fitText(c, x + 2 + pad, y + (head - 1) + box / 2 + Math.min(size, box * 1.6) * 0.15, w - 4 - pad, box, entry, size, true, 'middle');
+                const head = (s.header || banded ? 10 : accent === 'rule' ? 7 : 4) * k;
+                const box = h - head - (str(v, 'sub') ? 7 * k : 0) - tail;
+                fitText(c, x + 2 * k + pad, y + (head - 1 * k) + box / 2 + Math.min(size, box * 1.6) * 0.15, w - 4 * k - pad, box, entry, size, true, 'middle');
               }
             }
-            if (str(v, 'sub')) text(c, x + w / 2, y + h - 3, 8, str(v, 'sub'), false, 'middle', '#555555');
+            if (str(v, 'sub')) text(c, x + w / 2, y + h - 3 * k, 8 * k, str(v, 'sub'), false, 'middle', '#555555');
           }
         }
       });
@@ -188,12 +214,21 @@ const LOOKS: Record<string, SheetTemplate[]> = {
   ]),
 };
 
+const ADDRESS_LAYOUTS = [
+  { value: '1', label: '1 per page (full page or envelope)', cols: 1, rows: 1 },
+  { value: '2', label: '2 per page', cols: 1, rows: 2 },
+  { value: '4', label: '4 per page (courier slips)', cols: 2, rows: 2 },
+  { value: '8', label: '8 per page', cols: 2, rows: 4 },
+  { value: '14', label: '14 per page (2 by 7)', cols: 2, rows: 7 },
+  { value: '21', label: '21 per page (3 by 7, small)', cols: 3, rows: 7 },
+];
+
 const SPECS: LabelSpec[] = [
   { id: 'name-tag-sticker-sheet-printable', label: 'Name tags', hint: 'Hello my name is', cols: 2, rows: 5, kind: 'text', header: 'HELLO, my name is', items: { label: 'Names', hint: 'One name per line. Each is one tag.', defaults: 'Aarav Sharma\nPriya Nair\nRahul Verma\nMeera Iyer' }, size: 'large', border: 'double' },
   { id: 'school-book-label-printable', label: 'School book labels', hint: 'Name, class, subject, school', cols: 2, rows: 5, kind: 'form', formLines: ['Name', 'Class', 'Subject', 'School'], size: 'medium', border: 'plain' },
   { id: 'kids-name-labels-printable', label: 'Kids name labels', hint: 'Small labels for bottles and things', cols: 4, rows: 12, kind: 'text', items: { label: 'Names', hint: 'One name per line, or tick repeat to fill the sheet with one name.', defaults: 'Aarav\nDiya\nKabir\nMira' }, size: 'small', border: 'dashed' },
   { id: 'spice-jar-label-printable', label: 'Spice jar labels', hint: 'Kitchen and pantry', cols: 3, rows: 8, kind: 'text', items: { label: 'Names of the jars', hint: 'One per line, such as Jeera, Haldi, Rice.', defaults: 'Jeera\nHaldi\nDhania powder\nRed chilli\nGaram masala\nMustard seeds\nSalt\nSugar\nTea\nRice\nAtta\nToor dal' }, subLabel: 'Small line', size: 'medium', border: 'plain' },
-  { id: 'address-label-printable', label: 'Address labels', hint: 'Parcels and envelopes', cols: 2, rows: 7, kind: 'text', header: 'To:', sender: true, templates: ADDRESS_TEMPLATES, items: { label: 'To: name and address (one label per line)', hint: 'Start each label with the name, then the address. Separate the lines of one address with a slash, for example Mr Sharma / 12 Park Road / Pune 411001.', defaults: 'Mr Rakesh Verma / 14 Gandhi Nagar / Jaipur 302021\nMrs Anita Kapoor / Flat 302, Sunrise Heights / Noida 201301\nDr S. Ramachandran / 22 Lake View Road / Chennai 600020' }, size: 'medium', border: 'plain' },
+  { id: 'address-label-printable', label: 'Address labels', hint: 'Parcels and envelopes', cols: 2, rows: 7, kind: 'text', header: 'To:', sender: true, note: true, layouts: ADDRESS_LAYOUTS, templates: ADDRESS_TEMPLATES, items: { label: 'To: name and address (one label per line)', hint: 'Start each label with the name, then the address. Separate the lines of one address with a slash, for example Mr Sharma / 12 Park Road / Pune 411001.', defaults: 'Mr Rakesh Verma / 14 Gandhi Nagar / Jaipur 302021\nMrs Anita Kapoor / Flat 302, Sunrise Heights / Noida 201301\nDr S. Ramachandran / 22 Lake View Road / Chennai 600020' }, size: 'medium', border: 'plain' },
   { id: 'storage-box-and-file-label-printable', label: 'Storage and file labels', hint: 'Boxes, folders and shelves', cols: 2, rows: 8, kind: 'text', items: { label: 'Labels', hint: 'One per line, such as Tax papers, Winter clothes, Toys.', defaults: 'Bills\nWarranty cards\nWinter clothes\nToys\nBooks\nTools\nPhotos\nDocuments' }, size: 'large', border: 'double' },
   { id: 'freezer-food-date-label-printable', label: 'Food date labels', hint: 'Item, made on, use by', cols: 3, rows: 8, kind: 'form', formLines: ['Item', 'Made on', 'Use by'], size: 'small', border: 'dashed' },
   { id: 'gift-tag-printable', label: 'Gift tags', hint: 'To, from and a message', cols: 2, rows: 4, kind: 'form', formLines: ['To', 'From', 'Message'], size: 'medium', border: 'double' },

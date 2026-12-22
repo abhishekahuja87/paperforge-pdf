@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-22',
+    path: '/address-label-printable',
+    tool: 'Address labels',
+    title: '1, 2, 4, 8, 14 or 21 address labels to a page, with an optional FRAGILE note',
+    summary: 'Choose how many labels go on a page: one big label for a parcel or envelope (use Landscape), two, four courier slips, eight, the usual fourteen, or twenty-one small ones. Text, the From lines and your logo scale with the label. Add FRAGILE, HANDLE WITH CARE, THIS SIDE UP or KEEP DRY at the top right of each label if you need it.',
+  },
+  {
+    date: '2026-12-22',
     path: '/name-tag-sticker-sheet-printable',
     tool: 'Label sheets',
     title: 'Ready-made looks for name tags, place cards, gift tags and more',

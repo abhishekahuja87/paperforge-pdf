@@ -590,3 +590,7 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 ### Printables audit (22 Dec)
 - [ ] Label sheets show 3 or 4 looks that change typeface, border and layout; sample names open on name tags, kids labels and place cards.
 - [ ] Bingo, Rangoli and label sheets show no name box where it is never printed; petty cash voucher uses the Name box.
+
+### Address labels: layouts and note (22 Dec)
+- [ ] 1, 2, 4, 8, 14 and 21 per page all fit, scale their text and match the PDF.
+- [ ] Handling note prints at the top right (white in a band); other label sheets unchanged.

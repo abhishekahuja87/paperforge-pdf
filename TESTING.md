@@ -1829,3 +1829,12 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Name tags, Kids labels and Place cards open with sample names; clearing the box gives blank labels. A band on a label with no header text is plain (no sheet name printed).
 - [ ] Bingo and Rangoli: Name and logo shows only the logo (no name box). Label sheets other than Door signs: section is called Logo.
 - [ ] Petty cash voucher: no separate business name box; the name from Name and logo prints top right of each voucher.
+
+## Address labels: labels on a page and handling note (2026-12-22)
+
+- [ ] /address-label-printable: Labels on a page offers 1, 2, 4, 8, 14 (default, same as before) and 21. The preview and PDF follow it, the page count matches the number of addresses, and the text, From lines and logo grow with the label (1 per page is large, 21 is small but readable).
+- [ ] 1 per page with Landscape under Page fits an envelope; the To block starts top left and From sits at the bottom.
+- [ ] 4 per page: four courier slips; every look works (band, stripe, rule, double line).
+- [ ] Handling note: FRAGILE, HANDLE WITH CARE, THIS SIDE UP and KEEP DRY print at the top right of each label, left of the logo; with a band the note is white in the band and "TO:" moves left. None prints nothing.
+- [ ] A long address (6 slash parts) stays inside the label in every layout and never touches the From lines.
+- [ ] Other label sheets (name tags, gift tags and so on) are unchanged.
