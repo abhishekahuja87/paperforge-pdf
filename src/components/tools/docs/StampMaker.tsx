@@ -1,8 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Download } from 'lucide-react';
-import { Note } from '../../common/CalcKit';
+import { MakerSection } from '../../common/MakerSection';
+import { MainActionButton } from '../../common/MainActionButton';
+import { ToolNotes } from '../../common/ToolNotes';
+import { DevLayout, ResultPanel } from '../devtools/DevLayout';
+import { joinSummary } from '../../../lib/ui/summary';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
-import { Slider, Toggle, card, heading } from '../../common/PanelKit';
+import { Slider, Toggle } from '../../common/PanelKit';
 import { canvasToBlob, saveBlob } from '../../../lib/images/canvas';
 import { toFile } from '../../../lib/share/shareFile';
 import { ShareFileButton, shareFileLargeClass } from '../../common/ShareFileButton';
@@ -100,10 +104,24 @@ export const StampMaker: React.FC = () => {
   const makeStamp = async (): Promise<Blob> => { const c = document.createElement('canvas'); c.width = dims.w; c.height = dims.h; drawStamp(c, opts); return canvasToBlob(c, 'image/png'); };
   const download = async () => { saveBlob(await makeStamp(), generateFileName('stamp', 'png')); };
 
+  const panel = (
+    <ResultPanel title="Live preview" status={`${dims.w} × ${dims.h}`}
+      extras={(
+        <div className="space-y-2">
+          <MainActionButton onClick={() => void download()}><Download className="h-5 w-5" aria-hidden="true" />Download PNG</MainActionButton>
+          <ShareFileButton className={`${shareFileLargeClass} w-full justify-center`} getFile={async () => toFile(await makeStamp(), generateFileName('stamp', 'png'))} />
+        </div>
+      )}>
+      <div className="rounded-lg border border-slate-200 p-3" style={{ backgroundImage: 'repeating-conic-gradient(#f1f5f9 0% 25%, #ffffff 0% 50%)', backgroundSize: '16px 16px' }}>
+        <canvas ref={view} className="mx-auto block h-auto max-h-[calc(100vh-24rem)] w-auto max-w-full" aria-label="Stamp preview" />
+      </div>
+    </ResultPanel>
+  );
   return (
-    <section className="mx-auto min-w-0 space-y-4">
-      <div className={`${card} space-y-3`}>
-        <h2 className={heading}>Your stamp</h2>
+    <DevLayout
+      options={<>
+        <MakerSection step={1} title="Shape and text" summary={joinSummary(shape === 'round' ? 'Round seal' : 'Rectangle', top, l1)} openAlways openOnDesktop rememberAs="stamp-text">
+          <div className="space-y-3">
         <ChoiceButtons label="Shape" value={shape} onChange={(v) => setShape(v as 'round' | 'rect')} options={[{ value: 'round', label: 'Round seal' }, { value: 'rect', label: 'Rectangle' }]} />
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-xs font-semibold text-slate-700">{shape === 'round' ? 'Curved text on top' : 'Top line'}<input type="text" maxLength={36} value={top} onChange={(e) => setTop(e.target.value)} className={fieldClass} /></label>
@@ -112,19 +130,21 @@ export const StampMaker: React.FC = () => {
           <label className="block text-xs font-semibold text-slate-700">Middle line 2 (optional)<input type="text" maxLength={20} value={l2} onChange={(e) => setL2(e.target.value)} className={fieldClass} /></label>
           <label className="block text-xs font-semibold text-slate-700">Middle line 3 (optional)<input type="text" maxLength={20} value={l3} onChange={(e) => setL3(e.target.value)} className={fieldClass} /></label>
         </div>
+          </div>
+        </MakerSection>
+        <MakerSection step={2} title="Ink and look" summary={joinSummary(double ? 'Double border' : '', shape === 'round' && stars ? 'Stars' : '', angle ? `${angle}°` : '', worn ? `Worn ${worn}%` : '')} openOnDesktop rememberAs="stamp-look">
+          <div className="space-y-3">
         <ChoiceButtons label="Ink" value={ink} onChange={setInk} options={INKS} />
         <Toggle label="Double border" checked={double} onChange={setDouble} />
         {shape === 'round' && <Toggle label="Stars at the sides" checked={stars} onChange={setStars} />}
         <Slider label="Tilt" value={angle} min={-25} max={25} step={1} unit="°" onChange={setAngle} />
         <Slider label="Worn ink look" value={worn} min={0} max={100} step={5} unit="%" onChange={setWorn} />
-        <div className="rounded-lg border border-slate-200 p-3" style={{ backgroundImage: 'repeating-conic-gradient(#f1f5f9 0% 25%, #ffffff 0% 50%)', backgroundSize: '16px 16px' }}>
-          <canvas ref={view} className="mx-auto block h-auto max-h-80 w-auto max-w-full" aria-label="Stamp preview" />
-        </div>
-        <button type="button" onClick={() => void download()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download PNG</button>
-        <ShareFileButton className={shareFileLargeClass} getFile={async () => toFile(await makeStamp(), generateFileName('stamp', 'png'))} />
-      </div>
-      <Note>This is a picture of a stamp for your own invoices, notices and letters. It is not an official government or company seal, and offices that need a registered stamp will not accept a printed picture.</Note>
-    </section>
+          </div>
+        </MakerSection>
+        <ToolNotes folded items={['This is a picture of a stamp for your own invoices, notices and letters. It is not an official government or company seal, and offices that need a registered stamp will not accept a printed picture.']} />
+      </>}
+      panel={panel}
+    />
   );
 };
 

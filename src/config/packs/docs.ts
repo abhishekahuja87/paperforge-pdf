@@ -32,7 +32,7 @@ export const DOCS_TOOLS: PackTool[] = [
     keywords: ['secret santa generator', 'secret santa name picker', 'secret santa draw online', 'kris kringle generator', 'gift exchange name draw', 'secret santa without email', 'secret santa for office', 'secret santa couples not matched', 'random gift draw', 'christmas gift exchange picker', 'draw names for gift exchange', 'secret santa pass the phone'],
   }, docs.toolCatalog),
   definePackTool({
-    id: 'stamp-maker', kind: 'stampMaker', guideKey: 'stampMakerGuide', category: 'business', icon: 'stamp', tier: 'more',
+    id: 'stamp-maker', kind: 'stampMaker', guideKey: 'stampMakerGuide', wide: true, wideGuide: true, category: 'business', icon: 'stamp', tier: 'more',
     keywords: ['stamp maker online', 'round stamp maker', 'company stamp generator', 'seal maker online', 'make a rubber stamp image', 'office stamp png', 'paid stamp maker', 'business stamp generator', 'transparent stamp png', 'circular stamp maker', 'digital stamp for invoice', 'round seal with text'],
   }, docs.toolCatalog),
   definePackTool({

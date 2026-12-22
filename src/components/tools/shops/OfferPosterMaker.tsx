@@ -1,7 +1,11 @@
 import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Download, ImagePlus } from 'lucide-react';
-import { Note } from '../../common/CalcKit';
-import { Toggle, Slider, card, heading } from '../../common/PanelKit';
+import { Toggle, Slider } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { MainActionButton } from '../../common/MainActionButton';
+import { DevLayout, ResultPanel } from '../devtools/DevLayout';
+import { joinSummary } from '../../../lib/ui/summary';
 import { fieldClass } from '../../common/FieldKit';
 import { saveBlob, canvasToBlob } from '../../../lib/images/canvas';
 import { toFile } from '../../../lib/share/shareFile';
@@ -142,13 +146,25 @@ export const OfferPosterMaker: React.FC = () => {
     if (made) saveBlob(made.blob, made.name);
   };
 
-  return (
-    <div className="space-y-4">
-      <Note>Fill in your shop details and prices, pick a design, and download a PNG for Instagram, WhatsApp or print. Photos and prices stay on your device.</Note>
+  const panel = (
+    <ResultPanel title="Live preview" status={`${fmt.w} × ${fmt.h}`}
+      extras={(
+        <div className="space-y-2">
+          <MainActionButton onClick={download}><Download size={16} aria-hidden="true" /> Download PNG ({fmt.w} × {fmt.h})</MainActionButton>
+          <ShareFileButton className={`${shareFileLargeClass} w-full justify-center`} getFile={async () => { const made = await makePoster(); return made ? toFile(made.blob, made.name) : null; }} />
+        </div>
+      )}>
+      <div className="flex justify-center rounded-lg bg-slate-100 p-3">
+        <canvas ref={previewRef} role="img" aria-label="Poster preview" className="h-auto max-h-[calc(100vh-22rem)] w-auto max-w-full rounded shadow-lg" />
+      </div>
+    </ResultPanel>
+  );
 
-      <div className={card}>
-        <h3 className={heading}>1. Size</h3>
-        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+  return (
+    <DevLayout
+      options={<>
+        <MakerSection step={1} title="Size" summary={`${POSTER_FORMATS[format].label} · ${FORMAT_HINT[format]}`} openAlways openOnDesktop rememberAs="offer-size">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {FORMAT_ORDER.map((id) => (
             <button key={id} type="button" onClick={() => setFormat(id)} aria-pressed={format === id}
               className={`min-h-12 rounded-lg border px-2 py-2 text-left text-xs ${format === id ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>
@@ -157,11 +173,9 @@ export const OfferPosterMaker: React.FC = () => {
             </button>
           ))}
         </div>
-      </div>
-
-      <div className={card}>
-        <h3 className={heading}>2. Design</h3>
-        <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        </MakerSection>
+        <MakerSection step={2} title="Design" summary={theme.name} openAlways openOnDesktop rememberAs="offer-design">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {POSTER_THEMES.map((item) => (
             <button key={item.id} type="button" onClick={() => setThemeId(item.id)} aria-pressed={themeId === item.id} aria-label={`${item.name} design`}
               className={`rounded-lg border-2 p-1.5 text-left ${themeId === item.id ? 'border-orange-700' : 'border-transparent hover:border-slate-300'}`}>
@@ -171,10 +185,8 @@ export const OfferPosterMaker: React.FC = () => {
             </button>
           ))}
         </div>
-      </div>
-
-      <div className={card}>
-        <h3 className={heading}>3. Top of the poster</h3>
+        </MakerSection>
+        <MakerSection step={3} title="Top of the poster" summary={joinSummary(shop.name, shop.headline) || 'Not added yet'} openOnDesktop rememberAs="offer-top">
         <p className="mt-1 text-[11px] text-slate-500">Everything is optional. Leave a box empty and that part is left out.</p>
         <div className="mt-2 grid gap-3 sm:grid-cols-2">
           <label className="block text-xs font-semibold text-slate-700">Shop name<input className={fieldClass} value={shop.name} maxLength={50} onChange={setField('name')} /></label>
@@ -188,10 +200,8 @@ export const OfferPosterMaker: React.FC = () => {
             </span>
           </label>
         </div>
-      </div>
-
-      <div className={card}>
-        <h3 className={heading}>4. Bottom of the poster</h3>
+        </MakerSection>
+        <MakerSection step={4} title="Bottom of the poster" summary={joinSummary(shop.whatsapp, shop.instagram, qr ? 'QR codes' : '') || 'Not added yet'} openOnDesktop rememberAs="offer-bottom">
         <div className="mt-2 grid gap-3 sm:grid-cols-3">
           <label className="block text-xs font-semibold text-slate-700">WhatsApp number<input className={fieldClass} value={shop.whatsapp} inputMode="tel" maxLength={20} onChange={setField('whatsapp')} /></label>
           <label className="block text-xs font-semibold text-slate-700">Facebook page name<input className={fieldClass} value={shop.facebook} maxLength={60} onChange={setField('facebook')} /></label>
@@ -209,10 +219,8 @@ export const OfferPosterMaker: React.FC = () => {
         <p className="mt-2 text-[11px] text-slate-500">
           A picture cannot hold a clickable link, so people see your name or ID. Turn on QR codes to let them scan to open it, and put the full link in your post caption. Empty boxes are left out. Your details are remembered in this browser.
         </p>
-      </div>
-
-      <div className={card}>
-        <h3 className={heading}>5. Products</h3>
+        </MakerSection>
+        <MakerSection step={5} title="Products" summary={`${count} products`} openAlways openOnDesktop rememberAs="offer-products">
         <p className="mt-1 text-[11px] text-slate-500">Fewer products means bigger photos. Name, prices and badge are all optional; empty ones are left out.</p>
         <div className="mt-2 grid grid-cols-6 gap-1.5" role="group" aria-label="Number of products">
           {POSTER_COUNTS.map((n) => (
@@ -270,22 +278,11 @@ export const OfferPosterMaker: React.FC = () => {
           ))}
         </div>
         {message && <p role="alert" className="mt-2 text-xs font-semibold text-red-700">{message}</p>}
-      </div>
-
-      <div className={card}>
-        <h3 className={heading}>Preview</h3>
-        <div className="mt-2 flex justify-center rounded-lg bg-slate-100 p-3">
-          <canvas ref={previewRef} role="img" aria-label="Poster preview" className="h-auto w-full rounded shadow-lg" style={{ maxWidth: format === 'story' ? 340 : format === 'a4' ? 440 : 520 }} />
-        </div>
-        <button type="button" onClick={download} className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 py-3 text-sm font-bold text-white hover:bg-orange-800">
-          <Download size={16} /> Download PNG ({fmt.w} × {fmt.h})
-        </button>
-        <div className="mt-2"><ShareFileButton className={`${shareFileLargeClass} w-full justify-center`} getFile={async () => { const made = await makePoster(); return made ? toFile(made.blob, made.name) : null; }} /></div>
-        <p className="mt-2 text-[11px] text-slate-500">
-          Story size keeps your text clear of the areas Instagram covers with its own buttons.
-        </p>
-      </div>
-    </div>
+        </MakerSection>
+        <ToolNotes folded items={['Fill in your shop details and prices, pick a design, and download a PNG for Instagram, WhatsApp or print. Photos and prices stay on your device.', 'Story size keeps your text clear of the areas Instagram covers with its own buttons.']} />
+      </>}
+      panel={panel}
+    />
   );
 };
 

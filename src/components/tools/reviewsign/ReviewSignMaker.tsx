@@ -1,9 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { DevLayout, ResultPanel } from '../devtools/DevLayout';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 import { Printer } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
@@ -134,10 +137,28 @@ export const ReviewSignMaker: React.FC = () => {
   };
   const startAgain = () => { output.clear(); setMessage(''); setCheck(''); setLogo(null); setIcons([]); setSaved(DEFAULTS); };
 
+  const codeSummary = saved.items.map((item) => info(item.platform).label).join(', ');
+  const activeLabel = activeStarter ? ex[activeStarter as StarterId].label : ui.custom;
+  const panel = (
+    <ResultPanel title={ui.livePreview} status={ui.sizes[saved.size]}
+      extras={(
+        <div className="space-y-2.5">
+          <MainActionButton onClick={() => void makeFile()} disabled={busy || !canMake}><Printer className="h-5 w-5" aria-hidden="true" />{busy ? ui.making : ui.make}</MainActionButton>
+          {message && <Note>{message}</Note>}
+          {output.result && <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={output.result.key === 'png' ? ui.savePng : ui.savePdf} detail={output.result.detail} />}
+          {check && <p className="text-xs font-semibold text-slate-700">{check}</p>}
+          <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} /></div>
+        </div>
+      )}>
+      <div className="flex justify-center rounded-xl bg-slate-200 p-3"><canvas ref={canvas} role="img" aria-label={ui.previewLabel} className="h-auto max-h-[calc(100vh-24rem)] w-auto max-w-full rounded shadow" /></div>
+      {saved.showRating && saved.sampleFigures && <Note>{ui.ratingSample}</Note>}
+    </ResultPanel>
+  );
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.start}</h2>
+    <DevLayout
+      options={<>
+        <MakerSection step={1} title={ui.start} summary={activeLabel} openAlways openOnDesktop rememberAs="reviewsign-start">
+          <div className="space-y-3">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
           <ChoiceButtons label={ui.starters} value={QUICK_IDS.includes(activeStarter as StarterId) ? activeStarter : ''} onChange={(v) => applyStarter(v as StarterId)} options={QUICK_IDS.map((id) => ({ value: id, label: ex[id].label }))} /></div>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.businessStarters}</p>
@@ -146,18 +167,24 @@ export const ReviewSignMaker: React.FC = () => {
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.standStarters}</p>
           <ChoiceButtons label={ui.standStarters} value={STAND_IDS.includes(activeStarter as StarterId) ? activeStarter : ''} onChange={(v) => applyStarter(v as StarterId)} options={STAND_IDS.map((id) => ({ value: id, label: ex[id].label }))} />
           <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? ex[activeStarter as StarterId].hint : `${ui.startersHint} ${ui.businessStartersHint} ${ui.standStartersHint}`}</p></div>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.details}</h2>
+          </div>
+        </MakerSection>
+        <MakerSection step={2} title={ui.details} summary={joinSummary(saved.business.trim(), logo ? ui.logo : '') || ui.notAddedYet} openAlways openOnDesktop rememberAs="reviewsign-details">
+          <div className="space-y-3">
         {field(ui.business, 'business', ui.businessPlaceholder, 60)}
         {field(ui.address, 'address', ui.addressPlaceholder, 120)}
         <div className="flex flex-wrap gap-2"><button type="button" onClick={sample} className={buttonClass}>{ui.useSample}</button></div>
-        <p className="text-[11px] text-slate-500">{ui.policy}</p>
-      </section>
-
-      <section className={`${card} space-y-4`}>
-        <h2 className={heading}>{ui.what}</h2>
+            <div className="mt-3">
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.logo}</p>
+              <div className="flex flex-wrap gap-2">
+                <label className={`${buttonClass} cursor-pointer`}>{ui.logoChoose}<input type="file" accept="image/*" className="sr-only" onChange={(e) => { void pickLogo(e.target.files?.[0]); e.target.value = ''; }} /></label>
+                {logo && <button type="button" onClick={() => { output.clear(); setLogo(null); }} className={buttonClass}>{ui.logoRemove}</button>}</div>
+              <p className="mt-1 text-[11px] text-slate-500">{ui.logoHint}</p></div>
+            </div>
+          </div>
+        </MakerSection>
+        <MakerSection step={3} title={ui.what} summary={joinSummary(labelOf(ui.layouts, saved.layout), codeSummary)} openAlways openOnDesktop rememberAs="reviewsign-codes">
+          <div className="space-y-4">
         <p className="text-[11px] text-slate-500">{ui.whatHint}</p>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.layout}</p><ChoiceButtons label={ui.layout} value={saved.layout} onChange={(v) => change({ layout: v as LayoutId })} options={names(ui.layouts)} /><p className="mt-1 text-[11px] text-slate-500">{ui.layoutHint}</p></div>
         {saved.items.map((item, index) => {
@@ -188,27 +215,19 @@ export const ReviewSignMaker: React.FC = () => {
         {usingSample && <p className="text-[11px] font-semibold text-slate-700">{ui.linkSample}</p>}
         {anyFilled && !allGood && many && <p className="text-[11px] font-semibold text-slate-700">{ui.linkSampleMany}</p>}
         {saved.items.length < MAX_QR && <button type="button" onClick={addItem} className={buttonClass}>{ui.addQr}</button>}
-      </section>
-
-      <section className={card}>
-        <h2 className={heading}>{ui.preview}</h2>
-        <div className="mt-3 flex justify-center rounded-xl bg-slate-200 p-3"><canvas ref={canvas} role="img" aria-label={ui.previewLabel} className="h-auto w-full max-w-xs rounded shadow" /></div>
-        {saved.showRating && saved.sampleFigures && <div className="mt-3"><Note>{ui.ratingSample}</Note></div>}
-      </section>
-
-      <section className={card}>
-        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
-          <div className="mt-3 space-y-3">
+          </div>
+        </MakerSection>
+        <MakerSection step={4} title={ui.wording} summary={joinSummary(saved.headline.trim(), saved.showRating ? ui.showRating : '')} openOnDesktop rememberAs="reviewsign-wording">
+          <div className="space-y-3">
             {field(ui.headline, 'headline', '', 60)}{field(ui.scanLabel, 'scanLabel', '', 40)}{field(ui.subline, 'subline', '', 50)}{field(ui.tagline, 'tagline', '', 50)}
             <Toggle label={ui.showRating} checked={saved.showRating} onChange={(v: boolean) => change({ showRating: v })} hint={ui.ratingHint} />
             {saved.showRating && <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{field(ui.rating, 'rating', ui.ratingPlaceholder, 4)}{field(ui.count, 'count', ui.countPlaceholder, 9)}{field(ui.reviewsWord, 'reviewsWord', '', 16)}</div>}
             {saved.showRating && <p className="-mt-2 text-[11px] text-slate-500">{ui.ratingHintFollow}</p>}
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.logo}</p>
-              <div className="flex flex-wrap gap-2">
-                <label className={`${buttonClass} cursor-pointer`}>{ui.logoChoose}<input type="file" accept="image/*" className="sr-only" onChange={(e) => { void pickLogo(e.target.files?.[0]); e.target.value = ''; }} /></label>
-                {logo && <button type="button" onClick={() => { output.clear(); setLogo(null); }} className={buttonClass}>{ui.logoRemove}</button>}</div>
-              <p className="mt-1 text-[11px] text-slate-500">{ui.logoHint}</p></div>
             <Toggle label={ui.caps} checked={saved.caps} onChange={(v: boolean) => change({ caps: v })} />
+          </div>
+        </MakerSection>
+        <MakerSection step={5} title={ui.lookAndPaper} summary={joinSummary(labelOf(ui.themes, saved.theme), labelOf(ui.sizes, saved.size), labelOf(ui.outputs, saved.output))} openOnDesktop rememberAs="reviewsign-look">
+          <div className="space-y-3">
             <Toggle label={ui.frame} checked={saved.frame} onChange={(v: boolean) => change({ frame: v })} hint={ui.frameHint} />
             <Toggle label={ui.script} checked={saved.script} onChange={(v: boolean) => change({ script: v })} />
             <Toggle label={ui.stars} checked={saved.stars} onChange={(v: boolean) => change({ stars: v })} />
@@ -217,18 +236,11 @@ export const ReviewSignMaker: React.FC = () => {
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p><ChoiceButtons label={ui.size} value={saved.size} onChange={(v) => change({ size: v as SizeId })} options={names(ui.sizes)} /><p className="mt-1 text-[11px] text-slate-500">{ui.sizeHint}</p></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(v) => change({ output: v as OutputId })} options={names(ui.outputs)} /></div>
           </div>
-        </AdvancedOptions>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <MainActionButton onClick={() => void makeFile()} disabled={busy || !canMake}><Printer className="h-5 w-5" aria-hidden="true" />{busy ? ui.making : ui.make}</MainActionButton>
-        {message && <Note>{message}</Note>}
-        {output.result && <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={output.result.key === 'png' ? ui.savePng : ui.savePdf} detail={output.result.detail} />}
-        {check && <p className="text-xs font-semibold text-slate-700">{check}</p>}
-        <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} /></div>
-        <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
-      </section>
-    </div>
+        </MakerSection>
+        <ToolNotes folded items={[ui.notSaved, ui.policy]} />
+      </>}
+      panel={panel}
+    />
   );
 };
 
