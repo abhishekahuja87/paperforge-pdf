@@ -42,7 +42,7 @@ export function labelSheet(s: LabelSpec): SheetDef {
   const fields: Field[] = [];
   if (s.kind === 'text') {
     fields.push({ type: 'list', key: 'items', label: s.items?.label ?? 'Text for each label', hint: s.items?.hint ?? 'One per line. Each line is one label. Paste a column or rows from Excel or Sheets; extra columns become extra lines on the label.', max: per * 12 });
-    if (s.sender) fields.push({ type: 'text', key: 'from', label: 'From: your name or shop (printed small on every label)', placeholder: 'Sharma Stores', max: 40 });
+    if (s.sender) fields.push({ type: 'list', key: 'from', label: 'From: your name and address (printed small on every label)', hint: 'Name on the first line, then your address. Up to three short lines, for example Sharma Stores / 12 Market Road / Pune 411001.', placeholder: 'Sharma Stores\n12 Market Road\nPune 411001', max: 3, noSave: true });
     if (s.subLabel) fields.push({ type: 'text', key: 'sub', label: `${s.subLabel} (printed on every label)`, placeholder: '', max: 30 });
     fields.push({ type: 'toggle', key: 'repeat', label: 'Repeat the first label to fill the sheet', hint: 'Useful when you need many of the same label.' });
   } else {
@@ -78,12 +78,13 @@ export function labelSheet(s: LabelSpec): SheetDef {
           const logoBelow = Boolean(c.logo) && banded;
           if (accent === 'rule') fillRect(c, x + 3, y + (s.header ? 6.8 : 3.6), w - 6 - (c.logo ? logoBox + 1 : 0), 0.7, shade);
           if (c.logo && !banded) drawLogo(c, x + w - logoBox - 2, y + 2, logoBox, Math.min(8, h * 0.28), 'end');
-          const sender = s.sender ? str(v, 'from').trim() : '';
-          const tail = sender || logoBelow ? 6 : 0;
+          /** "From": name first, then the address, up to three small lines at the bottom. */
+          const sender = s.sender ? lines(v, 'from', 3) : [];
+          const tail = sender.length ? 2.8 + sender.length * 3.3 : logoBelow ? 6 : 0;
           if (logoBelow) drawLogo(c, x + w - logoBox - 2, y + h - 6.4, logoBox, 5, 'end');
-          if (sender) {
-            line(c, x + 3 + pad, y + h - 7, x + w - 3, y + h - 7, c.weight * 0.5, '#bdbdbd');
-            fitText(c, x + 3 + pad, y + h - 3, w - 6 - pad - (logoBelow ? logoBox + 2 : 0), 3, `From: ${sender}`, 7.5, false, 'start', '#444444');
+          if (sender.length) {
+            line(c, x + 3 + pad, y + h - tail - 1, x + w - 3, y + h - tail - 1, c.weight * 0.5, '#bdbdbd');
+            sender.forEach((part, i) => fitText(c, x + 3 + pad, y + h - 3 - (sender.length - 1 - i) * 3.3, w - 6 - pad - (logoBelow && i === sender.length - 1 ? logoBox + 2 : 0), 3, i === 0 ? `From: ${part}` : part, 7, false, 'start', '#444444'));
           }
           if (s.kind === 'form') {
             const formLines = s.formLines ?? [];
@@ -122,12 +123,12 @@ export function labelSheet(s: LabelSpec): SheetDef {
 
 /** Ready-made looks for address labels: three that print well in black and white, three in colour. Each sets the colours, typeface, border, accent and text size, and all of them can be changed afterwards. */
 const ADDRESS_TEMPLATES: SheetTemplate[] = [
-  { id: 'classic', label: 'Classic', hint: 'Plain black lines. Clear and safe on any printer.', grey: true, look: { theme: 'classic', font: 'sans', weight: 'normal' }, values: { border: 'plain', accent: 'none', size: 'medium' } },
-  { id: 'soft-grey', label: 'Soft grey', hint: 'Light grey dashed cut lines. Saves ink.', grey: true, look: { theme: 'gray', font: 'sans', weight: 'normal' }, values: { border: 'dashed', accent: 'none', size: 'medium' } },
-  { id: 'black-band', label: 'Black band', hint: 'A dark band with "To:" in white. Stands out in black and white.', grey: true, look: { theme: 'classic', font: 'sans', weight: 'normal' }, values: { border: 'plain', accent: 'band', size: 'medium' } },
-  { id: 'business-blue', label: 'Business blue', hint: 'A blue line under "To:". Neat for shops and offices.', look: { theme: 'ocean', font: 'sans', weight: 'normal' }, values: { border: 'plain', accent: 'rule', size: 'medium' } },
-  { id: 'festive-maroon', label: 'Festive maroon', hint: 'Maroon stripe, double line and elegant type for festival and wedding parcels.', look: { theme: 'maroon', font: 'elegant', weight: 'normal' }, values: { border: 'double', accent: 'stripe', size: 'medium' } },
-  { id: 'fresh-green', label: 'Fresh green', hint: 'Green band, rounded type and larger text. Friendly for home businesses.', look: { theme: 'forest', font: 'rounded', weight: 'normal' }, values: { border: 'plain', accent: 'band', size: 'large' } },
+  { id: 'classic', label: 'Everyday parcel', hint: 'Plain black lines. Clear and safe on any printer.', grey: true, look: { theme: 'classic', font: 'sans', weight: 'normal' }, values: { border: 'plain', accent: 'none', size: 'medium' } },
+  { id: 'soft-grey', label: 'Economy', hint: 'Light dashed cut lines. Saves ink.', grey: true, look: { theme: 'gray', font: 'sans', weight: 'normal' }, values: { border: 'dashed', accent: 'none', size: 'medium' } },
+  { id: 'black-band', label: 'Courier bold', hint: 'A dark band with "To:" in white. Stands out in black and white.', grey: true, look: { theme: 'classic', font: 'sans', weight: 'normal' }, values: { border: 'plain', accent: 'band', size: 'medium' } },
+  { id: 'business-blue', label: 'Shop and office', hint: 'A neat line under "To:". Looks professional.', look: { theme: 'ocean', font: 'sans', weight: 'normal' }, values: { border: 'plain', accent: 'rule', size: 'medium' } },
+  { id: 'festive-maroon', label: 'Festival and wedding', hint: 'Left stripe, double line and elegant type for gifts and invitations.', look: { theme: 'maroon', font: 'elegant', weight: 'normal' }, values: { border: 'double', accent: 'stripe', size: 'medium' } },
+  { id: 'fresh-green', label: 'Home business', hint: 'Coloured band, rounded type and larger text. Friendly for small sellers.', look: { theme: 'forest', font: 'rounded', weight: 'normal' }, values: { border: 'plain', accent: 'band', size: 'large' } },
 ];
 
 const SPECS: LabelSpec[] = [
@@ -135,7 +136,7 @@ const SPECS: LabelSpec[] = [
   { id: 'school-book-label-printable', label: 'School book labels', hint: 'Name, class, subject, school', cols: 2, rows: 5, kind: 'form', formLines: ['Name', 'Class', 'Subject', 'School'], size: 'medium', border: 'plain' },
   { id: 'kids-name-labels-printable', label: 'Kids name labels', hint: 'Small labels for bottles and things', cols: 4, rows: 12, kind: 'text', items: { label: 'Names', hint: 'One name per line, or tick repeat to fill the sheet with one name.', defaults: '' }, size: 'small', border: 'dashed' },
   { id: 'spice-jar-label-printable', label: 'Spice jar labels', hint: 'Kitchen and pantry', cols: 3, rows: 8, kind: 'text', items: { label: 'Names of the jars', hint: 'One per line, such as Jeera, Haldi, Rice.', defaults: 'Jeera\nHaldi\nDhania powder\nRed chilli\nGaram masala\nMustard seeds\nSalt\nSugar\nTea\nRice\nAtta\nToor dal' }, subLabel: 'Small line', size: 'medium', border: 'plain' },
-  { id: 'address-label-printable', label: 'Address labels', hint: 'Parcels and envelopes', cols: 2, rows: 7, kind: 'text', header: 'To:', sender: true, templates: ADDRESS_TEMPLATES, items: { label: 'Addresses', hint: 'One label for each line. Separate the lines of an address with a slash, for example Mr Sharma / 12 Park Road / Pune 411001.', defaults: '' }, size: 'medium', border: 'plain' },
+  { id: 'address-label-printable', label: 'Address labels', hint: 'Parcels and envelopes', cols: 2, rows: 7, kind: 'text', header: 'To:', sender: true, templates: ADDRESS_TEMPLATES, items: { label: 'To: name and address (one label per line)', hint: 'Start each label with the name, then the address. Separate the lines of one address with a slash, for example Mr Sharma / 12 Park Road / Pune 411001.', defaults: '' }, size: 'medium', border: 'plain' },
   { id: 'storage-box-and-file-label-printable', label: 'Storage and file labels', hint: 'Boxes, folders and shelves', cols: 2, rows: 8, kind: 'text', items: { label: 'Labels', hint: 'One per line, such as Tax papers, Winter clothes, Toys.', defaults: 'Bills\nWarranty cards\nWinter clothes\nToys\nBooks\nTools\nPhotos\nDocuments' }, size: 'large', border: 'double' },
   { id: 'freezer-food-date-label-printable', label: 'Food date labels', hint: 'Item, made on, use by', cols: 3, rows: 8, kind: 'form', formLines: ['Item', 'Made on', 'Use by'], size: 'small', border: 'dashed' },
   { id: 'gift-tag-printable', label: 'Gift tags', hint: 'To, from and a message', cols: 2, rows: 4, kind: 'form', formLines: ['To', 'From', 'Message'], size: 'medium', border: 'double' },

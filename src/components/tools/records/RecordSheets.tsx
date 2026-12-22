@@ -90,6 +90,12 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
   useShowPreviewOnArrival('rec-print');
   const themeId = resolveTheme({ tone: paper.tone, theme: paper.theme, font: paper.font }).id;
   const lookSummary = `${THEMES[themeId]?.label ?? 'Gray'} · ${short(FONTS[paper.font ?? 'sans']?.label ?? 'Sans')} · ${LINE_LABEL[paper.weight].toLowerCase()} lines`;
+  /** Every setting a template can fill in, in words, so the person sees what a pick changed. */
+  const optionWords = Object.keys(def.templates?.[0]?.values ?? {}).map((key) => {
+    const field = def.fields.find((f) => f.key === key);
+    return field?.type === 'select' ? field.options.find((o) => o.value === values[key])?.label : undefined;
+  }).filter(Boolean);
+  const currentLook = [lookSummary, ...optionWords].join(' · ');
   const pageSummary = `${short(PAGE_SIZES[paper.page].label)} ${landscape ? 'landscape' : 'portrait'} · ${paper.margin} mm margin`;
   const nameSummary = [paper.heading.trim(), paper.logo ? 'logo' : ''].filter(Boolean).join(' · ') || 'Optional';
   const filled = def.fields.filter((field) => field.type === 'text' || field.type === 'list').filter((field) => String(values[field.key] ?? '').trim()).length;
@@ -186,7 +192,6 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
           </MakerSection>
 
           <MakerSection step={2} title={def.label} summary={fieldSummary} openOnDesktop rememberAs="rec-fields">
-            {def.templates && <TemplatePicker templates={def.templates} activeId={activeTemplate} onPick={applyTemplate} />}
             <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2 xl:grid-cols-3">
               {def.fields.map(renderField)}
             </div>
@@ -195,6 +200,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
           {nameSection}
 
           <MakerSection step={4} title="Colour, font and lines" summary={lookSummary} openOnDesktop rememberAs="rec-look">
+            {def.templates && <TemplatePicker templates={def.templates} activeId={activeTemplate} current={currentLook} onPick={applyTemplate} />}
             <div>
               <StylePicker value={{ tone: paper.tone, theme: paper.theme, font: paper.font }} onChange={(patch) => setPaperValue(patch)} beside={<LinePicker value={paper.weight} onChange={(weight) => setPaperValue({ weight })} />} />
             </div>

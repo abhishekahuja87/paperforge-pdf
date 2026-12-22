@@ -398,12 +398,12 @@
     ],
     "address-label-printable": [
       [
-        "Pick a template",
-        "Start from Classic, Soft grey, Black band, Business blue, Festive maroon or Fresh green. Then change any colour, border or size you like."
+        "Type the To and From details",
+        "Put each recipient on one line, name first and then the address, with a slash between the lines. Type your own name and address in the From box."
       ],
       [
-        "Type the addresses and your name",
-        "Type one address per line, separate the lines with a slash, and put your name or shop in the From box. Add a logo under Name and logo if you like."
+        "Pick a ready-made look",
+        "Choose Everyday parcel, Economy, Courier bold, Shop and office, Festival and wedding or Home business, then change any colour, border or size you like."
       ],
       [
         "Pick paper and ink",
@@ -1642,11 +1642,11 @@
         ],
         [
           "What can I choose before printing?",
-          "Type one address per line, separate the lines with a slash, or repeat the first address. You can also pick a template, type who the parcel is from, and choose the colours, typeface, border, colour accent and text size."
+          "Type who each label is to (name and address), who it is from (your name and address), and pick a ready-made look. You can also change the colours, typeface, border, accent and text size."
         ],
         [
           "How do I write an address?",
-          "Put the whole address on one line and separate its lines with a slash, such as Mr Sharma / 12 Park Road / Pune 411001."
+          "Start with the name, then the address, all on one line with a slash between the lines, such as Mr Sharma / 12 Park Road / Pune 411001."
         ],
         [
           "How many labels are on a sheet?",
@@ -1654,11 +1654,11 @@
         ],
         [
           "Are there ready-made designs, and do they print in black and white?",
-          "Yes. Six templates sit above the options: Classic, Soft grey and Black band print well in black and white, and Business blue, Festive maroon and Fresh green are in colour. A template only sets the colours, typeface, border, accent and text size. You can change any of them afterwards, and the addresses you typed stay as they are."
+          "Yes. Six ready-made looks sit in Colour, font and lines: Everyday parcel, Economy and Courier bold print well in black and white, and Shop and office, Festival and wedding and Home business use colour. A look only sets the colours, typeface, lines, border, accent and text size. Pick one, then change any of them. Your typed addresses stay as they are."
         ],
         [
-          "How do I print my own name or shop name on the labels?",
-          "Type it in the From box, for example Sharma Stores. It prints as From: Sharma Stores in small type at the bottom of every label. A logo from Name and logo prints in the corner. You can also type your full address once and tick repeat to fill the sheet."
+          "How do I print my name and address as the sender?",
+          "Type it in the From box: your name on the first line, then your address, up to three short lines such as Sharma Stores / 12 Market Road / Pune 411001. It prints small as From: at the bottom of every label. A logo from Name and logo prints in the corner."
         ],
         [
           "Is it good for small online sellers?",
@@ -3087,10 +3087,10 @@
           ]
         },
         {
-          "heading": "Templates, colours and black and white",
+          "heading": "Ready-made looks, colours and black and white",
           "paragraphs": [
-            "Six templates are built in. Classic is plain black lines, Soft grey uses light dashed cut lines to save ink, and Black band puts \"To:\" in white on a dark band. These three look right on a black and white printer. Business blue adds a blue line under \"To:\", Festive maroon has a maroon stripe, a double line and elegant type for festival and wedding parcels, and Fresh green has a green band, rounded type and larger text.",
-            "Each template only fills in the options below it, so you can start from one and change the border, accent, typeface, colours or text size. Your logo stays in the top right corner, or in the bottom right when the label has a band. The name in the From box prints at the bottom of every label, so the buyer can see who sent the parcel."
+            "Six looks are built in. Everyday parcel is plain black lines, Economy uses light dashed cut lines to save ink, and Courier bold puts \"To:\" in white on a dark band. These three look right on a black and white printer. Shop and office adds a coloured line under \"To:\", Festival and wedding has a stripe, a double line and elegant type, and Home business has a coloured band, rounded type and larger text.",
+            "Each look only fills in the colour, typeface, lines, border, accent and text size, so you can start from one and change anything. Your logo stays in the top right corner, or in the bottom right when the label has a band. The From box prints your name and address small at the bottom of every label."
           ]
         },
         {
