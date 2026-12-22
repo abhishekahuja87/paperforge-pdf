@@ -1,5 +1,5 @@
 import { INK, clamp, drawLogo, fillRect, fitText, flag, line, lines, makePages, num, str, text, titleBar, wrap, type Ctx } from './draw';
-import type { Family, Field, SheetDef } from './types';
+import type { Family, Field, SheetDef, SheetTemplate } from './types';
 
 export interface LabelSpec {
   id: string;
@@ -18,6 +18,10 @@ export interface LabelSpec {
   items?: { label: string; hint: string; defaults: string };
   size: 'small' | 'medium' | 'large';
   border: 'none' | 'plain' | 'double' | 'dashed';
+  /** Prints the name from "Name and logo" as a small "From:" line at the bottom of every label (parcels and envelopes). */
+  sender?: boolean;
+  /** Ready-made looks (colours, border, accent, size) shown above the options. Everything stays editable. */
+  templates?: SheetTemplate[];
 }
 
 const SIZES = { small: 11, medium: 15, large: 22 };
@@ -46,11 +50,11 @@ export function labelSheet(s: LabelSpec): SheetDef {
   }
   fields.push({ type: 'select', key: 'size', label: 'Text size', options: [{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }, { value: 'large', label: 'Large' }] });
   fields.push({ type: 'select', key: 'border', label: 'Border', options: [{ value: 'plain', label: 'Plain line' }, { value: 'double', label: 'Double line' }, { value: 'dashed', label: 'Dashed cut line' }, { value: 'filled', label: 'Tinted with a line' }, { value: 'none', label: 'None' }] });
-  fields.push({ type: 'toggle', key: 'band', label: 'Colour band at the top of each label', hint: 'Fills a band with the theme colour and puts the label heading in it.' });
+  fields.push({ type: 'select', key: 'accent', label: 'Colour accent', options: [{ value: 'none', label: 'None' }, { value: 'band', label: 'Band at the top' }, { value: 'stripe', label: 'Stripe on the left' }, { value: 'rule', label: 'Line under the heading' }] });
   fields.push({ type: 'number', key: 'pages', label: 'Pages (when repeating)', min: 1, max: 6, step: 1, unit: 'pages' });
-  const defaults: Record<string, string | number | boolean> = { size: s.size, border: s.border, repeat: s.kind === 'form', band: false, pages: 1, items: s.items?.defaults ?? '', sub: '' };
+  const defaults: Record<string, string | number | boolean> = { size: s.size, border: s.border, repeat: s.kind === 'form', accent: 'none', pages: 1, items: s.items?.defaults ?? '', sub: '' };
   return {
-    id: s.id, label: s.label, hint: s.hint, path: `/${s.id}`, landscape: false, fields, defaults,
+    id: s.id, label: s.label, hint: s.hint, path: `/${s.id}`, landscape: false, fields, defaults, ...(s.templates ? { templates: s.templates } : {}),
     build: (v, common) => {
       const typed = s.kind === 'text' ? lines(v, 'items', per * 12) : [];
       const repeat = flag(v, 'repeat');
@@ -61,34 +65,50 @@ export function labelSheet(s: LabelSpec): SheetDef {
         for (let k = 0; k < per; k += 1) {
           const x = c.x + (k % s.cols) * cw + 1.2; const y = c.y + Math.floor(k / s.cols) * ch + 1.2; const w = cw - 2.4; const h = ch - 2.4;
           frameLabel(c, x, y, w, h, str(v, 'border') || s.border);
-          const banded = flag(v, 'band');
-          if (banded) { fillRect(c, x, y, w, 8, c.fill ? c.accent : c.color); text(c, x + w / 2, y + 5.6, 7.5, (s.header ?? s.label).toUpperCase(), true, 'middle', '#ffffff'); }
-          if (c.logo && !banded) drawLogo(c, x + w - Math.min(14, w * 0.3) - 2, y + 2, Math.min(14, w * 0.3), Math.min(8, h * 0.28), 'end');
+          const accent = str(v, 'accent') || 'none';
+          const banded = accent === 'band';
+          const shade = c.fill ? c.accent : c.color;
+          /** Room taken by a stripe on the left, so the text does not run over it. */
+          const pad = accent === 'stripe' ? 4.5 : 0;
+          if (banded) { fillRect(c, x, y, w, 8, shade); text(c, x + w / 2, y + 5.6, 7.5, (s.header ?? s.label).toUpperCase(), true, 'middle', '#ffffff'); }
+          if (accent === 'stripe') fillRect(c, x, y, 3, h, shade);
+          const logoBox = Math.min(14, w * 0.3);
+          /** The top band covers the usual logo spot, so with a band the logo moves to the bottom right corner. */
+          const logoBelow = Boolean(c.logo) && banded;
+          if (accent === 'rule') fillRect(c, x + 3, y + (s.header ? 6.8 : 3.6), w - 6 - (c.logo ? logoBox + 1 : 0), 0.7, shade);
+          if (c.logo && !banded) drawLogo(c, x + w - logoBox - 2, y + 2, logoBox, Math.min(8, h * 0.28), 'end');
+          const sender = s.sender ? c.heading.trim() : '';
+          const tail = sender || logoBelow ? 6 : 0;
+          if (logoBelow) drawLogo(c, x + w - logoBox - 2, y + h - 6.4, logoBox, 5, 'end');
+          if (sender) {
+            line(c, x + 3 + pad, y + h - 7, x + w - 3, y + h - 7, c.weight * 0.5, '#bdbdbd');
+            fitText(c, x + 3 + pad, y + h - 3, w - 6 - pad - (logoBelow ? logoBox + 2 : 0), 3, `From: ${sender}`, 7.5, false, 'start', '#444444');
+          }
           if (s.kind === 'form') {
             const formLines = s.formLines ?? [];
-            const offset = banded ? 8 : 0;
+            const offset = banded ? 8 : accent === 'rule' ? 5 : 0;
             const step = (h - offset) / (formLines.length + 1);
             formLines.forEach((lab, i) => {
               const ly = y + offset + step * (i + 1);
-              text(c, x + 3, ly, Math.min(9, step * 0.55), `${lab}:`, true, 'start', INK);
-              const at = x + 4 + lab.length * Math.min(9, step * 0.55) * 0.22 + 2;
+              text(c, x + 3 + pad, ly, Math.min(9, step * 0.55), `${lab}:`, true, 'start', INK);
+              const at = x + 4 + pad + lab.length * Math.min(9, step * 0.55) * 0.22 + 2;
               line(c, at, ly + 0.8, x + w - 3, ly + 0.8, c.weight * 0.8);
               const value = repeat ? str(v, `f${i}`) : '';
               if (value) fitText(c, at + 1, ly - 0.6, x + w - at - 4, Math.min(9, step * 0.7), value, Math.min(11, step * 0.7));
             });
           } else {
             const entry = (repeat ? (typed[0] ?? '') : (typed[pi * per + k] ?? '')).replace(/\t+/g, ' / ');
-            if (s.header && !banded) text(c, x + 3, y + 5, 7.5, s.header, true, 'start', '#666666');
+            if (s.header && !banded) text(c, x + 3 + pad, y + 5, 7.5, s.header, true, 'start', '#666666');
             if (entry) {
               const parts = entry.split('/').map((p) => p.trim()).filter(Boolean);
               if (parts.length > 1) {
-                const top = y + (s.header || banded ? 9 : 4);
-                const stepY = Math.min(size * 0.45, (h - (top - y) - 3) / parts.length);
-                parts.slice(0, 6).forEach((part, i) => fitText(c, x + 3, top + stepY * (i + 0.8), w - 6, stepY, part, Math.min(size, stepY * 2.2), i === 0));
+                const top = y + (s.header || banded ? 9 : accent === 'rule' ? 7 : 4);
+                const stepY = Math.min(size * 0.45, (h - (top - y) - 3 - tail) / parts.length);
+                parts.slice(0, 6).forEach((part, i) => fitText(c, x + 3 + pad, top + stepY * (i + 0.8), w - 6 - pad, Math.min(stepY, 4.5), part, Math.min(size, stepY * 2.2), i === 0));
               } else {
-                const head = s.header || banded ? 10 : 4;
-                const box = h - head - (str(v, 'sub') ? 7 : 0);
-                fitText(c, x + 2, y + (head - 1) + box / 2 + Math.min(size, box * 1.6) * 0.15, w - 4, box, entry, size, true, 'middle');
+                const head = s.header || banded ? 10 : accent === 'rule' ? 7 : 4;
+                const box = h - head - (str(v, 'sub') ? 7 : 0) - tail;
+                fitText(c, x + 2 + pad, y + (head - 1) + box / 2 + Math.min(size, box * 1.6) * 0.15, w - 4 - pad, box, entry, size, true, 'middle');
               }
             }
             if (str(v, 'sub')) text(c, x + w / 2, y + h - 3, 8, str(v, 'sub'), false, 'middle', '#555555');
@@ -99,12 +119,22 @@ export function labelSheet(s: LabelSpec): SheetDef {
   };
 }
 
+/** Ready-made looks for address labels: three that print well in black and white, three in colour. Each sets the colours, typeface, border, accent and text size, and all of them can be changed afterwards. */
+const ADDRESS_TEMPLATES: SheetTemplate[] = [
+  { id: 'classic', label: 'Classic', hint: 'Plain black lines. Clear and safe on any printer.', grey: true, look: { theme: 'classic', font: 'sans', weight: 'normal' }, values: { border: 'plain', accent: 'none', size: 'medium' } },
+  { id: 'soft-grey', label: 'Soft grey', hint: 'Light grey dashed cut lines. Saves ink.', grey: true, look: { theme: 'gray', font: 'sans', weight: 'normal' }, values: { border: 'dashed', accent: 'none', size: 'medium' } },
+  { id: 'black-band', label: 'Black band', hint: 'A dark band with "To:" in white. Stands out in black and white.', grey: true, look: { theme: 'classic', font: 'sans', weight: 'normal' }, values: { border: 'plain', accent: 'band', size: 'medium' } },
+  { id: 'business-blue', label: 'Business blue', hint: 'A blue line under "To:". Neat for shops and offices.', look: { theme: 'ocean', font: 'sans', weight: 'normal' }, values: { border: 'plain', accent: 'rule', size: 'medium' } },
+  { id: 'festive-maroon', label: 'Festive maroon', hint: 'Maroon stripe, double line and elegant type for festival and wedding parcels.', look: { theme: 'maroon', font: 'elegant', weight: 'normal' }, values: { border: 'double', accent: 'stripe', size: 'medium' } },
+  { id: 'fresh-green', label: 'Fresh green', hint: 'Green band, rounded type and larger text. Friendly for home businesses.', look: { theme: 'forest', font: 'rounded', weight: 'normal' }, values: { border: 'plain', accent: 'band', size: 'large' } },
+];
+
 const SPECS: LabelSpec[] = [
   { id: 'name-tag-sticker-sheet-printable', label: 'Name tags', hint: 'Hello my name is', cols: 2, rows: 5, kind: 'text', header: 'HELLO, my name is', items: { label: 'Names', hint: 'One name per line. Each is one tag.', defaults: '' }, size: 'large', border: 'double' },
   { id: 'school-book-label-printable', label: 'School book labels', hint: 'Name, class, subject, school', cols: 2, rows: 5, kind: 'form', formLines: ['Name', 'Class', 'Subject', 'School'], size: 'medium', border: 'plain' },
   { id: 'kids-name-labels-printable', label: 'Kids name labels', hint: 'Small labels for bottles and things', cols: 4, rows: 12, kind: 'text', items: { label: 'Names', hint: 'One name per line, or tick repeat to fill the sheet with one name.', defaults: '' }, size: 'small', border: 'dashed' },
   { id: 'spice-jar-label-printable', label: 'Spice jar labels', hint: 'Kitchen and pantry', cols: 3, rows: 8, kind: 'text', items: { label: 'Names of the jars', hint: 'One per line, such as Jeera, Haldi, Rice.', defaults: 'Jeera\nHaldi\nDhania powder\nRed chilli\nGaram masala\nMustard seeds\nSalt\nSugar\nTea\nRice\nAtta\nToor dal' }, subLabel: 'Small line', size: 'medium', border: 'plain' },
-  { id: 'address-label-printable', label: 'Address labels', hint: 'Parcels and envelopes', cols: 2, rows: 7, kind: 'text', header: 'To:', items: { label: 'Addresses', hint: 'One label for each line. Separate the lines of an address with a slash, for example Mr Sharma / 12 Park Road / Pune 411001.', defaults: '' }, size: 'medium', border: 'plain' },
+  { id: 'address-label-printable', label: 'Address labels', hint: 'Parcels and envelopes', cols: 2, rows: 7, kind: 'text', header: 'To:', sender: true, templates: ADDRESS_TEMPLATES, items: { label: 'Addresses', hint: 'One label for each line. Separate the lines of an address with a slash, for example Mr Sharma / 12 Park Road / Pune 411001.', defaults: '' }, size: 'medium', border: 'plain' },
   { id: 'storage-box-and-file-label-printable', label: 'Storage and file labels', hint: 'Boxes, folders and shelves', cols: 2, rows: 8, kind: 'text', items: { label: 'Labels', hint: 'One per line, such as Tax papers, Winter clothes, Toys.', defaults: 'Bills\nWarranty cards\nWinter clothes\nToys\nBooks\nTools\nPhotos\nDocuments' }, size: 'large', border: 'double' },
   { id: 'freezer-food-date-label-printable', label: 'Food date labels', hint: 'Item, made on, use by', cols: 3, rows: 8, kind: 'form', formLines: ['Item', 'Made on', 'Use by'], size: 'small', border: 'dashed' },
   { id: 'gift-tag-printable', label: 'Gift tags', hint: 'To, from and a message', cols: 2, rows: 4, kind: 'form', formLines: ['To', 'From', 'Message'], size: 'medium', border: 'double' },
@@ -169,7 +199,7 @@ const seatingChart: SheetDef = {
 
 export const LABEL_FAMILY: Family = {
   key: 'label',
-  headingLabel: 'Business or home name (printed on door signs)',
+  headingLabel: 'Business or home name (printed on door signs and as "From:" on address labels)',
   headingPlaceholder: 'Sharma Stores',
   note: 'Print on plain paper and cut, or on sticker sheets. Check one sheet before printing many, since printers differ.',
   sheets: [...SPECS.map(labelSheet), doorSign, seatingChart],

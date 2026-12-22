@@ -32,6 +32,18 @@ export type Field =
   /** Several short lines, one per line in a box. `max` is the number of lines kept. */
   | { type: 'list'; key: string; label: string; hint?: string; placeholder?: string; max: number; /** Names of people: never kept in the browser. */ noSave?: boolean };
 
+/** A ready-made look for a sheet: colours, typeface, line weight and some of the sheet's own options. Picking one only sets these; the person can change each afterwards. */
+export interface SheetTemplate {
+  id: string;
+  label: string;
+  hint: string;
+  /** True when it prints well in black and white. */
+  grey?: boolean;
+  look: { theme: ThemeId; font: FontId; weight: Weight };
+  /** Values of the sheet's own fields (border, accent, size). Typed text is never part of a template. */
+  values: Values;
+}
+
 /** One sheet of a family: its address, its form and the function that draws its pages. */
 export interface SheetDef {
   id: string;
@@ -41,6 +53,8 @@ export interface SheetDef {
   landscape: boolean;
   fields: Field[];
   defaults: Values;
+  /** Optional ready-made looks, shown above the options. */
+  templates?: SheetTemplate[];
   build: (values: Values, common: Common) => Sheet[];
 }
 

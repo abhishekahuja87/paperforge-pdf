@@ -581,3 +581,8 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 ### Offline sample: Image resizer in one file (21 Dec)
 - [ ] Built file exists, opens by double-click with styles, resizes a photo with Wi-Fi off, and shows no network requests.
 - [ ] The download button on /offline-website-version gives the same file.
+
+### Address labels: From name and templates (22 Dec)
+- [ ] Name prints as From: on every label; logo moves to the bottom right when a band is used.
+- [ ] Six templates set the look and keep the typed addresses; greyscale ones read well in black and white.
+- [ ] Colour accent select works on the other label sheets without overlaps.
