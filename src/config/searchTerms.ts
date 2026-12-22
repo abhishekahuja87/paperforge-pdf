@@ -312,7 +312,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'barcode-generator': ['barcode maker', 'ean 13 barcode', 'code 128 barcode', 'product barcode', 'barcode label'],
   'certificate-of-participation-printable': ['participation certificate', 'certificate of participation'],
   'office-circular-template-printable': ['staff circular', 'office circular format', 'office circular'],
-  'address-label-printable': ['address labels', 'address label', 'envelope labels', 'address label template', 'shipping label with from address', 'parcel label printable'],
+  'address-label-printable': ['address labels', 'address label', 'envelope labels', 'address label template', 'shipping label with from address', 'parcel label printable', 'courier label printable', 'envelope address printer', 'shipping label 4 per page'],
   'revision-planner-printable': ['revision planner', 'exam revision timetable', 'topic wise revision tracker'],
   'festival-celebration-notice-printable': ['festival notice', 'society festival notice'],
 };
