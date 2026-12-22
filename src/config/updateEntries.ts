@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-22',
+    path: '/name-tag-sticker-sheet-printable',
+    tool: 'Label sheets',
+    title: 'Ready-made looks for name tags, place cards, gift tags and more',
+    summary: 'Name tags, place cards, kids labels, spice jars, storage labels, book labels, food labels and gift tags each have three or four looks to start from, such as Wedding, Party, Rustic or Handwritten. They change the typeface, border and layout, not just the colour. Name tags, kids labels and place cards open with sample names so you can see the result at once. Petty cash voucher now uses the Name box instead of a second business name box.',
+  },
+  {
+    date: '2026-12-22',
     path: '/address-label-printable',
     tool: 'Address labels',
     title: 'To and From with name and address, plus six ready-made looks',

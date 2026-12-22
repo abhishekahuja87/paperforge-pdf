@@ -1821,3 +1821,11 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] A long address (6 slash parts, or one very long line) stays inside the label and never touches the From lines.
 - [ ] 375px: the look cards wrap two per row.
 - [ ] Address labels open with sample To addresses and a sample From already filled, so the preview shows full labels; clearing them gives blank labels. Nothing typed is kept after reload.
+
+## Printables audit: looks, samples and name box (2026-12-22)
+
+- [ ] Name tags, Kids name labels, Spice jar, Storage, Place cards, School book labels, Food date labels, Gift tags: each shows 3 or 4 looks at the top of Colour, font and lines; picking one changes typeface, border and layout (band, stripe or line), highlights the card and updates "Set now".
+- [ ] Looks marked Black and white print readable on a black and white printer.
+- [ ] Name tags, Kids labels and Place cards open with sample names; clearing the box gives blank labels. A band on a label with no header text is plain (no sheet name printed).
+- [ ] Bingo and Rangoli: Name and logo shows only the logo (no name box). Label sheets other than Door signs: section is called Logo.
+- [ ] Petty cash voucher: no separate business name box; the name from Name and logo prints top right of each voucher.
