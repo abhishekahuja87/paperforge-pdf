@@ -76,7 +76,7 @@ export function titleBar(c: Ctx, title: string, sub = ''): number {
 }
 
 /** A grid with a header row. Columns are given as relative widths; rows are drawn blank, with optional typed text for the first column. */
-export function table(c: Ctx, top: number, bottom: number, columns: { label: string; w: number }[], rows: number, firstColumn: string[] = [], opts: { headH?: number; numbered?: boolean; headSize?: number } = {}): { rowH: number; xs: number[]; firstRow: number } {
+export function table(c: Ctx, top: number, bottom: number, columns: { label: string; w: number }[], rows: number, firstColumn: string[] = [], opts: { headH?: number; numbered?: boolean; headSize?: number; /** Typed text for other columns, one value for each row, printed centred. */ cells?: { col: number; values: string[] }[] } = {}): { rowH: number; xs: number[]; firstRow: number } {
   const headH = opts.headH ?? 9;
   const total = columns.reduce((sum, col) => sum + col.w, 0);
   const rowH = (bottom - top - headH) / rows;
@@ -94,6 +94,7 @@ export function table(c: Ctx, top: number, bottom: number, columns: { label: str
   for (let r = 0; r < rows; r += 1) {
     const y = gridTop + r * rowH;
     if (opts.numbered) text(c, (xs[0]! + xs[1]!) / 2, y + rowH / 2 + 1.2, Math.min(8, rowH * 1.3), String(r + 1), false, 'middle');
+    for (const cell of opts.cells ?? []) { const value = cell.values[r]; if (value) fitText(c, xs[cell.col]! + 1, y + Math.min(5, rowH * 0.62), xs[cell.col + 1]! - xs[cell.col]! - 2, rowH - 0.8, value, Math.min(9, rowH * 1.4), false, 'middle'); }
     const typed = firstColumn[r];
     if (typed) fitText(c, xs[opts.numbered ? 1 : 0]! + 1.2, y + Math.min(5, rowH * 0.62), xs[opts.numbered ? 2 : 1]! - xs[opts.numbered ? 1 : 0]! - 2.4, rowH - 0.8, typed, Math.min(10, rowH * 1.5));
   }

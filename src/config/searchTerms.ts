@@ -52,7 +52,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'pdf-booklet-maker': ['booklet printing', 'fold and staple', 'two pages per sheet', 'booklet maker', 'make a booklet online', 'pdf booklet', 'booklet printing one sided', 'signature booklet', 'booklet creator', 'pdf to booklet', 'online booklet maker', 'booklet online'],
   'grayscale-pdf': ['pdf black and white', 'remove colour from pdf', 'save ink', 'convert to black and white pdf', 'pdf to black and white'],
   'extract-images-from-pdf': ['save pictures from pdf', 'pdf photos', 'get images out of pdf'],
-  'audio-cutter-and-joiner': ['trim mp3', 'join audio', 'voice note cutter', 'ringtone', 'cut audio online', 'merge mp3', 'crossfade audio', 'remove silence from audio'],
+  'audio-cutter-and-joiner': ['trim mp3', 'join audio', 'voice note cutter', 'ringtone', 'cut audio online', 'merge mp3', 'crossfade audio', 'remove silence from audio', 'mp3 cutter for ringtone', 'cut song for whatsapp status', 'join mp3 files', 'trim voice recording'],
   'speak-to-captions-video-maker': ['auto captions', 'speech to text', 'voice to subtitles', 'srt', 'hindi captions', 'subtitles', 'talk to captions', 'reel captions'],
   'video-compressor-and-trimmer': ['compress video', 'video compressor', 'reduce video size', 'trim video', 'cut video', 'whatsapp video size', 'make video smaller', 'video trimmer'],
   'burn-subtitles-into-video': ['add subtitles to video', 'burn subtitles', 'srt to video', 'hardcode subtitles', 'captions on video', 'hardsub', 'vtt', 'subtitle burner'],
@@ -213,7 +213,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'printable-paper-maker': ['graph paper pdf', 'dot grid printable', 'lined paper', 'cornell notes', 'isometric paper', 'free printable paper'],
   'printable-planner-maker': ['weekly planner pdf', 'monthly calendar printable', 'daily planner', 'yearly calendar', 'printable calendar 2027', 'weekly to do list printable'],
   'printable-meal-planner': ['weekly menu planner', 'meal plan printable', 'dinner planner', 'grocery list template', 'what to cook this week'],
-  'printable-flashcard-maker': ['flashcards pdf', 'double sided flashcards', 'print flash cards', 'vocabulary cards', 'study cards'],
+  'printable-flashcard-maker': ['flashcards pdf', 'double sided flashcards', 'print flash cards', 'vocabulary cards', 'study cards', 'times table flashcards printable', 'flashcards for kids printable', 'make flashcards from excel'],
   'resume-builder': ['cv maker', 'make a resume free', 'resume for freshers', 'cv template', 'resume pdf'],
   'job-description-builder': ['job post template', 'write a job description', 'hiring post', 'jd generator'],
   'notice-period-calculator': ['last working day', 'notice period end date', 'notice buyout', 'resignation date', 'relieving date and last working day'],
@@ -313,7 +313,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'certificate-of-participation-printable': ['participation certificate', 'certificate of participation'],
   'office-circular-template-printable': ['staff circular', 'office circular format', 'office circular'],
   'address-label-printable': ['address labels', 'address label', 'envelope labels', 'address label template', 'shipping label with from address', 'parcel label printable', 'courier label printable', 'envelope address printer', 'shipping label 4 per page'],
-  'revision-planner-printable': ['revision planner', 'exam revision timetable', 'topic wise revision tracker'],
+  'revision-planner-printable': ['revision planner', 'exam revision timetable', 'topic wise revision tracker', 'board exam revision planner', 'study plan printable', 'syllabus revision tracker'],
   'festival-celebration-notice-printable': ['festival notice', 'society festival notice'],
 };
 

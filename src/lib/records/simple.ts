@@ -32,30 +32,50 @@ export interface TableSpec {
   /** The first column is a row number. */
   numbered?: boolean;
   legend?: string;
+  /** Offers an exam date: the typed topics get target dates spread over the days left, written into this column (0 is the first). */
+  spread?: { column: number; label: string };
 }
+
+/** Dates, in order, for `count` items from `start` up to `end` (both included), spread as evenly as the days allow. */
+export function spreadDates(count: number, start: Date, end: Date): Date[] {
+  const days = Math.max(0, Math.round((end.getTime() - start.getTime()) / 86400000));
+  return Array.from({ length: count }, (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + (count <= 1 ? 0 : Math.round((i * days) / (count - 1)))));
+}
+
+const parseDay = (value: unknown): Date | null => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value ?? '')); return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null; };
+const shortDay = (d: Date): string => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 
 /** A page of one table: title, optional blank lines, a ruled table with typed entries in one column, and a note under it. */
 export function tableSheet(s: TableSpec): SheetDef {
   const fields: Field[] = [];
   if (s.list) fields.push({ type: 'list', key: 'list', label: s.list.label, hint: s.list.hint, max: s.maxRows });
+  if (s.spread) {
+    fields.push({ type: 'date', key: 'exam', label: s.spread.label });
+    fields.push({ type: 'date', key: 'startDay', label: 'Start on (empty means today)' });
+  }
   fields.push({ type: 'number', key: 'rows', label: 'Rows on each page', min: 5, max: s.maxRows, step: 1, unit: 'rows' });
   fields.push({ type: 'number', key: 'pages', label: 'Pages', min: 1, max: 12, step: 1, unit: 'pages' });
   return {
     id: s.id, label: s.label, hint: s.hint, path: `/${s.id}`, landscape: s.landscape, fields,
-    defaults: { list: s.list?.defaults ?? '', rows: s.rows, pages: 1 },
+    defaults: { list: s.list?.defaults ?? '', rows: s.rows, pages: 1, ...(s.spread ? { exam: '', startDay: '' } : {}) },
     build: (v, common) => {
       const rows = clamp(num(v, 'rows', s.rows), 5, s.maxRows);
       const typed = s.list ? lines(v, 'list', s.maxRows) : [];
       const pages = Math.max(clamp(num(v, 'pages', 1), 1, 12), Math.min(12, Math.ceil(typed.length / rows)));
+      /** With an exam date, topics get dates from the start day to three days before the exam, so the last days stay free for a final round. */
+      const exam = s.spread ? parseDay(v.exam) : null;
+      const startDay = (s.spread && parseDay(v.startDay)) || (() => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); })();
+      let dates: string[] = [];
+      if (exam && typed.length) { const last = new Date(exam.getFullYear(), exam.getMonth(), exam.getDate() - 3); dates = spreadDates(typed.length, startDay, last < startDay ? startDay : last).map(shortDay); }
       return makePages(common, pages, (c, i) => {
         let top = c.y + titleBar(c, s.title);
         if (s.top?.length) {
           const each = c.w / s.top.length;
-          s.top.forEach((label, k) => blank(c, c.x + k * each, top + 1, each - 5, label));
+          s.top.forEach((label, k) => blank(c, c.x + k * each, top + 1, each - 5, label, s.spread && exam && label.startsWith('Exam') ? exam.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : ''));
           top += 10;
         }
         const bottom = c.y + c.h - (s.legend ? 6 : 0);
-        table(c, top, bottom, s.columns, rows, typed.slice(i * rows, (i + 1) * rows), { numbered: s.numbered, headH: 10 });
+        table(c, top, bottom, s.columns, rows, typed.slice(i * rows, (i + 1) * rows), { numbered: s.numbered, headH: 10, ...(s.spread && dates.length ? { cells: [{ col: s.spread.column, values: dates.slice(i * rows, (i + 1) * rows) }] } : {}) });
         if (s.legend) text(c, c.x, c.y + c.h - 1, 7.5, s.legend);
       });
     },

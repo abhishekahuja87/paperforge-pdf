@@ -594,3 +594,6 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 ### Address labels: layouts and note (22 Dec)
 - [ ] 1, 2, 4, 8, 14 and 21 per page all fit, scale their text and match the PDF.
 - [ ] Handling note prints at the top right (white in a band); other label sheets unchanged.
+
+### Study tools and audio cutter (22 Dec)
+- [ ] Revision planner exam date fills target dates; flashcard ready decks and Undo work; planner and audio cutter FAQs match the tools.

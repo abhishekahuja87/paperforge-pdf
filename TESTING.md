@@ -1838,3 +1838,10 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Handling note: FRAGILE, HANDLE WITH CARE, THIS SIDE UP and KEEP DRY print at the top right of each label, left of the logo; with a band the note is white in the band and "TO:" moves left. None prints nothing.
 - [ ] A long address (6 slash parts) stays inside the label in every layout and never touches the From lines.
 - [ ] Other label sheets (name tags, gift tags and so on) are unchanged.
+
+## Study tools and audio cutter: persona improvements (2026-12-22)
+
+- [ ] /revision-planner-printable: list 12 topics, pick an exam date and a start date: Target date fills with dates from the start to three days before the exam; the Exam line prints the date; no exam date leaves the column blank; typed dates are still editable by hand after printing.
+- [ ] /printable-flashcard-maker: Ready decks buttons (times tables 2 to 10: 45 cards; states and capitals: 28; first 20 elements: 20; Hindi numbers: 10) replace the cards; Undo brings the previous cards back; the Devanagari deck prints correctly.
+- [ ] /printable-planner-maker: the new FAQs describe Marked dates and the study timetable; the holiday answer no longer says nothing can be printed.
+- [ ] /audio-cutter-and-joiner: ringtone, WhatsApp status, voice note and playlist answers match what the tool does (M4R up to 40 seconds, trim silence at the ends, crossfade join).

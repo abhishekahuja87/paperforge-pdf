@@ -14,7 +14,7 @@ import { alignmentDeck, buildPages, gridFor, mirrorAxis, type PageSpec } from '.
 import { parseCards, parseTable } from '../../../lib/flashcards/parse';
 import { buildFlashPdf } from '../../../lib/flashcards/pdf';
 import { drawPage } from '../../../lib/flashcards/render';
-import { DEFAULT_FLASH, FONT_STACKS, LAYOUTS, MAX_CARDS, SAMPLE_DECK, SWATCHES, pageDims, type FlashSettings, type FontFamily } from '../../../lib/flashcards/types';
+import { DEFAULT_FLASH, FONT_STACKS, LAYOUTS, MAX_CARDS, SAMPLE_DECK, STARTER_DECKS, SWATCHES, pageDims, type FlashSettings, type FontFamily } from '../../../lib/flashcards/types';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { pdfBlob } from '../../../lib/pdf/toBlob';
 import { saveBlob } from '../../../lib/images/canvas';
@@ -68,6 +68,8 @@ export const FlashcardMaker: React.FC = () => {
   const [busy, setBusy] = useState<number | null>(null);
   const [message, setMessage] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
+  /** The cards before a ready deck replaced them, so one tap brings them back. */
+  const [undoText, setUndoText] = useState<string | null>(null);
 
   const update = (patch: Partial<FlashSettings>) => { setSettings((current) => ({ ...current, ...patch })); setIndex(0); };
   const parsed = useMemo(() => parseCards(text), [text]);
@@ -123,6 +125,13 @@ export const FlashcardMaker: React.FC = () => {
         <div className={optionsColumn}>
           <MakerSection step={1} title="Your cards" summary={`${parsed.cards.length} cards`} openAlways openOnDesktop rememberAs="flash-cards">
             <p className="text-[11px] text-slate-500">One card per line: front, then back, split with a bar (|), a tab or ::. Use \n for a line break inside a side. Any language works.</p>
+            <div role="group" aria-label="Ready decks" className="mb-2 flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-semibold text-slate-700">Ready decks:</span>
+              {STARTER_DECKS.map((deck) => (
+                <button key={deck.id} type="button" onClick={() => { setUndoText(text); setText(deck.text); setIndex(0); }} className="min-h-8 rounded-full border border-slate-300 bg-white px-3 text-[11px] font-semibold text-slate-800 hover:bg-slate-50">{deck.label}</button>
+              ))}
+              {undoText !== null && <button type="button" onClick={() => { setText(undoText); setUndoText(null); setIndex(0); }} className="min-h-8 rounded-full border border-orange-300 bg-orange-50 px-3 text-[11px] font-semibold text-orange-900">Undo, bring my cards back</button>}
+            </div>
             <textarea value={text} rows={8} onChange={(event) => { setText(event.target.value); setIndex(0); }} aria-label="Cards, one per line" className={`${fieldClass} font-mono`} placeholder={'Question | Answer'} />
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
               <p className="text-[11px] text-slate-600">{parsed.cards.length} cards{parsed.noBack > 0 ? ` · ${parsed.noBack} with no back side` : ''}{parsed.truncated ? ` · only the first ${MAX_CARDS} are used` : ''}</p>
