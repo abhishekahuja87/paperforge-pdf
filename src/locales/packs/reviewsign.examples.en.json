@@ -239,6 +239,17 @@
       "placeholder": "https://...",
       "hint": "Paste any web address, such as a form, a booking page or an offer page.",
       "figures": "none"
+    },
+    "upi": {
+      "label": "Pay us (UPI ID)",
+      "headline": "Pay us here",
+      "scanLabel": "Scan with any UPI app",
+      "subline": "Check the name before you pay",
+      "caption": "Pay us",
+      "reviewsWord": "Reviews",
+      "placeholder": "yourshop@upi",
+      "hint": "Type your UPI ID exactly as it shows in your payment app. The name on the sign comes from your business name, so fill that in too. The UPI ID is not saved on this device.",
+      "figures": "none"
     }
   },
   "follow": {
@@ -472,6 +483,170 @@
       "Follow on Facebook",
       "Subscribe on YouTube",
       "Message on WhatsApp"
+    ],
+    "size": "a5"
+  },
+  "strips2": {
+    "label": "Review + follow strips",
+    "hint": "Two colour strips: Google review and Instagram. Dark with a gold ring, a script heading and five stars. Fits a tent or A6.",
+    "theme": "darkgold",
+    "border": "single",
+    "layout": "columns",
+    "frame": true,
+    "script": true,
+    "stars": true,
+    "headline": "Connect with us",
+    "scanLabel": "",
+    "subline": "Your reviews are greatly appreciated",
+    "tagline": "",
+    "platforms": [
+      "google",
+      "instagram"
+    ],
+    "captions": [
+      "Review Us",
+      "Follow Us"
+    ]
+  },
+  "strips3": {
+    "label": "Follow, review, visit strips",
+    "hint": "Three colour strips: Instagram, Google review and your website. Navy and gold, printed on A5.",
+    "theme": "royal",
+    "border": "corners",
+    "layout": "columns",
+    "frame": true,
+    "script": true,
+    "stars": true,
+    "headline": "Connect with us",
+    "scanLabel": "",
+    "subline": "Your reviews are greatly appreciated",
+    "tagline": "",
+    "platforms": [
+      "instagram",
+      "google",
+      "website"
+    ],
+    "captions": [
+      "Follow Us",
+      "Review Us",
+      "Visit our website"
+    ],
+    "size": "a5"
+  },
+  "strips_pay": {
+    "label": "Follow, review, pay strips",
+    "hint": "Three colour strips: Instagram, Google review and a UPI payment code. Needs your business name, which is printed as the name to check before paying. A5.",
+    "theme": "plum",
+    "border": "double",
+    "layout": "columns",
+    "frame": true,
+    "script": true,
+    "stars": false,
+    "headline": "Connect with us",
+    "scanLabel": "",
+    "subline": "Your feedback means the world to us",
+    "tagline": "",
+    "platforms": [
+      "instagram",
+      "google",
+      "upi"
+    ],
+    "captions": [
+      "Follow Us",
+      "Review Us",
+      "Pay Us"
+    ],
+    "size": "a5"
+  },
+  "rows2": {
+    "label": "Review + follow rows",
+    "hint": "Two rows with a big icon, a label and a framed code. Black and gold with a script heading.",
+    "theme": "blackgold",
+    "border": "single",
+    "layout": "rows",
+    "frame": true,
+    "script": true,
+    "stars": true,
+    "headline": "Connect with us",
+    "scanLabel": "",
+    "subline": "Leave us a feedback",
+    "tagline": "",
+    "platforms": [
+      "google",
+      "instagram"
+    ],
+    "captions": [
+      "Review Us",
+      "Follow Us"
+    ]
+  },
+  "rows3": {
+    "label": "Get social rows",
+    "hint": "Three rows: Google review, Instagram and WhatsApp. Navy and gold, printed on A5.",
+    "theme": "royal",
+    "border": "double",
+    "layout": "rows",
+    "frame": true,
+    "script": true,
+    "stars": true,
+    "headline": "Let's get social...",
+    "scanLabel": "",
+    "subline": "Leave us a feedback",
+    "tagline": "",
+    "platforms": [
+      "google",
+      "instagram",
+      "whatsapp"
+    ],
+    "captions": [
+      "Review us",
+      "Follow us",
+      "Chat with us"
+    ],
+    "size": "a5"
+  },
+  "bigfollow": {
+    "label": "One big code: follow",
+    "hint": "One large Instagram code with a big icon, an arch top and five stars. Cut along the arch line. Black and gold.",
+    "theme": "blackgold",
+    "border": "arch",
+    "layout": "feature",
+    "frame": true,
+    "script": true,
+    "stars": true,
+    "headline": "",
+    "scanLabel": "",
+    "subline": "Your reviews are greatly appreciated! We hope you enjoyed your visit",
+    "tagline": "",
+    "platforms": [
+      "instagram"
+    ],
+    "captions": [
+      "Follow us on Instagram"
+    ]
+  },
+  "bigreview": {
+    "label": "One big code: review",
+    "hint": "A large Google review code with two small codes below it, in an arch. Dark and gold, printed on A5.",
+    "theme": "darkgold",
+    "border": "arch",
+    "layout": "feature",
+    "frame": true,
+    "script": true,
+    "stars": true,
+    "headline": "",
+    "scanLabel": "",
+    "subline": "Your reviews are greatly appreciated",
+    "tagline": "",
+    "platforms": [
+      "google",
+      "instagram",
+      "whatsapp"
+    ],
+    "captions": [
+      "Review us on Google",
+      "Follow us",
+      "Chat with us"
     ],
     "size": "a5"
   }

@@ -47,7 +47,8 @@
     "plum": "Plum and gold",
     "cream": "Cream",
     "mint": "Mint",
-    "sky": "Sky"
+    "sky": "Sky",
+    "blackgold": "Black and gold"
   },
   "size": "Paper size",
   "sizes": {
@@ -76,7 +77,7 @@
   "policy": "For review links: Google asks businesses to invite reviews from all customers, and not to offer gifts or discounts for them. Other sites have their own rules, so check them.",
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to clear everything",
-  "notSaved": "Your details stay on this device only. Nothing is uploaded.",
+  "notSaved": "Your details stay on this device only. Nothing is uploaded. A UPI ID is never saved, so type it again next time.",
   "border": "Border",
   "borders": {
     "auto": "Match the colours",
@@ -85,7 +86,8 @@
     "corners": "Corners",
     "dotted": "Dots",
     "none": "No border",
-    "rounded": "Rounded"
+    "rounded": "Rounded",
+    "arch": "Arch top (cut along the line)"
   },
   "showRating": "Show a star rating and review count",
   "ratingSample": "These are sample figures (4.8 and 250). Replace them with your real rating and review count, or switch this option off, before you print.",
@@ -100,5 +102,26 @@
   "linkSampleMany": "Some links are empty, so those codes show a sample address. Add your links before you print.",
   "ratingHintFollow": "For follow signs, type your follower count and leave the stars empty.",
   "businessStarters": "Starters for your business (2 to 4 codes)",
-  "businessStartersHint": "Pick the one nearest to your business. It sets the codes, captions, colours and wording, and you can change every part."
+  "businessStartersHint": "Pick the one nearest to your business. It sets the codes, captions, colours and wording, and you can change every part.",
+  "standStarters": "Stand designs (strips, rows, one big code)",
+  "standStartersHint": "Designs for a counter stand with an acrylic or card look. Each sets the layout, colours, captions and codes, and you can change every part.",
+  "layout": "Layout",
+  "layouts": {
+    "classic": "Centred",
+    "columns": "Colour strips",
+    "rows": "Icon and code rows",
+    "feature": "One big code"
+  },
+  "layoutHint": "Centred puts the codes in the middle. Colour strips give each code its own colour block. Rows put an icon and label beside each code. One big code makes the first code large and puts any others small below it.",
+  "frame": "Ring around each code",
+  "frameHint": "A thin ring in the sign's accent colour, like the gold frame on acrylic stands.",
+  "script": "Script heading and thank-you line",
+  "stars": "Row of five gold stars",
+  "icon": "Your own icon for this code (optional)",
+  "iconChoose": "Choose an icon",
+  "iconRemove": "Remove icon",
+  "iconHint": "Shown on the strips, rows and big-code layouts. Without it a plain line icon is used. Add a logo or badge only if you have the right to use it.",
+  "iconFailed": "That image could not be read. Try a PNG or JPG.",
+  "upiNeedsName": "A UPI code needs your business name above, so the sign can tell people which name to check before they pay.",
+  "payNote": "Pay only if your app shows the name {name}."
 }

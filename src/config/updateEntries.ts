@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-22',
     path: '/review-us-sign-maker',
     tool: 'Review us sign maker',
+    title: 'Stand designs: colour strips, icon rows or one big code, with an optional UPI pay code',
+    summary: 'Pick a layout (centred, colour strips, icon and code rows, or one big code) and seven ready stand designs with a script heading, five gold stars and a ring round each code. Add your own icon to each code, or use the plain line icons. A Pay us (UPI ID) code can sit on the sign; it prints the name to check before paying and the UPI ID is never saved.',
+  },
+  {
+    date: '2026-12-22',
+    path: '/review-us-sign-maker',
+    tool: 'Review us sign maker',
     title: 'Ready designs for cafes, salons, shops, gyms and more, with two to four QR codes',
     summary: 'New starters for your business: cafe and restaurant, salon and spa, clinic, shop, gym, coaching and classes, hotel and homestay, freelancer desk, and follow us everywhere. Each sets two to four QR codes (Google review, Zomato, Instagram, Facebook, YouTube, WhatsApp, menu and more), their captions, the colours, the border and the wording. Four-code signs now use larger codes.',
   },

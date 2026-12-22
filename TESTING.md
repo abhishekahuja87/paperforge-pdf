@@ -1857,3 +1857,13 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Four-code starters switch the paper to A5; three and two codes keep the chosen paper. All preview and PDF outputs match.
 - [ ] A four-code sign is readable and the codes scan (the scan check after Make passes); the codes are larger than before.
 - [ ] Quick starters still work; the highlighted button is the one that matches the sign; changing any line clears the highlight.
+
+## Review us sign maker: stand layouts and UPI code (2026-12-22)
+
+- [ ] /review-us-sign-maker: a third row, Stand designs, lists seven starters (strips, rows and one big code); each sets the layout, theme, border, captions, script heading, stars and the codes.
+- [ ] Layout choice above the codes: Centred, Colour strips, Icon and code rows, One big code; the preview changes for 1, 2, 3 and 4 codes; strips and rows show a plain line icon for each place.
+- [ ] Each code (when the layout is not Centred) has Your own icon: choosing an image replaces the line icon, Remove icon brings it back, removing a code or changing its place clears that icon.
+- [ ] More options: Ring around each code, Script heading and thank-you line, Row of five gold stars work on every layout; with a logo the stars do not touch the business name.
+- [ ] Arch border (Follow us one big code) draws an arch outline; the headline stays inside it.
+- [ ] Pay us (UPI ID): a wrong ID shows the link warning; a good ID with no business name shows the red message and Make is disabled; with a name the sign prints "Pay only if your app shows the name ..." and the code opens a payment app showing that name. Reload: the UPI box is empty again.
+- [ ] Scan every design from the PDF on a phone (three and four codes on A5): all codes open the right page.
