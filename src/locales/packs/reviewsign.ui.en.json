@@ -123,5 +123,10 @@
   "iconHint": "Shown on the strips, rows and big-code layouts. Without it a plain line icon is used. Add a logo or badge only if you have the right to use it.",
   "iconFailed": "That image could not be read. Try a PNG or JPG.",
   "upiNeedsName": "A UPI code needs your business name above, so the sign can tell people which name to check before they pay.",
-  "payNote": "Pay only if your app shows the name {name}."
+  "payNote": "Pay only if your app shows the name {name}.",
+  "livePreview": "Live preview",
+  "notAddedYet": "Not added yet",
+  "custom": "Your own mix",
+  "wording": "Wording and figures",
+  "lookAndPaper": "Look, paper and file"
 }

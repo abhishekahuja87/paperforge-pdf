@@ -605,3 +605,6 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 
 ### Review us sign maker: stand layouts and UPI code (22 Dec)
 - [ ] Seven stand designs and four layouts work; own icons, ring, script heading, stars and arch border work; the UPI code needs a business name, prints the check-the-name line and is not saved; all codes scan from A5.
+
+### Jobs, freelancing and small business: live preview beside the options (22 Dec)
+- [ ] 13 tools show options left and a sticky live preview or result right; print shows only the page; values and files unchanged.

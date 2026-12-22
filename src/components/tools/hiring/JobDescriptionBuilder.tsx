@@ -2,8 +2,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ColorField } from '../../common/ColorPicker';
 import { Check, Copy, Download, Printer } from 'lucide-react';
 import { ConfirmButton } from '../shared/ConfirmButton';
-import { Note } from '../../common/CalcKit';
-import { card, heading } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { MainActionButton } from '../../common/MainActionButton';
+import { ToolNotes } from '../../common/ToolNotes';
+import { PrintPortal } from '../../common/PrintPortal';
+import { FitPage } from '../../common/FitPage';
+import { DevLayout, ResultPanel } from '../devtools/DevLayout';
+import { joinSummary } from '../../../lib/ui/summary';
 import { fieldClass } from '../../common/FieldKit';
 import { JD_MODES, JD_SECTION_ORDER, JD_TEMPLATES, JD_TYPES, DEFAULT_JD_TEMPLATE, SAMPLE_JD, getJdTemplate, isJdTemplateId, jdPlainText, type JdDetails, type JdSectionKey, type JdSections } from '../../../lib/hiring/jdTemplates';
 import { generateFileName } from '../../../lib/pdf/naming';
@@ -88,15 +93,31 @@ export const JobDescriptionBuilder: React.FC = () => {
 
   const button = 'inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold';
 
-  return (
-    <div className="space-y-4">
-      <style>{`@media print { body * { visibility: hidden !important; } #jd-print, #jd-print * { visibility: visible !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } #jd-print { position: absolute; left: 0; top: 0; width: 100% !important; border: 0 !important; box-shadow: none !important; } @page { size: A4; margin: 12mm 8mm; } }`}</style>
-      <div className="space-y-4 print:hidden">
-        <Note>Everything is filled in with an example. Change the title and company, adjust the wording and download. Your text stays on your device.</Note>
+  const page = <JdPreview spec={spec} accent={accent} details={details} sections={sections} />;
+  const panel = (
+    <ResultPanel title="Live preview" status="A4"
+      extras={(
+        <div className="space-y-2">
+          <MainActionButton onClick={printPdf}><Printer className="h-5 w-5" aria-hidden="true" />Print or save as PDF</MainActionButton>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={saveText} className={`${button} border border-slate-300 bg-white text-slate-800 hover:bg-slate-50`}><Download className="h-4 w-4" aria-hidden="true" />Plain text (.txt)</button>
+            <button type="button" onClick={copy} className={`${button} border border-slate-300 bg-white text-slate-800 hover:bg-slate-50`}>{copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}{copied ? 'Copied' : 'Copy for job portals'}</button>
+          </div>
+          <ConfirmButton label="Start a new description" confirmLabel="Tap again to clear this one" onConfirm={startNew} />
+        </div>
+      )}>
+      <div className="max-h-[calc(100vh-24rem)] overflow-y-auto rounded-lg border border-slate-300 bg-white shadow-sm"><FitPage width={794}>{page}</FitPage></div>
+    </ResultPanel>
+  );
 
-        <div className={card}>
-          <h3 className={heading}>1. The role</h3>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+  return (
+    <>
+            <style>{`@media print { body * { visibility: hidden !important; } #jd-print, #jd-print * { visibility: visible !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } #jd-print { position: absolute; left: 0; top: 0; width: 100% !important; border: 0 !important; box-shadow: none !important; } @page { size: A4; margin: 12mm 8mm; } }`}</style>
+      <PrintPortal id="jd-print"><div className="mx-auto max-w-[794px] overflow-hidden bg-white">{page}</div></PrintPortal>
+      <DevLayout
+        options={<>
+          <MakerSection step={1} title="The role" summary={joinSummary(details.title, details.company) || 'Not added yet'} openAlways openOnDesktop rememberAs="jd-role">
+          <div className="grid gap-3 sm:grid-cols-2">
             {textField.map((field) => (
               <label key={field.key} className="block text-xs font-semibold text-slate-700">
                 {field.label}
@@ -112,11 +133,10 @@ export const JobDescriptionBuilder: React.FC = () => {
               <select className={fieldClass} value={details.mode} onChange={(event) => setDetail('mode', event.target.value)}>{JD_MODES.map((item) => <option key={item}>{item}</option>)}</select>
             </label>
           </div>
-        </div>
 
-        <div className={card}>
-          <h3 className={heading}>2. Style and starter wording</h3>
-          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          </MakerSection>
+          <MakerSection step={2} title="Style and starter wording" summary={spec.name} openAlways openOnDesktop rememberAs="jd-style">
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {JD_TEMPLATES.map((item) => (
               <li key={item.id}>
                 <button type="button" onClick={() => pick(item.id)} aria-pressed={item.id === template}
@@ -134,10 +154,9 @@ export const JobDescriptionBuilder: React.FC = () => {
             <button type="button" onClick={() => setAccent(spec.accent)} className="text-xs font-semibold text-orange-700 underline">Reset</button>
           </label>
           <p className="mt-2 text-[11px] text-slate-500">Picking a style loads its wording for the sections you have not edited. Sections you changed keep your text.</p>
-        </div>
 
-        <div className={card}>
-          <h3 className={heading}>3. Sections</h3>
+          </MakerSection>
+          <MakerSection step={3} title="Sections" summary={`${JD_SECTION_ORDER.filter((section) => sections[section.key].trim()).length} sections`} openOnDesktop rememberAs="jd-sections">
           <p className="mt-1 text-[11px] text-slate-500">Write one point per line. <code>{'{title}'}</code> and <code>{'{company}'}</code> are replaced with the role and company above. Empty sections are left out.</p>
           <div className="mt-3 space-y-3">
             {JD_SECTION_ORDER.map((section) => (
@@ -147,24 +166,13 @@ export const JobDescriptionBuilder: React.FC = () => {
               </label>
             ))}
           </div>
-        </div>
 
-        <div className={card}>
-          <h3 className={heading}>Download</h3>
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-            <button type="button" onClick={printPdf} className={`${button} bg-orange-700 text-white hover:bg-orange-800`}><Printer className="h-4 w-4" aria-hidden="true" />Print or save as PDF</button>
-            <button type="button" onClick={saveText} className={`${button} border border-slate-300 bg-white text-slate-800 hover:bg-slate-50`}><Download className="h-4 w-4" aria-hidden="true" />Plain text (.txt)</button>
-            <ConfirmButton label="Start a new description" confirmLabel="Tap again to clear this one" onConfirm={startNew} />
-            <button type="button" onClick={copy} className={`${button} border border-slate-300 bg-white text-slate-800 hover:bg-slate-50`}>{copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}{copied ? 'Copied' : 'Copy for job portals'}</button>
-          </div>
-          <p className="mt-2 text-[11px] text-slate-500">In the print window choose "Save as PDF" as the destination and turn off "Headers and footers". The plain text works for portals that do not accept formatting, such as Naukri, LinkedIn, WhatsApp or email.</p>
-        </div>
-        <h3 className="text-sm font-bold text-slate-900">Preview</h3>
-      </div>
-      <div id="jd-print" className="mx-auto max-w-[794px] overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm">
-        <JdPreview spec={spec} accent={accent} details={details} sections={sections} />
-      </div>
-    </div>
+          </MakerSection>
+          <ToolNotes folded items={['Everything is filled in with an example. Change the title and company, adjust the wording and download. Your text stays on your device.', 'In the print window choose "Save as PDF" as the destination and turn off "Headers and footers". The plain text works for portals that do not accept formatting, such as Naukri, LinkedIn, WhatsApp or email.']} />
+        </>}
+        panel={panel}
+      />
+    </>
   );
 };
 

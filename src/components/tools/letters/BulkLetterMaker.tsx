@@ -1,9 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { DevLayout, ResultPanel } from '../devtools/DevLayout';
+import { joinSummary, labelOf } from '../../../lib/ui/summary';
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { TableInput, type TableValue } from '../shared/TableInput';
 import { MainActionButton } from '../../common/MainActionButton';
@@ -106,17 +109,50 @@ export const BulkLetterMaker: React.FC = () => {
   };
   const startAgain = () => { cancelled.current = true; setSaved(DEFAULTS); setLogo(null); setIndex(0); output.clear(); setMessage(''); setResetKey((k) => k + 1); };
 
+  const panel = (
+    <ResultPanel title={ui.livePreview} status={rows.length > 1 ? ui.previewFor.replace('{n}', String(shown + 1)).replace('{total}', String(rows.length)) : undefined}
+      extras={(
+        <div className="space-y-2.5">
+          {busy && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round((done / Math.max(1, rows.length)) * 100)}%` }} /></div><p className="text-xs text-slate-700">{ui.making.replace('{done}', String(done)).replace('{total}', String(rows.length))} {ui.keepOpen}</p></>}
+          {busy
+            ? <button type="button" onClick={() => { cancelled.current = true; }} className={`${buttonClass} w-full`}>{ui.cancel}</button>
+            : <MainActionButton onClick={() => void makeFile()} disabled={!canMake}><FileText className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
+          {!busy && !canMake && <p role="status" className="text-xs font-semibold text-red-700">{!table ? ui.whyNoList : rows.length > MAX_LETTERS ? ui.tooMany.replace('{max}', String(MAX_LETTERS)) : missing.length > 0 ? ui.missing : ui.whyBrackets.replace('{list}', prompts.join(', '))}</p>}
+          {message && <Note>{message}</Note>}
+          {output.result && (
+            <div className="space-y-2">
+              <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={output.result.key === 'zip' ? ui.saveZip : ui.savePdf} detail={output.result.detail} />
+              <p className="text-[11px] text-slate-500">{ui.notSelectable}</p>
+            </div>
+          )}
+          <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} /></div>
+        </div>
+      )}>
+        <div className="space-y-2">
+          {!table && <p className="text-[11px] text-slate-500">{ui.previewSample}</p>}
+          {rows.length > 1 && (
+            <div className="flex items-center justify-between gap-2">
+              <button type="button" aria-label={ui.previous} onClick={() => setIndex(Math.max(0, shown - 1))} disabled={shown === 0} className={`${buttonClass} !px-3`}><ChevronLeft className="h-4 w-4" aria-hidden="true" /></button>
+              <p className="text-xs font-semibold text-slate-700">{ui.previewFor.replace('{n}', String(shown + 1)).replace('{total}', String(rows.length))}{previewPages > 1 ? ` · ${previewPages} pages each` : ''}</p>
+              <button type="button" aria-label={ui.next} onClick={() => setIndex(Math.min(rows.length - 1, shown + 1))} disabled={shown >= rows.length - 1} className={`${buttonClass} !px-3`}><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
+            </div>
+          )}
+          <div className="flex justify-center rounded-xl bg-slate-200 p-2"><canvas ref={canvas} role="img" aria-label={ui.previewLabel} className="h-auto max-h-[calc(100vh-24rem)] w-auto max-w-full rounded bg-white shadow" /></div>
+        </div>
+    </ResultPanel>
+  );
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.start}</h2>
+    <DevLayout
+      options={<>
+        <MakerSection step={1} title={ui.start} summary={ex[saved.starter].label} openAlways openOnDesktop rememberAs="letters-start">
+          <div className="space-y-3">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
           <ChoiceButtons label={ui.starters} value={saved.starter} onChange={(v) => change(fromStarter(v as StarterId))} options={STARTER_IDS.map((id) => ({ value: id, label: ex[id].label }))} />
           <p className="mt-1 text-[11px] text-slate-500">{ex[saved.starter].hint}</p></div>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.write}</h2>
+          </div>
+        </MakerSection>
+        <MakerSection step={2} title={ui.write} summary={saved.subject.trim() || ui.notAddedYet} openAlways openOnDesktop rememberAs="letters-write">
+          <div className="space-y-3">
         <p className="text-[11px] text-slate-500">{ui.writeHint}</p>
         {field(ui.subject, 'subject', '', 140)}
         <label className="block text-xs font-semibold text-slate-700">{ui.addressee}
@@ -125,10 +161,10 @@ export const BulkLetterMaker: React.FC = () => {
         <label className="block text-xs font-semibold text-slate-700">{ui.body}
           <textarea value={saved.body} rows={10} maxLength={4000} onChange={(e) => change({ body: e.target.value })} className={`${inputClass} py-2`} /></label>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{field(ui.closing, 'closing', '', 40)}{field(ui.signName, 'signName', '', 60)}{field(ui.signRole, 'signRole', '', 60)}</div>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.letterhead}</h2>
+          </div>
+        </MakerSection>
+        <MakerSection step={3} title={ui.letterhead} summary={joinSummary(saved.business.trim(), saved.showLetterhead ? '' : ui.noLetterhead) || ui.notAddedYet} openOnDesktop rememberAs="letters-head">
+          <div className="space-y-3">
         {field(ui.business, 'business', ui.businessPlaceholder, 70)}
         <Toggle label={ui.showLetterhead} checked={saved.showLetterhead} onChange={(v: boolean) => change({ showLetterhead: v })} />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{field(ui.tagline, 'tagline', ex.sample.tagline, 70)}{field(ui.contact, 'contact', ex.sample.contact, 110)}</div>
@@ -136,13 +172,14 @@ export const BulkLetterMaker: React.FC = () => {
           <div className="flex flex-wrap gap-2">
             <label className={`${buttonClass} cursor-pointer`}>{ui.logoChoose}<input type="file" accept="image/*" className="sr-only" onChange={(e) => { void pickLogo(e.target.files?.[0]); e.target.value = ''; }} /></label>
             {logo && <button type="button" onClick={() => { output.clear(); setLogo(null); }} className={buttonClass}>{ui.logoRemove}</button>}</div></div>
-      </section>
-
-      <TableInput key={resetKey} name="letters" sampleHeaders={sample.headers} sampleRows={sample.rows} intro={ui.introList} disabled={busy}
+          </div>
+        </MakerSection>
+        <MakerSection step={4} title={ui.list} summary={table ? ui.listCount.replace('{n}', String(rows.length)) : ui.notAddedYet} openAlways openOnDesktop rememberAs="letters-list">
+  <TableInput key={resetKey} name="letters" sampleHeaders={sample.headers} sampleRows={sample.rows} intro={ui.introList} disabled={busy}
         onChange={(value) => { output.clear(); setIndex(0); setTable(value); }} />
-
-      <section className={`${card} space-y-3`}>
-        <h2 className={heading}>{ui.checkTitle}</h2>
+        </MakerSection>
+        <MakerSection step={5} title={ui.checkTitle} summary={!table ? ui.noList : missing.length > 0 ? ui.missingShort : ui.allMatched} openOnDesktop rememberAs="letters-check">
+          <div className="space-y-3">
         {!table && <p className="text-[11px] text-slate-500">{ui.noList}</p>}
         {fields.length > 0 && (
           <div><p className="text-xs font-bold text-slate-900">{ui.fieldsFound}</p>
@@ -153,26 +190,10 @@ export const BulkLetterMaker: React.FC = () => {
         {table && missing.length > 0 && <Note>{ui.missing}</Note>}
         {prompts.length > 0 && <Note>{ui.brackets.replace('{list}', prompts.join(', '))}</Note>}
         {table && rows.length > MAX_LETTERS && <Note>{ui.tooMany.replace('{max}', String(MAX_LETTERS))}</Note>}
-      </section>
-
-      <section className={card}>
-        <h2 className={heading}>{ui.preview}</h2>
-        <div className="mt-3 space-y-2">
-          {!table && <p className="text-[11px] text-slate-500">{ui.previewSample}</p>}
-          {rows.length > 1 && (
-            <div className="flex items-center justify-between gap-2">
-              <button type="button" aria-label={ui.previous} onClick={() => setIndex(Math.max(0, shown - 1))} disabled={shown === 0} className={`${buttonClass} !px-3`}><ChevronLeft className="h-4 w-4" aria-hidden="true" /></button>
-              <p className="text-xs font-semibold text-slate-700">{ui.previewFor.replace('{n}', String(shown + 1)).replace('{total}', String(rows.length))}{previewPages > 1 ? ` · ${previewPages} pages each` : ''}</p>
-              <button type="button" aria-label={ui.next} onClick={() => setIndex(Math.min(rows.length - 1, shown + 1))} disabled={shown >= rows.length - 1} className={`${buttonClass} !px-3`}><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
-            </div>
-          )}
-          <div className="flex justify-center rounded-xl bg-slate-200 p-2"><canvas ref={canvas} role="img" aria-label={ui.previewLabel} className="h-auto w-full max-w-md rounded bg-white shadow" /></div>
-        </div>
-      </section>
-
-      <section className={card}>
-        <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
-          <div className="mt-3 space-y-3">
+          </div>
+        </MakerSection>
+        <MakerSection step={6} title={ui.more} summary={joinSummary(labelOf(ui.papers, saved.paper), labelOf(ui.accents, saved.accent), labelOf(ui.outputs, saved.output))} rememberAs="letters-more">
+          <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.dateMode}</p><ChoiceButtons label={ui.dateMode} value={saved.dateMode} onChange={(v) => change({ dateMode: v as DateMode })} options={names(ui.dates)} /></div>
             {saved.dateMode === 'typed' && field(ui.dateTyped, 'dateTyped', '26 November 2026', 30)}
             {field(ui.footer, 'footer', '', 100)}
@@ -183,26 +204,11 @@ export const BulkLetterMaker: React.FC = () => {
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p><ChoiceButtons label={ui.size} value={saved.size} onChange={(v) => change({ size: v as TextSizeId })} options={names(ui.sizes)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(v) => change({ output: v as OutputId })} options={names(ui.outputs)} /><p className="mt-1 text-[11px] text-slate-500">{ui.outputHint}</p></div>
           </div>
-        </AdvancedOptions>
-      </section>
-
-      <section className={`${card} space-y-3`}>
-        {busy && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round((done / Math.max(1, rows.length)) * 100)}%` }} /></div><p className="text-xs text-slate-700">{ui.making.replace('{done}', String(done)).replace('{total}', String(rows.length))} {ui.keepOpen}</p></>}
-        {busy
-          ? <button type="button" onClick={() => { cancelled.current = true; }} className={`${buttonClass} w-full`}>{ui.cancel}</button>
-          : <MainActionButton onClick={() => void makeFile()} disabled={!canMake}><FileText className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
-        {!busy && !canMake && <p role="status" className="text-xs font-semibold text-red-700">{!table ? ui.whyNoList : rows.length > MAX_LETTERS ? ui.tooMany.replace('{max}', String(MAX_LETTERS)) : missing.length > 0 ? ui.missing : ui.whyBrackets.replace('{list}', prompts.join(', '))}</p>}
-        {message && <Note>{message}</Note>}
-        {output.result && (
-          <div className="space-y-2">
-            <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={output.result.key === 'zip' ? ui.saveZip : ui.savePdf} detail={output.result.detail} />
-            <p className="text-[11px] text-slate-500">{ui.notSelectable}</p>
-          </div>
-        )}
-        <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} /></div>
-        <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
-      </section>
-    </div>
+        </MakerSection>
+        <ToolNotes folded items={[ui.notSaved]} />
+      </>}
+      panel={panel}
+    />
   );
 };
 

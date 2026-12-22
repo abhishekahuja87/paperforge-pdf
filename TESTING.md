@@ -1867,3 +1867,9 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Arch border (Follow us one big code) draws an arch outline; the headline stays inside it.
 - [ ] Pay us (UPI ID): a wrong ID shows the link warning; a good ID with no business name shows the red message and Make is disabled; with a name the sign prints "Pay only if your app shows the name ..." and the code opens a payment app showing that name. Reload: the UPI box is empty again.
 - [ ] Scan every design from the PDF on a phone (three and four codes on A5): all codes open the right page.
+
+## Jobs, freelancing and small business: live preview beside the options (2026-12-22)
+- [ ] On a laptop each of the 13 tools (resume builder, job description builder, notice period, upload file checker, freelance rate, margin, quotation, GST invoice, rent receipt, offer poster, stamp maker, bulk letters, review us sign maker) shows numbered sections on the left that scroll and a sticky panel on the right (about 30%) with the preview or result and the main button.
+- [ ] Closed sections show a summary line ("Not added yet" when empty); on a phone only the key steps start open.
+- [ ] Print (resume, job description, quotation, GST invoice, rent receipt) prints only the page, not the panel or options.
+- [ ] Typed values, saved settings and downloaded files are the same as before.

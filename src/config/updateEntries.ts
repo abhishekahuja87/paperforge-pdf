@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-22',
+    path: '/',
+    tool: 'Jobs, freelancing and small business tools',
+    title: 'Live preview beside the options for 13 more tools',
+    summary: 'Resume builder, job description builder, notice period, upload file checker, freelance rate, margin, quotation, GST invoice, rent receipt, offer poster, stamp maker, bulk letters and review us sign maker now keep the options on the left in numbered sections and the live preview or result on the right while you scroll. Nothing you type, save or download has changed.',
+  },
+  {
+    date: '2026-12-22',
     path: '/review-us-sign-maker',
     tool: 'Review us sign maker',
     title: 'Stand designs: colour strips, icon rows or one big code, with an optional UPI pay code',

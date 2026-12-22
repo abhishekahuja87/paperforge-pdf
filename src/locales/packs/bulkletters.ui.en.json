@@ -87,5 +87,12 @@
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to clear everything",
   "notSaved": "Your letter wording and letterhead are remembered on this device. Your list is never saved or uploaded.",
-  "introList": "Each row of your list makes one letter. Column headings become the curly-bracket fields you use in the letter."
+  "introList": "Each row of your list makes one letter. Column headings become the curly-bracket fields you use in the letter.",
+  "livePreview": "Live preview",
+  "notAddedYet": "Not added yet",
+  "noLetterhead": "No letterhead",
+  "list": "Your list of people",
+  "listCount": "{n} letters",
+  "missingShort": "A field is missing",
+  "allMatched": "All fields matched"
 }

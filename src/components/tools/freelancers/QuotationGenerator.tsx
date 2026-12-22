@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { CalcFooter, Note, SelectField, calcCard } from '../../common/CalcKit';
+import { SelectField } from '../../common/CalcKit';
+import { Printer } from 'lucide-react';
+import { MakerSection } from '../../common/MakerSection';
+import { MainActionButton } from '../../common/MainActionButton';
+import { ToolNotes } from '../../common/ToolNotes';
+import { PrintPortal } from '../../common/PrintPortal';
+import { DevLayout, ResultPanel } from '../devtools/DevLayout';
+import { joinSummary } from '../../../lib/ui/summary';
 import { fieldClass } from '../../common/FieldKit';
 import { todayInput } from '../../../lib/utilities/dates';
 import { CURRENCIES, formatMoney } from '../../../lib/freelancers/currency';
@@ -80,23 +87,93 @@ export const QuotationGenerator: React.FC = () => {
   const setB = (key: keyof Business) => (value: string) => setBusiness((current) => ({ ...current, [key]: value }));
   const filled = lines.filter((line) => line.description.trim() !== '' || Number(line.unitPrice) > 0);
 
-  return (
-    <section className={calcCard}>
-      <style>{`@media print { body * { visibility: hidden !important; } #quote-print, #quote-print * { visibility: visible !important; } #quote-print { position: absolute; left: 0; top: 0; width: 100% !important; border: 0 !important; box-shadow: none !important; } @page { size: A4; margin: 14mm 16mm; } }`}</style>
-      <div className="print:hidden">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Your name or business" value={business.name} onChange={setB('name')} />
-          <SelectField label="Currency" value={currency} onChange={setCurrency} options={CURRENCIES.map((item) => ({ value: item.code, label: `${item.code} - ${item.name}` }))} />
-          <Area label="Your contact details" value={business.details} onChange={setB('details')} placeholder={'Address, email, phone, tax number'} />
-          <Area label="Client details" value={clientDetails} onChange={setClientDetails} placeholder={'Company, contact person, address'} />
-          <Field label="Client name" value={clientName} onChange={setClientName} />
-          <Field label="Project or title" value={project} onChange={setProject} placeholder="Website redesign" />
-          <Field label="Quotation number" value={number} onChange={setNumber} />
-          <Field label="Quotation date" type="date" value={date} onChange={setDate} />
-          <Field label="Valid for (days)" value={validDays} onChange={setValidDays} />
+  const document_ = (
+      <div className="rounded-xl border border-slate-300 bg-white p-4 text-sm text-slate-900 print:border-0 print:p-6">
+      <div className="flex flex-wrap justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-bold">Quotation</h2>
+          <p className="mt-1 text-xs text-slate-600">No. {number || '-'}</p>
+          <p className="text-xs text-slate-600">Date: {date || '-'}</p>
+          {validUntil && <p className="text-xs text-slate-600">Valid until: {validUntil}</p>}
         </div>
-
-        <h3 className="mt-5 text-sm font-semibold text-slate-900">Items</h3>
+        <div className="max-w-xs whitespace-pre-line text-right text-xs">
+          <p className="text-sm font-semibold">{business.name || 'Your name or business'}</p>
+          {business.details}
+        </div>
+      </div>
+      <div className="mt-4 whitespace-pre-line text-xs">
+        <p className="font-semibold uppercase tracking-wide text-slate-500">Prepared for</p>
+        <p className="text-sm font-semibold">{clientName || 'Client name'}</p>
+        {clientDetails}
+      </div>
+      {project && <p className="mt-4 text-sm font-semibold">{project}</p>}
+      <table className="mt-4 w-full text-left text-xs">
+        <thead><tr className="border-b border-slate-300"><th scope="col" className="py-1.5">Description</th><th scope="col" className="py-1.5 text-right">Qty</th><th scope="col" className="py-1.5 text-right">Price</th><th scope="col" className="py-1.5 text-right">Amount</th></tr></thead>
+        <tbody>
+          {(filled.length ? filled : lines).map((line) => (
+            <tr key={line.id} className="border-b border-slate-100">
+              <td className="py-1.5">{line.description || '-'}</td>
+              <td className="py-1.5 text-right">{line.quantity}</td>
+              <td className="py-1.5 text-right">{money(Number(line.unitPrice) || 0)}</td>
+              <td className="py-1.5 text-right">{money((Number(line.quantity) || 0) * (Number(line.unitPrice) || 0))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <dl className="ml-auto mt-3 w-full max-w-xs text-xs">
+        <div className="flex justify-between py-0.5"><dt>Subtotal</dt><dd>{money(totals.subtotal)}</dd></div>
+        {totals.discount > 0 && <div className="flex justify-between py-0.5"><dt>Discount ({discount}%)</dt><dd>-{money(totals.discount)}</dd></div>}
+        {totals.tax > 0 && <div className="flex justify-between py-0.5"><dt>{taxLabel || 'Tax'} ({tax}%)</dt><dd>{money(totals.tax)}</dd></div>}
+        <div className="flex justify-between border-t border-slate-300 py-1 text-sm font-bold"><dt>Total</dt><dd>{money(totals.total)}</dd></div>
+        {totals.deposit > 0 && <div className="flex justify-between py-0.5"><dt>Deposit due ({deposit}%)</dt><dd>{money(totals.deposit)}</dd></div>}
+        {totals.deposit > 0 && <div className="flex justify-between py-0.5"><dt>Balance</dt><dd>{money(totals.balance)}</dd></div>}
+      </dl>
+      {milestones && (
+        <div className="mt-4 text-xs">
+          <p className="font-semibold">Payment schedule</p>
+          <ol className="mt-1 list-decimal pl-5">
+            {milestones.map((amount, index) => <li key={index}>{percents[index]}%: {money(amount)}</li>)}
+          </ol>
+        </div>
+      )}
+      {(business.terms || notes) && <p className="mt-4 whitespace-pre-line border-t border-slate-200 pt-3 text-xs text-slate-700">{[business.terms, notes].filter(Boolean).join('\n\n')}</p>}
+    </div>
+  );
+  const panel = (
+    <ResultPanel title="Live preview" status={`${filled.length || 1} ${filled.length === 1 ? 'item' : 'items'} · ${money(totals.total)}`}
+      extras={(
+        <div className="space-y-2">
+          <MainActionButton onClick={() => printAs('quotation', { base: clientName || project, details: number })}><Printer className="h-5 w-5" aria-hidden="true" />Print or save as PDF</MainActionButton>
+          <PrintCreditToggle />
+        </div>
+      )}>
+      <div className="max-h-[calc(100vh-22rem)] overflow-y-auto">{document_}</div>
+    </ResultPanel>
+  );
+  return (
+    <>
+            <style>{`@media print { body * { visibility: hidden !important; } #quote-print, #quote-print * { visibility: visible !important; } #quote-print { position: absolute; left: 0; top: 0; width: 100% !important; border: 0 !important; box-shadow: none !important; } @page { size: A4; margin: 14mm 16mm; } }`}</style>
+      <PrintPortal id="quote-print">{document_}</PrintPortal>
+      <DevLayout
+        options={<>
+          <MakerSection step={1} title="You and your client" summary={joinSummary(business.name, clientName) || 'Not added yet'} openAlways openOnDesktop rememberAs="quote-parties">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Field label="Your name or business" value={business.name} onChange={setB('name')} />
+              <SelectField label="Currency" value={currency} onChange={setCurrency} options={CURRENCIES.map((item) => ({ value: item.code, label: `${item.code} - ${item.name}` }))} />
+              <Area label="Your contact details" value={business.details} onChange={setB('details')} placeholder={'Address, email, phone, tax number'} />
+              <Area label="Client details" value={clientDetails} onChange={setClientDetails} placeholder={'Company, contact person, address'} />
+              <Field label="Client name" value={clientName} onChange={setClientName} />
+              <Field label="Project or title" value={project} onChange={setProject} placeholder="Website redesign" />
+            </div>
+          </MakerSection>
+          <MakerSection step={2} title="Quotation details" summary={joinSummary(number, date, validUntil ? `valid until ${validUntil}` : '')} openOnDesktop rememberAs="quote-details">
+            <div className="grid gap-3 sm:grid-cols-3">
+              <Field label="Quotation number" value={number} onChange={setNumber} />
+              <Field label="Quotation date" type="date" value={date} onChange={setDate} />
+              <Field label="Valid for (days)" value={validDays} onChange={setValidDays} />
+            </div>
+          </MakerSection>
+          <MakerSection step={3} title="Items" summary={`${filled.length || 0} ${filled.length === 1 ? 'item' : 'items'} · ${money(totals.subtotal)}`} openAlways openOnDesktop rememberAs="quote-items">
         <div className="mt-2 space-y-2">
           {lines.map((line, index) => (
             <div key={line.id} className="grid grid-cols-[1fr_4rem_5.5rem_auto] items-center gap-2">
@@ -108,8 +185,9 @@ export const QuotationGenerator: React.FC = () => {
           ))}
         </div>
         <div className="mt-2"><RowButton onClick={() => setLines((list) => [...list, newLine()])}>Add an item</RowButton></div>
-
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          </MakerSection>
+          <MakerSection step={4} title="Discount, tax and payments" summary={joinSummary(Number(discount) > 0 ? `${discount}% off` : '', Number(tax) > 0 ? `${taxLabel || 'Tax'} ${tax}%` : '', Number(deposit) > 0 ? `${deposit}% deposit` : '') || 'None'} openOnDesktop rememberAs="quote-money">
+        <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Discount (%)" value={discount} onChange={setDiscount} />
           <Field label="Tax name (VAT, GST, Sales tax)" value={taxLabel} onChange={setTaxLabel} />
           <Field label="Tax rate (%)" value={tax} onChange={setTax} />
@@ -119,72 +197,20 @@ export const QuotationGenerator: React.FC = () => {
           <div className="sm:col-span-2"><Area label="Notes and terms" value={business.terms} onChange={setB('terms')} rows={3} /></div>
           <div className="sm:col-span-2"><Area label="Extra notes for this client (optional)" value={notes} onChange={setNotes} rows={2} /></div>
         </div>
-        <label className="mt-3 flex items-center gap-2 text-xs text-slate-700">
+
+          </MakerSection>
+          <MakerSection step={5} title="Remember my details" summary={remember ? 'On' : 'Off'} rememberAs="quote-remember">
+        <label className="flex items-center gap-2 text-xs text-slate-700">
           <input type="checkbox" checked={remember} onChange={(event) => { setRemember(event.target.checked); if (!event.target.checked) saveBusiness(null); }} />
           Remember my business details and terms in this browser (not on a shared computer)
         </label>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button type="button" onClick={() => printAs('quotation', { base: clientName || project, details: number })} className="inline-flex min-h-11 items-center rounded-xl bg-orange-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-800">Print or save as PDF</button><PrintCreditToggle defaultOn={false} />
-        </div>
-        <p className="mt-2 text-[11px] text-slate-500">In the print window choose "Save as PDF", set margins to Default and turn off "Headers and footers".</p>
-        <h3 className="mt-6 text-sm font-semibold text-slate-900">Preview</h3>
-      </div>
 
-      <div id="quote-print" className="mt-2 rounded-xl border border-slate-300 bg-white p-6 text-sm text-slate-900 print:mt-0">
-        <div className="flex flex-wrap justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-bold">Quotation</h2>
-            <p className="mt-1 text-xs text-slate-600">No. {number || '-'}</p>
-            <p className="text-xs text-slate-600">Date: {date || '-'}</p>
-            {validUntil && <p className="text-xs text-slate-600">Valid until: {validUntil}</p>}
-          </div>
-          <div className="max-w-xs whitespace-pre-line text-right text-xs">
-            <p className="text-sm font-semibold">{business.name || 'Your name or business'}</p>
-            {business.details}
-          </div>
-        </div>
-        <div className="mt-4 whitespace-pre-line text-xs">
-          <p className="font-semibold uppercase tracking-wide text-slate-500">Prepared for</p>
-          <p className="text-sm font-semibold">{clientName || 'Client name'}</p>
-          {clientDetails}
-        </div>
-        {project && <p className="mt-4 text-sm font-semibold">{project}</p>}
-        <table className="mt-4 w-full text-left text-xs">
-          <thead><tr className="border-b border-slate-300"><th scope="col" className="py-1.5">Description</th><th scope="col" className="py-1.5 text-right">Qty</th><th scope="col" className="py-1.5 text-right">Price</th><th scope="col" className="py-1.5 text-right">Amount</th></tr></thead>
-          <tbody>
-            {(filled.length ? filled : lines).map((line) => (
-              <tr key={line.id} className="border-b border-slate-100">
-                <td className="py-1.5">{line.description || '-'}</td>
-                <td className="py-1.5 text-right">{line.quantity}</td>
-                <td className="py-1.5 text-right">{money(Number(line.unitPrice) || 0)}</td>
-                <td className="py-1.5 text-right">{money((Number(line.quantity) || 0) * (Number(line.unitPrice) || 0))}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <dl className="ml-auto mt-3 w-full max-w-xs text-xs">
-          <div className="flex justify-between py-0.5"><dt>Subtotal</dt><dd>{money(totals.subtotal)}</dd></div>
-          {totals.discount > 0 && <div className="flex justify-between py-0.5"><dt>Discount ({discount}%)</dt><dd>-{money(totals.discount)}</dd></div>}
-          {totals.tax > 0 && <div className="flex justify-between py-0.5"><dt>{taxLabel || 'Tax'} ({tax}%)</dt><dd>{money(totals.tax)}</dd></div>}
-          <div className="flex justify-between border-t border-slate-300 py-1 text-sm font-bold"><dt>Total</dt><dd>{money(totals.total)}</dd></div>
-          {totals.deposit > 0 && <div className="flex justify-between py-0.5"><dt>Deposit due ({deposit}%)</dt><dd>{money(totals.deposit)}</dd></div>}
-          {totals.deposit > 0 && <div className="flex justify-between py-0.5"><dt>Balance</dt><dd>{money(totals.balance)}</dd></div>}
-        </dl>
-        {milestones && (
-          <div className="mt-4 text-xs">
-            <p className="font-semibold">Payment schedule</p>
-            <ol className="mt-1 list-decimal pl-5">
-              {milestones.map((amount, index) => <li key={index}>{percents[index]}%: {money(amount)}</li>)}
-            </ol>
-          </div>
-        )}
-        {(business.terms || notes) && <p className="mt-4 whitespace-pre-line border-t border-slate-200 pt-3 text-xs text-slate-700">{[business.terms, notes].filter(Boolean).join('\n\n')}</p>}
-      </div>
-      <div className="print:hidden">
-        <Note>This is a quotation (an offer of price), not an invoice. Tax rules and what a quotation must contain differ by country, so add any registration or tax numbers your law requires. Your details are kept on this device only if you tick the remember box.</Note>
-        <CalcFooter />
-      </div>
-    </section>
+          </MakerSection>
+          <ToolNotes folded items={['In the print window choose "Save as PDF", set margins to Default and turn off "Headers and footers".', 'This is a quotation (an offer of price), not an invoice. Tax rules and what a quotation must contain differ by country, so add any registration or tax numbers your law requires. Your details are kept on this device only if you tick the remember box.', 'Results are estimates for planning, not financial, tax or legal advice.']} />
+        </>}
+        panel={panel}
+      />
+    </>
   );
 };
 

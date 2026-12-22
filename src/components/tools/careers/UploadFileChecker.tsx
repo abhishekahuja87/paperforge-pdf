@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, CircleAlert, CircleX } from 'lucide-react';
 import { FileDropZone } from '../../common/FileDropZone';
-import { InputGrid, Note, NumberField, SelectField, calcCard } from '../../common/CalcKit';
+import { InputGrid, NumberField, SelectField } from '../../common/CalcKit';
+import { MakerSection } from '../../common/MakerSection';
+import { ToolNotes } from '../../common/ToolNotes';
+import { DevLayout, ResultPanel } from '../devtools/DevLayout';
+import { joinSummary } from '../../../lib/ui/summary';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { cleanFileName, evaluateFile, extensionOf, kindOf, worstLevel, type FileCheck, type FileInfo, type FileLimits } from '../../../lib/careers/fileCheck';
 import { probePdf } from '../../../lib/pdf/probe';
@@ -78,10 +82,46 @@ export const UploadFileChecker: React.FC = () => {
     setBusy(false);
   };
 
+  const panel = (
+    <ResultPanel title="Your result" status={reports.length ? `${reports.length} file${reports.length === 1 ? '' : 's'}` : undefined}
+      extras={reports.length > 0 ? <button type="button" onClick={() => { setReports([]); setSkipped(0); }} className="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50">Clear list</button> : undefined}>
+      <div className="max-h-[calc(100vh-18rem)] space-y-3 overflow-y-auto pr-1" aria-live="polite">
+        {reports.length === 0 && <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">Add your files to see, for each one, whether it meets the limits.</p>}
+          {reports.map((report) => {
+          const checks = report.unreadable
+            ? ([{ level: 'fail', label: 'Readable', detail: 'This file could not be read. It may be damaged or not a real PDF or image.' }] as FileCheck[])
+            : evaluateFile(report.info, limits);
+          const worst = worstLevel(checks);
+          return (
+            <article key={report.id} className={`rounded-xl border p-4 ${worst === 'pass' ? 'border-emerald-200 bg-emerald-50/40' : worst === 'warn' ? 'border-amber-200 bg-amber-50/40' : 'border-rose-200 bg-rose-50/40'}`}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4 className="min-w-0 break-all text-sm font-bold text-slate-900">{report.info.name}</h4>
+                <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-slate-700">{LABEL[worst]}</span>
+              </div>
+              <ul className="mt-2 space-y-1.5">
+                {checks.map((item) => (
+                  <li key={item.label} className="flex items-start gap-2 text-xs text-slate-800">
+                    {ICON[item.level]}
+                    <span><strong>{item.label}:</strong> {item.detail}{item.action && <> <Link to={ACTIONS[item.action].to} className="font-semibold text-indigo-700 underline">{ACTIONS[item.action].text}</Link></>}</span>
+                  </li>
+                ))}
+              </ul>
+              {limits.cleanName && cleanFileName(report.info.name) !== report.info.name && (
+                <p className="mt-2 text-[11px] text-slate-600">Tip: rename it to <code className="rounded bg-white px-1">{cleanFileName(report.info.name)}</code> before uploading.</p>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </ResultPanel>
+  );
   return (
-    <section className={calcCard}>
-      <p className="mb-3 text-xs leading-relaxed text-slate-600">First enter what the form or recruiter asks for. Then add your files to see, before you upload, whether each one will be accepted. Files are read in your browser and are never uploaded.</p>
-      <InputGrid>
+    <DevLayout
+      options={<>
+        <MakerSection step={1} title="What the form asks for" summary={joinSummary(limit ? `${limit} ${unit.toUpperCase()}` : '', formats.trim(), maxPages ? `${maxPages} pages` : '') || 'No limits'} openAlways openOnDesktop rememberAs="filecheck-rules">
+          <div className="space-y-3">
+            <p className="text-xs leading-relaxed text-slate-600">First enter what the form or recruiter asks for. Then add your files to see, before you upload, whether each one will be accepted. Files are read in your browser and are never uploaded.</p>
+            <InputGrid>
         <NumberField label="Maximum file size" value={limit} onChange={setLimit} hint="Leave empty if there is no limit" />
         <SelectField label="Size unit" value={unit} onChange={setUnit} options={[{ value: 'kb', label: 'KB' }, { value: 'mb', label: 'MB' }]} />
         <div className="block text-xs font-semibold text-slate-700">
@@ -91,50 +131,23 @@ export const UploadFileChecker: React.FC = () => {
         </div>
         <NumberField label="Maximum pages (optional)" value={maxPages} onChange={setMaxPages} step="1" hint="Applies to PDFs" />
       </InputGrid>
-      <div className="mt-3">
+      <div>
         <ChoiceButtons label="Check the file name is simple and safe?" value={cleanName} onChange={setCleanName} options={[{ value: 'yes', label: 'Yes, check the name' }, { value: 'no', label: 'No' }]} />
       </div>
-
-      <div className="mt-4">
+          </div>
+        </MakerSection>
+        <MakerSection step={2} title="Your files" summary={reports.length ? `${reports.length} checked` : 'None added yet'} openAlways openOnDesktop rememberAs="filecheck-files">
+      <div>
         <FileDropZone accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.doc,.docx,application/pdf,image/*" multiple disabled={busy} onFiles={(files) => void addFiles(files)} />
         {skipped > 0 && <p role="alert" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">The list is limited to {MAX_FILES} files, so {skipped} file{skipped === 1 ? ' was' : 's were'} not checked. Clear the list and add them again.</p>}
       </div>
 
-      {reports.length > 0 && (
-        <div className="mt-4 space-y-3" aria-live="polite">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-slate-900">Results for {reports.length} file{reports.length === 1 ? '' : 's'}</h3>
-            <button type="button" onClick={() => { setReports([]); setSkipped(0); }} className="min-h-10 rounded-lg px-3 text-xs font-semibold text-slate-600 hover:bg-slate-100">Clear list</button>
-          </div>
-          {reports.map((report) => {
-            const checks = report.unreadable
-              ? ([{ level: 'fail', label: 'Readable', detail: 'This file could not be read. It may be damaged or not a real PDF or image.' }] as FileCheck[])
-              : evaluateFile(report.info, limits);
-            const worst = worstLevel(checks);
-            return (
-              <article key={report.id} className={`rounded-xl border p-4 ${worst === 'pass' ? 'border-emerald-200 bg-emerald-50/40' : worst === 'warn' ? 'border-amber-200 bg-amber-50/40' : 'border-rose-200 bg-rose-50/40'}`}>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="min-w-0 break-all text-sm font-bold text-slate-900">{report.info.name}</h4>
-                  <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-slate-700">{LABEL[worst]}</span>
-                </div>
-                <ul className="mt-2 space-y-1.5">
-                  {checks.map((item) => (
-                    <li key={item.label} className="flex items-start gap-2 text-xs text-slate-800">
-                      {ICON[item.level]}
-                      <span><strong>{item.label}:</strong> {item.detail}{item.action && <> <Link to={ACTIONS[item.action].to} className="font-semibold text-indigo-700 underline">{ACTIONS[item.action].text}</Link></>}</span>
-                    </li>
-                  ))}
-                </ul>
-                {limits.cleanName && cleanFileName(report.info.name) !== report.info.name && (
-                  <p className="mt-2 text-[11px] text-slate-600">Tip: rename it to <code className="rounded bg-white px-1">{cleanFileName(report.info.name)}</code> before uploading.</p>
-                )}
-              </article>
-            );
-          })}
-        </div>
-      )}
-      <Note>This checks the file itself against the limits you typed. It cannot know the rules of a particular website, so always follow the size, type and name rules written on the form you are filling in.</Note>
-    </section>
+
+        </MakerSection>
+        <ToolNotes folded items={['This checks the file itself against the limits you typed. It cannot know the rules of a particular website, so always follow the size, type and name rules written on the form you are filling in.']} />
+      </>}
+      panel={panel}
+    />
   );
 };
 
