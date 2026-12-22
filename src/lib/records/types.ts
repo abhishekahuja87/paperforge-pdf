@@ -55,6 +55,8 @@ export interface SheetDef {
   defaults: Values;
   /** Optional ready-made looks, shown above the options. */
   templates?: SheetTemplate[];
+  /** The sheet never prints the shared name, so "Name and logo" shows only the logo. */
+  noHeading?: boolean;
   build: (values: Values, common: Common) => Sheet[];
 }
 

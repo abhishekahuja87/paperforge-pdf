@@ -97,7 +97,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
   }).filter(Boolean);
   const currentLook = [lookSummary, ...optionWords].join(' · ');
   const pageSummary = `${short(PAGE_SIZES[paper.page].label)} ${landscape ? 'landscape' : 'portrait'} · ${paper.margin} mm margin`;
-  const nameSummary = [paper.heading.trim(), paper.logo ? 'logo' : ''].filter(Boolean).join(' · ') || 'Optional';
+  const nameSummary = [def.noHeading ? '' : paper.heading.trim(), paper.logo ? 'logo' : ''].filter(Boolean).join(' · ') || 'Optional';
   const filled = def.fields.filter((field) => field.type === 'text' || field.type === 'list').filter((field) => String(values[field.key] ?? '').trim()).length;
   const fieldSummary = `${pages.length} ${pages.length === 1 ? 'page' : 'pages'}${filled ? ` · ${filled} filled in` : ''}`;
   const startAgain = () => { const fresh = make(); clearSavedValues(family); setValuesById(startValues(family)); setPaper({ ...fresh.common, heading: '' }); setLandscapeFor({}); setIndex(0); setMessage(''); };
@@ -146,11 +146,13 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
   };
 
   const nameSection = (
-  <MakerSection step={3} title="Name and logo" summary={nameSummary} openOnDesktop rememberAs="rec-name">
+  <MakerSection step={3} title={def.noHeading ? 'Logo' : 'Name and logo'} summary={nameSummary} openOnDesktop rememberAs="rec-name">
     <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
-      <label className="block text-xs font-semibold text-slate-700">{family.headingLabel}
-        <input type="text" maxLength={MAX_TEXT} value={paper.heading} placeholder={family.headingPlaceholder} onChange={(event) => setPaperValue({ heading: event.target.value })} className={fieldClass} />
-      </label>
+      {!def.noHeading && (
+        <label className="block text-xs font-semibold text-slate-700">{family.headingLabel}
+          <input type="text" maxLength={MAX_TEXT} value={paper.heading} placeholder={family.headingPlaceholder} onChange={(event) => setPaperValue({ heading: event.target.value })} className={fieldClass} />
+        </label>
+      )}
       <LogoPicker logo={paper.logo ?? null} onChange={(logo) => setPaperValue({ logo })} />
       <label className="flex items-start gap-2 text-xs text-slate-700 md:col-span-2">
         <input type="checkbox" checked={remember} onChange={(event) => { setRemember(event.target.checked); if (!event.target.checked) clearProfile(); }} className="mt-0.5 h-4 w-4 accent-orange-700" />
