@@ -650,12 +650,8 @@
     ],
     "petty-cash-voucher-printable": [
       [
-        "Add a heading",
-        "Optionally type a name such as \"Priya\" to print at the top right of every page."
-      ],
-      [
-        "Add the business name",
-        "Optionally type the name of your business to print on each voucher, and choose how many pages."
+        "Add your business name",
+        "Optionally type your business name under Name and logo to print it on every voucher. Then choose how many pages."
       ],
       [
         "Pick paper and ink",

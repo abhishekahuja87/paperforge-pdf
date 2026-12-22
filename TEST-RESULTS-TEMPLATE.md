@@ -586,3 +586,7 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 - [ ] To and From both take name and address; From prints up to 3 small lines on every label.
 - [ ] Six looks in Colour, font and lines fill the options and show "Set now"; black and white ones read well.
 - [ ] Colour accent select works on the other label sheets without overlaps.
+
+### Printables audit (22 Dec)
+- [ ] Label sheets show 3 or 4 looks that change typeface, border and layout; sample names open on name tags, kids labels and place cards.
+- [ ] Bingo, Rangoli and label sheets show no name box where it is never printed; petty cash voucher uses the Name box.

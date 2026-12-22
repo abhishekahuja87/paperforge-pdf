@@ -1,4 +1,6 @@
 import { INK, clamp, drawLogo, fillRect, fitText, flag, line, lines, makePages, num, str, text, titleBar, wrap, type Ctx } from './draw';
+import type { FontId } from '../paper/geometry';
+import type { ThemeId } from './theme';
 import type { Family, Field, SheetDef, SheetTemplate } from './types';
 
 export interface LabelSpec {
@@ -55,7 +57,7 @@ export function labelSheet(s: LabelSpec): SheetDef {
   fields.push({ type: 'number', key: 'pages', label: 'Pages (when repeating)', min: 1, max: 6, step: 1, unit: 'pages' });
   const defaults: Record<string, string | number | boolean> = { size: s.size, border: s.border, repeat: s.kind === 'form', accent: 'none', pages: 1, items: s.items?.defaults ?? '', sub: '', from: s.sender ? 'Sharma Stores\n12 Market Road\nPune 411001' : '' };
   return {
-    id: s.id, label: s.label, hint: s.hint, path: `/${s.id}`, landscape: false, fields, defaults, ...(s.templates ? { templates: s.templates } : {}), noHeading: true,
+    id: s.id, label: s.label, hint: s.hint, path: `/${s.id}`, landscape: false, fields, defaults, ...((s.templates ?? LOOKS[s.id]) ? { templates: s.templates ?? LOOKS[s.id] } : {}), noHeading: true,
     build: (v, common) => {
       const typed = s.kind === 'text' ? lines(v, 'items', per * 12) : [];
       const repeat = flag(v, 'repeat');
@@ -71,7 +73,7 @@ export function labelSheet(s: LabelSpec): SheetDef {
           const shade = c.fill ? c.accent : c.color;
           /** Room taken by a stripe on the left, so the text does not run over it. */
           const pad = accent === 'stripe' ? 4.5 : 0;
-          if (banded) { fillRect(c, x, y, w, 8, shade); text(c, x + w / 2, y + 5.6, 7.5, (s.header ?? s.label).toUpperCase(), true, 'middle', '#ffffff'); }
+          if (banded) { fillRect(c, x, y, w, 8, shade); if (s.header) text(c, x + w / 2, y + 5.6, 7.5, s.header.toUpperCase(), true, 'middle', '#ffffff'); }
           if (accent === 'stripe') fillRect(c, x, y, 3, h, shade);
           const logoBox = Math.min(14, w * 0.3);
           /** The top band covers the usual logo spot, so with a band the logo moves to the bottom right corner. */
@@ -131,16 +133,71 @@ const ADDRESS_TEMPLATES: SheetTemplate[] = [
   { id: 'fresh-green', label: 'Home business', hint: 'Coloured band, rounded type and larger text. Friendly for small sellers.', look: { theme: 'forest', font: 'rounded', weight: 'normal' }, values: { border: 'plain', accent: 'band', size: 'large' } },
 ];
 
+type Look = [id: string, label: string, hint: string, theme: string, font: string, border: string, accent: string, size: string];
+/** Ready-made looks per label sheet. They differ in typeface, border and layout (band, stripe, line), not just colour; `grey` ones print well in black and white. */
+const looks = (list: Look[]): SheetTemplate[] => list.map(([id, label, hint, theme, font, border, accent, size]) => ({
+  id, label, hint, grey: theme === 'classic' || theme === 'gray' || theme === 'slate', look: { theme: theme as ThemeId, font: font as FontId, weight: 'normal' as const }, values: { border, accent, size },
+}));
+const LOOKS: Record<string, SheetTemplate[]> = {
+  'name-tag-sticker-sheet-printable': looks([
+    ['office', 'Office and meetings', 'Plain sans type, neat line under the heading.', 'classic', 'sans', 'plain', 'rule', 'large'],
+    ['party', 'Party', 'Rounded type and a bright band.', 'sunset', 'rounded', 'plain', 'band', 'large'],
+    ['wedding', 'Wedding and events', 'Elegant type, double line and a side stripe.', 'maroon', 'elegant', 'double', 'stripe', 'large'],
+    ['kids', 'School and kids', 'Handwriting type on a tinted tag.', 'teal', 'hand', 'filled', 'none', 'large'],
+  ]),
+  'kids-name-labels-printable': looks([
+    ['plain', 'Plain', 'Simple black name, dashed cut line.', 'classic', 'sans', 'dashed', 'none', 'medium'],
+    ['fun', 'Fun', 'Rounded type on a tinted label.', 'rose', 'rounded', 'filled', 'none', 'medium'],
+    ['neat', 'Neat', 'Side stripe and a plain line.', 'ocean', 'sans', 'plain', 'stripe', 'medium'],
+    ['hand', 'Handwritten', 'Handwriting type, no border.', 'gray', 'hand', 'none', 'none', 'large'],
+  ]),
+  'spice-jar-label-printable': looks([
+    ['classic', 'Kitchen classic', 'Serif type and a plain line.', 'classic', 'serif', 'plain', 'none', 'medium'],
+    ['rustic', 'Rustic', 'Warm brown, elegant type, double line.', 'sepia', 'elegant', 'double', 'none', 'medium'],
+    ['modern', 'Modern', 'Clean sans with a green band on top.', 'forest', 'sans', 'plain', 'band', 'medium'],
+    ['hand', 'Handwritten', 'Handwriting type with a line under it.', 'mustard', 'hand', 'dashed', 'rule', 'large'],
+  ]),
+  'storage-box-and-file-label-printable': looks([
+    ['office', 'Office files', 'Big plain type with a dark band.', 'classic', 'sans', 'plain', 'band', 'large'],
+    ['home', 'Home boxes', 'Rounded type, tinted label, side stripe.', 'teal', 'rounded', 'filled', 'stripe', 'large'],
+    ['bold', 'Bold and clear', 'Typewriter type and a double line.', 'classic', 'mono', 'double', 'none', 'large'],
+    ['neat', 'Neat', 'Serif type with a slate line under the heading.', 'slate', 'serif', 'plain', 'rule', 'large'],
+  ]),
+  'table-place-card-printable': looks([
+    ['dinner', 'Elegant dinner', 'Elegant type in a double line. Black and white.', 'classic', 'elegant', 'double', 'none', 'large'],
+    ['wedding', 'Wedding', 'Maroon stripe and elegant type.', 'maroon', 'elegant', 'double', 'stripe', 'large'],
+    ['garden', 'Garden party', 'Handwriting type with a green line.', 'forest', 'hand', 'dashed', 'rule', 'large'],
+    ['birthday', 'Birthday', 'Rounded type under a bright band.', 'sunset', 'rounded', 'filled', 'band', 'large'],
+  ]),
+  'school-book-label-printable': looks([
+    ['school', 'Neat school', 'Blue band, clear sans type.', 'ocean', 'sans', 'plain', 'band', 'medium'],
+    ['plain', 'Plain', 'Black lines only. Cheapest to print.', 'classic', 'sans', 'plain', 'none', 'medium'],
+    ['cheerful', 'Cheerful', 'Rounded type, tinted, with a side stripe.', 'sunset', 'rounded', 'filled', 'stripe', 'medium'],
+    ['classic', 'Classic serif', 'Serif type, double line and a rule.', 'classic', 'serif', 'double', 'rule', 'medium'],
+  ]),
+  'freezer-food-date-label-printable': looks([
+    ['plain', 'Plain', 'Black text, dashed cut line.', 'classic', 'sans', 'dashed', 'none', 'small'],
+    ['fresh', 'Fresh', 'Rounded type with a teal band.', 'teal', 'rounded', 'plain', 'band', 'small'],
+    ['kitchen', 'Kitchen', 'Typewriter type, tinted with a line.', 'mustard', 'mono', 'filled', 'rule', 'small'],
+  ]),
+  'gift-tag-printable': looks([
+    ['classic', 'Classic gift', 'Elegant type in a double line. Black and white.', 'classic', 'elegant', 'double', 'none', 'medium'],
+    ['festive', 'Festive', 'Maroon stripe with elegant type.', 'maroon', 'elegant', 'double', 'stripe', 'medium'],
+    ['birthday', 'Birthday', 'Rounded type under a bright band.', 'sunset', 'rounded', 'filled', 'band', 'medium'],
+    ['natural', 'Natural', 'Handwriting type with a green line.', 'forest', 'hand', 'dashed', 'rule', 'medium'],
+  ]),
+};
+
 const SPECS: LabelSpec[] = [
-  { id: 'name-tag-sticker-sheet-printable', label: 'Name tags', hint: 'Hello my name is', cols: 2, rows: 5, kind: 'text', header: 'HELLO, my name is', items: { label: 'Names', hint: 'One name per line. Each is one tag.', defaults: '' }, size: 'large', border: 'double' },
+  { id: 'name-tag-sticker-sheet-printable', label: 'Name tags', hint: 'Hello my name is', cols: 2, rows: 5, kind: 'text', header: 'HELLO, my name is', items: { label: 'Names', hint: 'One name per line. Each is one tag.', defaults: 'Aarav Sharma\nPriya Nair\nRahul Verma\nMeera Iyer' }, size: 'large', border: 'double' },
   { id: 'school-book-label-printable', label: 'School book labels', hint: 'Name, class, subject, school', cols: 2, rows: 5, kind: 'form', formLines: ['Name', 'Class', 'Subject', 'School'], size: 'medium', border: 'plain' },
-  { id: 'kids-name-labels-printable', label: 'Kids name labels', hint: 'Small labels for bottles and things', cols: 4, rows: 12, kind: 'text', items: { label: 'Names', hint: 'One name per line, or tick repeat to fill the sheet with one name.', defaults: '' }, size: 'small', border: 'dashed' },
+  { id: 'kids-name-labels-printable', label: 'Kids name labels', hint: 'Small labels for bottles and things', cols: 4, rows: 12, kind: 'text', items: { label: 'Names', hint: 'One name per line, or tick repeat to fill the sheet with one name.', defaults: 'Aarav\nDiya\nKabir\nMira' }, size: 'small', border: 'dashed' },
   { id: 'spice-jar-label-printable', label: 'Spice jar labels', hint: 'Kitchen and pantry', cols: 3, rows: 8, kind: 'text', items: { label: 'Names of the jars', hint: 'One per line, such as Jeera, Haldi, Rice.', defaults: 'Jeera\nHaldi\nDhania powder\nRed chilli\nGaram masala\nMustard seeds\nSalt\nSugar\nTea\nRice\nAtta\nToor dal' }, subLabel: 'Small line', size: 'medium', border: 'plain' },
   { id: 'address-label-printable', label: 'Address labels', hint: 'Parcels and envelopes', cols: 2, rows: 7, kind: 'text', header: 'To:', sender: true, templates: ADDRESS_TEMPLATES, items: { label: 'To: name and address (one label per line)', hint: 'Start each label with the name, then the address. Separate the lines of one address with a slash, for example Mr Sharma / 12 Park Road / Pune 411001.', defaults: 'Mr Rakesh Verma / 14 Gandhi Nagar / Jaipur 302021\nMrs Anita Kapoor / Flat 302, Sunrise Heights / Noida 201301\nDr S. Ramachandran / 22 Lake View Road / Chennai 600020' }, size: 'medium', border: 'plain' },
   { id: 'storage-box-and-file-label-printable', label: 'Storage and file labels', hint: 'Boxes, folders and shelves', cols: 2, rows: 8, kind: 'text', items: { label: 'Labels', hint: 'One per line, such as Tax papers, Winter clothes, Toys.', defaults: 'Bills\nWarranty cards\nWinter clothes\nToys\nBooks\nTools\nPhotos\nDocuments' }, size: 'large', border: 'double' },
   { id: 'freezer-food-date-label-printable', label: 'Food date labels', hint: 'Item, made on, use by', cols: 3, rows: 8, kind: 'form', formLines: ['Item', 'Made on', 'Use by'], size: 'small', border: 'dashed' },
   { id: 'gift-tag-printable', label: 'Gift tags', hint: 'To, from and a message', cols: 2, rows: 4, kind: 'form', formLines: ['To', 'From', 'Message'], size: 'medium', border: 'double' },
-  { id: 'table-place-card-printable', label: 'Place cards', hint: 'Names for a party table', cols: 2, rows: 4, kind: 'text', items: { label: 'Guest names', hint: 'One per line. Each is one card. Fold or cut as you like.', defaults: '' }, subLabel: 'Table', size: 'large', border: 'dashed' },
+  { id: 'table-place-card-printable', label: 'Place cards', hint: 'Names for a party table', cols: 2, rows: 4, kind: 'text', items: { label: 'Guest names', hint: 'One per line. Each is one card. Fold or cut as you like.', defaults: 'Mr and Mrs Sharma\nAnita Kapoor\nDr Ramachandran\nMeera Iyer' }, subLabel: 'Table', size: 'large', border: 'dashed' },
 ];
 
 /* ---------- Door signs ---------- */

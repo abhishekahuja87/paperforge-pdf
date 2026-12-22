@@ -1,5 +1,5 @@
 import { monthName } from '../planner/dates';
-import { INK, clamp, fitText, flag, line, lines, makePages, num, str, table, text, titleBar, type Ctx } from './draw';
+import { INK, clamp, fitText, flag, line, lines, makePages, num, table, text, titleBar, type Ctx } from './draw';
 import { monthGrid } from './grid';
 import type { Field, SheetDef } from './types';
 
@@ -93,8 +93,8 @@ export function habitSheet(s: HabitSpec): SheetDef {
 /** Petty cash vouchers, four to a page. */
 export const voucherSheet: SheetDef = {
   id: 'petty-cash-voucher-printable', label: 'Petty cash voucher', hint: 'Four vouchers on a page', path: '/petty-cash-voucher-printable', landscape: false,
-  fields: [{ type: 'number', key: 'pages', label: 'Pages', min: 1, max: 12, step: 1, unit: 'pages' }, { type: 'text', key: 'payer', label: 'Business name (optional)', placeholder: 'Sharma Traders' }],
-  defaults: { pages: 1, payer: '' },
+  fields: [{ type: 'number', key: 'pages', label: 'Pages', min: 1, max: 12, step: 1, unit: 'pages' }],
+  defaults: { pages: 1 },
   build: (v, common) => makePages(common, clamp(num(v, 'pages', 1), 1, 12), (c) => {
     const each = c.h / 4;
     for (let k = 0; k < 4; k += 1) {
@@ -104,7 +104,7 @@ export const voucherSheet: SheetDef = {
       line(c, x, y + 1, x + w, y + 1, c.weight * 1.6); line(c, x, y + each - 3, x + w, y + each - 3, c.weight * 1.6);
       line(c, x, y + 1, x, y + each - 3, c.weight * 1.6); line(c, x + w, y + 1, x + w, y + each - 3, c.weight * 1.6);
       text(c, x + 3, y + 8, 12, 'PETTY CASH VOUCHER', true, 'start', INK);
-      if (str(v, 'payer')) text(c, x + w - 3, y + 8, 9, str(v, 'payer'), true, 'end', INK);
+      if (c.heading.trim()) text(c, x + w - 3, y + 8, 9, c.heading.trim(), true, 'end', INK);
       blank(c, x + 3, y + 11, w * 0.3, 'No.:'); blank(c, x + w * 0.62, y + 11, w * 0.36, 'Date:');
       blank(c, x + 3, y + 20, w - 6, 'Paid to:');
       blank(c, x + 3, y + 29, w - 6, 'For (purpose):');

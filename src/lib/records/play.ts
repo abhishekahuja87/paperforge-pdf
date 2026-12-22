@@ -541,6 +541,7 @@ const prewritingSheet: SheetDef = {
 /* ---------- Bingo cards ---------- */
 
 const bingoSheet: SheetDef = {
+  noHeading: true,
   id: 'bingo-card-generator-printable', label: 'Bingo cards', hint: 'Cards from your own words', path: '/bingo-card-generator-printable', landscape: false,
   fields: [
     { type: 'text', key: 'title', label: 'Title', placeholder: 'BINGO', max: 24 },
@@ -659,6 +660,7 @@ function rangoliDots(pattern: string, n: number): [number, number][] {
 }
 
 const rangoliSheet: SheetDef = {
+  noHeading: true,
   id: 'rangoli-dot-grid-printable', label: 'Rangoli dot grids', hint: 'Dot patterns to join', path: '/rangoli-dot-grid-printable', landscape: false,
   fields: [
     { type: 'select', key: 'pattern', label: 'Pattern', options: [{ value: 'diamond', label: 'Diamond (1, 3, 5, 7, 5, 3, 1 dots)' }, { value: 'square', label: 'Square' }, { value: 'triangle', label: 'Triangle' }, { value: 'staggered', label: 'Staggered rows (kolam style)' }, { value: 'hexagon', label: 'Hexagon' }] },
