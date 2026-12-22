@@ -1845,3 +1845,8 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] /printable-flashcard-maker: Ready decks buttons (times tables 2 to 10: 45 cards; states and capitals: 28; first 20 elements: 20; Hindi numbers: 10) replace the cards; Undo brings the previous cards back; the Devanagari deck prints correctly.
 - [ ] /printable-planner-maker: the new FAQs describe Marked dates and the study timetable; the holiday answer no longer says nothing can be printed.
 - [ ] /audio-cutter-and-joiner: ringtone, WhatsApp status, voice note and playlist answers match what the tool does (M4R up to 40 seconds, trim silence at the ends, crossfade join).
+## Sports pages: persona questions (2026-12-22)
+
+- [ ] /kho-kho-court-size: FAQ now has 13 questions, including sub-junior size (23 m by 14 m), total space (30 m by 19 m) and what to bring to mark a ground; the last one is still the privacy answer. The article's third section mentions the sub-junior ground. The drawing is unchanged.
+- [ ] /kabaddi-court-size: FAQ explains 12.5 m by 10 m against 13 m by 10 m.
+- [ ] /knockout-bracket-12-teams (and 6, 8, 10, 16): three new questions (unknown strength, more matches, print).

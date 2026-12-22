@@ -23,6 +23,10 @@ export const ENTRIES: SiteUpdate[] = [
     tool: 'Revision planner, flashcards, planner maker, audio cutter',
     title: 'Exam date fills the revision planner; ready flashcard decks; clearer help',
     summary: 'Revision planner: choose the exam date and the Target date column is filled with dates spread over the days left (the exam date also prints on the Exam line). Flashcard maker: ready decks for times tables, Indian states and capitals, the first 20 elements and Hindi numbers, with an Undo button. Planner maker: help for marking exams and holidays and for a study timetable. Audio cutter: help for ringtones, WhatsApp status clips, voice notes and aarti or bhajan playlists, and the search description now states the 30 minute limit.',
+    path: '/kho-kho-court-size',
+    tool: 'Kho kho and kabaddi court size',
+    title: 'Sub-junior ground, total space and a school marking list',
+    summary: 'The kho kho page now answers the questions school teachers and coaches ask: the smaller sub-junior ground (23 m by 14 m), how much total space to keep (30 m by 19 m), pole thickness, and what you need to mark a ground. The kabaddi page explains why some sites show 12.5 m by 10 m. Knockout bracket pages now explain how to seed without rankings, what to do if teams want more matches, and how to print the sheet.',
   },
   {
     date: '2026-12-22',

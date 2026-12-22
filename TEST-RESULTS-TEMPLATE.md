@@ -597,3 +597,5 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 
 ### Study tools and audio cutter (22 Dec)
 - [ ] Revision planner exam date fills target dates; flashcard ready decks and Undo work; planner and audio cutter FAQs match the tools.
+### Sports pages: persona questions (22 Dec)
+- [ ] Kho kho, kabaddi and knockout bracket pages show the new FAQs; privacy answer still last; drawings unchanged.
