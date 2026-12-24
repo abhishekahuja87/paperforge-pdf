@@ -15,10 +15,10 @@ const DETAILS: { value: string; label: string }[] = [{ value: '1', label: 'Very 
 const THICK: { value: string; label: string }[] = [{ value: '1', label: 'Thin' }, { value: '2', label: 'Medium' }, { value: '3', label: 'Thick' }];
 const LOOKS: { value: string; label: string }[] = [{ value: 'outline', label: 'Outline to colour' }, { value: 'sketch', label: 'Pencil sketch to draw over' }];
 const STARTERS: { id: string; label: string; hint: string; options: LineOptions }[] = [
-  { id: 'toy', label: 'Toy, fruit or flower', hint: 'Big clear shapes and medium lines. The best start for most photos.', options: { ...DEFAULT_LINE_OPTIONS, detail: 2, thickness: 2 } },
-  { id: 'little', label: 'For little ones', hint: 'Very few, very big shapes with thick lines, for the youngest children.', options: { ...DEFAULT_LINE_OPTIONS, detail: 1, thickness: 3 } },
-  { id: 'older', label: 'Older children', hint: 'More shapes and thinner lines, for children who like detail.', options: { ...DEFAULT_LINE_OPTIONS, detail: 4, thickness: 1 } },
-  { id: 'trace', label: 'Pencil sketch to trace', hint: 'Soft shading in light grey, to draw over with a darker pen. Too fine to colour in.', options: { ...DEFAULT_LINE_OPTIONS, style: 'sketch', detail: 3, light: true, fade: true } },
+  { id: 'toy', label: 'Toys, fruit and flowers', hint: 'A few big shapes with medium lines. Best for a single object on a plain background.', options: { ...DEFAULT_LINE_OPTIONS, detail: 2, thickness: 2 } },
+  { id: 'little', label: 'Very simple, for toddlers', hint: 'The fewest, biggest shapes with thick lines, for the youngest children.', options: { ...DEFAULT_LINE_OPTIONS, detail: 1, thickness: 3 } },
+  { id: 'older', label: 'More shapes, for older kids', hint: 'More shapes and thinner lines, for children who like detail.', options: { ...DEFAULT_LINE_OPTIONS, detail: 4, thickness: 1 } },
+  { id: 'trace', label: 'People and pets: sketch to trace', hint: 'A soft pencil drawing in light grey. Best for faces and people, to draw over with a pen. Too fine to colour in.', options: { ...DEFAULT_LINE_OPTIONS, style: 'sketch', detail: 3, light: true, fade: true } },
 ];
 const sameOptions = (a: LineOptions, b: LineOptions): boolean => (Object.keys(a) as (keyof LineOptions)[]).every((key) => a[key] === b[key]);
 
@@ -138,7 +138,7 @@ const PhotoColouring: React.FC = () => {
                 <ImageIcon className="h-4 w-4" aria-hidden="true" />{source && !source.sample ? 'Change photo' : 'Choose your photo'}
                 <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void pick(file); }} />
               </label>
-              <p className="text-[11px] text-slate-500">{source?.sample ? 'You are looking at a sample picture. Choose your own photo and the page changes. ' : ''}Works best with a toy, a fruit, a pet, a flower or a person against a plain wall. A busy background makes more lines, so start with For little ones. The photo stays on your device.</p>
+              <p className="text-[11px] text-slate-500">{source?.sample ? 'You are looking at a sample picture. Choose your own photo and the page changes. ' : ''}Works best with a toy, a fruit, a pet, a flower or a person against a plain wall. A busy background makes odd shapes, so use a plain one. For photos of people, pick People and pets: sketch to trace, because faces turn into plain blobs as colouring shapes. The photo stays on your device.</p>
               {message && <p role="status" className="text-xs text-red-700">{message}</p>}
             </div>
           </MakerSection>

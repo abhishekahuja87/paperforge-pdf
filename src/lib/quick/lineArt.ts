@@ -260,14 +260,31 @@ function mergeSmallPatches(label: Uint8Array, width: number, height: number, lea
 }
 
 /** Lines between the shapes of a simplified picture, drawn at the picture's own size. */
+/** Gives every pixel the shape most of its neighbours belong to. This rounds off thin tendrils and loops, which look like chains, into plain blobs. */
+function majority(label: Uint8Array, width: number, height: number, groups: number, radius: number): Uint8Array {
+  const best = new Float32Array(label.length).fill(-1);
+  const out = new Uint8Array(label.length);
+  for (let k = 0; k < groups; k += 1) {
+    const flag = new Float32Array(label.length);
+    let any = false;
+    for (let i = 0; i < label.length; i += 1) if (label[i] === k) { flag[i] = 1; any = true; }
+    if (!any) continue;
+    const share = blur(flag, width, height, radius);
+    for (let i = 0; i < label.length; i += 1) if (share[i]! > best[i]!) { best[i] = share[i]!; out[i] = k; }
+  }
+  return out;
+}
+
 function shapeLines(source: Raster, options: LineOptions): { mask: Uint8Array; regions: number } {
   const { width, height } = source;
   const detail = options.detail;
   const small = reduce(source, 640);
   const [r, g, b] = smoothKeepingEdges([small.r, small.g, small.b], small.width, small.height, 3, 28, 2);
-  const label = colourGroups([r, g, b], { 1: 4, 2: 5, 3: 6, 4: 8, 5: 10 }[detail]);
+  const groups = { 1: 4, 2: 5, 3: 6, 4: 8, 5: 10 }[detail];
+  const rough = colourGroups([r, g, b], groups);
+  const label = options.clean ? majority(rough, small.width, small.height, groups, { 1: 9, 2: 7, 3: 5, 4: 3, 5: 2 }[detail]) : rough;
   const total = small.width * small.height;
-  const least = Math.max(6, Math.round(total * { 1: 0.02, 2: 0.011, 3: 0.0055, 4: 0.0028, 5: 0.0014 }[detail] * (options.clean ? 1 : 0.35)));
+  const least = Math.max(6, Math.round(total * { 1: 0.035, 2: 0.02, 3: 0.01, 4: 0.0045, 5: 0.002 }[detail] * (options.clean ? 1 : 0.35)));
   const regions = mergeSmallPatches(label, small.width, small.height, least);
   // A thin line wherever two neighbouring pixels belong to different shapes, softened, then enlarged smoothly to the picture's size.
   const edge = new Float32Array(total);

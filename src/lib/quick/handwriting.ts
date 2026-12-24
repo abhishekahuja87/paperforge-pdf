@@ -4,7 +4,7 @@
  * page every time, so the preview does not shimmer while typing. A different seed gives a different "hand".
  */
 import type { Item, Sheet } from '../paper/geometry';
-import { outlineWidth, type OutlineFace } from '../paper/outlineFont';
+import { outlineWidth, type HandId, type OutlineFace } from '../paper/outlineFont';
 import { PAGE_SIZES } from '../paper/types';
 
 export type PaperKind = 'ruled' | 'squared' | 'plain';
@@ -25,6 +25,8 @@ export interface HandwritingSettings {
   ink: string;
   marginLine: boolean;
   seed: number;
+  /** Which handwriting. 'hand' is the flowing one the planners use. */
+  font: 'hand' | HandId;
 }
 
 export const INKS: { id: string; label: string; color: string }[] = [
@@ -35,7 +37,11 @@ export const INKS: { id: string; label: string; color: string }[] = [
   { id: 'green', label: 'Green pen', color: '#1f6b3a' },
 ];
 
-export const DEFAULT_HANDWRITING: HandwritingSettings = { text: '', header: '', paper: 'ruled', page: 'a4', spacing: 8, neatness: 'natural', size: 'medium', ink: 'blue', marginLine: true, seed: 7 };
+export const DEFAULT_HANDWRITING: HandwritingSettings = { text: '', header: '', paper: 'ruled', page: 'a4', spacing: 8, neatness: 'natural', size: 'medium', ink: 'blue', marginLine: true, seed: 7, font: 'hand' };
+export const HAND_STYLES: { id: 'hand' | HandId; label: string }[] = [
+  { id: 'hand', label: 'Flowing' }, { id: 'hw-kalam', label: 'Casual' }, { id: 'hw-patrick', label: 'Neat print' }, { id: 'hw-indie', label: 'Round and friendly' },
+  { id: 'hw-handlee', label: 'Playful' }, { id: 'hw-beanie', label: 'Quick scrawl' }, { id: 'hw-shadows', label: 'Slim and tall' },
+];
 export const MAX_PAGES = 40;
 export const MAX_CHARS = 8000;
 
@@ -122,7 +128,7 @@ export function buildHandwriting(settings: HandwritingSettings, face: OutlineFac
       for (let y = 10; y <= height - 10; y += 5) items.push({ t: 'line', x1: 10, y1: y, x2: width - 10, y2: y, w: 0.15, c: GRID });
     }
     if (settings.marginLine && settings.paper !== 'plain') items.push({ t: 'line', x1: 19, y1: 0, x2: 19, y2: height, w: 0.3, c: MARGIN });
-    if (first && settings.header.trim()) items.push({ t: 'text', x: left, y: round(top - spacing * 0.95 - 4), size: round(size * 0.95), text: settings.header.trim().slice(0, 80), c: ink, font: 'hand' });
+    if (first && settings.header.trim()) items.push({ t: 'text', x: left, y: round(top - spacing * 0.95 - 4), size: round(size * 0.95), text: settings.header.trim().slice(0, 80), c: ink, font: settings.font });
     for (let i = 0; i < count && at < lines.length; i += 1, at += 1) {
       const line = lines[at]!;
       const base = top + i * spacing - spacing * 0.2;
@@ -131,7 +137,7 @@ export function buildHandwriting(settings: HandwritingSettings, face: OutlineFac
       const extra = 0;
       line.words.forEach((word) => {
         const sz = size * (1 + spread(0.045 * level));
-        items.push({ t: 'text', x: round(x), y: round(base + drift * ((x - left) / (right - left)) * 2 + spread(0.4 * level)), size: round(sz), text: word.text, c: pale(ink, Math.max(0, Math.min(0.32, rand() * 0.14 * level))), font: 'hand' });
+        items.push({ t: 'text', x: round(x), y: round(base + drift * ((x - left) / (right - left)) * 2 + spread(0.4 * level)), size: round(sz), text: word.text, c: pale(ink, Math.max(0, Math.min(0.32, rand() * 0.14 * level))), font: settings.font });
         x += word.width * (sz / size) + spaceWidth * (1 + spread(0.22 * level)) + extra;
       });
     }
