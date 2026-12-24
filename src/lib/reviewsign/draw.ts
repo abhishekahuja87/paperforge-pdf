@@ -1,13 +1,14 @@
 /** Drawing the "Review us" desk sign: a headline, QR codes that open your review, follow or pay pages, and your details. */
 import { encodeQr } from '../qr/encoder';
 import { FONT, SCRIPT_FONT, roundRect, star, wrap, type IconImage } from './canvasKit';
+import { drawQuoteCard } from './quoteCard';
 import { drawColumns, drawFeature, drawQrTile, drawRows, type Cell } from './blocks';
 
-export type ThemeId = 'darkgold' | 'royal' | 'white' | 'orange' | 'green' | 'maroon' | 'black' | 'blackgold' | 'pink' | 'teal' | 'plum' | 'cream' | 'mint' | 'sky';
+export type ThemeId = 'darkgold' | 'royal' | 'white' | 'orange' | 'green' | 'maroon' | 'black' | 'blackgold' | 'pink' | 'teal' | 'plum' | 'cream' | 'mint' | 'sky' | 'silver';
 export type SizeId = 'tent' | 'a6' | 'a5' | 'a4' | 'four';
 export type BorderId = 'auto' | 'double' | 'single' | 'corners' | 'dotted' | 'rounded' | 'arch' | 'none';
 /** classic: codes in the middle. columns: coloured strips. rows: icon, label and code on each row. feature: one big code with a big icon. */
-export type LayoutId = 'classic' | 'columns' | 'rows' | 'feature';
+export type LayoutId = 'classic' | 'columns' | 'rows' | 'feature' | 'review';
 export interface Theme { bg: string; text: string; muted: string; accent: string; ring: string; light: boolean; border: Exclude<BorderId, 'auto'> }
 export const THEMES: Record<ThemeId, Theme> = {
   darkgold: { bg: '#1c2b38', text: '#ffffff', muted: '#cbd5e1', accent: '#e9c24f', ring: '#e9c24f', light: false, border: 'double' },
@@ -23,6 +24,7 @@ export const THEMES: Record<ThemeId, Theme> = {
   cream: { bg: '#fff7ed', text: '#431407', muted: '#78350f', accent: '#9a3412', ring: '#b45309', light: true, border: 'corners' },
   mint: { bg: '#ecfdf5', text: '#064e3b', muted: '#065f46', accent: '#047857', ring: '#047857', light: true, border: 'dotted' },
   sky: { bg: '#f0f9ff', text: '#0c4a6e', muted: '#075985', accent: '#0369a1', ring: '#0369a1', light: true, border: 'rounded' },
+  silver: { bg: '#e9ebed', text: '#1f2933', muted: '#52606d', accent: '#c62828', ring: '#9aa5b1', light: true, border: 'double' },
   pink: { bg: '#fdf2f8', text: '#500724', muted: '#831843', accent: '#be185d', ring: '#be185d', light: true, border: 'double' },
 };
 /** Paper sizes in millimetres. "four" is four small A6 signs on one A4 page. "tent" is two A6 panels in one strip that folds into a stand. */
@@ -35,6 +37,8 @@ export interface SignInput {
   qrs: { url: string; caption: string; platform: string; icon: IconImage }[];
   rating: string; count: string; reviewsWord: string; caps: boolean;
   logo: { source: CanvasImageSource; width: number; height: number } | null;
+  /** The customer review card: the review (a real one the owner pastes in), who wrote it and the two labels beside the rating. */
+  quote: string; reviewer: string; ratingWord: string; ratingTitle: string;
 }
 
 /** A link that a phone can open, or '' when what was typed is not a web address. */
@@ -76,6 +80,7 @@ export function drawSign(input: SignInput, size: SizeId, px: number): HTMLCanvas
   const cx = W / 2, script = input.script, up = (s: string) => (input.caps ? s.toUpperCase() : s), upHead = (s: string) => (input.caps && !script ? s.toUpperCase() : s);
   const rating = input.showRating ? parseRating(input.rating) : null, count = input.showRating ? parseCount(input.count) : null;
   const cells: Cell[] = (input.qrs.length ? input.qrs : [{ url: '', caption: '', platform: 'google', icon: null }]).slice(0, 4).map((q) => ({ qr: encodeQr(q.url || 'https://example.com/review', 'M'), caption: q.caption.trim(), platform: q.platform, icon: q.icon }));
+  if (input.layout === 'review') { drawQuoteCard(ctx, input, cells[0]!, W, H, u, t); return canvas; }
   const n = cells.length, multi = n > 1, rows = n === 4 ? 2 : 1, gapX = 4 * u, capH = multi ? 7 * u : 0, classic = input.layout === 'classic';
   const topPad = (arch ? 28 : 12) * u, headWidth = (arch ? 66 : 74) * u;
   // Headline: as large as fits.

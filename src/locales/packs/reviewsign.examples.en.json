@@ -649,5 +649,131 @@
       "Chat with us"
     ],
     "size": "a5"
+  },
+  "rv_silver": {
+    "layout": "review",
+    "platforms": [
+      "google"
+    ],
+    "captions": [
+      "Review us on Google"
+    ],
+    "size": "a5",
+    "scanLabel": "Scan to review us",
+    "subline": "",
+    "tagline": "",
+    "headline": "Google Reviews",
+    "ratingWord": "Star",
+    "ratingTitle": "Customer rating",
+    "reviewsWord": "Customer reviews",
+    "border": "auto",
+    "label": "Customer review, Google",
+    "hint": "Light grey with red numbers, like a shop poster. Add one real review, your rating and review count.",
+    "theme": "silver"
+  },
+  "rv_dark": {
+    "layout": "review",
+    "platforms": [
+      "google"
+    ],
+    "captions": [
+      "Review us on Google"
+    ],
+    "size": "a5",
+    "scanLabel": "Scan to review us",
+    "subline": "",
+    "tagline": "",
+    "headline": "Google Reviews",
+    "ratingWord": "Star",
+    "ratingTitle": "Customer rating",
+    "reviewsWord": "Customer reviews",
+    "border": "auto",
+    "label": "Customer review, hotel style",
+    "hint": "Dark blue and gold. Suits hotels, clinics and showrooms.",
+    "theme": "darkgold"
+  },
+  "rv_cafe": {
+    "layout": "review",
+    "platforms": [
+      "google"
+    ],
+    "captions": [
+      "Review us on Google"
+    ],
+    "size": "a5",
+    "scanLabel": "Scan to review us",
+    "subline": "",
+    "tagline": "",
+    "headline": "Google Reviews",
+    "ratingWord": "Star",
+    "ratingTitle": "Customer rating",
+    "reviewsWord": "Customer reviews",
+    "border": "auto",
+    "label": "Customer review, cafe",
+    "hint": "Warm cream and brown, with rounded corners. Suits cafes, bakeries and sweet shops.",
+    "theme": "cream"
+  },
+  "rv_white": {
+    "layout": "review",
+    "platforms": [
+      "google"
+    ],
+    "captions": [
+      "Review us on Google"
+    ],
+    "size": "a5",
+    "scanLabel": "Scan to review us",
+    "subline": "",
+    "tagline": "",
+    "headline": "Google Reviews",
+    "ratingWord": "Star",
+    "ratingTitle": "Customer rating",
+    "reviewsWord": "Customer reviews",
+    "border": "auto",
+    "label": "Customer review, clean",
+    "hint": "White with orange numbers. Saves ink when you print at home.",
+    "theme": "white"
+  },
+  "rv_fresh": {
+    "layout": "review",
+    "platforms": [
+      "google"
+    ],
+    "captions": [
+      "Review us on Google"
+    ],
+    "size": "a5",
+    "scanLabel": "Scan to review us",
+    "subline": "",
+    "tagline": "",
+    "headline": "Google Reviews",
+    "ratingWord": "Star",
+    "ratingTitle": "Customer rating",
+    "reviewsWord": "Customer reviews",
+    "border": "auto",
+    "label": "Customer review, fresh",
+    "hint": "Mint green. Suits pharmacies, grocers, gyms and salons.",
+    "theme": "mint"
+  },
+  "rv_hindi": {
+    "layout": "review",
+    "platforms": [
+      "google"
+    ],
+    "captions": [
+      "Google पर रिव्यू दें"
+    ],
+    "size": "a5",
+    "scanLabel": "रिव्यू लिखने के लिए स्कैन करें",
+    "subline": "",
+    "tagline": "",
+    "headline": "Google रिव्यू",
+    "ratingWord": "स्टार",
+    "ratingTitle": "ग्राहक रेटिंग",
+    "reviewsWord": "ग्राहक रिव्यू",
+    "border": "auto",
+    "label": "Customer review, Hindi",
+    "hint": "Maroon and gold with Hindi labels. Paste the review in Hindi or English.",
+    "theme": "maroon"
   }
 }
