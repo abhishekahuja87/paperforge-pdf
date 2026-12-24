@@ -617,3 +617,4 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 
 ### Kids greeting cards, envelope and colouring page (24 Dec)
 - [ ] Greeting card (side-fold and top-fold, A6 and A5, inside page), envelope (four sizes) and colouring page print, fold and cut as described; nothing typed is saved.
+- [ ] Card tools show only occasion and greeting up front; More choices holds the rest (24 Dec).

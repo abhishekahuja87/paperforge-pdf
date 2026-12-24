@@ -1892,3 +1892,4 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Colouring Greeting Card Printable (/colouring-greeting-card-printable): A4 and A5, all pictures, borders and line thicknesses, the name line, a long greeting shrinks to fit.
 - [ ] All three: live preview on the right, Print credit toggle, Download PDF and Share work; each page has its own text and the Kids topic page lists them.
 
+- [ ] Simpler cards (24 Dec): each card tool opens with only the occasion and the greeting (envelope: only the card size); More choices holds fold, size, inside, names, picture, border and lines, and every choice still changes the preview; switching to top-fold hides the inside choices; no control appears twice.

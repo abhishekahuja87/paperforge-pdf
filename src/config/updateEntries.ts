@@ -20,6 +20,13 @@ export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-24',
     path: '/greeting-card-maker-for-kids',
+    tool: 'Kids greeting cards, envelopes and colouring pages',
+    title: 'Simpler: pick an occasion, check the words, print',
+    summary: 'The three card tools now show only the occasion and the greeting. The fold, size, inside page, names, picture, border and line thickness are under More choices.',
+  },
+  {
+    date: '2026-12-24',
+    path: '/greeting-card-maker-for-kids',
     tool: 'Greeting Card Maker for Kids',
     title: 'Print a card to colour, fold and give, with an envelope to match',
     summary: 'Choose Birthday, Diwali, Raksha Bandhan, Holi, Eid, Christmas and more. Colour the picture, trace the grey greeting, fold the card and print an envelope for it, or print a single picture to colour. Everything is drawn on your device and nothing is saved.',
