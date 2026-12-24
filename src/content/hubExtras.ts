@@ -294,6 +294,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
       { task: "Play tambola", tool: "tambola-ticket-generator", name: "Tambola Ticket Generator", note: "Tickets and a number caller." },
       { task: "Make a card to colour and fold", tool: "greeting-card-maker-for-kids", name: "Greeting Card Maker for Kids", note: "Birthday, Diwali, Rakhi, Holi, Eid and more." },
       { task: "Make an envelope for a card", tool: "envelope-template-printable", name: "Envelope Template Printable", note: "Cut, fold and glue." },
+      { task: "Make an easy pop-up card", tool: "pop-up-card-printable", name: "Pop-up Card Printable", note: "Cut, fold and push the strip through." },
       { task: "Print a festival picture to colour", tool: "colouring-greeting-card-printable", name: "Colouring Greeting Card", note: "With grey words to trace." },
     ],
     situations: [

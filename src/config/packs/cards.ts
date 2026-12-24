@@ -15,4 +15,8 @@ export const CARDS_TOOLS: PackTool[] = [
     id: 'colouring-greeting-card-printable', kind: 'kidsColouringCard', guideKey: 'colouringGreetingCardGuide', wide: true, wideGuide: true, category: 'everyday', icon: 'image', tier: 'more',
     keywords: ['colouring page diwali', 'holi colouring page printable', 'eid colouring page', 'birthday colouring page printable', 'festival colouring pages for kids', 'colouring greeting card', 'trace and colour greeting', 'rakhi colouring page', 'christmas colouring page printable', 'free colouring pages india'],
   }, cards.toolCatalog),
+  definePackTool({
+    id: 'pop-up-card-printable', kind: 'kidsPopUpCard', guideKey: 'popUpCardGuide', wide: true, wideGuide: true, category: 'everyday', icon: 'image', tier: 'more',
+    keywords: ['pop up card template printable', 'pop up birthday card for kids', 'easy pop up card', 'diy pop up card with steps', 'pop up cake card', 'pop up card for kids to make', 'box pop up card template', 'simple 3d greeting card', 'pop up heart card', 'pop up gift card craft'],
+  }, cards.toolCatalog),
 ];

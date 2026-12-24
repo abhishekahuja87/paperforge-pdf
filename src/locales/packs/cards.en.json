@@ -53,6 +53,24 @@
         "Change the page if you like",
         "Under More choices, pick another picture, A4 or A5, a border, thicker or thinner lines, and the name line."
       ]
+    ],
+    "pop-up-card-printable": [
+      [
+        "Choose the occasion",
+        "Tap Birthday, Diwali, Mother's Day and so on. The back-wall picture, the greeting and the thing that pops up are filled in for you."
+      ],
+      [
+        "Check the words",
+        "Change the greeting if you like. Under More choices you can pick what pops up (cake, gift box, heart or star)."
+      ],
+      [
+        "Print both pages",
+        "Page 1 is the card and page 2 shows each step with a small picture. Print at 100%."
+      ],
+      [
+        "Colour, cut, fold and push",
+        "Colour page 1, cut only the two red lines, fold the card in half with the pictures inside, crease the strip forward and back, then push it through toward you."
+      ]
     ]
   },
   "pageGuides": {
@@ -163,6 +181,44 @@
         [
           "Is it safe for classrooms?",
           "Yes. The pictures are original shapes with no characters or brands, and nothing is uploaded."
+        ],
+        [
+          "Is my information uploaded or stored?",
+          "No. The page is drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}} or saved on this device. The page still loads advertising and other resources from the network."
+        ]
+      ]
+    },
+    "popUpCardGuide": {
+      "title": "Pop-up Card Printable for Kids: Cut, Fold and Push",
+      "subtitle": "Print an easy pop-up card. Red lines are for cutting, blue lines for folding, and a picture page shows every step. Free, and nothing is saved.",
+      "faq": [
+        [
+          "Is this pop-up card easy enough for children?",
+          "Yes, with a grown-up nearby for the scissors. There are only two short cuts, and the cut lines are red and dashed, with a pair of scissors and the word CUT beside each one."
+        ],
+        [
+          "What pops up?",
+          "A box that stands up in the middle of the card. Choose a cake, a gift box, a heart or a star. The front and top of the box are printed as outlines to colour."
+        ],
+        [
+          "What do the red, blue and grey lines mean?",
+          "Red dashed lines are cut lines. The blue dashed line is where the card folds in half. The grey dotted lines at the ends of the strip are creases, which you only fold, never cut."
+        ],
+        [
+          "Which paper should I use?",
+          "Plain A4 paper works well. Thicker paper of up to 120 gsm holds the box up better, but it is harder to fold, so crease the lines firmly first."
+        ],
+        [
+          "Why do I cut before I fold?",
+          "Cutting the two lines while the paper is flat is easier and safer than cutting through folded paper, and you can see exactly where the lines are."
+        ],
+        [
+          "The box will not stand up. What should I do?",
+          "Check that you cut both red lines all the way, fold the card with the pictures inside, and push the strip toward you, not away. Then close the card and press it flat before opening it again."
+        ],
+        [
+          "Can I make it into a birthday card?",
+          "Yes. Choose Birthday, colour the cake, trace the grey greeting, and write your message on the cover. Print the envelope from the envelope page."
         ],
         [
           "Is my information uploaded or stored?",
@@ -288,6 +344,44 @@
           "heading": "Everything stays on your device",
           "paragraphs": [
             "The picture is drawn as lines in your browser and the PDF is built there. Nothing is uploaded, no name is saved, and the page works offline once it has loaded."
+          ]
+        }
+      ]
+    },
+    "pop-up-card-printable": {
+      "sections": [
+        {
+          "heading": "A pop-up card with two cuts",
+          "paragraphs": [
+            "A pop-up card looks magical and is easier than it seems. This one is made from a single sheet. You make two short cuts across the middle fold, and the small strip between the cuts is pushed through to become a box that stands up when the card opens.",
+            "The page does the measuring for you. The cut lines are red, the fold is blue, and the creases at the ends of the strip are grey. The word CUT runs down the page next to each cut line, and a pair of scissors sits at the top of each one, so it is clear where to start."
+          ]
+        },
+        {
+          "heading": "What the pages show",
+          "paragraphs": [
+            "Page 1 is the card. The top half is the back wall, with a picture to colour and a greeting in grey letters to trace. The strip in the middle is the box that pops up: the half above the fold becomes its top, and the half below the fold becomes its front. Small grey notes say top, front and colour the front.",
+            "Page 2 is a picture guide with six steps: colour first, cut the red lines, fold in half, make the creases, push the strip through, and close, press and open. Each step has a small drawing and a sentence or two, so a child can follow it without a grown-up reading every word."
+          ]
+        },
+        {
+          "heading": "A worked example: a birthday cake for a cousin",
+          "paragraphs": [
+            "Choose Birthday. The back wall shows a cake with candles, the greeting is Happy Birthday!, and the box that pops up is a cake. Print both pages on A4 and colour the front of the box with icing colours, then the three rings on the top as candles.",
+            "Cut the two red lines, fold the sheet in half with the pictures inside, push the strip forward and back, open the card a little and push the strip toward you. Close the card and press it flat. When it opens, a small cake stands in front of the big one. Write the message on the cover and add a name on the From line."
+          ]
+        },
+        {
+          "heading": "Making it work every time",
+          "paragraphs": [
+            "Cut only on the red lines and stop exactly where each line stops, because a cut that runs too far spoils the box. Fold firmly along the blue line and make the two creases before you push. If the box leans, check that the two cuts are the same length.",
+            "Thin paper is easiest for small hands. If you use thicker paper, press the folds with the edge of a ruler first. Felt pens can show through thin paper, so use pencils or crayons if you want a clean back."
+          ]
+        },
+        {
+          "heading": "Everything stays on your device",
+          "paragraphs": [
+            "The pictures are drawn as lines in your browser and the PDF is built there. Nothing is uploaded or saved, and the page works offline once it has loaded."
           ]
         }
       ]

@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-24',
+    path: '/pop-up-card-printable',
+    tool: 'Pop-up Card Printable',
+    title: 'New: an easy pop-up card with a picture guide',
+    summary: 'Print a card with red cut lines marked with scissors, a blue fold line and grey creases, plus a second page showing each step in a small drawing. A cake, gift box, heart or star pops up. Nothing is saved.',
+  },
+  {
+    date: '2026-12-24',
     path: '/greeting-card-maker-for-kids',
     tool: 'Kids greeting cards, envelopes and colouring pages',
     title: 'Simpler: pick an occasion, check the words, print',
