@@ -16,6 +16,14 @@ import { DEFAULT_RULES, fixClashes, planRenames, planSort, sortFiles, type FileI
 import { canPickFolder, fingerprint, listFiles, moveFile, namesIn, pickFolder, type DirHandleLike, type Entry } from '../../../lib/quick/fsAccess';
 
 type Mode = 'rename' | 'sort' | 'duplicates';
+type Starter = { id: string; label: string; hint: string; mode: Mode; sortBy: SortBy; rules: Partial<RenameRules> };
+const STARTERS: Starter[] = [
+  { id: 'photos', label: 'Number photos by date taken', hint: 'Renames photos to Photo-001, Photo-002 … in the order they were taken.', mode: 'rename', sortBy: 'month', rules: { number: 'replace', numberBase: 'Photo', order: 'taken', digits: 3, start: 1 } },
+  { id: 'month', label: 'Sort into month folders', hint: 'Moves each file into a folder like 2026-12, by date taken or changed.', mode: 'sort', sortBy: 'month', rules: {} },
+  { id: 'tidy', label: 'Tidy messy names', hint: 'Lower case, dashes instead of spaces, and no odd characters.', mode: 'rename', sortBy: 'month', rules: { caseMode: 'lower', spaces: 'dash', tidy: true, lowerExtension: true } },
+  { id: 'dated', label: 'Put the date in front', hint: 'Adds 2026-12-24 at the start of every name, so they sort by date.', mode: 'rename', sortBy: 'month', rules: { date: 'prefix', dateFormat: 'ymd' } },
+  { id: 'copies', label: 'Find copies', hint: 'Finds files with exactly the same content and moves the extra copies into a Duplicates folder.', mode: 'duplicates', sortBy: 'month', rules: {} },
+];
 const MODES = [{ value: 'rename', label: 'Rename files' }, { value: 'sort', label: 'Sort into folders' }, { value: 'duplicates', label: 'Find copies' }];
 const SORTS = [{ value: 'month', label: 'By month (2026-12)' }, { value: 'year', label: 'By year' }, { value: 'type', label: 'By kind (Pictures, Videos…)' }];
 const NUMBERING = [{ value: 'none', label: 'No numbers' }, { value: 'replace', label: 'Name and number' }, { value: 'prefix', label: 'Number first' }, { value: 'suffix', label: 'Number last' }];
@@ -137,12 +145,19 @@ const FolderOrganiser: React.FC = () => {
   };
 
   const rowsShown = mode === 'rename' ? renamePlan.filter((item) => item.changed || item.problem) : [];
+  const startId = STARTERS.find((item) => item.mode === mode && (mode !== 'sort' || item.sortBy === sortBy) && (mode !== 'rename' || (Object.keys(item.rules) as (keyof RenameRules)[]).length > 0 && (Object.keys({ ...DEFAULT_RULES, ...item.rules }) as (keyof RenameRules)[]).every((key) => rules[key] === ({ ...DEFAULT_RULES, ...item.rules })[key])) && (mode !== 'duplicates' || true))?.id ?? '';
+  const pickStarter = (id: string) => { const found = STARTERS.find((item) => item.id === id); if (!found) return; setMode(found.mode); setSortBy(found.sortBy); setRules({ ...DEFAULT_RULES, ...found.rules }); setConfirming(false); };
   const ruleSummary = [rules.find && 'find and replace', rules.prefix && 'prefix', rules.suffix && 'suffix', rules.number !== 'none' && 'numbers', rules.date !== 'none' && 'date', rules.caseMode !== 'keep' && 'case', rules.spaces !== 'keep' && 'spaces'].filter(Boolean).join(', ') || 'No rules yet';
 
   return (
     <MediaLayout
       options={<>
-        <MakerSection step={1} title="Choose a folder" summary={dir ? `${dir.name} · ${rows.length} files` : 'No folder yet'} openAlways openOnDesktop rememberAs="organiser-1">
+        <MakerSection step={1} title="Quick start" summary={STARTERS.find((item) => item.id === startId)?.label ?? 'Your own rules'} openAlways openOnDesktop rememberAs="organiser-start">
+          <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Pick a job</p>
+            <ChoiceButtons label="Job" value={startId} onChange={pickStarter} options={STARTERS.map((item) => ({ value: item.id, label: item.label }))} />
+            <p className="text-[11px] text-slate-500">{STARTERS.find((item) => item.id === startId)?.hint ?? 'You changed the rules. Pick a job again to go back to a ready-made one.'} You always see a list of changes first, and nothing happens until you press the button.</p></div>
+        </MakerSection>
+        <MakerSection step={2} title="Choose a folder" summary={dir ? `${dir.name} · ${rows.length} files` : 'No folder yet'} openAlways openOnDesktop rememberAs="organiser-1">
           <div className="space-y-3">
             {!supported && <Note>This tool needs folder access, which Chrome and Edge give on a computer. Open this page in one of them. Phones and Firefox and Safari cannot do it yet.</Note>}
             <button type="button" onClick={() => void choose()} disabled={!supported || loading || busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><FolderOpen className="h-4 w-4" aria-hidden="true" />{dir ? 'Choose another folder' : 'Choose a folder'}</button>
@@ -150,7 +165,7 @@ const FolderOrganiser: React.FC = () => {
             {loading && <p className="text-xs text-slate-600" role="status">Reading the folder…</p>}
           </div>
         </MakerSection>
-        <MakerSection step={2} title="What to do" summary={MODES.find((item) => item.value === mode)?.label} openAlways openOnDesktop rememberAs="organiser-2">
+        <MakerSection step={3} title="Fine-tune the rules" summary={MODES.find((item) => item.value === mode)?.label} openOnDesktop rememberAs="organiser-2">
           <div className="space-y-4">
             <ChoiceButtons label="What to do" value={mode} onChange={(value) => { setMode(value as Mode); setConfirming(false); }} options={MODES} />
             {mode === 'rename' && (

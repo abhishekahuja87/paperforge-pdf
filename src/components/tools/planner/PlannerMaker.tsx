@@ -184,7 +184,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
         {/* Sections one below the other, each as wide as the options column; the choices inside sit side by side. */}
         <div className="order-2 min-w-0 space-y-2.5 lg:order-1">
-          <MakerSection step={1} title="What to make" summary={designLabel ? `${kindLabel} · ${designLabel}` : kindLabel} openAlways openOnDesktop rememberAs="planner-what">
+          <MakerSection step={1} title="Quick start: what to make" summary={designLabel ? `${kindLabel} · ${designLabel}` : kindLabel} openAlways openOnDesktop rememberAs="planner-what">
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
               {KINDS.map((item) => {
                 const target = KIND_PAGES[item.id];

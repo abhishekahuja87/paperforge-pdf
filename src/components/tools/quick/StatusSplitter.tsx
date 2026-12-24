@@ -26,6 +26,14 @@ const SIZES = [{ value: '480', label: 'Small (480p)' }, { value: '720', label: '
 const mb = (bytes: number) => `${(bytes / 1048576).toFixed(bytes < 10485760 ? 1 : 0)} MB`;
 const num = (text: string, fallback: number, min: number, max: number) => { const v = Number(text); return Number.isFinite(v) && v > 0 ? Math.min(max, Math.max(min, v)) : fallback; };
 
+/** Ready-made settings. Apps change their limits, so each one can still be edited below. */
+const STARTERS = [
+  { id: 'whatsapp', label: 'WhatsApp status', hint: '30 second parts, each under 15 MB. Cut into equal parts.', clip: 30, limit: 15, short: 720, equal: true },
+  { id: 'story', label: 'Instagram story', hint: '15 second parts, each under 25 MB, a little smaller on screen.', clip: 15, limit: 25, short: 720, equal: true },
+  { id: 'chat', label: 'Send in a chat', hint: 'One-minute parts, each under 15 MB, to send in a family group.', clip: 60, limit: 15, short: 480, equal: true },
+  { id: 'sharp', label: 'Sharper, shorter parts', hint: '20 second parts at the large picture size, each under 30 MB.', clip: 20, limit: 30, short: 1080, equal: true },
+] as const;
+
 interface Made { name: string; url: string; size: number; seconds: number; blob: Blob }
 
 /** Cut a long video into short parts that fit a chat status, each made smaller to fit a size limit. Made on your device. */
@@ -115,12 +123,19 @@ const StatusSplitter: React.FC = () => {
 
   const startAgain = () => { abort.current?.abort(); live.current?.release(); live.current = null; setFile(null); setOpened(null); setVoice(null); setNote(''); clearMade(); };
   const tooLong = !!opened && opened.duration > MAX_VIDEO_SECONDS;
+  const startId = STARTERS.find((item) => String(item.clip) === clipText && String(item.limit) === limitText && item.short === short && item.equal === equal)?.id ?? '';
+  const pickStarter = (id: string) => { const found = STARTERS.find((item) => item.id === id); if (!found) return; setClipText(String(found.clip)); setLimitText(String(found.limit)); setShort(found.short); setEqual(found.equal); };
   const tooMany = !!opened && opened.duration / clipSeconds > MAX_CLIPS;
 
   return (
     <MediaLayout
       options={<>
-        <MakerSection step={1} title="Add your video" summary={file ? file.name : 'Not added yet'} openAlways openOnDesktop rememberAs="statussplit-1">
+        <MakerSection step={1} title="Quick start" summary={STARTERS.find((item) => item.id === startId)?.label ?? 'Your own numbers'} openAlways openOnDesktop rememberAs="statussplit-start">
+          <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Pick where it is going</p>
+            <ChoiceButtons label="Where it is going" value={startId} onChange={pickStarter} options={STARTERS.map((item) => ({ value: item.id, label: item.label }))} />
+            <p className="text-[11px] text-slate-500">{STARTERS.find((item) => item.id === startId)?.hint ?? 'You changed the numbers. Pick one again to go back to a ready-made set.'} (These are the usual limits today. Apps change them from time to time, so check the app and change the numbers below if they differ.)</p></div>
+        </MakerSection>
+        <MakerSection step={2} title="Add your video" summary={file ? file.name : 'Not added yet'} openAlways openOnDesktop rememberAs="statussplit-1">
           <div className="space-y-3">
             <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800">
               <Video className="h-4 w-4" aria-hidden="true" />{opened ? 'Change video' : 'Add a video'}
@@ -131,7 +146,7 @@ const StatusSplitter: React.FC = () => {
             {tooLong && <Note>Only the first {MAX_VIDEO_SECONDS / 60} minutes are used.</Note>}
           </div>
         </MakerSection>
-        <MakerSection step={2} title="How long is each part" summary={`${clips.length || '–'} parts of about ${longest ? longest.toFixed(0) : clipSeconds} s`} openAlways openOnDesktop rememberAs="statussplit-2">
+        <MakerSection step={3} title="How long is each part" summary={`${clips.length || '–'} parts of about ${longest ? longest.toFixed(0) : clipSeconds} s`} openOnDesktop rememberAs="statussplit-2">
           <div className="space-y-3">
             <ChoiceButtons label="Seconds per part" value={String(clipSeconds)} onChange={(value) => setClipText(value)} options={LENGTHS} />
             <label className="block text-xs font-semibold text-slate-700">Or type your own number of seconds
@@ -142,7 +157,7 @@ const StatusSplitter: React.FC = () => {
             {tooMany && <Note>That would make more than {MAX_CLIPS} parts. Choose longer parts.</Note>}
           </div>
         </MakerSection>
-        <MakerSection step={3} title="How big is each part" summary={`up to ${limitMb} MB · ${SIZES.find((item) => item.value === String(short))?.label ?? ''}`} openOnDesktop rememberAs="statussplit-3">
+        <MakerSection step={4} title="How big is each part" summary={`up to ${limitMb} MB · ${SIZES.find((item) => item.value === String(short))?.label ?? ''}`} openOnDesktop rememberAs="statussplit-3">
           <div className="space-y-3">
             <label className="block text-xs font-semibold text-slate-700">Largest size for each part (MB)
               <input type="number" inputMode="decimal" min={1} max={500} step={1} value={limitText} onChange={(event) => setLimitText(event.target.value)} className={inputClass} />
