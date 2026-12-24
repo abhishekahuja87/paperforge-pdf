@@ -98,7 +98,7 @@ export const COLLECTIONS: CollectionSpec[] = [
     'gpa-cgpa-calculator', 'final-grade-calculator', 'citation-generator', 'study-planner', 'word-counter', 'case-converter', 'class-attendance-register-printable', 'exam-timetable-planner-printable', 'omr-answer-sheet-printable', 'omr-scanner-and-grader', 'question-paper-template-printable', 'report-card-and-rank-list-maker'
   ] },
   { id: 'kids', icon: 'clock', tools: [
-    'learn-the-clock', 'addition-with-carrying-for-kids', 'subtraction-with-borrowing-for-kids', 'long-multiplication-for-kids', 'long-division-for-kids', 'kids-money-shop', 'tambola-ticket-generator', 'shadow-explorer-for-kids', 'solar-system-explorer', 'math-worksheet-generator-printable', 'maze-generator-printable',
+    'learn-the-clock', 'addition-with-carrying-for-kids', 'subtraction-with-borrowing-for-kids', 'long-multiplication-for-kids', 'long-division-for-kids', 'kids-money-shop', 'tambola-ticket-generator', 'shadow-explorer-for-kids', 'solar-system-explorer', 'math-worksheet-generator-printable', 'maze-generator-printable', 'greeting-card-maker-for-kids', 'envelope-template-printable', 'colouring-greeting-card-printable',
   ] },
   { id: 'sharing', icon: 'grid', tools: [
     'password-protected-document-maker', 'qr-code-generator', 'qr-code-scanner', 'bulk-qr-code-generator', 'wifi-qr-code-generator', 'vcard-qr-code-generator', 'vcard-to-csv-converter',

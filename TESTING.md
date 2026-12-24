@@ -1884,3 +1884,11 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Each of the 80 pages (Excel, PowerPoint and Word makers, record printables, display screens, video makers, PDF and image tools, score keepers and calculators) shows two extra sections after its main article, a worked example and a tips section, before the closing privacy section.
 - [ ] Every example names only sections, columns, buttons or settings the page really has.
 - [ ] `PRERENDER_SSR_DIR=... node scripts/check-page-text.mjs` still reports no pair at 75% or more, and every tool page has 200+ words of its own.
+
+## Kids greeting cards, envelope and colouring page (2026-12-24)
+- [ ] Greeting Card Maker for Kids (/greeting-card-maker-for-kids): tap each of the 14 occasions (picture and greeting change; message ideas change); side-fold A6 and A5 show the front on the right, the back on the left and a dashed fold; top-fold shows the front in the lower half and an upside-down picture above; inside choices Lines, Words to trace and Blank; Outside/Inside buttons appear only when there is an inside page; To and From appear on the page; a long greeting shrinks to fit; borders, line thickness and all 14 pictures; PDF has one or two pages; Print prints only the side shown; nothing is kept after reload.
+- [ ] Print page 1, turn the paper over like a book page and print page 2: the inside lines up behind the front. Check the fold sits in the middle at 100%.
+- [ ] Envelope Template Printable (/envelope-template-printable): each of the four sizes fits its paper (A3 for the A5 card), solid lines cut and dashed lines fold, the folded envelope holds the card, address lines, stamp box, sender lines and corner picture switch on and off.
+- [ ] Colouring Greeting Card Printable (/colouring-greeting-card-printable): A4 and A5, all pictures, borders and line thicknesses, the name line, a long greeting shrinks to fit.
+- [ ] All three: live preview on the right, Print credit toggle, Download PDF and Share work; each page has its own text and the Kids topic page lists them.
+

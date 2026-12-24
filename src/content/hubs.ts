@@ -194,10 +194,10 @@ export const HUBS: Hub[] = [
     collection: "kids",
     title: "Free Kids Learning Tools and Worksheets",
     subtitle: "Learn the clock, practise sums with carrying and borrowing, multiplication and division, play a money shop, and print worksheets and mazes.",
-    description: "Free learning tools for kids: learn the clock, maths practice, money shop, tambola tickets, solar system and shadow explorers, worksheets and mazes.",
+    description: "Free learning tools for kids: learn the clock, maths practice, money shop, tambola, solar system, worksheets, mazes, greeting cards and envelopes.",
     sections: [
       { heading: "What children can do here", paragraphs: [
-        "Practise telling the time, add and subtract with carrying and borrowing, work through long multiplication and division, run a pretend shop with money, explore the solar system and shadows, and print maths worksheets and mazes.",
+        "Practise telling the time, add and subtract with carrying and borrowing, work through long multiplication and division, run a pretend shop with money, explore the solar system and shadows, and print maths worksheets and mazes. Make greeting cards for Diwali, Rakhi, Holi, Eid, Christmas and birthdays to colour and fold, print an envelope to match, or print a festival picture to colour.",
       ] },
       { heading: "For parents and teachers", paragraphs: [
         "Tools show each step so a child can follow the method. Sit with younger children, and use the printable sheets for offline practice.",

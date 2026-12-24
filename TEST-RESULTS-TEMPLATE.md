@@ -614,3 +614,6 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 
 ### Own text on 80 more pages (24 Dec)
 - [ ] Worked example and tips on each of the 80 pages; no control is named that the page does not have; the page-text check passes.
+
+### Kids greeting cards, envelope and colouring page (24 Dec)
+- [ ] Greeting card (side-fold and top-fold, A6 and A5, inside page), envelope (four sizes) and colouring page print, fold and cut as described; nothing typed is saved.
