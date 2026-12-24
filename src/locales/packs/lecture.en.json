@@ -69,6 +69,18 @@
           ]
         },
         {
+          "heading": "A sample slide lecture turned into revision pages",
+          "paragraphs": [
+            "Add a recorded one-hour lecture, choose Slides and let the tool look through the video. It keeps one picture each time the slide changes, and a slide that builds up line by line is kept once, finished. Delete the pictures you do not need, then choose 3 per page with note lines and show the time. The PDF gives you pages with each slide on the left and lines to write on at the right."
+          ]
+        },
+        {
+          "heading": "When the board is wiped, or the slides are noisy",
+          "paragraphs": [
+            "For a whiteboard or blackboard lecture choose Whiteboard: the picture just before the board is wiped is kept, so the writing is all there. If you get too many or too few pictures, change how much counts as a new picture and look again. If a small camera shows the teacher, hide that window so it does not count as a change. A long video takes minutes, so keep the page open, and use only recordings you may copy for your own study."
+          ]
+        },
+        {
           "heading": "Long videos and your privacy",
           "paragraphs": [
             "The video never leaves your device. Looking through a long video takes minutes because the browser reads one moment at a time, so keep the page open.",

@@ -683,6 +683,18 @@
             "Use it for a class test, a mock exam, a coaching centre test series, an interview round or an online examination room. Pair it with the Classroom Quiz Display when you want questions shown on the screen as well.",
             "Check the device clock against the hall clock before you begin."
           ]
+        },
+        {
+          "heading": "A sample three-hour exam",
+          "paragraphs": [
+            "Pick the three-hour length, type the exam name and subject, and add the rules one per line: no mobile phones, write the roll number on every sheet, raise a hand to ask for extra paper. Set the start at 10:00 so the screen counts down to it, then shows the clock, the time left and the end time. The screen turns amber for the last minutes and again when time is up."
+          ]
+        },
+        {
+          "heading": "Warnings, beeps and checks before the day",
+          "paragraphs": [
+            "Choose the warning time, for example 15 minutes before the end, and turn on the beep if you want it at the start, at the warning and at the end. Check the device clock against the hall clock the day before. Test the screen on the real projector so the digits are visible from the back row. For a class test or a quick quiz, choose a shorter ready length instead of typing the minutes."
+          ]
         }
       ]
     },
@@ -739,6 +751,18 @@
           "paragraphs": [
             "Use big digits and a dark screen for a hall, and a light screen for a bright shop front. Start again from 1 each morning. If you work with two staff at one desk, agree who presses Next.",
             "The count is saved in the browser, so a refresh does not lose your place."
+          ]
+        },
+        {
+          "heading": "A sample clinic morning",
+          "paragraphs": [
+            "Type the heading Dr Rao's room, add the letter A before the number and choose 3 digits. Tap Show on the big screen and the first call reads A001. Press Next for each patient, and the display shows the current number in huge digits, the next three numbers and a short history of those called. Hand out numbered slips or tell people their numbers at the desk."
+          ]
+        },
+        {
+          "heading": "Running it all day at a busy counter",
+          "paragraphs": [
+            "Use a dark screen in a hall and a light one near a bright window. Start again from 1 each morning. If two staff share a desk, agree who presses Next, using the button, the right arrow or the space bar. If you press too soon, go back one. The count is saved in the browser, so a refresh does not lose your place. It suits clinics, pharmacies, service centres and salons."
           ]
         }
       ]
@@ -815,6 +839,18 @@
             "Offices and shops use it for reception and break rooms. Schools use it at the entrance and in the staff room. Families use it on a TV for a birthday or an anniversary party.",
             "Your messages and pictures are saved in your browser. If the browser is full, pictures may not be kept, so keep a copy of important ones."
           ]
+        },
+        {
+          "heading": "A sample reception screen for an office",
+          "paragraphs": [
+            "Start from the Welcome board sample, then add three messages: Welcome to our visitors, Happy birthday Neha with her photo, and Office closed on Friday. Give each a colour, set 8 seconds for each and tap Show on screen. The messages loop full screen on a TV near reception. Next week, type a new heading and the next loop shows it."
+          ]
+        },
+        {
+          "heading": "Keeping it fresh and readable",
+          "paragraphs": [
+            "Keep to one idea and a few words per message so it can be read from across a room. Use strong colours for notices and softer ones for greetings. Remove old messages once the date has passed. Messages and pictures are saved in this browser, so reopen the page on the same device the next day. If pictures do not fit in storage, use fewer or smaller ones."
+          ]
         }
       ]
     },
@@ -864,6 +900,18 @@
           "paragraphs": [
             "Teachers use a wheel to call on students, pick a reading partner, choose a revision topic or start a quiz round. Add the whole class once and the list is saved on the device for next time.",
             "At home, use it for chores, a game to play, a film to watch or a place to eat. Turn on removal to make sure everyone gets a turn."
+          ]
+        },
+        {
+          "heading": "A sample wheel for choosing who answers",
+          "paragraphs": [
+            "Type the class names one per line, up to 40. Turn on Take a choice off the wheel after it wins so no student is picked twice, and keep the sound on. Tap Spin the wheel: it turns for a few seconds and the winner is shown under it. Tap Show on the big screen to fill the projector, and press the space bar for the next spin."
+          ]
+        },
+        {
+          "heading": "Fair, repeatable and good for more than names",
+          "paragraphs": [
+            "The winner is chosen with secure random numbers before the wheel moves, and the wheel is turned to match, so every slice has an equal chance. Use it to choose prizes at an event, revision topics, chores, a film for family night or a team order. The list is saved on the device for next time. Keep each choice short so it fits on its slice."
           ]
         }
       ]

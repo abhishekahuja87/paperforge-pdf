@@ -77,6 +77,18 @@
           ]
         },
         {
+          "heading": "A sample 20-question quiz for a class",
+          "paragraphs": [
+            "Choose 20 questions and print one sheet on plain A4 for each student. Students fill one circle for each question with a dark pen. Type the answer key as ABCDDCBA and so on, set the marks for a right answer and any marks taken off for a wrong one. Photograph each sheet from above with all four black corner squares in view. The tool reads the circles and shows each score."
+          ]
+        },
+        {
+          "heading": "Photos that read correctly",
+          "paragraphs": [
+            "Print at full size on plain white paper and ask students to fill each circle completely. Take the photo straight from above in even light with the whole sheet in view. Look at the coloured photo the tool shows to check that it read what the student marked. A badly folded sheet, a corner cut off or a very dim photo can fail, so retake it. It works with the sheets printed from this page."
+          ]
+        },
+        {
           "heading": "Private, and what to expect",
           "paragraphs": [
             "The photos of answer sheets are read on your own device and are never uploaded. Nothing about the students is saved after you close the page.",

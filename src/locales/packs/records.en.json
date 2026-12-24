@@ -645,6 +645,18 @@
           "paragraphs": [
             "Write each entry on the day, with a short list of items. Update the balance on every line rather than at the end. Ask the customer to initial when they have taken a large amount or paid a large sum. Once a month, total the balances of all customers, so you know how much credit is outstanding."
           ]
+        },
+        {
+          "heading": "A sample page for one customer",
+          "paragraphs": [
+            "Type three customer names, one per line, and the tool prints a page for each with the name at the top and the phone line below. On the first line of a page you write the date, the items such as 2 kg rice and 1 litre oil, and the amount given on credit, say 340. Next to it, in the received column, you write 200 when the customer pays part, and the balance carried down is 140. Each next line starts from the balance above it."
+          ]
+        },
+        {
+          "heading": "Keeping balances honest",
+          "paragraphs": [
+            "Write the balance on every line, not only at the end of the page, so a mistake shows up the same day. When a page is full, carry the balance to a new page and write the page number on both. Once a month add up the closing balance of every customer to see how much credit is outstanding. This is only a record kept in your own hand, so ask the customer to initial large entries. If you need a legal claim, speak to a qualified person."
+          ]
         }
       ]
     },

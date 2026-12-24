@@ -1135,6 +1135,18 @@
           ]
         },
         {
+          "heading": "A sample invoice from a freelancer",
+          "paragraphs": [
+            "Pick the Freelancer kind, then type your business name and the names and rates of any taxes you charge, or leave them empty. In the file, choose a customer on the Invoice sheet and the address appears. Choose Design work from your Items list and the price fills in. Type 3 for the quantity: the line, the taxes and the total are worked out. Print the Invoice sheet or save it as a PDF, then add one row to the Invoice Log so you can see later who has paid."
+          ]
+        },
+        {
+          "heading": "Numbering and checking before you send",
+          "paragraphs": [
+            "The invoice number is a plain box you change yourself, so follow whatever numbering your business uses, such as a running number, and never reuse one; the Invoice Log is the place to see what you have already issued. Before the first real invoice, work one out by hand and compare it with the sheet, including rounding. The tool does not know the tax rules of any country, so check the names and rates you typed with your accountant or the tax office."
+          ]
+        },
+        {
           "heading": "Private, and what to check",
           "paragraphs": [
             "Everything is made on your device, so your customer and price lists are never uploaded. The workbook has no macros and does not connect to the internet.",
@@ -1207,6 +1219,18 @@
           "paragraphs": [
             "Overdue credit is easier to collect when you ask early and politely. The ageing columns show how long each amount has been waiting, so you know whom to call first.",
             "Set a credit limit for people you are not sure about, and look at the limit status when you are about to give more."
+          ]
+        },
+        {
+          "heading": "A sample month for a kirana shop",
+          "paragraphs": [
+            "Suppose a shop allows 30 days of credit. You add each regular customer once on the Customers sheet, with a phone number and optional credit limit. On the Entries sheet you then add a row for each credit given and each payment received. After a week the Balances sheet shows what each person owes and how old the amount is, split into bands such as within 30 days and older. The Statement sheet prints one customer's entries and balance, and the Summary sheet shows the total owed to you."
+          ]
+        },
+        {
+          "heading": "Using the reminder and the limit",
+          "paragraphs": [
+            "Look at the ageing columns before you phone anyone: the oldest amounts come first. The WhatsApp link on the Balances sheet opens a message to that customer with their name and balance, ready for you to read and send. Set a credit limit for people you do not know well, and check the limit status before giving more. If a customer disagrees with a balance, print their Statement and go through it together; the figure is only as correct as the entries typed in."
           ]
         },
         {
@@ -1493,6 +1517,18 @@
           ]
         },
         {
+          "heading": "A sample month for a ten-person office",
+          "paragraphs": [
+            "List the ten employees once on the Employees sheet, with the department and the yearly leave entitlement. In the Leave log, type a row for each leave: the employee, the first and last day, the type of leave, the status and a reason. A leave from the 5th to the 7th is counted as three days for you. The Balances sheet shows how much leave each person has left, and the Summary shows who is away today and what is still waiting for approval."
+          ]
+        },
+        {
+          "heading": "Using the status column to run approvals",
+          "paragraphs": [
+            "Enter each request with its status, change the status when it is decided, and use the filter on the Leave log to see only the ones still waiting. Start a new copy at the beginning of each leave year so balances begin fresh, and keep the old file as a record. The workbook only does arithmetic on the entitlements and dates you give it, so use the rules of your own organisation for carry-over and public holidays."
+          ]
+        },
+        {
           "heading": "Private, and what to check",
           "paragraphs": [
             "Everything is made on your device, so what you type is never uploaded. The file has no macros and no links to the internet.",
@@ -1526,6 +1562,18 @@
           ]
         },
         {
+          "heading": "A sample day for a small cafe",
+          "paragraphs": [
+            "Say a cafe lists three items once on the Items sheet: tea, samosa and cold coffee, each with a price and a unit. During the day, one row goes into the Sales log for each sale: the date, the item, the quantity, how it was paid and an optional note. A table of ten rows might hold six UPI payments, three cash and one on credit. The Daily sheet adds each day up for you and splits it by cash, UPI, card and credit, so at closing time you compare the cash total with what is in the drawer."
+          ]
+        },
+        {
+          "heading": "Entering a discount without changing the price list",
+          "paragraphs": [
+            "If you sell one samosa at a lower price to a regular customer, type that price in the optional price cell on that row only. The amount for that sale uses what you typed, and the listed price stays as it was for every other sale. Leave the cell empty for normal sales. Start a fresh copy for each new month so the Daily sheet matches the month you pick on the Settings sheet, and keep last month's file as your record."
+          ]
+        },
+        {
           "heading": "Private, and what to check",
           "paragraphs": [
             "Everything is made on your device, so what you type is never uploaded. The file has no macros and no links to the internet.",
@@ -1556,6 +1604,18 @@
           "paragraphs": [
             "Type a new row each time something happens: a leave, a sale or an EMI. The coloured cells update by themselves, and the filter on each list helps you find what you need.",
             "Download a new copy whenever you want to start fresh, for example for a new year or a new month."
+          ]
+        },
+        {
+          "heading": "A sample loan page for a family",
+          "paragraphs": [
+            "List each loan with its name, the amount, the yearly interest rate, the number of months and the date of the first EMI, for example a home loan, a two-wheeler loan and a phone on EMI. The Loans sheet works out the monthly EMI with the reducing-balance formula, the total interest and the total payable, and shows how much is left and when the next EMI falls. Each payment splits into interest and principal, so you can see the balance fall."
+          ]
+        },
+        {
+          "heading": "Checking it against the bank",
+          "paragraphs": [
+            "Compare the first EMI and the balance after a few months with your bank's statement. Small differences come from the rate the bank uses, processing fees, a floating rate or a different day count, so type the rate and first EMI date exactly as your loan agreement states them. Download a new copy at the start of each year and keep the old one. The workbook only does arithmetic on what you enter and gives no financial advice."
           ]
         },
         {

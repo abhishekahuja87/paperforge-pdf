@@ -3278,6 +3278,18 @@
           ]
         },
         {
+          "heading": "A sample DRAFT stamp on a contract",
+          "paragraphs": [
+            "Choose the PDF and type DRAFT. Set the opacity to 25 percent, the rotation to 45 degrees and a mid-grey colour, and choose all pages. The word runs diagonally across each page, light enough to read the text underneath. Apply it and download a new file. The original is not changed."
+          ]
+        },
+        {
+          "heading": "Picking text and settings that stay readable",
+          "paragraphs": [
+            "Keep the text short, because a single line is not wrapped and a long phrase at a large size can run off the edge. Font size runs from 18 to 96 points and opacity from 5 to 100 percent, so try 15 to 30 percent first. Use a company name on a copy you share for review to see where a leaked copy came from. A watermark is a visual notice and does not make a file impossible to copy."
+          ]
+        },
+        {
           "heading": "Limits and privacy",
           "paragraphs": [
             "The watermark is always placed on top of the content; there is no setting to put it behind. Only the characters supported by the standard fonts are drawn, so text with non-Latin scripts may fail. Password-protected or damaged PDFs may not load. The original is not changed. Your file is processed in your browser and is not uploaded to MyDailyUtils for processing."
@@ -3559,6 +3571,18 @@
           ]
         },
         {
+          "heading": "A sample application file in one go",
+          "paragraphs": [
+            "Add a PDF of your application, a Word letter and three photos of certificates. Add a cover page with your name. Drag the pages into order, rotate a sideways photo and use a black redaction box over an ID number you do not want to share. Pin two pages to get a linked table of contents, choose A4 with page numbers and export a single PDF with your file name."
+          ]
+        },
+        {
+          "heading": "Choosing settings and what changes the pages",
+          "paragraphs": [
+            "Keep the original size with 0 mm margins to preserve PDF pages exactly; choose A4 or Letter to unify mixed sources. Pages with redaction boxes, pages from password-protected PDFs and Word pages are rasterized, so their text cannot be selected, while untouched PDF pages stay vector. Word files are drawn in the browser, so their layout can differ a little from Word. Check the preview page by page before you export."
+          ]
+        },
+        {
           "heading": "Limits and privacy",
           "paragraphs": [
             "Word files are shown by rendering them in the browser, so layout can differ from Word, and their pages become images. Pages with redaction boxes, pages from password-protected PDFs and Word pages are rasterized; untouched PDF pages stay vector. The optional password protection rebuilds the document from page images, so text is no longer searchable and contents links are removed. Large sources use a lot of memory. Your file is processed in your browser and is not uploaded to MyDailyUtils for processing."
@@ -3677,6 +3701,18 @@
           "heading": "Choosing settings",
           "paragraphs": [
             "Contain shows the entire page and may leave bars; Cover fills the screen but can crop edges; Stretch can distort text. For notice-board PDFs, Contain with a dark background is the safest. Keep-awake uses the browser's screen wake lock where it is supported, and a message appears if it is not. Plan the first run in the same browser and screen you will use, including fullscreen, before relying on it."
+          ]
+        },
+        {
+          "heading": "A sample slide show for a school entrance",
+          "paragraphs": [
+            "Add a PowerPoint (.pptx) deck, a PDF of the timetable and three event photos. Choose the slides to display, set each to 10 seconds, switch on loop, pick Fade as the transition and Contain with a dark background. Press F11 for full screen and move the pointer to bring up the controls. Slides hidden in PowerPoint are added switched off."
+          ]
+        },
+        {
+          "heading": "Fit, timing and keeping the screen awake",
+          "paragraphs": [
+            "Contain shows the entire page and may leave bars; Cover fills the screen but can crop edges; Stretch can distort text. Choose Contain for notice-board PDFs. The slide time can be 1 to 86,400 seconds and each slide can have its own. Animations in PowerPoint do not play because slides are drawn as pictures. Each file must be 100 MB or smaller, and an old .ppt file must be saved as .pptx first."
           ]
         },
         {
@@ -4127,6 +4163,18 @@
           "heading": "Order and file size",
           "paragraphs": [
             "Images are added in the order you select them, and you can move any image up or down before you create the PDF. The tool does not apply extra lossy compression to your pictures, and WebP images are converted to PNG in your browser first, so the PDF will be about as large as the images you put in. To keep it small, reduce the pictures first with Image Compressor."
+          ]
+        },
+        {
+          "heading": "A sample application pack from phone photos",
+          "paragraphs": [
+            "Choose five JPG photos of your documents, such as an ID, a certificate and two pages of a form, in the order you want them. Move any image up or down, pick A4 portrait and create the PDF. Each photo goes on its own page, and you download a single file to upload to a portal. Choose Fit to Image instead when you want each page to be the size of its picture."
+          ]
+        },
+        {
+          "heading": "Keeping the file small enough to send",
+          "paragraphs": [
+            "Photos from a phone can be several megabytes each, so a PDF of ten of them may be too large for email or an upload form. Resize the pictures first with the Image Resizer, or compress the finished PDF. A4 and US Letter give standard pages for printing; Fit to Image uses no margin. WebP images are converted in your browser first, so the PDF may be a little larger than the pictures."
           ]
         },
         {

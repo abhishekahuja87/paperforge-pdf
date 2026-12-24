@@ -1879,3 +1879,8 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] The audio pages (converter, speed, pitch, looper, volume booster, equalizer, echo, reverb, extract audio, compress, video to MP3, voice recorder) show "Settings to try" and "When it does not sound right"; every control named exists on that page.
 - [ ] The pre-writing practice sheet explains the four strokes and a practice plan.
 - [ ] The page text is the same in the pre-rendered HTML (view source) as on screen.
+
+## Own text on 80 more pages Google left out of the index (2026-12-24)
+- [ ] Each of the 80 pages (Excel, PowerPoint and Word makers, record printables, display screens, video makers, PDF and image tools, score keepers and calculators) shows two extra sections after its main article, a worked example and a tips section, before the closing privacy section.
+- [ ] Every example names only sections, columns, buttons or settings the page really has.
+- [ ] `PRERENDER_SSR_DIR=... node scripts/check-page-text.mjs` still reports no pair at 75% or more, and every tool page has 200+ words of its own.

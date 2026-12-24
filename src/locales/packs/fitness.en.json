@@ -470,6 +470,18 @@
             "Your log is stored only in your browser on this device. That keeps it private, but it also means it can be lost if you clear your site data or change phone. The Copy my log as CSV button puts everything on your clipboard so you can paste it into a spreadsheet as a backup.",
             "The log works well with the fixed plans in Weekly Workout Plans. Follow a plan, log each session and watch the numbers go up."
           ]
+        },
+        {
+          "heading": "A sample gym session",
+          "paragraphs": [
+            "Pick today's date, type bench and choose Bench press from the list of more than 300 exercises. Type the sets as weight times reps, separated by commas: 60x8, 60x8, 65x6. For a body weight move write 0 as the weight. Tap Save to my log. The exercise gets a progress line based on your best set each day, with a New best label when you beat your earlier sessions."
+          ]
+        },
+        {
+          "heading": "Keeping your log safe on your phone",
+          "paragraphs": [
+            "The log is stored only in this browser on this device, which keeps it private but means it can be lost if you clear site data or change phones. Use Copy my log as CSV now and then and paste it into a spreadsheet as a backup. The tool turns your best set each day into an estimated one-rep max so a heavy set of three can be compared with a lighter set of ten."
+          ]
         }
       ]
     }

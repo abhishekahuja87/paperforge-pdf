@@ -77,6 +77,18 @@
           ]
         },
         {
+          "heading": "A sample class from spreadsheet to cards",
+          "paragraphs": [
+            "Copy three columns from your spreadsheet: Name, Roll and one column for each subject, such as English, Maths and Science. The first row holds the headings. Paste them in and the preview shows a rank list and a card for each student. A student with 78, 85 and 90 gets a total of 253 out of 300, a percentage of about 84 and a rank among the class. Write the school, exam and class once and they print on every card."
+          ]
+        },
+        {
+          "heading": "Getting grades and pass marks right",
+          "paragraphs": [
+            "The grade bands, remarks and pass mark are yours to write under More options, because boards and schools differ. Check the first card and the rank list before making the whole class. If one subject is out of 80 and the rest out of 100, write the maximum in the heading, such as Science (80). Save one PDF for printing, or a zip with a separate PDF for each student to send to parents. Keep the spreadsheet as the master record."
+          ]
+        },
+        {
           "heading": "Private, and what to expect",
           "paragraphs": [
             "The marks of your students are sensitive, so nothing is uploaded. The cards are drawn and the PDF is made on your device, and the marks are not kept after you close the page.",

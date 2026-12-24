@@ -611,3 +611,6 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 
 ### Word templates, audio tools and pre-writing sheet: own text on each page (24 Dec)
 - [ ] Worked example and mistakes on the 16 Word templates; settings and fixes on the audio pages; stroke guide and plan on the pre-writing sheet; no control is named that the page does not have.
+
+### Own text on 80 more pages (24 Dec)
+- [ ] Worked example and tips on each of the 80 pages; no control is named that the page does not have; the page-text check passes.
