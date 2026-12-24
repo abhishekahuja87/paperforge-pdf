@@ -20,6 +20,13 @@ export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-24',
     path: '/greeting-card-maker-for-kids',
+    tool: 'Kids greeting cards and envelopes',
+    title: 'More layouts, colours, letter styles, occasions and envelope shapes',
+    summary: 'The card has four layouts, six colour themes and five letter styles, plus new occasions (Anniversary, Good luck, Welcome baby, Makar Sankranti) and pictures (star, rainbow, kite). The colouring page is now part of the card maker, as Single page to colour. The envelope comes in pointed, round, wavy and diamond shapes.',
+  },
+  {
+    date: '2026-12-24',
+    path: '/greeting-card-maker-for-kids',
     tool: 'Kids greeting cards, envelopes and colouring pages',
     title: 'Help for children printed on the page',
     summary: 'The card and envelope tools now end with a How to make it page of small step drawings. The envelope has red cut lines with scissors, blue fold lines and numbered flaps; the card shows fold here and write your message on the lines in light grey; the colouring page has a short reminder.',

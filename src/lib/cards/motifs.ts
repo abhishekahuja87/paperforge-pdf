@@ -2,13 +2,13 @@ import type { Item } from '../paper/geometry';
 import { makePen, type Pen, type Pt } from './pen';
 
 /** Original outline pictures to colour in, each drawn in a square from -1 to 1. Nothing here copies a cartoon character or a brand. */
-export type MotifId = 'cake' | 'diya' | 'rakhi' | 'splash' | 'crescent' | 'tree' | 'flower' | 'medal' | 'book' | 'heart' | 'sun' | 'trophy' | 'firework' | 'balloons';
+export type MotifId = 'cake' | 'diya' | 'rakhi' | 'splash' | 'crescent' | 'tree' | 'flower' | 'medal' | 'book' | 'heart' | 'sun' | 'trophy' | 'firework' | 'balloons' | 'star' | 'rainbow' | 'kite';
 
 export const MOTIFS: { id: MotifId; label: string }[] = [
   { id: 'cake', label: 'Cake' }, { id: 'balloons', label: 'Balloons' }, { id: 'diya', label: 'Diya' }, { id: 'rakhi', label: 'Rakhi' },
   { id: 'splash', label: 'Colour splash' }, { id: 'crescent', label: 'Moon and star' }, { id: 'tree', label: 'Tree' }, { id: 'flower', label: 'Flower' },
   { id: 'medal', label: 'Medal' }, { id: 'book', label: 'Book' }, { id: 'heart', label: 'Heart' }, { id: 'sun', label: 'Sunshine' },
-  { id: 'trophy', label: 'Trophy' }, { id: 'firework', label: 'Firework' },
+  { id: 'trophy', label: 'Trophy' }, { id: 'firework', label: 'Firework' }, { id: 'star', label: 'Star' }, { id: 'rainbow', label: 'Rainbow' }, { id: 'kite', label: 'Kite' },
 ];
 
 const box = (pen: Pen, x0: number, y0: number, x1: number, y1: number): void => pen.path([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], true);
@@ -123,6 +123,29 @@ const DRAW: Record<MotifId, (pen: Pen) => void> = {
     };
     burst(0, -0.1, 0.62, 12); burst(-0.7, 0.62, 0.3, 8); burst(0.7, 0.55, 0.34, 8);
     sparkle(pen, 0.8, -0.8, 0.1); sparkle(pen, -0.85, -0.75, 0.1);
+  },
+  star: (pen) => {
+    pen.star(0, -0.02, 0.86, 0.38, 5); pen.star(0, -0.02, 0.46, 0.2, 5);
+    pen.star(-0.88, -0.7, 0.16, 0.07); pen.star(0.88, -0.6, 0.12, 0.05); pen.star(0.8, 0.8, 0.14, 0.06);
+    sparkle(pen, -0.85, 0.7, 0.12); sparkle(pen, 0.0, -1.0, 0.08); pen.circle(-0.95, 0.15, 0.05);
+  },
+  rainbow: (pen) => {
+    [0.92, 0.74, 0.56, 0.38].forEach((r) => pen.arc(0, 0.45, r, 180, 360));
+    [-1, 1].forEach((side) => {
+      const u = side * 0.78; const v = 0.62;
+      pen.arc(u - 0.14, v, 0.1, 90, 270); pen.arc(u, v - 0.1, 0.17, 180, 360); pen.arc(u + 0.14, v, 0.1, 270, 450); pen.line([u - 0.14, v + 0.1], [u + 0.14, v + 0.1]);
+    });
+    pen.heart(0, 0.2, 0.14); sparkle(pen, -0.5, -0.8, 0.1); sparkle(pen, 0.55, -0.85, 0.1); pen.star(0, -0.95, 0.1, 0.045);
+  },
+  kite: (pen) => {
+    const diamond = (u: number, v: number, k: number): void => {
+      pen.path([[u, v - 0.9 * k], [u + 0.5 * k, v - 0.1 * k], [u, v + 0.55 * k], [u - 0.5 * k, v - 0.1 * k]], true);
+      pen.line([u, v - 0.9 * k], [u, v + 0.55 * k]); pen.line([u - 0.5 * k, v - 0.1 * k], [u + 0.5 * k, v - 0.1 * k]);
+    };
+    diamond(-0.15, -0.1, 0.95); diamond(0.72, -0.7, 0.35);
+    pen.curve([-0.15, 0.45], [0.1, 0.65], [-0.4, 0.8], [-0.1, 1.0]);
+    [[0.0, 0.62], [-0.2, 0.78]].forEach(([u, v]) => { pen.path([[u - 0.08, v - 0.05], [u + 0.08, v + 0.05]]); pen.path([[u - 0.08, v + 0.05], [u + 0.08, v - 0.05]]); });
+    sparkle(pen, -0.9, 0.5, 0.1); pen.star(0.85, 0.2, 0.1, 0.045);
   },
 };
 

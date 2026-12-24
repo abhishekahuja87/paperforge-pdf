@@ -17,6 +17,10 @@ export const OCCASIONS: Occasion[] = [
   { id: 'thanks', label: 'Thank you', greeting: 'Thank You!', motif: 'heart', ideas: ['Thank you so much. It was very kind of you.', 'I really liked your gift. Thank you!', 'Thanks for being such a good friend.'] },
   { id: 'getwell', label: 'Get well soon', greeting: 'Get Well Soon!', motif: 'sun', ideas: ['Thinking of you. Please rest and get well soon.', 'Sending you sunshine and a big hug.', 'Hope you feel better very soon.'] },
   { id: 'congrats', label: 'Congratulations', greeting: 'Congratulations!', motif: 'trophy', ideas: ['Well done! We are so proud of you.', 'You worked hard and it shows. Congratulations!', 'Hip hip hurray! Well done.'] },
+  { id: 'anniversary', label: 'Anniversary', greeting: 'Happy Anniversary!', motif: 'heart', ideas: ['Wishing you many more happy years together.', 'Two hearts, one home. Happy Anniversary!', 'May your love grow every year.'] },
+  { id: 'goodluck', label: 'Good luck', greeting: 'Good Luck!', motif: 'star', ideas: ['You can do it. Good luck for your exam!', 'Do your best and shine like a star.', 'Believe in yourself. We are cheering for you.'] },
+  { id: 'newbaby', label: 'Welcome baby', greeting: 'Welcome, Little One!', motif: 'rainbow', ideas: ['Congratulations on your new baby.', 'A tiny new life and a big new joy.', 'Welcome to the world, little one.'] },
+  { id: 'sankranti', label: 'Makar Sankranti', greeting: 'Happy Makar Sankranti!', motif: 'kite', ideas: ['May your life soar as high as a kite.', 'Wishing you sweet tilgul and a sunny day.', 'Til gul ghya, god god bola!'] },
   { id: 'friends', label: 'Friendship', greeting: 'Friends Forever!', motif: 'balloons', ideas: ['Thank you for being my friend.', 'Life is more fun with you around.', 'Best friends forever!'] },
 ];
 
