@@ -107,6 +107,14 @@
           "A6 when printed on an A5 sheet and A5 when printed on an A4 sheet. Use the envelope page to print a matching envelope."
         ],
         [
+          "Can I change the colours and letters?",
+          "Yes. Under More choices pick grey, pink, blue, green, orange or purple, and a round, fancy, handwriting, book or plain letter style. The picture lines stay light so they are easy to colour over."
+        ],
+        [
+          "Can I make a page to colour instead of a card?",
+          "Yes. Under What to make, choose Single page to colour. You get one flat sheet with a big picture and a line for the child's name."
+        ],
+        [
           "Are the pictures from cartoons?",
           "No. Every picture is original and drawn in the browser as simple lines, so it is safe to print and share."
         ],
@@ -139,6 +147,10 @@
         [
           "Can I write the address on it?",
           "Yes. The address lines and stamp box are blank, so you write by hand after folding. Nothing is typed into this page."
+        ],
+        [
+          "Are there other envelope shapes?",
+          "Yes: pointed, round and wavy flaps, and a diamond made of four triangles for small cards."
         ],
         [
           "Can children decorate the envelope?",
@@ -265,6 +277,27 @@
           ]
         },
         {
+          "heading": "Layouts, colours and letters",
+          "paragraphs": [
+            "Under More choices you can change how the card looks. There are four layouts: the picture with the words under it, a banner of words across the top with the picture below, small pictures in the four corners around big words, and one big picture with small words. Pick a colour for the lines and the greeting: grey, pink, blue, green, orange or purple. Choose a letter style too: round, fancy, handwriting, book or plain.",
+            "The picture lines stay light so they are easy to colour over, and the greeting is in a lighter tint of the same colour so a child can trace it with a darker pen. Nineteen occasions are included, from Birthday, Diwali and Eid to Good luck, Welcome baby and Makar Sankranti."
+          ]
+        },
+        {
+          "heading": "A single page to colour",
+          "paragraphs": [
+            "Choose Single page to colour under What to make and the card becomes one flat sheet with a big picture, the greeting to trace, a border and an optional line for the child's name. It has its own page for people who search for a colouring page, but it is the same maker, so the picture, layout, colours and letters work in the same way.",
+            "To turn the page into a card, cut it out and glue it on the front of a folded piece of card."
+          ]
+        },
+        {
+          "heading": "Help written on the page",
+          "paragraphs": [
+            "Small light grey notes sit on the sheet where a child needs them: fold here at the fold, and write your message on the lines inside. The dashed fold line is blue so it stands out from the picture.",
+            "A last page, How to make it, shows five steps with small drawings: colour the picture, trace the grey letters, fold the card, write inside and make an envelope. It prints as the last page of the PDF. Print only the pages you need, because page 1 and page 2 are the card itself."
+          ]
+        },
+        {
           "heading": "Everything stays on your device",
           "paragraphs": [
             "The pictures are drawn as lines in your browser and the PDF is built there too. No picture is downloaded from a server and nothing you type is uploaded or saved. The page works offline once it has loaded."
@@ -303,6 +336,20 @@
           ]
         },
         {
+          "heading": "Four envelope shapes",
+          "paragraphs": [
+            "Choose a shape under More choices. The pointed flap is the classic one. The round flap has a smooth curve at the top, and the wavy flap has five little bumps along the edge, which looks pretty on a birthday or festival card. All three fold the same way.",
+            "The diamond has four triangle flaps that fold into the middle like a kite and meet in the centre. It is wider than the others, so it is offered for small cards only: A7 and a mini square. If you pick it while a bigger card is chosen, the card size changes to A7 for you."
+          ]
+        },
+        {
+          "heading": "Instructions on the sheet",
+          "paragraphs": [
+            "The envelope is marked so a child can follow it without asking. Red solid lines are for cutting, with a pair of scissors and the words cut round the red line in the top corner. Blue dashed lines are for folding, and the flaps are numbered: 1 for the two side flaps, 2 for the bottom flap, and 3 for the pointed top flap, which is folded last.",
+            "A second page, How to make it, shows four steps with drawings: cut the red lines, fold every flap back, glue the sides, then put the card in and seal. You can print just the first page if you do not need the steps."
+          ]
+        },
+        {
           "heading": "What to check before posting",
           "paragraphs": [
             "A homemade envelope is thicker at the flaps than a bought one, so some post offices charge for it. Write the address clearly in the lines and put the stamp in the box. Stick the top flap down with glue or a strip of tape, not a pin or staple.",
@@ -317,7 +364,8 @@
           "heading": "One big picture and some words to trace",
           "paragraphs": [
             "This page makes a single colouring sheet with a large picture, a greeting in light grey letters, an optional border and a line for the child's name. It suits a classroom activity, a festival afternoon at home, or a quiet half hour before a party.",
-            "Because the greeting is grey, the child practises letter shapes by tracing, then colours the picture. The picture is simple and open, with large shapes that younger children can fill without going over the lines."
+            "Because the greeting is grey, the child practises letter shapes by tracing, then colours the picture. The picture is simple and open, with large shapes that younger children can fill without going over the lines.",
+            "This page is the Greeting Card Maker for Kids opened on the single page to colour. You can change the layout, colours and letter style under More choices, or switch to a card that folds."
           ]
         },
         {
@@ -338,6 +386,13 @@
           "heading": "From a page to a card",
           "paragraphs": [
             "A colouring page can also be a card. Colour it, cut round the border, and glue it to the front of a folded sheet of card. Write the message inside. If you would rather print a card that folds, use the greeting card maker, and print the matching envelope from the envelope page."
+          ]
+        },
+        {
+          "heading": "A reminder on the page",
+          "paragraphs": [
+            "At the bottom of the page, in light grey, is one line to remind the child what to do: colour the picture and trace the grey letters with a pen. It is light enough not to compete with the picture, and it prints on every page.",
+            "There is no separate steps page for this tool, because there is nothing to cut or fold. If you would like the picture on a card, glue the coloured page onto folded card, or use the greeting card maker."
           ]
         },
         {

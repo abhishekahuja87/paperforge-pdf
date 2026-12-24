@@ -619,3 +619,5 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 - [ ] Greeting card (side-fold and top-fold, A6 and A5, inside page), envelope (four sizes) and colouring page print, fold and cut as described; nothing typed is saved.
 - [ ] Card tools show only occasion and greeting up front; More choices holds the rest (24 Dec).
 - [ ] Pop-up card: cut, fold and push gives a standing box; the step page matches (24 Dec).
+- [ ] Card, envelope and colouring tools show instructions on the page; How to make it page prints last (24 Dec).
+- [ ] Card layouts, colours, letter styles, single page to colour and envelope shapes (24 Dec).
