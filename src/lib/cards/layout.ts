@@ -81,15 +81,19 @@ function coverItems(s: Pick<CardSettings, 'line' | 'frame' | 'design' | 'look' |
     // A ribbon across the top holds the greeting; the picture sits below it.
     const bx0 = panel.x + 12; const bx1 = panel.x + w - 12; const by0 = panel.y + h * 0.1; const by1 = by0 + h * 0.17;
     items.push(seg(bx0 + 6, by0, bx1 - 6, by0, weight, ink), seg(bx0 + 6, by1, bx1 - 6, by1, weight, ink), seg(bx0 + 6, by0, bx0, (by0 + by1) / 2, weight, ink), seg(bx0, (by0 + by1) / 2, bx0 + 6, by1, weight, ink), seg(bx1 - 6, by0, bx1, (by0 + by1) / 2, weight, ink), seg(bx1, (by0 + by1) / 2, bx1 - 6, by1, weight, ink));
-    items.push(...greetingItems(s.greeting, { x: panel.x, y: panel.y, w, h }, by0 - 1, Math.max(18, w * 0.16), s.look, (by1 - by0) * 0.95, w - 40).map((item) => (item.t === 'text' ? { ...item, y: round(item.y + 2.5) } : item)));
+    const ribbon = greetingItems(s.greeting, panel, by0, Math.max(18, w * 0.16), s.look, (by1 - by0) * 0.74, w - 44);
+    // Centre the words in the ribbon: the first baseline sits a little below the top, in the middle of the block.
+    const lh = ribbon.length ? (ribbon[0] as { size: number }).size * 0.3528 * 1.25 : 0;
+    const shift = by0 + ((by1 - by0) - ribbon.length * lh) / 2 + lh * 0.82 - (by0 + lh);
+    items.push(...ribbon.map((item) => (item.t === 'text' ? { ...item, y: round(item.y + shift) } : item)));
     items.push(...motifItems(s.motif, cx, panel.y + h * 0.6, Math.min(w * 0.66, h * 0.46), ink, weight));
   } else if (s.design === 'corners') {
     const small = Math.min(w, h) * 0.17; const inset = Math.min(w, h) * 0.17 + 10;
     [[panel.x + inset, panel.y + inset], [panel.x + w - inset, panel.y + inset], [panel.x + inset, panel.y + h - inset - 22], [panel.x + w - inset, panel.y + h - inset - 22]].forEach(([x, y]) => items.push(...motifItems(s.motif, x, y, small, ink, weight)));
     items.push(...greetingItems(s.greeting, panel, panel.y + h * 0.36, Math.max(22, w * 0.22), s.look, h * 0.3));
   } else if (s.design === 'big') {
-    items.push(...motifItems(s.motif, cx, panel.y + h * 0.42, Math.min(w * 0.8, h * 0.6), ink, weight));
-    items.push(...greetingItems(s.greeting, panel, panel.y + h * 0.78, Math.max(16, w * 0.13), s.look, h * 0.12));
+    items.push(...motifItems(s.motif, cx, panel.y + h * 0.37, Math.min(w * 0.8, h * 0.5), ink, weight));
+    items.push(...greetingItems(s.greeting, panel, panel.y + h * 0.66, Math.max(16, w * 0.14), s.look, h * 0.2));
   } else {
     items.push(...motifItems(s.motif, cx, panel.y + h * 0.33, Math.min(w * 0.62, h * 0.5), ink, weight));
     items.push(...greetingItems(s.greeting, panel, panel.y + h * 0.58, Math.max(20, w * 0.2), s.look, h * 0.3));
@@ -101,7 +105,8 @@ function coverItems(s: Pick<CardSettings, 'line' | 'frame' | 'design' | 'look' |
 /** A single page to colour: the same covers, on one flat sheet, with an optional line for the child's name. */
 function buildFlatSheet(s: CardSettings): Sheet {
   const width = s.size === 'a5' ? 210 : 148; const height = s.size === 'a5' ? 297 : 210;
-  const items: Item[] = [...coverItems(s, { x: 0, y: 0, w: width, h: height })];
+  // The border goes round the whole page; the picture and words keep clear of the name line at the bottom.
+  const items: Item[] = [...frameItems({ x: 0, y: 0, w: width, h: height }, s.frame, LINE_MM[s.line], inkOf(s.look)), ...coverItems({ ...s, frame: 'none', from: '' }, { x: 0, y: 0, w: width, h: height - 24 })];
   items.push(text(width / 2, height - 13, 8, 'Colour the picture. Trace the grey letters with a pen.', '#a8a8a8', 'middle'));
   if (s.nameLine) items.push(text(width * 0.14, height - 20, 11, 'My name:', '#555555'), seg(width * 0.14 + 26, height - 20.5, width * 0.86, height - 20.5, 0.3, '#9a9a9a'));
   return sheet(width, height, items);
@@ -118,12 +123,12 @@ export function buildCardSheets(s: CardSettings): { outside: Sheet; inside: Shee
   if (s.fold === 'side') {
     const width = long; const height = short; const half = width / 2;
     const front: Panel = { x: half, y: 0, w: half, h: height };
-    const outside: Item[] = [...coverItems(s, front), foldLine(half, 0, half, height), text(half, 5, 7.5, 'fold here', '#a8a8a8', 'middle')];
+    const outside: Item[] = [...coverItems(s, front), foldLine(half, 0, half, height), text(half, 3.8, 7, 'fold here', '#a8a8a8', 'middle')];
     outside.push(...motifItems(s.motif, half / 2, height * 0.45, Math.min(half, height) * 0.32, ink, LINE_MM[s.line]));
     outside.push(text(half / 2, height - 18, 9, s.from.trim() ? `Made by ${s.from.trim()}` : 'Made by me', '#555555', 'middle'));
     let inside: Sheet | null = null;
     if (s.inside !== 'none') {
-      const items: Item[] = [foldLine(half, 0, half, height), text(half, 5, 7.5, 'fold here', '#a8a8a8', 'middle')];
+      const items: Item[] = [foldLine(half, 0, half, height), text(half, 3.8, 7, 'fold here', '#a8a8a8', 'middle')];
       const right: Panel = { x: half, y: 0, w: half, h: height };
       const left: Panel = { x: 0, y: 0, w: half, h: height };
       if (s.inside === 'message') {
@@ -177,7 +182,7 @@ export function buildEnvelopeSheet(s: EnvelopeSettings): Sheet {
   const [width, height] = spec.sheet;
   const fw = spec.w + 8; const fh = spec.h + 8; // room for the card to slide in
   const diamond = s.shape === 'diamond';
-  const side = diamond ? fw * 0.45 : Math.min(26, fw * 0.25);
+  const side = diamond ? fw * 0.45 : Math.min(26, fw * 0.25, Math.max(10, (width - 24 - fw) / 2));
   const topDepth = diamond ? fh * 0.45 : s.shape === 'pointed' ? fw * 0.5 : fw * 0.42;
   const bottomDepth = diamond ? fh * 0.45 : fh * 0.34;
   const totalW = fw + side * 2; const totalH = fh + topDepth + bottomDepth;

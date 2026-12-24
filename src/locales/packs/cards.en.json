@@ -3,7 +3,7 @@
     "greeting-card-maker-for-kids": [
       [
         "Choose the occasion",
-        "Tap Birthday, Diwali, Raksha Bandhan, Holi, Eid, Christmas, New Year, Mother's Day, Father's Day, Teachers' Day, Thank you, Get well soon, Congratulations or Friendship. A picture and a greeting are filled in for you."
+        "Tap Birthday, Diwali, Raksha Bandhan, Holi, Eid, Christmas, New Year, Mother's Day, Father's Day, Teachers' Day, Thank you, Get well soon, Congratulations, Friendship, Anniversary, Good luck, Welcome baby or Makar Sankranti. A picture and a greeting are filled in for you."
       ],
       [
         "Check the words",
@@ -21,7 +21,7 @@
     "envelope-template-printable": [
       [
         "Choose the card size",
-        "Pick A6, a square card of 10 or 14 cm, or A5. The envelope is drawn a little bigger than the card so it slides in."
+        "Pick A7, a mini square, A6, a square card of 10 or 14 cm, or A5. The envelope is drawn a little bigger than the card so it slides in."
       ],
       [
         "Print and cut",
@@ -84,7 +84,7 @@
         ],
         [
           "Which occasions are included?",
-          "Birthday, Diwali, Raksha Bandhan, Holi, Eid, Christmas, New Year, Mother's Day, Father's Day, Teachers' Day, Thank you, Get well soon, Congratulations and Friendship."
+          "Birthday, Diwali, Raksha Bandhan, Holi, Eid, Christmas, New Year, Mother's Day, Father's Day, Teachers' Day, Thank you, Get well soon, Congratulations, Friendship, Anniversary, Good luck, Welcome baby and Makar Sankranti."
         ],
         [
           "How do I fold the card?",
@@ -130,7 +130,7 @@
       "faq": [
         [
           "Which card sizes does the envelope fit?",
-          "A6 (105 × 148 mm), a square card of 100 or 140 mm, and A5 (148 × 210 mm). The envelope is 8 mm bigger each way so the card slides in."
+          "A7 (74 × 105 mm), a mini square of 80 mm, A6 (105 × 148 mm), a square card of 100 or 140 mm, and A5 (148 × 210 mm). The envelope is 8 mm bigger each way so the card slides in."
         ],
         [
           "Why does the A5 envelope need A3 paper?",
@@ -246,7 +246,7 @@
           "heading": "A card a child can make, not just choose",
           "paragraphs": [
             "Most card sites sell a finished design. This page does the opposite: it prints the outline, and the child does the making. The picture is drawn in plain lines to colour in, the greeting is printed in light grey to trace over with a marker, and the card folds from one sheet of paper.",
-            "Each occasion starts with a picture that suits it: a cake for a birthday, a diya for Diwali, a rakhi for Raksha Bandhan, a colour splash for Holi, a crescent moon and star for Eid and a tree for Christmas. You can swap the picture for any of the fourteen."
+            "Each occasion starts with a picture that suits it: a cake for a birthday, a diya for Diwali, a rakhi for Raksha Bandhan, a colour splash for Holi, a crescent moon and star for Eid and a tree for Christmas. You can swap the picture for any of the seventeen."
           ]
         },
         {
@@ -280,7 +280,7 @@
           "heading": "Layouts, colours and letters",
           "paragraphs": [
             "Under More choices you can change how the card looks. There are four layouts: the picture with the words under it, a banner of words across the top with the picture below, small pictures in the four corners around big words, and one big picture with small words. Pick a colour for the lines and the greeting: grey, pink, blue, green, orange or purple. Choose a letter style too: round, fancy, handwriting, book or plain.",
-            "The picture lines stay light so they are easy to colour over, and the greeting is in a lighter tint of the same colour so a child can trace it with a darker pen. Nineteen occasions are included, from Birthday, Diwali and Eid to Good luck, Welcome baby and Makar Sankranti."
+            "The picture lines stay light so they are easy to colour over, and the greeting is in a lighter tint of the same colour so a child can trace it with a darker pen. Eighteen occasions are included, from Birthday, Diwali and Eid to Good luck, Welcome baby and Makar Sankranti."
           ]
         },
         {
@@ -371,7 +371,7 @@
         {
           "heading": "Choosing the picture, border and lines",
           "paragraphs": [
-            "There are fourteen pictures, from a cake and balloons to a diya, a rakhi, a Holi colour splash, a crescent moon and star, a Christmas tree, a flower, a medal, a book, a heart, a sunny face, a trophy and a firework. Pick the one that matches the occasion or any other.",
+            "There are seventeen pictures, from a cake and balloons to a diya, a rakhi, a Holi colour splash, a crescent moon and star, a Christmas tree, a flower, a medal, a book, a heart, a sunny face, a trophy, a firework, a star, a rainbow and a kite. Pick the one that matches the occasion or any other.",
             "A border of dots or scallops frames the page, and a plain line is the quietest. Choose Thick lines for children aged 3 to 6, Medium for 7 to 9, and Thin for older children who want to add their own detail."
           ]
         },
