@@ -22,7 +22,7 @@ import { POPUPS, buildPopupCard, buildPopupSteps, type PopUp, type PopUpSettings
 
 export type CardsMode = 'card' | 'envelope' | 'colour' | 'popup';
 
-const LINES = [{ value: 'fine', label: 'Thin' }, { value: 'normal', label: 'Medium' }, { value: 'thick', label: 'Thick (easy to colour)' }];
+const LINES = [{ value: 'fine', label: 'Thin' }, { value: 'normal', label: 'Medium' }, { value: 'thick', label: 'Thick' }];
 const FRAMES = [{ value: 'none', label: 'None' }, { value: 'line', label: 'Plain line' }, { value: 'dots', label: 'Dots' }, { value: 'scallop', label: 'Scallops' }];
 const chip = (on: boolean): string => `min-h-10 rounded-lg border px-3 py-2 text-xs font-semibold transition ${on ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
 
@@ -47,10 +47,10 @@ const MotifPicker: React.FC<{ value: string; onPick: (id: MotifId) => void }> = 
 const CardsMaker: React.FC<{ mode: CardsMode }> = ({ mode }) => {
   const [occasion, setOccasion] = useState('birthday');
   const first = occasionById(occasion);
-  const [card, setCard] = useState<CardSettings>({ fold: 'side', size: 'a6', frame: 'line', inside: 'lines', line: 'thick', motif: first.motif, greeting: first.greeting, message: first.ideas[0], to: '', from: '' });
-  const [envelope, setEnvelope] = useState<EnvelopeSettings>({ size: 'a6', motif: 'none', address: true, stamp: true, from: true, line: 'thick' });
-  const [colour, setColour] = useState<ColourSettings>({ page: 'a4', motif: first.motif, greeting: first.greeting, name: true, frame: 'scallop', line: 'thick' });
-  const [popup, setPopup] = useState<PopUpSettings>({ motif: first.motif, greeting: first.greeting, popup: POPUP_FOR.birthday, line: 'thick' });
+  const [card, setCard] = useState<CardSettings>({ fold: 'side', size: 'a6', frame: 'line', inside: 'lines', line: 'normal', motif: first.motif, greeting: first.greeting, message: first.ideas[0], to: '', from: '' });
+  const [envelope, setEnvelope] = useState<EnvelopeSettings>({ size: 'a6', motif: 'none', address: true, stamp: true, from: true, line: 'normal' });
+  const [colour, setColour] = useState<ColourSettings>({ page: 'a4', motif: first.motif, greeting: first.greeting, name: true, frame: 'scallop', line: 'normal' });
+  const [popup, setPopup] = useState<PopUpSettings>({ motif: first.motif, greeting: first.greeting, popup: POPUP_FOR.birthday, line: 'normal' });
   const [side, setSide] = useState<'outside' | 'inside'>('outside');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');

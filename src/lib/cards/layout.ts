@@ -9,8 +9,8 @@ export type Line = 'fine' | 'normal' | 'thick';
 export type CardSize = 'a5' | 'a6';
 export type EnvelopeSize = 'a6' | 'square10' | 'square14' | 'a5';
 
-export const LINE_MM: Record<Line, number> = { fine: 0.5, normal: 0.8, thick: 1.2 };
-export const INK = '#2f2f2f';
+export const LINE_MM: Record<Line, number> = { fine: 0.35, normal: 0.6, thick: 0.9 };
+export const INK = '#737373';
 const GUIDE = '#c7c7c7';
 const FOLD = '#8a8a8a';
 
@@ -144,7 +144,7 @@ export function buildEnvelopeSheet(s: EnvelopeSettings): Sheet {
   const x0 = round((width - totalW) / 2 + side); const x1 = round(x0 + fw);
   const y0 = round((height - totalH) / 2 + topDepth); const y1 = round(y0 + fh);
   const cx = round((x0 + x1) / 2);
-  const cut = (a: [number, number], b: [number, number]): Item => ({ t: 'line', x1: a[0], y1: a[1], x2: b[0], y2: b[1], w: 0.5, c: '#222222' });
+  const cut = (a: [number, number], b: [number, number]): Item => ({ t: 'line', x1: a[0], y1: a[1], x2: b[0], y2: b[1], w: 0.4, c: '#555555' });
   const items: Item[] = [
     // Top flap (a point), bottom flap and the two side flaps. Solid = cut.
     cut([x0, y0], [cx, round(y0 - topDepth)]), cut([cx, round(y0 - topDepth)], [x1, y0]),
