@@ -810,6 +810,18 @@
           "paragraphs": [
             "The page asks your browser to decode the file into raw sound, then the encoder for the type you chose writes it again. MP3 uses a small encoder loaded only when you pick it. M4A and Opus use the encoder already built into your browser, which is why a few older browsers show fewer choices. FLAC and WAV are written by the page itself."
           ]
+        },
+        {
+          "heading": "Settings to try",
+          "paragraphs": [
+            "For a voice note to send on WhatsApp or email, choose MP3 at 64 or 96 with Mono ticked. For a song to keep on a phone, MP3 at 192 or M4A at 128 sounds the same to most ears and takes about a third of the space of a WAV. For an old car stereo or a school PA system, choose MP3. For further editing, save a WAV or FLAC copy now and make small copies from it."
+          ]
+        },
+        {
+          "heading": "When it does not sound right",
+          "paragraphs": [
+            "Converting a small file to a larger quality does not bring back lost detail; it only makes a bigger file. If your player says the file is not supported, try MP3. If a conversion looks stuck on a very large file, close other tabs and try a lower quality. Keep your original, since every re-save of a squeezed file loses a little more."
+          ]
         }
       ]
     },
@@ -826,6 +838,18 @@
           "heading": "Ways to get a smaller file",
           "paragraphs": [
             "There are three levers: the length, the number of channels and the quality. Cut silent starts and ends first. Tick Mono if it is a voice, since the two ears hear the same thing and you save half the size. Only then lower the quality. Opus gives the clearest speech at very low quality, so try it if M4A or MP3 sounds thin and the person receiving it uses a recent phone."
+          ]
+        },
+        {
+          "heading": "Settings to try",
+          "paragraphs": [
+            "Pick the limit first: 16 MB for WhatsApp, 25 MB for most email. A 45-minute lecture at 32 kilobits mono comes to about 11 MB, which fits easily. The page shows the quality it had to use, so if it says under 24 kilobits, cut the silence at the start and end, tick Mono and try again. If M4A sounds thin, try Opus when the person receiving it uses a recent phone."
+          ]
+        },
+        {
+          "heading": "When it does not sound right",
+          "paragraphs": [
+            "Squeezing a long music file into a small limit makes cymbals and strings sound swirly. Cut the length first, tick Mono for a voice and only then lower the quality. If the receiver cannot open the file, make an MP3 instead, since old players may not read Opus."
           ]
         }
       ]
@@ -844,6 +868,18 @@
           "paragraphs": [
             "It does not cut the video or remove the picture from the original file; it makes a new audio file and leaves your video untouched. It does not copy the original audio data without change, since a browser cannot do that, so the sound is encoded again. If you only need MP3, the Video to MP3 converter does the same with fewer choices."
           ]
+        },
+        {
+          "heading": "Settings to try",
+          "paragraphs": [
+            "For a lecture or a meeting, choose M4A at 64 kilobits and tick Mono: an hour comes to about 28 MB. For a song from a concert clip, M4A at 192 or MP3 at 192 is plenty. Choose FLAC or WAV only if you plan to edit the sound later. The size is shown before you save, so you can change the quality before making the file."
+          ]
+        },
+        {
+          "heading": "When it does not sound right",
+          "paragraphs": [
+            "If the file has no sound, check that the video had sound in the first place; some screen recordings do not. If the video is very large, the page may take a while on a phone, so close other apps. If your old player cannot play the file, choose MP3 instead of M4A."
+          ]
         }
       ]
     },
@@ -860,6 +896,18 @@
           "heading": "MP3 length and file size",
           "paragraphs": [
             "One minute of MP3 at 128 kilobits is about 1 MB, so a 4-minute song is about 4 MB and a one-hour recording is 58 MB. At 64 kilobits mono, the same hour is 29 MB. The size shown under the quality choice is calculated from the length of your video, so you can see it before you save."
+          ]
+        },
+        {
+          "heading": "Settings to try",
+          "paragraphs": [
+            "For a phone video of a talk, choose 64 and an hour comes to about 29 MB. For a music clip, 128 or 192 is enough; a 3-minute song at 128 is about 3 MB. The size is shown before you make the file. If the sound is quiet, make the MP3 here and then use the volume booster on it."
+          ]
+        },
+        {
+          "heading": "When it does not sound right",
+          "paragraphs": [
+            "Choosing 320 for a phone video adds nothing, since the sound in the video was already squeezed, and only makes a bigger file. If the file will not play, check that the video really has sound. If you want the sound in a smaller, clearer file for speech, the Extract audio tool offers M4A and Mono."
           ]
         }
       ]
@@ -878,6 +926,18 @@
           "paragraphs": [
             "A tape-speed change reads the sound faster, so the pitch rises with it; doubling the speed raises it an octave. The pitch-kept change cuts the sound into overlapping pieces, lines them up by their shape and lays them closer or further apart, which keeps the pitch. The first is exact and quick; the second is cleverer and slower, which is why it carries a length limit."
           ]
+        },
+        {
+          "heading": "Settings to try",
+          "paragraphs": [
+            "A few starting points that work: a 90-minute lecture at 1.5x takes 60 minutes, and at 1.25x about 72. A podcast you already find slow is usually fine at 1.25x. For learning a song or a tabla phrase, drop to 0.75x or 0.5x and leave Keep the voice pitch the same ticked so the notes stay where they are. Untick it only when you want the tape-speed effect, such as a slowed-down, deeper voice for a joke or a sound effect."
+          ]
+        },
+        {
+          "heading": "When it does not sound right",
+          "paragraphs": [
+            "If the voice sounds watery or robotic at a high speed, lower it a step; very fast speech with the pitch kept is the hardest case. If a long file is refused or slow, cut it into parts first with the audio cutter. If the result seems to have no change, check that the slider is not on 1x and listen to the sample on Changed rather than Original."
+          ]
         }
       ]
     },
@@ -894,6 +954,18 @@
           "heading": "How the pitch moves without moving the time",
           "paragraphs": [
             "To lift the pitch by 2 notes and keep the length, the sound is first stretched longer by the same ratio, then read faster to bring the length back. Reading faster raises the pitch, and the stretch step puts back the time lost. The 12-minute limit exists because the stretch step is heavy."
+          ]
+        },
+        {
+          "heading": "Settings to try",
+          "paragraphs": [
+            "To bring a song into your range, start with 2 notes down if it feels too high and 2 notes up if it feels too low, then listen to the sample. Octave down is for a deep, slow effect and Octave up for a bright, squeaky one. A karaoke track with no vocals is the cleanest result. If you want a slow, deep voice and do not care about the length, untick Keep the same length so the speed changes with the pitch."
+          ]
+        },
+        {
+          "heading": "When it does not sound right",
+          "paragraphs": [
+            "A change of more than 4 notes can make a voice sound thin or glassy, so try a smaller step first. A very long file may exceed the 12-minute limit, so cut it with the audio cutter and join the parts afterwards. If the new pitch sounds off against a backing track, remember the backing track needs to be moved by the same number of notes."
           ]
         }
       ]
@@ -929,6 +1001,18 @@
           "paragraphs": [
             "Many players repeat one track, but they leave a short gap and cannot repeat a section. A single long file of 10 or 20 minutes plays without a gap on a car stereo, a speaker or a baby monitor. It also works as a bed of sound under a recording."
           ]
+        },
+        {
+          "heading": "Settings to try",
+          "paragraphs": [
+            "Cut the clip to one or two bars, set the soft join to Short and choose the repeats. A 20-second clip of rain repeated 30 times gives a 10-minute bed of sound; with the join on Long the restart cannot be heard. A drum beat that already loops cleanly can stay on None. For a baby monitor or a sleep sound, make it 20 to 30 minutes so the player never has to restart."
+          ]
+        },
+        {
+          "heading": "When it does not sound right",
+          "paragraphs": [
+            "If you hear a click at every repeat, raise the soft join one step. If the loop feels like it stumbles, the clip is probably cut a little long or short, so trim it with the audio cutter to end exactly where the beat or phrase repeats. If the file is too big for your phone, reduce the repeats; the page tells you how long the result will last."
+          ]
         }
       ]
     },
@@ -945,6 +1029,18 @@
           "heading": "Why a limiter, not a cut",
           "paragraphs": [
             "Every sample in a digital file must lie between minus one and plus one. A plain boost multiplies everything and flattens what goes past the edge. The soft limiter leaves everything below 80% of the scale alone and eases the top into the limit with a smooth curve, so a loud shout is bent rather than broken."
+          ]
+        },
+        {
+          "heading": "Settings to try",
+          "paragraphs": [
+            "For a quiet lecture recording, tick the first-level box and listen to the sample before adding anything. If it is still low, add +6, which is about twice as loud, and compare with Original. A call recorded in speaker mode often needs +10 to +12. Leave Round off the peaks softly ticked, so a sudden loud word is bent rather than broken. When the level is good, save the file as MP3 or M4A for sharing."
+          ]
+        },
+        {
+          "heading": "When it does not sound right",
+          "paragraphs": [
+            "If the sound crackles, the boost is too high for the loudest parts, so lower it a few steps. If you raise the volume and mostly hear hiss, the speech was recorded far from the microphone and more volume only raises the noise too. Clean the recording first or re-record closer if you can. Check the sample on both headphones and the phone speaker."
           ]
         }
       ]
@@ -980,6 +1076,18 @@
           "paragraphs": [
             "More bass lifts 60 and 230 Hz. More treble lifts the top two bands. Clear voice cuts the lows and lifts the speech bands, good for lectures. Warm lifts the lows and softens the highs, good for harsh recordings. Bright is the opposite, good for dull sound from a muffled microphone or a phone in a pocket."
           ]
+        },
+        {
+          "heading": "Settings to try",
+          "paragraphs": [
+            "For a lecture that sounds muffled, pick Clear voice and listen. If it is still dull, raise the 3.6 kHz slider by 3 decibels, which helps the s, t and k sounds. For a boomy room, lower 230 Hz by 3. For a phone speaker that makes music thin, try More bass and then check it on headphones too. A voice that sounds like a telephone has too much around 910 Hz, so lower that band by 3."
+          ]
+        },
+        {
+          "heading": "When it does not sound right",
+          "paragraphs": [
+            "Moving every slider up just makes it louder and may cause distortion, so lift one band and lower another. A change of 3 is clearly heard and 6 is strong; going to 12 usually sounds unnatural. If you changed many sliders and lost track, go back to Flat and begin again. Compare with Original often, since your ears get used to the change."
+          ]
         }
       ]
     },
@@ -997,6 +1105,18 @@
           "paragraphs": [
             "Each repeat is a copy of the last one at lower volume. With repeats at 0.45 each copy is 45 percent of the one before, so it dies out after about 6 echoes. At 0.8 it takes about 20, and the sound turns into a wash. Echo volume decides how loud the first repeat is against the original voice."
           ]
+        },
+        {
+          "heading": "Settings to try",
+          "paragraphs": [
+            "Start with Medium, 0.35 second, and a low echo volume for a voice message that should sound like a hall. For old rock and roll vocals, use Slap, 0.1 second, with one or two repeats. For a chant or a slow instrument, Canyon, a full second, works better. At repeats of 0.45 the echo dies out after about six copies; at 0.8 it carries on for about twenty, so keep repeats low for speech."
+          ]
+        },
+        {
+          "heading": "When it does not sound right",
+          "paragraphs": [
+            "If words blur into each other, the time or repeats are too high for speech, so move to 0.2 or 0.35 second and lower the echo volume. Remember the saved file is a little longer because the last echoes have to fade away. An echo on top of a recording that already has room noise sounds messy; use a dry recording if you can."
+          ]
         }
       ]
     },
@@ -1013,6 +1133,18 @@
           "heading": "The sound inside a reverb",
           "paragraphs": [
             "The reverb is built from eight parallel echo lines of different lengths, which build the dense reflections, and four short smoothing stages that turn those into a smooth wash. The left and right sides use slightly different lengths, which gives a wide stereo sound even from a mono recording. The size slider sets how long the reflections last, from half a second to four."
+          ]
+        },
+        {
+          "heading": "Settings to try",
+          "paragraphs": [
+            "Start from a preset: Small room for a natural voice, Hall for singing or a speech in a large space, and Church for a long, grand tail. For a home voice recording, set Amount of room to about 20 to 30 percent. For singing, 40 or more is fine. A podcast or spoken instructions should stay under 15 percent so every word is clear. Make the room size larger only if you want a longer tail."
+          ]
+        },
+        {
+          "heading": "When it does not sound right",
+          "paragraphs": [
+            "A recording that already has room echo will turn muddy with more, so use a close, dry take. If the voice sounds far away, lower the Amount of room. If the sound is harsh, adjust the softness of the echo. Because the file gets a little longer for the tail, do not be surprised when it is a few seconds longer than the original."
           ]
         }
       ]
@@ -1047,6 +1179,18 @@
           "heading": "Music under a voice",
           "paragraphs": [
             "A voice with soft music behind it sounds like a finished clip. Choose music without singing, set it to about 10 to 15 percent so that the voice stays clear, and let it fade out at the end, which the page does for you. This works for a birthday message, a poem, a class announcement or a short story you send in a group."
+          ]
+        },
+        {
+          "heading": "Settings to try",
+          "paragraphs": [
+            "Record a short test first, play it back and then record the real one. Hold the phone about a hand span away, a little to the side. Tick Even out the loudness if you move around. If you add music, choose one without singing and set it to about 10 to 15 percent so your voice stays clear; it fades out at the end by itself. Pick M4A for a small file or MP3 for old players."
+          ]
+        },
+        {
+          "heading": "When it does not sound right",
+          "paragraphs": [
+            "If you hear an echo, move to a room with curtains or a sofa and switch off fans. If the microphone does not start, check that the browser has permission under the site settings."
           ]
         }
       ]

@@ -1873,3 +1873,9 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Closed sections show a summary line ("Not added yet" when empty); on a phone only the key steps start open.
 - [ ] Print (resume, job description, quotation, GST invoice, rent receipt) prints only the page, not the panel or options.
 - [ ] Typed values, saved settings and downloaded files are the same as before.
+
+## Word templates, audio tools and pre-writing sheet: own text on each page (2026-12-24)
+- [ ] Each of the 16 `-word-template` pages shows "A short worked example" and "Mistakes to avoid" before "Finish it in Word"; the sections named in the example match the sections the template really has.
+- [ ] The audio pages (converter, speed, pitch, looper, volume booster, equalizer, echo, reverb, extract audio, compress, video to MP3, voice recorder) show "Settings to try" and "When it does not sound right"; every control named exists on that page.
+- [ ] The pre-writing practice sheet explains the four strokes and a practice plan.
+- [ ] The page text is the same in the pre-rendered HTML (view source) as on screen.
