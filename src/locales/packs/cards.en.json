@@ -1,0 +1,296 @@
+{
+  "guideSteps": {
+    "greeting-card-maker-for-kids": [
+      [
+        "Choose the occasion",
+        "Tap Birthday, Diwali, Raksha Bandhan, Holi, Eid, Christmas, New Year, Mother's Day, Father's Day, Teachers' Day, Thank you, Get well soon, Congratulations or Friendship. A picture and a greeting are filled in for you."
+      ],
+      [
+        "Pick how it folds",
+        "Choose a side-fold card that opens like a book, or a top-fold card that opens upwards. Then choose a folded size: A6 from an A5 sheet, or A5 from an A4 sheet."
+      ],
+      [
+        "Change the words and the picture",
+        "Edit the greeting, type a To and From name if you like, and choose the lines or words to trace for the inside. Pick any of the 14 pictures and a border."
+      ],
+      [
+        "Print, colour and fold",
+        "Print at 100%. Colour the picture, trace over the grey letters with a darker pen, then fold along the dashed line. Print page 2 on the back for the inside."
+      ]
+    ],
+    "envelope-template-printable": [
+      [
+        "Choose the card size",
+        "Pick A6, a square card of 10 or 14 cm, or A5. The envelope is drawn a little bigger than the card so it slides in."
+      ],
+      [
+        "Pick what goes on the front",
+        "Turn the lines for the address, the stamp box and the sender lines on or off, and add a small picture to colour in the corner."
+      ],
+      [
+        "Print and cut",
+        "Print at 100% on plain or light paper. Cut along the solid lines only."
+      ],
+      [
+        "Fold and glue",
+        "Fold every flap backwards along the dashed lines, glue the side flaps under the bottom flap, put the card in, and seal the pointed top flap."
+      ]
+    ],
+    "colouring-greeting-card-printable": [
+      [
+        "Choose the occasion",
+        "Tap an occasion such as Diwali, Holi, Eid, Christmas or Birthday. The picture and the greeting change to match."
+      ],
+      [
+        "Change the picture or the words",
+        "Pick another picture from the 14, or type your own greeting. It prints in light grey so a child can trace over it."
+      ],
+      [
+        "Choose the page",
+        "Pick A4 or A5, a border (plain, dots or scallops) and a line thickness. Thick lines are easiest for small hands."
+      ],
+      [
+        "Print and colour",
+        "Print at 100%, colour the picture and trace the letters. Cut the page out and glue it on a folded card if you want to give it away."
+      ]
+    ]
+  },
+  "pageGuides": {
+    "kidsCardMakerGuide": {
+      "title": "Greeting Card Maker for Kids: Print, Colour and Fold",
+      "subtitle": "Make a birthday, Diwali, Rakhi, Holi, Eid or Christmas card to colour in. Trace the grey greeting, add names, print and fold. Free, and nothing is saved.",
+      "faq": [
+        [
+          "Is this card maker free for children to use?",
+          "Yes. It is free, needs no sign-up and has no watermark. Everything is drawn on your own device."
+        ],
+        [
+          "Which occasions are included?",
+          "Birthday, Diwali, Raksha Bandhan, Holi, Eid, Christmas, New Year, Mother's Day, Father's Day, Teachers' Day, Thank you, Get well soon, Congratulations and Friendship."
+        ],
+        [
+          "How do I fold the card?",
+          "For a side-fold card, print on a landscape sheet and fold down the middle along the dashed line, with the picture on the outside. A top-fold card is printed on a portrait sheet and folded across the middle."
+        ],
+        [
+          "How do I print the inside page?",
+          "Print page 1, put the sheet back in the printer, and print page 2 on the back, turning the paper over like the page of a book. If your printer does double-sided printing, choose to flip on the short edge for a landscape sheet. You can also print page 2 on its own and glue it in."
+        ],
+        [
+          "Why are the letters grey?",
+          "So a child can trace over them with a marker. Colour the picture with pencils or felt pens and go over the letters with a dark pen."
+        ],
+        [
+          "Can I type Hindi words?",
+          "The printed greeting uses English letters, because the PDF fonts cannot draw Devanagari script. Hindi words written in English letters, such as Shubh Deepawali or Janamdin Mubarak, print fine."
+        ],
+        [
+          "What size will the finished card be?",
+          "A6 when printed on an A5 sheet and A5 when printed on an A4 sheet. Use the envelope page to print a matching envelope."
+        ],
+        [
+          "Are the pictures from cartoons?",
+          "No. Every picture is original and drawn in the browser as simple lines, so it is safe to print and share."
+        ],
+        [
+          "Is my information uploaded or stored?",
+          "No. The page is drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}} or saved on this device. The page still loads advertising and other resources from the network."
+        ]
+      ]
+    },
+    "envelopeTemplateGuide": {
+      "title": "Envelope Template Printable: Cut, Fold and Glue",
+      "subtitle": "Print a flat envelope for an A6, square or A5 card with cut lines, fold lines, a stamp box and address lines. Free, and nothing is saved.",
+      "faq": [
+        [
+          "Which card sizes does the envelope fit?",
+          "A6 (105 × 148 mm), a square card of 100 or 140 mm, and A5 (148 × 210 mm). The envelope is 8 mm bigger each way so the card slides in."
+        ],
+        [
+          "Why does the A5 envelope need A3 paper?",
+          "An A5 card makes a flat envelope bigger than A4 once the flaps are added. Print it on A3 at a copy shop, or fold the card to A6 and use the A4 envelope."
+        ],
+        [
+          "What do the dashed and solid lines mean?",
+          "Solid dark lines are for cutting. Dashed grey lines are for folding."
+        ],
+        [
+          "Which way do I fold the flaps?",
+          "Backwards, away from you, so the printed side stays on the outside. Glue the side flaps under the bottom flap, then seal the pointed top flap."
+        ],
+        [
+          "Can I write the address on it?",
+          "Yes. The address lines and stamp box are blank, so you write by hand after folding. Nothing is typed into this page."
+        ],
+        [
+          "Can children decorate the envelope?",
+          "Yes. Add a small picture in the corner, make the lines thick, and colour it before cutting."
+        ],
+        [
+          "What paper works best?",
+          "Plain 80 gsm paper is easy to fold. Light card makes a stronger envelope, but folds are harder, so score the dashed lines with a ruler and a blunt pencil first."
+        ],
+        [
+          "Is my information uploaded or stored?",
+          "No. The page is drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}} or saved on this device. The page still loads advertising and other resources from the network."
+        ]
+      ]
+    },
+    "colouringGreetingCardGuide": {
+      "title": "Colouring Greeting Card Printable for Kids",
+      "subtitle": "Print one big picture to colour for Diwali, Holi, Rakhi, Eid, birthdays and more, with grey words to trace. Free, and nothing is saved.",
+      "faq": [
+        [
+          "What is on the page?",
+          "One large outline picture, a greeting in light grey letters to trace, an optional border, and an optional line for the child's name."
+        ],
+        [
+          "How is this different from the card maker?",
+          "The card maker prints a card that folds. This page is a single sheet for colouring, which you can hang up, send as a letter or glue onto a folded card."
+        ],
+        [
+          "Can I change the words?",
+          "Yes. Type any greeting up to 40 letters. Long greetings are split over lines and made smaller to fit."
+        ],
+        [
+          "Which line thickness should I choose?",
+          "Thick for young children, because the gaps are easier to colour inside. Medium or thin suits older children who like detail."
+        ],
+        [
+          "Can I print it on A5?",
+          "Yes. Choose A5 for a smaller page that is easy to post or put in a lunch box."
+        ],
+        [
+          "Is it safe for classrooms?",
+          "Yes. The pictures are original shapes with no characters or brands, and nothing is uploaded."
+        ],
+        [
+          "Is my information uploaded or stored?",
+          "No. The page is drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}} or saved on this device. The page still loads advertising and other resources from the network."
+        ]
+      ]
+    }
+  },
+  "toolArticles": {
+    "greeting-card-maker-for-kids": {
+      "sections": [
+        {
+          "heading": "A card a child can make, not just choose",
+          "paragraphs": [
+            "Most card sites sell a finished design. This page does the opposite: it prints the outline, and the child does the making. The picture is drawn in plain lines to colour in, the greeting is printed in light grey to trace over with a marker, and the card folds from one sheet of paper.",
+            "Each occasion starts with a picture that suits it: a cake for a birthday, a diya for Diwali, a rakhi for Raksha Bandhan, a colour splash for Holi, a crescent moon and star for Eid and a tree for Christmas. You can swap the picture for any of the fourteen."
+          ]
+        },
+        {
+          "heading": "Side-fold and top-fold cards",
+          "paragraphs": [
+            "A side-fold card opens like a book. It is printed on a landscape sheet: the front is on the right, a small matching picture and a Made by line are on the back, and a dashed line shows the fold. Choose Lines to write on or Words to trace for page 2, which is the inside.",
+            "A top-fold card opens upwards, like a notepad. It prints on a portrait sheet, with the front in the lower half and an upside-down picture in the upper half for the back. It has no printed inside, so the message is written by hand."
+          ]
+        },
+        {
+          "heading": "A worked example: a Diwali card for a grandmother",
+          "paragraphs": [
+            "Choose Diwali and the folded size A6. The picture is a diya with a flame, the greeting is Happy Diwali!, and the inside has Words to trace. Pick the idea Wishing you a bright and happy Diwali and type To Nani and From Aarav. Print on A5 paper, print page 2 on the back, and fold along the dashed line.",
+            "Aarav colours the diya and flame, goes over Happy Diwali! with a gold pen, and writes a line of his own under the traced words. Then he prints the A6 envelope from the envelope page."
+          ]
+        },
+        {
+          "heading": "Words to copy",
+          "paragraphs": [
+            "Under each occasion there are three short ideas for the inside. Some are in English and some use Hindi words in English letters, such as Shubh Deepawali and Janamdin Mubarak, because the PDF fonts cannot print Devanagari script. Tap one to put it on the inside page, then trace it or write over it in your own words."
+          ]
+        },
+        {
+          "heading": "Mistakes to avoid",
+          "paragraphs": [
+            "Print at 100% or Actual size. If the printer shrinks the page to fit, the fold will not sit in the middle. For the inside page, put the paper back the right way round: if page 2 comes out upside down, rotate the sheet half a turn and print again. Thin paper bleeds with felt pens, so use pencils or crayons on 80 gsm paper, or choose a card of 120 gsm or more.",
+            "Names you type are only drawn on the page. They are not saved or sent anywhere."
+          ]
+        },
+        {
+          "heading": "Everything stays on your device",
+          "paragraphs": [
+            "The pictures are drawn as lines in your browser and the PDF is built there too. No picture is downloaded from a server and nothing you type is uploaded or saved. The page works offline once it has loaded."
+          ]
+        }
+      ]
+    },
+    "envelope-template-printable": {
+      "sections": [
+        {
+          "heading": "An envelope that fits the card you made",
+          "paragraphs": [
+            "A card is only finished when it has an envelope. This page draws a flat envelope that you cut out and fold, sized for the card in your hand. Choose A6, a square card of 10 or 14 cm, or A5, and the page adds 8 mm each way so the card slides in without bending.",
+            "The shape has four flaps around a front panel: a pointed flap on top, a wide flap on the bottom and a flap on each side. All the cutting lines are solid and all the folding lines are dashed."
+          ]
+        },
+        {
+          "heading": "Cut, fold and glue in four moves",
+          "paragraphs": [
+            "Print at 100% and cut along the solid lines only. Fold every flap backwards, away from you, along the dashed lines. Put glue on the edges of the side flaps and fold the bottom flap up over them. Slide the card in and seal the pointed top flap.",
+            "Folding backwards keeps the printed side on the outside, so the stamp box and address lines end up on the front of the envelope."
+          ]
+        },
+        {
+          "heading": "A worked example: an A6 envelope for a Rakhi card",
+          "paragraphs": [
+            "Choose A6 card and the Raksha Bandhan picture in the corner. Keep the address lines and stamp box on, and choose Thick lines. The sheet is printed on A4 and the whole shape sits in the middle with room to cut.",
+            "After colouring the rakhi and cutting it out, the child writes the brother's name on the lines, folds the flaps and slides the card in. The envelope is 113 mm wide and 156 mm tall on the front panel, which fits an A6 card with a little room."
+          ]
+        },
+        {
+          "heading": "Choosing the right paper",
+          "paragraphs": [
+            "Plain 80 gsm paper is easy to fold and fine for a light card. Light card of 100 to 120 gsm makes a firmer envelope but is harder to fold, so run a blunt pencil along a ruler on each dashed line first. Glue sticks work well on paper, and a thin line of white glue works better on card.",
+            "An A5 card makes a flat envelope too big for A4, so that size is drawn on A3. If you only have A4, fold the card to A6 instead and use the A6 envelope."
+          ]
+        },
+        {
+          "heading": "What to check before posting",
+          "paragraphs": [
+            "A homemade envelope is thicker at the flaps than a bought one, so some post offices charge for it. Write the address clearly in the lines and put the stamp in the box. Stick the top flap down with glue or a strip of tape, not a pin or staple.",
+            "Nothing is typed into this page. You write the address by hand after folding, so no address is stored or sent."
+          ]
+        }
+      ]
+    },
+    "colouring-greeting-card-printable": {
+      "sections": [
+        {
+          "heading": "One big picture and some words to trace",
+          "paragraphs": [
+            "This page makes a single colouring sheet with a large picture, a greeting in light grey letters, an optional border and a line for the child's name. It suits a classroom activity, a festival afternoon at home, or a quiet half hour before a party.",
+            "Because the greeting is grey, the child practises letter shapes by tracing, then colours the picture. The picture is simple and open, with large shapes that younger children can fill without going over the lines."
+          ]
+        },
+        {
+          "heading": "Choosing the picture, border and lines",
+          "paragraphs": [
+            "There are fourteen pictures, from a cake and balloons to a diya, a rakhi, a Holi colour splash, a crescent moon and star, a Christmas tree, a flower, a medal, a book, a heart, a sunny face, a trophy and a firework. Pick the one that matches the occasion or any other.",
+            "A border of dots or scallops frames the page, and a plain line is the quietest. Choose Thick lines for children aged 3 to 6, Medium for 7 to 9, and Thin for older children who want to add their own detail."
+          ]
+        },
+        {
+          "heading": "A worked example: Holi in a classroom",
+          "paragraphs": [
+            "Choose Holi, the colour splash picture, A4, a scallop border and Thick lines. Type Happy Holi, Class 3B in the greeting box, and keep the line for the child's name. Print one for each child, plus a few spares.",
+            "The children trace the grey letters with a black marker, colour the splash with at least four colours, and write their name on the line. Hung on a string across the room, the page becomes the class display."
+          ]
+        },
+        {
+          "heading": "From a page to a card",
+          "paragraphs": [
+            "A colouring page can also be a card. Colour it, cut round the border, and glue it to the front of a folded sheet of card. Write the message inside. If you would rather print a card that folds, use the greeting card maker, and print the matching envelope from the envelope page."
+          ]
+        },
+        {
+          "heading": "Everything stays on your device",
+          "paragraphs": [
+            "The picture is drawn as lines in your browser and the PDF is built there. Nothing is uploaded, no name is saved, and the page works offline once it has loaded."
+          ]
+        }
+      ]
+    }
+  }
+}

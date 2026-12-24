@@ -292,6 +292,9 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
       { task: "Print maths worksheets", tool: "math-worksheet-generator-printable", name: "Maths Worksheet Generator", note: "Addition to division." },
       { task: "Print mazes", tool: "maze-generator-printable", name: "Maze Generator Printable", note: "With an answer page." },
       { task: "Play tambola", tool: "tambola-ticket-generator", name: "Tambola Ticket Generator", note: "Tickets and a number caller." },
+      { task: "Make a card to colour and fold", tool: "greeting-card-maker-for-kids", name: "Greeting Card Maker for Kids", note: "Birthday, Diwali, Rakhi, Holi, Eid and more." },
+      { task: "Make an envelope for a card", tool: "envelope-template-printable", name: "Envelope Template Printable", note: "Cut, fold and glue." },
+      { task: "Print a festival picture to colour", tool: "colouring-greeting-card-printable", name: "Colouring Greeting Card", note: "With grey words to trace." },
     ],
     situations: [
       { who: "At home", text: "Short daily practice with the step-by-step tools, then a printed worksheet." },
