@@ -48,7 +48,8 @@
     "cream": "Cream",
     "mint": "Mint",
     "sky": "Sky",
-    "blackgold": "Black and gold"
+    "blackgold": "Black and gold",
+    "silver": "Silver and red"
   },
   "size": "Paper size",
   "sizes": {
@@ -110,7 +111,8 @@
     "classic": "Centred",
     "columns": "Colour strips",
     "rows": "Icon and code rows",
-    "feature": "One big code"
+    "feature": "One big code",
+    "review": "Customer review card"
   },
   "layoutHint": "Centred puts the codes in the middle. Colour strips give each code its own colour block. Rows put an icon and label beside each code. One big code makes the first code large and puts any others small below it.",
   "frame": "Ring around each code",
@@ -128,5 +130,18 @@
   "notAddedYet": "Not added yet",
   "custom": "Your own mix",
   "wording": "Wording and figures",
-  "lookAndPaper": "Look, paper and file"
+  "lookAndPaper": "Look, paper and file",
+  "reviewStarters": "Customer review cards",
+  "reviewStartersHint": "A real review in large type with your rating and number of reviews, like the cards shops stick on a door or counter.",
+  "quote": "Customer review",
+  "quotePlaceholder": "Paste a review a customer really wrote",
+  "quoteHint": "Use only real reviews, word for word, and ask the customer first. Your rating and number of reviews must be the real ones from your page. Long reviews are made smaller to fit, up to {max} letters.",
+  "reviewer": "Name of the customer",
+  "reviewerPlaceholder": "As they want it shown",
+  "ratingWord": "Word after the rating",
+  "ratingTitle": "Words under the rating",
+  "quoteNeeded": "Add the customer review to make the card.",
+  "layoutHints": {
+    "review": "One review, large, with the rating and count and a small code to leave another."
+  }
 }

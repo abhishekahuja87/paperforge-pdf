@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-24',
+    path: '/review-us-sign-maker',
+    tool: 'Review Us Sign Maker',
+    title: 'New: customer review cards like the ones shops stick on a door',
+    summary: 'Six new Customer review card starts (Google, hotel style, cafe, clean, fresh and Hindi). Paste one real customer review, add their name, your rating and number of reviews, and a small QR code to leave another. The card can go on A6, A5, A4 or a folding stand. Use only reviews customers really wrote and your real figures.',
+  },
+  {
+    date: '2026-12-24',
     path: '/photo-to-colouring-page',
     tool: 'Photo to Colouring Page',
     title: 'New: turn a photo into a page to colour',

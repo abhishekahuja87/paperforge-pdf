@@ -89,6 +89,10 @@
         [
           "Are my details uploaded or saved on a server?",
           "No. The business name, links and logo stay on your device and the sign is made in your browser. {{siteName}} does not receive them. Your last settings are remembered on this device only, and Start again clears them."
+        ],
+        [
+          "Can I put a customer review on the sign?",
+          "Yes. Choose a Customer review card start, paste a review that a customer really wrote, and add their name. The card shows the review in large type with your rating, your number of reviews and a small QR code to leave another. Ask the customer first, copy the words as they wrote them, and use the real rating and count from your page."
         ]
       ]
     }
