@@ -6,16 +6,16 @@
         "Tap Birthday, Diwali, Raksha Bandhan, Holi, Eid, Christmas, New Year, Mother's Day, Father's Day, Teachers' Day, Thank you, Get well soon, Congratulations or Friendship. A picture and a greeting are filled in for you."
       ],
       [
-        "Pick how it folds",
-        "Choose a side-fold card that opens like a book, or a top-fold card that opens upwards. Then choose a folded size: A6 from an A5 sheet, or A5 from an A4 sheet."
+        "Check the words",
+        "Change the greeting if you like. It prints in light grey so a child can trace over it."
       ],
       [
-        "Change the words and the picture",
-        "Edit the greeting, type a To and From name if you like, and choose the lines or words to trace for the inside. Pick any of the 14 pictures and a border."
+        "Print",
+        "Press Print, or download the PDF. Print at 100%."
       ],
       [
-        "Print, colour and fold",
-        "Print at 100%. Colour the picture, trace over the grey letters with a darker pen, then fold along the dashed line. Print page 2 on the back for the inside."
+        "Colour and fold",
+        "Colour the picture, trace the grey letters with a darker pen and fold along the dashed line. Under More choices you can change the fold, size, inside page, names, picture and border."
       ]
     ],
     "envelope-template-printable": [
@@ -24,16 +24,16 @@
         "Pick A6, a square card of 10 or 14 cm, or A5. The envelope is drawn a little bigger than the card so it slides in."
       ],
       [
-        "Pick what goes on the front",
-        "Turn the lines for the address, the stamp box and the sender lines on or off, and add a small picture to colour in the corner."
-      ],
-      [
         "Print and cut",
         "Print at 100% on plain or light paper. Cut along the solid lines only."
       ],
       [
         "Fold and glue",
         "Fold every flap backwards along the dashed lines, glue the side flaps under the bottom flap, put the card in, and seal the pointed top flap."
+      ],
+      [
+        "Change the front if you like",
+        "Under More choices, turn the address lines, stamp box and sender lines on or off, or add a small picture to colour."
       ]
     ],
     "colouring-greeting-card-printable": [
@@ -42,16 +42,16 @@
         "Tap an occasion such as Diwali, Holi, Eid, Christmas or Birthday. The picture and the greeting change to match."
       ],
       [
-        "Change the picture or the words",
-        "Pick another picture from the 14, or type your own greeting. It prints in light grey so a child can trace over it."
-      ],
-      [
-        "Choose the page",
-        "Pick A4 or A5, a border (plain, dots or scallops) and a line thickness. Thick lines are easiest for small hands."
+        "Check the words",
+        "Type your own greeting if you like. It prints in light grey so a child can trace over it."
       ],
       [
         "Print and colour",
-        "Print at 100%, colour the picture and trace the letters. Cut the page out and glue it on a folded card if you want to give it away."
+        "Print at 100%, colour the picture and trace the letters."
+      ],
+      [
+        "Change the page if you like",
+        "Under More choices, pick another picture, A4 or A5, a border, thicker or thinner lines, and the name line."
       ]
     ]
   },

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
 import { Toggle } from '../../common/PanelKit';
 import { MakerSection } from '../../common/MakerSection';
@@ -84,114 +85,86 @@ const CardsMaker: React.FC<{ mode: CardsMode }> = ({ mode }) => {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
         <div className={optionsColumn}>
           {mode === 'envelope' ? (
-            <>
-              <MakerSection step={1} title="Envelope size" summary={`${ENVELOPES[envelope.size].label} · ${ENVELOPES[envelope.size].sheetLabel} paper`} openAlways openOnDesktop rememberAs="cards-env-size">
-                <div className="space-y-2">
-                  <ChoiceButtons label="Card the envelope is for" value={envelope.size} onChange={(value) => setEnvelope({ ...envelope, size: value as EnvelopeSize })} options={(Object.keys(ENVELOPES) as EnvelopeSize[]).map((id) => ({ value: id, label: ENVELOPES[id].label }))} />
-                  <p className="text-[11px] text-slate-500">The envelope is a little bigger than the card so it slides in. {envelope.size === 'a5' ? 'An A5 card needs an envelope drawn on A3 paper, so print this one at a copy shop, or use the A6 or square sizes at home on A4.' : 'It fits on one A4 sheet.'}</p>
-                </div>
-              </MakerSection>
-              <MakerSection step={2} title="Address side and picture" summary={[envelope.address && 'Address lines', envelope.stamp && 'Stamp box', envelope.motif !== 'none' && 'Picture'].filter(Boolean).join(' · ') || 'Plain'} openOnDesktop rememberAs="cards-env-look">
-                <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
-                  <div className="space-y-2">
-                    <Toggle label="Lines for the address" checked={envelope.address} onChange={(address) => setEnvelope({ ...envelope, address })} />
-                    <Toggle label="Box for the stamp" checked={envelope.stamp} onChange={(stamp) => setEnvelope({ ...envelope, stamp })} />
-                    <Toggle label="Lines for the sender" checked={envelope.from} onChange={(from) => setEnvelope({ ...envelope, from })} />
-                    <p className="text-[11px] text-slate-500">Write the address by hand after folding.</p>
-                  </div>
-                  <div className="space-y-2">
-                    <p className="text-xs font-semibold text-slate-700">Picture to colour in the corner</p>
-                    <div className="flex flex-wrap gap-2">
-                      <button type="button" aria-pressed={envelope.motif === 'none'} onClick={() => setEnvelope({ ...envelope, motif: 'none' })} className={chip(envelope.motif === 'none')}>No picture</button>
-                      <button type="button" aria-pressed={envelope.motif !== 'none'} onClick={() => setEnvelope({ ...envelope, motif: first.motif })} className={chip(envelope.motif !== 'none')}>{occasionLabel} picture</button>
+            <MakerSection step={1} title="Choose the card size" summary={`${ENVELOPES[envelope.size].label} · ${ENVELOPES[envelope.size].sheetLabel} paper`} openAlways openOnDesktop rememberAs="cards-env-size">
+              <div className="space-y-3">
+                <ChoiceButtons label="Card the envelope is for" value={envelope.size} onChange={(value) => setEnvelope({ ...envelope, size: value as EnvelopeSize })} options={(Object.keys(ENVELOPES) as EnvelopeSize[]).map((id) => ({ value: id, label: ENVELOPES[id].label }))} />
+                <p className="text-[11px] text-slate-500">The envelope is a little bigger than the card so it slides in. {envelope.size === 'a5' ? 'An A5 card needs A3 paper, so print this one at a copy shop, or choose A6 or square to print at home on A4.' : 'It fits on one A4 sheet.'}</p>
+                <AdvancedOptions showLabel="More choices" hideLabel="Fewer choices">
+                  <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
+                    <div className="space-y-2">
+                      <Toggle label="Lines for the address" checked={envelope.address} onChange={(address) => setEnvelope({ ...envelope, address })} />
+                      <Toggle label="Box for the stamp" checked={envelope.stamp} onChange={(stamp) => setEnvelope({ ...envelope, stamp })} />
+                      <Toggle label="Lines for the sender" checked={envelope.from} onChange={(from) => setEnvelope({ ...envelope, from })} />
                     </div>
-                    {envelope.motif !== 'none' && <MotifPicker value={envelope.motif} onPick={(motif) => setEnvelope({ ...envelope, motif })} />}
-                    <ChoiceButtons label="Line thickness" value={envelope.line} onChange={(value) => setEnvelope({ ...envelope, line: value as Line })} options={LINES} />
+                    <div className="space-y-2">
+                      <p className="text-xs font-semibold text-slate-700">Picture to colour in the corner</p>
+                      <div className="flex flex-wrap gap-2">
+                        <button type="button" aria-pressed={envelope.motif === 'none'} onClick={() => setEnvelope({ ...envelope, motif: 'none' })} className={chip(envelope.motif === 'none')}>No picture</button>
+                        <button type="button" aria-pressed={envelope.motif !== 'none'} onClick={() => setEnvelope({ ...envelope, motif: first.motif })} className={chip(envelope.motif !== 'none')}>Add a picture</button>
+                      </div>
+                      {envelope.motif !== 'none' && <MotifPicker value={envelope.motif} onPick={(motif) => setEnvelope({ ...envelope, motif })} />}
+                      <ChoiceButtons label="Line thickness" value={envelope.line} onChange={(value) => setEnvelope({ ...envelope, line: value as Line })} options={LINES} />
+                    </div>
                   </div>
-                </div>
-              </MakerSection>
-            </>
+                </AdvancedOptions>
+              </div>
+            </MakerSection>
           ) : (
             <>
               <MakerSection step={1} title="Choose the occasion" summary={occasionLabel} openAlways openOnDesktop rememberAs="cards-occasion">
                 <OccasionPicker value={occasion} onPick={pick} />
-                <p className="mt-2 text-[11px] text-slate-500">Picking an occasion fills in a picture and a greeting. You can change both below.</p>
               </MakerSection>
-              {mode === 'card' ? (
-                <>
-                  <MakerSection step={2} title="Card shape and size" summary={`${card.fold === 'side' ? 'Side-fold' : 'Top-fold'} · folded ${card.size.toUpperCase()}`} openOnDesktop rememberAs="cards-shape">
-                    <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
-                      <div className="space-y-2">
-                        <p className="text-xs font-semibold text-slate-700">How the card folds</p>
-                        <ChoiceButtons label="Fold" value={card.fold} onChange={(value) => { setCard({ ...card, fold: value as CardSettings['fold'], inside: value === 'top' ? 'none' : card.inside }); setSide('outside'); }} options={[{ value: 'side', label: 'Side-fold (opens like a book)' }, { value: 'top', label: 'Top-fold (opens upwards)' }]} />
-                        <p className="text-[11px] text-slate-500">{card.fold === 'side' ? 'Print on a landscape sheet. The front is on the right, the back on the left, and page 2 is the inside.' : 'Print on a portrait sheet. The front is the lower half and the upside-down back is the upper half. The inside stays blank, so write your message by hand.'}</p>
-                      </div>
-                      <div className="space-y-2">
-                        <p className="text-xs font-semibold text-slate-700">Size of the folded card</p>
-                        <ChoiceButtons label="Folded size" value={card.size} onChange={(value) => setCard({ ...card, size: value as CardSettings['size'] })} options={[{ value: 'a6', label: 'A6 (from an A5 sheet)' }, { value: 'a5', label: 'A5 (from an A4 sheet)' }]} />
-                        <p className="text-[11px] text-slate-500">A6 fits a small envelope. For A5, make an envelope on the envelope page.</p>
-                      </div>
-                    </div>
-                  </MakerSection>
-                  <MakerSection step={3} title="Words and names" summary={card.greeting || 'No greeting'} openOnDesktop rememberAs="cards-words">
-                    <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
-                      <label className="block text-xs font-semibold text-slate-700">Greeting on the front
-                        <input type="text" maxLength={40} value={card.greeting} onChange={(event) => setCard({ ...card, greeting: event.target.value })} className={fieldClass} />
-                      </label>
-                      <div className="space-y-2">
-                        <p className="text-xs font-semibold text-slate-700">Inside the card</p>
-                        <ChoiceButtons label="Inside" value={card.inside} onChange={(value) => { setCard({ ...card, inside: value as CardSettings['inside'] }); if (value === 'none') setSide('outside'); }} options={[{ value: 'lines', label: 'Lines to write on' }, { value: 'message', label: 'Words to trace' }, { value: 'none', label: 'Blank' }]} />
-                        {card.fold === 'top' && <p className="text-[11px] text-slate-500">A top-fold card has no printed inside. Choose the side-fold to print one.</p>}
-                      </div>
-                      {card.inside === 'message' && card.fold === 'side' && (
-                        <div className="space-y-2 md:col-span-2">
-                          <label className="block text-xs font-semibold text-slate-700">Message inside, printed in grey to trace over
-                            <textarea maxLength={110} rows={2} value={card.message} onChange={(event) => setCard({ ...card, message: event.target.value })} className={fieldClass} />
-                          </label>
-                          <div className="flex flex-wrap gap-2" role="group" aria-label="Words to copy">
-                            {first.ideas.map((idea) => <button key={idea} type="button" onClick={() => setCard({ ...card, message: idea })} className={chip(card.message === idea)}>{idea}</button>)}
-                          </div>
+              <MakerSection step={2} title="Check the words" summary={(mode === 'card' ? card.greeting : colour.greeting) || 'No greeting'} openAlways openOnDesktop rememberAs="cards-words">
+                <div className="space-y-3">
+                  <label className="block text-xs font-semibold text-slate-700">Greeting (printed in grey, to trace over with a pen)
+                    <input type="text" maxLength={40} value={mode === 'card' ? card.greeting : colour.greeting} onChange={(event) => (mode === 'card' ? setCard({ ...card, greeting: event.target.value }) : setColour({ ...colour, greeting: event.target.value }))} className={fieldClass} />
+                  </label>
+                  <AdvancedOptions showLabel="More choices" hideLabel="Fewer choices">
+                    {mode === 'card' ? (
+                      <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
+                        <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">How it folds</p>
+                          <ChoiceButtons label="Fold" value={card.fold} onChange={(value) => { setCard({ ...card, fold: value as CardSettings['fold'], inside: value === 'top' ? 'none' : card.inside === 'none' ? 'lines' : card.inside }); setSide('outside'); }} options={[{ value: 'side', label: 'Opens like a book' }, { value: 'top', label: 'Opens upwards' }]} />
                         </div>
-                      )}
-                      <label className="block text-xs font-semibold text-slate-700">To (optional)
-                        <input type="text" maxLength={30} value={card.to} onChange={(event) => setCard({ ...card, to: event.target.value })} className={fieldClass} />
-                      </label>
-                      <label className="block text-xs font-semibold text-slate-700">From (optional)
-                        <input type="text" maxLength={30} value={card.from} onChange={(event) => setCard({ ...card, from: event.target.value })} className={fieldClass} />
-                      </label>
-                      <p className="text-[11px] text-slate-500 md:col-span-2">Names are only drawn on the page and are not kept anywhere. The greeting letters are light grey so you can trace over them with a pen or marker.</p>
-                    </div>
-                  </MakerSection>
-                  <MakerSection step={4} title="Picture and border" summary={`${MOTIFS.find((item) => item.id === card.motif)?.label ?? ''} · ${FRAMES.find((item) => item.value === card.frame)?.label ?? ''} border`} openOnDesktop rememberAs="cards-art">
-                    <div className="space-y-3">
-                      <MotifPicker value={card.motif} onPick={(motif) => setCard({ ...card, motif })} />
-                      <div className="grid gap-x-6 gap-y-3 md:grid-cols-2">
+                        <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Folded size</p>
+                          <ChoiceButtons label="Folded size" value={card.size} onChange={(value) => setCard({ ...card, size: value as CardSettings['size'] })} options={[{ value: 'a6', label: 'A6 (small)' }, { value: 'a5', label: 'A5 (bigger)' }]} />
+                        </div>
+                        {card.fold === 'side' && (
+                          <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Inside the card</p>
+                            <ChoiceButtons label="Inside" value={card.inside} onChange={(value) => { setCard({ ...card, inside: value as CardSettings['inside'] }); if (value === 'none') setSide('outside'); }} options={[{ value: 'lines', label: 'Lines to write on' }, { value: 'message', label: 'Words to trace' }, { value: 'none', label: 'Blank' }]} />
+                          </div>
+                        )}
                         <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Border</p><ChoiceButtons label="Border" value={card.frame} onChange={(value) => setCard({ ...card, frame: value as Frame })} options={FRAMES} /></div>
                         <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Line thickness</p><ChoiceButtons label="Line thickness" value={card.line} onChange={(value) => setCard({ ...card, line: value as Line })} options={LINES} /></div>
+                        {card.fold === 'side' && card.inside === 'message' && (
+                          <div className="space-y-2 md:col-span-2">
+                            <label className="block text-xs font-semibold text-slate-700">Message inside
+                              <textarea maxLength={110} rows={2} value={card.message} onChange={(event) => setCard({ ...card, message: event.target.value })} className={fieldClass} />
+                            </label>
+                            <div className="flex flex-wrap gap-2" role="group" aria-label="Words to copy">
+                              {first.ideas.map((idea) => <button key={idea} type="button" onClick={() => setCard({ ...card, message: idea })} className={chip(card.message === idea)}>{idea}</button>)}
+                            </div>
+                          </div>
+                        )}
+                        <label className="block text-xs font-semibold text-slate-700">To (optional)
+                          <input type="text" maxLength={30} value={card.to} onChange={(event) => setCard({ ...card, to: event.target.value })} className={fieldClass} />
+                        </label>
+                        <label className="block text-xs font-semibold text-slate-700">From (optional)
+                          <input type="text" maxLength={30} value={card.from} onChange={(event) => setCard({ ...card, from: event.target.value })} className={fieldClass} />
+                        </label>
+                        <div className="space-y-1 md:col-span-2"><p className="text-xs font-semibold text-slate-700">Picture</p><MotifPicker value={card.motif} onPick={(motif) => setCard({ ...card, motif })} /></div>
                       </div>
-                    </div>
-                  </MakerSection>
-                </>
-              ) : (
-                <>
-                  <MakerSection step={2} title="Picture and words" summary={`${MOTIFS.find((item) => item.id === colour.motif)?.label ?? ''} · ${colour.greeting}`} openOnDesktop rememberAs="cards-colour-art">
-                    <div className="space-y-3">
-                      <MotifPicker value={colour.motif} onPick={(motif) => setColour({ ...colour, motif })} />
-                      <label className="block text-xs font-semibold text-slate-700">Greeting to trace (printed in grey)
-                        <input type="text" maxLength={40} value={colour.greeting} onChange={(event) => setColour({ ...colour, greeting: event.target.value })} className={fieldClass} />
-                      </label>
-                      <Toggle label="Add a line for the child's name" checked={colour.name} onChange={(name) => setColour({ ...colour, name })} hint="The line is blank. Nothing is typed or stored." />
-                    </div>
-                  </MakerSection>
-                  <MakerSection step={3} title="Page, border and lines" summary={`${colour.page.toUpperCase()} · ${FRAMES.find((item) => item.value === colour.frame)?.label ?? ''} border`} openOnDesktop rememberAs="cards-colour-page">
-                    <div className="grid gap-x-6 gap-y-3 md:grid-cols-3">
-                      <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Paper</p><ChoiceButtons label="Paper" value={colour.page} onChange={(value) => setColour({ ...colour, page: value as ColourSettings['page'] })} options={[{ value: 'a4', label: 'A4' }, { value: 'a5', label: 'A5' }]} /></div>
-                      <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Border</p><ChoiceButtons label="Border" value={colour.frame} onChange={(value) => setColour({ ...colour, frame: value as Frame })} options={FRAMES} /></div>
-                      <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Line thickness</p><ChoiceButtons label="Line thickness" value={colour.line} onChange={(value) => setColour({ ...colour, line: value as Line })} options={LINES} /></div>
-                    </div>
-                  </MakerSection>
-                </>
-              )}
+                    ) : (
+                      <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
+                        <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Paper</p><ChoiceButtons label="Paper" value={colour.page} onChange={(value) => setColour({ ...colour, page: value as ColourSettings['page'] })} options={[{ value: 'a4', label: 'A4' }, { value: 'a5', label: 'A5' }]} /></div>
+                        <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Border</p><ChoiceButtons label="Border" value={colour.frame} onChange={(value) => setColour({ ...colour, frame: value as Frame })} options={FRAMES} /></div>
+                        <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Line thickness</p><ChoiceButtons label="Line thickness" value={colour.line} onChange={(value) => setColour({ ...colour, line: value as Line })} options={LINES} /></div>
+                        <Toggle label="Line for the child's name" checked={colour.name} onChange={(name) => setColour({ ...colour, name })} />
+                        <div className="space-y-1 md:col-span-2"><p className="text-xs font-semibold text-slate-700">Picture</p><MotifPicker value={colour.motif} onPick={(motif) => setColour({ ...colour, motif })} /></div>
+                      </div>
+                    )}
+                  </AdvancedOptions>
+                </div>
+              </MakerSection>
             </>
           )}
 
