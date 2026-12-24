@@ -264,6 +264,18 @@
             "Universities differ in how they handle repeated courses, pass or fail courses, grace marks, rounding and credit weights. This calculator follows the standard credit-weighted method and shows its working so you can compare it with your marksheet. Your official transcript and your university's rules always decide the figure that counts.",
             "Nothing you type leaves your device, and the page forgets your entries when you close or reload it."
           ]
+        },
+        {
+          "heading": "A sample semester and a target for the next",
+          "paragraphs": [
+            "Choose Semester GPA, pick the 10-point scale and add each course with its credits and grade, for example 4 credits at A+ and 3 credits at B. The tool multiplies points by credits, adds them up and divides by the total credits. Then open the target mode, enter your current CGPA and the credits you have completed, set a goal and see the GPA you must score next term."
+          ]
+        },
+        {
+          "heading": "Converting to a percentage safely",
+          "paragraphs": [
+            "There is no single formula: many universities multiply a 10-point CGPA by 9.5, others by 10 and some publish a table. Use the rule that your own university or the recruiter states. Check that you chose the right grading scale before adding courses, because the same letter grade is worth different points on a 10-point and a four-point scale."
+          ]
         }
       ]
     },

@@ -195,6 +195,18 @@
             "Small tags fit 40 on an A4 page and suit shelf edges and small items. Medium tags fit 24 and suit most shelves. Large tags fit 10 and work as counter signs for offers. Text sizes scale with the tag so the price stays the biggest thing on it.",
             "Print at 100% scale. If your print dialog offers Fit to page, turn it off, or the tags will come out smaller than planned. Cut along the light dashed borders. If you use sticker sheets, test on plain paper first because label sheets differ."
           ]
+        },
+        {
+          "heading": "A sample list for a grocery shelf",
+          "paragraphs": [
+            "Paste one product per line as name, price, old price and code, separated by a vertical bar: Basmati rice 5 kg | 649 | 749 | RICE-5KG. The old price shows crossed out when it is given. Choose medium tags, which fit 24 to a sheet, set 2 copies of each and the page shows how many tags and sheets that makes. Print on A4 at 100 percent scale and cut along the light borders."
+          ]
+        },
+        {
+          "heading": "Choosing the tag size and code",
+          "paragraphs": [
+            "Small tags (40 a sheet) suit shelf edges, medium (24) suit most shelves and large (10) work as counter signs for offers. The barcode is Code 128, which suits your own stock codes and is not an EAN or UPC number, so do not invent numbers that look like manufacturer codes. If your stock list is in a spreadsheet, paste the columns straight in. Scan one printed barcode with a counter scanner before you print a full batch."
+          ]
         }
       ]
     }

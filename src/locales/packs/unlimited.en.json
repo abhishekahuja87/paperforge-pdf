@@ -447,6 +447,18 @@
             "Choose a prefix that means something to you, set enough digits for the whole set, and check the first stamp shown on the page before you run it. Put the numbers in the corner that is clear on every page, usually the bottom right.",
             "Stamp copies, not originals. Open the result and look at a few pages, including any rotated ones, before you share it."
           ]
+        },
+        {
+          "heading": "A sample set of three documents",
+          "paragraphs": [
+            "Add three PDFs in the order the numbers should run. Choose the prefix ABC-, start at 1 and use six digits, put the number at the bottom right and turn on keeping the count going from one file to the next. The first page of the first file is stamped ABC-000001, and the first page of the second file continues from the last number of the first. Press the button and download the files as a ZIP."
+          ]
+        },
+        {
+          "heading": "Getting the numbering right the first time",
+          "paragraphs": [
+            "Choose enough digits for the whole set, so six digits for up to 999,999 pages. Look at the first stamp in the preview to see that it does not cover any text or the page edge. A footer such as Page {page} of {pages} or the file name {file} and {date} can be added. Always stamp copies and keep the originals untouched, and keep a list of which number range belongs to which file."
+          ]
         }
       ]
     },
@@ -471,6 +483,18 @@
           "paragraphs": [
             "Start from a large, sharp picture and keep the important part, such as a face or a product, near the middle, because tall and wide sizes crop the edges. Use the crop sliders to move the picture until each preview looks right.",
             "Choose Fit when you cannot lose any of the picture, such as a logo or a poster, and pick a background colour that matches it."
+          ]
+        },
+        {
+          "heading": "A sample launch picture in five shapes",
+          "paragraphs": [
+            "Choose one large product photo and tick Square, Portrait, Vertical story, Thumbnail and Banner. Each size is made at its exact pixel size and shown in a preview. Use Fill where cropping is fine and move the crop until the product is in the centre of each shape; use Fit for a poster or a logo that must stay whole, and pick a background colour to fill the gaps. Download all of them together as a ZIP."
+          ]
+        },
+        {
+          "heading": "Starting from a picture that survives cropping",
+          "paragraphs": [
+            "Tall and wide shapes cut the edges, so keep the main subject, such as a face or a product, near the middle. Begin with a large, sharp picture; a small one gets blurry when stretched to a bigger size. If you need a size that is not listed, type its width and height. Check each preview before you download, since a crop that works for a square may cut off text in a story."
           ]
         }
       ]

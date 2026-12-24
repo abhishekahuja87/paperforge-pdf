@@ -1349,6 +1349,18 @@
           ]
         },
         {
+          "heading": "A sample letter built from three short parts",
+          "paragraphs": [
+            "With the General job starter, write an opening that names the role and the company using {role} and {company}, such as saying you are applying for the {role} position at {company}. The middle part gives your two best reasons, for instance two years running a shop counter and being comfortable with billing software. The closing says you would be glad to discuss it and gives a phone number. Leave the name empty and the greeting reads Dear Hiring Manager."
+          ]
+        },
+        {
+          "heading": "Using the side column well",
+          "paragraphs": [
+            "The Side column layout puts your name, the job you want, your contact details and a few skills in a column on the left, with an optional photo. Pick skills that match the advertisement and keep each to a few words, such as Team of 25 field staff or Sales forecasting. Do not repeat the full list from your resume. If a company asks for a plain letter, switch the layout, and read the finished letter aloud once to catch a sentence that is too long."
+          ]
+        },
+        {
           "heading": "Private, and what to check",
           "paragraphs": [
             "Everything is made on your device, so your details is never uploaded. The Word file has no macros and no links to the internet.",
@@ -1412,6 +1424,18 @@
           "paragraphs": [
             "Above the letter, a shaded box shows From, To, the number of days and the reason, so a principal or manager can approve it without reading every line. The weekday is written under each date, and the box notes how many Sundays fall inside your leave.",
             "Set Leave summary box to Leave out if your school or office prefers a plain letter."
+          ]
+        },
+        {
+          "heading": "A sample leave letter for a school",
+          "paragraphs": [
+            "Choose Child at school and type the child's name and class, the class teacher's name, the first and last day of leave and the reason, for example a family wedding in another city. If the leave runs from Monday to Wednesday, the tool counts 3 days and writes the weekday under each date. The letter text uses {from}, {until}, {days} and {reason}, so the dates fill themselves in. The summary box above it shows From, To, the days and the reason, so a teacher can approve at a glance."
+          ]
+        },
+        {
+          "heading": "Small things that help approval",
+          "paragraphs": [
+            "Send the letter before the leave begins whenever you can, and give a real reason in a few words; the page does not need a long story. If a Sunday or holiday falls inside the dates, the box notes the Sundays so nobody has to count. Choose Leave out for the summary box if your school likes a plain letter. For a manager, pick Employee at work and name the person who will cover your tasks. Keep a copy of what you sent."
           ]
         },
         {

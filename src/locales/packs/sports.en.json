@@ -1945,6 +1945,18 @@
             "Player stats help compare batters and bowlers who have played different numbers of matches. A batting average shows how many runs a batter makes for each time they are out, while the strike rate shows how fast they score. For bowlers, economy shows how many runs they give away in an over, and bowling average and balls per wicket show how often they take wickets.",
             "These numbers are a summary and do not replace watching the game. A batter with a low average might have been given a difficult role, and a bowler with a high economy might have been bowling in the closing overs."
           ]
+        },
+        {
+          "heading": "Three quick examples",
+          "paragraphs": [
+            "Run chase: a team needs 160 in 20 overs and is 84 for 2 after 12 overs, so it needs 76 more from 8 overs, a required rate of 9.5 an over. Net run rate: a team scored 160 in 20 overs and conceded 150 in 20 overs, so its rate is 8.0 scored minus 7.5 conceded, which is +0.5. Player stats: a batter with 120 runs in 5 innings, out 4 times, averages 30. Type overs as cricketers write them, so 18.4 means 18 overs and 4 balls."
+          ]
+        },
+        {
+          "heading": "Getting tournament numbers right",
+          "paragraphs": [
+            "In a tournament, add every match one at a time, up to twelve, and the totals carry across. If a team was bowled out, tick the box, since the rate then uses the full overs of the innings and not the overs actually faced. Choose the match length first (5 to 50 overs) so the balls per team are right. Rain-affected matches follow the rules of your competition, so check them before copying the rate into a table."
+          ]
         }
       ]
     },
@@ -1969,6 +1981,18 @@
           "paragraphs": [
             "Set the names first so everyone can see who is who. Press the button as soon as a rally ends, and use Undo if you press the wrong one. Watch the hint line for ends changes, and look at the finished games line to see how earlier games went.",
             "Put a phone or tablet where the players can see it, or cast it to a bigger screen for a club match. The Sports Court Guide has the playing rules for each sport if you need to check a decision."
+          ]
+        },
+        {
+          "heading": "A sample badminton match",
+          "paragraphs": [
+            "Choose Badminton and best of three games, type the player names and tap +1 point under the side that wins each rally. The keeper follows the rules: a game goes to 21 with a two-point lead and stops at 30. Tap Undo last point if you pressed the wrong side. It reminds you to change ends and shows the winner at the end, with the earlier games listed under the score."
+          ]
+        },
+        {
+          "heading": "Using it on a court",
+          "paragraphs": [
+            "Set the names first so everyone knows who is who. Prop the phone where both sides can read the large score, and press the button as soon as a rally ends. The hint line tells you about ends changes and deuce. The rules for table tennis, squash, pickleball, volleyball and tennis are built in too, so choose the sport and the match length before the first rally."
           ]
         }
       ]
@@ -1995,6 +2019,18 @@
             "Tell everyone the format and the tie-break rules before the first match, and keep the points table visible. If you are short of courts or time, a single round robin in groups followed by a short knockout is a good way to give every team several matches.",
             "Use the Match Score Keeper for the scores of individual matches, and the Sports Court Guide to mark out the court you need."
           ]
+        },
+        {
+          "heading": "A sample society cricket league with six teams",
+          "paragraphs": [
+            "Type six team names, one per line, and choose a round robin where each team plays the others once. The circle method arranges every team against every other team in five rounds and keeps the home and away spots balanced. Type each score as it comes in and the points table updates, ordered by points, then score difference, then scores for. Copy the fixtures and send them to the group."
+          ]
+        },
+        {
+          "heading": "Choosing the format for your time and courts",
+          "paragraphs": [
+            "With few courts or little time, play groups as a single round robin and finish with a short knockout so that every team gets several matches. In a knockout, put the strongest team first and the draw is arranged for you. Change the points for a win and a draw to match your league, and tell everyone the tie-break rules before the first match. Up to 32 teams or players fit on one list."
+          ]
         }
       ]
     },
@@ -2019,6 +2055,18 @@
           "paragraphs": [
             "Choose the kind of ball before the runs, so a no-ball that went for four is No-ball then 4. Wides and no-balls do not count as a ball, which is why the over counter does not move. If you tap the wrong button, Undo takes back one ball at a time.",
             "Local rules differ, especially in street cricket, so agree beforehand whether a wide or a no-ball counts a run. This scorer follows the standard rule of one run for each."
+          ]
+        },
+        {
+          "heading": "A sample over with a no-ball",
+          "paragraphs": [
+            "Open the page and you are on the first ball. Tap 1, 4, then No-ball followed by 4, then 0, 2 and Wicket. The scorer shows the total, wickets, overs written the cricket way, run rate, fours and sixes and the partnership since the last wicket. The no-ball did not count as a ball, so the over counter does not move when it is entered."
+          ]
+        },
+        {
+          "heading": "Setting a target and fixing mistakes",
+          "paragraphs": [
+            "Choose the kind of ball before the runs, so a wide that went to the boundary is a wide first. Under Options set the overs, or set a target for a chase and the page shows what is needed. Undo takes back one ball at a time. Local rules differ for byes and short runs, so agree them before the match. It keeps the score only, with no teams or names, which is enough for a gully game or a society match."
           ]
         }
       ]

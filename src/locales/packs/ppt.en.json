@@ -510,6 +510,18 @@
           ]
         },
         {
+          "heading": "A sample outline for a five-minute talk",
+          "paragraphs": [
+            "Take the short talk starter. Slide 1 is The problem, written in one sentence. Slides 2 to 4 are your three main points, each with a heading and two or three dash lines, such as an example you will say out loud. The last slide is What to do next, with a single action people can take that week. Because every line beginning with # becomes a slide, you can reorder the talk by moving blocks of text in the outline box and watching the preview update."
+          ]
+        },
+        {
+          "heading": "Choosing between the three starters",
+          "paragraphs": [
+            "Use Short talk when you have a message to get across in about five minutes. Use How to when the audience must be able to repeat something afterwards: replace Step 1, 2 and 3 with real steps and add a line under each saying what the audience should see happen. Use Report with a table when you have numbers to compare; keep the table small enough to read from a few steps away. Whatever you pick, one idea per slide is easier to present than a crowded one."
+          ]
+        },
+        {
           "heading": "Private, and what to check",
           "paragraphs": [
             "Everything is made on your device, so what you type is never uploaded. The file has no macros and no links to the internet.",
@@ -544,6 +556,18 @@
           ]
         },
         {
+          "heading": "A sample startup pitch outline",
+          "paragraphs": [
+            "Imagine a founder building a tiffin delivery app for office workers. The Problem slide says that office workers in the area lose half an hour finding lunch. Our solution says orders are placed the night before and delivered by 12:30. How it works gives three short steps. Market names the number of offices within the delivery area, and Business model says how much is charged per meal. Traction lists real orders so far, and The ask says how much is needed and what it will pay for."
+          ]
+        },
+        {
+          "heading": "What investors skim for",
+          "paragraphs": [
+            "A reader often decides from three slides: Problem, Traction and The ask. Make the problem one sentence a stranger can understand, give traction as real numbers with a date, and say plainly how much money you want and what it will be spent on. Put one idea on each slide, and keep the Team slide to a line for each person about what they have already done. Use your own figures only, and open the .pptx in PowerPoint to add a chart or logo once the words are right."
+          ]
+        },
+        {
           "heading": "Private, and what to check",
           "paragraphs": [
             "Everything is made on your device, so what you type is never uploaded. The file has no macros and no links to the internet.",
@@ -575,6 +599,18 @@
           "paragraphs": [
             "The file has a title slide, one layout for each kind of slide and real slide titles, so the outline view in PowerPoint works.",
             "Open it to add pictures, charts and animation, move slides around and add speaker notes. Replace every prompt in [square brackets] with your own words first."
+          ]
+        },
+        {
+          "heading": "A sample client proposal for a web design project",
+          "paragraphs": [
+            "Choose the Client proposal starter, which has seven slides: Who we are, What we understood, What we will do, Plan and timeline, Cost, Why choose us and Next steps. Under What we understood, write the client's problem in their own words, for instance that customers cannot find their opening hours. What we will do lists the pages you will build, and Cost lists each item with its price."
+          ]
+        },
+        {
+          "heading": "Writing a proposal a client will say yes to",
+          "paragraphs": [
+            "Show the client you listened before you sell, so put What we understood before your own details. Keep each slide to one idea and write the plan in dates. State what is included and what is not under the cost so there is no dispute later. Use the Company profile starter when you only need to introduce your business, and check names and figures before you send the file."
           ]
         },
         {
@@ -646,6 +682,18 @@
           ]
         },
         {
+          "heading": "A sample weekly update outline",
+          "paragraphs": [
+            "Choose the Weekly update starter, which has six slides: Summary, Done this week, Plan for next week, Milestones, Problems and help needed and Decisions needed. Start the Summary with one line saying whether the project is on track, at risk or behind. List three finished items under Done this week, each in a few words, and give a date to each item in Milestones. Put the one decision you need on the last slide."
+          ]
+        },
+        {
+          "heading": "Keeping a status deck short enough to be read",
+          "paragraphs": [
+            "Aim for one slide to a topic and no more than a few lines on each. Write the problems with a name next to each, so the audience knows who will fix it. Show the same layout every week so people know where to look. Open the file in PowerPoint to add a progress chart or a screenshot, and replace every prompt in square brackets before you send it."
+          ]
+        },
+        {
           "heading": "Private, and what to check",
           "paragraphs": [
             "Everything is made on your device, so what you type is never uploaded. The file has no macros and no links to the internet.",
@@ -677,6 +725,18 @@
           "paragraphs": [
             "The file has a title slide, one layout for each kind of slide and real slide titles, so the outline view in PowerPoint works.",
             "Open it to add pictures, charts and animation, move slides around and add speaker notes. Replace every prompt in [square brackets] with your own words first."
+          ]
+        },
+        {
+          "heading": "A sample science project outline",
+          "paragraphs": [
+            "Choose the Science project starter, a six-slide outline that begins with My question and What I thought would happen, so the result can be compared with the guess. Write the question as one sentence, replace the prompts in square brackets with your own words and keep each point to a short dash line. Comparing the result with your first guess is what makes the project read like science."
+          ]
+        },
+        {
+          "heading": "Presenting it without reading the slides",
+          "paragraphs": [
+            "Keep each slide to one idea and a few short lines, and say the details out loud. Put your real measurements on the results slide and add a picture of your experiment where you can, after you open the .pptx in PowerPoint, Google Slides or WPS Office. Type your name and the date in the title and ending boxes and replace anything in square brackets. Practise once with the slides on screen and time yourself."
           ]
         },
         {
@@ -714,6 +774,18 @@
           ]
         },
         {
+          "heading": "How one question is written",
+          "paragraphs": [
+            "A question takes this shape in the outline: a Q: line with the question, then options on lines that start with A), B), C) and D), then an Answer: line. For example, Q: Which planet is called the red planet? with A) Venus, B) Mars, C) Jupiter, D) Saturn and Answer: B. The preview shows the question slide, and with the General knowledge, Maths and Science starters the answer appears on the slide after it, so you can reveal it in the same click."
+          ]
+        },
+        {
+          "heading": "Running a live quiz or giving a handout",
+          "paragraphs": [
+            "For a live quiz, put the answer after each question so you can reveal it straight away. For a worksheet or homework quiz, use the Class quiz starter, which collects the answers on the last slides so students cannot see them early. Three or four options are enough for most questions, and the wrong ones should be believable. Keep every question on one slide so it is easy to read aloud, and check the answers a second time before the quiz day."
+          ]
+        },
+        {
           "heading": "Private, and what to check",
           "paragraphs": [
             "Everything is made on your device, so what you type is never uploaded. The file has no macros and no links to the internet.",
@@ -745,6 +817,18 @@
           "paragraphs": [
             "The file has a title slide, one layout for each kind of slide and real slide titles, so the outline view in PowerPoint works.",
             "Open it to add pictures, charts and animation, move slides around and add speaker notes. Replace every prompt in [square brackets] with your own words first."
+          ]
+        },
+        {
+          "heading": "A sample outline for a school annual day",
+          "paragraphs": [
+            "In the outline box, a line that starts with # begins a new slide and lines with a dash are its bullets. For an annual day you might write a Programme slide with a dash line for each item: 5:00 welcome song, 5:10 chief guest's address, 5:30 class 5 dance, and so on. The Our guests slide lists names and designations, Awards and prizes lists the categories, and the Vote of thanks slide closes the evening. The preview shows each slide before you make the file."
+          ]
+        },
+        {
+          "heading": "Keeping the programme readable from the back of the hall",
+          "paragraphs": [
+            "People at the back read only what is large and short, so keep the Programme slide to six or seven lines, and split a long schedule across two slides under the same heading. Put times first on each line so the eye can scan down. Write every name exactly as it should be pronounced and spelt, since this slide will be read aloud by the host. Replace each prompt in [square brackets] before the event, and open the file once on the screen you will actually use."
           ]
         },
         {

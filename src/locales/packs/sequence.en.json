@@ -86,6 +86,18 @@
             "Teachers explain how a process works, small businesses show how an order or a refund is handled, and developers show how two systems talk. Creators use it for how it works clips in Reels and Shorts.",
             "Everything is drawn and saved on your device, so your text and voice are not uploaded. Keep names few and steps short so the video stays readable on a phone."
           ]
+        },
+        {
+          "heading": "A sample order flow in four lines",
+          "paragraphs": [
+            "Type one step per line: Customer->Shop: Place order, Shop->Payment: Ask for payment, Payment->Shop: Confirmed, Shop->Customer: Send receipt. The names appear the first time you use them and each line becomes an arrow drawn one step at a time. Choose 16:9, tap Make video, keep the page open while it is drawn and save the MP4."
+          ]
+        },
+        {
+          "heading": "Adding your voice and keeping it short",
+          "paragraphs": [
+            "Tap Record voice, speak as each step appears and tap Next step as you move on, so the picture follows your words. A pause line holds the picture while you explain. Notes, active bars and boxes such as alt and loop explain choices and repeats. Keep a clip to six to ten steps so people follow it to the end, and use 9:16 for Reels and Shorts or 1:1 for a feed post."
+          ]
         }
       ]
     }

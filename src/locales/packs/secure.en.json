@@ -155,6 +155,18 @@
             "Send the locked file and the password by different routes. Keep the original, since a lost password cannot be recovered. Check that the other person can open .html attachments; some mail systems block them, in which case a messaging app or a ZIP file usually works.",
             "Remember what a password cannot do. Once a person has opened the file they can save, copy and share what they find inside."
           ]
+        },
+        {
+          "heading": "A sample locked PDF sent on WhatsApp",
+          "paragraphs": [
+            "Choose a PDF up to 16 MB, such as a signed agreement, type a password or tap Make a passphrase and watch the strength bar. Tap Lock the file. The page checks that it opens again with your password, then gives you one .html file with a small unlock screen. Send that file on WhatsApp or email, and send the password by a different route, such as a phone call. The other person opens the file in a browser and types the password."
+          ]
+        },
+        {
+          "heading": "Habits that keep the lock useful",
+          "paragraphs": [
+            "Keep the original file, because a lost password cannot be recovered. Use a long passphrase and not a short word. Some mail systems block .html attachments; if that happens, send the locked file through a messaging app or put it in a ZIP. The file is sealed on your device and is never uploaded, so the page cannot read it later. If the file is over 16 MB, split or compress it first."
+          ]
         }
       ]
     }
