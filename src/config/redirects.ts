@@ -19,4 +19,5 @@ export const REDIRECTS: Record<string, string> = {
   '/double-sided-flashcards-printable': '/printable-flashcard-maker',
   '/resume-word-maker': '/resume-builder',
   '/yoga-class-display': '/step-by-step-routine-display',
+  '/math-worksheet-generator': '/math-worksheet-generator-printable',
 };
