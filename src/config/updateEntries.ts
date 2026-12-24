@@ -19,6 +19,41 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-24',
+    path: '/photo-to-colouring-page',
+    tool: 'Photo to Colouring Page',
+    title: 'New: turn a photo into a page to colour',
+    summary: 'Add a photo of a toy, pet, fruit or flower and get clean outlines to colour, or a pencil sketch to draw over. Choose the detail, line thickness and light grey lines for tracing, and the page tells you when there are too many small shapes for a young child. The photo stays on your device.',
+  },
+  {
+    date: '2026-12-24',
+    path: '/whatsapp-status-video-splitter',
+    tool: 'WhatsApp Status Video Splitter',
+    title: 'New: cut a long video into short parts to post',
+    summary: 'Cut a video into equal parts of 30 seconds or any length, each made small enough to share. The starting length (30 seconds) and size limit (15 MB) are only defaults, and both can be changed because apps change their limits. Save the parts one by one or as a ZIP.',
+  },
+  {
+    date: '2026-12-24',
+    path: '/bulk-file-renamer-and-organiser',
+    tool: 'Bulk File Renamer and Folder Organiser',
+    title: 'New: rename, sort and find copies in a folder',
+    summary: 'In Chrome or Edge on a computer, choose a folder, rename its files by rules (numbers, dates taken, find and replace, letter case), sort them into month, year or kind folders, or move exact copies into a Duplicates folder. Every change is listed first, nothing is deleted or overwritten, and Undo puts the names back.',
+  },
+  {
+    date: '2026-12-24',
+    path: '/text-to-handwriting-pages',
+    tool: 'Text to Handwriting Pages',
+    title: 'New: typed text as handwriting on ruled paper',
+    summary: 'Type or paste text and get pages that look handwritten, on ruled, squared or plain A4, A5 or US Letter paper, in blue, black, pencil or green ink. Choose how neat it looks and press Write it again for a different hand. Print or save a PDF; your text is not saved.',
+  },
+  {
+    date: '2026-12-24',
+    path: '/printable-calendar-maker',
+    tool: 'Printable Calendar Maker',
+    title: 'A different photo for each month of a wall calendar',
+    summary: 'On designs with a picture area, switch on A different photo for each month and add one picture per month. A month without its own photo uses the main photo. The photos stay on your device.',
+  },
+  {
+    date: '2026-12-24',
     path: '/greeting-card-maker-for-kids',
     tool: 'Kids greeting cards and envelopes',
     title: 'More layouts, colours, letter styles, occasions and envelope shapes',

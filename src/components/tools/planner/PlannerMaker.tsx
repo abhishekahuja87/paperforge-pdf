@@ -7,7 +7,7 @@ import { ToolNotes } from '../../common/ToolNotes';
 import { ChoiceButtons, DateField, NumberField, fieldClass } from '../../common/FieldKit';
 import { buildPdfFromSheets } from '../../../lib/paper/pdf';
 import { WEIGHTS, type Weight } from '../../../lib/paper/types';
-import { buildPlannerPages } from '../../../lib/planner/layout';
+import { buildPlannerPages, monthKey } from '../../../lib/planner/layout';
 import { decodeSettings, encodeSettings, photoToPng, svgToPng } from '../../../lib/planner/extras';
 import { parseIcs } from '../../../lib/planner/ics';
 import { nationalDayMarks } from '../../../lib/planner/marks';
@@ -76,6 +76,9 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
   const [message, setMessage] = useState('');
   // The person's photo stays in memory only: it is never saved in the browser and never leaves the device.
   const [photo, setPhoto] = useState<string | undefined>(undefined);
+  // A different photo for each month of a wall calendar, in memory only like the single photo.
+  const [monthPhotos, setMonthPhotos] = useState<Record<string, string>>({});
+  const [perMonth, setPerMonth] = useState(false);
   // Marked dates can hold names (a birthday, a student), so they stay in memory only and are never saved or sent anywhere.
   const [marks, setMarks] = useState<Mark[]>([]);
   const [markDraft, setMarkDraft] = useState<{ start: string; end: string; label: string; color: string }>({ start: '', end: '', label: '', color: MARK_COLORS[0]!.id });
@@ -89,7 +92,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
   const update = (patch: Partial<PlannerSettings>) => { setSettings((current) => ({ ...current, ...patch })); setIndex(0); };
 
   const [brand, setBrand] = useBrand();
-  const built = useMemo(() => buildPlannerPages(settings, { photo, marks }), [settings, photo, marks]);
+  const built = useMemo(() => buildPlannerPages(settings, { photo, photos: perMonth ? monthPhotos : undefined, marks }), [settings, photo, monthPhotos, perMonth, marks]);
   const pages = useMemo(() => applyBrand(built, brand), [built, brand]);
   const current = pages[Math.min(index, pages.length - 1)];
   const maxCount = MAX_COUNT[settings.kind];
@@ -251,6 +254,38 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                   </label>
                   {photo && <button type="button" onClick={() => setPhoto(undefined)} className={`${actionButton} flex-none`}>Remove photo</button>}
                 </div>
+                {settings.kind === 'month' && (
+                  <div className="mt-3">
+                    <Toggle label="A different photo for each month" checked={perMonth} onChange={(on) => { setPerMonth(on); setIndex(0); }} hint="Make a wall calendar with your own picture on every month. Photos stay on your device." />
+                    {perMonth && (
+                      <ul className="mt-2 grid gap-2 sm:grid-cols-2" aria-label="Photo for each month">
+                        {Array.from({ length: Math.min(MAX_COUNT.month, Math.max(1, settings.count)) }, (_, i) => {
+                          const at = settings.month - 1 + i;
+                          const year = settings.year + Math.floor(at / 12);
+                          const month = (at % 12) + 1;
+                          const key = monthKey(year, month);
+                          const name = new Date(Date.UTC(year, month - 1, 1)).toLocaleString(settings.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+                          return (
+                            <li key={key} className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white p-2">
+                              {monthPhotos[key] ? <img src={monthPhotos[key]} alt="" className="h-10 w-10 shrink-0 rounded object-cover" /> : <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-slate-100 text-slate-400"><ImageIcon className="h-4 w-4" aria-hidden="true" /></span>}
+                              <span className="min-w-0 flex-1 truncate text-xs font-semibold text-slate-800">{name}</span>
+                              <label className="cursor-pointer rounded-lg border border-slate-300 px-2 py-1.5 text-[11px] font-semibold text-slate-800 hover:bg-slate-50">{monthPhotos[key] ? 'Change' : 'Add'}
+                                <input type="file" accept="image/*" className="sr-only" onChange={(event) => {
+                                  const file = event.target.files?.[0];
+                                  event.target.value = '';
+                                  if (!file) return;
+                                  setMessage('');
+                                  photoToPng(file).then((png) => { setMonthPhotos((old) => ({ ...old, [key]: png })); setIndex(i); }).catch(() => setMessage('That file could not be read as a picture. Try a JPG or PNG photo.'));
+                                }} />
+                              </label>
+                              {monthPhotos[key] && <button type="button" onClick={() => setMonthPhotos((old) => { const next = { ...old }; delete next[key]; return next; })} className="rounded-lg px-1.5 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-100" aria-label={`Remove the photo for ${name}`}>Remove</button>}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </div>
+                )}
               </div>
             )}
           </MakerSection>
