@@ -22,7 +22,7 @@ export const ENTRIES: SiteUpdate[] = [
     path: '/photo-to-colouring-page',
     tool: 'Photo to Colouring Page',
     title: 'New: turn a photo into a page to colour',
-    summary: 'It opens with a sample picture and four ready-made starts (toy or fruit, little ones, older children, pencil sketch to trace). Add a photo of a toy, pet, fruit or flower and the outline is drawn as a few big, closed shapes that a child can colour, not a tangle of tiny lines. Faces come out simple, so it works best on objects and pets. The photo stays on your device.',
+    summary: 'It opens with a sample picture and four ready-made starts (toys and fruit, very simple for toddlers, more shapes for older kids, and a pencil sketch to trace for people and pets). Add a photo of a toy, pet, fruit or flower and the outline is drawn as a few big, closed shapes that a child can colour, not a tangle of tiny lines. Faces turn into plain blobs as colouring shapes, so use the sketch start for people. The photo stays on your device.',
   },
   {
     date: '2026-12-24',
@@ -43,7 +43,7 @@ export const ENTRIES: SiteUpdate[] = [
     path: '/text-to-handwriting-pages',
     tool: 'Text to Handwriting Pages',
     title: 'New: typed text as handwriting on ruled paper',
-    summary: 'Type or paste text and get pages that look handwritten, on ruled, squared or plain A4, A5 or US Letter paper, in blue, black, pencil or green ink. Start from a ready-made page (letter, class notes, practice page, card message, quick scribble), then change the words. Neat, Natural and Quick scribble now look clearly different, and Write it again gives a different hand. Print or save a PDF; your text is not saved.',
+    summary: 'Type or paste text and get pages that look handwritten, on ruled, squared or plain A4, A5 or US Letter paper, in blue, black, pencil or green ink. Start from a ready-made page (letter, class notes, practice page, card message, quick scribble), then change the words. Seven handwriting styles (Flowing, Casual, Neat print, Round and friendly, Playful, Quick scrawl, Slim and tall), and Neat, Natural and Quick scribble look clearly different. Write it again gives a different hand. Print or save a PDF; your text is not saved.',
   },
   {
     date: '2026-12-24',

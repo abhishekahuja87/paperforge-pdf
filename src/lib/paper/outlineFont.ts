@@ -5,15 +5,18 @@ import type { FontId } from './geometry';
  * small outline (see public/fonts/outline) and drawn as a path, in the preview, in the printed page and in the PDF alike.
  * The files are only fetched when a visitor picks one of these typefaces. All three typefaces are open fonts (SIL Open Font Licence).
  */
-export type OutlineId = 'rounded' | 'elegant' | 'hand';
+/** The handwriting styles of the Text to Handwriting Pages tool. Each one is a file public/fonts/outline/hw-<name>.json, loaded only when it is picked. */
+export type HandId = 'hw-kalam' | 'hw-patrick' | 'hw-indie' | 'hw-handlee' | 'hw-beanie' | 'hw-shadows';
+export const HAND_IDS: HandId[] = ['hw-kalam', 'hw-patrick', 'hw-indie', 'hw-handlee', 'hw-beanie', 'hw-shadows'];
+export type OutlineId = 'rounded' | 'elegant' | 'hand' | HandId;
 
 export const OUTLINE_IDS: OutlineId[] = ['rounded', 'elegant', 'hand'];
-export const isOutline = (id: FontId | undefined): id is OutlineId => id === 'rounded' || id === 'elegant' || id === 'hand';
+export const isOutline = (id: FontId | HandId | undefined): id is OutlineId => id === 'rounded' || id === 'elegant' || id === 'hand' || (typeof id === 'string' && id.startsWith('hw-'));
 
 interface Glyph { adv: number; ops: string[]; nums: number[] }
 /** `boost` makes a typeface with a small x-height (handwriting) read at the same size as the others. */
 export interface OutlineFace { upm: number; boost: number; glyphs: Map<string, Glyph> }
-const BOOST: Record<OutlineId, number> = { rounded: 1, elegant: 1, hand: 1.2 };
+const BOOST: Record<OutlineId, number> = { rounded: 1, elegant: 1, hand: 1.2, 'hw-kalam': 1.1, 'hw-patrick': 1.0, 'hw-indie': 1.12, 'hw-handlee': 1.0, 'hw-beanie': 1.4, 'hw-shadows': 0.95 };
 export interface OutlineFont { regular: OutlineFace; bold: OutlineFace }
 
 type RawFace = { u: number; g: Record<string, [number, string]> };
@@ -35,18 +38,18 @@ function parseFace(raw: RawFace, boost: number): OutlineFace {
   return { upm: raw.u, boost, glyphs };
 }
 
-export const getOutline = (id: FontId | undefined): OutlineFont | undefined => (isOutline(id) ? cache.get(id) : undefined);
+export const getOutline = (id: FontId | HandId | undefined): OutlineFont | undefined => (isOutline(id) ? cache.get(id) : undefined);
 
 /** Fetches a typeface once. Resolves with nothing when it cannot be loaded, and the caller falls back to the plain sans font. */
-export function loadOutline(id: FontId | undefined): Promise<OutlineFont | undefined> {
+export function loadOutline(id: FontId | HandId | undefined): Promise<OutlineFont | undefined> {
   if (!isOutline(id)) return Promise.resolve(undefined);
   const known = cache.get(id);
   if (known) return Promise.resolve(known);
   let request = pending.get(id);
   if (!request) {
     request = fetch(`/fonts/outline/${id}.json`)
-      .then((response) => (response.ok ? response.json() as Promise<{ r: RawFace; b: RawFace }> : Promise.reject(new Error('font'))))
-      .then((raw) => { const font = { regular: parseFace(raw.r, BOOST[id]), bold: parseFace(raw.b, BOOST[id]) }; cache.set(id, font); listeners.forEach((listener) => listener()); return font; })
+      .then((response) => (response.ok ? response.json() as Promise<{ r: RawFace; b?: RawFace }> : Promise.reject(new Error('font'))))
+      .then((raw) => { const regular = parseFace(raw.r, BOOST[id]); const font = { regular, bold: raw.b ? parseFace(raw.b, BOOST[id]) : regular }; cache.set(id, font); listeners.forEach((listener) => listener()); return font; })
       .catch(() => { pending.delete(id); return undefined; });
     pending.set(id, request);
   }

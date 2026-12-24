@@ -6,8 +6,8 @@ import { MakerSection } from '../../common/MakerSection';
 import { optionsColumn } from '../../common/MakerColumns';
 import { ToolNotes } from '../../common/ToolNotes';
 import { useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
-import { getOutline, loadOutline, onOutlineLoaded, type OutlineFace } from '../../../lib/paper/outlineFont';
-import { DEFAULT_HANDWRITING, INKS, MAX_CHARS, MAX_PAGES, buildHandwriting, type HandwritingSettings } from '../../../lib/quick/handwriting';
+import { getOutline, loadOutline, type OutlineFace } from '../../../lib/paper/outlineFont';
+import { DEFAULT_HANDWRITING, HAND_STYLES, INKS, MAX_CHARS, MAX_PAGES, buildHandwriting, type HandwritingSettings } from '../../../lib/quick/handwriting';
 import { SheetsPanel } from './SheetsPanel';
 
 const PAPERS = [{ value: 'ruled', label: 'Ruled lines' }, { value: 'squared', label: 'Squared' }, { value: 'plain', label: 'Plain' }];
@@ -17,17 +17,17 @@ const PAGES = [{ value: 'a4', label: 'A4' }, { value: 'a5', label: 'A5' }, { val
 const SPACING = [{ value: '7', label: 'Narrow (7 mm)' }, { value: '8', label: 'College (8 mm)' }, { value: '9', label: 'Wide (9 mm)' }, { value: '10', label: 'Extra wide (10 mm)' }];
 const SAMPLE = 'Dear Nani,\nThank you for the lovely sweets you sent for Diwali. We lit many diyas and made a big rangoli outside the door. Everyone sends their love and we miss you a lot!\n\nWith love,\nAarav';
 const STARTERS: { id: string; label: string; hint: string; text: string; header: string; change: Partial<HandwritingSettings> }[] = [
-  { id: 'letter', label: 'Letter to family', hint: 'A warm letter on ruled paper in blue pen. Replace the words with your own.', text: SAMPLE, header: '', change: { paper: 'ruled', page: 'a4', neatness: 'natural', size: 'medium', ink: 'blue', spacing: 8, marginLine: true } },
-  { id: 'notes', label: 'Class notes', hint: 'Neat notes with a name and date line at the top, on college-ruled paper.', text: 'Chapter 4: Light\n\n1. Light travels in straight lines.\n2. A mirror reflects light.\n3. The angle of incidence equals the angle of reflection.\n\nRemember: draw a ray diagram for every question.', header: 'Name: …   Date: …', change: { paper: 'ruled', page: 'a4', neatness: 'neat', size: 'medium', ink: 'black', spacing: 8, marginLine: true } },
-  { id: 'practice', label: 'Practice page', hint: 'Big, tidy letters on wide lines for a child to copy and trace over.', text: 'The quick brown fox jumps over the lazy dog.\nThe quick brown fox jumps over the lazy dog.\nThe quick brown fox jumps over the lazy dog.', header: '', change: { paper: 'ruled', page: 'a4', neatness: 'neat', size: 'large', ink: 'pencil', spacing: 10, marginLine: false } },
-  { id: 'card', label: 'Card message', hint: 'A short message on a small A5 page with plain paper.', text: 'Happy Birthday!\nWishing you a day full of laughter, cake and love. Have the best year yet.\n\nYours always,\nAarav', header: '', change: { paper: 'plain', page: 'a5', neatness: 'natural', size: 'large', ink: 'navy', marginLine: false } },
-  { id: 'quick', label: 'Quick scribble note', hint: 'A rushed, messy hand in black pen, like a note left on the fridge.', text: 'Gone to the market, back by 6.\nDal is on the stove, just heat it up.\nDon\'t forget to water the plants!', header: '', change: { paper: 'ruled', page: 'a5', neatness: 'messy', size: 'medium', ink: 'black', spacing: 8, marginLine: false } },
+  { id: 'letter', label: 'Letter to family', hint: 'A warm letter on ruled paper in blue pen. Replace the words with your own.', text: SAMPLE, header: '', change: { font: 'hw-kalam', paper: 'ruled', page: 'a4', neatness: 'natural', size: 'medium', ink: 'blue', spacing: 8, marginLine: true } },
+  { id: 'notes', label: 'Class notes', hint: 'Neat notes with a name and date line at the top, on college-ruled paper.', text: 'Chapter 4: Light\n\n1. Light travels in straight lines.\n2. A mirror reflects light.\n3. The angle of incidence equals the angle of reflection.\n\nRemember: draw a ray diagram for every question.', header: 'Name: …   Date: …', change: { font: 'hw-patrick', paper: 'ruled', page: 'a4', neatness: 'neat', size: 'medium', ink: 'black', spacing: 8, marginLine: true } },
+  { id: 'practice', label: 'Practice page', hint: 'Big, tidy letters on wide lines for a child to copy and trace over.', text: 'The quick brown fox jumps over the lazy dog.\nThe quick brown fox jumps over the lazy dog.\nThe quick brown fox jumps over the lazy dog.', header: '', change: { font: 'hw-indie', paper: 'ruled', page: 'a4', neatness: 'neat', size: 'large', ink: 'pencil', spacing: 10, marginLine: false } },
+  { id: 'card', label: 'Card message', hint: 'A short message on a small A5 page with plain paper.', text: 'Happy Birthday!\nWishing you a day full of laughter, cake and love. Have the best year yet.\n\nYours always,\nAarav', header: '', change: { font: 'hw-handlee', paper: 'plain', page: 'a5', neatness: 'natural', size: 'large', ink: 'navy', marginLine: false } },
+  { id: 'quick', label: 'Quick scribble note', hint: 'A rushed, messy hand in black pen, like a note left on the fridge.', text: 'Gone to the market, back by 6.\nDal is on the stove, just heat it up.\nDon\'t forget to water the plants!', header: '', change: { font: 'hw-beanie', paper: 'ruled', page: 'a5', neatness: 'messy', size: 'medium', ink: 'black', spacing: 8, marginLine: false } },
 ];
 
 /** Typed text as handwriting on ruled paper, for notes, practice pages, letters and cards. Made on your device; the text is never saved or sent. */
 const HandwritingPages: React.FC = () => {
   const [settings, setSettings] = useState<HandwritingSettings>({ ...DEFAULT_HANDWRITING, text: SAMPLE });
-  const [face, setFace] = useState<OutlineFace | undefined>(() => getOutline('hand')?.regular);
+  const [face, setFace] = useState<OutlineFace | undefined>(() => getOutline(DEFAULT_HANDWRITING.font)?.regular);
   const [failed, setFailed] = useState(false);
   useShowPreviewOnArrival('handwriting-print');
   const startId = STARTERS.find((item) => item.text === settings.text && item.header === settings.header && (Object.keys(item.change) as (keyof HandwritingSettings)[]).every((key) => settings[key] === item.change[key]))?.id ?? '';
@@ -36,10 +36,12 @@ const HandwritingPages: React.FC = () => {
 
   useEffect(() => {
     let on = true;
-    void loadOutline('hand').then((font) => { if (!on) return; if (font) setFace(font.regular); else setFailed(true); });
-    const stop = onOutlineLoaded(() => { const font = getOutline('hand'); if (font && on) setFace(font.regular); });
-    return () => { on = false; stop(); };
-  }, []);
+    setFailed(false);
+    const known = getOutline(settings.font);
+    if (known) setFace(known.regular);
+    void loadOutline(settings.font).then((font) => { if (!on) return; if (font) setFace(font.regular); else setFailed(true); });
+    return () => { on = false; };
+  }, [settings.font]);
 
   const built = useMemo(() => (face ? buildHandwriting(settings, face) : null), [settings, face]);
   const used = settings.text.length;
@@ -63,8 +65,9 @@ const HandwritingPages: React.FC = () => {
               </label>
             </div>
           </MakerSection>
-          <MakerSection step={3} title="The handwriting" summary={`${NEAT.find((item) => item.value === settings.neatness)?.label} · ${INKS.find((item) => item.id === settings.ink)?.label}`} openOnDesktop rememberAs="handwriting-hand">
+          <MakerSection step={3} title="The handwriting" summary={`${HAND_STYLES.find((item) => item.id === settings.font)?.label} · ${NEAT.find((item) => item.value === settings.neatness)?.label} · ${INKS.find((item) => item.id === settings.ink)?.label}`} openOnDesktop rememberAs="handwriting-hand">
             <div className="space-y-3">
+              <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Handwriting style</p><ChoiceButtons label="Handwriting style" value={settings.font} onChange={(value) => patch({ font: value as HandwritingSettings['font'] })} options={HAND_STYLES.map((item) => ({ value: item.id, label: item.label }))} /></div>
               <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">How neat</p><ChoiceButtons label="How neat" value={settings.neatness} onChange={(value) => patch({ neatness: value as HandwritingSettings['neatness'] })} options={NEAT} /></div>
               <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Letter size</p><ChoiceButtons label="Letter size" value={settings.size} onChange={(value) => patch({ size: value as HandwritingSettings['size'] })} options={SIZES} /></div>
               <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Ink</p><ChoiceButtons label="Ink" value={settings.ink} onChange={(ink) => patch({ ink })} options={INKS.map((item) => ({ value: item.id, label: item.label }))} /></div>
