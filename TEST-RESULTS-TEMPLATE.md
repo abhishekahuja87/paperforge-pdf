@@ -608,3 +608,6 @@ How to use: go top to bottom on a real phone first (note the phone and browser),
 
 ### Jobs, freelancing and small business: live preview beside the options (22 Dec)
 - [ ] 13 tools show options left and a sticky live preview or result right; print shows only the page; values and files unchanged.
+
+### Word templates, audio tools and pre-writing sheet: own text on each page (24 Dec)
+- [ ] Worked example and mistakes on the 16 Word templates; settings and fixes on the audio pages; stroke guide and plan on the pre-writing sheet; no control is named that the page does not have.

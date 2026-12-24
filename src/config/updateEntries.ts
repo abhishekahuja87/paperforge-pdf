@@ -18,6 +18,13 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-24',
+    path: '/',
+    tool: 'Word templates, audio tools and the pre-writing sheet',
+    title: 'Worked examples and practical settings on 29 pages',
+    summary: 'Each of the 16 Word templates now shows a short worked example and the mistakes to avoid. The 12 audio tools (converter, speed, pitch, looper, volume, equalizer, echo, reverb, extract audio, compress, video to MP3, voice recorder) list settings to try and fixes for common problems. The pre-writing practice sheet explains what each stroke trains and gives a short practice plan. The tools themselves are unchanged.',
+  },
+  {
     date: '2026-12-22',
     path: '/',
     tool: 'Jobs, freelancing and small business tools',
