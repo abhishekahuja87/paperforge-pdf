@@ -55,6 +55,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
   "/photo-and-image-tools": {
     tasks: [
       { task: "Make a plain background transparent", tool: "background-remover", name: "Background Remover", note: "Remove a white or plain background from a product, signature or logo and save a transparent PNG. Nothing is uploaded." },
+      { task: "Turn a photo into a page to colour", tool: "photo-to-colouring-page", name: "Photo to Colouring Page", note: "Outlines to colour, or a pencil sketch to trace." },
       { task: "Make a photo smaller in file size", tool: "image-compressor", name: "Image Compressor", note: "Lower the file size and see the saving." },
       { task: "Change a photo to JPG, PNG or WebP", tool: "image-converter", name: "Image Converter", note: "Convert between common formats." },
       { task: "Get a photo or signature to 20, 50 or 100 KB", tool: "image-resizer", name: "Image Resizer (KB and Pixels)", note: "Hit a size limit or exact pixels for an online form." },
@@ -135,6 +136,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
     tasks: [
       { task: "Keep sticky notes, to-do lists and reminders on one bookmarked page", tool: "my-daily-utils-desk", name: "MyDailyUtilsDesk", note: "Six kinds of notes, saved in this browser, with Export and Import backups and an optional PIN lock. No sign-in." },
       { task: "Find an exact age", tool: "age-calculator", name: "Age Calculator", note: "Years, months and days." },
+      { task: "Rename, sort or find copies of many files", tool: "bulk-file-renamer-and-organiser", name: "Bulk File Renamer and Folder Organiser", note: "See every change first, and undo it." },
       { task: "Count days between two dates", tool: "date-difference-calculator", name: "Date Difference Calculator", note: "Days, weeks and working days." },
       { task: "Work out a percentage or a change", tool: "percentage-calculator", name: "Percentage Calculator", note: "Percent of a number, increase and decrease." },
       { task: "Find a sale price and what you save", tool: "discount-calculator", name: "Discount Calculator", note: "Includes stacked discounts." },
@@ -266,6 +268,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
       { task: "Make citations", tool: "citation-generator", name: "Citation Generator", note: "APA, MLA, Chicago and Harvard." },
       { task: "Plan revision day by day", tool: "study-planner", name: "Study Planner and Exam Schedule Maker", note: "From exam dates and hours needed." },
       { task: "Count words and characters", tool: "word-counter", name: "Word and Character Counter", note: "Also sentences and reading time." },
+      { task: "Make typed text look handwritten", tool: "text-to-handwriting-pages", name: "Text to Handwriting Pages", note: "Ruled, squared or plain paper in a handwriting style." },
       { task: "Change text case", tool: "case-converter", name: "Case Converter", note: "UPPER, lower, Title and more." },
       { task: "Print a class attendance register", tool: "class-attendance-register-printable", name: "Class Attendance Register Printable", note: "Monthly sheet for teachers." },
       { task: "Print an exam timetable", tool: "exam-timetable-planner-printable", name: "Exam Timetable Planner Printable", note: "With a syllabus tracker." },
@@ -335,6 +338,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
       { task: "Make a map video of countries I visited or places we deliver to", tool: "region-map-video-maker", name: "Map Video Maker", note: "Type country names. Each lights up as the map flies to it, with pins on big cities and an optional voice." },
       { task: "Talk and get timed captions, with SRT files", tool: "speak-to-captions-video-maker", name: "Speak-to-Captions Video Maker", note: "Press record and speak. Fix the words, then save SRT, WebVTT or a captions video. The browser's speech service does the listening." },
       { task: "Make a video smaller or cut it", tool: "video-compressor-and-trimmer", name: "Video Compressor and Trimmer", note: "Keep the part you want and fit the file under a size limit for WhatsApp or email. Your video is not uploaded." },
+      { task: "Cut a long video into short parts to post", tool: "whatsapp-status-video-splitter", name: "WhatsApp Status Video Splitter", note: "Equal parts, with the length and size limit set by you." },
       { task: "Put subtitles onto a video", tool: "burn-subtitles-into-video", name: "Subtitles Burner", note: "Add an SRT or VTT file and save a video with the captions drawn on it. Nothing is uploaded." },
       { task: "Remove background noise from a voice recording", tool: "voice-noise-remover", name: "Voice Clean-up", note: "Reduce hiss and hum, even out the volume and cut silence, then compare before and after. Nothing is uploaded." },
       { task: "Record your screen with your face and voice", tool: "screen-recorder-with-face", name: "Screen Recorder with Face Bubble", note: "For laptops and desktops. Face in a corner bubble, your voice, pause and a countdown. Nothing is uploaded." },

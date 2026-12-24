@@ -60,6 +60,7 @@ import { WORKBOOKS_COMPONENTS } from './workbooks/registry';
 import { WORDDOCS_COMPONENTS } from './worddocs/registry';
 import { INVITES_COMPONENTS } from './invites/registry';
 import { CARDS_COMPONENTS } from './cards/registry';
+import { QUICK_COMPONENTS } from './quick/registry';
 import { CATALOGUE_COMPONENTS } from './catalogue/registry';
 import { DECKS_COMPONENTS } from './decks/registry';
 
@@ -129,6 +130,7 @@ export const PACK_COMPONENTS: Record<string, ComponentType> = {
   ...WORDDOCS_COMPONENTS,
   ...INVITES_COMPONENTS,
   ...CARDS_COMPONENTS,
+  ...QUICK_COMPONENTS,
   ...CATALOGUE_COMPONENTS,
   ...DECKS_COMPONENTS,
 };

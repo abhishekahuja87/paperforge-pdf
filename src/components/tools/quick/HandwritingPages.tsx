@@ -1,0 +1,80 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Shuffle } from 'lucide-react';
+import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
+import { Toggle } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { optionsColumn } from '../../common/MakerColumns';
+import { ToolNotes } from '../../common/ToolNotes';
+import { useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
+import { getOutline, loadOutline, onOutlineLoaded, type OutlineFace } from '../../../lib/paper/outlineFont';
+import { DEFAULT_HANDWRITING, INKS, MAX_CHARS, MAX_PAGES, buildHandwriting, type HandwritingSettings } from '../../../lib/quick/handwriting';
+import { SheetsPanel } from './SheetsPanel';
+
+const PAPERS = [{ value: 'ruled', label: 'Ruled lines' }, { value: 'squared', label: 'Squared' }, { value: 'plain', label: 'Plain' }];
+const NEAT = [{ value: 'neat', label: 'Neat' }, { value: 'natural', label: 'Natural' }, { value: 'messy', label: 'Quick scribble' }];
+const SIZES = [{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }, { value: 'large', label: 'Large' }];
+const PAGES = [{ value: 'a4', label: 'A4' }, { value: 'a5', label: 'A5' }, { value: 'letter', label: 'US Letter' }];
+const SPACING = [{ value: '7', label: 'Narrow (7 mm)' }, { value: '8', label: 'College (8 mm)' }, { value: '9', label: 'Wide (9 mm)' }, { value: '10', label: 'Extra wide (10 mm)' }];
+const SAMPLE = 'Dear Nani,\nThank you for the lovely sweets you sent for Diwali. We lit many diyas and made a big rangoli outside the door. Everyone sends their love and we miss you a lot!\n\nWith love,\nAarav';
+
+/** Typed text as handwriting on ruled paper, for notes, practice pages, letters and cards. Made on your device; the text is never saved or sent. */
+const HandwritingPages: React.FC = () => {
+  const [settings, setSettings] = useState<HandwritingSettings>({ ...DEFAULT_HANDWRITING, text: SAMPLE });
+  const [face, setFace] = useState<OutlineFace | undefined>(() => getOutline('hand')?.regular);
+  const [failed, setFailed] = useState(false);
+  useShowPreviewOnArrival('handwriting-print');
+  const patch = (change: Partial<HandwritingSettings>) => setSettings((old) => ({ ...old, ...change }));
+
+  useEffect(() => {
+    let on = true;
+    void loadOutline('hand').then((font) => { if (!on) return; if (font) setFace(font.regular); else setFailed(true); });
+    const stop = onOutlineLoaded(() => { const font = getOutline('hand'); if (font && on) setFace(font.regular); });
+    return () => { on = false; stop(); };
+  }, []);
+
+  const built = useMemo(() => (face ? buildHandwriting(settings, face) : null), [settings, face]);
+  const used = settings.text.length;
+  return (
+    <section className="mx-auto min-w-0">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block">
+        <div className={optionsColumn}>
+          <MakerSection step={1} title="Type or paste your text" summary={`${used} letters`} openAlways openOnDesktop rememberAs="handwriting-text">
+            <div className="space-y-3">
+              <label className="block text-xs font-semibold text-slate-700">Your text
+                <textarea rows={9} maxLength={MAX_CHARS} value={settings.text} onChange={(event) => patch({ text: event.target.value })} className={fieldClass} placeholder="Type or paste here" />
+              </label>
+              <p className="text-[11px] text-slate-500">Press Enter for a new line, and twice for a blank line. Up to {MAX_CHARS.toLocaleString('en-IN')} letters. English letters, numbers and common marks work. Hindi and other scripts cannot be drawn; write them in English letters.</p>
+              <label className="block text-xs font-semibold text-slate-700">Top line (optional, first page only)
+                <input type="text" maxLength={80} value={settings.header} onChange={(event) => patch({ header: event.target.value })} placeholder="Name: …   Date: …" className={fieldClass} />
+              </label>
+            </div>
+          </MakerSection>
+          <MakerSection step={2} title="The handwriting" summary={`${NEAT.find((item) => item.value === settings.neatness)?.label} · ${INKS.find((item) => item.id === settings.ink)?.label}`} openAlways openOnDesktop rememberAs="handwriting-hand">
+            <div className="space-y-3">
+              <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">How neat</p><ChoiceButtons label="How neat" value={settings.neatness} onChange={(value) => patch({ neatness: value as HandwritingSettings['neatness'] })} options={NEAT} /></div>
+              <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Letter size</p><ChoiceButtons label="Letter size" value={settings.size} onChange={(value) => patch({ size: value as HandwritingSettings['size'] })} options={SIZES} /></div>
+              <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Ink</p><ChoiceButtons label="Ink" value={settings.ink} onChange={(ink) => patch({ ink })} options={INKS.map((item) => ({ value: item.id, label: item.label }))} /></div>
+              <button type="button" onClick={() => patch({ seed: settings.seed + 1 })} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50"><Shuffle className="h-4 w-4" aria-hidden="true" />Write it again, a little differently</button>
+            </div>
+          </MakerSection>
+          <MakerSection step={3} title="The paper" summary={`${PAGES.find((item) => item.value === settings.page)?.label} · ${PAPERS.find((item) => item.value === settings.paper)?.label}`} openOnDesktop rememberAs="handwriting-paper">
+            <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
+              <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Paper</p><ChoiceButtons label="Paper" value={settings.paper} onChange={(value) => patch({ paper: value as HandwritingSettings['paper'] })} options={PAPERS} /></div>
+              <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Page size</p><ChoiceButtons label="Page size" value={settings.page} onChange={(value) => patch({ page: value as HandwritingSettings['page'] })} options={PAGES} /></div>
+              {settings.paper === 'ruled' && <div className="space-y-1 md:col-span-2"><p className="text-xs font-semibold text-slate-700">Space between lines</p><ChoiceButtons label="Line spacing" value={String(settings.spacing)} onChange={(value) => patch({ spacing: Number(value) })} options={SPACING} /></div>}
+              {settings.paper !== 'plain' && <Toggle label="Margin line on the left" checked={settings.marginLine} onChange={(marginLine) => patch({ marginLine })} />}
+            </div>
+          </MakerSection>
+          <ToolNotes folded items={['Your text stays in this page. It is not saved and not sent anywhere.', 'This makes handwriting-style pages for notes, practice, letters and cards. If a teacher or an exam asks for your own handwriting, write it yourself.']} />
+        </div>
+        <div className="order-1 min-w-0 lg:order-2">
+          <SheetsPanel sheets={built?.sheets ?? []} printId="handwriting-print" feature="handwriting-pages" details={settings.paper} title="Handwriting pages" empty={failed ? 'The handwriting could not be loaded. Check your connection and reload the page.' : 'Loading the handwriting…'} />
+          {built && built.missing.length > 0 && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">These letters cannot be drawn and print as a question mark: {built.missing.slice(0, 12).join(' ')}. Write them in English letters instead.</p>}
+          {built?.cut && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Only the first {MAX_PAGES} pages are made. Split your text into two parts.</p>}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default HandwritingPages;

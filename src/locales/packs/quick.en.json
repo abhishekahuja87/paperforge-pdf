@@ -1,0 +1,339 @@
+{
+  "guideSteps": {
+    "photo-to-colouring-page": [
+      [
+        "Add a photo",
+        "Choose a picture of a toy, fruit, pet, flower or a person against a plain wall. It stays on your device."
+      ],
+      [
+        "Pick the look and the detail",
+        "Outline to colour makes clean lines for crayons. Pencil sketch makes soft shading to draw over. Start with Simple, and go up or down until the page looks right for the child."
+      ],
+      [
+        "Tidy the page",
+        "Switch on Fade the edges to quiet a busy background, Light grey lines for tracing, and add a heading and a line for the child's name."
+      ],
+      [
+        "Print",
+        "Press Print or download the PDF. Print on plain A4 at 100%, and use thicker paper for felt pens."
+      ]
+    ],
+    "whatsapp-status-video-splitter": [
+      [
+        "Add your video",
+        "Choose a long video from your phone or computer. It is opened on your device and not uploaded."
+      ],
+      [
+        "Choose the length of each part",
+        "Pick 15, 20, 30, 45 or 60 seconds, or type your own number. The starting value is 30 seconds, but apps change their limits, so change it if you need to."
+      ],
+      [
+        "Set the size of each part",
+        "The starting limit is 15 MB for each part. Type a different number if the app you are sending to has another limit, and choose the picture size."
+      ],
+      [
+        "Make and save the parts",
+        "Press Make. Save the parts one by one, or all together as a ZIP. Post them in order."
+      ]
+    ],
+    "bulk-file-renamer-and-organiser": [
+      [
+        "Choose a folder",
+        "Press Choose a folder in Chrome or Edge on a computer and allow access. Only the files directly inside it are used."
+      ],
+      [
+        "Pick what to do",
+        "Rename files by rules, sort them into folders by month, year or kind, or look for exact copies."
+      ],
+      [
+        "Check the list",
+        "The right side shows every file before and after. Anything that would clash is marked, and nothing is changed yet."
+      ],
+      [
+        "Apply, and undo if needed",
+        "Press the button and confirm. Nothing is overwritten or deleted. Undo puts every name back, and you can save the list of changes."
+      ]
+    ],
+    "text-to-handwriting-pages": [
+      [
+        "Type or paste your text",
+        "Write or paste your notes, letter or practice text. Add a top line such as a name and date if you like."
+      ],
+      [
+        "Choose the handwriting",
+        "Pick how neat it should be, the size of the letters and the ink colour. Press Write it again for a slightly different hand."
+      ],
+      [
+        "Choose the paper",
+        "Ruled, squared or plain, A4, A5 or US Letter, the space between the lines and a margin line."
+      ],
+      [
+        "Print or save",
+        "Press Print or download the PDF. Print at 100% and write over the lines with a pen if you want it to look more real."
+      ]
+    ]
+  },
+  "pageGuides": {
+    "photoColouringGuide": {
+      "title": "Photo to Colouring Page for Kids",
+      "subtitle": "Turn a photo of a toy, pet, fruit or flower into a clean outline to colour in, or a pencil sketch to draw over. Choose how much detail, then print. Free, and your photo never leaves your device.",
+      "faq": [
+        [
+          "Is my photo uploaded anywhere?",
+          "No. The lines are drawn inside your browser, on your own device. The photo is not sent to MyDailyUtils and is not saved when you leave the page."
+        ],
+        [
+          "Which photos make the best colouring pages?",
+          "Photos with one clear subject and a plain background: a toy on a table, an apple, a pet on a sofa, a flower, a cartoon or a drawing. Faces work best against a plain wall, and with Very simple or Simple detail."
+        ],
+        [
+          "Why does my page look scribbly?",
+          "A busy photo has a lot of texture, such as wood grain, fabric, patterned cushions or beard stubble, and every bit of texture becomes a line. Choose Very simple, switch on Remove tiny scribbles and Fade the edges, or try a photo with a plainer background. The page also tells you when it has too many small shapes."
+        ],
+        [
+          "What is the pencil sketch for?",
+          "It makes soft shading like a pencil drawing. It is lovely for an older child to draw over or trace, especially with Light grey lines, but it has far too many fine marks to colour in."
+        ],
+        [
+          "How much detail is right for a young child?",
+          "Very simple or Simple. Those give a few big shapes that a crayon fits into. Medium and above keep smaller shapes and suit older children."
+        ],
+        [
+          "What paper does it print on?",
+          "A4. The page turns sideways by itself for a wide photo, or you can choose upright or sideways. You can also save the page as a PDF."
+        ]
+      ]
+    },
+    "statusSplitterGuide": {
+      "title": "WhatsApp Status Video Splitter",
+      "subtitle": "Cut a long video into short parts that are each small enough to post, with the length and size limit set to whatever you need. The starting values can be changed. Free, and the video stays on your device.",
+      "faq": [
+        [
+          "What length does each part start at?",
+          "30 seconds, which is the usual length of a WhatsApp status clip at the time of writing. WhatsApp and other apps change their limits from time to time, so the number is yours to change: pick another length or type your own."
+        ],
+        [
+          "What size limit does it start at?",
+          "15 MB for each part, a little under the 16 MB that WhatsApp has allowed for a video you send. This can change too, so type the size you need. The tool picks a quality that fits each part under the limit."
+        ],
+        [
+          "What does Make the parts equal mean?",
+          "A 70 second video cut every 30 seconds gives 30, 30 and 10. With equal parts it gives three parts of about 23 seconds, so the last one is not a short leftover. Turn it off to get full-length parts and a short last one."
+        ],
+        [
+          "Is my video uploaded?",
+          "No. The video is cut and compressed in your browser, on your device, and nothing is saved in the browser."
+        ],
+        [
+          "Why does it take a while?",
+          "Each part is written out again at the size you chose. Chrome and Edge can do this faster than the video plays. Some browsers do it at normal speed, so a 5 minute video takes about 5 minutes. Keep the page open and the screen on."
+        ],
+        [
+          "Can I keep the sound?",
+          "Yes, the sound is kept unless you switch it off. If the browser cannot read the sound of a video, the parts are silent and the page tells you."
+        ]
+      ]
+    },
+    "fileOrganiserGuide": {
+      "title": "Bulk File Renamer and Folder Organiser",
+      "subtitle": "Rename hundreds of files by simple rules, sort photos into month folders, or find exact copies. You see every change first, nothing is deleted or overwritten, and you can undo. It runs on your computer.",
+      "faq": [
+        [
+          "Does it work on a phone?",
+          "No. It needs the folder access that Chrome and Edge give on a computer. Safari and Firefox do not have it yet. If your browser cannot do it, the page tells you."
+        ],
+        [
+          "Are my files uploaded?",
+          "No. The files are read and changed on your own computer through your browser. Nothing is uploaded."
+        ],
+        [
+          "Can it delete or overwrite my files?",
+          "No. It never deletes anything and never overwrites a file. If a new name is already taken it stops, or adds (2) to the name if you leave that option on. Copies are moved into a folder called Duplicates, not deleted."
+        ],
+        [
+          "How does Undo work?",
+          "After a batch of changes the page remembers the old names and puts them back with one button. The list is kept only until you close the page, so save the CSV list if you want a record."
+        ],
+        [
+          "Which date does it use for photos?",
+          "A photo taken with a phone or camera carries the date it was taken. The page reads it for JPG photos. For other files, and photos without a date, it uses the date the file was last changed."
+        ],
+        [
+          "Are there limits?",
+          "It handles up to 5,000 files in the folder you choose. Files inside sub-folders are not touched. When looking for copies, files over about 400 MB are not compared."
+        ]
+      ]
+    },
+    "handwritingPagesGuide": {
+      "title": "Text to Handwriting Pages",
+      "subtitle": "Type or paste text and get pages that look handwritten, on ruled, squared or plain paper, in blue or black ink. Print them or save a PDF. Free, and your text is not saved or sent anywhere.",
+      "faq": [
+        [
+          "How does it make the writing look real?",
+          "It uses an open handwriting typeface and changes every word a little: the size, the height on the line, and how dark the ink is. Each line also drifts slightly. Quick scribble makes these changes bigger, Neat makes them smaller. Write it again changes the pattern."
+        ],
+        [
+          "Can I use Hindi or other scripts?",
+          "No. The handwriting has English letters, numbers and common marks. A letter it does not have prints as a question mark, and the page lists what it could not draw. Write Hindi in English letters instead."
+        ],
+        [
+          "What is it good for?",
+          "Notes and summaries to stick on a wall, practice pages, letters, greeting card messages, labels, and a quick handwritten-looking page for a project. If your school or an exam asks for your own handwriting, write it yourself."
+        ],
+        [
+          "How many pages can it make?",
+          "Up to 40 pages, or about 8,000 letters. The page tells you if the text is cut short."
+        ],
+        [
+          "Is my text saved?",
+          "No. It stays on this page while you work, is not sent anywhere and is gone when you close it."
+        ],
+        [
+          "What paper sizes are there?",
+          "A4, A5 and US Letter, with ruled, squared or plain paper, four spacings between the lines and an optional margin line."
+        ]
+      ]
+    }
+  },
+  "toolArticles": {
+    "photo-to-colouring-page": {
+      "sections": [
+        {
+          "heading": "From a photo to a page to colour",
+          "paragraphs": [
+            "Most colouring pages are drawn by somebody else. This one starts from your own picture: the family dog, a favourite toy, the fruit bowl, a drawing the child made. The page finds the edges in the photo and draws them as clean dark lines on white paper, so the child colours something that is theirs.",
+            "There are two looks. Outline to colour draws bold, even lines around the main shapes, made for crayons and felt pens. Pencil sketch draws soft shading, like a drawing done with a pencil, which an older child can draw over or trace. Both are made inside your browser, so the photo never leaves your device."
+          ]
+        },
+        {
+          "heading": "Which photos work best",
+          "paragraphs": [
+            "The page can only draw what is in the picture, and a photo contains far more than a child can colour. A toy on a table, an apple, a flower or a pet on a plain sofa gives a handful of clear shapes. A photo with wood grain, a patterned cushion and a striped shirt gives hundreds of small ones.",
+            "A face is a good test. Taken against a plain wall, a face at Very simple detail gives the glasses, the outline of the head and hair, the ear and the collar. Taken against a wooden headboard with floral cushions, the same face is buried in lines. If your page looks scribbly, the answer is almost always a plainer background, a lower detail setting, or the Fade the edges switch, which quietens everything near the border of the picture."
+          ]
+        },
+        {
+          "heading": "The settings, one by one",
+          "paragraphs": [
+            "How much detail runs from Very simple to Very detailed. It decides how small a feature has to be before it gets a line. Line thickness makes the outline thin, medium or thick, and thick suits young children. Remove tiny scribbles deletes little specks and broken marks, so every shape that remains is big enough to put a crayon in. Fade the edges lightens lines toward the border. Light grey lines print the picture in grey so a child can go over it with a darker pen, which is good for tracing practice.",
+            "Under the picture you can add a heading such as Colour me in, and a line for the child's name. The paper is A4, turned sideways automatically for a wide photo."
+          ]
+        },
+        {
+          "heading": "A worked example: a toy rabbit",
+          "paragraphs": [
+            "Take a photo of a soft toy rabbit sitting on a plain bedspread. Choose Outline to colour and Simple. The page shows the ears, face, body and paws as large shapes, and a message under the preview says how many shapes there are to colour, which is a quick way to judge whether it suits the child. If it says the page has a lot of small shapes, move down to Very simple. Choose Thick lines, add the heading My rabbit, print on A4, and the child has a page that looks like their own toy."
+          ]
+        }
+      ]
+    },
+    "whatsapp-status-video-splitter": {
+      "sections": [
+        {
+          "heading": "A long video, cut into parts that post",
+          "paragraphs": [
+            "Chat apps let you post a video as a status only up to a certain length, and they refuse files over a certain size. A video of a function, a trip or a lesson is usually longer and larger than both. This page cuts the video into parts, and makes each part small enough, so you can post them one after the other.",
+            "The starting values are 30 seconds and 15 MB for each part. Those are the usual figures for WhatsApp at the time of writing, but apps change their limits, so each one is a number you can change. Type another length, or another size, if the app or the version you use has different rules."
+          ]
+        },
+        {
+          "heading": "Equal parts or full-length parts",
+          "paragraphs": [
+            "Cutting every 30 seconds from a 70 second video leaves a 10 second scrap at the end. With Make the parts equal switched on, which is the default, the time is shared evenly: three parts of about 23 seconds. Switch it off to get parts that are as long as allowed, with whatever is left in the last one.",
+            "The page shows how many parts you will get and about how long each is before you press the button, so you can change the length until the number of parts suits you. A video can be up to 20 minutes and is cut into no more than 40 parts."
+          ]
+        },
+        {
+          "heading": "Keeping each part under the size limit",
+          "paragraphs": [
+            "Each part is made again at the picture size you choose, 480p, 720p or 1080p, and the page works out how much detail it can keep so that a part of that length stays under your limit. A shorter part or a smaller picture leaves more room for quality. If a part cannot fit even at the lowest quality, the page says so and suggests shorter parts or a higher limit.",
+            "The sound is kept unless you turn it off. Files are named in order, such as trip-part-01-of-04.mp4, so they stay in the right order when you save them."
+          ]
+        },
+        {
+          "heading": "A worked example: a 3 minute school function",
+          "paragraphs": [
+            "A parent has a 3 minute video of a school function, about 120 MB. They leave the length at 30 seconds and the size at 15 MB, and choose Medium picture size. The page says six parts of about 30 seconds, each under 15 MB. After pressing Make, they save all six as a ZIP, open it on the phone and post part 1 first, then the others in order. If the app later changes its limit to another number of seconds, they only have to change that one number and press Make again."
+          ]
+        },
+        {
+          "heading": "Your video stays with you",
+          "paragraphs": [
+            "The video is opened, cut and written out inside your browser. It is not uploaded, and nothing is stored on this site. Close the page and everything is gone."
+          ]
+        }
+      ]
+    },
+    "bulk-file-renamer-and-organiser": {
+      "sections": [
+        {
+          "heading": "Three jobs for a messy folder",
+          "paragraphs": [
+            "After a holiday, a school term or a year of downloads, a folder fills with names like IMG_4821.JPG and Scan (3).pdf. This page does three jobs: rename many files by rules, sort them into folders, and find exact copies. It works on the files directly inside a folder you choose, in Chrome or Edge on a computer, and it runs entirely on your machine.",
+            "The most important rule is that nothing happens until you have seen it. The right side lists every file with its old and new name, flags any problem in amber, and the big button only applies the list after you confirm. It never deletes a file and never overwrites one."
+          ]
+        },
+        {
+          "heading": "Renaming by rules",
+          "paragraphs": [
+            "Rules combine. You can number the files, giving them a name and a number such as Holiday-001, or put the number first or last. You can add text at the start or end of each name, find and replace a word, add the date to the front or back, change the letters to lower case, UPPER CASE, Title Case or Sentence case, and replace spaces with dashes or underscores. The extension stays as it is, or you can make .JPG into .jpg.",
+            "Numbering follows the order you choose: by name, treating 2 as coming before 10; by date changed; or by date taken for photos. A photo from a phone carries the date it was taken inside the file, and the page reads that, so numbering by date taken puts holiday pictures in the order you took them even if they were copied in a different order."
+          ]
+        },
+        {
+          "heading": "Sorting into folders",
+          "paragraphs": [
+            "Sort into folders makes a folder for each month (such as 2026-12), each year, or each kind of file (Pictures, Videos, Music, Documents, Archives and Other) and moves the files into them. Files with the same name in one folder get (2) added instead of overwriting each other."
+          ]
+        },
+        {
+          "heading": "Finding copies",
+          "paragraphs": [
+            "Find copies compares the contents of files, not their names, so a photo copied as IMG_1.jpg and IMG_1 (1).jpg is found. The oldest file in each set stays where it is, and the extra copies move into a folder called Duplicates. You can look in that folder and delete anything yourself. Very large files are skipped to keep the page fast."
+          ]
+        },
+        {
+          "heading": "A worked example: 240 holiday photos",
+          "paragraphs": [
+            "A family has 240 photos from a trip in one folder, named IMG_ and a number. They choose Rename files, then Numbers, Name and number, type Goa trip, and choose to number by date taken. The right side shows Goa trip-001 to Goa trip-240 in the order the pictures were taken. They check it, confirm, and the files are renamed. Then they choose Sort into folders by month. If the result is not right, Undo puts every name back."
+          ]
+        }
+      ]
+    },
+    "text-to-handwriting-pages": {
+      "sections": [
+        {
+          "heading": "Handwriting from typed words",
+          "paragraphs": [
+            "Sometimes a typed page is the wrong kind of page. A thank-you letter, a message inside a card, a set of notes for a wall or a page of practice text feels warmer in handwriting. This page takes your typed text and lays it out on ruled, squared or plain paper in a handwriting style, ready to print or save as a PDF.",
+            "The pages are not a font set in rows. Every word gets a tiny change in size, in how high it sits on the line, and in how dark the ink is, and each line drifts a little as it goes across. That is what makes handwriting look like handwriting. Neat keeps the changes small, Natural is the middle, and Quick scribble makes them bigger. Press Write it again for a different pattern with the same words."
+          ]
+        },
+        {
+          "heading": "Choosing the paper and the pen",
+          "paragraphs": [
+            "Paper can be ruled, squared or plain, on A4, A5 or US Letter. For ruled paper you choose the space between lines, from narrow to extra wide, and whether to draw a margin line on the left. The ink is blue pen, black pen, dark blue, pencil grey or green pen, and letters come in small, medium and large. You can add a top line on the first page for a name, class and date."
+          ]
+        },
+        {
+          "heading": "What it cannot do",
+          "paragraphs": [
+            "The handwriting has English letters, numbers and the common marks, but not other scripts. Hindi, for example, has to be written in English letters. If the text has a letter the handwriting lacks, it prints as a question mark and the page shows a list of them under the preview, so you can fix them before printing. A document can be up to about 8,000 letters or 40 pages."
+          ]
+        },
+        {
+          "heading": "A worked example: a letter to a grandparent",
+          "paragraphs": [
+            "A child types a short letter to their grandmother, adds the top line Aarav, 24 December, chooses Natural, medium letters, blue pen and ruled A4 with a margin line. The preview shows a page that looks written by hand. They print it at 100%, and trace over a few words with a real pen so it is truly theirs. Printed on A5, the same text becomes a small card to slip into an envelope."
+          ]
+        },
+        {
+          "heading": "Used honestly",
+          "paragraphs": [
+            "These pages are for notes, practice, letters, cards and projects. If a teacher or an exam asks for your own handwriting, write it yourself. Your text stays on your device and is not saved."
+          ]
+        }
+      ]
+    }
+  }
+}
