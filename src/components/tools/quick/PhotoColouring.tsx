@@ -14,9 +14,34 @@ const PAPER = { portrait: { width: 210, height: 297 }, landscape: { width: 297, 
 const DETAILS: { value: string; label: string }[] = [{ value: '1', label: 'Very simple' }, { value: '2', label: 'Simple' }, { value: '3', label: 'Medium' }, { value: '4', label: 'Detailed' }, { value: '5', label: 'Very detailed' }];
 const THICK: { value: string; label: string }[] = [{ value: '1', label: 'Thin' }, { value: '2', label: 'Medium' }, { value: '3', label: 'Thick' }];
 const LOOKS: { value: string; label: string }[] = [{ value: 'outline', label: 'Outline to colour' }, { value: 'sketch', label: 'Pencil sketch to draw over' }];
+const STARTERS: { id: string; label: string; hint: string; options: LineOptions }[] = [
+  { id: 'toy', label: 'Toy, fruit or flower', hint: 'Big clear shapes and medium lines. The best start for most photos.', options: { ...DEFAULT_LINE_OPTIONS, detail: 2, thickness: 2 } },
+  { id: 'little', label: 'For little ones', hint: 'Very few, very big shapes with thick lines, for the youngest children.', options: { ...DEFAULT_LINE_OPTIONS, detail: 1, thickness: 3 } },
+  { id: 'older', label: 'Older children', hint: 'More shapes and thinner lines, for children who like detail.', options: { ...DEFAULT_LINE_OPTIONS, detail: 4, thickness: 1 } },
+  { id: 'trace', label: 'Pencil sketch to trace', hint: 'Soft shading in light grey, to draw over with a darker pen. Too fine to colour in.', options: { ...DEFAULT_LINE_OPTIONS, style: 'sketch', detail: 3, light: true, fade: true } },
+];
+const sameOptions = (a: LineOptions, b: LineOptions): boolean => (Object.keys(a) as (keyof LineOptions)[]).every((key) => a[key] === b[key]);
+
+/** A simple apple drawn on the spot, so the page is never empty and the settings can be tried before a photo is chosen. */
+function sampleRaster(): Source | null {
+  const canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 900;
+  const c = canvas.getContext('2d', { willReadFrequently: true });
+  if (!c) return null;
+  const table = c.createLinearGradient(0, 0, 0, 900); table.addColorStop(0, '#e8e2d8'); table.addColorStop(1, '#c9bfae');
+  c.fillStyle = table; c.fillRect(0, 0, 900, 900);
+  c.fillStyle = 'rgba(80,70,60,0.35)'; c.beginPath(); c.ellipse(450, 790, 250, 34, 0, 0, Math.PI * 2); c.fill();
+  const body = c.createRadialGradient(370, 400, 30, 450, 500, 300); body.addColorStop(0, '#f05a4a'); body.addColorStop(1, '#a3140f');
+  c.fillStyle = body; c.beginPath(); c.arc(450, 510, 270, 0, Math.PI * 2); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.8)'; c.beginPath(); c.ellipse(370, 410, 50, 90, 0.5, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = '#4a3220'; c.lineWidth = 22; c.lineCap = 'round'; c.beginPath(); c.moveTo(450, 260); c.lineTo(472, 170); c.stroke();
+  c.fillStyle = '#3d9a48'; c.beginPath(); c.ellipse(565, 205, 112, 46, -0.45, 0, Math.PI * 2); c.fill();
+  const data = c.getImageData(0, 0, 900, 900);
+  return { raster: { data: data.data, width: 900, height: 900 }, name: 'Sample picture (an apple)', sample: true };
+}
+
 const ORIENT: { value: string; label: string }[] = [{ value: 'auto', label: 'Match the photo' }, { value: 'portrait', label: 'Upright' }, { value: 'landscape', label: 'Sideways' }];
 
-interface Source { raster: Raster; name: string }
+interface Source { raster: Raster; name: string; sample?: boolean }
 
 /** Reads the photo the way it was taken (turned upright) and scales it down to a size that is plenty for A4. */
 async function readPhoto(file: File): Promise<Source> {
@@ -43,6 +68,7 @@ const toDataUrl = (result: LineResult): string => {
 /** Turn a photo into a page of lines to colour in, or a pencil sketch to draw over. Made on your device; the photo is never saved or sent. */
 const PhotoColouring: React.FC = () => {
   const [source, setSource] = useState<Source | null>(null);
+  const triedSample = useRef(false);
   const [options, setOptions] = useState<LineOptions>(DEFAULT_LINE_OPTIONS);
   const [orientation, setOrientation] = useState('auto');
   const [title, setTitle] = useState('');
@@ -54,6 +80,15 @@ const PhotoColouring: React.FC = () => {
   useShowPreviewOnArrival('photo-colouring-print');
 
   const patch = (change: Partial<LineOptions>) => setOptions((old) => ({ ...old, ...change }));
+  const activeStarter = STARTERS.find((item) => sameOptions(item.options, options))?.id ?? '';
+
+  // Start with a sample picture already drawn, so the first thing seen is a finished page to print.
+  useEffect(() => {
+    if (triedSample.current) return;
+    triedSample.current = true;
+    const sample = sampleRaster();
+    if (sample) setSource((current) => current ?? sample);
+  }, []);
 
   useEffect(() => {
     if (!source) { setResult(null); return undefined; }
@@ -94,17 +129,20 @@ const PhotoColouring: React.FC = () => {
     <section className="mx-auto min-w-0">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block">
         <div className={optionsColumn}>
-          <MakerSection step={1} title="Add a photo" summary={source ? source.name : 'No photo yet'} openAlways openOnDesktop rememberAs="photocolour-photo">
+          <MakerSection step={1} title="Quick start" summary={`${STARTERS.find((item) => item.id === activeStarter)?.label ?? 'Your own settings'} · ${source?.sample ? 'sample picture' : source?.name ?? 'No photo yet'}`} openAlways openOnDesktop rememberAs="photocolour-start">
             <div className="space-y-3">
+              <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Pick a starting point</p>
+                <ChoiceButtons label="Starting point" value={activeStarter} onChange={(id) => { const found = STARTERS.find((item) => item.id === id); if (found) setOptions(found.options); }} options={STARTERS.map((item) => ({ value: item.id, label: item.label }))} />
+                <p className="text-[11px] text-slate-500">{STARTERS.find((item) => item.id === activeStarter)?.hint ?? 'You changed the settings below. Pick a starting point to go back to a ready-made one.'}</p></div>
               <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800">
-                <ImageIcon className="h-4 w-4" aria-hidden="true" />{source ? 'Change photo' : 'Choose a photo'}
+                <ImageIcon className="h-4 w-4" aria-hidden="true" />{source && !source.sample ? 'Change photo' : 'Choose your photo'}
                 <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void pick(file); }} />
               </label>
-              <p className="text-[11px] text-slate-500">Best for a toy, a fruit, a pet, a flower or a person against a plain wall. A busy background makes lots of tiny lines, so use Very simple or fade the edges. The photo stays on your device.</p>
+              <p className="text-[11px] text-slate-500">{source?.sample ? 'You are looking at a sample picture. Choose your own photo and the page changes. ' : ''}Works best with a toy, a fruit, a pet, a flower or a person against a plain wall. A busy background makes more lines, so start with For little ones. The photo stays on your device.</p>
               {message && <p role="status" className="text-xs text-red-700">{message}</p>}
             </div>
           </MakerSection>
-          <MakerSection step={2} title="Choose the look" summary={`${options.style === 'outline' ? 'Outline' : 'Sketch'} · ${detailLabel}`} openAlways openOnDesktop rememberAs="photocolour-look">
+          <MakerSection step={2} title="Fine-tune the lines" summary={`${options.style === 'outline' ? 'Outline' : 'Sketch'} · ${detailLabel}`} openOnDesktop rememberAs="photocolour-look">
             <div className="space-y-3">
               <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Kind of page</p>
                 <ChoiceButtons label="Kind of page" value={options.style} onChange={(value) => patch({ style: value as LineOptions['style'] })} options={LOOKS} />

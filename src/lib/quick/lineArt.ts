@@ -38,9 +38,6 @@ export interface LineResult {
   tooPlain: boolean;
 }
 
-const BLUR: Record<Detail, number> = { 1: 0.0042, 2: 0.0034, 3: 0.0027, 4: 0.002, 5: 0.0014 };
-const THRESHOLD: Record<Detail, number> = { 1: 8.5, 2: 6.5, 3: 5, 4: 3.8, 5: 2.8 };
-const SPECK: Record<Detail, number> = { 1: 0.0011, 2: 0.0007, 3: 0.00038, 4: 0.0002, 5: 0.0001 };
 const SKETCH_BLUR: Record<Detail, number> = { 1: 0.024, 2: 0.016, 3: 0.01, 4: 0.0065, 5: 0.004 };
 const LINE_RADIUS: Record<Thickness, number> = { 1: 0.0009, 2: 0.0019, 3: 0.003 };
 
@@ -85,34 +82,27 @@ export function blur(source: Float32Array, width: number, height: number, radius
   return a;
 }
 
-/** Labels the connected groups of pixels where `on(index)` is true, and returns the size of each group. */
-function groups(width: number, height: number, on: (index: number) => boolean, eight: boolean): { label: Int32Array; sizes: number[] } {
-  const label = new Int32Array(width * height).fill(-1);
-  const sizes: number[] = [];
-  const stack = new Int32Array(width * height);
-  for (let start = 0; start < label.length; start += 1) {
-    if (label[start] !== -1 || !on(start)) continue;
-    const id = sizes.length;
+/** Removes separate bits of line smaller than `least` pixels (specks left where two shapes almost touch). */
+function dropSpecks(mask: Uint8Array, width: number, height: number, least: number): void {
+  const seen = new Uint8Array(mask.length);
+  const stack = new Int32Array(mask.length);
+  const members = new Int32Array(mask.length);
+  for (let start = 0; start < mask.length; start += 1) {
+    if (!mask[start] || seen[start]) continue;
     let top = 0; let size = 0;
-    stack[top++] = start; label[start] = id;
+    stack[top++] = start; seen[start] = 1;
     while (top > 0) {
-      const at = stack[--top]!;
-      size += 1;
+      const at = stack[--top]!; members[size++] = at;
       const x = at % width; const y = (at - x) / width;
-      for (let dy = -1; dy <= 1; dy += 1) {
-        for (let dx = -1; dx <= 1; dx += 1) {
-          if ((dx === 0 && dy === 0) || (!eight && dx !== 0 && dy !== 0)) continue;
-          const nx = x + dx; const ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
-          const next = ny * width + nx;
-          if (label[next] !== -1 || !on(next)) continue;
-          label[next] = id; stack[top++] = next;
-        }
+      for (let dy = -1; dy <= 1; dy += 1) for (let dx = -1; dx <= 1; dx += 1) {
+        const nx = x + dx; const ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+        const next = ny * width + nx;
+        if (mask[next] && !seen[next]) { seen[next] = 1; stack[top++] = next; }
       }
     }
-    sizes.push(size);
+    if (size < least) for (let i = 0; i < size; i += 1) mask[members[i]!] = 0;
   }
-  return { label, sizes };
 }
 
 /** Grows every line by `radius` pixels (a square brush). */
@@ -151,6 +141,154 @@ const vignette = (x: number, y: number, width: number, height: number): number =
   return Math.max(0, Math.min(1, (1.15 - d) / 0.35));
 };
 
+/** The picture reduced to `long` pixels on its longer side, by averaging, as red, green and blue planes. */
+function reduce(source: Raster, long: number): { r: Float32Array; g: Float32Array; b: Float32Array; width: number; height: number } {
+  const scale = Math.min(1, long / Math.max(source.width, source.height));
+  const width = Math.max(1, Math.round(source.width * scale));
+  const height = Math.max(1, Math.round(source.height * scale));
+  const r = new Float32Array(width * height); const g = new Float32Array(width * height); const b = new Float32Array(width * height);
+  const count = new Float32Array(width * height);
+  for (let y = 0; y < source.height; y += 1) {
+    const ty = Math.min(height - 1, Math.floor(y * height / source.height));
+    for (let x = 0; x < source.width; x += 1) {
+      const t = ty * width + Math.min(width - 1, Math.floor(x * width / source.width));
+      const j = (y * source.width + x) * 4;
+      const alpha = (source.data[j + 3] ?? 255) / 255;
+      r[t] += source.data[j]! * alpha + 255 * (1 - alpha); g[t] += source.data[j + 1]! * alpha + 255 * (1 - alpha); b[t] += source.data[j + 2]! * alpha + 255 * (1 - alpha); count[t] += 1;
+    }
+  }
+  for (let i = 0; i < r.length; i += 1) { const c = count[i] || 1; r[i] /= c; g[i] /= c; b[i] /= c; }
+  return { r, g, b, width, height };
+}
+
+/** Smooths flat areas but keeps the edges between them (a bilateral filter), so a shadow or a texture does not make lines. */
+function smoothKeepingEdges(planes: Float32Array[], width: number, height: number, radius: number, range: number, rounds: number): Float32Array[] {
+  let [r, g, b] = planes as [Float32Array, Float32Array, Float32Array];
+  const inv = 1 / (2 * range * range);
+  for (let round = 0; round < rounds; round += 1) {
+    const nr = new Float32Array(r.length); const ng = new Float32Array(r.length); const nb = new Float32Array(r.length);
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        const i = y * width + x;
+        let sr = 0; let sg = 0; let sb = 0; let sw = 0;
+        for (let dy = -radius; dy <= radius; dy += 1) {
+          const yy = Math.min(height - 1, Math.max(0, y + dy));
+          for (let dx = -radius; dx <= radius; dx += 1) {
+            const j = yy * width + Math.min(width - 1, Math.max(0, x + dx));
+            const d = (r[j]! - r[i]!) ** 2 + (g[j]! - g[i]!) ** 2 + (b[j]! - b[i]!) ** 2;
+            const w = Math.exp(-d * inv);
+            sr += r[j]! * w; sg += g[j]! * w; sb += b[j]! * w; sw += w;
+          }
+        }
+        nr[i] = sr / sw; ng[i] = sg / sw; nb[i] = sb / sw;
+      }
+    }
+    r = nr; g = ng; b = nb;
+  }
+  return [r, g, b];
+}
+
+/** Sorts the pixels into `k` groups of similar colour. Starting colours are picked far apart, with a fixed pattern, so the same photo always gives the same page. */
+function colourGroups(planes: Float32Array[], k: number): Uint8Array {
+  const [r, g, b] = planes as [Float32Array, Float32Array, Float32Array];
+  const total = r.length;
+  const step = Math.max(1, Math.floor(total / 12000));
+  const centres: number[][] = [[r[Math.floor(total / 2)]!, g[Math.floor(total / 2)]!, b[Math.floor(total / 2)]!]];
+  while (centres.length < k) {
+    let best = -1; let bestDistance = -1;
+    for (let i = 0; i < total; i += step) {
+      let nearest = Infinity;
+      for (const c of centres) nearest = Math.min(nearest, (r[i]! - c[0]!) ** 2 + (g[i]! - c[1]!) ** 2 + (b[i]! - c[2]!) ** 2);
+      if (nearest > bestDistance) { bestDistance = nearest; best = i; }
+    }
+    centres.push([r[best]!, g[best]!, b[best]!]);
+  }
+  const label = new Uint8Array(total);
+  for (let round = 0; round < 9; round += 1) {
+    const sum = centres.map(() => [0, 0, 0, 0]);
+    for (let i = 0; i < total; i += (round < 8 ? step : 1)) {
+      let best = 0; let bestDistance = Infinity;
+      for (let c = 0; c < centres.length; c += 1) { const d = (r[i]! - centres[c]![0]!) ** 2 + (g[i]! - centres[c]![1]!) ** 2 + (b[i]! - centres[c]![2]!) ** 2; if (d < bestDistance) { bestDistance = d; best = c; } }
+      label[i] = best; const s = sum[best]!; s[0]! += r[i]!; s[1]! += g[i]!; s[2]! += b[i]!; s[3]! += 1;
+    }
+    sum.forEach((s, c) => { if (s[3]! > 0) { centres[c]![0] = s[0]! / s[3]!; centres[c]![1] = s[1]! / s[3]!; centres[c]![2] = s[2]! / s[3]!; } });
+  }
+  return label;
+}
+
+/** Joins every patch smaller than `least` pixels to the neighbouring patch it shares the longest edge with, so only shapes big enough to colour are left. Returns how many shapes remain. */
+function mergeSmallPatches(label: Uint8Array, width: number, height: number, least: number): number {
+  const ids = new Int32Array(width * height);
+  let count = 0;
+  for (let pass = 0; pass < 6; pass += 1) {
+    ids.fill(-1);
+    const sizes: number[] = []; const owner: number[] = [];
+    const stack = new Int32Array(width * height);
+    for (let start = 0; start < ids.length; start += 1) {
+      if (ids[start] !== -1) continue;
+      const id = sizes.length; let top = 0; let size = 0;
+      stack[top++] = start; ids[start] = id;
+      while (top > 0) {
+        const at = stack[--top]!; size += 1;
+        const x = at % width; const y = (at - x) / width;
+        const visit = (next: number) => { if (ids[next] === -1 && label[next] === label[start]) { ids[next] = id; stack[top++] = next; } };
+        if (x > 0) visit(at - 1); if (x < width - 1) visit(at + 1); if (y > 0) visit(at - width); if (y < height - 1) visit(at + width);
+      }
+      sizes.push(size); owner.push(start);
+    }
+    count = sizes.filter((size) => size >= least).length;
+    const small = sizes.map((size, id) => (size < least ? id : -1)).filter((id) => id >= 0);
+    if (!small.length) return count;
+    // Shared edge length with each neighbouring label, for every small patch.
+    const edge = new Map<number, Map<number, number>>();
+    for (let i = 0; i < ids.length; i += 1) {
+      const a = ids[i]!; if (sizes[a]! >= least) continue;
+      const x = i % width;
+      for (const j of [x < width - 1 ? i + 1 : -1, i + width < ids.length ? i + width : -1, x > 0 ? i - 1 : -1, i - width >= 0 ? i - width : -1]) {
+        if (j < 0 || ids[j] === a) continue;
+        const m = edge.get(a) ?? new Map<number, number>(); m.set(label[j]!, (m.get(label[j]!) ?? 0) + 1); edge.set(a, m);
+      }
+    }
+    for (let i = 0; i < ids.length; i += 1) {
+      const m = edge.get(ids[i]!); if (!m) continue;
+      let best = label[i]!; let most = -1;
+      m.forEach((n, l) => { if (n > most) { most = n; best = l; } });
+      label[i] = best;
+    }
+  }
+  return count;
+}
+
+/** Lines between the shapes of a simplified picture, drawn at the picture's own size. */
+function shapeLines(source: Raster, options: LineOptions): { mask: Uint8Array; regions: number } {
+  const { width, height } = source;
+  const detail = options.detail;
+  const small = reduce(source, 640);
+  const [r, g, b] = smoothKeepingEdges([small.r, small.g, small.b], small.width, small.height, 3, 28, 2);
+  const label = colourGroups([r, g, b], { 1: 4, 2: 5, 3: 6, 4: 8, 5: 10 }[detail]);
+  const total = small.width * small.height;
+  const least = Math.max(6, Math.round(total * { 1: 0.02, 2: 0.011, 3: 0.0055, 4: 0.0028, 5: 0.0014 }[detail] * (options.clean ? 1 : 0.35)));
+  const regions = mergeSmallPatches(label, small.width, small.height, least);
+  // A thin line wherever two neighbouring pixels belong to different shapes, softened, then enlarged smoothly to the picture's size.
+  const edge = new Float32Array(total);
+  for (let y = 0; y < small.height; y += 1) for (let x = 0; x < small.width; x += 1) {
+    const i = y * small.width + x;
+    if ((x < small.width - 1 && label[i] !== label[i + 1]) || (y < small.height - 1 && label[i] !== label[i + small.width])) { edge[i] = 1; if (x < small.width - 1) edge[i + 1] = Math.max(edge[i + 1]!, 0.6); if (y < small.height - 1) edge[i + small.width] = Math.max(edge[i + small.width]!, 0.6); }
+  }
+  const soft = blur(edge, small.width, small.height, 1);
+  const mask = new Uint8Array(width * height);
+  for (let y = 0; y < height; y += 1) {
+    const fy = Math.min(small.height - 1.001, (y + 0.5) * small.height / height - 0.5); const y0 = Math.max(0, Math.floor(fy)); const ty = Math.max(0, fy - y0);
+    for (let x = 0; x < width; x += 1) {
+      const fx = Math.min(small.width - 1.001, (x + 0.5) * small.width / width - 0.5); const x0 = Math.max(0, Math.floor(fx)); const tx = Math.max(0, fx - x0);
+      const i = y0 * small.width + x0;
+      const v = soft[i]! * (1 - tx) * (1 - ty) + soft[i + 1]! * tx * (1 - ty) + soft[i + small.width]! * (1 - tx) * ty + soft[i + small.width + 1]! * tx * ty;
+      if (v > 0.2) mask[y * width + x] = 1;
+    }
+  }
+  return { mask, regions };
+}
+
 /** Makes the line art. `source` should already be scaled to a sensible size (a long side of about 1700 pixels is plenty for A4). */
 export function makeLineArt(source: Raster, options: LineOptions): LineResult {
   const { width, height } = source;
@@ -181,20 +319,13 @@ export function makeLineArt(source: Raster, options: LineOptions): LineResult {
     return { pixels: out, width, height, ink: covered / total, regions: 0, tooDetailed: false, tooPlain: covered / total < 0.01 };
   }
 
-  const fine = blur(grey, width, height, Math.max(1, short * BLUR[options.detail]));
-  const coarse = blur(grey, width, height, Math.max(2, short * BLUR[options.detail] * 3.2));
-  let mask: Uint8Array = new Uint8Array(total);
-  for (let i = 0; i < total; i += 1) mask[i] = fine[i]! - coarse[i]! < -THRESHOLD[options.detail] ? 1 : 0;
-
+  const lines = shapeLines(source, options);
+  let mask: Uint8Array = lines.mask;
   if (options.fade) {
     for (let i = 0; i < total; i += 1) { if (mask[i]) { const x = i % width; const y = (i - x) / width; if (vignette(x, y, width, height) < 0.4) mask[i] = 0; } }
   }
-  if (options.clean) {
-    const { label, sizes } = groups(width, height, (i) => mask[i] === 1, true);
-    const least = total * SPECK[options.detail];
-    for (let i = 0; i < total; i += 1) if (mask[i] && sizes[label[i]!]! < least) mask[i] = 0;
-  }
-  mask = thicken(mask, width, height, Math.round(short * LINE_RADIUS[options.thickness]));
+  if (options.clean) dropSpecks(mask, width, height, Math.round(total * 0.0006));
+  mask = thicken(mask, width, height, Math.max(0, Math.round(short * LINE_RADIUS[options.thickness]) - 1));
 
   let covered = 0;
   for (let i = 0; i < total; i += 1) {
@@ -205,12 +336,9 @@ export function makeLineArt(source: Raster, options: LineOptions): LineResult {
     } else paint(i, 0);
   }
 
-  // Count the shapes a child would colour: white areas big enough to put a crayon in.
-  const white = groups(width, height, (i) => mask[i] === 0, false);
-  const minShape = total * 0.00018;
-  const regions = white.sizes.filter((size) => size >= minShape).length;
-  const limit = { 1: 70, 2: 130, 3: 230, 4: 360, 5: 520 }[options.detail];
-  return { pixels: out, width, height, ink: covered / total, regions, tooDetailed: regions > limit || covered / total > 0.16, tooPlain: covered / total < 0.004 };
+  const regions = lines.regions;
+  const limit = { 1: 22, 2: 38, 3: 65, 4: 110, 5: 180 }[options.detail];
+  return { pixels: out, width, height, ink: covered / total, regions, tooDetailed: regions > limit || covered / total > 0.2, tooPlain: covered / total < 0.004 };
 }
 
 /** The size to work at: the long side limited to `longSide` pixels. */

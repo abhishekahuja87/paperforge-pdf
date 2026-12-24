@@ -39,7 +39,7 @@ export const DEFAULT_HANDWRITING: HandwritingSettings = { text: '', header: '', 
 export const MAX_PAGES = 40;
 export const MAX_CHARS = 8000;
 
-const LEVEL: Record<Neatness, number> = { neat: 0.35, natural: 1, messy: 1.5 };
+const LEVEL: Record<Neatness, number> = { neat: 0.12, natural: 1.1, messy: 2.7 };
 const FACTOR: Record<PenSize, number> = { small: 2.15, medium: 2.5, large: 2.9 };
 const RULE = '#bcd0ea';
 const MARGIN = '#e9a3a3';
@@ -131,7 +131,7 @@ export function buildHandwriting(settings: HandwritingSettings, face: OutlineFac
       const extra = 0;
       line.words.forEach((word) => {
         const sz = size * (1 + spread(0.045 * level));
-        items.push({ t: 'text', x: round(x), y: round(base + drift * ((x - left) / (right - left)) * 2 + spread(0.4 * level)), size: round(sz), text: word.text, c: pale(ink, Math.max(0, rand() * 0.16 * level)), font: 'hand' });
+        items.push({ t: 'text', x: round(x), y: round(base + drift * ((x - left) / (right - left)) * 2 + spread(0.4 * level)), size: round(sz), text: word.text, c: pale(ink, Math.max(0, Math.min(0.32, rand() * 0.14 * level))), font: 'hand' });
         x += word.width * (sz / size) + spaceWidth * (1 + spread(0.22 * level)) + extra;
       });
     }
