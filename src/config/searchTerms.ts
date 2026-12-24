@@ -237,6 +237,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'learn-the-clock': ['teach kids time', 'read analog clock', 'clock for children'],
   'kids-money-shop': ['play shop kids', 'indian rupee notes for kids', 'counting money for kids', 'giving change'],
   'greeting-card-maker-for-kids': ['diy card for kids', 'card making for kids', 'craft card printable', 'festival card to colour', 'rakhi card printable', 'happy diwali card kids', 'birthday card to colour and fold', 'greeting card template to print', 'kids craft cards india'],
+  'pop-up-card-printable': ['3d card for kids', 'pop up card craft', 'diy pop up birthday card', 'step by step pop up card', 'cut and fold card', 'paper craft card for kids', 'popup card template'],
   'envelope-template-printable': ['envelope pattern', 'how to make an envelope', 'paper envelope template', 'envelope net printable', 'make envelope at home', 'cut and fold envelope', 'envelope for card a6'],
   'colouring-greeting-card-printable': ['diwali colouring picture', 'festival colouring sheet', 'colouring sheet for kids free', 'rangoli and diya colouring', 'holi colouring sheet', 'eid mubarak colouring', 'colouring page with name', 'trace and colour'],
   'tambola-ticket-generator': ['housie tickets', 'bingo tickets printable', 'tambola number caller', 'tambola party', 'tambola number generator', 'housie ticket generator', 'tambola script'],

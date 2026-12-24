@@ -18,15 +18,18 @@ import { toFile } from '../../../lib/share/shareFile';
 import { useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
 import { MOTIFS, type MotifId } from '../../../lib/cards/motifs';
 import { OCCASIONS, occasionById } from '../../../lib/cards/occasions';
-import { ENVELOPES, buildCardSheets, buildColourSheet, buildEnvelopeSheet, type CardSettings, type ColourSettings, type EnvelopeSettings, type EnvelopeSize, type Frame, type Line } from '../../../lib/cards/layout';
+import { POPUPS, buildPopupCard, buildPopupSteps, type PopUp, type PopUpSettings, ENVELOPES, buildCardSheets, buildColourSheet, buildEnvelopeSheet, type CardSettings, type ColourSettings, type EnvelopeSettings, type EnvelopeSize, type Frame, type Line } from '../../../lib/cards/layout';
 
-export type CardsMode = 'card' | 'envelope' | 'colour';
+export type CardsMode = 'card' | 'envelope' | 'colour' | 'popup';
 
 const LINES = [{ value: 'fine', label: 'Thin' }, { value: 'normal', label: 'Medium' }, { value: 'thick', label: 'Thick (easy to colour)' }];
 const FRAMES = [{ value: 'none', label: 'None' }, { value: 'line', label: 'Plain line' }, { value: 'dots', label: 'Dots' }, { value: 'scallop', label: 'Scallops' }];
 const chip = (on: boolean): string => `min-h-10 rounded-lg border px-3 py-2 text-xs font-semibold transition ${on ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
 
-const TITLES: Record<CardsMode, string> = { card: 'greeting-card', envelope: 'envelope', colour: 'colouring-greeting' };
+/** What pops up for each occasion (a gift box when nothing fits better). */
+const POPUP_FOR: Record<string, PopUp> = { birthday: 'cake', diwali: 'star', holi: 'star', eid: 'star', newyear: 'star', congrats: 'star', mothers: 'heart', thanks: 'heart', getwell: 'heart', friends: 'heart', rakhi: 'gift', christmas: 'gift', fathers: 'gift', teachers: 'gift' };
+
+const TITLES: Record<CardsMode, string> = { card: 'greeting-card', envelope: 'envelope', colour: 'colouring-greeting', popup: 'pop-up-card' };
 
 /** The occasion buttons shared by the card and colouring pages. */
 const OccasionPicker: React.FC<{ value: string; onPick: (id: string) => void }> = ({ value, onPick }) => (
@@ -47,6 +50,7 @@ const CardsMaker: React.FC<{ mode: CardsMode }> = ({ mode }) => {
   const [card, setCard] = useState<CardSettings>({ fold: 'side', size: 'a6', frame: 'line', inside: 'lines', line: 'thick', motif: first.motif, greeting: first.greeting, message: first.ideas[0], to: '', from: '' });
   const [envelope, setEnvelope] = useState<EnvelopeSettings>({ size: 'a6', motif: 'none', address: true, stamp: true, from: true, line: 'thick' });
   const [colour, setColour] = useState<ColourSettings>({ page: 'a4', motif: first.motif, greeting: first.greeting, name: true, frame: 'scallop', line: 'thick' });
+  const [popup, setPopup] = useState<PopUpSettings>({ motif: first.motif, greeting: first.greeting, popup: POPUP_FOR.birthday, line: 'thick' });
   const [side, setSide] = useState<'outside' | 'inside'>('outside');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -57,6 +61,7 @@ const CardsMaker: React.FC<{ mode: CardsMode }> = ({ mode }) => {
     setOccasion(id);
     setCard((old) => ({ ...old, motif: next.motif, greeting: next.greeting, message: next.ideas[0] }));
     setColour((old) => ({ ...old, motif: next.motif, greeting: next.greeting }));
+    setPopup((old) => ({ ...old, motif: next.motif, greeting: next.greeting, popup: POPUP_FOR[id] ?? 'gift' }));
     setEnvelope((old) => (old.motif === 'none' ? old : { ...old, motif: next.motif }));
   };
 
@@ -64,10 +69,11 @@ const CardsMaker: React.FC<{ mode: CardsMode }> = ({ mode }) => {
   const sheets = useMemo(() => {
     if (mode === 'card') return cardSheets.inside ? [cardSheets.outside, cardSheets.inside] : [cardSheets.outside];
     if (mode === 'envelope') return [buildEnvelopeSheet(envelope)];
+    if (mode === 'popup') return [buildPopupCard(popup), buildPopupSteps()];
     return [buildColourSheet(colour)];
-  }, [mode, cardSheets, envelope, colour]);
-  const shown = mode === 'card' && side === 'inside' && cardSheets.inside ? cardSheets.inside : sheets[0];
-  const hasInside = mode === 'card' && cardSheets.inside !== null;
+  }, [mode, cardSheets, envelope, colour, popup]);
+  const shown = mode === 'card' && side === 'inside' && cardSheets.inside ? cardSheets.inside : mode === 'popup' && side === 'inside' ? sheets[1] : sheets[0];
+  const hasInside = (mode === 'card' && cardSheets.inside !== null) || mode === 'popup';
   const showSide = hasInside ? side : 'outside';
 
   const makePdf = async (): Promise<{ blob: Blob; name: string }> => ({ blob: pdfBlob(await buildPdfFromSheets(sheets, 'Greeting card')), name: generateFileName(TITLES[mode], 'pdf', { details: mode === 'card' ? `${occasion}-${card.fold}` : mode === 'envelope' ? envelope.size : occasion }) });
@@ -114,13 +120,19 @@ const CardsMaker: React.FC<{ mode: CardsMode }> = ({ mode }) => {
               <MakerSection step={1} title="Choose the occasion" summary={occasionLabel} openAlways openOnDesktop rememberAs="cards-occasion">
                 <OccasionPicker value={occasion} onPick={pick} />
               </MakerSection>
-              <MakerSection step={2} title="Check the words" summary={(mode === 'card' ? card.greeting : colour.greeting) || 'No greeting'} openAlways openOnDesktop rememberAs="cards-words">
+              <MakerSection step={2} title="Check the words" summary={(mode === 'card' ? card.greeting : mode === 'popup' ? popup.greeting : colour.greeting) || 'No greeting'} openAlways openOnDesktop rememberAs="cards-words">
                 <div className="space-y-3">
                   <label className="block text-xs font-semibold text-slate-700">Greeting (printed in grey, to trace over with a pen)
-                    <input type="text" maxLength={40} value={mode === 'card' ? card.greeting : colour.greeting} onChange={(event) => (mode === 'card' ? setCard({ ...card, greeting: event.target.value }) : setColour({ ...colour, greeting: event.target.value }))} className={fieldClass} />
+                    <input type="text" maxLength={40} value={mode === 'card' ? card.greeting : mode === 'popup' ? popup.greeting : colour.greeting} onChange={(event) => (mode === 'card' ? setCard({ ...card, greeting: event.target.value }) : mode === 'popup' ? setPopup({ ...popup, greeting: event.target.value }) : setColour({ ...colour, greeting: event.target.value }))} className={fieldClass} />
                   </label>
                   <AdvancedOptions showLabel="More choices" hideLabel="Fewer choices">
-                    {mode === 'card' ? (
+                    {mode === 'popup' ? (
+                      <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
+                        <div className="space-y-1 md:col-span-2"><p className="text-xs font-semibold text-slate-700">What pops up</p><ChoiceButtons label="What pops up" value={popup.popup} onChange={(value) => setPopup({ ...popup, popup: value as PopUp })} options={POPUPS.map((item) => ({ value: item.id, label: item.label }))} /></div>
+                        <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Line thickness</p><ChoiceButtons label="Line thickness" value={popup.line} onChange={(value) => setPopup({ ...popup, line: value as Line })} options={LINES} /></div>
+                        <div className="space-y-1 md:col-span-2"><p className="text-xs font-semibold text-slate-700">Picture on the back wall</p><MotifPicker value={popup.motif} onPick={(motif) => setPopup({ ...popup, motif })} /></div>
+                      </div>
+                    ) : mode === 'card' ? (
                       <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
                         <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">How it folds</p>
                           <ChoiceButtons label="Fold" value={card.fold} onChange={(value) => { setCard({ ...card, fold: value as CardSettings['fold'], inside: value === 'top' ? 'none' : card.inside === 'none' ? 'lines' : card.inside }); setSide('outside'); }} options={[{ value: 'side', label: 'Opens like a book' }, { value: 'top', label: 'Opens upwards' }]} />
@@ -173,6 +185,11 @@ const CardsMaker: React.FC<{ mode: CardsMode }> = ({ mode }) => {
             'For the inside page, print page 2 on the back of page 1, turning the paper over like the page of a book. Or print it on its own and write by hand.',
             'Colour the front with pencils or felt pens, and trace over the grey letters with a darker pen.',
             'Nothing you type leaves your device and nothing is saved.',
+          ] : mode === 'popup' ? [
+            'Print both pages at 100% (Actual size). Page 2 shows each step with a picture.',
+            'Colour page 1 while it is flat, then cut the two red lines. Ask a grown-up to help with the scissors.',
+            'Fold the card in half with the pictures inside, crease the strip forward and back, then push it through toward you.',
+            'Nothing you type leaves your device and nothing is saved.',
           ] : mode === 'envelope' ? [
             'Print at 100% (Actual size), colour the front if you like, and cut along the solid lines.',
             'Fold every flap backwards, away from you, along the dashed lines. Glue the side flaps under the bottom flap.',
@@ -191,7 +208,7 @@ const CardsMaker: React.FC<{ mode: CardsMode }> = ({ mode }) => {
             size={sizeLabel}
             controls={hasInside ? (
               <span className="flex gap-1" role="group" aria-label="Preview side">
-                {(['outside', 'inside'] as const).map((value) => <button key={value} type="button" aria-pressed={showSide === value} onClick={() => setSide(value)} className={`h-8 rounded-md border px-2 text-[11px] font-semibold ${showSide === value ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{value === 'outside' ? 'Outside' : 'Inside'}</button>)}
+                {(['outside', 'inside'] as const).map((value) => <button key={value} type="button" aria-pressed={showSide === value} onClick={() => setSide(value)} className={`h-8 rounded-md border px-2 text-[11px] font-semibold ${showSide === value ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{value === 'outside' ? (mode === 'popup' ? 'Card' : 'Outside') : (mode === 'popup' ? 'How to make it' : 'Inside')}</button>)}
               </span>
             ) : undefined}
             actions={(
@@ -199,7 +216,7 @@ const CardsMaker: React.FC<{ mode: CardsMode }> = ({ mode }) => {
                 onDownload={() => void download()}
                 busy={busy}
                 pages={sheets.length}
-                onPrint={() => printAs(TITLES[mode], { details: mode === 'card' ? `${occasion}-${showSide}` : mode === 'envelope' ? envelope.size : occasion })}
+                onPrint={() => printAs(TITLES[mode], { details: mode === 'card' || mode === 'popup' ? `${occasion}-${showSide}` : mode === 'envelope' ? envelope.size : occasion })}
                 share={<ShareFileButton iconOnly className={iconButton} getFile={async () => { const { blob, name } = await makePdf(); return toFile(blob, name); }} />}
               />
             )}

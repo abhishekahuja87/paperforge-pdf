@@ -1,5 +1,6 @@
 import type { Item, Sheet } from '../paper/geometry';
 import { motifItems, type MotifId } from './motifs';
+import { makePen } from './pen';
 
 export type Fold = 'side' | 'top';
 export type Frame = 'none' | 'line' | 'dots' | 'scallop';
@@ -190,4 +191,118 @@ export function buildColourSheet(s: ColourSettings): Sheet {
     items.push({ t: 'line', x1: round(width * 0.14 + 26), y1: round(height - 20.5), x2: round(width * 0.86), y2: round(height - 20.5), w: 0.3, c: '#9a9a9a' });
   }
   return sheet(width, height, items);
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Pop-up card: one A4 sheet with two slits across the fold. The strip between the slits is pushed through to make a box that stands up.
+
+export type PopUp = 'cake' | 'gift' | 'heart' | 'star';
+export const POPUPS: { id: PopUp; label: string }[] = [{ id: 'cake', label: 'Cake' }, { id: 'gift', label: 'Gift box' }, { id: 'heart', label: 'Heart' }, { id: 'star', label: 'Star' }];
+export interface PopUpSettings { motif: MotifId; greeting: string; popup: PopUp; line: Line }
+
+const CUT = '#d62828';
+const CREASE = '#2a6fdb';
+const text = (x: number, y: number, size: number, value: string, c = '#555555', anchor: 'start' | 'middle' | 'end' = 'start', bold = false): Item => ({ t: 'text', x: round(x), y: round(y), size, text: value, c, anchor, bold, font: 'rounded' });
+const seg = (x1: number, y1: number, x2: number, y2: number, w: number, c: string, dash?: [number, number]): Item => ({ t: 'line', x1: round(x1), y1: round(y1), x2: round(x2), y2: round(y2), w, c, dash });
+
+/** A pair of scissors with the blades pointing down from (x, y). */
+function scissors(x: number, y: number, s = 1, c = CUT): Item[] {
+  const items: Item[] = [];
+  for (const side of [-1, 1]) {
+    items.push({ t: 'ring', x: round(x + side * 3.4 * s), y: round(y - 7.5 * s), r: round(2.3 * s), w: 0.6, c });
+    items.push(seg(x + side * 3.4 * s, y - 5.4 * s, x - side * 1.6 * s, y + 8 * s, 0.7, c));
+    items.push(seg(x + side * 3.4 * s, y - 5.4 * s, x + side * 1.2 * s, y - 0.2 * s, 0.7, c));
+  }
+  items.push({ t: 'dot', x: round(x), y: round(y), r: 0.7, c });
+  return items;
+}
+
+/** One letter under another, for a word written down the page. */
+const stacked = (x: number, y: number, word: string, c: string): Item[] => Array.from(word).map((ch, i) => text(x, y + i * 4.6, 10, ch, c, 'middle', true));
+
+function popupFaces(kind: PopUp, x1: number, x2: number, c: number, d: number, weight: number): Item[] {
+  const pen = makePen(0, 0, 1, INK, weight);
+  const mid = (x1 + x2) / 2; const w = x2 - x1;
+  if (kind === 'cake') {
+    const n = 8; const r = w / n / 2;
+    for (let i = 0; i < n; i += 1) pen.arc(x1 + r + i * 2 * r, c, r, 0, 180);
+    [[0.18, 0.55], [0.4, 0.8], [0.62, 0.5], [0.82, 0.78], [0.3, 0.35], [0.7, 0.3]].forEach(([u, v]) => pen.circle(x1 + w * u, c + d * v, 1.8));
+    [-17, 0, 17].forEach((dx) => { pen.circle(mid + dx, c - d / 2, 3.6); pen.dot(mid + dx, c - d / 2, 0.9); });
+    pen.line([x1 + 4, c - d * 0.82], [x2 - 4, c - d * 0.82]);
+  } else if (kind === 'gift') {
+    pen.line([mid - 4, c], [mid - 4, c + d]); pen.line([mid + 4, c], [mid + 4, c + d]);
+    pen.line([mid - 4, c - d], [mid - 4, c]); pen.line([mid + 4, c - d], [mid + 4, c]);
+    pen.ellipse(mid - 9, c - d / 2, 8, 4.5, -25); pen.ellipse(mid + 9, c - d / 2, 8, 4.5, 25); pen.circle(mid, c - d / 2, 2.6);
+    pen.star(x1 + 12, c + d * 0.5, 4, 1.8); pen.star(x2 - 12, c + d * 0.5, 4, 1.8);
+  } else if (kind === 'heart') {
+    pen.heart(mid, c + d * 0.48, 15); pen.heart(x1 + 9, c + d * 0.3, 4); pen.heart(x2 - 9, c + d * 0.7, 4);
+    [-18, 0, 18].forEach((dx) => pen.circle(mid + dx, c - d / 2, 3));
+  } else {
+    pen.star(mid, c + d * 0.5, 15, 6.5, 5); pen.star(x1 + 9, c + d * 0.25, 4, 1.8); pen.star(x2 - 9, c + d * 0.75, 4, 1.8);
+    [-18, 0, 18].forEach((dx) => pen.star(mid + dx, c - d / 2, 5, 2.2, 5));
+  }
+  return pen.items;
+}
+
+/** Page 1 of a pop-up card: colour it, cut the two red lines, fold it in half and push the strip through. */
+export function buildPopupCard(s: PopUpSettings): Sheet {
+  const W = 210; const H = 297; const c = H / 2; const d = 34; const x1 = 71; const x2 = 139; const mid = W / 2;
+  const weight = LINE_MM[s.line];
+  const items: Item[] = [];
+  // Back wall (top half): greeting to trace and the picture.
+  items.push(...greetingItems(s.greeting, { x: 0, y: 0, w: W, h: c }, 6, 24, 22));
+  items.push(...motifItems(s.motif, mid, 70, 46, INK, weight));
+  // The strip that pops up: its two halves.
+  items.push(...popupFaces(s.popup, x1, x2, c, d, weight));
+  // Lines: cut (red dashes + scissors), fold (blue), creases (grey).
+  items.push(seg(0, c, x1, c, 0.5, CREASE, [4, 2]), seg(x2, c, W, c, 0.5, CREASE, [4, 2]), seg(x1, c, x2, c, 0.4, CREASE, [4, 2]));
+  items.push(seg(x1, c - d, x2, c - d, 0.35, '#8a8a8a', [1.5, 1.5]), seg(x1, c + d, x2, c + d, 0.35, '#8a8a8a', [1.5, 1.5]));
+  for (const x of [x1, x2]) items.push(seg(x, c - d, x, c + d, 0.7, CUT, [4, 2]));
+  items.push(...scissors(x1, c - d - 12, 0.9), ...scissors(x2, c - d - 12, 0.9));
+  items.push(...stacked(x1 - 6, c - d + 6, 'CUT', CUT), ...stacked(x2 + 6, c - d + 6, 'CUT', CUT));
+  // Little helpers written on the page.
+  items.push(text(6, c - 2, 8, 'fold the card here', CREASE), text(x1 - 4 - 12, c - d / 2 + 2, 8, 'top', '#8a8a8a', 'end'), text(x1 - 4 - 12, c + d / 2 + 2, 8, 'front', '#8a8a8a', 'end'));
+  items.push(text(x2 + 18, c - d / 2 + 2, 8, 'colour the top', '#8a8a8a'), text(x2 + 18, c + d / 2 + 2, 8, 'colour the front', '#8a8a8a'));
+  items.push(text(mid, c - d - 12, 8, 'cut only on the red lines', CUT, 'middle'));
+  items.push(text(mid, c + d + 10, 8, 'the grey dotted lines are creases', '#8a8a8a', 'middle'));
+  // Floor: space for a message and a name.
+  items.push(text(mid, c + d + 38, 11, 'Write your message on the cover', '#555555', 'middle'));
+  items.push(seg(32, 262, W - 32, 262, 0.3, '#9a9a9a'), text(32, 270, 9, 'From:', '#555555'));
+  // Key.
+  items.push(seg(20, 285, 34, 285, 0.7, CUT, [4, 2]), text(37, 286.5, 8, 'cut', CUT), seg(60, 285, 74, 285, 0.5, CREASE, [4, 2]), text(77, 286.5, 8, 'fold', CREASE), seg(98, 285, 112, 285, 0.35, '#8a8a8a', [1.5, 1.5]), text(115, 286.5, 8, 'crease', '#8a8a8a'));
+  return sheet(W, H, items);
+}
+
+const wrapLines = (value: string, max: number): string[] => wrapWords(value, max);
+
+/** A small side view: the back wall goes up, the floor goes forward, and the box stands where they meet. */
+function sideView(x: number, y: number, k: number, box: boolean, arrow: boolean): Item[] {
+  const items: Item[] = [seg(x, y, x, y - 24 * k, 0.8, INK), seg(x, y, x + 30 * k, y, 0.8, INK)];
+  if (box) items.push(seg(x, y - 12 * k, x + 12 * k, y - 12 * k, 0.8, CUT), seg(x + 12 * k, y - 12 * k, x + 12 * k, y, 0.8, CUT));
+  if (arrow) items.push(seg(x + 28 * k, y - 22 * k, x + 18 * k, y - 8 * k, 0.6, CREASE), seg(x + 18 * k, y - 8 * k, x + 18 * k, y - 13 * k, 0.6, CREASE), seg(x + 18 * k, y - 8 * k, x + 23 * k, y - 9 * k, 0.6, CREASE));
+  return items;
+}
+
+/** Page 2: six small pictures with a few words each. */
+export function buildPopupSteps(): Sheet {
+  const W = 210; const H = 297;
+  const items: Item[] = [text(W / 2, 20, 22, 'How to make your pop-up card', '#2f2f2f', 'middle', true), text(W / 2, 29, 10, 'Ask a grown-up to help with the scissors. Go slowly.', '#666666', 'middle')];
+  const steps: { head: string; body: string; art: (x: number, y: number) => Item[] }[] = [
+    { head: 'Colour it first', body: 'It is easier to colour the page while it is flat. Colour the picture, the top and the front.', art: (x, y) => [seg(x + 8, y + 26, x + 38, y + 6, 4, '#e0a030'), seg(x + 38, y + 6, x + 42, y + 2, 4, '#555555'), { t: 'rect', x: x + 46, y: y + 6, w: 26, h: 20, c: '#ffffff' }, ...[0, 1, 2].map((i): Item => seg(x + 48, y + 9 + i * 6, x + 70, y + 9 + i * 6, 0.6, '#9a9a9a'))] },
+    { head: 'Cut the red lines', body: 'Cut only on the two red dashed lines. Stop where the line stops.', art: (x, y) => [seg(x + 8, y, x + 72, y, 0.7, INK), seg(x + 72, y, x + 72, y + 34, 0.7, INK), seg(x + 72, y + 34, x + 8, y + 34, 0.7, INK), seg(x + 8, y + 34, x + 8, y, 0.7, INK), seg(x + 8, y + 17, x + 72, y + 17, 0.5, CREASE, [3, 1.5]), seg(x + 30, y + 7, x + 30, y + 27, 0.9, CUT, [3, 1.5]), seg(x + 50, y + 7, x + 50, y + 27, 0.9, CUT, [3, 1.5]), ...scissors(x + 40, y - 4, 0.8)] },
+    { head: 'Fold it in half', body: 'Fold along the blue line, with the pictures on the inside. Press the fold flat.', art: (x, y) => [seg(x + 4, y + 6, x + 34, y + 6, 0.7, INK), seg(x + 34, y + 6, x + 34, y + 34, 0.7, INK), seg(x + 34, y + 34, x + 4, y + 34, 0.7, INK), seg(x + 4, y + 34, x + 4, y + 6, 0.7, INK), seg(x + 4, y + 20, x + 34, y + 20, 0.5, CREASE, [3, 1.5]), seg(x + 40, y + 20, x + 52, y + 20, 0.8, CREASE), seg(x + 49, y + 17, x + 52, y + 20, 0.8, CREASE), seg(x + 49, y + 23, x + 52, y + 20, 0.8, CREASE), seg(x + 56, y + 20, x + 76, y + 20, 0.7, INK), seg(x + 76, y + 20, x + 76, y + 34, 0.7, INK), seg(x + 76, y + 34, x + 56, y + 34, 0.7, INK), seg(x + 56, y + 34, x + 56, y + 20, 0.7, INK)] },
+    { head: 'Make the creases', body: 'With the card still folded, push the strip forward, then back. This makes it bend in the right places.', art: (x, y) => [seg(x + 10, y + 10, x + 70, y + 10, 0.7, INK), seg(x + 70, y + 10, x + 70, y + 32, 0.7, INK), seg(x + 70, y + 32, x + 10, y + 32, 0.7, INK), seg(x + 10, y + 32, x + 10, y + 10, 0.7, INK), seg(x + 30, y + 10, x + 30, y + 18, 0.9, CUT), seg(x + 50, y + 10, x + 50, y + 18, 0.9, CUT), seg(x + 30, y + 18, x + 50, y + 18, 0.5, '#8a8a8a', [1.5, 1.5]), seg(x + 40, y + 4, x + 40, y + 16, 0.7, CREASE), seg(x + 37, y + 7, x + 40, y + 4, 0.7, CREASE), seg(x + 43, y + 7, x + 40, y + 4, 0.7, CREASE)] },
+    { head: 'Push the strip through', body: 'Open the card a little. Push the strip toward you, like pushing a door open. A box appears.', art: (x, y) => sideView(x + 12, y + 34, 1.3, true, true) },
+    { head: 'Close, press, open', body: 'Close the card and press it flat so the box learns its shape. Open it, and it stands up!', art: (x, y) => [seg(x + 6, y + 30, x + 38, y + 30, 0.8, INK), seg(x + 6, y + 30, x + 6, y + 12, 0.8, INK), seg(x + 6, y + 12, x + 38, y + 12, 0.8, INK), seg(x + 38, y + 12, x + 38, y + 30, 0.8, INK), seg(x + 44, y + 21, x + 54, y + 21, 0.8, CREASE), seg(x + 51, y + 18, x + 54, y + 21, 0.8, CREASE), seg(x + 51, y + 24, x + 54, y + 21, 0.8, CREASE), ...sideView(x + 58, y + 32, 0.6, true, false)] },
+  ];
+  steps.forEach((step, i) => {
+    const col = i % 2; const row = Math.floor(i / 2);
+    const x = 14 + col * 98; const y = 40 + row * 76;
+    items.push({ t: 'ring', x: round(x + 5), y: round(y + 5), r: 5, w: 0.8, c: CUT }, text(x + 5, y + 8.6, 12, String(i + 1), CUT, 'middle', true), text(x + 14, y + 8, 13, step.head, '#2f2f2f', 'start', true));
+    items.push(...step.art(x + 2, y + 24));
+    wrapLines(step.body, 36).slice(0, 4).forEach((line, j) => items.push(text(x, y + 62 + j * 4.6, 9, line, '#555555')));
+  });
+  items.push(text(W / 2, 275, 10, 'Lost? Look at the picture on page 1: red = cut, blue = fold, grey dots = crease.', '#666666', 'middle'));
+  items.push(text(W / 2, 283, 10, 'The pop-up box is made from the strip between the red lines.', '#666666', 'middle'));
+  return sheet(W, H, items);
 }
