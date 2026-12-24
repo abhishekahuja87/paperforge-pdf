@@ -18,7 +18,8 @@ import { toFile } from '../../../lib/share/shareFile';
 import { useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
 import { MOTIFS, type MotifId } from '../../../lib/cards/motifs';
 import { OCCASIONS, occasionById } from '../../../lib/cards/occasions';
-import { POPUPS, buildPopupCard, buildPopupSteps, type PopUp, type PopUpSettings, ENVELOPES, buildCardSheets, buildColourSheet, buildEnvelopeSheet, type CardSettings, type ColourSettings, type EnvelopeSettings, type EnvelopeSize, type Frame, type Line } from '../../../lib/cards/layout';
+import type { Sheet } from '../../../lib/paper/geometry';
+import { POPUPS, buildEnvelopeSteps, buildPopupCard, buildPopupSteps, type PopUp, type PopUpSettings, ENVELOPES, buildCardSheets, buildColourSheet, buildEnvelopeSheet, type CardSettings, type ColourSettings, type EnvelopeSettings, type EnvelopeSize, type Frame, type Line } from '../../../lib/cards/layout';
 
 export type CardsMode = 'card' | 'envelope' | 'colour' | 'popup';
 
@@ -51,7 +52,7 @@ const CardsMaker: React.FC<{ mode: CardsMode }> = ({ mode }) => {
   const [envelope, setEnvelope] = useState<EnvelopeSettings>({ size: 'a6', motif: 'none', address: true, stamp: true, from: true, line: 'normal' });
   const [colour, setColour] = useState<ColourSettings>({ page: 'a4', motif: first.motif, greeting: first.greeting, name: true, frame: 'scallop', line: 'normal' });
   const [popup, setPopup] = useState<PopUpSettings>({ motif: first.motif, greeting: first.greeting, popup: POPUP_FOR.birthday, line: 'normal' });
-  const [side, setSide] = useState<'outside' | 'inside'>('outside');
+  const [side, setSide] = useState<string>('outside');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   useShowPreviewOnArrival('cards-print');
@@ -66,15 +67,16 @@ const CardsMaker: React.FC<{ mode: CardsMode }> = ({ mode }) => {
   };
 
   const cardSheets = useMemo(() => buildCardSheets(card), [card]);
-  const sheets = useMemo(() => {
-    if (mode === 'card') return cardSheets.inside ? [cardSheets.outside, cardSheets.inside] : [cardSheets.outside];
-    if (mode === 'envelope') return [buildEnvelopeSheet(envelope)];
-    if (mode === 'popup') return [buildPopupCard(popup), buildPopupSteps()];
-    return [buildColourSheet(colour)];
+  /** The pages of the PDF, and what the preview can show: the sheet itself, an inside page and a how-to page. */
+  const views = useMemo((): { id: string; label: string; sheet: Sheet }[] => {
+    if (mode === 'card') return [{ id: 'outside', label: 'Outside', sheet: cardSheets.outside }, ...(cardSheets.inside ? [{ id: 'inside', label: 'Inside', sheet: cardSheets.inside }] : []), { id: 'steps', label: 'How to make it', sheet: cardSheets.steps }];
+    if (mode === 'envelope') return [{ id: 'outside', label: 'Envelope', sheet: buildEnvelopeSheet(envelope) }, { id: 'steps', label: 'How to make it', sheet: buildEnvelopeSteps() }];
+    if (mode === 'popup') return [{ id: 'outside', label: 'Card', sheet: buildPopupCard(popup) }, { id: 'steps', label: 'How to make it', sheet: buildPopupSteps() }];
+    return [{ id: 'outside', label: 'Page', sheet: buildColourSheet(colour) }];
   }, [mode, cardSheets, envelope, colour, popup]);
-  const shown = mode === 'card' && side === 'inside' && cardSheets.inside ? cardSheets.inside : mode === 'popup' && side === 'inside' ? sheets[1] : sheets[0];
-  const hasInside = (mode === 'card' && cardSheets.inside !== null) || mode === 'popup';
-  const showSide = hasInside ? side : 'outside';
+  const sheets = views.map((view) => view.sheet);
+  const showSide = views.some((view) => view.id === side) ? side : 'outside';
+  const shown = (views.find((view) => view.id === showSide) ?? views[0]).sheet;
 
   const makePdf = async (): Promise<{ blob: Blob; name: string }> => ({ blob: pdfBlob(await buildPdfFromSheets(sheets, 'Greeting card')), name: generateFileName(TITLES[mode], 'pdf', { details: mode === 'card' ? `${occasion}-${card.fold}` : mode === 'envelope' ? envelope.size : occasion }) });
   const download = async (): Promise<void> => {
@@ -206,9 +208,9 @@ const CardsMaker: React.FC<{ mode: CardsMode }> = ({ mode }) => {
         <div className="order-1 min-w-0 lg:order-2">
           <MakerPreview
             size={sizeLabel}
-            controls={hasInside ? (
-              <span className="flex gap-1" role="group" aria-label="Preview side">
-                {(['outside', 'inside'] as const).map((value) => <button key={value} type="button" aria-pressed={showSide === value} onClick={() => setSide(value)} className={`h-8 rounded-md border px-2 text-[11px] font-semibold ${showSide === value ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{value === 'outside' ? (mode === 'popup' ? 'Card' : 'Outside') : (mode === 'popup' ? 'How to make it' : 'Inside')}</button>)}
+            controls={views.length > 1 ? (
+              <span className="flex gap-1" role="group" aria-label="Preview page">
+                {views.map((view) => <button key={view.id} type="button" aria-pressed={showSide === view.id} onClick={() => setSide(view.id)} className={`h-8 rounded-md border px-2 text-[11px] font-semibold ${showSide === view.id ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{view.label}</button>)}
               </span>
             ) : undefined}
             actions={(
