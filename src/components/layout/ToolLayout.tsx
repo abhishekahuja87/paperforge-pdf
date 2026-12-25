@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AdBanner } from '../common/AdBanner';
 import { PageMetadata } from '../common/PageMetadata';
-import { ArrowLeft, Maximize2 } from 'lucide-react';
+import { ArrowLeft, Focus } from 'lucide-react';
+import { ShareHeaderButtons, ShareMoreMenu, ShareTopLinks, ShareTrialSwitcher, useShareTrial } from '../common/ShareTrial';
 import { Link, useLocation } from 'react-router-dom';
 import { ToolArticle } from '../common/ToolArticle';
 import { RelatedTools } from '../common/RelatedTools';
@@ -50,6 +51,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
   const isWorkshop = appearance === 'workshop';
   const widePage = useWidePageClass();
   const pinned = usePinnedPreview();
+  const shareTrial = useShareTrial(pinned);
   const parent = hubForTool(pathname.replace(/^\/+|\/+$/g, ''));
   const { active: focusOn, setFocus, registerToolPage } = useFocusMode();
   const [guideShowsArticle, setGuideShowsArticle] = useState(false);
@@ -104,6 +106,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
                 {parent ? parent.label : t('allTools')}
               </Link>
               <PromisePill toolId={pathname.replace(/^\/+|\/+$/g, '')} />
+              {shareTrial === 'links' && <ShareTopLinks title={title} />}
             </div>
             {/* The title may shrink and wrap long words; when it and the buttons do not fit on one line (long titles on a
                 phone), the buttons move below it instead of pushing past the screen edge. */}
@@ -111,14 +114,16 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
               <h1 lang={contentLanguage} className="min-w-0 flex-[1_1_14rem] text-2xl font-black leading-tight tracking-[-0.03em] text-stone-900 [overflow-wrap:anywhere] sm:text-3xl">{title}</h1>
               <div className="ml-auto flex max-w-full shrink-0 flex-wrap items-center justify-end gap-2">
               <PinToolButton path={pathname} />
+              {shareTrial === 'buttons' && <ShareHeaderButtons title={title} />}
               <button
                 type="button"
                 onClick={() => setFocus(true)}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition hover:border-stone-500 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 print:hidden"
               >
-                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <Focus className="h-3.5 w-3.5" aria-hidden="true" />
                 {t('focusMode', { defaultValue: 'Focus mode' })}
               </button>
+              {shareTrial === 'menu' && <ShareMoreMenu title={title} />}
               </div>
             </div>
             <p lang={contentLanguage} className="max-w-3xl text-base leading-6 text-stone-600">{subtitle}</p>
@@ -135,7 +140,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
         {/* Main Tool Functional Area */}
         <div lang={controlsLanguage} className={isWorkshop ? `tool-workshop-controls mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? widePage : 'max-w-3xl'}` : 'w-full'}><ShareBarContext.Provider value={setHasLinkBar}>{children}</ShareBarContext.Provider></div>
 
-        {!focusOn && !hasLinkBar && isWorkshop && <div className={`mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? widePage : 'max-w-3xl'}`}><ShareToolBar title={title} /></div>}
+        {!focusOn && !hasLinkBar && isWorkshop && shareTrial === 'today' && <div className={`mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? widePage : 'max-w-3xl'}`}><ShareToolBar title={title} /></div>}
 
         {/* Everything foldable sits in one accordion. A guide lists the written sections together with its
             questions; with no guide, the article shows on its own. */}
@@ -152,6 +157,8 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
             </div>
           </GuideRegistryContext.Provider>
         )}
+        {!focusOn && !hasLinkBar && isWorkshop && shareTrial === 'end' && <ShareToolBar title={title} />}
+        {import.meta.env.DEV && pinned && <ShareTrialSwitcher trial={shareTrial} />}
 
         {!focusOn && (
         <section
