@@ -88,8 +88,8 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
                   // number, so narrow cards are not indented by the number's width (25 Dec).
                   <li key={step.title} className="rounded-xl border border-stone-200 bg-white p-4">
                     <p className="flex items-start gap-2.5 text-sm font-extrabold text-stone-900">
-                      <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-stone-800 text-xs font-bold text-white">{index + 1}</span>
-                      <span className="pt-1">{step.title}</span>
+                      <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-stone-800 text-[11px] font-bold text-white">{index + 1}</span>
+                      <span className="pt-0.5">{step.title}</span>
                     </p>
                     <p className="mt-2 text-[13px] leading-6 text-stone-600">{step.description}</p>
                   </li>
