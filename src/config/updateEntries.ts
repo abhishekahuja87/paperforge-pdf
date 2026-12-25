@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/',
+    tool: 'All tools',
+    title: 'The last older buttons now match the rest',
+    summary: 'Buttons and hints in the older tools, the presenter start screen, the menu board, the JSON viewer and the document studio now use the same 40px buttons and 12px text as every other tool.',
+  },
+  {
+    date: '2026-12-25',
     path: '/random-name-picker',
     tool: 'Random Name Picker',
     title: 'Opens with sample names, picks in the panel',

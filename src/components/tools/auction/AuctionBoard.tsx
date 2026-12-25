@@ -76,7 +76,7 @@ export const AuctionBoard: React.FC = () => {
           </div>
           <div className="min-w-0 flex-1 basis-40">
             <p className="truncate text-sm font-extrabold text-slate-900">{state.title || ui.top.untitled}</p>
-            <p className="hidden truncate text-[11px] text-slate-500 lg:block">{[eventDates(state).line, state.organisers, ui.top.saved].filter(Boolean).join(' · ')}</p>
+            <p className="hidden truncate text-xs text-slate-500 lg:block">{[eventDates(state).line, state.organisers, ui.top.saved].filter(Boolean).join(' · ')}</p>
           </div>
           <div className="ml-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
             <button type="button" onClick={undo} disabled={past.length === 0} className={btn}><Undo2 className="h-3 w-3" aria-hidden="true" />{ui.top.undo}</button>

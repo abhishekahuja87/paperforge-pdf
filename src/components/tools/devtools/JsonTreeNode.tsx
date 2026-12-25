@@ -78,9 +78,9 @@ export const JsonTreeNode: React.FC<NodeProps> = ({ label, value, keys, kinds, d
     children = (
       <div role="group" className="ml-[7px] border-l border-slate-200 pl-3">
         {drawn}
-        {stopped && <p className="py-1 text-[11px] text-slate-500">Too many rows to show at once. Collapse something above, or use search to jump to what you need.</p>}
+        {stopped && <p className="py-1 text-xs text-slate-500">Too many rows to show at once. Collapse something above, or use search to jump to what you need.</p>}
         {!stopped && entries.length > visible && (
-          <button type="button" onClick={() => ctx.showMore(key)} className="my-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">
+          <button type="button" onClick={() => ctx.showMore(key)} className="my-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
             Show {Math.min(PAGE, entries.length - visible).toLocaleString('en-IN')} more of {(entries.length - visible).toLocaleString('en-IN')} left
           </button>
         )}

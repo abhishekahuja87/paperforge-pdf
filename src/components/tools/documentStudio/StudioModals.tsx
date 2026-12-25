@@ -431,30 +431,30 @@ export const PageEditorModal: React.FC<ModalProps & {
                   ['bottom', 'Bottom'],
                   ['left', 'Left'],
                 ] as const).map(([edge, label]) => (
-                  <label key={edge} className="block text-[10px] text-slate-500">
+                  <label key={edge} className="block text-xs text-slate-500">
                     <span className="mb-1 flex justify-between"><span>{label}</span><span>{Math.round(draft.crop[edge] * 100)}%</span></span>
                     <input type="range" min="0" max="0.45" step="0.01" value={draft.crop[edge]} onChange={(event) => updateCrop(edge, Number(event.target.value))} className="w-full accent-indigo-600" />
                   </label>
                 ))}
-                <button type="button" onClick={resetCrop} className="text-[10px] font-semibold text-indigo-600 hover:text-indigo-800">{ui.resetCrop}</button>
+                <button type="button" onClick={resetCrop} className="text-xs font-semibold text-indigo-600 hover:text-indigo-800">{ui.resetCrop}</button>
               </div>
             </section>
 
             <section className="space-y-2 border-t border-slate-100 pt-3">
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">{ui.redactBlackout}</h3>
-                <p className="mt-1 text-[10px] leading-relaxed text-slate-500">{ui.selectTextOnADigital}</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500">{ui.selectTextOnADigital}</p>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <button type="button" disabled={!preview?.textRegions.length || isLoading} onClick={() => { setBlackoutMode(false); setSelectedTextIds([]); }} className={ACTION_BUTTON}>{ui.selectText}</button>
                 <button type="button" onClick={() => { setBlackoutMode((current) => !current); setSelectedTextIds([]); }} className={`${ACTION_BUTTON} ${blackoutMode ? 'border-rose-400 bg-rose-50 text-rose-700' : ''}`}><Scissors className="h-3.5 w-3.5" />{blackoutMode ? 'Drawing on' : 'Draw area'}</button>
               </div>
-              {preview?.textRegions.length === 0 && !isLoading && <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-[10px] text-amber-800">{ui.noSelectablePdfTextDetected}</p>}
+              {preview?.textRegions.length === 0 && !isLoading && <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-xs text-amber-800">{ui.noSelectablePdfTextDetected}</p>}
               {selectedTextIds.length > 0 && (
                 <button type="button" onClick={redactSelectedText} className="w-full rounded-lg bg-rose-600 px-3 py-2 text-xs font-bold text-white hover:bg-rose-700">Black out {selectedTextIds.length} selected text item{selectedTextIds.length === 1 ? '' : 's'}</button>
               )}
               {draft.redactions.length > 0 && <button type="button" onClick={() => setDraft((current) => ({ ...current, redactions: [] }))} className="w-full rounded-lg px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50">{ui.clearAllBlackouts}</button>}
-              <p className="text-[10px] text-slate-400">{ui.redactedPdfPagesAreRasterized}</p>
+              <p className="text-xs text-slate-400">{ui.redactedPdfPagesAreRasterized}</p>
             </section>
 
             <section className="grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
@@ -464,8 +464,8 @@ export const PageEditorModal: React.FC<ModalProps & {
                 {isExporting ? <span className="animate-spin">…</span> : <Download className="h-3.5 w-3.5" />}
                 {isExporting ? 'Creating page PDF…' : 'Export this page as PDF'}
               </button>
-              {exportError && <p role="alert" className="col-span-2 rounded-lg bg-red-50 px-2.5 py-2 text-[10px] text-red-700">{exportError}</p>}
-              <label className="col-span-2 text-[10px] font-semibold text-slate-600">
+              {exportError && <p role="alert" className="col-span-2 rounded-lg bg-red-50 px-2.5 py-2 text-xs text-red-700">{exportError}</p>}
+              <label className="col-span-2 text-xs font-semibold text-slate-600">
                 Save edited page as image
                 <div className="mt-1 flex gap-2">
                   <select value={imageFormat} onChange={(event) => setImageFormat(event.target.value as 'png' | 'jpeg' | 'webp')} className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs">
@@ -479,13 +479,13 @@ export const PageEditorModal: React.FC<ModalProps & {
                   </button>
                 </div>
               </label>
-              {imageExportError && <p role="alert" className="col-span-2 rounded-lg bg-red-50 px-2.5 py-2 text-[10px] text-red-700">{imageExportError}</p>}
+              {imageExportError && <p role="alert" className="col-span-2 rounded-lg bg-red-50 px-2.5 py-2 text-xs text-red-700">{imageExportError}</p>}
             </section>
           </aside>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-4 py-3 sm:px-6">
-          <p className="text-[10px] text-slate-400">{ui.editsApplyToThisOutput}</p>
+          <p className="text-xs text-slate-400">{ui.editsApplyToThisOutput}</p>
           <div className="flex gap-2">
             <button type="button" onClick={onClose} className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600">{ui.cancel}</button>
             <button type="button" disabled={isLoading || Boolean(previewError)} onClick={() => onApply(draft)} className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700 disabled:opacity-50">{ui.applyPageEdits}</button>
