@@ -9,6 +9,7 @@ import { GuideRegistryContext } from './guideRegistry';
 import { useArticleSections } from './ToolArticle';
 import { LinkedText } from './LinkedText';
 import { linkPieces } from '../../lib/toolLinks';
+import { useWidePageClass } from '../../lib/ui/pageWidth';
 
 export interface GuideStep {
   title: string;
@@ -35,6 +36,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
   appearance = 'workshop',
   contentLanguage = 'en',
 }) => {
+  const widePage = useWidePageClass();
   const { t, i18n } = useTranslation();
   const { pathname } = useLocation();
   const guideId = pathname.replace(/^\/|\/$/g, '');
@@ -75,7 +77,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
     ];
     // One column: steps (three across when wide, four steps in one row on a wide page), then the accordion, then the privacy note.
     return (
-      <div className={`@container mx-auto w-full ${fullGuide ? 'max-w-[96vw]' : wideGuide ? 'max-w-6xl' : 'max-w-3xl'}`}>
+      <div className={`@container mx-auto w-full ${fullGuide ? 'max-w-[96vw]' : wideGuide ? widePage : 'max-w-3xl'}`}>
         <div className="space-y-5">
           {displayedSteps.length > 0 && (
             <section aria-label={t('howToUse')} className="space-y-2">
