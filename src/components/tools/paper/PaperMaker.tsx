@@ -181,7 +181,20 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
     actions: <MakerActions onDownload={doDownload} busy={busy} pages={settings.pages} onPrint={doPrint} share={<ShareFileButton iconOnly className={iconButton} getFile={getShareFile} />} />,
     extras: <>{credit}{startAgain}{status}</>,
   };
-  const trialButtons = buttonTrial === 'top' ? {
+  // Mix: Full screen stays in the label row; Download is the big button, and Print and Share form one joined button a few pixels to its right.
+  const pairIcon = 'inline-flex w-12 shrink-0 items-center justify-center bg-white text-slate-800 hover:bg-slate-50 disabled:opacity-60';
+  const trialButtons = buttonTrial === 'mix' ? {
+    actions: (
+      <div className="flex min-h-12 items-stretch gap-1.5">
+        <button type="button" onClick={doDownload} disabled={busy} className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-base font-bold text-white shadow-sm hover:bg-orange-800 disabled:opacity-60">{downloadText}</button>
+        <div role="group" aria-label="Print or share" className="flex shrink-0 divide-x divide-slate-300 overflow-hidden rounded-xl border border-slate-300 shadow-sm">
+          <button type="button" onClick={doPrint} className={pairIcon} title="Print the page shown" aria-label="Print"><Printer className="h-4 w-4" aria-hidden="true" /></button>
+          <ShareFileButton iconOnly className={pairIcon} getFile={getShareFile} />
+        </div>
+      </div>
+    ),
+    extras: <>{credit}{startAgain}{status}</>,
+  } : buttonTrial === 'top' ? {
     fullButton: 'none' as const,
     headerTools: (openFull: () => void) => (
       <span className={toolGroup}>
@@ -428,7 +441,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
             fullView={<SheetPreview sheet={sheet} id="paper-full" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} fitHeight="calc(100vh - 4.5rem)" />}
           >
             <div id="paper-print" className="mx-auto w-full max-w-xl">
-              <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} desktopHeight={!pinned ? PREVIEW_HEIGHT : buttonTrial === 'labels' ? 'calc(100vh - 20rem)' : buttonTrial === 'today' ? PINNED_PREVIEW_HEIGHT : 'calc(100vh - 17.25rem)'} />
+              <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} desktopHeight={!pinned ? PREVIEW_HEIGHT : buttonTrial === 'labels' ? 'calc(100vh - 20rem)' : buttonTrial === 'today' || buttonTrial === 'mix' ? PINNED_PREVIEW_HEIGHT : 'calc(100vh - 17.25rem)'} />
             </div>
           </MakerPreview>
           {import.meta.env.DEV && pinned && <ButtonTrialSwitcher trial={buttonTrial} />}

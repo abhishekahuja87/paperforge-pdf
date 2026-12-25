@@ -6,6 +6,7 @@ import { useSyncExternalStore } from 'react';
  */
 export const BUTTON_TRIALS = [
   { id: 'today', name: 'Today' },
+  { id: 'mix', name: 'E. Mix: Download + joined Print/Share' },
   { id: 'top', name: 'A. Small tools on top' },
   { id: 'labels', name: 'B. Labelled buttons' },
   { id: 'bar', name: 'C. Joined bar + footer' },
@@ -18,7 +19,7 @@ const listeners = new Set<() => void>();
 const read = (): ButtonTrial => {
   if (!import.meta.env.DEV || typeof window === 'undefined') return 'today';
   const saved = window.localStorage.getItem(KEY);
-  return BUTTON_TRIALS.find((trial) => trial.id === saved)?.id ?? 'top';
+  return BUTTON_TRIALS.find((trial) => trial.id === saved)?.id ?? 'mix';
 };
 let current: ButtonTrial = read();
 
