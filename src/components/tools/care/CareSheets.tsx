@@ -280,7 +280,7 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
               />
             )}
             fullView={<SheetPreview sheet={current} id="care-full" pageLabel={null} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={() => { clearLook(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact slim onClear={() => { clearLook(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="care-print" className="mx-auto w-full max-w-3xl">
               <SheetPreview sheet={current} id="care-svg" pageLabel={null} desktopHeight={PREVIEW_HEIGHT} />

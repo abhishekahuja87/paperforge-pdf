@@ -1933,6 +1933,8 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 
 ## Every tool page: pinned panel and size scale (25 Dec)
 
+PDF Quick starts (25 Dec): on each PDF tool with starters, choose the sample PDF; the first starter is chosen, picking another fills its choices, and changing a setting by hand clears the highlight. Watermark and Crop show no second preset row.
+
 Width check (25 Dec): all 399 tool pages measured at 1440x900 after making wide the default. Every page box is 1360px and no tool card or start screen sits inside a narrower `max-w-*` box (Master Document Studio's start card was the last one). The guide and questions are narrower only where they sit to the left of a pinned panel, which is intended.
 
 - [ ] At 1366x768 and 1440x900 on any tool with a preview or result (a printable, a display tool, a Word/Excel/PowerPoint maker, an audio, video or PDF tool after choosing a file, a developer tool): the panel starts beside the title, stays in place while you scroll through the options, guide and questions, and ends above the bottom of the window.

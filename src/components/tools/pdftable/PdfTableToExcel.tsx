@@ -91,13 +91,13 @@ export const PdfTableToExcel: React.FC = () => {
       {passwordDialog}
       <MediaLayout
         options={<>
-          <MakerSection step={1} title={ui.start} openAlways>
+          <MakerSection step={1} title={ui.start} summary={starter ? starters[starter].label : ui.summaryOwn} openAlways openOnDesktop>
             <div className="space-y-3">
             <ChoiceButtons label={ui.starters} value={starter} onChange={(value) => pickStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
             <p className="text-xs text-slate-500">{starter ? starters[starter].hint : ui.startersHint}</p>
             </div>
           </MakerSection>
-          <MakerSection step={2} title={ui.file} openAlways>
+          <MakerSection step={2} title={ui.file} summary={file ? file.name : ui.notAddedYet} openAlways openOnDesktop>
             <div className="space-y-3">
             <PdfFileBar name={file.name} size={file.size} pages={pageTotal} onChange={reset} />
             {reading && (<div className="space-y-1"><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round((reading.page / Math.max(1, reading.total)) * 100)}%` }} /></div><div className="flex items-center justify-between gap-2"><p className="text-xs text-slate-700">{ui.reading.replace('{page}', String(Math.max(1, reading.page))).replace('{total}', String(reading.total))}</p><button type="button" onClick={() => { cancelled.current = true; setReading(null); setFile(null); }} className="text-xs font-bold text-slate-700 underline">{ui.stop}</button></div></div>)}
@@ -107,7 +107,7 @@ export const PdfTableToExcel: React.FC = () => {
             </div>
           </MakerSection>
           {table && hasText && (
-            <MakerSection step={3} title={ui.more}>
+            <MakerSection step={3} title={ui.more} summary={ui.summaryOptions.replace('{n}', String(Object.values(options).filter(Boolean).length))} openOnDesktop>
               <div className="space-y-3">
                 <Toggle label={ui.merge} hint={ui.mergeHint} checked={options.merge} onChange={(value) => change({ merge: value })} />
                 <Toggle label={ui.dropHeaders} checked={options.dropHeaders} onChange={(value) => change({ dropHeaders: value })} />

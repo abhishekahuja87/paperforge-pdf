@@ -82,7 +82,7 @@ export const ExtractPdfImages: React.FC = () => {
         options={<>
           <PdfFileBar name={pdf.source.name} size={pdf.source.size} pages={pdf.source.pages} onChange={startOver} />
           {!found && (
-            <MakerSection step={1} title="Which pictures" openAlways>
+            <MakerSection step={1} title="Which pictures" summary={`Pictures at least ${minimum || 0} px wide`} openAlways openOnDesktop>
               <ChoiceButtons label="Pictures to include" value={minimum} onChange={setMinimum} options={[{ value: '0', label: 'Every picture' }, { value: '50', label: 'Skip tiny icons' }, { value: '300', label: 'Only large pictures' }]} />
             </MakerSection>
           )}

@@ -13,6 +13,8 @@ import { useResultFile } from '../../../lib/useResultFile';
 import { fillTemplate, formatBates, type StampSpot } from '../../../lib/unlimited/bates';
 import { displaySize, displayToPage, normRotation } from '../../../lib/unlimited/geometry';
 import { MakerSection } from '../../common/MakerSection';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 
 const SPOTS: { value: StampSpot; label: string }[] = [
@@ -38,6 +40,10 @@ export const BatesNumberPdf: React.FC = () => {
   const [header, setHeader] = useState('');
   const [headerSpot, setHeaderSpot] = useState<StampSpot>('top-center');
   const [footer, setFooter] = useState('');
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.bates;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setStampNumber(true); setPrefix(st.prefix); setDigits(st.digits); setSpot(st.spot as StampSpot); setStart(st.start); };
+  const activeStarter = starters.find((st) => stampNumber && st.prefix === prefix && st.digits === digits && st.spot === spot && st.start === start)?.id ?? '';
   const [footerSpot, setFooterSpot] = useState<StampSpot>('bottom-left');
   const [size, setSize] = useState('9');
   const [color, setColor] = useState<keyof typeof COLORS>('black');
@@ -116,7 +122,10 @@ export const BatesNumberPdf: React.FC = () => {
       {passwordDialog}
       <MediaLayout narrow
         options={<>
-          <MakerSection step={1} title="Files in order" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Files in order" summary={files.length ? `${files.length} ${files.length === 1 ? 'file' : 'files'}` : 'Not added yet'} openAlways openOnDesktop>
             <div className="space-y-2">
               <FileDropZone accept=".pdf,application/pdf" multiple onFiles={(chosen) => { void addFiles(chosen); }} />
               <ol className="space-y-1">
@@ -132,7 +141,7 @@ export const BatesNumberPdf: React.FC = () => {
               <p className="text-xs text-stone-500">The order here is the order of the numbers.</p>
             </div>
           </MakerSection>
-          <MakerSection step={2} title="What to stamp" openAlways>
+          <MakerSection step={3} title="What to stamp" summary={stampNumber ? `${prefix}${String(start || 1).padStart(Number(digits) || 1, '0')}${suffix} · ${spot.replace('-', ' ')}` : 'No number'} openOnDesktop>
             <div className="space-y-3">
             <Toggle label="Running page number (Bates number)" checked={stampNumber} onChange={setStampNumber} />
             {stampNumber && (

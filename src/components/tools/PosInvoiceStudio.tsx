@@ -425,7 +425,7 @@ export const PosInvoiceStudio: React.FC<PosInvoiceStudioProps> = ({ step, setSte
 
   if (!store || step === 'setup') {
     return (
-      <div className="mx-auto max-w-6xl space-y-5">
+      <div className="min-w-0 space-y-5">
         <input ref={importInputRef} type="file" accept=".json,application/json" className="hidden" onChange={(event) => void handleImport(event.target.files?.[0])} />
         <section className="rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -476,7 +476,7 @@ export const PosInvoiceStudio: React.FC<PosInvoiceStudioProps> = ({ step, setSte
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-5">
+    <div className="min-w-0 space-y-5">
       <input ref={importInputRef} type="file" accept=".json,application/json" className="hidden" onChange={(event) => void handleImport(event.target.files?.[0])} />
       <style>{`
         @media print {

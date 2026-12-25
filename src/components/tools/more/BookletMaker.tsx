@@ -15,6 +15,8 @@ import { bookletPlan, makeBooklet } from '../../../lib/more/booklet';
 import { PAGE_SIZES, type PageSizeId } from '../../../lib/more/pageSize';
 import { usePdfSource } from './usePdfSource';
 import { MakerSection } from '../../common/MakerSection';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 
 const PAPERS: PageSizeId[] = ['a4', 'a3', 'letter', 'legal', 'tabloid'];
@@ -53,6 +55,10 @@ export const BookletMaker: React.FC = () => {
   const [printer, setPrinter] = useState<'both' | 'one'>('both');
   const [reverseBacks, setReverseBacks] = useState(false);
   const [rotateBacks, setRotateBacks] = useState(false);
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.booklet;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setPaper(st.paper as PageSizeId); setPrinter(st.printer as 'both' | 'one'); setRightToLeft(st.rtl); };
+  const activeStarter = starters.find((st) => st.paper === paper && st.printer === printer && st.rtl === rightToLeft)?.id ?? '';
   const [busy, setBusy] = useState(false);
 
   const manual = printer === 'one';
@@ -84,7 +90,10 @@ export const BookletMaker: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={pdf.source.name} size={pdf.source.size} pages={pdf.source.pages} onChange={startOver} />
-          <MakerSection step={1} title="Booklet settings" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Booklet settings" summary={[paper.toUpperCase(), printer === 'both' ? 'Both sides' : 'One side at a time', rightToLeft && 'Right to left'].filter(Boolean).join(' · ')} openAlways openOnDesktop>
             <div className="space-y-3">
             <ChoiceButtons label="Paper to print on" value={paper} onChange={(value) => setPaper(value as PageSizeId)} options={PAPERS.map((value) => ({ value, label: PAGE_SIZES[value].label }))} />
             <ChoiceButtons label="Your printer" value={printer} onChange={(value) => setPrinter(value as 'both' | 'one')} options={[{ value: 'both', label: 'Prints both sides' }, { value: 'one', label: 'One side only (I turn the paper)' }]} />

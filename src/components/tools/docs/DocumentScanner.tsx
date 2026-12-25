@@ -83,7 +83,7 @@ export const DocumentScanner: React.FC = () => {
   if (pages.length > 0) return (
     <MediaLayout narrow
       options={<>
-        <MakerSection step={1} title="Pages" openAlways>
+        <MakerSection step={1} title="Pages" summary={pages.length ? `${pages.length} ${pages.length === 1 ? 'page' : 'pages'}` : 'Not added yet'} openAlways openOnDesktop>
           <div className="space-y-3">
             <FileDropZone accept="image/*" multiple onFiles={(files) => { void add(files); }} />
             <p className="text-xs text-slate-500">Lay the page flat in good light and fill the frame. Take one photo per page; add more at any time.</p>
@@ -97,7 +97,7 @@ export const DocumentScanner: React.FC = () => {
           </div>
         </MakerSection>
         {page && (
-          <MakerSection step={2} title={`Clean up page ${Math.min(current, pages.length - 1) + 1}`} openAlways fullScreen>
+          <MakerSection step={2} title={`Clean up page ${Math.min(current, pages.length - 1) + 1}`} summary={`Page ${Math.min(current, pages.length - 1) + 1} of ${pages.length}`} openAlways openOnDesktop fullScreen>
             <div className="space-y-3">
               <div className="mx-auto max-w-xl overflow-hidden rounded-lg border border-slate-300 bg-slate-100"><canvas ref={preview} className="block h-auto max-h-[60vh] w-full object-contain" /></div>
               <div className="flex flex-wrap gap-2">
@@ -120,7 +120,7 @@ export const DocumentScanner: React.FC = () => {
             </div>
           </MakerSection>
         )}
-        <MakerSection step={3} title="PDF settings" openAlways>
+        <MakerSection step={3} title="PDF settings" summary={size === 'a4' ? 'A4 pages' : 'Same size as the photos'} openOnDesktop>
           <div className="space-y-3">
             <ChoiceButtons label="Page size" value={size} onChange={(v) => setSize(v as 'a4' | 'fit')} options={[{ value: 'a4', label: 'A4 pages' }, { value: 'fit', label: 'Same size as the picture' }]} />
           </div>

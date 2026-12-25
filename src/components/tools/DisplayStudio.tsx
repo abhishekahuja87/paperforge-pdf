@@ -24,6 +24,8 @@ import { renderDisplayFile } from '../../lib/display/render';
 import type { DisplaySlide } from '../../lib/display/types';
 import { FileDropZone } from '../common/FileDropZone';
 import { MakerSection } from '../common/MakerSection';
+import { StarterChoices, starterSummary } from '../common/StarterChoices';
+import STARTERS from '../../locales/packs/pdfstarters.en.json';
 import { MakerPreview } from '../common/MakerPreview';
 import { ToolNotes } from '../common/ToolNotes';
 import { Eye, Plus } from 'lucide-react';
@@ -113,6 +115,10 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
   const [showDate, setShowDate] = useState(false);
   const [use24Hour, setUse24Hour] = useState(false);
   const [clockPosition, setClockPosition] = useState<ClockPosition>('top-right');
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.display;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setDefaultDuration(st.duration); setTransition(st.transition as TransitionMode); setLoop(st.loop); setShuffle(st.shuffle); setFitMode(st.fit as FitMode); setShowClock(st.clock); };
+  const activeStarter = starters.find((st) => st.duration === defaultDuration && st.transition === transition && st.loop === loop && st.shuffle === shuffle && st.fit === fitMode && st.clock === showClock)?.id ?? '';
   const [showSlideCounter, setShowSlideCounter] = useState(true);
   const [requestWakeLock, setRequestWakeLock] = useState(true);
   const [wakeLockMessage, setWakeLockMessage] = useState('');
@@ -360,7 +366,7 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
   };
 
   return (
-    <section className="mx-auto max-w-6xl space-y-5">
+    <section className="min-w-0 space-y-5">
       {playerOpen ? (
         <div
           ref={playerRef}
@@ -460,7 +466,10 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
               </div>
             )}
 
-            <MakerSection step={1} title={ui.yourSlidePlaylist} summary={`${slideCount} of ${slides.length} slides included`} openAlways openOnDesktop rememberAs="display-slides">
+            <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+              <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+            </MakerSection>
+            <MakerSection step={2} title={ui.yourSlidePlaylist} summary={`${slideCount} of ${slides.length} slides included`} openAlways openOnDesktop rememberAs="display-slides">
               <div className="flex flex-wrap items-center gap-1.5">
                 <input ref={addMoreRef} type="file" accept={FILE_ACCEPT} multiple className="hidden" onChange={(event) => { if (event.target.files) void addFiles(event.target.files); event.target.value = ''; }} />
                 <button type="button" disabled={processing} onClick={() => addMoreRef.current?.click()} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-orange-700 px-3 text-xs font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Plus className="h-4 w-4" aria-hidden="true" />{processing ? 'Reading files…' : 'Add files'}</button>
@@ -504,7 +513,7 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
               </ol>
             </MakerSection>
 
-            <MakerSection step={2} title={ui.showAndScreenOptions} summary={`${defaultDuration}s a slide · ${transition === 'none' ? 'cut' : transition}${loop ? ' · loops' : ''}${shuffle ? ' · shuffled' : ''}`} openOnDesktop rememberAs="display-show">
+            <MakerSection step={3} title={ui.showAndScreenOptions} summary={`${defaultDuration}s a slide · ${transition === 'none' ? 'cut' : transition}${loop ? ' · loops' : ''}${shuffle ? ' · shuffled' : ''}`} openOnDesktop rememberAs="display-show">
               <div className="grid items-start gap-x-5 gap-y-3 sm:grid-cols-2 md:grid-cols-4">
                 <label className="text-xs font-semibold text-slate-700">
                   Seconds per slide
@@ -539,7 +548,7 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
               </div>
             </MakerSection>
 
-            <MakerSection step={3} title="Clock and screen" summary={[showClock ? 'time' : '', showDate ? 'date' : '', requestWakeLock ? 'keeps the screen on' : ''].filter(Boolean).join(' · ') || 'No clock'} openOnDesktop rememberAs="display-clock">
+            <MakerSection step={4} title="Clock and screen" summary={[showClock ? 'time' : '', showDate ? 'date' : '', requestWakeLock ? 'keeps the screen on' : ''].filter(Boolean).join(' · ') || 'No clock'} openOnDesktop rememberAs="display-clock">
               <div className="grid items-start gap-x-5 gap-y-3 sm:grid-cols-2 md:grid-cols-4">
                 <label className={checkRow}><input type="checkbox" checked={showClock} onChange={(event) => setShowClock(event.target.checked)} className="h-4 w-4 accent-orange-700" /><Clock3 className="h-4 w-4 text-slate-500" aria-hidden="true" />{ui.showLocalTime}</label>
                 <label className={checkRow}><input type="checkbox" checked={showDate} onChange={(event) => setShowDate(event.target.checked)} className="h-4 w-4 accent-orange-700" /><CalendarDays className="h-4 w-4 text-slate-500" aria-hidden="true" />{ui.showLocalDate}</label>

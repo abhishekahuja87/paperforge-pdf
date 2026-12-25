@@ -164,14 +164,14 @@ export const WhatsAppChatPdf: React.FC = () => {
   return (
     <MediaLayout
       options={<>
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="wa-1">
+        <MakerSection step={1} title={ui.start} summary={activeStarter ? examples[activeStarter].label : ui.summaryOwn} openAlways openOnDesktop rememberAs="wa-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: examples[id].label }))} />
               <p className="mt-1 text-xs text-slate-500">{activeStarter ? examples[activeStarter].hint : ui.startersHint}</p></div>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.add} openAlways rememberAs="wa-2">
+        <MakerSection step={2} title={ui.add} summary={source ? source.name : ui.notAddedYet} openAlways openOnDesktop rememberAs="wa-2">
           <div className="space-y-3">
             <p className="text-xs text-slate-500">{ui.addHint}</p>
             <div className="flex flex-wrap gap-2">
@@ -194,7 +194,7 @@ export const WhatsAppChatPdf: React.FC = () => {
           </div>
         </MakerSection>
         {chat && (
-        <MakerSection step={3} title={ui.choose} openAlways rememberAs="wa-3">
+        <MakerSection step={3} title={ui.choose} summary={[from || to ? ui.summaryRange.replace('{from}', from || '…').replace('{to}', to || '…') : ui.summaryWhole, hidden.length > 0 && ui.summaryHidden.replace('{n}', String(hidden.length))].filter(Boolean).join(' · ')} openOnDesktop rememberAs="wa-3">
           <div className="space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="block text-xs font-semibold text-slate-700">{ui.from}
@@ -220,7 +220,7 @@ export const WhatsAppChatPdf: React.FC = () => {
           </div>
         </MakerSection>
         )}
-        <MakerSection step={3 + (chat ? 1 : 0)} title={ui.more} rememberAs="wa-4">
+        <MakerSection step={3 + (chat ? 1 : 0)} title={ui.more} summary={titleText.trim() || ui.summaryNoTitle} openOnDesktop rememberAs="wa-4">
           <div className="space-y-3">
               <div className="mt-3 space-y-3">
                 <label className="block text-xs font-semibold text-slate-700">{ui.titleLabel}

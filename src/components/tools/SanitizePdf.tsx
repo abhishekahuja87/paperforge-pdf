@@ -20,6 +20,8 @@ import { sanitizePdf, type SanitizeResult } from '../../lib/pdf/sanitize';
 import { getPdfPageCount } from '../../lib/pdf/split';
 import { generatePdfFilename } from '../../lib/pdf/naming';
 import { MakerSection } from '../common/MakerSection';
+import { StarterChoices, starterSummary } from '../common/StarterChoices';
+import STARTERS from '../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const SanitizePdf: React.FC = () => {
@@ -34,6 +36,10 @@ export const SanitizePdf: React.FC = () => {
   const [stripThumbnails, setStripThumbnails] = useState<boolean>(true);
   const [stripFormScripts, setStripFormScripts] = useState<boolean>(true);
   const [stripEmbeddedFiles, setStripEmbeddedFiles] = useState<boolean>(true);
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.sanitize;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setStripDocumentInfo(st.info); setStripXmpMetadata(st.xmp); setStripPieceInfo(st.piece); setStripThumbnails(st.thumbs); setStripFormScripts(st.scripts); setStripEmbeddedFiles(st.files); };
+  const activeStarter = starters.find((st) => st.info === stripDocumentInfo && st.xmp === stripXmpMetadata && st.piece === stripPieceInfo && st.thumbs === stripThumbnails && st.scripts === stripFormScripts && st.files === stripEmbeddedFiles)?.id ?? '';
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'processing' | 'done' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
@@ -134,7 +140,10 @@ export const SanitizePdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
         <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-          <MakerSection step={1} title="What to remove" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="What to remove" summary={`${[stripDocumentInfo, stripXmpMetadata, stripPieceInfo, stripThumbnails, stripFormScripts, stripEmbeddedFiles].filter(Boolean).length} of 6 kinds removed`} openAlways openOnDesktop>
             <div className="space-y-2">
               <label className="block text-xs font-semibold text-slate-700">Select Metadata & Artifacts to Purge</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

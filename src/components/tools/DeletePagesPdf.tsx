@@ -120,7 +120,7 @@ export const DeletePagesPdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-          <MakerSection step={1} title="Pages to delete" openAlways>
+          <MakerSection step={1} title="Pages to delete" summary={pagesInput.trim() ? `Delete ${pagesInput.trim()}` : 'No pages chosen yet'} openAlways openOnDesktop>
             <div className="space-y-5">
               {/* Deletion Input */}
               <div className="space-y-2">

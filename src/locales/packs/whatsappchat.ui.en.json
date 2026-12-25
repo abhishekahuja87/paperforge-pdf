@@ -105,5 +105,11 @@
     "people": "Messages per person",
     "range": "{from} to {to}"
   },
-  "cancel": "Stop"
+  "cancel": "Stop",
+  "summaryOwn": "Your own settings",
+  "notAddedYet": "Not added yet",
+  "summaryWhole": "Whole chat",
+  "summaryRange": "{from} to {to}",
+  "summaryHidden": "{n} hidden",
+  "summaryNoTitle": "No title"
 }

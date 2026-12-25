@@ -245,7 +245,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
               />
             )}
             fullView={<SheetPreview sheet={current} id="rec-full" pageLabel={null} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={startAgain} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact slim onClear={startAgain} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="rec-print" className="mx-auto w-full max-w-3xl">
               <SheetPreview sheet={current} id="rec-svg" pageLabel={null} desktopHeight={PREVIEW_HEIGHT} />

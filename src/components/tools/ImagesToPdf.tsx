@@ -17,12 +17,18 @@ import {
 } from '../../lib/pdf/imagesToPdf';
 import { generatePdfFilename } from '../../lib/pdf/naming';
 import { MakerSection } from '../common/MakerSection';
+import { StarterChoices, starterSummary } from '../common/StarterChoices';
+import STARTERS from '../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const ImagesToPdf: React.FC = () => {
   const [images, setImages] = useState<ImageFileEntry[]>([]);
   const [pageLayout, setPageLayout] = useState<PageLayoutOption>('a4-portrait');
   const [marginSize, setMarginSize] = useState<number>(20);
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.imagesToPdf;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setPageLayout(st.layout as PageLayoutOption); setMarginSize(st.margin); };
+  const activeStarter = starters.find((st) => st.layout === pageLayout && st.margin === marginSize)?.id ?? '';
 
   const [status, setStatus] = useState<'idle' | 'processing' | 'done' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
@@ -147,7 +153,10 @@ export const ImagesToPdf: React.FC = () => {
     <>
       <MediaLayout narrow
         options={<>
-          <MakerSection step={1} title="Page format and images" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Page format and images" summary={`${images.length} ${images.length === 1 ? 'picture' : 'pictures'} · ${pageLayout === 'fit' ? 'photo size' : pageLayout.replace('-', ' ')} · ${marginSize} pt margin`} openAlways openOnDesktop>
             <div className="space-y-5">
               <FileDropZone
                 accept="image/png,image/jpeg,image/webp"

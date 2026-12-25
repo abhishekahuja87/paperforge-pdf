@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/pdf-tools',
+    tool: 'PDF tools',
+    title: 'PDF tools open with ready-made starters',
+    summary: 'Watermark, rotate, crop, page numbers, pages per sheet, pictures to PDF, booklet, grey, page size, clean-up, Bates numbers and the display studio start with one-tap choices such as Turn all pages right, Skip the cover page or CONFIDENTIAL, and every closed step shows what it holds.',
+  },
+  {
+    date: '2026-12-25',
     path: '/compress-pdf',
     tool: 'Compress PDF',
     title: 'Compress PDF opens with ready-made size starters',

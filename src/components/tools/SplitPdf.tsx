@@ -113,7 +113,7 @@ export const SplitPdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-          <MakerSection step={1} title="Pages to extract" openAlways>
+          <MakerSection step={1} title="Pages to extract" summary={rangeInput.trim() ? `Pages ${rangeInput.trim()}` : 'No pages chosen yet'} openAlways openOnDesktop>
             <div className="space-y-5">
               <div className="space-y-2">
                 <label className="block text-xs font-semibold text-slate-700" htmlFor="SplitPdf-137">

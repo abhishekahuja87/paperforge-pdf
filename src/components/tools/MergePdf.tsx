@@ -130,7 +130,7 @@ export const MergePdf: React.FC = () => {
       {passwordDialog}
       <MediaLayout narrow
         options={<>
-          <MakerSection step={1} title={t('order')} openAlways>
+          <MakerSection step={1} title={t('order')} summary={files.length ? `${files.length} ${files.length === 1 ? 'file' : 'files'}` : 'No files yet'} openAlways openOnDesktop>
             <div className="space-y-2" aria-label={t('order')}>
               <FileDropZone
                 accept=".pdf,application/pdf"

@@ -461,7 +461,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
               />
             )}
             fullView={<SheetPreview sheet={current} id="planner-full" pageLabel={null} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><button type="button" onClick={() => void copyLink()} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"><Link2 className="h-3.5 w-3.5" aria-hidden="true" />Copy link</button><ClearSavedButton compact label="Start again" onClear={() => { clearSaved(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><span className="ml-auto flex gap-2"><button type="button" onClick={() => void copyLink()} aria-label="Copy a link to these settings" title="Copy a link to these settings" className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"><Link2 className="h-4 w-4" aria-hidden="true" /></button><ClearSavedButton compact slim label="Start again" onClear={() => { clearSaved(); setIndex(0); setMessage(''); }} /></span>{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="planner-print" className="mx-auto w-full max-w-3xl">
               <SheetPreview sheet={current} id="planner-svg" pageLabel={null} desktopHeight={PREVIEW_HEIGHT} />

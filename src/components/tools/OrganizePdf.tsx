@@ -216,7 +216,7 @@ export const OrganizePdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={file.name} size={file.size} pages={pages.length} onChange={resetState} />
-          <MakerSection step={1} title="Pages" openAlways fullScreen>
+          <MakerSection step={1} title="Pages" summary={`${pages.length} ${pages.length === 1 ? 'page' : 'pages'}`} openAlways openOnDesktop fullScreen>
             <div className="space-y-5">
               {/* Loading Previews Spinner */}
               {isLoading && (

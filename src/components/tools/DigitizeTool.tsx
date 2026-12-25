@@ -116,7 +116,7 @@ export const DigitizeTool: React.FC = () => {
   if (items.length > 0) return (
     <MediaLayout narrow
       options={<>
-        <MakerSection step={1} title="Images in order" openAlways>
+        <MakerSection step={1} title="Images in order" summary={`${items.length} ${items.length === 1 ? 'image' : 'images'}${separate ? ' · one file each' : ''}`} openAlways openOnDesktop>
           <div className="space-y-3">
             <FileDropZone
               accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"

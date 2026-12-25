@@ -168,7 +168,7 @@ export const FillPdf: React.FC = () => {
         options={<>
           <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
           {fields.length > 0 && (
-            <MakerSection step={1} title="Fill the form fields in this PDF" openAlways>
+            <MakerSection step={1} title="Fill the form fields in this PDF" summary={`${fields.length} ${fields.length === 1 ? 'field' : 'fields'}`} openAlways openOnDesktop>
               <div className="space-y-3">
               <p className="text-xs text-slate-500">This PDF has {fields.length} fillable field{fields.length === 1 ? '' : 's'}. Type into them here. You can still add text and marks anywhere with the steps below.</p>
               <div className="max-h-96 space-y-2 overflow-auto pr-1">
@@ -194,7 +194,7 @@ export const FillPdf: React.FC = () => {
               </div>
             </MakerSection>
           )}
-          <MakerSection step={fields.length > 0 ? 2 : 1} title={fields.length > 0 ? 'Add text or marks anywhere' : 'What to add'} openAlways>
+          <MakerSection step={fields.length > 0 ? 2 : 1} title={fields.length > 0 ? 'Add text or marks anywhere' : 'What to add'} summary={`${mode === 'text' ? 'Text' : 'Mark'} · ${size} pt · ${color}`} openOnDesktop>
             <div className="space-y-3">
             <ChoiceButtons label="Add" value={mode} onChange={(v) => setMode(v as Mode)} options={[{ value: 'text', label: 'Text' }, { value: 'tick', label: 'Tick' }, { value: 'cross', label: 'Cross' }]} />
             {mode === 'text' && (
@@ -209,7 +209,7 @@ export const FillPdf: React.FC = () => {
             <ChoiceButtons label="Colour" value={color} onChange={(v) => setColor(v as keyof typeof COLORS)} options={[{ value: 'black', label: 'Black' }, { value: 'blue', label: 'Blue' }, { value: 'red', label: 'Red' }]} />
             </div>
           </MakerSection>
-          <MakerSection step={fields.length > 0 ? 3 : 2} title="Tap the page to place it" openAlways fullScreen>
+          <MakerSection step={fields.length > 0 ? 3 : 2} title="Tap the page to place it" summary={`Page ${page} of ${pages}`} openAlways openOnDesktop fullScreen>
             <div className="space-y-3">
             <p className="text-xs text-slate-500">Tap a spot to add. The text is centred on the spot you tap, so tap on the line or in the box. Drag something you added to move it, and swipe to scroll. Use Zoom for small boxes.</p>
             <label className="text-xs font-semibold text-slate-700">Page

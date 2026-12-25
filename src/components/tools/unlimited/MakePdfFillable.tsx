@@ -193,7 +193,7 @@ export const MakePdfFillable: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
-          <MakerSection step={1} title="Draw the fields" openAlways fullScreen>
+          <MakerSection step={1} title="Draw the fields" summary={fields.length ? `${fields.length} ${fields.length === 1 ? 'field' : 'fields'}` : 'Not added yet'} openAlways openOnDesktop fullScreen>
             <div className="space-y-3">
             <button type="button" onClick={() => void findFields()} disabled={finding} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-700 bg-orange-50 px-4 text-sm font-bold text-orange-900 transition hover:bg-orange-100 disabled:opacity-60">
               <Wand2 className="h-4 w-4" aria-hidden="true" />{finding ? 'Looking at every page...' : 'Find fields automatically'}
@@ -214,7 +214,7 @@ export const MakePdfFillable: React.FC = () => {
             </div>
           </MakerSection>
           {fields.length > 0 && (
-            <MakerSection step={2} title="Name the fields" openAlways>
+            <MakerSection step={2} title="Name the fields" summary={`${fields.length} ${fields.length === 1 ? 'field' : 'fields'}`} openAlways openOnDesktop>
               <div className="space-y-3">
               <ul className="space-y-2">
                 {fields.map((field) => (

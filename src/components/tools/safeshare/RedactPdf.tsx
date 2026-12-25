@@ -188,7 +188,7 @@ export const RedactPdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
-          <MakerSection step={1} title="Black out what must stay private" openAlways fullScreen>
+          <MakerSection step={1} title="Black out what must stay private" summary={boxes.length ? `${boxes.length} ${boxes.length === 1 ? 'area' : 'areas'} blacked out` : 'Nothing marked yet'} openAlways openOnDesktop fullScreen>
             <div className="space-y-3">
             <label className="block text-xs font-semibold text-slate-700">Find a word or number on every page
               <span className="mt-1.5 flex gap-2">
@@ -222,7 +222,7 @@ export const RedactPdf: React.FC = () => {
             )}
             </div>
           </MakerSection>
-          <MakerSection step={2} title="Download" openAlways>
+          <MakerSection step={2} title="Download" summary={keepText ? 'Keeps other text selectable' : 'Pages as pictures'} openAlways openOnDesktop>
             <div className="space-y-3">
             <Toggle label="Keep other pages as normal text" hint="Pages without black boxes stay searchable and sharp. Turn off to turn every page into a picture." checked={keepText} onChange={setKeepText} />
             <p className="text-xs text-slate-600">{boxes.length} black box{boxes.length === 1 ? '' : 'es'} on {new Set(boxes.map((box) => box.page)).size} page{new Set(boxes.map((box) => box.page)).size === 1 ? '' : 's'}.</p>
