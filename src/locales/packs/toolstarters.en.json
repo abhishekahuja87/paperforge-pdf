@@ -1183,5 +1183,67 @@
       "text": "Pizza\nBiryani\nDosa\nNoodles\nThali\nSandwich",
       "remove": false
     }
+  ],
+  "age": [
+    {
+      "id": "today",
+      "label": "Age today",
+      "hint": "Your exact age today, your next birthday and the day you were born.",
+      "values": {
+        "asOf": "{today}",
+        "minAge": "",
+        "maxAge": "",
+        "relax": "0",
+        "rule": "upTo"
+      }
+    },
+    {
+      "id": "jan1",
+      "label": "Age on 1 January",
+      "hint": "Age on 1 January this year, a common cut-off date on forms.",
+      "values": {
+        "asOf": "{jan1}",
+        "minAge": "",
+        "maxAge": "",
+        "relax": "0",
+        "rule": "upTo"
+      }
+    },
+    {
+      "id": "job",
+      "label": "Job form, 21 to 30 years",
+      "hint": "An example limit: at least 21 and at most 30 on 1 January. Type the cut-off date and limits from your own notice.",
+      "values": {
+        "asOf": "{jan1}",
+        "minAge": "21",
+        "maxAge": "30",
+        "relax": "0",
+        "rule": "upTo"
+      }
+    },
+    {
+      "id": "school",
+      "label": "School admission, 6 years",
+      "hint": "An example: at least 6 years old on 31 March. Schools and states use different dates, so check yours.",
+      "values": {
+        "asOf": "{mar31}",
+        "minAge": "6",
+        "maxAge": "",
+        "relax": "0",
+        "rule": "upTo"
+      }
+    },
+    {
+      "id": "senior",
+      "label": "Senior citizen, 60 or more",
+      "hint": "Whether you are 60 or more today, the age many senior citizen benefits start from.",
+      "values": {
+        "asOf": "{today}",
+        "minAge": "60",
+        "maxAge": "",
+        "relax": "0",
+        "rule": "upTo"
+      }
+    }
   ]
 }

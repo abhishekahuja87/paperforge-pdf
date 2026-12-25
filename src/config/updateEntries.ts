@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/age-calculator',
+    tool: 'Age Calculator',
+    title: 'Quick start for forms and exams, and your age stays in view',
+    summary: 'Start from Age today, Age on 1 January, a job form limit, school admission or senior citizen, and see your age and whether you are within the limit beside the dates as you change them.',
+  },
+  {
+    date: '2026-12-25',
     path: '/',
     tool: 'All tools',
     title: 'Start again now clears everything',
@@ -43,7 +50,7 @@ export const ENTRIES: SiteUpdate[] = [
     path: '/printable-paper-maker',
     tool: 'Printable Paper Maker',
     title: 'Copy link sits with the preview',
-    summary: 'The button that copies a link to your paper choices is now beside Start again under the preview, with the other buttons for the result.',
+    summary: 'The button that copies a link to your paper choices is now beside Start again under the preview, and Save and Load settings have their own optional step 6.',
   },
   {
     date: '2026-12-25',

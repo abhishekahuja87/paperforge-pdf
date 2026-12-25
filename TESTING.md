@@ -1944,6 +1944,10 @@ Calendar maker starters (25 Dec): the page opens with One month and Classic grid
 
 Spinner wheel Quick start (25 Dec): opens on Class names; each of the six starters fills the list (Take turns and Prize wheel also turn on Winners come off); typing over the list leaves no starter chosen; Start again clears a logo too and comes back to Class names.
 
+Age calculator trial (25 Dec): opens with Age today and the Today quick date chosen. Job form, 21 to 30 years sets Age on to 1 January and the limits, and the panel shows the eligibility box; Senior citizen shows Too young for the sample date of birth. Typing your own date of birth keeps the starter chosen (starters never change it). Step 3 is closed with its limits in the summary. Start again is greyed out until something changes, then brings back the sample date of birth and Age today. At 1440x900 the panel ends above the window (577px); at 375px nothing scrolls sideways.
+
+Paper maker settings file (25 Dec): step 6, Settings file (optional), is closed on every screen; Save settings downloads the file and Load settings reads it back.
+
 Quick start on every tool (25 Dec): each tool below opens with one starter chosen; picking another fills in its choices, and changing a choice by hand deselects it. Colour converter, timestamp converter, citations, study planner, freelance rate, rent receipt, tambola, bulk QR, price tags, lucky draw, upload checker, audio cutter, lecture notes, handwriting video, Word templates, and any audio tool after a file is added. No step holds a fold; the syntax guides are their own closed optional step.
 
 Section summaries (25 Dec): on the audio, video, printable and office makers close each step and check its one-line summary; at 375px only one or two steps start open; on a laptop Good to know is open.

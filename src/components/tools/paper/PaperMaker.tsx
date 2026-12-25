@@ -338,11 +338,15 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
                 {settings.stamp.text.trim() !== '' && <ChoiceButtons label="Label position" value={settings.stamp.corner} onChange={(corner) => update({ stamp: { ...settings.stamp, corner: corner as PaperSettings['stamp']['corner'] } })} options={[{ value: 'tl', label: 'Top left' }, { value: 'tr', label: 'Top right' }, { value: 'bl', label: 'Bottom left' }, { value: 'br', label: 'Bottom right' }]} />}
                 <Toggle label="Two A5 pages on one A4 sheet" checked={settings.twoUp && twoUpOk} onChange={(twoUp) => update({ twoUp })} hint={twoUpOk ? 'Two copies side by side with a dashed cut line. Page numbers are not printed in this layout.' : 'Available when the page size is A5 in portrait.'} />
               </div>
-              <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3 md:col-span-2">
-                <button type="button" onClick={saveSettings} className={smallButton}><Save className="h-4 w-4" aria-hidden="true" />Save settings</button>
-                <button type="button" onClick={() => fileRef.current?.click()} className={smallButton}><FolderOpen className="h-4 w-4" aria-hidden="true" />Load settings</button>
-                <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" aria-label="Load settings file" onChange={(event) => void loadSettings(event.target.files?.[0])} />
-              </div>
+            </div>
+          </MakerSection>
+
+          <MakerSection step={6} title="Settings file (optional)" summary="Save these choices to a file, or load one" rememberAs="paper-file">
+            <p className="text-xs text-slate-500">This browser already remembers your choices, and the link button under the preview shares them. A file is for keeping several setups, such as one for each class, or for moving them to another computer.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button type="button" onClick={saveSettings} className={smallButton}><Save className="h-4 w-4" aria-hidden="true" />Save settings</button>
+              <button type="button" onClick={() => fileRef.current?.click()} className={smallButton}><FolderOpen className="h-4 w-4" aria-hidden="true" />Load settings</button>
+              <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" aria-label="Load settings file" onChange={(event) => void loadSettings(event.target.files?.[0])} />
             </div>
           </MakerSection>
 
@@ -350,7 +354,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
             'Only the white sheet prints and exports. Nothing outside it is included.',
             'Print uses the sheet shown, at 100% scale. To print every page of a bundle, download the PDF and print it at Actual size.',
             'Printers add their own small unprintable border, so choose Actual size or 100% in the print window and turn off Fit to page.',
-            'The link button beside Start again copies a link to these choices, and Save settings keeps them in a file to load again; nothing is sent anywhere.',
+            'The link button beside Start again copies a link to these choices, and step 6 saves them in a file to load again; nothing is sent anywhere.',
           ]} />
         </div>
 
