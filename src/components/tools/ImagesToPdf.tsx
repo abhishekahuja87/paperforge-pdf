@@ -17,12 +17,18 @@ import {
 } from '../../lib/pdf/imagesToPdf';
 import { generatePdfFilename } from '../../lib/pdf/naming';
 import { MakerSection } from '../common/MakerSection';
+import { StarterChoices, starterSummary } from '../common/StarterChoices';
+import STARTERS from '../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const ImagesToPdf: React.FC = () => {
   const [images, setImages] = useState<ImageFileEntry[]>([]);
   const [pageLayout, setPageLayout] = useState<PageLayoutOption>('a4-portrait');
   const [marginSize, setMarginSize] = useState<number>(20);
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.imagesToPdf;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setPageLayout(st.layout as PageLayoutOption); setMarginSize(st.margin); };
+  const activeStarter = starters.find((st) => st.layout === pageLayout && st.margin === marginSize)?.id ?? '';
 
   const [status, setStatus] = useState<'idle' | 'processing' | 'done' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
@@ -147,7 +153,10 @@ export const ImagesToPdf: React.FC = () => {
     <>
       <MediaLayout narrow
         options={<>
-          <MakerSection step={1} title="Page format and images" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Page format and images" summary={`${images.length} ${images.length === 1 ? 'picture' : 'pictures'} · ${pageLayout === 'fit' ? 'photo size' : pageLayout.replace('-', ' ')} · ${marginSize} pt margin`} openAlways openOnDesktop>
             <div className="space-y-5">
               <FileDropZone
                 accept="image/png,image/jpeg,image/webp"
@@ -171,7 +180,7 @@ export const ImagesToPdf: React.FC = () => {
                       }`}
                     >
                       <div className="text-xs font-semibold">{opt.label}</div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">{opt.desc}</div>
+                      <div className="text-xs text-slate-400 mt-0.5">{opt.desc}</div>
                     </button>
                   ))}
                 </div>
@@ -189,7 +198,7 @@ export const ImagesToPdf: React.FC = () => {
                           key={m.val}
                           type="button"
                           onClick={() => setMarginSize(m.val)}
-                          className={`px-2.5 py-1 text-[11px] rounded font-medium border transition cursor-pointer ${
+                          className={`px-2.5 py-1 text-xs rounded font-medium border transition cursor-pointer ${
                             marginSize === m.val
                               ? 'bg-indigo-600 text-white border-indigo-600'
                               : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
@@ -206,7 +215,7 @@ export const ImagesToPdf: React.FC = () => {
               {/* Image List Preview with Ordering */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-600 px-1">
-                  <span className="font-semibold uppercase tracking-wider text-[11px]">
+                  <span className="font-semibold uppercase tracking-wider text-xs">
                     Pages Order ({images.length} Image{images.length > 1 ? 's' : ''})
                   </span>
                   <button
@@ -235,7 +244,7 @@ export const ImagesToPdf: React.FC = () => {
                         />
                         <div className="truncate">
                           <p className="text-xs font-semibold text-slate-800 truncate">{entry.file.name}</p>
-                          <p className="text-[10px] text-slate-500">
+                          <p className="text-xs text-slate-500">
                             {entry.width} &times; {entry.height} px &bull; {(entry.file.size / 1024).toFixed(1)} KB
                           </p>
                         </div>

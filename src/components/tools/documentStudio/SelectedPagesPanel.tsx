@@ -21,7 +21,7 @@ export const SelectedPagesPanel: React.FC<SelectedPagesPanelProps> = ({ pageMap,
           <h2 lang={i18n.language} className="text-sm font-bold text-slate-900">{t('master.selected')}</h2>
           <p lang={i18n.language} className="mt-1 text-xs text-slate-500">{t('master.queued', { count: selectedIds.length })}</p>
         </div>
-        <span className="rounded-full bg-indigo-50 px-2 py-1 text-[10px] font-bold text-indigo-700">{selectedIds.length}</span>
+        <span className="rounded-full bg-indigo-50 px-2 py-1 text-xs font-bold text-indigo-700">{selectedIds.length}</span>
       </div>
       <div className="max-h-[55vh] space-y-2 overflow-y-auto pr-1">
         {selectedIds.map((id, index) => {
@@ -29,10 +29,10 @@ export const SelectedPagesPanel: React.FC<SelectedPagesPanelProps> = ({ pageMap,
           if (!page) return null;
           return (
             <div key={id} className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-2">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-[10px] font-bold text-white">{index + 1}</span>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">{index + 1}</span>
               <img src={page.thumbnailUrl} alt="" className="h-12 w-9 rounded bg-white object-contain" />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[10px] font-semibold text-slate-700">{page.sourceName}</p>
+                <p className="truncate text-xs font-semibold text-slate-700">{page.sourceName}</p>
                 <p className="text-[9px] text-slate-400">Original page {page.originalPageNumber}</p>
               </div>
               <button type="button" aria-label={`Remove output page ${index + 1}`} onClick={() => togglePage(id)} className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"><X className="h-3.5 w-3.5" /></button>

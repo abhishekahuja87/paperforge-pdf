@@ -65,7 +65,7 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ addOrUpdateItem,
           <div key={item.id} className="flex items-center gap-2 rounded-xl border border-slate-100 px-3 py-2.5">
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-bold text-slate-800">{item.name}</p>
-              <p className="break-words text-[10px] text-slate-500">{item.sku ? `${item.sku} · ` : ''}{formatMoney(item.price, (store ?? storeForm).currency)} / {item.unit}</p>
+              <p className="break-words text-xs text-slate-500">{item.sku ? `${item.sku} · ` : ''}{formatMoney(item.price, (store ?? storeForm).currency)} / {item.unit}</p>
             </div>
             <button type="button" lang={i18n.language} className="rounded-lg p-2 text-slate-400 hover:bg-indigo-50 hover:text-indigo-700" aria-label={t('posPage.fields.edit', { name: item.name })} onClick={() => editItem(item)}><Pencil className="h-3.5 w-3.5" /></button>
             <button type="button" lang={i18n.language} className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-700" aria-label={t('posPage.fields.delete', { name: item.name })} onClick={() => removeItem(item)}><Trash2 className="h-3.5 w-3.5" /></button>

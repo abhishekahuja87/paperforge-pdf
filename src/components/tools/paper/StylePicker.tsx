@@ -6,7 +6,7 @@ import type { Weight } from '../../../lib/paper/types';
 
 /** Look of a simple choice button (font, line thickness): the same in every printable maker. */
 export const choiceButton = (active: boolean): string =>
-  `min-h-10 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${active ? 'border-orange-400 bg-orange-50 text-orange-900 ring-1 ring-orange-200' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
+  `min-h-10 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${active ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
 
 /** Plain names for the line thickness choices, used on the buttons and in section summaries. */
 export const LINE_LABEL: Record<Weight, string> = { hairline: 'Thin', normal: 'Normal', bold: 'Thick' };
@@ -20,7 +20,7 @@ export const LinePicker: React.FC<{ value: Weight; onChange: (weight: Weight) =>
         <button key={weight} type="button" aria-pressed={value === weight} onClick={() => onChange(weight)} className={choiceButton(value === weight)}>{LINE_LABEL[weight]}</button>
       ))}
     </div>
-    <p className="mt-1 text-[11px] text-slate-500">Thin suits small handwriting; Thick shows up better on a light printer.</p>
+    <p className="mt-1 text-xs text-slate-500">Thin suits small handwriting; Thick shows up better on a light printer.</p>
   </div>
 );
 
@@ -47,7 +47,10 @@ export const StylePicker: React.FC<{ value: StyleChoice; onChange: (patch: { the
   const themes = Object.entries(THEMES) as [ThemeId, { label: string; ink: string; accent: string }][];
   const fonts = Object.entries(FONTS) as [FontId, { label: string }][];
   return (
-    <div className="space-y-3">
+    // beside (Lines): when the section is wide enough (52rem) the colours and that short choice share the first row and
+    // the fonts get a whole row below, so each fits on one line (25 Dec). Narrower, the three stack in reading order.
+    <div className={beside ? '@container' : ''}>
+    <div className={beside ? 'grid items-start gap-x-6 gap-y-3 @min-[52rem]:grid-cols-[minmax(0,1fr)_15rem]' : 'space-y-3'}>
       <div>
         <p className="mb-1.5 text-xs font-semibold text-slate-700">Colour: <span className="font-normal text-slate-600">{THEMES[current]?.label}</span></p>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Colour">
@@ -59,17 +62,15 @@ export const StylePicker: React.FC<{ value: StyleChoice; onChange: (patch: { the
               aria-label={theme.label}
               title={theme.label}
               onClick={() => onChange({ theme: id })}
-              className={`flex h-9 w-9 items-center justify-center rounded-full border-2 transition ${current === id ? 'border-orange-600 ring-2 ring-orange-200' : 'border-slate-200 hover:border-slate-400'}`}
+              className={`flex h-9 w-9 items-center justify-center rounded-full border-2 transition ${current === id ? 'border-orange-700' : 'border-slate-200 hover:border-slate-400'}`}
             >
               <span className="flex h-5 w-5 overflow-hidden rounded-full" aria-hidden="true"><span className="h-full w-1/2" style={{ background: theme.ink }} /><span className="h-full w-1/2" style={{ background: theme.accent }} /></span>
             </button>
           ))}
         </div>
       </div>
-      {/* beside: for a section as wide as the options column (meal planner trial), the colours take one row and
-          another short choice, such as Lines, sits next to the fonts. */}
-      <div className={beside ? 'grid gap-x-6 gap-y-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}>
-      <div>
+      {beside && <div className="max-w-[15rem]">{beside}</div>}
+      <div className={beside ? '@min-[52rem]:col-span-2' : ''}>
         <p className="mb-1.5 text-xs font-semibold text-slate-700">Font</p>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Font">
           {fonts.map(([id, item]) => (
@@ -79,8 +80,7 @@ export const StylePicker: React.FC<{ value: StyleChoice; onChange: (patch: { the
           ))}
         </div>
       </div>
-      {beside}
-      </div>
+    </div>
     </div>
   );
 };

@@ -121,7 +121,7 @@ export const MenuBoard: React.FC = () => {
     <>
       <ScreenLayout
         options={<>
-          <MakerSection step={1} title="Pick a ready board" summary={TEMPLATES.find((template) => template.id === active)?.label ?? 'Your own board'} openAlways openOnDesktop rememberAs="menu-start">
+          <MakerSection step={1} title="Quick start: pick a ready board" summary={TEMPLATES.find((template) => template.id === active)?.label ?? 'Your own board'} openAlways openOnDesktop rememberAs="menu-start">
             <div className="space-y-3">
               <p className="text-xs text-stone-500">Each board brings its own items, colours and layout. Pick one, then change the names and prices to your own.</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
@@ -142,7 +142,7 @@ export const MenuBoard: React.FC = () => {
             <div className="space-y-4">
               <div role="radiogroup" aria-label="Layout" className="grid grid-cols-3 gap-2">
                 {BOARD_LAYOUTS.map((entry) => (
-                  <label key={entry.id} className={`cursor-pointer rounded-xl border p-2.5 transition ${saved.layout === entry.id ? 'border-orange-500 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
+                  <label key={entry.id} className={`cursor-pointer rounded-xl border p-2.5 transition ${saved.layout === entry.id ? 'border-orange-700 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
                     <input type="radio" name="menu-layout" value={entry.id} checked={saved.layout === entry.id} onChange={() => update({ layout: entry.id })} className="sr-only" />
                     <span className="block text-sm font-bold text-stone-900">{entry.label}</span>
                     <span className="mt-0.5 block text-[11px] leading-4 text-stone-600">{entry.blurb}</span>

@@ -9,7 +9,7 @@ import { Money, MoneyPicker, Tray } from './Money';
 const ROUND = 5;
 const STORAGE_KEY = 'mdu-money-shop-v1';
 
-const chip = (active: boolean) => `min-h-11 rounded-full border px-4 py-2 text-sm font-bold ${active ? 'border-orange-600 bg-orange-600 text-white' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`;
+const chip = (active: boolean) => `min-h-10 rounded-full border px-4 py-2 text-sm font-bold ${active ? 'border-orange-600 bg-orange-600 text-white' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`;
 const bigButton = 'min-h-12 rounded-xl px-5 py-3 text-base font-bold disabled:opacity-50';
 
 const Message: React.FC<{ good: boolean; children: React.ReactNode }> = ({ good, children }) => (
@@ -202,9 +202,9 @@ const MyShop: React.FC = () => {
               <p className="text-sm font-bold text-slate-900">{item.name}</p>
               <p className="text-xl font-black text-orange-800">{rupees(item.price)}</p>
               <div className="mt-1 flex items-center justify-center gap-2">
-                <button type="button" onClick={() => change(item.id, -1)} disabled={!basket[item.id]} aria-label={`One fewer ${item.name}`} className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 hover:bg-slate-50 disabled:opacity-40"><Minus className="h-4 w-4" aria-hidden="true" /></button>
+                <button type="button" onClick={() => change(item.id, -1)} disabled={!basket[item.id]} aria-label={`One fewer ${item.name}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 hover:bg-slate-50 disabled:opacity-40"><Minus className="h-4 w-4" aria-hidden="true" /></button>
                 <span className="w-6 text-lg font-black tabular-nums" aria-live="polite">{basket[item.id] ?? 0}</span>
-                <button type="button" onClick={() => change(item.id, 1)} aria-label={`One more ${item.name}`} className="flex h-11 w-11 items-center justify-center rounded-full bg-orange-600 text-white hover:bg-orange-700"><Plus className="h-4 w-4" aria-hidden="true" /></button>
+                <button type="button" onClick={() => change(item.id, 1)} aria-label={`One more ${item.name}`} className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-600 text-white hover:bg-orange-700"><Plus className="h-4 w-4" aria-hidden="true" /></button>
               </div>
             </li>
           ))}

@@ -18,8 +18,8 @@ import ui from '../../../locales/packs/quizmaker.ui.en.json';
 const STORAGE_KEY = 'mdu-quiz-v1';
 const FIELD = 'min-h-10 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100';
 const LABEL = 'block space-y-1 text-xs font-bold text-stone-700';
-const ORANGE = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500';
-const OUTLINE = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-orange-300 bg-white px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50 disabled:opacity-50';
+const ORANGE = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-orange-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500';
+const OUTLINE = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-orange-300 bg-white px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50 disabled:opacity-50';
 
 const SHOW_LABELS: Array<[Exclude<keyof QuizShow, 'theme'>, string]> = [
   ['title', 'Quiz name'], ['subject', 'Subject or class'], ['date', 'Date'], ['number', 'Question number'], ['timer', 'Countdown timer'], ['explanation', 'Explanations'],
@@ -190,7 +190,7 @@ export const QuizMaker: React.FC = () => {
     <>
       <ScreenLayout
         options={<>
-          <MakerSection step={1} title="Quiz and quick start" summary={[quiz.title.trim(), quiz.subject.trim()].filter(Boolean).join(' · ') || 'Name your quiz'} openAlways openOnDesktop rememberAs="quiz-start">
+          <MakerSection step={1} title="Quick start: your quiz" summary={[quiz.title.trim(), quiz.subject.trim()].filter(Boolean).join(' · ') || 'Name your quiz'} openAlways openOnDesktop rememberAs="quiz-start">
             <div className="space-y-4">
               <div className="grid gap-3 sm:grid-cols-3">
                 <label className={LABEL}>{ui.quizName}<input type="text" value={quiz.title} onChange={(event) => setQuiz({ ...quiz, title: event.target.value })} className={FIELD} /></label>
@@ -268,10 +268,10 @@ export const QuizMaker: React.FC = () => {
             <div className="space-y-4">
               <div role="radiogroup" aria-label={ui.playMode} className="grid gap-2 sm:grid-cols-3">
                 {MODES.map((entry) => (
-                  <label key={entry.id} className={`cursor-pointer rounded-xl border p-3 transition ${mode === entry.id ? 'border-orange-500 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
+                  <label key={entry.id} className={`cursor-pointer rounded-xl border p-3 transition ${mode === entry.id ? 'border-orange-700 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
                     <input type="radio" name="quiz-mode" value={entry.id} checked={mode === entry.id} onChange={() => setMode(entry.id)} className="sr-only" />
                     <span className="block text-sm font-bold text-stone-900">{entry.label}</span>
-                    <span className="mt-0.5 block text-[11px] leading-4 text-stone-600">{entry.blurb}</span>
+                    <span className="mt-0.5 block text-xs leading-4 text-stone-600">{entry.blurb}</span>
                   </label>
                 ))}
               </div>

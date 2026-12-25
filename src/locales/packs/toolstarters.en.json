@@ -1,0 +1,569 @@
+{
+  "color": [
+    {
+      "id": "brand",
+      "label": "Brand colour on white",
+      "hint": "An orange brand colour on a white page. See its codes, shades and whether text in it is readable.",
+      "hex": "#ea580c",
+      "bg": "#ffffff"
+    },
+    {
+      "id": "dark",
+      "label": "Light text on dark",
+      "hint": "Near-white text on a dark navy background, as in a dark mode screen.",
+      "hex": "#f8fafc",
+      "bg": "#0f172a"
+    },
+    {
+      "id": "link",
+      "label": "Link blue on white",
+      "hint": "A typical link blue on white. Links need a contrast of at least 4.5 to 1.",
+      "hex": "#2563eb",
+      "bg": "#ffffff"
+    },
+    {
+      "id": "muted",
+      "label": "Grey small print",
+      "hint": "Grey text on white, the colour that most often fails the readability check.",
+      "hex": "#64748b",
+      "bg": "#ffffff"
+    }
+  ],
+  "timestamp": [
+    {
+      "id": "now",
+      "label": "Right now",
+      "hint": "The Unix time at the moment you picked this, in seconds."
+    },
+    {
+      "id": "today",
+      "label": "Start of today",
+      "hint": "Midnight at the start of today, in your own time zone."
+    },
+    {
+      "id": "y2k",
+      "label": "1 January 2000",
+      "hint": "946684800: midnight UTC at the start of the year 2000.",
+      "value": "946684800"
+    },
+    {
+      "id": "y2038",
+      "label": "Year 2038 limit",
+      "hint": "2147483647: the largest time a 32-bit system can store, on 19 January 2038.",
+      "value": "2147483647"
+    }
+  ],
+  "citation": [
+    {
+      "id": "apaWeb",
+      "label": "APA website",
+      "hint": "APA 7 style for a web page: author, date, title, site name and link.",
+      "style": "apa",
+      "type": "website"
+    },
+    {
+      "id": "mlaBook",
+      "label": "MLA book",
+      "hint": "MLA 9 style for a printed book: author, title, publisher and year.",
+      "style": "mla",
+      "type": "book"
+    },
+    {
+      "id": "harvardJournal",
+      "label": "Harvard journal article",
+      "hint": "Harvard style for a journal article, with volume, issue, pages and DOI.",
+      "style": "harvard",
+      "type": "journal"
+    },
+    {
+      "id": "chicagoBook",
+      "label": "Chicago book",
+      "hint": "Chicago author-date style for a book.",
+      "style": "chicago",
+      "type": "book"
+    }
+  ],
+  "study": [
+    {
+      "id": "school",
+      "label": "School exams",
+      "hint": "Monday to Saturday, 3 hours a day, with a revision day before each exam.",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "perDay": "3",
+      "revision": "1"
+    },
+    {
+      "id": "college",
+      "label": "College semester",
+      "hint": "Weekdays only, 4 hours a day, with two revision days before each exam.",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "perDay": "4",
+      "revision": "2"
+    },
+    {
+      "id": "weekend",
+      "label": "Weekends only",
+      "hint": "For working people: Saturday and Sunday, 5 hours a day.",
+      "weekdays": [
+        0,
+        6
+      ],
+      "perDay": "5",
+      "revision": "1"
+    },
+    {
+      "id": "crash",
+      "label": "Last two weeks",
+      "hint": "Every day, 6 hours, with two revision days before each exam.",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "perDay": "6",
+      "revision": "2"
+    }
+  ],
+  "rate": [
+    {
+      "id": "india",
+      "label": "Full-time in India",
+      "hint": "₹12 lakh a year take-home, ₹60,000 costs, 20% tax, 40 hours a week.",
+      "currency": "INR",
+      "income": "1200000",
+      "overhead": "60000",
+      "benefits": "50000",
+      "tax": "20",
+      "hours": "40",
+      "weeksOff": "6",
+      "days": "5",
+      "billable": "60",
+      "buffer": "10"
+    },
+    {
+      "id": "us",
+      "label": "Full-time in the US",
+      "hint": "$60,000 a year take-home, $6,000 costs, 25% tax, 40 hours a week.",
+      "currency": "USD",
+      "income": "60000",
+      "overhead": "6000",
+      "benefits": "4000",
+      "tax": "25",
+      "hours": "40",
+      "weeksOff": "6",
+      "days": "5",
+      "billable": "60",
+      "buffer": "10"
+    },
+    {
+      "id": "side",
+      "label": "Side work in India",
+      "hint": "₹4 lakh a year from evenings and weekends, 20 hours a week, low costs.",
+      "currency": "INR",
+      "income": "400000",
+      "overhead": "20000",
+      "benefits": "0",
+      "tax": "10",
+      "hours": "20",
+      "weeksOff": "4",
+      "days": "3",
+      "billable": "70",
+      "buffer": "10"
+    }
+  ],
+  "rent": [
+    {
+      "id": "month",
+      "label": "This month, bank transfer",
+      "hint": "One receipt for this month, paid by bank transfer.",
+      "span": "month",
+      "mode": "Bank transfer",
+      "stamp": false
+    },
+    {
+      "id": "fy",
+      "label": "Whole financial year for HRA",
+      "hint": "A receipt for every month from April to March, the set an employer asks for to claim HRA.",
+      "span": "fy",
+      "mode": "Bank transfer",
+      "stamp": false
+    },
+    {
+      "id": "cash",
+      "label": "Cash rent with revenue stamp",
+      "hint": "Paid in cash, with a small box on each receipt for a revenue stamp.",
+      "span": "month",
+      "mode": "Cash",
+      "stamp": true
+    }
+  ],
+  "tambola": [
+    {
+      "id": "family",
+      "label": "Family game",
+      "hint": "One sheet of 6 tickets with an orange border, enough for a game at home.",
+      "books": 1,
+      "title": "Tambola",
+      "theme": "orange"
+    },
+    {
+      "id": "kitty",
+      "label": "Kitty party",
+      "hint": "Two sheets (12 tickets) in pink, titled Housie.",
+      "books": 2,
+      "title": "Housie",
+      "theme": "pink"
+    },
+    {
+      "id": "festival",
+      "label": "Festival night",
+      "hint": "Four sheets (24 tickets) in purple for a bigger gathering.",
+      "books": 4,
+      "title": "Festival Tambola",
+      "theme": "purple"
+    },
+    {
+      "id": "society",
+      "label": "Society event",
+      "hint": "Ten sheets (60 tickets) in blue for a housing society or club.",
+      "books": 10,
+      "title": "Society Tambola",
+      "theme": "blue"
+    }
+  ],
+  "bulkqr": [
+    {
+      "id": "stands",
+      "label": "Table stands",
+      "hint": "Large PNG files, 4 codes a row on the printed sheet: good for menus and table cards.",
+      "format": "png",
+      "size": "1024",
+      "columns": "4",
+      "fg": "#000000",
+      "bg": "#ffffff"
+    },
+    {
+      "id": "labels",
+      "label": "Small labels",
+      "hint": "Smaller PNG files, 6 codes a row, for stickers on products or files.",
+      "format": "png",
+      "size": "512",
+      "columns": "6",
+      "fg": "#000000",
+      "bg": "#ffffff"
+    },
+    {
+      "id": "designer",
+      "label": "For a designer",
+      "hint": "SVG files that stay sharp at any size, 3 a row, for printing on posters or packs.",
+      "format": "svg",
+      "size": "1024",
+      "columns": "3",
+      "fg": "#000000",
+      "bg": "#ffffff"
+    },
+    {
+      "id": "brand",
+      "label": "In a brand colour",
+      "hint": "Dark blue codes, 4 a row. Keep the code dark on a light background so phones can read it.",
+      "format": "png",
+      "size": "1024",
+      "columns": "4",
+      "fg": "#1e3a8a",
+      "bg": "#ffffff"
+    }
+  ],
+  "pricetags": [
+    {
+      "id": "grocery",
+      "label": "Grocery shelf",
+      "hint": "Medium tags, 24 on a sheet, with a barcode and the price in rupees.",
+      "sizeId": "medium",
+      "codeKind": "barcode",
+      "prefix": "Rs ",
+      "accent": "#c2410c"
+    },
+    {
+      "id": "small",
+      "label": "Small item stickers",
+      "hint": "Small tags, 40 on a sheet, price only, for jars, stationery and small items.",
+      "sizeId": "small",
+      "codeKind": "none",
+      "prefix": "Rs ",
+      "accent": "#c2410c"
+    },
+    {
+      "id": "clothing",
+      "label": "Clothing and gifts",
+      "hint": "Large tags, 10 on a sheet, with a QR code that can hold a product link.",
+      "sizeId": "large",
+      "codeKind": "qr",
+      "prefix": "Rs ",
+      "accent": "#1f2937"
+    },
+    {
+      "id": "sale",
+      "label": "Sale tags",
+      "hint": "Large red tags that show the old price crossed out next to the new one.",
+      "sizeId": "large",
+      "codeKind": "barcode",
+      "prefix": "Rs ",
+      "accent": "#b91c1c"
+    }
+  ],
+  "luckydraw": [
+    {
+      "id": "hundred",
+      "label": "Tickets 1 to 100",
+      "hint": "Numbered tickets 001 to 100, as in a ready-made raffle book.",
+      "source": "range",
+      "from": 1,
+      "to": 100,
+      "prefix": "",
+      "digits": 3
+    },
+    {
+      "id": "lettered",
+      "label": "Tickets A001 to A500",
+      "hint": "Up to 500 tickets with a letter in front, for a bigger event.",
+      "source": "range",
+      "from": 1,
+      "to": 500,
+      "prefix": "A",
+      "digits": 3
+    },
+    {
+      "id": "thousand",
+      "label": "Tickets 1 to 1000",
+      "hint": "Four-digit tickets 0001 to 1000 for a fair or a large hall.",
+      "source": "range",
+      "from": 1,
+      "to": 1000,
+      "prefix": "",
+      "digits": 4
+    },
+    {
+      "id": "names",
+      "label": "A list of names",
+      "hint": "Draw from names you paste, one per line, such as staff at an office party.",
+      "source": "list",
+      "from": 1,
+      "to": 100,
+      "prefix": "",
+      "digits": 3
+    }
+  ],
+  "filecheck": [
+    {
+      "id": "form",
+      "label": "Form upload, 200 KB",
+      "hint": "Most online forms: each file under 200 KB, any type.",
+      "limit": "200",
+      "unit": "kb",
+      "formats": "",
+      "maxPages": ""
+    },
+    {
+      "id": "photo",
+      "label": "Photo or signature, 50 KB",
+      "hint": "Exam and application photos or signatures: a JPG under 50 KB.",
+      "limit": "50",
+      "unit": "kb",
+      "formats": "jpg, jpeg",
+      "maxPages": ""
+    },
+    {
+      "id": "resume",
+      "label": "Résumé, 2 MB PDF",
+      "hint": "Job portals: a PDF or Word file under 2 MB, at most 2 pages.",
+      "limit": "2",
+      "unit": "mb",
+      "formats": "pdf, doc, docx",
+      "maxPages": "2"
+    },
+    {
+      "id": "document",
+      "label": "Scanned document, 1 MB PDF",
+      "hint": "Certificates and ID proofs: one PDF under 1 MB.",
+      "limit": "1",
+      "unit": "mb",
+      "formats": "pdf",
+      "maxPages": ""
+    }
+  ],
+  "audioOutput": [
+    {
+      "id": "everyday",
+      "label": "Everyday",
+      "hint": "128 kbps stereo: good for music on a phone, about 1 MB a minute."
+    },
+    {
+      "id": "voice",
+      "label": "Voice, smallest file",
+      "hint": "64 kbps in one channel: fine for speech and voice notes, about half a megabyte a minute."
+    },
+    {
+      "id": "best",
+      "label": "Best quality",
+      "hint": "The highest bitrate this file type allows, for music you care about. The file is two to three times larger."
+    },
+    {
+      "id": "full",
+      "label": "Full quality",
+      "hint": "No quality is lost. The file is larger than an MP3."
+    },
+    {
+      "id": "edit",
+      "label": "For editing (WAV)",
+      "hint": "Uncompressed WAV for opening in an audio editor, about 10 MB a minute."
+    }
+  ],
+  "cutter": [
+    {
+      "id": "trim",
+      "label": "Trim a song",
+      "hint": "Keep the part you choose, no fade, best quality."
+    },
+    {
+      "id": "ringtone",
+      "label": "Ringtone",
+      "hint": "Keep a short part with a 1 second fade in and out, as loud as it can go without distortion."
+    },
+    {
+      "id": "cut",
+      "label": "Cut out a part",
+      "hint": "Remove the part you choose, such as an advert or a mistake, and join the rest."
+    },
+    {
+      "id": "voice",
+      "label": "Voice note",
+      "hint": "Keep the part you choose in the smallest file, fine for speech and WhatsApp."
+    }
+  ],
+  "lecture": [
+    {
+      "id": "slides",
+      "label": "Slide lecture",
+      "hint": "Keeps each new slide, checking every 2 seconds, two slides on each PDF page.",
+      "mode": "slides",
+      "sensitivity": "normal",
+      "every": "2",
+      "crop": "full",
+      "layout": "two"
+    },
+    {
+      "id": "camera",
+      "label": "Slides with a camera box",
+      "hint": "For online classes where the teacher’s camera sits on the right: cuts the right 20% before comparing.",
+      "mode": "slides",
+      "sensitivity": "normal",
+      "every": "2",
+      "crop": "right20",
+      "layout": "two"
+    },
+    {
+      "id": "board",
+      "label": "Whiteboard or blackboard",
+      "hint": "Keeps the board each time it fills up, one big picture on each page.",
+      "mode": "board",
+      "sensitivity": "normal",
+      "every": "2",
+      "crop": "full",
+      "layout": "one"
+    },
+    {
+      "id": "notes",
+      "label": "Slides with note lines",
+      "hint": "Three slides on each page with lines beside them for your own notes.",
+      "mode": "slides",
+      "sensitivity": "normal",
+      "every": "2",
+      "crop": "full",
+      "layout": "three"
+    }
+  ],
+  "writing": [
+    {
+      "id": "whiteboard",
+      "label": "Whiteboard reel",
+      "hint": "Blue script on a whiteboard, upright 9:16 for Reels, Shorts and WhatsApp status.",
+      "background": "whiteboard",
+      "fontId": "script",
+      "speed": "normal",
+      "shape": "reel"
+    },
+    {
+      "id": "chalk",
+      "label": "Chalkboard lesson",
+      "hint": "White marker writing on a green chalkboard, wide 16:9 for a YouTube lesson.",
+      "background": "chalkboard",
+      "fontId": "marker",
+      "speed": "normal",
+      "shape": "wide"
+    },
+    {
+      "id": "paper",
+      "label": "Handwritten note",
+      "hint": "Brush writing on warm paper, square 1:1 for a post or a greeting.",
+      "background": "paper",
+      "fontId": "brush",
+      "speed": "slow",
+      "shape": "square"
+    },
+    {
+      "id": "green",
+      "label": "Green screen for editing",
+      "hint": "White writing on green, wide 16:9, so a video editor can drop the background.",
+      "background": "green",
+      "fontId": "clean",
+      "speed": "normal",
+      "shape": "wide"
+    }
+  ],
+  "wordtemplate": [
+    {
+      "id": "full",
+      "label": "Full document",
+      "hint": "A title page, a table of contents, page numbers and numbered headings (1, 1.1), as most reports and proposals use.",
+      "cover": true,
+      "contents": true,
+      "pageNumbers": true,
+      "numbered": true
+    },
+    {
+      "id": "short",
+      "label": "Short document",
+      "hint": "Starts straight on the first section: no title page or contents, with page numbers and numbered headings.",
+      "cover": false,
+      "contents": false,
+      "pageNumbers": true,
+      "numbered": true
+    },
+    {
+      "id": "plain",
+      "label": "Plain headings",
+      "hint": "A title page and page numbers, headings without numbers and no contents page: good for policies and handbooks people read straight through.",
+      "cover": true,
+      "contents": false,
+      "pageNumbers": true,
+      "numbered": false
+    }
+  ]
+}

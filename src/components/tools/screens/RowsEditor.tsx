@@ -69,10 +69,10 @@ export const RowsEditor: React.FC<Props> = ({ title, columns, rows, onChange, bl
         <ol className="space-y-1.5">
           {rows.map((row, index) => (
             <li key={row.id} className="flex flex-wrap items-end gap-2 rounded-xl border border-stone-200 bg-white p-2">
-              <span className="mb-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-100 text-[11px] font-bold text-orange-800">{index + 1}</span>
+              <span className="mb-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-100 text-xs font-bold text-orange-800">{index + 1}</span>
               {thumb?.(row) && <img src={thumb(row)} alt="" width={48} height={32} loading="lazy" className="mb-1 h-8 w-12 shrink-0 rounded object-cover" />}
               {columns.map((column) => (
-                <label key={column.key} className={`block space-y-0.5 text-[10px] font-bold uppercase tracking-wide text-stone-500 ${SIZE[column.size ?? 'mid']}`}>
+                <label key={column.key} className={`block space-y-0.5 text-xs font-bold uppercase tracking-wide text-stone-500 ${SIZE[column.size ?? 'mid']}`}>
                   {column.label}
                   {column.type === 'select' ? (
                     <select value={row[column.key] ?? ''} onChange={(event) => set(row.id, column.key, event.target.value)} className={FIELD}>{(column.options ?? []).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>

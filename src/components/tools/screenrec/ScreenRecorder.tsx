@@ -86,11 +86,11 @@ export const ScreenRecorder: React.FC = () => {
       panelFirst
       options={<>
         {!supported && <Note>{ui.unsupported}</Note>}
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="screenrec-1">
+        <MakerSection step={1} title={ui.start} summary={activeStarter ? starters[activeStarter as StarterId].label : ui.summaryOwn} openAlways openOnDesktop rememberAs="screenrec-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.options} summary={joinSummary(mic && ui.mic, bubble.show && ui.face, labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="screenrec-2">
@@ -112,10 +112,10 @@ export const ScreenRecorder: React.FC = () => {
                 <Toggle label={ui.countdown} checked={countdown} onChange={(value) => setOptions({ countdown: value })} />
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
                   <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => setOptions({ quality: value === '720' ? 720 : 1080 })} options={names(ui.qualities)} />
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.qualityHint}</p></div>
+                  <p className="mt-1 text-xs text-slate-500">{ui.qualityHint}</p></div>
               </div>
             </div>
-            <p className="text-[11px] text-slate-500">{ui.howItWorks}</p>
+            <p className="text-xs text-slate-500">{ui.howItWorks}</p>
           </div>
         </MakerSection>
         <ToolNotes folded items={[ui.notSaved]} />
@@ -137,16 +137,16 @@ export const ScreenRecorder: React.FC = () => {
                   : <button type="button" onClick={() => { session.current?.resume(); setPhase('recording'); }} className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50"><Play className="h-4 w-4" aria-hidden="true" />{ui.resume}</button>}
               </div>
             )}
-            {(phase === 'countdown' || phase === 'preparing') && <button type="button" onClick={cancel} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>}
-            {(phase === 'recording' || phase === 'paused') && <p className="text-[11px] text-slate-500">{ui.whileRecording}</p>}
+            {(phase === 'countdown' || phase === 'preparing') && <button type="button" onClick={cancel} className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>}
+            {(phase === 'recording' || phase === 'paused') && <p className="text-xs text-slate-500">{ui.whileRecording}</p>}
             {phase === 'saving' && <p className="text-center text-xs text-slate-700">{ui.saving}</p>}
             {message && <Note>{message}</Note>}
             {result && (
               <div className="space-y-3 rounded-xl border border-green-200 bg-green-50 p-3">
                 <details className="rounded-lg border border-slate-200 bg-white p-2"><summary className="cursor-pointer text-xs font-semibold text-slate-700">Watch the saved video</summary><video src={result.url} controls playsInline className="mx-auto mt-2 max-h-[50vh] w-full max-w-xl rounded-lg bg-black" /></details>
                 <SaveResult href={result.url} name={result.name} label={ui.ready.replace('{time}', clock(result.seconds))} saveLabel={ui.saveVideo} detail={formatBytes(result.size)} />
-                <p className="text-[11px] text-slate-600">{result.extension === 'mp4' ? ui.mp4Note : ui.webmNote}</p>
-                <p className="text-[11px] text-slate-600">{ui.nextStep}</p>
+                <p className="text-xs text-slate-600">{result.extension === 'mp4' ? ui.mp4Note : ui.webmNote}</p>
+                <p className="text-xs text-slate-600">{ui.nextStep}</p>
               </div>
             )}
             <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} /></div>

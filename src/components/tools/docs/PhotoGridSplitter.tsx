@@ -82,14 +82,14 @@ export const PhotoGridSplitter: React.FC = () => {
     <section className="mx-auto min-w-0 space-y-4">
       <div className={`${card} space-y-3`}>
         <h2 className={heading}>1. Your picture</h2>
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+        <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
           <ImagePlus className="h-4 w-4" aria-hidden="true" />{bitmap ? 'Choose another picture' : 'Choose a picture'}
           <input type="file" accept="image/*" className="sr-only" onChange={(event) => {
             const file = event.target.files?.[0]; event.target.value = '';
             if (file) openPicture(file);
           }} />
         </label>
-        <CameraButton onPhoto={openPicture} className="ml-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50" />
+        <CameraButton onPhoto={openPicture} className="ml-2 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50" />
       </div>
       <div className={`${card} space-y-3`}>
         <h2 className={heading}>2. Grid</h2>
@@ -104,9 +104,9 @@ export const PhotoGridSplitter: React.FC = () => {
             <Slider label="Move left or right" value={ox} min={-1} max={1} step={0.02} unit="" onChange={setOx} />
             <Slider label="Move up or down" value={oy} min={-1} max={1} step={0.02} unit="" onChange={setOy} />
             <canvas ref={view} className="mx-auto block h-auto max-h-[60vh] w-auto max-w-full rounded border border-slate-300" aria-label="Preview with the grid and post order" />
-            <p className="text-[11px] text-slate-500">The numbers show the order to post: start with 1 and finish with the highest number. A profile shows the newest post first, so this builds the grid the right way round.</p>
+            <p className="text-xs text-slate-500">The numbers show the order to post: start with 1 and finish with the highest number. A profile shows the newest post first, so this builds the grid the right way round.</p>
             <div className="flex flex-wrap gap-2">
-              <button type="button" disabled={busy} onClick={() => void zip()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Making zip...' : `Download ${cols * rows} pieces (zip)`}</button>
+              <button type="button" disabled={busy} onClick={() => void zip()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Making zip...' : `Download ${cols * rows} pieces (zip)`}</button>
             </div>
           </>
         )}

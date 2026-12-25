@@ -16,6 +16,8 @@ import { generatePdfFilename } from '../../lib/pdf/naming';
 import { useTranslation } from 'react-i18next';
 import { useProtectedPdf } from '../common/ProtectedPdfGate';
 import { MakerSection } from '../common/MakerSection';
+import { StarterChoices, starterSummary } from '../common/StarterChoices';
+import STARTERS from '../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const RotatePdf: React.FC = () => {
@@ -25,6 +27,10 @@ export const RotatePdf: React.FC = () => {
   const [pageCount, setPageCount] = useState<number>(0);
   const [angle, setAngle] = useState<RotationAngle>(90);
   const [scope, setScope] = useState<RotationScope>('all');
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.rotate;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setAngle(st.angle as RotationAngle); setScope(st.scope as RotationScope); };
+  const activeStarter = starters.find((st) => st.angle === angle && st.scope === scope)?.id ?? '';
   const [rangeInput, setRangeInput] = useState<string>('');
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'processing' | 'done' | 'error'>('idle');
@@ -118,7 +124,10 @@ export const RotatePdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-          <MakerSection step={1} title="Rotation" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Rotation" summary={`${angle === 90 ? 'Right' : angle === 270 ? 'Left' : 'Half turn'} · ${scope === 'all' ? 'all pages' : scope === 'custom' ? 'some pages' : `${scope} pages`}`} openAlways openOnDesktop>
             <div className="space-y-5">
               {/* Rotation Angle Selection */}
               <div className="space-y-1.5">
@@ -143,7 +152,7 @@ export const RotatePdf: React.FC = () => {
                         <RotateCw className="w-3.5 h-3.5 text-indigo-600" />
                         {item.label}
                       </div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">{item.desc}</div>
+                      <div className="text-xs text-slate-400 mt-0.5">{item.desc}</div>
                     </button>
                   ))}
                 </div>
@@ -188,7 +197,7 @@ export const RotatePdf: React.FC = () => {
                     placeholder={t('rotateControls.placeholder', { count: pageCount })}
                     className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500 bg-white"
                   />
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-slate-500">
                     {t('rotateControls.rangeHint', { count: pageCount })}
                   </p>
                 </div>

@@ -29,7 +29,7 @@ export const ResumeTemplatePicker: React.FC<{ value: string; accent: string; onC
           aria-pressed={selected}
           title={spec.blurb}
           onClick={() => onChange(spec)}
-          className={`flex flex-col items-center gap-1 rounded-lg border p-1.5 text-center transition ${selected ? 'border-orange-400 bg-orange-50 ring-2 ring-orange-200' : 'border-transparent hover:border-slate-200 hover:bg-white'}`}
+          className={`flex flex-col items-center gap-1 rounded-lg border p-1.5 text-center transition ${selected ? 'border-orange-700 bg-orange-50' : 'border-transparent hover:border-slate-200 hover:bg-white'}`}
         >
           <Thumb spec={spec} accent={selected ? accent : spec.accent} />
           <span className="text-[11px] font-bold leading-tight text-slate-900">{spec.name}</span>

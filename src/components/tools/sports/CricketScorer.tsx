@@ -70,7 +70,7 @@ export const CricketScorer: React.FC = () => {
         </div>
         <dl className="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
           {[['Extras', String(view.extras)], ['Fours and sixes', `${view.fours} and ${view.sixes}`], ['Partnership', `${view.partnership.runs} (${view.partnership.balls})`], ['Wickets left', String(10 - view.wickets)]].map(([label, value]) => (
-            <div key={label} className="rounded-xl bg-slate-50 px-2 py-2"><dt className="text-[11px] font-semibold text-slate-500">{label}</dt><dd className="text-base font-black text-slate-900">{value}</dd></div>
+            <div key={label} className="rounded-xl bg-slate-50 px-2 py-2"><dt className="text-xs font-semibold text-slate-500">{label}</dt><dd className="text-base font-black text-slate-900">{value}</dd></div>
           ))}
         </dl>
       </div>
@@ -78,14 +78,14 @@ export const CricketScorer: React.FC = () => {
       {finished ? (
         <div role="status" className="space-y-2 rounded-xl bg-green-50 px-3 py-3 text-center">
           <p className="text-sm font-black text-green-800">{chase?.won ? `Chase complete: ${view.runs}/${view.wickets} in ${view.overs} overs` : `Innings over: ${view.runs}/${view.wickets} in ${view.overs} overs`}</p>
-          {!saved.first && <button type="button" onClick={startChase} className="min-h-11 rounded-xl bg-orange-600 px-4 py-2 text-sm font-bold text-white hover:bg-orange-700">Start the chase, target {view.runs + 1}</button>}
+          {!saved.first && <button type="button" onClick={startChase} className="min-h-10 rounded-lg bg-orange-600 px-4 py-2 text-sm font-bold text-white hover:bg-orange-700">Start the chase, target {view.runs + 1}</button>}
         </div>
       ) : (
         <>
           <div role="group" aria-label="Kind of ball" className="flex flex-wrap gap-2">
             {MODIFIERS.map((entry) => <button key={entry.id} type="button" aria-pressed={modifier === entry.id} onClick={() => setModifier(entry.id)} className={chipClass(modifier === entry.id)}>{entry.label}</button>)}
           </div>
-          <p className="text-[11px] text-slate-500">{hint}</p>
+          <p className="text-xs text-slate-500">{hint}</p>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
             {RUN_BUTTONS.map((runs) => <button key={runs} type="button" onClick={() => add(runs)} aria-label={`${runs} ${runs === 1 ? 'run' : 'runs'}`} className="min-h-14 rounded-xl border border-orange-300 bg-white text-2xl font-black text-orange-900 hover:bg-orange-50 active:bg-orange-100">{runs}</button>)}
           </div>
@@ -127,7 +127,7 @@ export const CricketScorer: React.FC = () => {
           <button type="button" onClick={startChase} disabled={saved.balls.length === 0} className={ghostButton}>End innings and start the chase</button>
         </div>
       </AdvancedOptions>
-      <p className="text-center text-[11px] text-slate-500">The innings is saved on this device, so it is still here if you close the page. It does not record player names.</p>
+      <p className="text-center text-xs text-slate-500">The innings is saved on this device, so it is still here if you close the page. It does not record player names.</p>
     </section>
   );
 };

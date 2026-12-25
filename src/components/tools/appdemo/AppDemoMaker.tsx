@@ -251,32 +251,28 @@ export const AppDemoMaker: React.FC = () => {
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="appdemo-1">
+        <MakerSection step={1} title={ui.start} summary={ui.summaryLook.replace('{shape}', saved.shape).replace('{quality}', String(saved.quality))} openAlways openOnDesktop rememberAs="appdemo-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value="" onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.startersHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.startersHint}</p></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.frame}</p>
               <ChoiceButtons label={ui.frame} value={options.device} onChange={(value) => update({ device: value as DeviceId })} options={names(ui.frames)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.frameHint[options.device]}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.frameHint[options.device]}</p></div>
             <div className="flex flex-wrap gap-2">
-              <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy || adding || items.length >= MAX_SCREENS ? 'pointer-events-none opacity-40' : ''}`}><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.addScreens}
+              <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy || adding || items.length >= MAX_SCREENS ? 'pointer-events-none opacity-40' : ''}`}><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.addScreens}
                 <input type="file" accept="image/*" multiple className="sr-only" onChange={(event) => { const files = event.target.files; void addFiles(files).finally(() => { event.target.value = ''; }); }} /></label>
-              <button type="button" onClick={() => void addSamples()} disabled={busy || adding || items.length >= MAX_SCREENS} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.useSamples}</button>
-              {hasEmptySentence && <button type="button" onClick={fillHints} disabled={busy} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.fillHints}</button>}
+              <button type="button" onClick={() => void addSamples()} disabled={busy || adding || items.length >= MAX_SCREENS} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.useSamples}</button>
+              {hasEmptySentence && <button type="button" onClick={fillHints} disabled={busy} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.fillHints}</button>}
             </div>
-            <p className="text-[11px] text-slate-500">{ui.screensHint.replace('{max}', String(MAX_SCREENS))}</p>
+            <p className="text-xs text-slate-500">{ui.screensHint.replace('{max}', String(MAX_SCREENS))}</p>
             {notice && <Note>{notice}</Note>}
-            <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.help}</summary>
-              <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs leading-relaxed text-slate-700">{ui.helpItems.map((item) => <li key={item}>{item}</li>)}</ol>
-            </details>
           </div>
         </MakerSection>
         {items.length > 0 && (
-          <MakerSection step={2} title={ui.screensTitle} openAlways rememberAs="appdemo-screens">
+          <MakerSection step={2} title={ui.screensTitle} summary={items.length ? ui.summaryScreens.replace('{n}', String(items.length)) : ui.notAddedYet} openAlways openOnDesktop rememberAs="appdemo-screens">
             <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.pointerHint}</p>
+            <p className="text-xs text-slate-500">{ui.pointerHint}</p>
             <ul className="space-y-3">
               {items.map((item, k) => (
                 <li key={item.id} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
@@ -318,7 +314,7 @@ export const AppDemoMaker: React.FC = () => {
         )}
         <MakerSection step={items.length > 0 ? 3 : 2} title={ui.voice} summary={voice ? ui.voiceSummary.replace('{seconds}', secs(voice.seconds)) : ui.notAddedYet} openOnDesktop rememberAs="appdemo-2">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.voiceHint}</p>
+            <p className="text-xs text-slate-500">{ui.voiceHint}</p>
             {tapping ? (
               <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-3" role="group" aria-label={ui.voiceTapTitle}>
                 <p className="text-sm font-bold text-slate-900">{ui.voiceTapTitle}</p>
@@ -334,8 +330,8 @@ export const AppDemoMaker: React.FC = () => {
               </div>
             ) : (
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => void startTapping()} disabled={recording || !preview || stepCount === 0} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.voiceRecord}</button>
-                <label className={`inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 ${recording ? 'pointer-events-none opacity-40' : ''}`}>{ui.voiceFile}
+                <button type="button" onClick={() => void startTapping()} disabled={recording || !preview || stepCount === 0} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.voiceRecord}</button>
+                <label className={`inline-flex min-h-10 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 ${recording ? 'pointer-events-none opacity-40' : ''}`}>{ui.voiceFile}
                   <input type="file" accept="audio/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addVoiceFile(file); }} /></label>
               </div>
             )}
@@ -364,16 +360,16 @@ export const AppDemoMaker: React.FC = () => {
                   <ChoiceButtons label={ui.font} value={options.font} onChange={(value) => update({ font: value as FontId })} options={names(ui.fonts)} /></div>
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.speed}</p>
                   <ChoiceButtons label={ui.speed} value={options.speed} onChange={(value) => update({ speed: value as SpeedId })} options={names(ui.speeds)} /></div>
-                <div><Toggle label={ui.scroll} checked={options.scroll} onChange={(value) => update({ scroll: value })} /><p className="mt-1 text-[11px] text-slate-500">{ui.scrollHint}</p></div>
+                <div><Toggle label={ui.scroll} checked={options.scroll} onChange={(value) => update({ scroll: value })} /><p className="mt-1 text-xs text-slate-500">{ui.scrollHint}</p></div>
               </div>
             </div>
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
               <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { setSaved({ ...saved, quality: value === '2160' ? 2160 : value === '1080' ? 1080 : 720 }); reset(); }} options={names(ui.qualities).filter((item) => item.value !== '2160' || fourK || quality === 2160)} />
-              {quality === 2160 && <p className="mt-1 text-[11px] text-slate-500">{ui.fourKHint}</p>}</div>
+              {quality === 2160 && <p className="mt-1 text-xs text-slate-500">{ui.fourKHint}</p>}</div>
           </div>
         </MakerSection>
-        <ToolNotes folded items={[ui.tip, ui.notSaved]} />
+        <ToolNotes folded items={[...ui.helpItems, ui.tip, ui.notSaved]} />
       </>}
       panel={(
         <MediaPanel>
@@ -382,11 +378,11 @@ export const AppDemoMaker: React.FC = () => {
             </div>
             {!preview && <p className="mt-2 text-xs text-slate-600">{ui.empty}</p>}
             <PreviewScrubber playing={playing} onToggle={togglePlay} disabled={busy || !preview} max={duration} value={Math.min(time, duration)} onSeek={(seconds) => { setPlaying(false); setTime(seconds); }} playLabel={ui.play} pauseLabel={ui.pause} label={ui.preview} />
-            {preview && <p className="mt-1 text-[11px] text-slate-500">{ui.lengthNote.replace('{seconds}', secs(duration)).replace('{count}', String(stepCount))}</p>}
+            {preview && <p className="mt-1 text-xs text-slate-500">{ui.lengthNote.replace('{seconds}', secs(duration)).replace('{count}', String(stepCount))}</p>}
             {!canMake && preview && !tapping && <Note>{ui.noRecord}</Note>}
             {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.03 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
             {recording
-              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
+              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
               : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
             {message && <Note>{message}</Note>}
             {result && (
@@ -397,7 +393,7 @@ export const AppDemoMaker: React.FC = () => {
               </div>
             )}
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={savePicture} disabled={busy || !preview} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
+              <button type="button" onClick={savePicture} disabled={busy || !preview} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
               {picture && <div className="w-full"><SaveResult href={picture.url} name={picture.name} label={ui.pictureReady} saveLabel={ui.savePicture} /></div>}
               <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} />
             </div>

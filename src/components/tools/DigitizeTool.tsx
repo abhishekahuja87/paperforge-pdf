@@ -116,7 +116,7 @@ export const DigitizeTool: React.FC = () => {
   if (items.length > 0) return (
     <MediaLayout narrow
       options={<>
-        <MakerSection step={1} title="Images in order" openAlways>
+        <MakerSection step={1} title="Images in order" summary={`${items.length} ${items.length === 1 ? 'image' : 'images'}${separate ? ' · one file each' : ''}`} openAlways openOnDesktop>
           <div className="space-y-3">
             <FileDropZone
               accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
@@ -129,10 +129,10 @@ export const DigitizeTool: React.FC = () => {
               {items.map((item, index) => (
                 <li key={item.id} className="grid min-w-0 grid-cols-[2rem_3rem_minmax(0,1fr)_auto] items-start gap-2 rounded-xl border border-stone-200 bg-white px-2.5 py-2.5 sm:gap-3">
                   <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-50 text-xs font-bold tabular-nums text-orange-800">{index + 1}</span>
-                  <img src={item.page.thumbnailUrl} alt="" className="h-12 w-12 rounded-md bg-stone-100 object-cover" />
+                  <img src={item.page.thumbnailUrl} alt="" className="h-12 w-12 rounded-lg bg-stone-100 object-cover" />
                   <span className="min-w-0">
                     <span className="block truncate text-xs font-semibold text-stone-800" title={item.file.name}>{item.file.name}</span>
-                    <span className="mt-0.5 block text-[10px] text-stone-400">{formatFileSize(item.file.size)}</span>
+                    <span className="mt-0.5 block text-xs text-stone-400">{formatFileSize(item.file.size)}</span>
                   </span>
                   <span className="-mt-1 flex items-center gap-0.5">
                     <button type="button" onClick={() => move(index, -1)} disabled={index === 0 || running} aria-label={`Move ${item.file.name} up`} title="Move up" className="rounded-lg p-2 text-stone-500 hover:bg-orange-50 hover:text-orange-800 disabled:cursor-not-allowed disabled:opacity-30"><ArrowUp className="h-4 w-4" aria-hidden="true" /></button>

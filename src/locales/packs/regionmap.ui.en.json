@@ -136,5 +136,7 @@
   "endText": "Your words for the end card",
   "textOptionsHint": "Write {n} where the number should go, for example: {n} countries visited. Leave a box empty for the standard words.",
   "notAddedYet": "Not added yet",
-  "voiceSummary": "Voice added, {seconds} s"
+  "voiceSummary": "Voice added, {seconds} s",
+  "summaryOwn": "Your own settings",
+  "starters": "Pick a starter"
 }

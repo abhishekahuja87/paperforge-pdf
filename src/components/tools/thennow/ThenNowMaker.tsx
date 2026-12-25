@@ -259,7 +259,7 @@ export const ThenNowMaker: React.FC = () => {
     setSoundFrom(-1); setMusic(null); setMusicKind('none'); setMediaMessage({}); setMusicMessage(''); setMediaTick((tick) => tick + 1); reset();
   };
 
-  const sel = (on: boolean) => `inline-flex min-h-10 items-center rounded-lg border px-3 py-2 text-xs font-semibold transition ${on ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
+  const sel = (on: boolean) => `inline-flex min-h-10 items-center rounded-lg border px-3 py-2 text-xs font-semibold transition ${on ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
   const clipsDiffer = clipIndexes.length >= 2 && options.layout === 'split';
   const totalSeconds = duration;
 
@@ -267,11 +267,11 @@ export const ThenNowMaker: React.FC = () => {
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="thennow-1">
+        <MakerSection step={1} title={ui.start} summary={preset ? examples.presets[preset].label : ui.summaryOwn} openAlways openOnDesktop rememberAs="thennow-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={preset} onChange={(value) => applyPreset(value as PresetId)} options={PRESET_IDS.map((id) => ({ value: id, label: examples.presets[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.startersHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.startersHint}</p></div>
             <button type="button" onClick={tryExample} disabled={making} className={buttonClass}>{ui.tryExample}</button>
           </div>
         </MakerSection>
@@ -299,11 +299,11 @@ export const ThenNowMaker: React.FC = () => {
                         <input type="text" inputMode="decimal" value={item.start} onChange={(event) => changeTrim(i, { start: event.target.value })} className={inputClass} /></label>
                       <label className="block text-xs font-semibold text-slate-700">{ui.trimEnd}
                         <input type="text" inputMode="decimal" value={item.end} onChange={(event) => changeTrim(i, { end: event.target.value })} className={inputClass} /></label>
-                      <p className="col-span-2 text-[11px] text-slate-500">{trimBad(i) ? ui.trimBad : ui.trimHint}</p>
+                      <p className="col-span-2 text-xs text-slate-500">{trimBad(i) ? ui.trimBad : ui.trimHint}</p>
                     </div>
                   )}
                   {mediaMessage[i] && <Note>{mediaMessage[i]}</Note>}
-                  {!item && moment.caption.trim() !== '' && <p className="text-[11px] text-slate-500">{ui.noMedia}</p>}
+                  {!item && moment.caption.trim() !== '' && <p className="text-xs text-slate-500">{ui.noMedia}</p>}
                   <label className="block text-xs font-semibold text-slate-700">{ui.captionLabel}
                     <input type="text" value={moment.caption} maxLength={160} placeholder={ui.captionPlaceholder} onChange={(event) => changeMoment(i, { caption: event.target.value })} className={inputClass} /></label>
                   <label className="block text-xs font-semibold text-slate-700">{options.quotes ? ui.sourceLabelRequired : ui.sourceLabel}
@@ -311,7 +311,7 @@ export const ThenNowMaker: React.FC = () => {
                 </div>
               );
             })}
-            <p className="text-[11px] text-slate-500">{ui.notInOrder}</p>
+            <p className="text-xs text-slate-500">{ui.notInOrder}</p>
           </div>
         </MakerSection>
         <MakerSection step={3} title={ui.look} summary={joinSummary(labelOf(ui.layouts, options.layout), labelOf(ui.themes, options.theme), labelOf(ui.shapes, shape))} openOnDesktop rememberAs="thennow-3">
@@ -320,10 +320,10 @@ export const ThenNowMaker: React.FC = () => {
               <input type="text" value={options.title} maxLength={50} placeholder={ui.titlePlaceholder} onChange={(event) => changeOptions({ title: event.target.value })} className={inputClass} /></label>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.layout}</p>
               <ChoiceButtons label={ui.layout} value={options.layout} onChange={(value) => changeOptions({ layout: value as LayoutId })} options={names(ui.layouts)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.layoutHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.layoutHint}</p></div>
             {clipsDiffer && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.end}</p>
               <ChoiceButtons label={ui.end} value={options.end} onChange={(value) => changeOptions({ end: value as EndId })} options={names(ui.ends)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.endHint}</p></div>}
+              <p className="mt-1 text-xs text-slate-500">{ui.endHint}</p></div>}
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.theme}</p>
               <ChoiceButtons label={ui.theme} value={options.theme} onChange={(value) => changeOptions({ theme: value as ThemeId })} options={names(ui.themes)} /></div>
             <Toggle label={ui.quotes} hint={ui.quotesHint} checked={options.quotes} onChange={(value) => changeOptions({ quotes: value })} />
@@ -345,12 +345,12 @@ export const ThenNowMaker: React.FC = () => {
                   <button type="button" aria-pressed={effectiveSound < 0} onClick={() => { reset(); setSoundFrom(-1); }} className={sel(effectiveSound < 0)}>{ui.soundNone}</button>
                   {clipIndexes.map((i) => <button key={i} type="button" aria-pressed={effectiveSound === i} onClick={() => { reset(); setSoundFrom(i); }} className={sel(effectiveSound === i)}>{ui.soundMoment.replace('{n}', String(i + 1))}</button>)}
                 </div>
-                <p className="mt-1 text-[11px] text-slate-500">{ui.soundHint}</p>
+                <p className="mt-1 text-xs text-slate-500">{ui.soundHint}</p>
                 {effectiveSound >= 0 && totalSeconds > 300 && <Note>{ui.soundLong}</Note>}
               </div>
             )}
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.music}</p>
-              <p className="mb-2 text-[11px] text-slate-500">{ui.musicHint}</p>
+              <p className="mb-2 text-xs text-slate-500">{ui.musicHint}</p>
               <div role="group" aria-label={ui.music} className="flex flex-wrap gap-2">
                 <button type="button" aria-pressed={musicKind === 'none'} onClick={() => pickMusic('none')} className={sel(musicKind === 'none')}>{ui.musicNone}</button>
                 {SAMPLE_IDS.map((id) => <button key={id} type="button" aria-pressed={musicKind === id} onClick={() => pickMusic(id)} className={sel(musicKind === id)}>{ui.sampleNames[id]}</button>)}

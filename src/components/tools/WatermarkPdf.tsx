@@ -21,6 +21,8 @@ import { generatePdfFilename } from '../../lib/pdf/naming';
 import { useProtectedPdf } from '../common/ProtectedPdfGate';
 import ui from '../../locales/packs/watermark.ui.en.json';
 import { MakerSection } from '../common/MakerSection';
+import { StarterChoices, starterSummary } from '../common/StarterChoices';
+import STARTERS from '../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const WatermarkPdf: React.FC = () => {
@@ -35,6 +37,10 @@ export const WatermarkPdf: React.FC = () => {
   const [opacity, setOpacity] = useState<number>(0.25);
   const [colorHex, setColorHex] = useState<string>('#ef4444');
   const [fontChoice, setFontChoice] = useState<WatermarkFont>('helvetica-bold');
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.watermark;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setText(st.text); setColorHex(st.color); setOpacity(st.opacity); setRotationAngle(st.angle); };
+  const activeStarter = starters.find((st) => st.text === text && st.color === colorHex && st.opacity === opacity && st.angle === rotationAngle)?.id ?? '';
   const [scope, setScope] = useState<'all' | 'odd' | 'even' | 'custom'>('all');
   const [rangeString, setRangeString] = useState<string>('');
 
@@ -138,12 +144,6 @@ export const WatermarkPdf: React.FC = () => {
     setLastGeneratedKey('');
   };
 
-  const presets = [
-    { label: 'Confidential (Red)', text: 'CONFIDENTIAL', color: '#ef4444', angle: 45 },
-    { label: 'Draft (Amber)', text: 'DRAFT', color: '#f59e0b', angle: 45 },
-    { label: 'Sample (Slate)', text: 'SAMPLE', color: '#64748b', angle: 45 },
-    { label: 'Do Not Copy', text: 'DO NOT COPY', color: '#dc2626', angle: -45 },
-  ];
 
   if (file) return (
     <>
@@ -151,34 +151,11 @@ export const WatermarkPdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-          <MakerSection step={1} title="Watermark" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Watermark" summary={`${text.trim() || 'No text yet'} · ${Math.round(opacity * 100)}% · ${rotationAngle}°`} openAlways openOnDesktop>
             <div className="space-y-5">
-              {/* Quick Presets */}
-              <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700">{ui.quickPresets}</label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {presets.map((preset) => {
-                    const on = text === preset.text && colorHex === preset.color && rotationAngle === preset.angle;
-                    return (
-                      <button
-                        key={preset.label}
-                        type="button"
-                        aria-pressed={on}
-                        onClick={() => {
-                          setText(preset.text);
-                          setColorHex(preset.color);
-                          setRotationAngle(preset.angle);
-                        }}
-                        className={`p-2 rounded-lg border text-left transition cursor-pointer text-xs ${on ? 'border-indigo-600 bg-white ring-1 ring-indigo-600' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'}`}
-                      >
-                        <span className="font-semibold block text-slate-800">{preset.label}</span>
-                        <span className="text-[10px] text-slate-500">{preset.text}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
               {/* Watermark Text & Custom Color */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2 space-y-1">
@@ -210,7 +187,7 @@ export const WatermarkPdf: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] font-semibold text-slate-700">
+                    <div className="flex justify-between text-xs font-semibold text-slate-700">
                       <span>{ui.fontSize}</span>
                       <span className="text-indigo-600 font-bold">{fontSize}pt</span>
                     </div>
@@ -225,7 +202,7 @@ export const WatermarkPdf: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] font-semibold text-slate-700">
+                    <div className="flex justify-between text-xs font-semibold text-slate-700">
                       <span>{ui.rotation}</span>
                       <span className="text-indigo-600 font-bold">{rotationAngle}°</span>
                     </div>
@@ -241,7 +218,7 @@ export const WatermarkPdf: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] font-semibold text-slate-700">
+                    <div className="flex justify-between text-xs font-semibold text-slate-700">
                       <span>{ui.transparencyOpacity}</span>
                       <span className="text-indigo-600 font-bold">{Math.round(opacity * 100)}%</span>
                     </div>
@@ -258,7 +235,7 @@ export const WatermarkPdf: React.FC = () => {
 
                 <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-slate-200/60">
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="WatermarkPdf-284">{ui.typographyFont}</label>
+                    <label className="block text-xs font-semibold text-slate-700" htmlFor="WatermarkPdf-284">{ui.typographyFont}</label>
                     <select id="WatermarkPdf-284"
                       value={fontChoice}
                       onChange={(e) => setFontChoice(e.target.value as WatermarkFont)}
@@ -271,7 +248,7 @@ export const WatermarkPdf: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="WatermarkPdf-297">{ui.applyTo}</label>
+                    <label className="block text-xs font-semibold text-slate-700" htmlFor="WatermarkPdf-297">{ui.applyTo}</label>
                     <select id="WatermarkPdf-297"
                       value={scope}
                       onChange={(e) => setScope(e.target.value as any)}
@@ -294,7 +271,7 @@ export const WatermarkPdf: React.FC = () => {
                       placeholder={`e.g. 1-2, 4, 6-${pageCount}`}
                       className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500 bg-white"
                     />
-                    <p className="text-[10px] text-slate-400 mt-1">{ui.separatePagesWithCommasOr}</p>
+                    <p className="text-xs text-slate-400 mt-1">{ui.separatePagesWithCommasOr}</p>
                   </div>
                 )}
               </div>

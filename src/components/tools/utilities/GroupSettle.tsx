@@ -137,7 +137,7 @@ export const GroupSettle: React.FC = () => {
                     const on = e.shared.includes(p.id);
                     return (
                       <div key={p.id} className="flex items-center gap-1">
-                        <button type="button" aria-pressed={on} onClick={() => toggleShared(e, p.id)} className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-semibold ${on ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-500'}`}>{p.name || 'Unnamed'}</button>
+                        <button type="button" aria-pressed={on} onClick={() => toggleShared(e, p.id)} className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-semibold ${on ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-500'}`}>{p.name || 'Unnamed'}</button>
                         {on && e.mode === 'shares' && (
                           <input aria-label={`Portions for ${p.name}`} inputMode="decimal" value={e.weights[p.id] ?? ''} placeholder="1" onChange={(ev) => change(e.id, { weights: { ...e.weights, [p.id]: ev.target.value } })} className="w-14 rounded-lg border border-slate-200 px-2 py-1.5 text-xs" />
                         )}
@@ -151,7 +151,7 @@ export const GroupSettle: React.FC = () => {
                 <button type="button" aria-pressed={e.mode === 'shares'} onClick={() => change(e.id, { mode: e.mode === 'equal' ? 'shares' : 'equal' })} className={small}>{e.mode === 'equal' ? 'Unequal shares' : 'Back to equal'}</button>
                 <button type="button" onClick={() => patch({ expenses: expenses.filter((x) => x.id !== e.id) })} className={`${small} ml-auto`}>Remove expense</button>
               </div>
-              {e.mode === 'shares' && <p className="mt-2 text-[11px] text-slate-500">Type portions next to each name, for example 2 for a bigger share and 1 for a smaller one. Empty means 1.</p>}
+              {e.mode === 'shares' && <p className="mt-2 text-xs text-slate-500">Type portions next to each name, for example 2 for a bigger share and 1 for a smaller one. Empty means 1.</p>}
             </div>
           ))}
         </div>
@@ -164,7 +164,7 @@ export const GroupSettle: React.FC = () => {
         {!hasData ? <p className="mt-2 text-xs text-slate-500">Add an expense with an amount to see the payments.</p> : (
           <>
             <p className="mt-2 text-xs text-slate-600">Total spent {formatMoney(result.total, label)}. {result.transfers.length === 0 ? 'Everyone is even.' : `${result.transfers.length} payment${result.transfers.length > 1 ? 's' : ''} settle everything.`}</p>
-            {!result.exact && <p className="mt-2 text-[11px] text-slate-500">With this many people these payments settle everyone correctly and are very close to the fewest possible, but one or two fewer may exist.</p>}
+            {!result.exact && <p className="mt-2 text-xs text-slate-500">With this many people these payments settle everyone correctly and are very close to the fewest possible, but one or two fewer may exist.</p>}
             <ul className="mt-3 space-y-2">
               {result.transfers.map((t) => (
                 <li key={`${t.from}-${t.to}`} className="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm">
@@ -200,7 +200,7 @@ export const GroupSettle: React.FC = () => {
           </>
         )}
       </div>
-      <div className="flex items-center justify-between gap-3 text-[11px] text-slate-500 print:hidden">
+      <div className="flex items-center justify-between gap-3 text-xs text-slate-500 print:hidden">
         <span>Saved on this device only, so you can come back during a trip.</span>
         <button type="button" onClick={reset} className={small}>Clear all</button>
       </div>

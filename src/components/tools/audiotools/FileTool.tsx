@@ -17,7 +17,7 @@ import { encodeWav, formatTime, type Channels } from '../../../lib/more/audio';
 import { FORMATS, type AudioFormat } from '../../../lib/more/audioFormats';
 import { MediaFileBar, MediaLayout, MediaPanel, MediaStartCard } from '../media/MediaLayout';
 import { SwapPlayer } from '../media/SwapPlayer';
-import { OutputPicker, RATE, defaultOutput, estimateOutput, isLossy, makeOutput, previewBlob, readSound, sampleTune, type Output } from './kit';
+import { OutputPicker, OutputQuickStart, RATE, defaultOutput, estimateOutput, isLossy, makeOutput, previewBlob, readSound, sampleTune, type Output } from './kit';
 
 export type Settings = Record<string, number | boolean | string>;
 
@@ -182,8 +182,10 @@ export const FileTool: React.FC<{ config: FileToolConfig }> = ({ config }) => {
     <MediaLayout
       options={<>
         <MediaFileBar name={file.name} facts={[formatTime(file.seconds), formatFileSize(file.size)]} video={config.video} onChange={startOver} />
+        {/* Quick start: ready file settings. */}
+        <OutputQuickStart step={++step} formats={config.formats} base={config.defaultFormat ?? config.formats[0] ?? 'mp3'} lockFormat={config.lockFormat} value={output} onChange={setOutput} rememberAs={`${config.fileBase}-start`} />
         {config.controls && (
-          <MakerSection step={++step} title={config.controlsTitle ?? 'Settings'} summary={config.summary?.(settings)} openAlways rememberAs={`${config.fileBase}-settings`}>
+          <MakerSection step={++step} title={config.controlsTitle ?? 'Settings'} summary={config.summary?.(settings)} openAlways openOnDesktop rememberAs={`${config.fileBase}-settings`}>
             <div className="space-y-3">{config.controls(settings, set, { seconds })}</div>
           </MakerSection>
         )}
@@ -217,12 +219,12 @@ export const FileTool: React.FC<{ config: FileToolConfig }> = ({ config }) => {
               {hear === 'after'
                 ? (sample ? <SwapPlayer src={sample.url} label="Sample with your settings" /> : <div className="flex h-[54px] items-center justify-center text-xs text-slate-500">Making the sample…</div>)
                 : (before && <SwapPlayer src={before} label="The same part of the original" />)}
-              <p className="text-[11px] text-slate-500">Change a setting and the sample updates while it plays. Switch to Original to compare.</p>
+              <p className="text-xs text-slate-500">Change a setting and the sample updates while it plays. Switch to Original to compare.</p>
             </div>
           ) : (
             <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
               {original && (config.video
-                ? <video controls playsInline src={original} className="max-h-64 w-full rounded-md bg-black" aria-label="Your video" />
+                ? <video controls playsInline src={original} className="max-h-64 w-full rounded-lg bg-black" aria-label="Your video" />
                 : <audio controls src={original} className="w-full" aria-label="Your original audio" />)}
             </div>
           )}

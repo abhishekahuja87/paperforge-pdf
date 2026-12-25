@@ -133,12 +133,12 @@ const PhotoColouring: React.FC = () => {
             <div className="space-y-3">
               <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Pick a starting point</p>
                 <ChoiceButtons label="Starting point" value={activeStarter} onChange={(id) => { const found = STARTERS.find((item) => item.id === id); if (found) setOptions(found.options); }} options={STARTERS.map((item) => ({ value: item.id, label: item.label }))} />
-                <p className="text-[11px] text-slate-500">{STARTERS.find((item) => item.id === activeStarter)?.hint ?? 'You changed the settings below. Pick a starting point to go back to a ready-made one.'}</p></div>
-              <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800">
+                <p className="text-xs text-slate-500">{STARTERS.find((item) => item.id === activeStarter)?.hint ?? 'You changed the settings below. Pick a starting point to go back to a ready-made one.'}</p></div>
+              <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800">
                 <ImageIcon className="h-4 w-4" aria-hidden="true" />{source && !source.sample ? 'Change photo' : 'Choose your photo'}
                 <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void pick(file); }} />
               </label>
-              <p className="text-[11px] text-slate-500">{source?.sample ? 'You are looking at a sample picture. Choose your own photo and the page changes. ' : ''}Works best with a toy, a fruit, a pet, a flower or a person against a plain wall. A busy background makes odd shapes, so use a plain one. For photos of people, pick People and pets: sketch to trace, because faces turn into plain blobs as colouring shapes. The photo stays on your device.</p>
+              <p className="text-xs text-slate-500">{source?.sample ? 'You are looking at a sample picture. Choose your own photo and the page changes. ' : ''}Works best with a toy, a fruit, a pet, a flower or a person against a plain wall. A busy background makes odd shapes, so use a plain one. For photos of people, pick People and pets: sketch to trace, because faces turn into plain blobs as colouring shapes. The photo stays on your device.</p>
               {message && <p role="status" className="text-xs text-red-700">{message}</p>}
             </div>
           </MakerSection>
@@ -146,10 +146,10 @@ const PhotoColouring: React.FC = () => {
             <div className="space-y-3">
               <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Kind of page</p>
                 <ChoiceButtons label="Kind of page" value={options.style} onChange={(value) => patch({ style: value as LineOptions['style'] })} options={LOOKS} />
-                <p className="text-[11px] text-slate-500">{options.style === 'outline' ? 'Clean dark lines with big shapes, made for crayons and felt pens.' : 'Soft shading like a pencil drawing. Lovely to draw over or trace, but too fine to colour in.'}</p></div>
+                <p className="text-xs text-slate-500">{options.style === 'outline' ? 'Clean dark lines with big shapes, made for crayons and felt pens.' : 'Soft shading like a pencil drawing. Lovely to draw over or trace, but too fine to colour in.'}</p></div>
               <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">How much detail</p>
                 <ChoiceButtons label="Detail" value={String(options.detail)} onChange={(value) => patch({ detail: Number(value) as Detail })} options={DETAILS} />
-                <p className="text-[11px] text-slate-500">Younger children colour more easily with Very simple or Simple.</p></div>
+                <p className="text-xs text-slate-500">Younger children colour more easily with Very simple or Simple.</p></div>
               {options.style === 'outline' && <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Line thickness</p>
                 <ChoiceButtons label="Line thickness" value={String(options.thickness)} onChange={(value) => patch({ thickness: Number(value) as LineOptions['thickness'] })} options={THICK} /></div>}
               <div className="grid gap-2 sm:grid-cols-2">
@@ -173,12 +173,12 @@ const PhotoColouring: React.FC = () => {
         </div>
         <div className="order-1 min-w-0 lg:order-2">
           <SheetsPanel sheets={sheets} printId="photo-colouring-print" feature="colouring-page" details={options.style} title="Colouring page" disabled={working} empty="Choose a photo to see your colouring page here." />
-          {working && source && <p className="mt-2 px-1 text-[11px] text-slate-500" role="status">Drawing the lines…</p>}
+          {working && source && <p className="mt-2 px-1 text-xs text-slate-500" role="status">Drawing the lines…</p>}
           {info && !working && info.tooDetailed && options.style === 'outline' && (
-            <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">This page has a lot of small shapes, which is hard for young children. Try Very simple, switch on Fade the edges, or choose a photo with a plainer background.</p>
+            <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">This page has a lot of small shapes, which is hard for young children. Try Very simple, switch on Fade the edges, or choose a photo with a plainer background.</p>
           )}
-          {info && !working && info.tooPlain && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Hardly any lines were found. Try More detail, or a photo with more contrast.</p>}
-          {info && !working && !info.tooDetailed && options.style === 'outline' && <p className="mt-2 px-1 text-[11px] text-emerald-800" role="status">{info.regions} shapes to colour. That is a good number for a child.</p>}
+          {info && !working && info.tooPlain && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">Hardly any lines were found. Try More detail, or a photo with more contrast.</p>}
+          {info && !working && !info.tooDetailed && options.style === 'outline' && <p className="mt-2 px-1 text-xs text-emerald-800" role="status">{info.regions} shapes to colour. That is a good number for a child.</p>}
         </div>
       </div>
     </section>

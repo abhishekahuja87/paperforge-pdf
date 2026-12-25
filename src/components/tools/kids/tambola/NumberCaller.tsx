@@ -53,7 +53,7 @@ export const NumberCaller: React.FC = () => {
     <div className="space-y-4">
       <div className={card}>
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-44 w-44 items-center justify-center rounded-full border-8 border-orange-500 bg-orange-50 sm:h-56 sm:w-56" aria-live="polite" aria-atomic="true">
+          <div className="flex h-44 w-44 items-center justify-center rounded-full border-8 border-orange-700 bg-orange-50 sm:h-56 sm:w-56" aria-live="polite" aria-atomic="true">
             <span className="text-8xl font-black tabular-nums text-slate-900 sm:text-9xl">{latest ?? '–'}</span>
           </div>
           <p className="mt-3 min-h-7 text-lg font-bold text-orange-800">{latest !== undefined ? (NICKNAMES[latest] ?? '') : 'Press the button to call the first number'}</p>
@@ -62,10 +62,10 @@ export const NumberCaller: React.FC = () => {
             <Mic className="h-6 w-6" aria-hidden="true" />Call next number
           </button>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-            <button type="button" onClick={undo} disabled={called.length === 0} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><Undo2 className="h-4 w-4" aria-hidden="true" />Undo last</button>
-            <button type="button" onClick={reset} disabled={called.length === 0} className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-4 py-2 text-sm font-bold disabled:opacity-40 ${confirmReset ? 'border-red-600 bg-red-600 text-white' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}><RotateCcw className="h-4 w-4" aria-hidden="true" />{confirmReset ? 'Tap again to start a new game' : 'New game'}</button>
+            <button type="button" onClick={undo} disabled={called.length === 0} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><Undo2 className="h-4 w-4" aria-hidden="true" />Undo last</button>
+            <button type="button" onClick={reset} disabled={called.length === 0} className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-4 py-2 text-sm font-bold disabled:opacity-40 ${confirmReset ? 'border-red-600 bg-red-600 text-white' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}><RotateCcw className="h-4 w-4" aria-hidden="true" />{confirmReset ? 'Tap again to start a new game' : 'New game'}</button>
             {canSpeak && (
-              <button type="button" onClick={() => setSpeak((value) => !value)} aria-pressed={speak} className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-4 py-2 text-sm font-bold ${speak ? 'border-orange-600 bg-orange-50 text-orange-900' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}>
+              <button type="button" onClick={() => setSpeak((value) => !value)} aria-pressed={speak} className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-4 py-2 text-sm font-bold ${speak ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}>
                 {speak ? <Volume2 className="h-4 w-4" aria-hidden="true" /> : <VolumeX className="h-4 w-4" aria-hidden="true" />}{speak ? 'Voice on' : 'Voice off'}
               </button>
             )}
@@ -84,7 +84,7 @@ export const NumberCaller: React.FC = () => {
 
       <div className={card}>
         <h3 className={heading}>The board</h3>
-        <p className="mt-1 text-[11px] text-slate-500">Called numbers are filled in, so anyone can check a claim.</p>
+        <p className="mt-1 text-xs text-slate-500">Called numbers are filled in, so anyone can check a claim.</p>
         <ol className="mt-2 grid list-none grid-cols-10 gap-1 p-0" aria-label="Board of numbers 1 to 90">
           {Array.from({ length: 90 }, (_, i) => i + 1).map((n) => {
             const on = called.includes(n);

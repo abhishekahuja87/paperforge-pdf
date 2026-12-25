@@ -146,7 +146,7 @@ export const GenerateSamplePdf: React.FC = () => {
                   }`}
                 >
                   <div className="text-xs font-semibold">{tmpl.label}</div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">{tmpl.desc}</div>
+                  <div className="text-xs text-slate-400 mt-0.5">{tmpl.desc}</div>
                 </button>
               ))}
             </div>
@@ -189,7 +189,7 @@ export const GenerateSamplePdf: React.FC = () => {
                         key={count}
                         type="button"
                         onClick={() => setPageCount(count)}
-                        className={`px-2 py-0.5 text-[10px] rounded font-semibold border transition cursor-pointer ${
+                        className={`px-2 py-0.5 text-xs rounded font-semibold border transition cursor-pointer ${
                           pageCount === count
                             ? 'bg-indigo-600 text-white border-indigo-600'
                             : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
@@ -219,7 +219,7 @@ export const GenerateSamplePdf: React.FC = () => {
               <div className="mt-3 p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-4">
                 {/* Feature checkboxes */}
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-semibold text-slate-600">{t('sampleControls.structures')}</span>
+                  <span className="text-xs font-semibold text-slate-600">{t('sampleControls.structures')}</span>
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
                     <label className="flex items-center space-x-2 p-2 rounded-lg bg-white border border-slate-200 cursor-pointer">
                       <input
@@ -228,7 +228,7 @@ export const GenerateSamplePdf: React.FC = () => {
                         onChange={(e) => setIncludeBookmarks(e.target.checked)}
                         className="rounded text-indigo-600 w-3.5 h-3.5 accent-indigo-600"
                       />
-                      <span className="text-[11px] text-slate-700 font-medium">{t('sampleControls.bookmarks')}</span>
+                      <span className="text-xs text-slate-700 font-medium">{t('sampleControls.bookmarks')}</span>
                     </label>
 
                     <label className="flex items-center space-x-2 p-2 rounded-lg bg-white border border-slate-200 cursor-pointer">
@@ -238,7 +238,7 @@ export const GenerateSamplePdf: React.FC = () => {
                         onChange={(e) => setIncludeImages(e.target.checked)}
                         className="rounded text-indigo-600 w-3.5 h-3.5 accent-indigo-600"
                       />
-                      <span className="text-[11px] text-slate-700 font-medium">{t('sampleControls.graphic')}</span>
+                      <span className="text-xs text-slate-700 font-medium">{t('sampleControls.graphic')}</span>
                     </label>
 
                     <label className="flex items-center space-x-2 p-2 rounded-lg bg-white border border-slate-200 cursor-pointer">
@@ -248,7 +248,7 @@ export const GenerateSamplePdf: React.FC = () => {
                         onChange={(e) => setIncludeFormFields(e.target.checked)}
                         className="rounded text-indigo-600 w-3.5 h-3.5 accent-indigo-600"
                       />
-                      <span className="text-[11px] text-slate-700 font-medium">{t('sampleControls.form')}</span>
+                      <span className="text-xs text-slate-700 font-medium">{t('sampleControls.form')}</span>
                     </label>
 
                     <label className="flex items-center space-x-2 p-2 rounded-lg bg-white border border-slate-200 cursor-pointer">
@@ -258,14 +258,14 @@ export const GenerateSamplePdf: React.FC = () => {
                         onChange={(e) => setIncludeLinksAndAnnotations(e.target.checked)}
                         className="rounded text-indigo-600 w-3.5 h-3.5 accent-indigo-600"
                       />
-                      <span className="text-[11px] text-slate-700 font-medium">{t('sampleControls.links')}</span>
+                      <span className="text-xs text-slate-700 font-medium">{t('sampleControls.links')}</span>
                     </label>
                   </div>
                 </div>
 
                 {/* Target Size Selection */}
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-semibold text-slate-600">{t('sampleControls.target')}</span>
+                  <span className="text-xs font-semibold text-slate-600">{t('sampleControls.target')}</span>
                   <div className="grid grid-cols-4 gap-2">
                     {[
                       { mb: 0, label: t('sampleControls.standard') },
@@ -277,7 +277,7 @@ export const GenerateSamplePdf: React.FC = () => {
                         key={sizeOpt.mb}
                         type="button"
                         onClick={() => setTargetSizeMb(sizeOpt.mb)}
-                        className={`py-1.5 px-2 rounded-lg border text-center transition cursor-pointer text-[10px] ${
+                        className={`py-1.5 px-2 rounded-lg border text-center transition cursor-pointer text-xs ${
                           targetSizeMb === sizeOpt.mb
                             ? 'border-indigo-600 bg-indigo-50 text-indigo-900 font-bold ring-1 ring-indigo-600'
                             : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
@@ -293,7 +293,7 @@ export const GenerateSamplePdf: React.FC = () => {
                 <div className="space-y-1.5">
                   <div className="flex items-center space-x-1.5">
                     <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
-                    <span className="text-[11px] font-semibold text-slate-700">{t('sampleControls.chaos')}</span>
+                    <span className="text-xs font-semibold text-slate-700">{t('sampleControls.chaos')}</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {[
@@ -314,7 +314,7 @@ export const GenerateSamplePdf: React.FC = () => {
                             : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                         }`}
                       >
-                        <div className="text-[11px] font-medium">{opt.label}</div>
+                        <div className="text-xs font-medium">{opt.label}</div>
                       </button>
                     ))}
                   </div>

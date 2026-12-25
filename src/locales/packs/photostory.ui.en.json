@@ -136,5 +136,7 @@
   },
   "notSaved": "Your photos are not saved between visits, only your settings and words. Make the video before you leave the page.",
   "notAddedYet": "Not added yet",
-  "voiceSummary": "Voice added, {seconds} s"
+  "voiceSummary": "Voice added, {seconds} s",
+  "summaryOwn": "Your own settings",
+  "summaryPhotos": "{n} photos"
 }

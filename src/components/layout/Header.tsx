@@ -1,17 +1,26 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { siteConfig } from '../../config/site';
 import { HeaderToolsMenu } from './HeaderToolsMenu';
 import { useTranslation } from 'react-i18next';
 import { changeAppLanguage, languages } from '../../i18n';
 import { useFocusMode } from '../../lib/focusMode';
+import { useWidePageClass } from '../../lib/ui/pageWidth';
+import { TOOLS } from '../../config/tools';
+
+const TOOL_IDS = new Set(TOOLS.map((tool) => tool.id));
 
 export const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const { active: focusActive, setFocus } = useFocusMode();
+  const { active: focusActive, setFocus, toolPage } = useFocusMode();
+  const { pathname } = useLocation();
+  // On a tool page the logo and menu line up with the wide page's left and right edges (25 Dec). Known tool addresses
+  // get it from the first paint; any other page showing ToolLayout gets it once the layout says so.
+  const widePage = useWidePageClass();
+  const headerWidth = toolPage || TOOL_IDS.has(pathname.replace(/^\/+|\/+$/g, '')) ? widePage : 'max-w-7xl';
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -33,12 +42,13 @@ export const Header: React.FC = () => {
   if (focusActive) {
     return (
       <header className="print:hidden sticky top-0 z-50 border-b border-stone-200 bg-[var(--theme-surface)]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-4">
+        {/* Same height and logo as the normal header, so the page does not jump and a pinned preview keeps its place. */}
+        <div className={`mx-auto flex h-14 ${headerWidth} items-center justify-between px-4`}>
           <Link to="/" aria-label={siteConfig.name} className="flex items-center gap-2">
-            <img src="/favicon.svg" alt="" className="h-6 w-6 rounded-md" />
-            <span className="text-xs font-bold text-stone-700">{siteConfig.shortName}</span>
+            <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-lg" />
+            <span className="hidden text-lg font-bold tracking-tight text-stone-900 sm:inline">{siteConfig.shortName}</span>
           </Link>
-          <button type="button" onClick={() => setFocus(false)} className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-orange-800 underline decoration-orange-300 underline-offset-2 hover:text-orange-900 focus-visible:outline-2 focus-visible:outline-orange-600">
+          <button type="button" onClick={() => setFocus(false)} className="rounded-lg px-3 py-2 text-sm font-semibold text-orange-800 underline decoration-orange-300 underline-offset-2 hover:text-orange-900 focus-visible:outline-2 focus-visible:outline-orange-600">
             {t('exitFocus', { defaultValue: 'Exit focus' })} (Esc)
           </button>
         </div>
@@ -48,7 +58,7 @@ export const Header: React.FC = () => {
 
   return (
     <header className="print:hidden sticky top-0 z-50 bg-[var(--theme-surface)]/95 backdrop-blur-md border-b border-stone-200">
-      <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div className={`${headerWidth} mx-auto px-4 h-14 flex items-center justify-between`}>
         <Link to="/" aria-label={siteConfig.name} className="flex items-center space-x-2 group">
           <div className="w-8 h-8 rounded-lg bg-orange-700 flex items-center justify-center text-white shadow-sm">
             <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-lg" />

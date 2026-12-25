@@ -19,8 +19,8 @@ const fill = (text: string, values: Record<string, string | number>) => text.rep
 const read = (key: string) => { try { return window.localStorage.getItem(key); } catch { return null; } };
 const write = (key: string, value: string) => { try { window.localStorage.setItem(key, value); } catch { /* storage full or blocked */ } };
 const dateText = (time: number) => new Date(time).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-const button = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
-const input = 'min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
+const button = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
+const input = 'min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
 
 type Phase = 'loading' | 'locked' | 'open';
 interface Held { key: CryptoKey; salt: Uint8Array }
@@ -147,7 +147,7 @@ export const DeskPage: React.FC = () => {
             <input type="password" autoComplete="current-password" value={unlockPin} onChange={(event) => setUnlockPin(event.target.value)} className={`${input} mt-1`} autoFocus />
           </label>
           {error && <p role="alert" className="text-sm font-semibold text-red-700">{error}</p>}
-          <button type="submit" disabled={busy || !unlockPin} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 text-sm font-bold text-white hover:bg-orange-700 disabled:opacity-50"><ShieldCheck className="h-4 w-4" aria-hidden="true" />{busy ? ui.lock.opening : ui.lock.unlock}</button>
+          <button type="submit" disabled={busy || !unlockPin} className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-orange-600 px-4 text-sm font-bold text-white hover:bg-orange-700 disabled:opacity-50"><ShieldCheck className="h-4 w-4" aria-hidden="true" />{busy ? ui.lock.opening : ui.lock.unlock}</button>
         </form>
         <details className="mt-4 text-sm">
           <summary className="cursor-pointer font-semibold text-slate-700">{ui.lock.forgot}</summary>
@@ -193,7 +193,7 @@ export const DeskPage: React.FC = () => {
               <label className="text-xs font-semibold text-slate-700">{ui.lock.again}<input type="password" autoComplete="new-password" value={pin2} onChange={(event) => setPin2(event.target.value)} className={`${input} mt-1`} /></label>
             </div>
             <div className="flex flex-wrap gap-2">
-              <button type="submit" disabled={busy} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-orange-600 px-4 text-sm font-bold text-white hover:bg-orange-700 disabled:opacity-50"><Lock className="h-4 w-4" aria-hidden="true" />{ui.lock.save}</button>
+              <button type="submit" disabled={busy} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-600 px-4 text-sm font-bold text-white hover:bg-orange-700 disabled:opacity-50"><Lock className="h-4 w-4" aria-hidden="true" />{ui.lock.save}</button>
               <button type="button" onClick={() => { setPanel('none'); setPin(''); setPin2(''); setError(''); }} className={button}>{ui.lock.cancel}</button>
             </div>
           </form>
@@ -208,9 +208,9 @@ export const DeskPage: React.FC = () => {
         )}
         {(message || error) && <p role={error ? 'alert' : 'status'} className={`mt-2 text-sm font-semibold ${error ? 'text-red-700' : 'text-emerald-700'}`}>{error || message}</p>}
         <div role="tablist" aria-label={ui.name} className="mt-3 flex gap-1.5 overflow-x-auto border-t border-slate-100 pt-3">
-          <button type="button" role="tab" aria-selected="true" className="min-h-10 shrink-0 rounded-xl bg-orange-600 px-4 text-sm font-bold text-white">{ui.tabs.notes}</button>
+          <button type="button" role="tab" aria-selected="true" className="min-h-10 shrink-0 rounded-lg bg-orange-600 px-4 text-sm font-bold text-white">{ui.tabs.notes}</button>
           {([ui.tabs.tools, ui.tabs.links, ui.tabs.widgets]).map((label) => (
-            <button key={label} type="button" role="tab" aria-selected="false" disabled className="min-h-10 shrink-0 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-500 opacity-70">{label} <span className="text-[10px] font-bold uppercase">{ui.tabs.soon}</span></button>
+            <button key={label} type="button" role="tab" aria-selected="false" disabled className="min-h-10 shrink-0 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-500 opacity-70">{label} <span className="text-xs font-bold uppercase">{ui.tabs.soon}</span></button>
           ))}
         </div>
       </div>

@@ -78,7 +78,7 @@ export const StoreFields: React.FC<StoreFieldsProps> = ({ setStoreForm, storeFor
             </select>
           </label>
         </div>
-        <p lang={i18n.language} className="text-[11px] leading-relaxed text-slate-500">
+        <p lang={i18n.language} className="text-xs leading-relaxed text-slate-500">
           {t('posPage.fields.taxHint')}
         </p>
       </>

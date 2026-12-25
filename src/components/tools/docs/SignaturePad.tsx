@@ -105,7 +105,7 @@ export const SignaturePad: React.FC<{ onChange: (sig: Logo | null) => void }> = 
             <input type="text" maxLength={40} value={typed} onChange={(event) => setTyped(event.target.value)} placeholder="Asha Verma" className={fieldClass} />
           </label>
           <ChoiceButtons label="Style" value={face} onChange={setFace} options={FACES} />
-          <p className="text-[11px] text-slate-500">Typed styles use the fonts on your device, so they can look a little different on another phone or computer.</p>
+          <p className="text-xs text-slate-500">Typed styles use the fonts on your device, so they can look a little different on another phone or computer.</p>
         </div>
       )}
       <ChoiceButtons label="Ink" value={ink} onChange={(value) => { setInk(value); setStrokes((all) => all.map((s) => ({ ...s, color: value }))); }} options={INKS} />

@@ -200,5 +200,7 @@
   "faceNote": "Your face is in the video from your recording. Remove the voice to record again without it.",
   "faceFailed": "The camera recording could not be read, so the video is made without your face.",
   "notAddedYet": "Not added yet",
-  "voiceSummary": "Voice added, {seconds} s"
+  "voiceSummary": "Voice added, {seconds} s",
+  "summaryOwn": "Your own settings",
+  "starters": "Pick a starter"
 }

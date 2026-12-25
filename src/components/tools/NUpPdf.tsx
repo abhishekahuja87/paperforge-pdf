@@ -19,6 +19,8 @@ import { createNUpPdf, type NUpLayout, type NUpPaperSize } from '../../lib/pdf/n
 import { generatePdfFilename } from '../../lib/pdf/naming';
 import { useProtectedPdf } from '../common/ProtectedPdfGate';
 import { MakerSection } from '../common/MakerSection';
+import { StarterChoices, starterSummary } from '../common/StarterChoices';
+import STARTERS from '../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const NUpPdf: React.FC = () => {
@@ -31,6 +33,10 @@ export const NUpPdf: React.FC = () => {
   const [paperSize, setPaperSize] = useState<NUpPaperSize>('a4-landscape');
   const [spacing, setSpacing] = useState<number>(15);
   const [drawBorders, setDrawBorders] = useState<boolean>(true);
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.nup;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setLayout(st.layout as NUpLayout); setPaperSize(st.paper as NUpPaperSize); };
+  const activeStarter = starters.find((st) => st.layout === layout && st.paper === paperSize)?.id ?? '';
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'processing' | 'done' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
@@ -125,7 +131,10 @@ export const NUpPdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-          <MakerSection step={1} title="Pages per sheet" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Pages per sheet" summary={`${layout === '2-up' ? '2' : '4'} per sheet · ${paperSize.replace('-', ' ')}`} openAlways openOnDesktop>
             <div className="space-y-5">
               {/* Layout Selector */}
               <div className="space-y-1.5">
@@ -144,7 +153,7 @@ export const NUpPdf: React.FC = () => {
                       <span>2 Pages Per Sheet (2-Up)</span>
                       {layout === '2-up' && <Check className="w-4 h-4 text-indigo-600" />}
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1">Side-by-side layout, ideal for reading and compact documents.</p>
+                    <p className="text-xs text-slate-500 mt-1">Side-by-side layout, ideal for reading and compact documents.</p>
                   </button>
 
                   <button
@@ -160,7 +169,7 @@ export const NUpPdf: React.FC = () => {
                       <span>4 Pages Per Sheet (4-Up)</span>
                       {layout === '4-up' && <Check className="w-4 h-4 text-indigo-600" />}
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1">2&times;2 grid, ideal for slides, handouts, and maximum paper savings.</p>
+                    <p className="text-xs text-slate-500 mt-1">2&times;2 grid, ideal for slides, handouts, and maximum paper savings.</p>
                   </button>
                 </div>
               </div>
@@ -170,7 +179,7 @@ export const NUpPdf: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="NUpPdf-231">Output Sheet Format</label>
+                    <label className="block text-xs font-semibold text-slate-700" htmlFor="NUpPdf-231">Output Sheet Format</label>
                     <select id="NUpPdf-231"
                       value={paperSize}
                       onChange={(e) => setPaperSize(e.target.value as NUpPaperSize)}
@@ -184,7 +193,7 @@ export const NUpPdf: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] font-semibold text-slate-700">
+                    <div className="flex justify-between text-xs font-semibold text-slate-700">
                       <span>Page Spacing (Gutter)</span>
                       <span className="text-indigo-600 font-bold">{spacing}pt</span>
                     </div>

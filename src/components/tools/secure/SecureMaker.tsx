@@ -21,7 +21,7 @@ const PAGES: { mode: Mode; path: string; label: string; hint: string }[] = [
 ];
 
 const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const chip = (active: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${active ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
+const chip = (active: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${active ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
 
 const WriteDocument: React.FC = () => {
   const editorRef = useRef<HTMLDivElement | null>(null);
@@ -95,29 +95,29 @@ const WriteDocument: React.FC = () => {
           <summary className="cursor-pointer text-sm font-bold text-slate-900">Start from a template <span className="font-normal text-slate-500">(or just type)</span></summary>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {TEMPLATES.map((item) => (
-              <button key={item.id} type="button" aria-pressed={template === item.id} onClick={() => pickTemplate(item)} className={`rounded-lg border px-2.5 py-2 text-left ${template === item.id ? 'border-orange-300 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+              <button key={item.id} type="button" aria-pressed={template === item.id} onClick={() => pickTemplate(item)} className={`rounded-lg border px-2.5 py-2 text-left ${template === item.id ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
                 <span className="block text-xs font-bold text-slate-900">{item.label}</span>
-                <span className="block text-[11px] text-slate-500">{item.hint}</span>
+                <span className="block text-xs text-slate-500">{item.hint}</span>
               </button>
             ))}
           </div>
           {confirm && (
             <div role="alert" className="mt-3 flex flex-wrap items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-950">
               <span className="flex-1">Replace what you wrote with the "{templateById(confirm.id).label}" template?</span>
-              <button type="button" onClick={() => apply(confirm)} className="min-h-9 rounded-md bg-orange-700 px-3 font-bold text-white">Replace</button>
-              <button type="button" onClick={() => setConfirm(null)} className="min-h-9 rounded-md border border-amber-300 bg-white px-3 font-semibold">Keep mine</button>
+              <button type="button" onClick={() => apply(confirm)} className="min-h-9 rounded-lg bg-orange-700 px-3 font-bold text-white">Replace</button>
+              <button type="button" onClick={() => setConfirm(null)} className="min-h-9 rounded-lg border border-amber-300 bg-white px-3 font-semibold">Keep mine</button>
             </div>
           )}
         </details>
         <DocumentEditor editorRef={editorRef} style={style} header={header} footer={footer} watermark={watermark} onChange={onChange} />
         {blanks > 0 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-950">{blanks} placeholder{blanks === 1 ? '' : 's'} in [square brackets] still need your own words.</p>}
-        <p className="text-[11px] text-slate-500">Tip: select text to style it. Tap a picture to resize it. Put the cursor in a table to add rows and columns. Pictures are shrunk to keep the locked file small.</p>
+        <p className="text-xs text-slate-500">Tip: select text to style it. Tap a picture to resize it. Put the cursor in a table to add rows and columns. Pictures are shrunk to keep the locked file small.</p>
       </div>
       <div className="min-w-0 space-y-4">
         <div className={`${card} space-y-3`}>
           <h2 className={heading}>Document</h2>
           <label className="block text-xs font-semibold text-slate-700">Title
-            <span className="block text-[11px] font-normal text-slate-500">Used as the tab name and in the file name. It is locked with the document.</span>
+            <span className="block text-xs font-normal text-slate-500">Used as the tab name and in the file name. It is locked with the document.</span>
             <input type="text" maxLength={80} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Offer letter" className={fieldClass} />
           </label>
         </div>
@@ -127,8 +127,8 @@ const WriteDocument: React.FC = () => {
               <p className="text-xs font-semibold text-slate-700">Theme</p>
               <div className="mt-1.5 grid grid-cols-2 gap-2">
                 {(Object.entries(THEMES) as [ThemeId, { label: string; hint: string }][]).map(([id, item]) => (
-                  <button key={id} type="button" aria-pressed={style.theme === id} onClick={() => set({ theme: id })} className={`rounded-lg border px-2.5 py-2 text-left ${style.theme === id ? 'border-orange-300 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
-                    <span className="block text-xs font-bold text-slate-900">{item.label}</span><span className="block text-[11px] text-slate-500">{item.hint}</span>
+                  <button key={id} type="button" aria-pressed={style.theme === id} onClick={() => set({ theme: id })} className={`rounded-lg border px-2.5 py-2 text-left ${style.theme === id ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                    <span className="block text-xs font-bold text-slate-900">{item.label}</span><span className="block text-xs text-slate-500">{item.hint}</span>
                   </button>
                 ))}
               </div>
@@ -151,7 +151,7 @@ const WriteDocument: React.FC = () => {
             </label>
             <label className="block text-xs font-semibold text-slate-700">Watermark
               <input type="text" maxLength={24} value={watermark} onChange={(event) => setWatermark(event.target.value)} placeholder="Confidential" className={fieldClass} />
-              <span className="block text-[11px] font-normal text-slate-500">Faint text across the page, also when printed.</span>
+              <span className="block text-xs font-normal text-slate-500">Faint text across the page, also when printed.</span>
             </label>
             <button type="button" onClick={() => { setStyle({ ...DEFAULT_STYLE }); setHeader(''); setFooter(''); setWatermark(''); }} className={chip(false)}>Reset the look</button>
           </div>
@@ -200,7 +200,7 @@ const LockFile: React.FC = () => {
         {isHtml && (
           <ChoiceButtons label="When it is unlocked" value={asPage ? 'page' : 'file'} onChange={(value) => setAsPage(value === 'page')} options={[{ value: 'page', label: 'Show it as a page' }, { value: 'file', label: 'Offer it as a download' }]} />
         )}
-        <p className="text-[11px] text-slate-500">Works with PDF, Word, Excel, PowerPoint, photos, ZIP and any other file. The file name is locked too. The person unlocks it, then downloads the original file.</p>
+        <p className="text-xs text-slate-500">Works with PDF, Word, Excel, PowerPoint, photos, ZIP and any other file. The file name is locked too. The person unlocks it, then downloads the original file.</p>
       </div>
       <LockPanel noun="file" prepare={prepare} />
     </div>
@@ -223,7 +223,7 @@ export const SecureMaker: React.FC<{ initial: Mode }> = ({ initial }) => {
               replace
               aria-current={mode === item.mode ? 'true' : undefined}
               onClick={(event) => { if (item.path === location.pathname) { event.preventDefault(); setMode(item.mode); } }}
-              className={`rounded-lg border px-3 py-2.5 text-left ${mode === item.mode ? 'border-orange-300 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+              className={`rounded-lg border px-3 py-2.5 text-left ${mode === item.mode ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
             >
               <span className="block text-sm font-bold text-slate-900">{item.label}</span>
               <span className="block text-xs text-slate-500">{item.hint}</span>

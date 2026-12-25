@@ -34,8 +34,8 @@
   "countdown": "Count down 3, 2, 1 before recording",
   "quality": "Picture size",
   "qualities": {
-    "1080": "Up to 1080p",
-    "720": "Up to 720p"
+    "720": "Up to 720p",
+    "1080": "Up to 1080p"
   },
   "qualityHint": "720p makes a smaller file. A screen bigger than the limit is shrunk to fit.",
   "howItWorks": "When you tap Start, your browser asks which screen, window or tab to share. Pick it, then switch to it. Recording continues while you are on another window.",
@@ -62,5 +62,7 @@
   "nextStep": "To cut the start and end, or make the file smaller for WhatsApp or email, open it in the Video Compressor and Trimmer.",
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to clear everything",
-  "notSaved": "Your recording is never uploaded. It is kept in memory on this device until you save it, so very long recordings use a lot of memory. Only your options are remembered, not the video."
+  "notSaved": "Your recording is never uploaded. It is kept in memory on this device until you save it, so very long recordings use a lot of memory. Only your options are remembered, not the video.",
+  "summaryOwn": "Your own settings",
+  "notAddedYet": "Not added yet"
 }

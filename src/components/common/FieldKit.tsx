@@ -3,7 +3,7 @@ import { Check, Clipboard } from 'lucide-react';
 import { copyText } from '../../lib/browserTools';
 import { acceptDate, useShared } from '../../lib/shareState';
 
-export const fieldClass = 'mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900';
+export const fieldClass = 'mt-1.5 min-h-10 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900';
 
 export const CopyButton: React.FC<{ text: string; label?: string; disabled?: boolean }> = ({ text, label = 'Copy', disabled }) => {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
@@ -49,7 +49,7 @@ export const ChoiceButtons: React.FC<{ label: string; value: string; onChange: (
         type="button"
         aria-pressed={value === option.value}
         onClick={() => onChange(option.value)}
-        className={`min-h-10 rounded-lg border px-3 py-2 text-xs font-semibold transition ${value === option.value ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
+        className={`min-h-10 rounded-lg border px-3 py-2 text-xs font-semibold transition ${value === option.value ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
       >
         {option.label}
       </button>

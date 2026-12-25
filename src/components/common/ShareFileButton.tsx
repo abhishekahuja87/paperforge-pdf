@@ -20,7 +20,7 @@ interface ShareFileButtonProps {
 export const shareFileButtonClass = 'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-orange-300 bg-white px-3 py-2 text-xs font-bold text-orange-800 transition hover:bg-orange-50 disabled:cursor-wait disabled:opacity-60';
 
 /** The larger Share button used beside the big Download buttons of the makers. */
-export const shareFileLargeClass = 'inline-flex min-h-11 items-center gap-2 rounded-xl border border-orange-300 bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:bg-orange-50 disabled:cursor-wait disabled:opacity-60';
+export const shareFileLargeClass = 'inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-300 bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:bg-orange-50 disabled:cursor-wait disabled:opacity-60';
 
 /**
  * "Share" for a finished file: opens the phone's share sheet so the file goes straight to WhatsApp or another app.
@@ -53,7 +53,7 @@ export const ShareFileButton: React.FC<ShareFileButtonProps> = ({ getFile, title
         <Share2 className={iconOnly ? 'h-4 w-4' : 'h-3.5 w-3.5'} aria-hidden="true" />
         <span className={iconOnly ? 'sr-only' : undefined}>{label ?? t('shareFile.button', { defaultValue: 'Share' })}</span>
       </button>
-      {failed && <span role="status" className="basis-full text-[11px] text-red-700">{t('shareFile.failed', { defaultValue: 'Sharing did not open. Use Save instead.' })}</span>}
+      {failed && <span role="status" className="basis-full text-xs text-red-700">{t('shareFile.failed', { defaultValue: 'Sharing did not open. Use Save instead.' })}</span>}
     </>
   );
 };

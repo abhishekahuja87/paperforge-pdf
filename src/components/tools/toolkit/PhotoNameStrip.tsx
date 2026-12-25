@@ -114,7 +114,7 @@ export const PhotoNameStrip: React.FC = () => {
       <div className={`${card} space-y-3`}>
         <h2 className={heading}>1. Your photo</h2>
         <div className="flex flex-wrap gap-2">
-          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
             <ImagePlus className="h-4 w-4" aria-hidden="true" />{bitmap ? 'Choose another photo' : 'Choose a photo'}
             <input type="file" accept="image/*" className="sr-only" onChange={(event) => { open(event.target.files?.[0]); event.target.value = ''; }} />
           </label>
@@ -148,7 +148,7 @@ export const PhotoNameStrip: React.FC = () => {
           </label>
         </div>
         {bitmap ? <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-2"><canvas ref={preview} className="mx-auto block h-auto max-h-96 w-auto max-w-full" aria-label="Preview of the photo with the name strip" /></div> : <p className="text-xs text-slate-500">Choose a photo to see the preview.</p>}
-        <button type="button" disabled={!bitmap || busy} onClick={() => void save()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Saving...' : 'Download JPG'}</button>
+        <button type="button" disabled={!bitmap || busy} onClick={() => void save()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Saving...' : 'Download JPG'}</button>
         <ShareFileButton className={shareFileLargeClass} getFile={async () => { const made = await makePhoto(); return made ? toFile(made.blob, made.fileName) : null; }} />
         {message && <p role="status" className="text-xs text-slate-700">{message}</p>}
       </div>

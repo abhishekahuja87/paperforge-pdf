@@ -14,7 +14,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { optionsColumn } from '../../common/MakerColumns';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
 import { ToolNotes } from '../../common/ToolNotes';
-import { kindLinkState, showPreviewSoon, useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
+import { kindLinkState, showPreviewSoon, useKindStep, useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
 import { resolveTheme } from '../../../lib/paper/style';
 import { FONTS, THEMES } from '../../../lib/records/theme';
 import { SheetPreview } from '../paper/SheetPreview';
@@ -44,6 +44,7 @@ type Carry = Pick<MealSettings, 'kind' | 'meals' | 'page' | 'landscape' | 'margi
 /** A printable weekly, daily or monthly menu. Each kind has its own address; picking a kind goes to its address. Plain boxes to write in, or type the dishes first. */
 export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind }) => {
   const location = useLocation();
+  const kindStep = useKindStep();
   const make = (): MealSettings => {
     const carry = (location.state as { carry?: Carry } | null)?.carry;
     return { ...defaultMeal(), ...carry, kind: carry?.kind ?? initialKind ?? 'week' };
@@ -115,7 +116,7 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
       {/* Same layout as the planner: options on the left in numbered sections, the sticky preview on the right. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
         <div className={optionsColumn}>
-          <MakerSection step={1} title="What to make" summary={`${kindLabel} · ${chosen.join(', ')}`} openAlways openOnDesktop rememberAs="meal-what">
+          <MakerSection step={1} title="Quick start: what to make" summary={`${kindLabel} · ${chosen.join(', ')}`} openAlways openOnDesktop rememberAs="meal-what">
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
               {KINDS.map((item) => {
                 const target = KIND_PAGES[item.id];
@@ -125,16 +126,16 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
                     key={item.id}
                     to={target}
                     state={kindLinkState(carry)}
-                    replace
                     aria-current={settings.kind === item.id ? 'true' : undefined}
                     onClick={(event) => {
                       // Same address: just switch the kind here, without reloading the page.
-                      if (target === location.pathname) { event.preventDefault(); update({ kind: item.id as MealKind, count: 1 }); showPreviewSoon('meal-print'); }
+                      if (target === location.pathname) { event.preventDefault(); update({ kind: item.id as MealKind, count: 1 }); showPreviewSoon('meal-print'); return; }
+                      kindStep(event, target, kindLinkState(carry), kindLinkState({ ...carry, kind: settings.kind, count: settings.count }));
                     }}
-                    className={`rounded-lg border px-3 py-2 text-left transition ${settings.kind === item.id ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+                    className={`rounded-lg border px-3 py-2 text-left transition ${settings.kind === item.id ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
                     <span className="block text-xs font-bold text-slate-900">{item.label}</span>
-                    <span className="block text-[11px] text-slate-500">{item.hint}</span>
+                    <span className="block text-xs text-slate-500">{item.hint}</span>
                   </Link>
                 );
               })}
@@ -195,12 +196,12 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
                 </div>
                 <Slider label="Margin" value={settings.margin} min={4} max={30} step={1} onChange={(margin) => update({ margin })} />
                 <Toggle label="Binding edge" checked={Boolean(settings.binding)} onChange={(binding) => update({ binding })} hint={settings.landscape ? 'Adds 12 mm at the top for spiral or wire binding' : 'Adds 12 mm on the left for punch holes or a file'} />
-                {settings.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
+                {settings.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
               </div>
             </div>
           </MakerSection>
 
-          <MakerSection step={5} title="Your name and logo" summary={brand.name.trim() || (brand.logo ? 'Logo' : 'Optional')} rememberAs="meal-brand">
+          <MakerSection step={5} title="Your name and logo (optional)" summary={brand.name.trim() || (brand.logo ? 'Logo' : 'Optional')} rememberAs="meal-brand">
             <BrandFields brand={brand} onChange={setBrand} fits={brandFits(built)} />
           </MakerSection>
 
@@ -208,7 +209,7 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
             <MakerSection step={6} title="Type the dishes (optional)" summary={dishSummary} rememberAs="meal-dishes">
               {isParty ? (
                 <>
-                  <p className="text-[11px] text-slate-500">One dish per line. Leave a course empty to print lines to write on.</p>
+                  <p className="text-xs text-slate-500">One dish per line. Leave a course empty to print lines to write on.</p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {settings.courses.map((course) => (
                       <label key={course} className="block text-xs font-semibold text-slate-700">{course}
@@ -220,14 +221,14 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
                 </>
               ) : (
                 <>
-                  <p className="text-[11px] text-slate-500">Leave empty to print blank boxes to write in. The same menu repeats every week.</p>
+                  <p className="text-xs text-slate-500">Leave empty to print blank boxes to write in. The same menu repeats every week.</p>
                   <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                     {weekdays.map((weekday) => (
                       <fieldset key={weekday} className="rounded-lg border border-slate-200 p-2">
                         <legend className="px-1 text-xs font-bold text-slate-800">{weekdayName(weekday, 'en', 'long')}</legend>
                         <div className="grid gap-2">
                           {settings.meals.map((meal) => (
-                            <label key={meal} className="block text-[11px] font-semibold text-slate-600">{meal}
+                            <label key={meal} className="block text-xs font-semibold text-slate-600">{meal}
                               <input type="text" maxLength={MAX_DISH} value={settings.dishes[String(weekday)]?.[meal] ?? ''} onChange={(event) => setDish(weekday, meal, event.target.value)} className={fieldClass} />
                             </label>
                           ))}
@@ -262,7 +263,7 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
               />
             )}
             fullView={<SheetPreview sheet={current} id="meal-full" pageLabel={null} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={() => { clearSaved(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact slim onClear={() => { clearSaved(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="meal-print" className="mx-auto w-full max-w-3xl">
               <SheetPreview sheet={current} id="meal-svg" pageLabel={null} desktopHeight={PREVIEW_HEIGHT} />

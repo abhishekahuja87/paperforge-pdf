@@ -13,6 +13,8 @@ import { useResultFile } from '../../../lib/useResultFile';
 import { fillTemplate, formatBates, type StampSpot } from '../../../lib/unlimited/bates';
 import { displaySize, displayToPage, normRotation } from '../../../lib/unlimited/geometry';
 import { MakerSection } from '../../common/MakerSection';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 
 const SPOTS: { value: StampSpot; label: string }[] = [
@@ -38,6 +40,10 @@ export const BatesNumberPdf: React.FC = () => {
   const [header, setHeader] = useState('');
   const [headerSpot, setHeaderSpot] = useState<StampSpot>('top-center');
   const [footer, setFooter] = useState('');
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.bates;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setStampNumber(true); setPrefix(st.prefix); setDigits(st.digits); setSpot(st.spot as StampSpot); setStart(st.start); };
+  const activeStarter = starters.find((st) => stampNumber && st.prefix === prefix && st.digits === digits && st.spot === spot && st.start === start)?.id ?? '';
   const [footerSpot, setFooterSpot] = useState<StampSpot>('bottom-left');
   const [size, setSize] = useState('9');
   const [color, setColor] = useState<keyof typeof COLORS>('black');
@@ -116,7 +122,10 @@ export const BatesNumberPdf: React.FC = () => {
       {passwordDialog}
       <MediaLayout narrow
         options={<>
-          <MakerSection step={1} title="Files in order" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Files in order" summary={files.length ? `${files.length} ${files.length === 1 ? 'file' : 'files'}` : 'Not added yet'} openAlways openOnDesktop>
             <div className="space-y-2">
               <FileDropZone accept=".pdf,application/pdf" multiple onFiles={(chosen) => { void addFiles(chosen); }} />
               <ol className="space-y-1">
@@ -129,10 +138,10 @@ export const BatesNumberPdf: React.FC = () => {
                   </li>
                 ))}
               </ol>
-              <p className="text-[11px] text-stone-500">The order here is the order of the numbers.</p>
+              <p className="text-xs text-stone-500">The order here is the order of the numbers.</p>
             </div>
           </MakerSection>
-          <MakerSection step={2} title="What to stamp" openAlways>
+          <MakerSection step={3} title="What to stamp" summary={stampNumber ? `${prefix}${String(start || 1).padStart(Number(digits) || 1, '0')}${suffix} · ${spot.replace('-', ' ')}` : 'No number'} openOnDesktop>
             <div className="space-y-3">
             <Toggle label="Running page number (Bates number)" checked={stampNumber} onChange={setStampNumber} />
             {stampNumber && (
@@ -153,7 +162,7 @@ export const BatesNumberPdf: React.FC = () => {
             {header.trim() && <ChoiceButtons label="Header position" value={headerSpot} onChange={(value) => setHeaderSpot(value as StampSpot)} options={SPOTS} />}
             <label className="block text-xs font-semibold text-slate-700">Footer text (optional)<input value={footer} maxLength={120} onChange={(event) => setFooter(event.target.value)} placeholder="Page {page} of {pages}" className={fieldClass} /></label>
             {footer.trim() && <ChoiceButtons label="Footer position" value={footerSpot} onChange={(value) => setFooterSpot(value as StampSpot)} options={SPOTS} />}
-            <p className="text-[11px] text-slate-500">In header and footer text, {'{page}'}, {'{pages}'}, {'{file}'} and {'{date}'} are replaced for each page.</p>
+            <p className="text-xs text-slate-500">In header and footer text, {'{page}'}, {'{pages}'}, {'{file}'} and {'{date}'} are replaced for each page.</p>
             <div className="grid grid-cols-2 gap-3">
               <label className="text-xs font-semibold text-slate-700">Text size (pt)<input type="number" min={5} max={24} value={size} onChange={(event) => setSize(event.target.value)} className={fieldClass} /></label>
               <div><p className="mb-1.5 text-xs font-semibold text-slate-700">Colour</p><ChoiceButtons label="Colour" value={color} onChange={(value) => setColor(value as keyof typeof COLORS)} options={[{ value: 'black', label: 'Black' }, { value: 'grey', label: 'Grey' }, { value: 'blue', label: 'Blue' }]} /></div>
@@ -206,7 +215,7 @@ export const BatesNumberPdf: React.FC = () => {
         {header.trim() && <ChoiceButtons label="Header position" value={headerSpot} onChange={(value) => setHeaderSpot(value as StampSpot)} options={SPOTS} />}
         <label className="block text-xs font-semibold text-slate-700">Footer text (optional)<input value={footer} maxLength={120} onChange={(event) => setFooter(event.target.value)} placeholder="Page {page} of {pages}" className={fieldClass} /></label>
         {footer.trim() && <ChoiceButtons label="Footer position" value={footerSpot} onChange={(value) => setFooterSpot(value as StampSpot)} options={SPOTS} />}
-        <p className="text-[11px] text-slate-500">In header and footer text, {'{page}'}, {'{pages}'}, {'{file}'} and {'{date}'} are replaced for each page.</p>
+        <p className="text-xs text-slate-500">In header and footer text, {'{page}'}, {'{pages}'}, {'{file}'} and {'{date}'} are replaced for each page.</p>
         <div className="grid grid-cols-2 gap-3">
           <label className="text-xs font-semibold text-slate-700">Text size (pt)<input type="number" min={5} max={24} value={size} onChange={(event) => setSize(event.target.value)} className={fieldClass} /></label>
           <div><p className="mb-1.5 text-xs font-semibold text-slate-700">Colour</p><ChoiceButtons label="Colour" value={color} onChange={(value) => setColor(value as keyof typeof COLORS)} options={[{ value: 'black', label: 'Black' }, { value: 'grey', label: 'Grey' }, { value: 'blue', label: 'Blue' }]} /></div>

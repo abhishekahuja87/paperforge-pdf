@@ -9,7 +9,7 @@ import { newId, newPlayer, parsePlayerList, emptyAuction, hasResults, resetResul
 const t = ui.setup;
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 const field = 'min-h-10 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
-const btn = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
+const btn = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
 const card = 'rounded-2xl border border-slate-200 bg-white p-3 sm:p-4';
 const heading = 'mb-2 text-sm font-extrabold text-slate-900';
 
@@ -76,7 +76,7 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
               </fieldset>
             ))}
           </div>
-          <p className="mt-1 text-[11px] text-slate-500">{t.datesHelp}</p>
+          <p className="mt-1 text-xs text-slate-500">{t.datesHelp}</p>
         </div>
         <div className={card}>
           <h3 className={heading}>{t.rules}</h3>
@@ -94,9 +94,9 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
           <ul className="space-y-2">
             {state.teams.map((team) => (
               <li key={team.id} className="grid grid-cols-[1fr_1fr_1.2fr_auto] items-start gap-1.5">
-                <label className="text-[11px] font-semibold text-slate-600">{t.teamName}<input value={team.name} maxLength={60} onChange={(event) => setTeam(team.id, { name: event.target.value })} className={`${field} mt-0.5`} /></label>
-                <label className="text-[11px] font-semibold text-slate-600">{t.manager}<input value={team.manager} maxLength={60} onChange={(event) => setTeam(team.id, { manager: event.target.value })} className={`${field} mt-0.5`} /></label>
-                <label className="text-[11px] font-semibold text-slate-600">{t.captain}<textarea value={team.retained.join('\n')} rows={2} onChange={(event) => setTeam(team.id, { retained: event.target.value.split('\n').slice(0, 20) })} className={`${field} mt-0.5 py-1.5`} /></label>
+                <label className="text-xs font-semibold text-slate-600">{t.teamName}<input value={team.name} maxLength={60} onChange={(event) => setTeam(team.id, { name: event.target.value })} className={`${field} mt-0.5`} /></label>
+                <label className="text-xs font-semibold text-slate-600">{t.manager}<input value={team.manager} maxLength={60} onChange={(event) => setTeam(team.id, { manager: event.target.value })} className={`${field} mt-0.5`} /></label>
+                <label className="text-xs font-semibold text-slate-600">{t.captain}<textarea value={team.retained.join('\n')} rows={2} onChange={(event) => setTeam(team.id, { retained: event.target.value.split('\n').slice(0, 20) })} className={`${field} mt-0.5 py-1.5`} /></label>
                 <button type="button" onClick={() => change({ ...state, teams: state.teams.filter((item) => item.id !== team.id), players: state.players.map((player) => (player.team === team.id ? { ...player, status: 'pending', team: null, price: 0, direct: false } : player)) })} disabled={state.teams.length <= 2} aria-label={t.removeTeam} className="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-30"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
               </li>
             ))}
@@ -118,8 +118,8 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
           </label>
           <button type="button" onClick={() => { addPlayers(parsePlayerList(paste)); setPaste(''); }} disabled={!paste.trim()} className={`${btn} mt-2`}><Plus className="h-4 w-4" aria-hidden="true" />{t.addPasted}</button>
           <form className="mt-3 grid grid-cols-[1fr_1fr_auto] items-end gap-1.5" onSubmit={(event) => { event.preventDefault(); if (!one.name.trim()) return; addPlayers([newPlayer(one.name.trim(), one.set.trim())]); setOne({ name: '', set: one.set }); }}>
-            <label className="text-[11px] font-semibold text-slate-600">{t.name}<input value={one.name} maxLength={80} onChange={(event) => setOne({ ...one, name: event.target.value })} className={`${field} mt-0.5`} /></label>
-            <label className="text-[11px] font-semibold text-slate-600">{t.set}<input list="auction-sets" value={one.set} maxLength={40} onChange={(event) => setOne({ ...one, set: event.target.value })} className={`${field} mt-0.5`} /></label>
+            <label className="text-xs font-semibold text-slate-600">{t.name}<input value={one.name} maxLength={80} onChange={(event) => setOne({ ...one, name: event.target.value })} className={`${field} mt-0.5`} /></label>
+            <label className="text-xs font-semibold text-slate-600">{t.set}<input list="auction-sets" value={one.set} maxLength={40} onChange={(event) => setOne({ ...one, set: event.target.value })} className={`${field} mt-0.5`} /></label>
             <button type="submit" disabled={!one.name.trim()} className={`${btn} mb-0.5`}>{t.addOne}</button>
           </form>
           <datalist id="auction-sets">{[...state.positions, ...sets].filter((set, index, all) => set && all.indexOf(set) === index).map((set) => <option key={set} value={set} />)}</datalist>
@@ -139,12 +139,12 @@ export const SetupTab: React.FC<{ state: AuctionState; change: (next: AuctionSta
                   return 0;
                 }).map((player) => (
                   <li key={player.id} className="flex items-center gap-2 py-1 text-sm">
-                    <input value={player.name} maxLength={80} aria-label={t.name} onChange={(event) => change(withPool(state, state.players.map((item) => (item.id === player.id ? { ...item, name: event.target.value } : item))))} className="min-h-8 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1 text-sm font-semibold text-slate-900 hover:border-slate-300 focus:border-orange-500 focus:bg-white focus:outline-none" />
+                    <input value={player.name} maxLength={80} aria-label={t.name} onChange={(event) => change(withPool(state, state.players.map((item) => (item.id === player.id ? { ...item, name: event.target.value } : item))))} className="min-h-8 min-w-0 flex-1 rounded-lg border border-transparent bg-transparent px-1 text-sm font-semibold text-slate-900 hover:border-slate-300 focus:border-orange-500 focus:bg-white focus:outline-none" />
                     <select value={player.set} aria-label={t.set} onChange={(event) => change(withPool(state, state.players.map((item) => (item.id === player.id ? { ...item, set: event.target.value } : item))))} className={`min-h-7 w-28 shrink-0 rounded-full border px-2 text-xs font-bold outline-none focus:ring-2 focus:ring-orange-200 ${positionTone(state.positions, player.set)}`}>
                       <option value="">—</option>
                       {[...state.positions, ...(state.positions.includes(player.set) || !player.set ? [] : [player.set])].map((set) => <option key={set} value={set}>{set}</option>)}
                     </select>
-                    <button type="button" onClick={() => change(withPool(state, state.players.filter((item) => item.id !== player.id)))} aria-label={`${t.removePlayer} ${player.name}`} className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-50"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+                    <button type="button" onClick={() => change(withPool(state, state.players.filter((item) => item.id !== player.id)))} aria-label={`${t.removePlayer} ${player.name}`} className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
                   </li>
                 ))}
               </ul>

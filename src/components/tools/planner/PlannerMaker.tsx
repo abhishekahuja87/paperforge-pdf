@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { useSavedSettings } from '../../../lib/persist/useSavedSettings';
 import { Link, useLocation } from 'react-router-dom';
+import { useKindStep } from '../../../lib/ui/makerScroll';
 import { SelectField } from '../../common/CalcKit';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ChoiceButtons, DateField, NumberField, fieldClass } from '../../common/FieldKit';
@@ -59,6 +60,7 @@ type Carry = Pick<PlannerSettings, 'kind' | 'page' | 'landscape' | 'margin' | 't
 /** One planner maker. Each kind has its own address; picking a kind goes to its address, and the heading, guide and FAQ on the page match it. */
 export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialKind }) => {
   const location = useLocation();
+  const kindStep = useKindStep();
   const make = (): PlannerSettings => {
     const carry = (location.state as { carry?: Carry } | null)?.carry;
     return { ...defaultPlanner(), ...carry, kind: carry?.kind ?? initialKind ?? 'month' };
@@ -194,16 +196,16 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                     key={item.id}
                     to={target}
                     state={{ carry, keepScroll: true, showPreview: isNarrow() }}
-                    replace
                     aria-current={settings.kind === item.id ? 'true' : undefined}
                     onClick={(event) => {
                       // Same address: just switch the kind here, without reloading the page.
-                      if (target === location.pathname) { event.preventDefault(); update({ kind: item.id, count: 1 }); if (isNarrow()) window.requestAnimationFrame(() => showPreview()); }
+                      if (target === location.pathname) { event.preventDefault(); update({ kind: item.id, count: 1 }); if (isNarrow()) window.requestAnimationFrame(() => showPreview()); return; }
+                      kindStep(event, target, { carry, keepScroll: true, showPreview: isNarrow() }, { carry: { ...carry, kind: settings.kind, count: settings.count }, keepScroll: true });
                     }}
-                    className={`rounded-lg border px-3 py-2 text-left transition ${settings.kind === item.id ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+                    className={`rounded-lg border px-3 py-2 text-left transition ${settings.kind === item.id ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
                     <span className="block text-xs font-bold text-slate-900">{item.label}</span>
-                    <span className="block text-[11px] text-slate-500">{item.hint}</span>
+                    <span className="block text-xs text-slate-500">{item.hint}</span>
                   </Link>
                 );
               })}
@@ -216,9 +218,9 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                     const thumb = buildPlannerPages({ ...settings, design: item.id, count: 1, landscape: LANDSCAPE_ONLY.has(`${settings.kind}:${item.id}`) ? true : settings.landscape })[0]!;
                     const active = !activePreset && designOf(settings) === item.id;
                     return (
-                      <button key={item.id} type="button" aria-pressed={active} onClick={() => update(LANDSCAPE_ONLY.has(`${settings.kind}:${item.id}`) ? { design: item.id, landscape: true } : { design: item.id })} title={item.hint} className={`flex flex-col justify-start rounded-lg border p-1 text-left transition ${active ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                      <button key={item.id} type="button" aria-pressed={active} onClick={() => update(LANDSCAPE_ONLY.has(`${settings.kind}:${item.id}`) ? { design: item.id, landscape: true } : { design: item.id })} title={item.hint} className={`flex flex-col justify-start rounded-lg border p-1 text-left transition ${active ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
                         <span className="flex aspect-[1/1.42] items-center justify-center overflow-hidden rounded border border-slate-200 bg-white" aria-hidden="true"><SheetPreview sheet={thumb} id={`design-${settings.kind}-${item.id}`} pageLabel={null} /></span>
-                        <span className="mt-1 line-clamp-2 block min-h-[2.5em] text-[11px] font-semibold leading-tight text-slate-800">{item.label}</span>
+                        <span className="mt-1 line-clamp-2 block min-h-[2.5em] text-xs font-semibold leading-tight text-slate-800">{item.label}</span>
                       </button>
                     );
                   })}
@@ -227,20 +229,20 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                     const thumb = buildPlannerPages({ ...preset, count: 1, cover: false, overview: false })[0]!;
                     const active = activePreset === item.id;
                     return (
-                      <button key={`preset-${item.id}`} type="button" aria-pressed={active} onClick={() => update({ ...STARTER_RESET, ...item.patch })} title={item.hint} className={`flex flex-col justify-start rounded-lg border p-1 text-left transition ${active ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                      <button key={`preset-${item.id}`} type="button" aria-pressed={active} onClick={() => update({ ...STARTER_RESET, ...item.patch })} title={item.hint} className={`flex flex-col justify-start rounded-lg border p-1 text-left transition ${active ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
                         <span className="flex aspect-[1/1.42] items-center justify-center overflow-hidden rounded border border-slate-200 bg-white" aria-hidden="true"><SheetPreview sheet={thumb} id={`design-${settings.kind}-p-${item.id}`} pageLabel={null} /></span>
-                        <span className="mt-1 line-clamp-3 block min-h-[2.5em] text-[11px] font-semibold leading-tight text-slate-800">{item.label}</span>
+                        <span className="mt-1 line-clamp-3 block min-h-[2.5em] text-xs font-semibold leading-tight text-slate-800">{item.label}</span>
                       </button>
                     );
                   })}
                 </div>
-                {LANDSCAPE_ONLY.has(`${settings.kind}:${designOf(settings)}`) && !settings.landscape && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">This design needs a landscape page. Switch to landscape under Page and layout, or this page prints with the classic design.</p>}
+                {LANDSCAPE_ONLY.has(`${settings.kind}:${designOf(settings)}`) && !settings.landscape && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">This design needs a landscape page. Switch to landscape under Page and layout, or this page prints with the classic design.</p>}
               </div>
             )}
             {PHOTO_DESIGNS.has(`${settings.kind}:${designOf(settings)}`) && (
               <div className="mt-4">
                 <p className="text-xs font-bold text-slate-900">Your photo</p>
-                <p className="mt-1 text-[11px] text-slate-500">Shown in the picture area of this design. It stays on your device and is not saved when you leave.</p>
+                <p className="mt-1 text-xs text-slate-500">Shown in the picture area of this design. It stays on your device and is not saved when you leave.</p>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   <label className={`${actionButton} cursor-pointer flex-none`}>
                     <ImageIcon className="h-4 w-4" aria-hidden="true" />{photo ? 'Change photo' : 'Add a photo'}
@@ -269,7 +271,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                             <li key={key} className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white p-2">
                               {monthPhotos[key] ? <img src={monthPhotos[key]} alt="" className="h-10 w-10 shrink-0 rounded object-cover" /> : <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-slate-100 text-slate-400"><ImageIcon className="h-4 w-4" aria-hidden="true" /></span>}
                               <span className="min-w-0 flex-1 truncate text-xs font-semibold text-slate-800">{name}</span>
-                              <label className="cursor-pointer rounded-lg border border-slate-300 px-2 py-1.5 text-[11px] font-semibold text-slate-800 hover:bg-slate-50">{monthPhotos[key] ? 'Change' : 'Add'}
+                              <label className="cursor-pointer rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50">{monthPhotos[key] ? 'Change' : 'Add'}
                                 <input type="file" accept="image/*" className="sr-only" onChange={(event) => {
                                   const file = event.target.files?.[0];
                                   event.target.value = '';
@@ -278,7 +280,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                                   photoToPng(file).then((png) => { setMonthPhotos((old) => ({ ...old, [key]: png })); setIndex(i); }).catch(() => setMessage('That file could not be read as a picture. Try a JPG or PNG photo.'));
                                 }} />
                               </label>
-                              {monthPhotos[key] && <button type="button" onClick={() => setMonthPhotos((old) => { const next = { ...old }; delete next[key]; return next; })} className="rounded-lg px-1.5 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-100" aria-label={`Remove the photo for ${name}`}>Remove</button>}
+                              {monthPhotos[key] && <button type="button" onClick={() => setMonthPhotos((old) => { const next = { ...old }; delete next[key]; return next; })} className="rounded-lg px-1.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100" aria-label={`Remove the photo for ${name}`}>Remove</button>}
                             </li>
                           );
                         })}
@@ -306,7 +308,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
               {settings.kind !== 'year' && (
                 <div>
                   <Slider label={`How many ${countLabel}`} value={Math.min(settings.count, maxCount)} min={1} max={maxCount} step={1} unit="" onChange={(count) => update({ count })} />
-                  {settings.kind === 'month' && <p className="mt-1 text-[11px] text-slate-500">Choose 12 for a whole year in one PDF.</p>}
+                  {settings.kind === 'month' && <p className="mt-1 text-xs text-slate-500">Choose 12 for a whole year in one PDF.</p>}
                 </div>
               )}
               <SelectField label="Week starts on" value={String(settings.weekStart)} onChange={(value) => update({ weekStart: Number(value) as 0 | 1 | 6 })} options={[{ value: '1', label: 'Monday' }, { value: '0', label: 'Sunday' }, { value: '6', label: 'Saturday' }]} />
@@ -320,7 +322,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                   return <button key={weekday} type="button" aria-pressed={off} onClick={() => update({ weekOff: off ? daysOff(settings).filter((day) => day !== weekday) : [...daysOff(settings), weekday] })} className={choiceButton(off)}>{weekdayName(weekday, settings.locale, 'short')}</button>;
                 })}
               </div>
-              <p className="mt-1 text-[11px] text-slate-500">Tap the days that are your weekend, such as Friday and Saturday, or none at all for a shift roster.</p>
+              <p className="mt-1 text-xs text-slate-500">Tap the days that are your weekend, such as Friday and Saturday, or none at all for a shift roster.</p>
             </div>
           </MakerSection>
 
@@ -333,7 +335,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                     <button key={value} type="button" aria-pressed={settings.weight === value} onClick={() => update({ weight: value })} className={choiceButton(settings.weight === value)}>{LINE_LABEL[value]}</button>
                   ))}
                 </div>
-                <p className="mt-1 text-[11px] text-slate-500">Thin suits small handwriting; Thick shows up better on a light printer.</p>
+                <p className="mt-1 text-xs text-slate-500">Thin suits small handwriting; Thick shows up better on a light printer.</p>
               </div>
             )} />
           </MakerSection>
@@ -348,9 +350,9 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                   <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Number colour">
                     <button type="button" aria-pressed={!settings.numColor} onClick={() => update({ numColor: '' })} className={choiceButton(!settings.numColor)}>Design</button>
                     {NUM_COLORS.map((item) => (
-                      <button key={item.id} type="button" aria-label={item.label} aria-pressed={settings.numColor === item.id} title={item.label} onClick={() => update({ numColor: item.id })} style={{ backgroundColor: item.id }} className={`h-9 w-9 rounded-full border-2 ${settings.numColor === item.id ? 'border-orange-500 ring-2 ring-orange-200' : 'border-white ring-1 ring-slate-300'}`} />
+                      <button key={item.id} type="button" aria-label={item.label} aria-pressed={settings.numColor === item.id} title={item.label} onClick={() => update({ numColor: item.id })} style={{ backgroundColor: item.id }} className={`h-9 w-9 rounded-full border-2 ${settings.numColor === item.id ? 'border-orange-500' : 'border-white ring-1 ring-slate-300'}`} />
                     ))}
-                    <label className="flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 text-[11px] font-semibold text-slate-700">Your colour
+                    <label className="flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700">Your colour
                       <input type="color" aria-label="Pick your own number colour" value={settings.numColor || '#111111'} onChange={(event) => update({ numColor: event.target.value })} className="h-6 w-8 cursor-pointer border-0 bg-transparent p-0" />
                     </label>
                   </div>
@@ -367,7 +369,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
 
           {marksShown && (
             <MakerSection step={numbersShown ? 5 : 4} title="Marked dates" summary={marks.length ? `${marks.length} marked` : 'None yet'} openOnDesktop rememberAs="planner-marks">
-              <p className="text-[11px] text-slate-500">Print holidays, exams or birthdays in the date boxes. They are kept only while this page is open and are not saved or uploaded, because they can hold names.</p>
+              <p className="text-xs text-slate-500">Print holidays, exams or birthdays in the date boxes. They are kept only while this page is open and are not saved or uploaded, because they can hold names.</p>
               <div className="mt-3 grid grid-cols-1 items-end gap-x-4 gap-y-3 min-[380px]:grid-cols-2 lg:grid-cols-4">
                 <DateField label="Date" value={markDraft.start || `${settings.year}-${String(settings.month).padStart(2, '0')}-01`} onChange={(start) => setMarkDraft((current) => ({ ...current, start }))} />
                 <DateField label="To (optional)" value={markDraft.end} onChange={(end) => setMarkDraft((current) => ({ ...current, end }))} />
@@ -377,7 +379,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <div className="flex gap-1.5" role="group" aria-label="Colour of the mark">
-                  {MARK_COLORS.map((item) => <button key={item.id} type="button" aria-label={item.label} aria-pressed={markDraft.color === item.id} title={item.label} onClick={() => setMarkDraft((current) => ({ ...current, color: item.id }))} style={{ backgroundColor: item.id }} className={`h-9 w-9 rounded-full border-2 ${markDraft.color === item.id ? 'border-slate-900 ring-2 ring-orange-200' : 'border-white ring-1 ring-slate-300'}`} />)}
+                  {MARK_COLORS.map((item) => <button key={item.id} type="button" aria-label={item.label} aria-pressed={markDraft.color === item.id} title={item.label} onClick={() => setMarkDraft((current) => ({ ...current, color: item.id }))} style={{ backgroundColor: item.id }} className={`h-9 w-9 rounded-full border-2 ${markDraft.color === item.id ? 'border-slate-900' : 'border-white ring-1 ring-slate-300'}`} />)}
                 </div>
                 <button type="button" onClick={addDraftMark} className={`${actionButton} flex-none`}>Add date</button>
               </div>
@@ -387,14 +389,14 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                   <input type="file" accept=".ics,text/calendar" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void importCalendarFile(file); }} />
                 </label>
               </div>
-              <p className="mt-1.5 text-[11px] text-slate-500">National days that fall on the same date every year are added for you. Festivals that move each year change by region, so import a holiday calendar (such as Holidays in India from Google Calendar) or add them by hand. Check the dates before you print.</p>
+              <p className="mt-1.5 text-xs text-slate-500">National days that fall on the same date every year are added for you. Festivals that move each year change by region, so import a holiday calendar (such as Holidays in India from Google Calendar) or add them by hand. Check the dates before you print.</p>
               {marks.length > 0 && (
                 <ul className="mt-3 divide-y divide-slate-100 rounded-lg border border-slate-200 bg-white text-xs">
                   {marks.slice(0, 40).map((item, i) => (
                     <li key={`${item.start}-${item.label}-${i}`} className="flex items-center gap-2 px-3 py-2">
                       <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: item.color }} aria-hidden="true" />
                       <span className="min-w-0 flex-1 truncate"><b>{prettyDate(item.start)}{item.end ? ` to ${prettyDate(item.end)}` : ''}</b> · {item.label}</span>
-                      <button type="button" onClick={() => { setMarks((current) => current.filter((mark) => mark !== item)); setIndex(0); }} className="shrink-0 rounded-md border border-slate-300 px-2 py-1 font-semibold text-slate-700 hover:bg-slate-50" aria-label={`Remove ${item.label}`}>Remove</button>
+                      <button type="button" onClick={() => { setMarks((current) => current.filter((mark) => mark !== item)); setIndex(0); }} className="shrink-0 rounded-lg border border-slate-300 px-2 py-1 font-semibold text-slate-700 hover:bg-slate-50" aria-label={`Remove ${item.label}`}>Remove</button>
                     </li>
                   ))}
                   {marks.length > 40 && <li className="px-3 py-2 text-slate-500">and {marks.length - 40} more</li>}
@@ -408,7 +410,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
             <div className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-5 lg:gap-y-3 lg:space-y-0">
               <label className="block text-xs font-semibold text-slate-700">Your title on every page (optional)
                 <input type="text" maxLength={40} value={settings.title} placeholder="For example Asha's study plan" onChange={(event) => update({ title: event.target.value })} className={fieldClass} />
-                <span className="mt-1 block text-[11px] font-normal text-slate-500">Printed large and bold at the top of every page.</span>
+                <span className="mt-1 block text-xs font-normal text-slate-500">Printed large and bold at the top of every page.</span>
               </label>
               <Toggle label="Notes area" checked={settings.notes} onChange={(notes) => update({ notes })} hint={settings.kind === 'month' ? 'Ruled lines under the calendar' : settings.kind === 'day' ? 'A box for notes under the to-do list' : 'Ruled lines at the bottom of the page'} />
               <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
@@ -421,7 +423,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
               {settings.kind === 'month' && <Toggle label="Cover page" checked={Boolean(settings.cover)} onChange={(cover) => update({ cover })} hint="A front page with the year, your title and your photo" />}
               {settings.kind === 'month' && <Toggle label="Year page at the end" checked={Boolean(settings.overview)} onChange={(overview) => update({ overview })} hint="All twelve months on one page" />}
               {settings.page === 'a5' && !settings.landscape && <Toggle label="Two pages on one sheet" checked={Boolean(settings.twoUp)} onChange={(twoUp) => update({ twoUp })} hint="Two A5 pages side by side on A4 landscape, to print and cut in half" />}
-              {settings.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
+              {settings.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
               {(settings.kind === 'day' || (settings.kind === 'week' && designOf(settings) === 'hours')) && (
                 <>
                   <Slider label="Schedule starts at" value={settings.hours.from} min={0} max={20} step={1} unit=":00" onChange={(from) => update({ hours: { ...settings.hours, from, to: Math.max(settings.hours.to, from + 2) } })} />
@@ -459,7 +461,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
               />
             )}
             fullView={<SheetPreview sheet={current} id="planner-full" pageLabel={null} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><button type="button" onClick={() => void copyLink()} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"><Link2 className="h-3.5 w-3.5" aria-hidden="true" />Copy link</button><ClearSavedButton compact label="Start again" onClear={() => { clearSaved(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><span className="ml-auto flex gap-2"><button type="button" onClick={() => void copyLink()} aria-label="Copy a link to these settings" title="Copy a link to these settings" className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"><Link2 className="h-4 w-4" aria-hidden="true" /></button><ClearSavedButton compact slim label="Start again" onClear={() => { clearSaved(); setIndex(0); setMessage(''); }} /></span>{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="planner-print" className="mx-auto w-full max-w-3xl">
               <SheetPreview sheet={current} id="planner-svg" pageLabel={null} desktopHeight={PREVIEW_HEIGHT} />

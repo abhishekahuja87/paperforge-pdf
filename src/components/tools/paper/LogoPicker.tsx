@@ -25,7 +25,7 @@ export const LogoPicker: React.FC<{ logo: Logo | null; onChange: (logo: Logo | n
         event.target.value = '';
         if (file) pickFile(file);
       }} />
-      {error && <p role="status" className="text-[11px] text-red-700">{error}</p>}
+      {error && <p role="status" className="text-xs text-red-700">{error}</p>}
     </div>
   );
 };

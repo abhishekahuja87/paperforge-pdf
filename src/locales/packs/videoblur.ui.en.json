@@ -33,14 +33,29 @@
   "checkLabel": "This frame with the boxes applied",
   "more": "More options",
   "style": "How to hide",
-  "styles": { "blur": "Blur", "pixel": "Blocks", "black": "Black box" },
+  "styles": {
+    "blur": "Blur",
+    "pixel": "Blocks",
+    "black": "Black box"
+  },
   "shape": "Shape",
-  "shapes": { "rect": "Rectangle", "oval": "Oval" },
+  "shapes": {
+    "rect": "Rectangle",
+    "oval": "Oval"
+  },
   "strength": "How strong",
-  "strengths": { "light": "Light", "medium": "Medium", "strong": "Strong" },
+  "strengths": {
+    "light": "Light",
+    "medium": "Medium",
+    "strong": "Strong"
+  },
   "strengthHint": "Strong turns the box into a few large blocks, so faces and numbers cannot be made out. Choose Black box when nothing may show.",
   "size": "Picture size",
-  "sizes": { "0": "Same as the original", "1080": "Up to 1080p", "720": "Up to 720p" },
+  "sizes": {
+    "0": "Same as the original",
+    "720": "Up to 720p",
+    "1080": "Up to 1080p"
+  },
   "keepSound": "Keep the sound",
   "keepSoundHint": "Switch off for a silent video, for example when voices must not be heard either.",
   "make": "Hide them and make the video",
@@ -58,5 +73,7 @@
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to clear everything",
   "notSaved": "The video and the boxes are not saved or uploaded. Only the look you chose is remembered on this device.",
-  "notAddedYet": "Not added yet"
+  "notAddedYet": "Not added yet",
+  "summaryOwn": "Your own settings",
+  "summaryBoxes": "{n} blurred areas"
 }

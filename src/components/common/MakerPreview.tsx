@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { PinnedPanel } from './PinnedPanel';
 import { ChevronLeft, ChevronRight, Download, Maximize2, Printer, X } from 'lucide-react';
 
 /** Space kept for the sticky site header plus a small gap. The header is about 57 px tall. */
 export const STICKY_TOP = 'lg:top-[4.5rem]';
 /** Height a preview may use on a wide screen so the label, the page and the buttons all fit in the window. */
-export const PREVIEW_HEIGHT = 'calc(100vh - 15.75rem)';
+export const PREVIEW_HEIGHT = 'calc(100vh - 17.125rem)';
 
 interface Props {
   /** For example "297 × 210 mm". */
@@ -28,7 +29,7 @@ interface Props {
   controls?: React.ReactNode;
 }
 
-const pagerButton = 'inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white disabled:opacity-40';
+const pagerButton = 'inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white disabled:opacity-40';
 
 /**
  * The page on its own over the whole window: a dark backdrop, the page as large as fits, the page size, Previous and
@@ -101,14 +102,14 @@ export const MakerPreview: React.FC<Props> = ({ size, page, children, actions, e
   const closeFull = React.useCallback(() => setFull(false), []);
   return (
   // h-full: the wrapper fills the tall grid column, which is the room the sticky panel moves in.
-  <div className="space-y-3 lg:h-full">
-    <div className={`space-y-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky ${STICKY_TOP} lg:z-10 print:static`}>
+  <PinnedPanel className="space-y-3">
+    <div className={`space-y-3 p-4 rounded-xl border border-slate-200 bg-white shadow-sm lg:sticky ${STICKY_TOP} lg:z-10 print:static`}>
       {/* One row on a computer. On a narrow phone with large text, the pager and Full screen move together to the next line instead of squeezing. */}
-      <div className="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1.5 text-[11px] text-slate-600">
+      <div className="flex min-h-9 flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-slate-600 lg:flex-nowrap">
         <span className="flex min-w-0 items-center gap-2">
-          {/* Plain bold green, with a pulsing dot, so people see at once that the page below follows their choices. */}
+          {/* Plain bold green with a still dot, so people see at once that the page below follows their choices. */}
           <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-emerald-700">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600 motion-safe:animate-pulse" />
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600" />
             Live preview
           </span>
           <span className="hidden truncate text-slate-500 min-[400px]:inline">{size}</span>
@@ -116,7 +117,7 @@ export const MakerPreview: React.FC<Props> = ({ size, page, children, actions, e
         <span className="ml-auto flex shrink-0 items-center gap-1.5">
         {controls}
         {fullView && (
-          <button type="button" onClick={() => setFull(true)} aria-label="Full screen" title="See the page on its own, as large as your screen allows" className="order-2 inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">
+          <button type="button" onClick={() => setFull(true)} aria-label="Full screen" title="See the page on its own, as large as your screen allows" className={`order-2 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100`}>
             <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" /><span className="hidden sm:inline">Full screen</span>
           </button>
         )}
@@ -133,17 +134,17 @@ export const MakerPreview: React.FC<Props> = ({ size, page, children, actions, e
       {actions}
       {extras && <div className="flex flex-wrap items-center gap-x-4 gap-y-1">{extras}</div>}
     </div>
-    {notes && <div className="space-y-1 px-1 text-[11px] text-slate-500">{notes}</div>}
+    {notes && <div className="space-y-1 px-1 text-xs text-slate-500">{notes}</div>}
     {full && fullView && <FullView size={size} page={page} onClose={closeFull}>{fullView}</FullView>}
-  </div>
+  </PinnedPanel>
   );
 };
 
 /** A square icon-only button beside Download (Print, Share), so Download keeps the width for its label and page count. */
-export const iconButton = 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 disabled:opacity-60';
+export const iconButton = 'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 disabled:opacity-60';
 
 /** Shared look of the secondary buttons in the action row. */
-export const actionButton = 'inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-60 sm:flex-none sm:px-4';
+export const actionButton = 'inline-flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-60 sm:flex-none sm:px-4';
 
 /**
  * mainLabel and mainIcon replace "Download PDF" for a tool whose main action is different (for example Print for price tags);
@@ -151,13 +152,35 @@ export const actionButton = 'inline-flex min-h-11 min-w-0 flex-1 items-center ju
  * Download, Print and Share on one row (below 380 px, Download gets its own row and Print and Share the next). Download is the main action and takes the spare width.
  * Between 380 and 640 px, where it shares the row, it says just "Download" without the page count, so the word is never cut.
  */
-export const MakerActions: React.FC<{ onDownload: () => void; busy?: boolean; pages?: number; onPrint?: () => void; share?: React.ReactNode; mainLabel?: string; mainIcon?: React.ComponentType<{ className?: string }>; disabled?: boolean; countLabel?: string }> = ({ onDownload, busy = false, pages = 1, onPrint, share, mainLabel, mainIcon: MainIcon = Download, disabled = false, countLabel = 'pages' }) => (
+/** Look of Print and Share inside the joined button of `MakerActions joined`; give it to the ShareFileButton too. */
+export const joinedIconButton = 'inline-flex w-10 shrink-0 items-center justify-center bg-white text-slate-800 hover:bg-slate-50 disabled:opacity-60';
+
+export const MakerActions: React.FC<{ onDownload: () => void; busy?: boolean; pages?: number; onPrint?: () => void; share?: React.ReactNode; mainLabel?: string; mainIcon?: React.ComponentType<{ className?: string }>; disabled?: boolean; countLabel?: string; joined?: boolean }> = ({ onDownload, busy = false, pages = 1, onPrint, share, mainLabel, mainIcon: MainIcon = Download, disabled = false, countLabel = 'pages', joined = true }) => joined ? (
+  // joined (pinned preview pages, 25 Dec): one row on every screen. Download is the big main button; Print and Share
+  // form one outlined button split by a line, a few pixels to its right. Give the ShareFileButton `joinedIconButton`.
+  // 40px tall like the choice and Save settings buttons in the options (trial 25 Dec; was 48px, then 44px).
+  // Pair it with <ClearSavedButton compact slim /> so Start again matches.
+  <div className="flex min-h-10 items-stretch gap-2">
+    <button type="button" onClick={onDownload} disabled={busy || disabled} className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white shadow-sm hover:bg-orange-800 disabled:opacity-60">
+      <MainIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+      {/* With several pages the word Download goes (the icon says it), so the page count always fits: "PDF (18 pages)", or just "18" on a narrow phone. */}
+      <span className="truncate">{busy ? 'Building...' : mainLabel ?? (pages > 1 ? 'PDF' : 'Download PDF')}</span>
+      {!busy && pages > 1 && <span className="shrink-0 rounded-full bg-white/20 px-2 py-0.5 text-xs font-semibold tabular-nums">{pages}<span className="max-[359px]:hidden"> {countLabel}</span></span>}
+    </button>
+    {(onPrint || share) && (
+      <div role="group" aria-label="Print or share" className="flex shrink-0 divide-x divide-slate-300 overflow-hidden rounded-lg border border-slate-300 shadow-sm [&>*]:h-auto [&>*]:w-10 [&>*]:rounded-none [&>*]:border-0 [&>*]:border-l [&>*]:border-slate-300 [&>*:first-child]:border-l-0">
+        {onPrint && <button type="button" onClick={onPrint} className={joinedIconButton} title="Print the page shown" aria-label="Print"><Printer className="h-4 w-4" aria-hidden="true" /></button>}
+        {share}
+      </div>
+    )}
+  </div>
+) : (
   <div className="flex flex-col gap-2 sm:flex-row sm:flex-nowrap sm:items-stretch">
-    <button type="button" onClick={onDownload} disabled={busy || disabled} className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-orange-700 px-3 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60">
+    <button type="button" onClick={onDownload} disabled={busy || disabled} className="inline-flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg bg-orange-700 px-3 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60">
       <MainIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
       {/* On phones Download has its own full row, so its whole name and page count always fit. */}
       <span className="truncate">{busy ? 'Building...' : mainLabel ? mainLabel : <>Download<span> PDF</span></>}</span>
-      {!busy && pages > 1 && <span className="shrink-0 rounded-full bg-white/20 px-1.5 text-[11px] font-semibold">{pages} {countLabel}</span>}
+      {!busy && pages > 1 && <span className="shrink-0 rounded-full bg-white/20 px-1.5 text-xs font-semibold">{pages} {countLabel}</span>}
     </button>
     {/* On a phone the main button has its own full-width row and the small buttons share the row below, equal in width; from sm up they sit beside it. */}
     {(onPrint || share) && (

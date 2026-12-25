@@ -90,14 +90,14 @@ export const SocialImageSizes: React.FC = () => {
       <div className={`${card} space-y-3`}>
         <h2 className={heading}>1. Choose a picture</h2>
         <div className="flex flex-wrap gap-2">
-          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
             <ImagePlus className="h-4 w-4" aria-hidden="true" />{file ? 'Choose another picture' : 'Choose a picture'}
             <input type="file" accept="image/*" className="sr-only" onChange={(event) => { void open(event.target.files?.[0]); event.target.value = ''; }} />
           </label>
           <CameraButton onPhoto={(photo) => void open(photo)} />
         </div>
         {file && bitmap && <p className="text-xs text-slate-600">{file.name} · {bitmap.width} × {bitmap.height} px</p>}
-        <p className="text-[11px] text-slate-500">Tick the sizes you need and download them together.</p>
+        <p className="text-xs text-slate-500">Tick the sizes you need and download them together.</p>
       </div>
 
       {bitmap && (
@@ -108,7 +108,7 @@ export const SocialImageSizes: React.FC = () => {
               {SIZE_PRESETS.map((preset) => (
                 <label key={preset.id} className="flex items-start gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-800">
                   <input type="checkbox" checked={chosen.includes(preset.id)} onChange={() => toggle(preset.id)} className="mt-0.5 h-4 w-4 accent-orange-700" />
-                  <span><span className="font-semibold">{preset.label}</span><span className="block text-[11px] text-slate-500">{preset.width} × {preset.height} px</span></span>
+                  <span><span className="font-semibold">{preset.label}</span><span className="block text-xs text-slate-500">{preset.width} × {preset.height} px</span></span>
                 </label>
               ))}
             </div>
@@ -116,7 +116,7 @@ export const SocialImageSizes: React.FC = () => {
               <label className="text-xs font-semibold text-slate-700">Your own width (px)<input type="number" min={1} value={customW} onChange={(event) => setCustomW(event.target.value)} className={fieldClass} /></label>
               <label className="text-xs font-semibold text-slate-700">Your own height (px)<input type="number" min={1} value={customH} onChange={(event) => setCustomH(event.target.value)} className={fieldClass} /></label>
             </div>
-            <p className="text-[11px] text-slate-500">These are sizes people commonly ask for. Sites change them from time to time, so check the size shown on the site you are posting to.</p>
+            <p className="text-xs text-slate-500">These are sizes people commonly ask for. Sites change them from time to time, so check the size shown on the site you are posting to.</p>
           </div>
 
           <div className={`${card} space-y-3`}>
@@ -136,12 +136,12 @@ export const SocialImageSizes: React.FC = () => {
                 {targets.map((target) => (
                   <figure key={target.id} className="space-y-1 text-center">
                     <canvas ref={(el) => { previews.current[target.id] = el; }} className="mx-auto max-h-40 max-w-[10rem] rounded border border-slate-200" />
-                    <figcaption className="text-[10px] text-slate-600">{target.width} × {target.height}</figcaption>
+                    <figcaption className="text-xs text-slate-600">{target.width} × {target.height}</figcaption>
                   </figure>
                 ))}
               </div>
             )}
-            <button type="button" disabled={busy || targets.length === 0} onClick={() => void run()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Working…' : `Download ${targets.length || ''} size${targets.length === 1 ? '' : 's'} (ZIP)`}</button>
+            <button type="button" disabled={busy || targets.length === 0} onClick={() => void run()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Working…' : `Download ${targets.length || ''} size${targets.length === 1 ? '' : 's'} (ZIP)`}</button>
           </div>
         </>
       )}

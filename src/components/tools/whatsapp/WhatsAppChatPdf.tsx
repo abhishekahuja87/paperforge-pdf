@@ -6,6 +6,7 @@ import { Toggle } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
+import { ToolNotes } from '../../common/ToolNotes';
 import { formatBytes } from '../../../lib/browserTools';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { useResultFile } from '../../../lib/useResultFile';
@@ -31,7 +32,7 @@ const STARTER_FIELDS = ['style', 'size', 'times', 'summary', 'photos', 'system',
 
 const DEFAULTS: Saved = { style: 'bubbles', size: 'medium', paper: 'a4', times: true, pageNumbers: true, hideNumbers: false, summary: true, sharpness: 'standard', photos: true, system: false, media: true, deleted: false };
 const names = <T extends Record<string, string>>(map: T) => (Object.keys(map) as (keyof T & string)[]).map((value) => ({ value, label: map[value]! }));
-const buttonClass = 'min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
+const buttonClass = 'min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
 
 function load(): Saved {
   try {
@@ -148,53 +149,49 @@ export const WhatsAppChatPdf: React.FC = () => {
   const peopleLine = senders.length === 1 ? ui.peopleOne : ui.peopleCount.replace('{n}', String(senders.length));
   if (!chat) return (
     <MediaStartCard>
-      <p className="text-[11px] text-slate-500">{ui.addHint}</p>
+      <p className="text-xs text-slate-500">{ui.addHint}</p>
       <div className="flex flex-wrap gap-2">
-        <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy ? 'pointer-events-none opacity-40' : ''}`}><FileText className="h-4 w-4" aria-hidden="true" />{ui.addFile}
+        <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy ? 'pointer-events-none opacity-40' : ''}`}><FileText className="h-4 w-4" aria-hidden="true" />{ui.addFile}
           <input type="file" accept=".txt,.zip,text/plain,application/zip" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addFile(file); }} /></label>
         <button type="button" onClick={addSample} disabled={busy} className={buttonClass}>{ui.useSample}</button>
       </div>
-      <details className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
-        <summary className="cursor-pointer font-semibold text-slate-800">{ui.helpTitle}</summary>
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+        <p className="font-semibold text-slate-800">{ui.helpTitle}</p>
         <p className="mt-2">{ui.helpAndroid}</p><p className="mt-1">{ui.helpIphone}</p><p className="mt-1">{ui.helpZip}</p>
-      </details>
+      </div>
       {message && !busy && <Note>{message}</Note>}
     </MediaStartCard>
   );
   return (
     <MediaLayout
       options={<>
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="wa-1">
+        <MakerSection step={1} title={ui.start} summary={activeStarter ? examples[activeStarter].label : ui.summaryOwn} openAlways openOnDesktop rememberAs="wa-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: examples[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? examples[activeStarter].hint : ui.startersHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{activeStarter ? examples[activeStarter].hint : ui.startersHint}</p></div>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.add} openAlways rememberAs="wa-2">
+        <MakerSection step={2} title={ui.add} summary={source ? source.name : ui.notAddedYet} openAlways openOnDesktop rememberAs="wa-2">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.addHint}</p>
+            <p className="text-xs text-slate-500">{ui.addHint}</p>
             <div className="flex flex-wrap gap-2">
-              <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy ? 'pointer-events-none opacity-40' : ''}`}><FileText className="h-4 w-4" aria-hidden="true" />{ui.addFile}
+              <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy ? 'pointer-events-none opacity-40' : ''}`}><FileText className="h-4 w-4" aria-hidden="true" />{ui.addFile}
                 <input type="file" accept=".txt,.zip,text/plain,application/zip" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addFile(file); }} /></label>
               <button type="button" onClick={addSample} disabled={busy} className={buttonClass}>{ui.useSample}</button>
               {source && <button type="button" onClick={() => { setSource(null); resetChat(); }} disabled={busy} className={buttonClass}>{ui.remove}</button>}
             </div>
-            <details className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
-              <summary className="cursor-pointer font-semibold text-slate-800">{ui.helpTitle}</summary>
-              <p className="mt-2">{ui.helpAndroid}</p><p className="mt-1">{ui.helpIphone}</p><p className="mt-1">{ui.helpZip}</p>
-            </details>
             {message && !busy && <Note>{message}</Note>}
             {chat && source && <p className="text-xs text-slate-800">{ui.loaded.replace('{name}', source.name).replace('{count}', String(chat.messages.length)).replace('{people}', peopleLine).replace('{range}', range)}</p>}
             {chat?.ambiguous && (
               <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.dateOrder}</p>
                 <ChoiceButtons label={ui.dateOrder} value={orderChoice ?? chat.order} onChange={(value) => { stale(); setOrderChoice(value as DateOrder); }} options={names(ui.dateOrders)} />
-                <p className="mt-1 text-[11px] text-slate-500">{ui.dateOrderHint}</p></div>
+                <p className="mt-1 text-xs text-slate-500">{ui.dateOrderHint}</p></div>
             )}
           </div>
         </MakerSection>
         {chat && (
-        <MakerSection step={3} title={ui.choose} openAlways rememberAs="wa-3">
+        <MakerSection step={3} title={ui.choose} summary={[from || to ? ui.summaryRange.replace('{from}', from || '…').replace('{to}', to || '…') : ui.summaryWhole, hidden.length > 0 && ui.summaryHidden.replace('{n}', String(hidden.length))].filter(Boolean).join(' · ')} openOnDesktop rememberAs="wa-3">
           <div className="space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="block text-xs font-semibold text-slate-700">{ui.from}
@@ -202,7 +199,7 @@ export const WhatsAppChatPdf: React.FC = () => {
               <label className="block text-xs font-semibold text-slate-700">{ui.to}
                 <input type="date" value={to} onChange={(event) => { stale(); setTo(event.target.value); }} className={inputClass} /></label>
             </div>
-            <p className="-mt-1 text-[11px] text-slate-500">{ui.dateHint}</p>
+            <p className="-mt-1 text-xs text-slate-500">{ui.dateHint}</p>
             {senders.length > 1 && (
               <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.people}</p>
                 <div className="space-y-1.5">{senders.slice(0, 20).map((name) => (
@@ -215,12 +212,12 @@ export const WhatsAppChatPdf: React.FC = () => {
             {saved.style === 'bubbles' && senders.length > 0 && (
               <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.me}</p>
                 <ChoiceButtons label={ui.me} value={me ?? ''} onChange={(value) => { stale(); setMeChoice(value); }} options={[...senders.slice(0, 8).map((name) => ({ value: name, label: name })), { value: '', label: ui.meNone }]} />
-                <p className="mt-1 text-[11px] text-slate-500">{ui.meHint}</p></div>
+                <p className="mt-1 text-xs text-slate-500">{ui.meHint}</p></div>
             )}
           </div>
         </MakerSection>
         )}
-        <MakerSection step={3 + (chat ? 1 : 0)} title={ui.more} rememberAs="wa-4">
+        <MakerSection step={3 + (chat ? 1 : 0)} title={ui.more} summary={titleText.trim() || ui.summaryNoTitle} openOnDesktop rememberAs="wa-4">
           <div className="space-y-3">
               <div className="mt-3 space-y-3">
                 <label className="block text-xs font-semibold text-slate-700">{ui.titleLabel}
@@ -242,6 +239,7 @@ export const WhatsAppChatPdf: React.FC = () => {
               </div>
           </div>
         </MakerSection>
+        <ToolNotes folded items={[ui.helpAndroid, ui.helpIphone, ui.helpZip]} />
       </>}
       panel={(
         <MediaPanel large={built ? <CanvasCopy source={canvas} label={ui.preview} /> : undefined} largeTitle={ui.pageOf.replace('{n}', String(shown + 1)).replace('{total}', tooLong ? `${MAX_PAGES}+` : String(pages))}>
@@ -268,13 +266,13 @@ export const WhatsAppChatPdf: React.FC = () => {
             {output.result && (
               <div className="space-y-2">
                 <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={ui.savePdf} detail={output.result.detail} outdated={output.isOutdated(key)} />
-                <p className="text-[11px] text-slate-500">{ui.notSelectable}</p>
+                <p className="text-xs text-slate-500">{ui.notSelectable}</p>
               </div>
             )}
             <div className="flex flex-wrap gap-2">
               <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} />
             </div>
-            <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
+            <p className="text-xs text-slate-500">{ui.notSaved}</p>
         </MediaPanel>
       )}
     />

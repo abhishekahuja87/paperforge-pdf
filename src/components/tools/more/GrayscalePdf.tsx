@@ -18,6 +18,8 @@ import { toGray, type GrayMode } from '../../../lib/more/grayscale';
 import { usePdfSource } from './usePdfSource';
 import { PDFJS_ASSETS } from '../../../lib/pdf/pdfjsAssets';
 import { MakerSection } from '../../common/MakerSection';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 import { CanvasCopy } from '../../common/LargeView';
 
@@ -32,6 +34,10 @@ export const GrayscalePdf: React.FC = () => {
   const [mode, setMode] = useState<GrayMode>('gray');
   const [quality, setQuality] = useState('150');
   const [cutoff, setCutoff] = useState('160');
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.grayscale;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setMode(st.mode as GrayMode); setQuality(st.quality); };
+  const activeStarter = starters.find((st) => st.mode === mode && st.quality === quality)?.id ?? '';
   const [previewReady, setPreviewReady] = useState(false);
   const preview = useRef<HTMLCanvasElement>(null);
   const firstPage = useRef<ImageData | null>(null);
@@ -120,7 +126,10 @@ export const GrayscalePdf: React.FC = () => {
       <MediaLayout
         options={<>
           <PdfFileBar name={pdf.source.name} size={pdf.source.size} pages={pdf.source.pages} onChange={startOver} />
-          <MakerSection step={1} title="Colour settings" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Colour settings" summary={`${mode === 'gray' ? 'Shades of grey' : 'Black and white'} · ${quality} dpi`} openAlways openOnDesktop>
             <div className="space-y-3">
               <ChoiceButtons label="Convert to" value={mode} onChange={(value) => setMode(value as GrayMode)} options={[{ value: 'gray', label: 'Shades of grey' }, { value: 'blackwhite', label: 'Black and white only' }]} />
               <AdvancedOptions><div className="space-y-3">
@@ -134,7 +143,7 @@ export const GrayscalePdf: React.FC = () => {
         panel={(
           <MediaPanel title="Live preview" large={previewReady ? <CanvasCopy source={preview} label="Page 1 after conversion" /> : undefined} largeTitle="Page 1 as it will look">
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-2">
-              <p className="mb-1 text-[11px] font-semibold text-slate-700">Page 1 as it will look{!previewReady ? ' (loading…)' : ''}</p>
+              <p className="mb-1 text-xs font-semibold text-slate-700">Page 1 as it will look{!previewReady ? ' (loading…)' : ''}</p>
               <canvas ref={preview} role="img" aria-label="Preview of page 1 after conversion" className="mx-auto block max-h-80 w-auto max-w-full rounded border border-slate-200 bg-white" />
             </div>
           {pdf.source && (!saved.result || outdated) && <MainActionButton onClick={() => void run()} busy={busy} busyLabel={progress || 'Working...'}>Convert to {mode === 'gray' ? 'grey' : 'black and white'}</MainActionButton>}

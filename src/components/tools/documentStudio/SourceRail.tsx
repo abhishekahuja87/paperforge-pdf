@@ -31,8 +31,8 @@ export const SourceRail: React.FC<SourceRailProps> = ({ fileInputRef, outputItem
                 {sourcePages[0] && <img src={sourcePages[0].thumbnailUrl} alt="" className="h-full w-full object-contain" />}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] font-semibold text-slate-700" title={source.fileName}>{source.fileName}</p>
-                <p className="text-[10px] text-slate-400">{sourceTypeLabel(source.kind)} · {sourcePages.length} page{sourcePages.length === 1 ? '' : 's'}</p>
+                <p className="truncate text-xs font-semibold text-slate-700" title={source.fileName}>{source.fileName}</p>
+                <p className="text-xs text-slate-400">{sourceTypeLabel(source.kind)} · {sourcePages.length} page{sourcePages.length === 1 ? '' : 's'}</p>
               </div>
               <button type="button" onClick={() => removeSource(source.id)} title={`Remove ${source.fileName}`} className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"><X className="h-3.5 w-3.5" /></button>
             </div>

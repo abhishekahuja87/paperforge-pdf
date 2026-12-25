@@ -49,7 +49,7 @@ const PasswordDialog: React.FC<{ pending: Pending; onSubmit: (password: string) 
           PDF password
           <input autoFocus type="password" autoComplete="off" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
         </label>
-        {!pending.verifyOnly && <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900">To work on it, the pages are redrawn as images in an unlocked copy. Its text will not be selectable and links and form fields are lost. Your original file is not changed.</p>}
+        {!pending.verifyOnly && <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">To work on it, the pages are redrawn as images in an unlocked copy. Its text will not be selectable and links and form fields are lost. Your original file is not changed.</p>}
         {pending.error && <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">{pending.error}</p>}
         <div className="mt-5 flex justify-end gap-2">
           <button type="button" disabled={pending.busy} onClick={onCancel} className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 disabled:opacity-50">Skip file</button>

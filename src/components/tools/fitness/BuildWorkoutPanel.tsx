@@ -3,7 +3,7 @@ import { RefreshCw, Wand2 } from 'lucide-react';
 import { EQUIPMENT_CHOICES, FOCUS_CHOICES, MINUTE_CHOICES, type BuildEquipment, type BuildFocus, type BuildOptions } from '../../../lib/fitness/buildWorkout';
 import { LEVELS, type ExerciseLevel } from '../../../lib/fitness/exercises';
 
-const chip = (on: boolean) => `min-h-9 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${on ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'}`;
+const chip = (on: boolean) => `min-h-9 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${on ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'}`;
 const TILE_MINUTES = MINUTE_CHOICES.filter((minutes) => minutes <= 30);
 const newSeed = () => Math.floor(Math.random() * 1_000_000_000);
 
@@ -54,9 +54,9 @@ export const BuildWorkoutPanel: React.FC<Props> = ({ onBuild, last }) => {
           <div className="space-y-1.5">
             <p className="text-xs font-bold text-stone-700">Equipment</p>
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Equipment">{EQUIPMENT_CHOICES.map((entry) => <button key={entry.id} type="button" aria-pressed={equipment === entry.id} title={entry.hint} className={chip(equipment === entry.id)} onClick={() => setEquipment(entry.id)}>{entry.label}</button>)}</div>
-            <p className="text-[11px] text-stone-500">{EQUIPMENT_CHOICES.find((entry) => entry.id === equipment)?.hint}</p>
+            <p className="text-xs text-stone-500">{EQUIPMENT_CHOICES.find((entry) => entry.id === equipment)?.hint}</p>
           </div>
-          <button type="button" onClick={() => build({})} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Wand2 className="h-4 w-4" aria-hidden="true" />Build my workout</button>
+          <button type="button" onClick={() => build({})} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Wand2 className="h-4 w-4" aria-hidden="true" />Build my workout</button>
         </div>
       </details>
       {last && (

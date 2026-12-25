@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { Maximize } from 'lucide-react';
 import { MakerSection } from '../../common/MakerSection';
 import { ToolNotes } from '../../common/ToolNotes';
@@ -76,15 +78,21 @@ export const LuckyDraw: React.FC = () => {
   const bar = <button type="button" onClick={draw} disabled={rolling || done} className="flex h-14 items-center gap-2 rounded-full bg-orange-700 px-8 text-base font-bold text-white hover:bg-orange-800 disabled:opacity-50">{done && results.length > 0 ? 'All drawn' : rolling ? 'Drawing…' : 'Draw'}</button>;
   const set = (changes: Partial<Saved>) => { setSaved({ ...saved, ...changes }); restart(); };
 
+  const starters = STARTERS.luckydraw;
+  const activeStarter = starters.find((s) => s.source === saved.source && (s.source === 'list' || (s.from === saved.from && s.to === saved.to && s.prefix === saved.prefix && s.digits === saved.digits)))?.id ?? '';
+  const pickStarter = (id: string) => { const s = starters.find((item) => item.id === id); if (s) set({ source: s.source as Source, from: s.from, to: s.to, prefix: s.prefix, digits: s.digits }); };
   return (
     <>
       <ScreenLayout
         options={<>
-          <MakerSection step={1} title="Tickets" summary={`${tickets.length} ${saved.source === 'range' ? 'numbered tickets' : tickets.length === 1 ? 'name' : 'names'}`} openAlways openOnDesktop rememberAs="draw-tickets">
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="draw-start">
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Tickets" summary={`${tickets.length} ${saved.source === 'range' ? 'numbered tickets' : tickets.length === 1 ? 'name' : 'names'}`} openAlways openOnDesktop rememberAs="draw-tickets">
             <div className="space-y-3">
               <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Where the tickets come from">
                 {([['range', 'Ticket numbers'], ['list', 'A list of names']] as const).map(([id, label]) => (
-                  <label key={id} className={`flex min-h-10 cursor-pointer items-center rounded-full border px-4 text-sm font-semibold ${saved.source === id ? 'border-orange-500 bg-orange-50 text-orange-900' : 'border-stone-200 bg-white text-stone-700'}`}>
+                  <label key={id} className={`flex min-h-10 cursor-pointer items-center rounded-full border px-4 text-sm font-semibold ${saved.source === id ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-stone-200 bg-white text-stone-700'}`}>
                     <input type="radio" name="draw-source" className="sr-only" checked={saved.source === id} onChange={() => set({ source: id })} />{label}
                   </label>
                 ))}
@@ -106,7 +114,7 @@ export const LuckyDraw: React.FC = () => {
               {tickets.length === 0 && <p role="status" className="text-xs text-red-700">There are no tickets yet. Check that the last number is not smaller than the first.</p>}
             </div>
           </MakerSection>
-          <MakerSection step={2} title="Prizes and heading" summary={prizes.length ? `${prizes.length} ${prizes.length === 1 ? 'prize' : 'prizes'}` : saved.title} openOnDesktop rememberAs="draw-prizes">
+          <MakerSection step={3} title="Prizes and heading" summary={prizes.length ? `${prizes.length} ${prizes.length === 1 ? 'prize' : 'prizes'}` : saved.title} openOnDesktop rememberAs="draw-prizes">
             <div className="grid gap-3 md:grid-cols-2">
               <label className={`${LABEL} md:col-span-2`}>Prizes, one per line, in the order they are drawn (optional)
                 <textarea rows={3} value={saved.prizes} onChange={(event) => setSaved({ ...saved, prizes: event.target.value })} placeholder={'Third prize: Water bottle\nSecond prize: Headphones\nFirst prize: Smart watch'} className={FIELD} />
@@ -114,7 +122,7 @@ export const LuckyDraw: React.FC = () => {
               <label className={LABEL}>Heading<input type="text" value={saved.title} onChange={(event) => setSaved({ ...saved, title: event.target.value })} className={FIELD} /></label>
             </div>
           </MakerSection>
-          <MakerSection step={3} title="Screen options" summary={`${themeLabel(saved.theme)}${saved.sound ? ' · ticking sound' : ''}`} openOnDesktop rememberAs="draw-screen">
+          <MakerSection step={4} title="Screen options" summary={`${themeLabel(saved.theme)}${saved.sound ? ' · ticking sound' : ''}`} openOnDesktop rememberAs="draw-screen">
             <div className="grid items-start gap-4 md:grid-cols-2">
               <label className={CHECK}><input type="checkbox" checked={saved.sound} onChange={(event) => setSaved({ ...saved, sound: event.target.checked })} className="h-4 w-4 accent-orange-700" />Ticking sound while drawing</label>
               <ThemePicker name="draw-theme" value={saved.theme} onChange={(theme) => setSaved({ ...saved, theme })} />

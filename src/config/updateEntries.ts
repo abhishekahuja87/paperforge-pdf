@@ -18,6 +18,55 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-25',
+    path: '/',
+    tool: 'All tools',
+    title: 'Every tool opens with a ready-made starter',
+    summary: 'Converters, planners, receipts, tickets, price tags, audio tools, lecture notes and the Word templates now start with a Quick start such as "Whole financial year for HRA" or "Ringtone", so you only change what differs.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/',
+    tool: 'All tools',
+    title: 'Closed steps say what they hold, and Good to know opens on a laptop',
+    summary: 'Every numbered step in the video, audio, printable and office tools now shows a one-line summary when it is closed, a phone opens only the one or two main steps, and the Good to know notes start open on a laptop. Visiting cards, job descriptions, offer posters and catalogues now open on their ready-made designs as step 1.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/pdf-tools',
+    tool: 'PDF tools',
+    title: 'PDF tools open with ready-made starters',
+    summary: 'Watermark, rotate, crop, page numbers, pages per sheet, pictures to PDF, booklet, grey, page size, clean-up, Bates numbers and the display studio start with one-tap choices such as Turn all pages right, Skip the cover page or CONFIDENTIAL, and every closed step shows what it holds.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/compress-pdf',
+    tool: 'Compress PDF',
+    title: 'Compress PDF opens with ready-made size starters',
+    summary: 'Pick Form upload (200 KB), Under 1 MB, Email or Keep text selectable and every choice is filled in for you. Under PDF tools, the studio for mixing several steps now sits with the related tools as a highlighted card.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/',
+    tool: 'All tools',
+    title: 'Every tool now has the wider page and a preview that stays in view',
+    summary: 'The wider page and pinned preview from the paper maker now come to every tool with a preview or result: the preview starts beside the title and stays in place while you scroll. Pages that had stayed narrow, such as Compare PDF and Text and the money calculators, now use the full width too. Each page also gets a breadcrumb at the top, buttons of one height, larger small text and one calm orange for what you chose.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/',
+    tool: 'All tools',
+    title: 'Share and Report moved into a small menu at the top',
+    summary: 'Buttons and boxes now share one height and corner size, so tool pages look tidier. How to use steps line their text up under their step numbers, and questions are easier to scan. On the paper maker small text is larger, colours are calmer and landscape sheets no longer shrink the preview. The "Found this useful?" box under each tool is gone. Share this tool and Report a problem now sit in the ⋯ button beside Pin and Focus mode, and Focus mode has its own icon so it no longer looks like Full screen.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/printable-paper-maker',
+    tool: 'Printable Paper Maker',
+    title: 'Wider page, and the live preview never leaves the screen',
+    summary: 'On a laptop the options get more room, and the live preview stays in the same place on the right from the top of the page to the end, so you always see your sheet while you change it. Download is the main button (now the same height as the buttons in the options) with Print and Share joined beside it, colours and fonts each fit on one line, the four How to use steps sit in one row, the margins show straight away, the logo and menu line up with the page edges, a breadcrumb shows where you are, the browser Back button returns to the paper you had before, Good to know is open on a laptop, and Focus mode keeps the normal header size.',
+  },
+  {
     date: '2026-12-24',
     path: '/review-us-sign-maker',
     tool: 'Review Us Sign Maker',

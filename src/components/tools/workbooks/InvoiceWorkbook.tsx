@@ -67,7 +67,7 @@ export const InvoiceWorkbook: React.FC = () => {
         <div className="space-y-3">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{t.starters}</p>
           <ChoiceButtons label={t.starters} value={saved.starter} onChange={(v) => { const s = ex.invoice.starters[v as StarterId]; change({ starter: v as StarterId, title: s.title, discount: s.discount, lines: s.lines, notes: s.notes }); }} options={STARTERS.map((id) => ({ value: id, label: ex.invoice.starters[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{starter.hint}</p></div>
+          <p className="mt-1 text-xs text-slate-500">{starter.hint}</p></div>
         </div>
       </MakerSection>
 
@@ -84,7 +84,7 @@ export const InvoiceWorkbook: React.FC = () => {
 
       <MakerSection step={3} title={t.taxes} summary={saved.taxLabels.map((x, i) => (x.trim() && saved.taxRates[i]?.trim() ? `${x.trim()} ${saved.taxRates[i]!.trim()}%` : '')).filter(Boolean).join(' · ') || t.taxesNone} openOnDesktop>
         <div className="space-y-3">
-        <p className="text-[11px] text-slate-500">{t.taxesHint}</p>
+        <p className="text-xs text-slate-500">{t.taxesHint}</p>
         <div className="space-y-2">{[0, 1, 2].map((i) => (
           <div key={i} className="grid grid-cols-3 gap-3">
             <div className="col-span-2"><TextField label={`${t.taxName} ${i + 1}`} value={saved.taxLabels[i]!} onChange={(v) => setTax(i, 'taxLabels', v)} placeholder={i === 0 ? region.tax : ''} max={24} /></div>

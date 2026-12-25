@@ -15,6 +15,8 @@ import { bookletPlan, makeBooklet } from '../../../lib/more/booklet';
 import { PAGE_SIZES, type PageSizeId } from '../../../lib/more/pageSize';
 import { usePdfSource } from './usePdfSource';
 import { MakerSection } from '../../common/MakerSection';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 
 const PAPERS: PageSizeId[] = ['a4', 'a3', 'letter', 'legal', 'tabloid'];
@@ -37,7 +39,7 @@ const FoldDiagram: React.FC = () => (
       <g stroke="#c2410c" strokeWidth="2" strokeLinecap="round"><line x1="186" y1="38" x2="196" y2="38" /><line x1="186" y1="76" x2="196" y2="76" /></g>
       <g fill="#475569" fontSize="11" fontFamily="system-ui, sans-serif" textAnchor="middle"><text x="215" y="108">Fold and staple</text></g>
     </svg>
-    <figcaption className="mt-1 text-center text-[11px] text-slate-500">Print both sides, flip on the short edge, fold in half and staple along the fold.</figcaption>
+    <figcaption className="mt-1 text-center text-xs text-slate-500">Print both sides, flip on the short edge, fold in half and staple along the fold.</figcaption>
   </figure>
 );
 
@@ -53,6 +55,10 @@ export const BookletMaker: React.FC = () => {
   const [printer, setPrinter] = useState<'both' | 'one'>('both');
   const [reverseBacks, setReverseBacks] = useState(false);
   const [rotateBacks, setRotateBacks] = useState(false);
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.booklet;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setPaper(st.paper as PageSizeId); setPrinter(st.printer as 'both' | 'one'); setRightToLeft(st.rtl); };
+  const activeStarter = starters.find((st) => st.paper === paper && st.printer === printer && st.rtl === rightToLeft)?.id ?? '';
   const [busy, setBusy] = useState(false);
 
   const manual = printer === 'one';
@@ -84,7 +90,10 @@ export const BookletMaker: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={pdf.source.name} size={pdf.source.size} pages={pdf.source.pages} onChange={startOver} />
-          <MakerSection step={1} title="Booklet settings" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Booklet settings" summary={[paper.toUpperCase(), printer === 'both' ? 'Both sides' : 'One side at a time', rightToLeft && 'Right to left'].filter(Boolean).join(' · ')} openAlways openOnDesktop>
             <div className="space-y-3">
             <ChoiceButtons label="Paper to print on" value={paper} onChange={(value) => setPaper(value as PageSizeId)} options={PAPERS.map((value) => ({ value, label: PAGE_SIZES[value].label }))} />
             <ChoiceButtons label="Your printer" value={printer} onChange={(value) => setPrinter(value as 'both' | 'one')} options={[{ value: 'both', label: 'Prints both sides' }, { value: 'one', label: 'One side only (I turn the paper)' }]} />
@@ -96,7 +105,7 @@ export const BookletMaker: React.FC = () => {
             )}
             <AdvancedOptions><div className="space-y-3">
             <ChoiceButtons label="Fold as" value={setSize} onChange={setSetSize} options={SET_SIZES.map((value) => ({ value, label: value === '0' ? 'One booklet' : `Sets of ${value} sheets` }))} />
-            <p className="text-[11px] text-slate-500">More than about 8 to 10 sheets folded together will not lie flat. For a thick booklet, fold each set on its own and stack the sets in order before stapling or stitching.</p>
+            <p className="text-xs text-slate-500">More than about 8 to 10 sheets folded together will not lie flat. For a thick booklet, fold each set on its own and stack the sets in order before stapling or stitching.</p>
             <Toggle label="Keep the last page as the back cover" hint="Blank pages go just before the last page instead of after it." checked={backCover} onChange={setBackCover} />
             <label className="block text-xs font-semibold text-slate-700">Space around each page (mm)<input type="number" min={0} max={30} value={gutter} onChange={(event) => setGutter(event.target.value)} className={`${fieldClass} w-28`} /></label>
             <Toggle label="Right-to-left book" hint="For Urdu, Arabic and Hebrew books, which open from the other side." checked={rightToLeft} onChange={setRightToLeft} />
@@ -106,13 +115,13 @@ export const BookletMaker: React.FC = () => {
               {blanks > 0 ? `, with ${blanks} blank ${blanks === 1 ? 'page' : 'pages'} added ${backCover ? 'before the last page' : 'at the end'}` : ''}
               {sets > 1 ? `, folded as ${sets} sets` : ''}.
             </p>
-            {blanks > 0 && pages > 4 && <p className="text-[11px] text-slate-500">Tip: a booklet uses pages in fours. With {blanks} more {blanks === 1 ? 'page' : 'pages'} (or {4 - blanks} fewer) the last sheet would be full and no page would be left blank.</p>}
+            {blanks > 0 && pages > 4 && <p className="text-xs text-slate-500">Tip: a booklet uses pages in fours. With {blanks} more {blanks === 1 ? 'page' : 'pages'} (or {4 - blanks} fewer) the last sheet would be full and no page would be left blank.</p>}
             {showPreview && plan && (
               <div className="space-y-2" aria-label="Pages on each printed side">
                 {plan.sets.map((setSides, setIndex) => (
                   <div key={setIndex}>
-                    {sets > 1 && <p className="mb-1 text-[11px] font-semibold text-slate-700">Set {setIndex + 1}</p>}
-                    <ol className="grid grid-cols-2 gap-1 text-[11px] text-slate-600 sm:grid-cols-4">
+                    {sets > 1 && <p className="mb-1 text-xs font-semibold text-slate-700">Set {setIndex + 1}</p>}
+                    <ol className="grid grid-cols-2 gap-1 text-xs text-slate-600 sm:grid-cols-4">
                       {setSides.map((side, index) => <li key={index} className="rounded-lg border border-slate-200 px-2 py-1">{index % 2 === 0 ? 'Front' : 'Back'} of sheet {Math.floor(index / 2) + 1}: {side.map(pageLabel).join(' | ')}</li>)}
                     </ol>
                   </div>

@@ -84,7 +84,7 @@ export const BulkImageTools: React.FC = () => {
       <div className={`${card} space-y-3`}>
         <h2 className={heading}>1. Add your pictures</h2>
         <div className="flex flex-wrap gap-2">
-          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
             <ImagePlus className="h-4 w-4" aria-hidden="true" />Choose pictures
             <input type="file" accept="image/*" multiple className="sr-only" onChange={(event) => { if (event.target.files) add(event.target.files); event.target.value = ''; }} />
           </label>
@@ -96,7 +96,7 @@ export const BulkImageTools: React.FC = () => {
             <button type="button" onClick={() => setFiles([])} className="inline-flex min-h-9 items-center gap-1 font-semibold text-red-700"><Trash2 className="h-4 w-4" aria-hidden="true" />Clear all</button>
           </div>
         )}
-        <p className="text-[11px] text-slate-500">Add as many pictures as you like.</p>
+        <p className="text-xs text-slate-500">Add as many pictures as you like.</p>
       </div>
 
       <div className={`${card} space-y-3`}>
@@ -115,7 +115,7 @@ export const BulkImageTools: React.FC = () => {
           </>
         )}
         <label className="block text-xs font-semibold text-slate-700">Add to the start of each name (optional)<input value={prefix} maxLength={30} onChange={(event) => setPrefix(event.target.value)} placeholder="trip-" className={fieldClass} /></label>
-        <button type="button" disabled={busy || files.length === 0} onClick={() => void run()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />{busy ? progress || 'Working…' : `Process ${files.length || ''} and download ZIP`}</button>
+        <button type="button" disabled={busy || files.length === 0} onClick={() => void run()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />{busy ? progress || 'Working…' : `Process ${files.length || ''} and download ZIP`}</button>
       </div>
       {message && <Note>{message}</Note>}
     </section>

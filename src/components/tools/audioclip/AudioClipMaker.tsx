@@ -190,11 +190,11 @@ export const AudioClipMaker: React.FC = () => {
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="audioclip-1">
+        <MakerSection step={1} title={ui.start} summary={(() => { const id = (Object.keys(starters) as StarterId[]).find((key) => starters[key].title === title); return id ? starters[id].label : ui.summaryOwn; })()} openAlways openOnDesktop rememberAs="audioclip-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={(Object.keys(starters) as StarterId[]).find((id) => starters[id].title === title) ?? ''} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.startersHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.startersHint}</p></div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="block text-xs font-semibold text-slate-700">{ui.titleLabel}
                 <input type="text" value={title} maxLength={80} placeholder={ui.titlePlaceholder} onChange={(event) => setText({ title: event.target.value })} className={inputClass} /></label>
@@ -205,12 +205,12 @@ export const AudioClipMaker: React.FC = () => {
         </MakerSection>
         <MakerSection step={2} title={ui.sound} summary={audio ? joinSummary(audio.name, `${secs(audio.seconds)} s`) : ui.notAddedYet} openOnDesktop rememberAs="audioclip-2">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.soundHint.replace('{max}', String(MAX_CLIP))}</p>
+            <p className="text-xs text-slate-500">{ui.soundHint.replace('{max}', String(MAX_CLIP))}</p>
             <div className="flex flex-wrap gap-2">
-              <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${recording ? 'pointer-events-none opacity-40' : ''}`}><Music className="h-4 w-4" aria-hidden="true" />{ui.addAudio}
+              <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${recording ? 'pointer-events-none opacity-40' : ''}`}><Music className="h-4 w-4" aria-hidden="true" />{ui.addAudio}
                 <input type="file" accept="audio/*,video/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addAudio(file); }} /></label>
-              <button type="button" onClick={() => void addSample()} disabled={recording} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.useSample}</button>
-              {audio && <button type="button" onClick={() => { setAudio(null); setPlaying(false); reset(); }} disabled={recording} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.removeAudio}</button>}
+              <button type="button" onClick={() => void addSample()} disabled={recording} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.useSample}</button>
+              {audio && <button type="button" onClick={() => { setAudio(null); setPlaying(false); reset(); }} disabled={recording} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.removeAudio}</button>}
             </div>
             {soundMessage && <Note>{soundMessage}</Note>}
             {audio && <p className="text-xs text-slate-800">{ui.soundAdded.replace('{name}', audio.name).replace('{seconds}', secs(audio.seconds))}</p>}
@@ -222,7 +222,7 @@ export const AudioClipMaker: React.FC = () => {
             <label className="block text-xs font-semibold text-slate-700">{ui.wordsLabel}
               <textarea value={words} rows={4} spellCheck={false} placeholder={ui.wordsPlaceholder} onChange={(event) => setText({ words: event.target.value.slice(0, 1500) })} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm font-normal leading-6 text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
             </label>
-            <p className="text-[11px] text-slate-500">{ui.wordsHint}</p>
+            <p className="text-xs text-slate-500">{ui.wordsHint}</p>
           </div>
         </MakerSection>
         <MakerSection step={4} title={ui.finish} summary={joinSummary(labelOf(ui.looks, options.look), labelOf(ui.visuals, options.visual), labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="audioclip-4">
@@ -233,7 +233,7 @@ export const AudioClipMaker: React.FC = () => {
                   <ChoiceButtons label={ui.look} value={options.look} onChange={(value) => update({ look: value as ClipLookId, font: CLIP_LOOKS[value as ClipLookId].font })} options={names(ui.looks)} /></div>
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.visual}</p>
                   <ChoiceButtons label={ui.visual} value={options.visual} onChange={(value) => update({ visual: value as VisualId })} options={names(ui.visuals)} />
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.visualHint}</p></div>
+                  <p className="mt-1 text-xs text-slate-500">{ui.visualHint}</p></div>
                 {options.visual !== 'wave' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.barCount}</p>
                   <ChoiceButtons label={ui.barCount} value={String(options.bars)} onChange={(value) => update({ bars: Number(value) as 24 | 40 | 64 })} options={names(ui.barCounts)} /></div>}
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.coverShape}</p>
@@ -244,11 +244,11 @@ export const AudioClipMaker: React.FC = () => {
                 <Toggle label={ui.timeText} checked={options.timeText} onChange={(value) => update({ timeText: value })} />
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.cover}</p>
                   <div className="flex flex-wrap gap-2">
-                    <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.coverAdd}
+                    <label className="inline-flex min-h-10 cursor-pointer items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.coverAdd}
                       <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addCover(file); }} /></label>
-                    {cover && <button type="button" onClick={() => { setCover(null); reset(); }} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.coverRemove}</button>}
+                    {cover && <button type="button" onClick={() => { setCover(null); reset(); }} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.coverRemove}</button>}
                   </div>
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.coverHint}</p>
+                  <p className="mt-1 text-xs text-slate-500">{ui.coverHint}</p>
                   {coverMessage && <Note>{coverMessage}</Note>}</div>
                 {audio && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.trim}</p>
                   <div className="grid grid-cols-2 gap-3">
@@ -257,13 +257,13 @@ export const AudioClipMaker: React.FC = () => {
                     <label className="block text-xs font-semibold text-slate-700">{ui.trimEnd}
                       <input type="number" min={0} max={audio.seconds} step={0.5} value={trimEnd > 0 ? trimEnd : Math.round(audio.seconds * 10) / 10} onChange={(event) => { const v = Number(event.target.value); if (Number.isFinite(v)) { setTrimEnd(Math.max(0, v)); reset(); } }} className={inputClass} /></label>
                   </div>
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.trimHint}</p></div>}
+                  <p className="mt-1 text-xs text-slate-500">{ui.trimHint}</p></div>}
               </div>
             </div>
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
               <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { setSaved({ ...saved, quality: value === '2160' ? 2160 : value === '1080' ? 1080 : 720 }); reset(); }} options={names(ui.qualities).filter((item) => item.value !== '2160' || fourK || quality === 2160)} />
-              {quality === 2160 && <p className="mt-1 text-[11px] text-slate-500">{ui.fourKHint}</p>}</div>
+              {quality === 2160 && <p className="mt-1 text-xs text-slate-500">{ui.fourKHint}</p>}</div>
           </div>
         </MakerSection>
         <ToolNotes folded items={[ui.tip, ui.notSaved]} />
@@ -275,12 +275,12 @@ export const AudioClipMaker: React.FC = () => {
             </div>
             {!preview && <p className="mt-2 text-xs text-slate-600">{ui.empty}</p>}
             <PreviewScrubber playing={playing} onToggle={togglePlay} disabled={recording || !preview} max={Math.max(duration, 1)} value={Math.min(time, Math.max(duration, 1))} onSeek={(seconds) => { setPlaying(false); setTime(seconds); }} playLabel={ui.play} pauseLabel={ui.pause} label={ui.preview} />
-            {preview && <p className="mt-1 text-[11px] text-slate-500">{ui.lengthNote.replace('{seconds}', secs(duration))}</p>}
+            {preview && <p className="mt-1 text-xs text-slate-500">{ui.lengthNote.replace('{seconds}', secs(duration))}</p>}
             {!canMake && preview && <Note>{ui.noRecord}</Note>}
             {preview && !aac && !supportWithSound.ok && <Note>{ui.noSound}</Note>}
             {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.03 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
             {recording
-              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
+              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
               : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
             {message && <Note>{message}</Note>}
             {result && (
@@ -291,7 +291,7 @@ export const AudioClipMaker: React.FC = () => {
               </div>
             )}
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={savePicture} disabled={recording || !preview} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
+              <button type="button" onClick={savePicture} disabled={recording || !preview} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
               {picture && <div className="w-full"><SaveResult href={picture.url} name={picture.name} label={ui.pictureReady} saveLabel={ui.savePicture} /></div>}
               <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={recording} />
             </div>

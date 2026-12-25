@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AdBanner } from '../common/AdBanner';
 import { PageMetadata } from '../common/PageMetadata';
-import { ArrowLeft, Maximize2 } from 'lucide-react';
+import { ArrowLeft, Focus } from 'lucide-react';
+import { ToolCrumbs } from '../common/ToolCrumbs';
+import { ToolMoreMenu } from '../common/ToolMoreMenu';
+import { toolbarButton } from '../../lib/ui/controls';
 import { Link, useLocation } from 'react-router-dom';
 import { ToolArticle } from '../common/ToolArticle';
 import { RelatedTools } from '../common/RelatedTools';
@@ -14,8 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { useFocusMode } from '../../lib/focusMode';
 import { GuideRegistryContext } from '../common/guideRegistry';
 import { hubForTool } from '../../lib/hubForTool';
-import { ShareBarContext } from '../common/shareBarContext';
-import { ShareToolBar } from '../common/ShareToolBar';
+import { useWidePageClass } from '../../lib/ui/pageWidth';
 
 interface ToolLayoutProps {
   title: string;
@@ -38,19 +40,20 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
   children,
   seoContent,
   appearance = 'workshop',
-  wide = false,
+  // Every tool page is wide (25 Dec): the same width as the header, guide and questions.
+  wide = true,
   full = false,
-  wideGuide = false,
+  wideGuide = true,
   contentLanguage = 'en',
   controlsLanguage = 'en',
 }) => {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const isWorkshop = appearance === 'workshop';
+  const widePage = useWidePageClass();
   const parent = hubForTool(pathname.replace(/^\/+|\/+$/g, ''));
   const { active: focusOn, setFocus, registerToolPage } = useFocusMode();
   const [guideShowsArticle, setGuideShowsArticle] = useState(false);
-  const [hasLinkBar, setHasLinkBar] = useState(false);
 
   // Tell the focus mode this is a tool page, so only tool pages are ever put into focus.
   useEffect(() => {
@@ -85,7 +88,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
 
   return (
     <div className={isWorkshop ? 'min-h-full bg-[var(--theme-background)] text-stone-900' : ''}>
-      <div className={`mx-auto px-4 ${focusOn ? `${full ? 'max-w-[96vw]' : 'max-w-6xl'} space-y-2.5 py-3 sm:py-4` : isWorkshop ? `${full ? 'max-w-[96vw]' : 'max-w-6xl'} space-y-6 py-8 sm:py-8` : 'max-w-5xl space-y-8 py-8'}`}>
+      <div data-pin-page={isWorkshop && wide && !full ? '' : undefined} className={`relative mx-auto px-4 ${focusOn ? `${full ? 'max-w-[96vw]' : widePage} space-y-2.5 py-3 sm:py-4` : isWorkshop ? `${full ? 'max-w-[96vw]' : widePage} space-y-6 py-8 sm:py-8` : 'max-w-5xl space-y-8 py-8'}`}>
         <PageMetadata
           title={toolPageTitle(title)}
           description={metaDescription(subtitle)}
@@ -94,13 +97,10 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
         {focusOn ? (
           <h1 lang={contentLanguage} className="text-center text-lg font-black tracking-tight text-stone-900 sm:text-xl">{title}</h1>
         ) : isWorkshop ? (
-          <header className={`mx-auto w-full space-y-2 ${full ? 'max-w-[96vw]' : wide ? 'max-w-6xl' : 'max-w-3xl'}`}>
+          <header className={`mx-auto w-full space-y-2 ${full ? 'max-w-[96vw]' : wide ? widePage : 'max-w-3xl'}`}>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <Link to={parent?.path ?? '/'} className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 transition hover:text-orange-800 print:hidden">
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                {parent ? parent.label : t('allTools')}
-              </Link>
-              <PromisePill toolId={pathname.replace(/^\/+|\/+$/g, '')} />
+              <ToolCrumbs allTools={t('allTools')} parent={parent} title={title} />
+              <span className="ml-auto"><PromisePill toolId={pathname.replace(/^\/+|\/+$/g, '')} look="badge" /></span>
             </div>
             {/* The title may shrink and wrap long words; when it and the buttons do not fit on one line (long titles on a
                 phone), the buttons move below it instead of pushing past the screen edge. */}
@@ -111,11 +111,12 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
               <button
                 type="button"
                 onClick={() => setFocus(true)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition hover:border-stone-500 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 print:hidden"
+                className={toolbarButton}
               >
-                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <Focus className="h-3.5 w-3.5" aria-hidden="true" />
                 {t('focusMode', { defaultValue: 'Focus mode' })}
               </button>
+              <ToolMoreMenu title={title} />
               </div>
             </div>
             <p lang={contentLanguage} className="max-w-3xl text-base leading-6 text-stone-600">{subtitle}</p>
@@ -130,9 +131,8 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
 
 
         {/* Main Tool Functional Area */}
-        <div lang={controlsLanguage} className={isWorkshop ? `tool-workshop-controls mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? 'max-w-6xl' : 'max-w-3xl'}` : 'w-full'}><ShareBarContext.Provider value={setHasLinkBar}>{children}</ShareBarContext.Provider></div>
+        <div lang={controlsLanguage} className={isWorkshop ? `tool-workshop-controls mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? widePage : 'max-w-3xl'}` : 'w-full'}>{children}</div>
 
-        {!focusOn && !hasLinkBar && isWorkshop && <div className={`mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? 'max-w-6xl' : 'max-w-3xl'}`}><ShareToolBar title={title} /></div>}
 
         {/* Everything foldable sits in one accordion. A guide lists the written sections together with its
             questions; with no guide, the article shows on its own. */}

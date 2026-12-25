@@ -116,7 +116,28 @@ export const JobDescriptionBuilder: React.FC = () => {
       <PrintPortal id="jd-print"><div className="mx-auto max-w-[794px] overflow-hidden bg-white">{page}</div></PrintPortal>
       <DevLayout
         options={<>
-          <MakerSection step={1} title="The role" summary={joinSummary(details.title, details.company) || 'Not added yet'} openAlways openOnDesktop rememberAs="jd-role">
+          <MakerSection step={1} title="Quick start: style and starter wording" summary={spec.name} openAlways openOnDesktop rememberAs="jd-style">
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {JD_TEMPLATES.map((item) => (
+              <li key={item.id}>
+                <button type="button" onClick={() => pick(item.id)} aria-pressed={item.id === template}
+                  className={`h-full w-full rounded-lg border-2 p-2 text-left ${item.id === template ? 'border-orange-700 bg-orange-50' : 'border-slate-200 hover:border-slate-300'}`}>
+                  <span className="mb-1 block h-1.5 w-full rounded" style={{ background: item.accent }} />
+                  <span className="block text-xs font-bold text-slate-900">{item.name}</span>
+                  <span className="block text-xs leading-tight text-slate-500">{item.blurb}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <label className="mt-3 flex items-center gap-3 text-xs font-semibold text-slate-700">
+            Colour
+            <ColorField value={accent} onChange={setAccent} label="Accent colour" className="h-10 w-14" />
+            <button type="button" onClick={() => setAccent(spec.accent)} className="text-xs font-semibold text-orange-700 underline">Reset</button>
+          </label>
+          <p className="mt-2 text-xs text-slate-500">Picking a style loads its wording for the sections you have not edited. Sections you changed keep your text.</p>
+
+          </MakerSection>
+          <MakerSection step={2} title="The role" summary={joinSummary(details.title, details.company) || 'Not added yet'} openAlways openOnDesktop rememberAs="jd-role">
           <div className="grid gap-3 sm:grid-cols-2">
             {textField.map((field) => (
               <label key={field.key} className="block text-xs font-semibold text-slate-700">
@@ -135,29 +156,8 @@ export const JobDescriptionBuilder: React.FC = () => {
           </div>
 
           </MakerSection>
-          <MakerSection step={2} title="Style and starter wording" summary={spec.name} openAlways openOnDesktop rememberAs="jd-style">
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {JD_TEMPLATES.map((item) => (
-              <li key={item.id}>
-                <button type="button" onClick={() => pick(item.id)} aria-pressed={item.id === template}
-                  className={`h-full w-full rounded-lg border-2 p-2 text-left ${item.id === template ? 'border-orange-600 bg-orange-50' : 'border-slate-200 hover:border-slate-300'}`}>
-                  <span className="mb-1 block h-1.5 w-full rounded" style={{ background: item.accent }} />
-                  <span className="block text-xs font-bold text-slate-900">{item.name}</span>
-                  <span className="block text-[11px] leading-tight text-slate-500">{item.blurb}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <label className="mt-3 flex items-center gap-3 text-xs font-semibold text-slate-700">
-            Colour
-            <ColorField value={accent} onChange={setAccent} label="Accent colour" className="h-10 w-14" />
-            <button type="button" onClick={() => setAccent(spec.accent)} className="text-xs font-semibold text-orange-700 underline">Reset</button>
-          </label>
-          <p className="mt-2 text-[11px] text-slate-500">Picking a style loads its wording for the sections you have not edited. Sections you changed keep your text.</p>
-
-          </MakerSection>
           <MakerSection step={3} title="Sections" summary={`${JD_SECTION_ORDER.filter((section) => sections[section.key].trim()).length} sections`} openOnDesktop rememberAs="jd-sections">
-          <p className="mt-1 text-[11px] text-slate-500">Write one point per line. <code>{'{title}'}</code> and <code>{'{company}'}</code> are replaced with the role and company above. Empty sections are left out.</p>
+          <p className="mt-1 text-xs text-slate-500">Write one point per line. <code>{'{title}'}</code> and <code>{'{company}'}</code> are replaced with the role and company above. Empty sections are left out.</p>
           <div className="mt-3 space-y-3">
             {JD_SECTION_ORDER.map((section) => (
               <label key={section.key} className="block text-xs font-semibold text-slate-700">

@@ -101,7 +101,7 @@ export const WorkoutLog: React.FC = () => {
                 const record = isRecord(points);
                 return (
                   <li key={id} className="rounded-xl border border-slate-200 p-3">
-                    <p className="text-sm font-bold text-slate-900">{nameOf(id)}{record && <span className="ml-2 rounded-full bg-green-50 px-2 py-0.5 text-[11px] font-bold text-green-800">New best</span>}</p>
+                    <p className="text-sm font-bold text-slate-900">{nameOf(id)}{record && <span className="ml-2 rounded-full bg-green-50 px-2 py-0.5 text-xs font-bold text-green-800">New best</span>}</p>
                     <p className="text-xs text-slate-600">Best set on {last.date}: {last.best.weight > 0 ? `${formatWeight(last.best.weight)} ${saved.unit} × ${last.best.reps} (about ${formatWeight(estimateOneRepMax(last.best.weight, last.best.reps))} ${saved.unit} for one rep)` : `${last.best.reps} reps`}</p>
                     <Sparkline values={points.map((point) => point.score)} label={`${nameOf(id)} progress over ${points.length} days`} />
                   </li>
@@ -122,7 +122,7 @@ export const WorkoutLog: React.FC = () => {
                 </li>
               ))}
             </ul>
-            {sorted.length > 60 && <p className="text-[11px] text-slate-500">Showing the latest 60 of {sorted.length}. Copy as CSV to see them all.</p>}
+            {sorted.length > 60 && <p className="text-xs text-slate-500">Showing the latest 60 of {sorted.length}. Copy as CSV to see them all.</p>}
           </div>
           <button type="button" onClick={() => void copy()} className={ghostButton}><Copy className="h-4 w-4" aria-hidden="true" />Copy my log as CSV</button>
           <ConfirmButton label="Clear my whole log" confirmLabel="Tap again to delete everything" onConfirm={() => { setSaved({ ...saved, entries: [] }); setNotice('Your log is empty.'); }} icon={<Trash2 className="h-4 w-4" aria-hidden="true" />} />

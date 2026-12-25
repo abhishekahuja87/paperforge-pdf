@@ -21,7 +21,7 @@ export const DataTable: React.FC<{ caption: string; columns: string[]; rows: str
           </tbody>
         </table>
       </div>
-      <p className="mt-1.5 text-[11px] text-slate-500">
+      <p className="mt-1.5 text-xs text-slate-500">
         Showing {shownRows.length.toLocaleString('en-IN')} of {rows.length.toLocaleString('en-IN')} rows{columns.length > shownColumns.length ? ` and ${shownColumns.length} of ${columns.length} columns` : ''}.
       </p>
     </div>

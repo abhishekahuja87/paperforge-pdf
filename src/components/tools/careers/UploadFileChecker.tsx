@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, CircleAlert, CircleX } from 'lucide-react';
 import { FileDropZone } from '../../common/FileDropZone';
@@ -107,7 +109,7 @@ export const UploadFileChecker: React.FC = () => {
                 ))}
               </ul>
               {limits.cleanName && cleanFileName(report.info.name) !== report.info.name && (
-                <p className="mt-2 text-[11px] text-slate-600">Tip: rename it to <code className="rounded bg-white px-1">{cleanFileName(report.info.name)}</code> before uploading.</p>
+                <p className="mt-2 text-xs text-slate-600">Tip: rename it to <code className="rounded bg-white px-1">{cleanFileName(report.info.name)}</code> before uploading.</p>
               )}
             </article>
           );
@@ -115,10 +117,16 @@ export const UploadFileChecker: React.FC = () => {
       </div>
     </ResultPanel>
   );
+  const starters = STARTERS.filecheck;
+  const activeStarter = starters.find((s) => s.limit === limit && s.unit === unit && s.formats === formats.trim() && s.maxPages === maxPages)?.id ?? '';
+  const pickStarter = (id: string) => { const s = starters.find((item) => item.id === id); if (s) { setLimit(s.limit); setUnit(s.unit); setFormats(s.formats); setMaxPages(s.maxPages); } };
   return (
     <DevLayout
       options={<>
-        <MakerSection step={1} title="What the form asks for" summary={joinSummary(limit ? `${limit} ${unit.toUpperCase()}` : '', formats.trim(), maxPages ? `${maxPages} pages` : '') || 'No limits'} openAlways openOnDesktop rememberAs="filecheck-rules">
+        <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="filecheck-start">
+          <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+        </MakerSection>
+        <MakerSection step={2} title="What the form asks for" summary={joinSummary(limit ? `${limit} ${unit.toUpperCase()}` : '', formats.trim(), maxPages ? `${maxPages} pages` : '') || 'No limits'} openOnDesktop rememberAs="filecheck-rules">
           <div className="space-y-3">
             <p className="text-xs leading-relaxed text-slate-600">First enter what the form or recruiter asks for. Then add your files to see, before you upload, whether each one will be accepted. Files are read in your browser and are never uploaded.</p>
             <InputGrid>
@@ -136,7 +144,7 @@ export const UploadFileChecker: React.FC = () => {
       </div>
           </div>
         </MakerSection>
-        <MakerSection step={2} title="Your files" summary={reports.length ? `${reports.length} checked` : 'None added yet'} openAlways openOnDesktop rememberAs="filecheck-files">
+        <MakerSection step={3} title="Your files" summary={reports.length ? `${reports.length} checked` : 'None added yet'} openAlways openOnDesktop rememberAs="filecheck-files">
       <div>
         <FileDropZone accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.doc,.docx,application/pdf,image/*" multiple disabled={busy} onFiles={(files) => void addFiles(files)} />
         {skipped > 0 && <p role="alert" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">The list is limited to {MAX_FILES} files, so {skipped} file{skipped === 1 ? ' was' : 's were'} not checked. Clear the list and add them again.</p>}

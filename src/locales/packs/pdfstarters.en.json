@@ -1,0 +1,359 @@
+{
+  "pageNumbers": [
+    {
+      "id": "ofTotal",
+      "label": "Page 1 of 10, centred",
+      "hint": "The usual style for reports and applications: \"Page 1 of 10\" at the bottom centre of every page.",
+      "position": "bottom-center",
+      "format": "page-x-of-y",
+      "skipFirst": false
+    },
+    {
+      "id": "plain",
+      "label": "Plain 1, 2, 3 at the right",
+      "hint": "A small number at the bottom right, like a printed book or a thesis.",
+      "position": "bottom-right",
+      "format": "number-only",
+      "skipFirst": false
+    },
+    {
+      "id": "cover",
+      "label": "Skip the cover page",
+      "hint": "No number on the first page, so a cover or title page stays clean. Numbering starts on page 2.",
+      "position": "bottom-center",
+      "format": "page-x-of-y",
+      "skipFirst": true
+    }
+  ],
+  "crop": [
+    {
+      "id": "small",
+      "label": "Trim thin margins",
+      "hint": "Cuts about 7 mm off every edge, enough to remove a thin white border.",
+      "top": 20,
+      "bottom": 20,
+      "left": 20,
+      "right": 20
+    },
+    {
+      "id": "scan",
+      "label": "Remove scanner edges",
+      "hint": "Cuts about 14 mm off every edge to remove the dark edges a scanner or phone photo leaves.",
+      "top": 40,
+      "bottom": 40,
+      "left": 40,
+      "right": 40
+    },
+    {
+      "id": "headers",
+      "label": "Cut header and footer",
+      "hint": "Cuts more off the top and bottom than the sides, to remove a printed header and footer.",
+      "top": 35,
+      "bottom": 35,
+      "left": 10,
+      "right": 10
+    },
+    {
+      "id": "sides",
+      "label": "Cut wide side margins",
+      "hint": "Cuts more off the left and right, so the text fills more of a phone screen.",
+      "top": 10,
+      "bottom": 10,
+      "left": 30,
+      "right": 30
+    }
+  ],
+  "rotate": [
+    {
+      "id": "right",
+      "label": "Turn all pages right",
+      "hint": "Every page turns a quarter clockwise. Fixes pages scanned sideways.",
+      "angle": 90,
+      "scope": "all"
+    },
+    {
+      "id": "left",
+      "label": "Turn all pages left",
+      "hint": "Every page turns a quarter anticlockwise.",
+      "angle": 270,
+      "scope": "all"
+    },
+    {
+      "id": "upside",
+      "label": "Upside down pages",
+      "hint": "Every page turns half a turn, for pages scanned upside down.",
+      "angle": 180,
+      "scope": "all"
+    },
+    {
+      "id": "some",
+      "label": "Only some pages",
+      "hint": "Type the pages to turn below, for example 2, 5-7. The rest stay as they are.",
+      "angle": 90,
+      "scope": "custom"
+    }
+  ],
+  "sanitize": [
+    {
+      "id": "all",
+      "label": "Remove everything hidden",
+      "hint": "Removes the author, dates, hidden data, thumbnails, form scripts and attached files before you share the PDF.",
+      "info": true,
+      "xmp": true,
+      "piece": true,
+      "thumbs": true,
+      "scripts": true,
+      "files": true
+    },
+    {
+      "id": "details",
+      "label": "Only author and dates",
+      "hint": "Removes who made the file and when, and keeps everything else as it is.",
+      "info": true,
+      "xmp": true,
+      "piece": false,
+      "thumbs": false,
+      "scripts": false,
+      "files": false
+    }
+  ],
+  "watermark": [
+    {
+      "id": "confidential",
+      "label": "CONFIDENTIAL",
+      "hint": "Large red text across each page, for files you share with a few people.",
+      "text": "CONFIDENTIAL",
+      "color": "#ef4444",
+      "opacity": 0.25,
+      "angle": 45
+    },
+    {
+      "id": "draft",
+      "label": "DRAFT",
+      "hint": "Grey text across each page, so nobody mistakes the file for the final version.",
+      "text": "DRAFT",
+      "color": "#64748b",
+      "opacity": 0.25,
+      "angle": 45
+    },
+    {
+      "id": "copy",
+      "label": "COPY, very light",
+      "hint": "Light grey text that still lets the page be read easily, for ID copies you hand over.",
+      "text": "COPY",
+      "color": "#94a3b8",
+      "opacity": 0.15,
+      "angle": 45
+    },
+    {
+      "id": "paid",
+      "label": "PAID",
+      "hint": "Green text across each page, for invoices and receipts that have been settled.",
+      "text": "PAID",
+      "color": "#16a34a",
+      "opacity": 0.3,
+      "angle": 30
+    }
+  ],
+  "nup": [
+    {
+      "id": "two",
+      "label": "2 pages per sheet",
+      "hint": "Two pages side by side on a landscape A4 sheet. Still easy to read, half the paper.",
+      "layout": "2-up",
+      "paper": "a4-landscape"
+    },
+    {
+      "id": "four",
+      "label": "4 pages per sheet",
+      "hint": "Four pages on a portrait A4 sheet, for handouts and revision notes.",
+      "layout": "4-up",
+      "paper": "a4-portrait"
+    },
+    {
+      "id": "letter",
+      "label": "2 per sheet, US Letter",
+      "hint": "Two pages side by side on landscape US Letter paper.",
+      "layout": "2-up",
+      "paper": "letter-landscape"
+    }
+  ],
+  "imagesToPdf": [
+    {
+      "id": "a4",
+      "label": "A4 pages with a margin",
+      "hint": "Each picture fits on a portrait A4 page with a small white margin, ready to print or upload.",
+      "layout": "a4-portrait",
+      "margin": 20
+    },
+    {
+      "id": "photo",
+      "label": "Same size as the photos",
+      "hint": "Each page is exactly the size of its picture, with no margin. Best for photos and screenshots.",
+      "layout": "fit",
+      "margin": 0
+    },
+    {
+      "id": "landscape",
+      "label": "A4 landscape",
+      "hint": "Wide A4 pages for wide pictures, charts and screenshots.",
+      "layout": "a4-landscape",
+      "margin": 20
+    }
+  ],
+  "booklet": [
+    {
+      "id": "a4",
+      "label": "A5 booklet on A4",
+      "hint": "Folds A4 sheets in half into an A5 booklet. Print on both sides, flip on the short edge.",
+      "paper": "a4",
+      "printer": "both",
+      "rtl": false
+    },
+    {
+      "id": "oneSide",
+      "label": "Printer prints one side",
+      "hint": "Print the fronts, put the stack back in, then print the backs. The tool puts the pages in the right order for that.",
+      "paper": "a4",
+      "printer": "one",
+      "rtl": false
+    },
+    {
+      "id": "rtl",
+      "label": "Right to left (Urdu, Arabic)",
+      "hint": "Pages run from right to left, for books that open on the right.",
+      "paper": "a4",
+      "printer": "both",
+      "rtl": true
+    },
+    {
+      "id": "letter",
+      "label": "Half-letter booklet",
+      "hint": "Folds US Letter sheets into a half-letter booklet, printed on both sides.",
+      "paper": "letter",
+      "printer": "both",
+      "rtl": false
+    }
+  ],
+  "grayscale": [
+    {
+      "id": "print",
+      "label": "Grey for printing",
+      "hint": "Turns every colour into shades of grey, so a black and white printer prints it cleanly and colour ink is saved.",
+      "mode": "gray",
+      "quality": "150"
+    },
+    {
+      "id": "scan",
+      "label": "Black and white scan",
+      "hint": "Pure black and white, like a photocopy. Best for text documents and forms. Faint marks disappear.",
+      "mode": "blackwhite",
+      "quality": "150"
+    },
+    {
+      "id": "sharp",
+      "label": "Sharp grey for small text",
+      "hint": "Shades of grey at a higher quality, for fine print. The file is larger.",
+      "mode": "gray",
+      "quality": "300"
+    }
+  ],
+  "resize": [
+    {
+      "id": "a4",
+      "label": "Every page A4",
+      "hint": "Makes mixed page sizes all A4, keeping each page whole. The usual request from offices and portals.",
+      "size": "a4",
+      "fit": "fit"
+    },
+    {
+      "id": "letter",
+      "label": "Every page US Letter",
+      "hint": "Makes every page US Letter, keeping each page whole.",
+      "size": "letter",
+      "fit": "fit"
+    },
+    {
+      "id": "legal",
+      "label": "Every page Legal",
+      "hint": "Makes every page Legal size, as many courts ask for.",
+      "size": "legal",
+      "fit": "fit"
+    }
+  ],
+  "bates": [
+    {
+      "id": "legal",
+      "label": "Court bundle (ABC-000001)",
+      "hint": "A prefix and a six-digit number at the bottom right of every page, running on across all the files.",
+      "prefix": "ABC-",
+      "digits": "6",
+      "spot": "bottom-right",
+      "start": "1"
+    },
+    {
+      "id": "plain",
+      "label": "Plain numbers (0001)",
+      "hint": "Just a four-digit running number at the bottom centre, for page-numbering several files as one set.",
+      "prefix": "",
+      "digits": "4",
+      "spot": "bottom-center",
+      "start": "1"
+    },
+    {
+      "id": "exhibit",
+      "label": "Exhibit pages (EX-001)",
+      "hint": "EX- and a three-digit number at the top right, for exhibits attached to a statement.",
+      "prefix": "EX-",
+      "digits": "3",
+      "spot": "top-right",
+      "start": "1"
+    }
+  ],
+  "display": [
+    {
+      "id": "shop",
+      "label": "Shop window slideshow",
+      "hint": "Each slide shows for 10 seconds with a soft fade, then the show starts again. The whole picture is always shown.",
+      "duration": 10,
+      "transition": "fade",
+      "loop": true,
+      "shuffle": false,
+      "fit": "contain",
+      "clock": false
+    },
+    {
+      "id": "menu",
+      "label": "Menu or notice board",
+      "hint": "Slides change every 15 seconds with a clock in the corner, and the whole picture is always shown.",
+      "duration": 15,
+      "transition": "fade",
+      "loop": true,
+      "shuffle": false,
+      "fit": "contain",
+      "clock": true
+    },
+    {
+      "id": "frame",
+      "label": "Photo frame",
+      "hint": "Photos in a random order, 8 seconds each, with a gentle zoom.",
+      "duration": 8,
+      "transition": "zoom",
+      "loop": true,
+      "shuffle": true,
+      "fit": "cover",
+      "clock": false
+    },
+    {
+      "id": "talk",
+      "label": "Talk or event screen",
+      "hint": "The whole slide is shown, 20 seconds each, with a quick cut between slides.",
+      "duration": 20,
+      "transition": "none",
+      "loop": true,
+      "shuffle": false,
+      "fit": "contain",
+      "clock": false
+    }
+  ]
+}

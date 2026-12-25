@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Film, Music, Pause, Play } from 'lucide-react';
 import { FullScreenButton, LargeView } from '../../common/LargeView';
 import { STICKY_TOP } from '../../common/MakerPreview';
+import { PinnedPanel } from '../../common/PinnedPanel';
 import { formatFileSize } from '../../../lib/pdf/fileName';
 
 /**
@@ -39,11 +40,11 @@ interface PanelProps {
 export const MediaPanel: React.FC<PanelProps> = ({ title = 'Live preview', status, error, children, action, extras, large, largeTitle }) => {
   const [big, setBig] = useState(false);
   return (
-  <div className="lg:h-full">
-    <div className={`space-y-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky ${STICKY_TOP} lg:z-10`}>
-      <div className="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-600">
+  <PinnedPanel>
+    <div className={`space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm lg:sticky ${STICKY_TOP} lg:z-10 print:static`}>
+      <div className="flex min-h-9 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
         <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-emerald-700">
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600 motion-safe:animate-pulse" />
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600" />
           {title}
         </span>
         <span className="ml-auto flex items-center gap-2">{status && <span role="status" aria-live="polite" className="text-right">{status}</span>}{large && <FullScreenButton onClick={() => setBig(true)} />}</span>
@@ -54,7 +55,7 @@ export const MediaPanel: React.FC<PanelProps> = ({ title = 'Live preview', statu
       {extras}
     </div>
     {big && large && <LargeView title={largeTitle ?? title} onClose={() => setBig(false)}>{large}</LargeView>}
-  </div>
+  </PinnedPanel>
   );
 };
 
@@ -69,13 +70,13 @@ export const MediaFileBar: React.FC<{ name: string; facts: string[]; video?: boo
   return (
     <div className="flex items-center justify-between gap-3 rounded-xl border border-stone-200 bg-stone-50 p-3">
       <div className="flex min-w-0 items-center gap-3">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-800"><Icon className="h-4 w-4" aria-hidden="true" /></span>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-700"><Icon className="h-4 w-4" aria-hidden="true" /></span>
         <div className="min-w-0">
           <p className="truncate text-xs font-semibold text-stone-900" title={name}>{name}</p>
-          <p className="text-[11px] text-stone-500">{facts.filter(Boolean).join(' • ')}</p>
+          <p className="text-xs text-stone-500">{facts.filter(Boolean).join(' • ')}</p>
         </div>
       </div>
-      <button type="button" onClick={onChange} className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-stone-600 transition hover:bg-stone-200 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">{changeLabel}</button>
+      <button type="button" onClick={onChange} className="inline-flex min-h-10 shrink-0 items-center rounded-lg px-3 text-xs font-semibold text-stone-600 transition hover:bg-stone-200 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">{changeLabel}</button>
     </div>
   );
 };
@@ -83,7 +84,7 @@ export const MediaFileBar: React.FC<{ name: string; facts: string[]; video?: boo
 export const fileFacts = (seconds: string, size: number): string[] => [seconds, formatFileSize(size)];
 
 /** A quiet second button in the panel (Save picture, Pause). */
-export const mediaSecond = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
+export const mediaSecond = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
 
 /**
  * The play row under every video preview: a round play or pause button, the time slider and the time. One look on every
@@ -94,7 +95,7 @@ export const PreviewScrubber: React.FC<{
   disabled?: boolean; playLabel?: string; pauseLabel?: string; label?: string;
 }> = ({ playing, onToggle, max, value, onSeek, disabled = false, playLabel = 'Play', pauseLabel = 'Pause', label = 'Preview time' }) => (
   <div className="flex items-center gap-3">
-    <button type="button" onClick={onToggle} disabled={disabled} aria-label={playing ? pauseLabel : playLabel} title={playing ? pauseLabel : playLabel} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-orange-700 text-white hover:bg-orange-800 disabled:opacity-40">
+    <button type="button" onClick={onToggle} disabled={disabled} aria-label={playing ? pauseLabel : playLabel} title={playing ? pauseLabel : playLabel} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-700 text-white hover:bg-orange-800 disabled:opacity-40">
       {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="ml-0.5 h-4 w-4" aria-hidden="true" />}
     </button>
     <input type="range" min={0} max={Math.max(max, 0.05)} step={0.05} value={Math.min(value, max)} disabled={disabled} aria-label={label} onChange={(event) => onSeek(Number(event.target.value))} className="w-full accent-orange-700" />

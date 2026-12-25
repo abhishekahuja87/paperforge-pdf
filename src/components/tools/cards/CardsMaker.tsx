@@ -26,7 +26,7 @@ export type CardsMode = 'card' | 'envelope' | 'popup';
 
 const LINES = [{ value: 'fine', label: 'Thin' }, { value: 'normal', label: 'Medium' }, { value: 'thick', label: 'Thick' }];
 const FRAMES = [{ value: 'none', label: 'None' }, { value: 'line', label: 'Plain line' }, { value: 'dots', label: 'Dots' }, { value: 'scallop', label: 'Scallops' }];
-const chip = (on: boolean): string => `min-h-10 rounded-lg border px-3 py-2 text-xs font-semibold transition ${on ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
+const chip = (on: boolean): string => `min-h-10 rounded-lg border px-3 py-2 text-xs font-semibold transition ${on ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
 
 /** What pops up for each occasion (a gift box when nothing fits better). */
 const POPUP_FOR: Record<string, PopUp> = { birthday: 'cake', diwali: 'star', holi: 'star', eid: 'star', newyear: 'star', congrats: 'star', goodluck: 'star', sankranti: 'star', mothers: 'heart', thanks: 'heart', getwell: 'heart', friends: 'heart', anniversary: 'heart', rakhi: 'gift', christmas: 'gift', fathers: 'gift', teachers: 'gift', newbaby: 'gift' };
@@ -118,12 +118,12 @@ const CardsMaker: React.FC<{ mode: CardsMode; startFlat?: boolean }> = ({ mode, 
             <MakerSection step={1} title="Choose the card size" summary={`${ENVELOPES[envelope.size].label} · ${ENVELOPES[envelope.size].sheetLabel} paper`} openAlways openOnDesktop rememberAs="cards-env-size">
               <div className="space-y-3">
                 <ChoiceButtons label="Card the envelope is for" value={envelope.size} onChange={(value) => setEnvelope({ ...envelope, size: value as EnvelopeSize })} options={(Object.keys(ENVELOPES) as EnvelopeSize[]).filter((id) => shapeFits(id, envelope.shape)).map((id) => ({ value: id, label: ENVELOPES[id].label }))} />
-                <p className="text-[11px] text-slate-500">The envelope is a little bigger than the card so it slides in. {envelope.size === 'a5' ? 'An A5 card needs A3 paper, so print this one at a copy shop, or choose a smaller card to print at home on A4.' : 'It fits on one A4 sheet.'}</p>
+                <p className="text-xs text-slate-500">The envelope is a little bigger than the card so it slides in. {envelope.size === 'a5' ? 'An A5 card needs A3 paper, so print this one at a copy shop, or choose a smaller card to print at home on A4.' : 'It fits on one A4 sheet.'}</p>
                 <AdvancedOptions showLabel="More choices" hideLabel="Fewer choices">
                   <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
                     <div className="space-y-1 md:col-span-2"><p className="text-xs font-semibold text-slate-700">Shape</p>
                       <ChoiceButtons label="Envelope shape" value={envelope.shape} onChange={(value) => setShape(value as EnvelopeShape)} options={ENVELOPE_SHAPES.map((item) => ({ value: item.id, label: item.label }))} />
-                      {envelope.shape === 'diamond' && <p className="text-[11px] text-slate-500">The diamond is made of four triangles that fold in. It needs a lot of paper, so it is only for small cards.</p>}
+                      {envelope.shape === 'diamond' && <p className="text-xs text-slate-500">The diamond is made of four triangles that fold in. It needs a lot of paper, so it is only for small cards.</p>}
                     </div>
                     <div className="space-y-2">
                       <Toggle label="Lines for the address" checked={envelope.address} onChange={(address) => setEnvelope({ ...envelope, address })} />
@@ -146,10 +146,10 @@ const CardsMaker: React.FC<{ mode: CardsMode; startFlat?: boolean }> = ({ mode, 
             </MakerSection>
           ) : (
             <>
-              <MakerSection step={1} title="Choose the occasion" summary={occasionLabel} openAlways openOnDesktop rememberAs="cards-occasion">
+              <MakerSection step={1} title="Quick start: choose the occasion" summary={occasionLabel} openAlways openOnDesktop rememberAs="cards-occasion">
                 <OccasionPicker value={occasion} onPick={pick} />
               </MakerSection>
-              <MakerSection step={2} title="Check the words" summary={greetingValue || 'No greeting'} openAlways openOnDesktop rememberAs="cards-words">
+              <MakerSection step={2} title="Check the words" summary={greetingValue || 'No greeting'} openOnDesktop rememberAs="cards-words">
                 <div className="space-y-3">
                   <label className="block text-xs font-semibold text-slate-700">Greeting (printed in light letters, to trace over with a pen)
                     <input type="text" maxLength={40} value={greetingValue} onChange={(event) => setGreeting(event.target.value)} className={fieldClass} />
@@ -237,7 +237,7 @@ const CardsMaker: React.FC<{ mode: CardsMode; startFlat?: boolean }> = ({ mode, 
             size={sizeLabel}
             controls={views.length > 1 ? (
               <span className="flex gap-1" role="group" aria-label="Preview page">
-                {views.map((view) => <button key={view.id} type="button" aria-pressed={showSide === view.id} onClick={() => setSide(view.id)} className={`h-8 rounded-md border px-2 text-[11px] font-semibold ${showSide === view.id ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{view.label}</button>)}
+                {views.map((view) => <button key={view.id} type="button" aria-pressed={showSide === view.id} onClick={() => setSide(view.id)} className={`h-8 rounded-lg border px-2 text-xs font-semibold ${showSide === view.id ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{view.label}</button>)}
               </span>
             ) : undefined}
             actions={(

@@ -24,7 +24,7 @@ const marking = text.marking as unknown as MarkingText;
 
 type Saving = '' | 'png' | 'pdf';
 
-const tabClass = (on: boolean) => `min-h-11 flex-1 rounded-xl px-4 text-sm font-semibold ${on ? 'bg-orange-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+const tabClass = (on: boolean) => `min-h-10 flex-1 rounded-xl px-4 text-sm font-semibold ${on ? 'bg-orange-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
 
 /** `fixedSport` is used by the one-sport pages (for example kho kho court size): that sport is shown, with no sport list and no Fit my space tab. */
 const CourtGuide: React.FC<{ fixedSport?: string }> = ({ fixedSport }) => {
@@ -94,12 +94,12 @@ const CourtGuide: React.FC<{ fixedSport?: string }> = ({ fixedSport }) => {
           <p className="mt-3 text-xs text-slate-600">{copy.summary}</p>
           {!fixedSport && courtPageFor(sport.id) && <p className="mt-1 text-xs"><Link to={courtPageFor(sport.id)!.path} state={{ variant: variant.id }} className="font-semibold text-orange-800 underline">{ui.sportPageLink.replace('{sport}', copy.name)}</Link></p>}
           <div className="mt-3"><CourtDiagram variant={variant} margin={margin} label={`${copy.name}: ${copy.variants[variant.id]}`} clearCaption={ui.clearCaption} annotate={annotate} /></div>
-          <p className="mt-1 text-[11px] text-slate-500">{ui.drawingNote}</p>
+          <p className="mt-1 text-xs text-slate-500">{ui.drawingNote}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" disabled={saving !== ''} onClick={() => save('png')} className="inline-flex min-h-11 items-center rounded-xl bg-orange-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60">{saving === 'png' ? ui.preparing : ui.saveImage}</button>
-            <button type="button" disabled={saving !== ''} onClick={() => save('pdf')} className="inline-flex min-h-11 items-center rounded-xl border border-orange-700 px-5 py-2.5 text-sm font-bold text-orange-800 hover:bg-orange-50 disabled:opacity-60">{saving === 'pdf' ? ui.preparing : ui.savePdf}</button>
+            <button type="button" disabled={saving !== ''} onClick={() => save('png')} className="inline-flex min-h-10 items-center rounded-lg bg-orange-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60">{saving === 'png' ? ui.preparing : ui.saveImage}</button>
+            <button type="button" disabled={saving !== ''} onClick={() => save('pdf')} className="inline-flex min-h-10 items-center rounded-lg border border-orange-700 px-5 py-2.5 text-sm font-bold text-orange-800 hover:bg-orange-50 disabled:opacity-60">{saving === 'pdf' ? ui.preparing : ui.savePdf}</button>
           </div>
-          <p className="mt-1 text-[11px] text-slate-500">{ui.saveHint}</p>
+          <p className="mt-1 text-xs text-slate-500">{ui.saveHint}</p>
           {failed && <p role="alert" className="mt-1 text-xs text-rose-700">{ui.saveFailed}</p>}
 
           <StatGrid>
@@ -107,10 +107,10 @@ const CourtGuide: React.FC<{ fixedSport?: string }> = ({ fixedSport }) => {
             <Stat label={ui.spaceNeeded} value={`${formatLength(needLong)} x ${formatLength(needShort)}`} />
             {variant.clearHeight ? <Stat label={ui.height} value={`${formatLength(variant.clearHeight)} ${ui.high}`} /> : null}
           </StatGrid>
-          <p className="mt-1 text-[11px] text-slate-500">{copy.margins[margin.id]}</p>
+          <p className="mt-1 text-xs text-slate-500">{copy.margins[margin.id]}</p>
 
           <h3 className="mt-5 text-sm font-semibold text-slate-900">{ui.facts}</h3>
-          <p className="text-[11px] text-slate-500">{ui.metresFeet}</p>
+          <p className="text-xs text-slate-500">{ui.metresFeet}</p>
           <dl className="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-200 text-xs">
             {variant.facts.map((f) => (
               <div key={f.id} className="flex flex-wrap justify-between gap-x-4 px-3 py-2"><dt className="text-slate-700">{copy.facts[f.id]}</dt><dd className="font-semibold text-slate-900">{formatLength(f.m)}</dd></div>
@@ -120,12 +120,12 @@ const CourtGuide: React.FC<{ fixedSport?: string }> = ({ fixedSport }) => {
           {!variant.round && (
             <>
               <h3 className="mt-5 text-sm font-semibold text-slate-900">{ui.marking}</h3>
-              <p className="text-[11px] text-slate-500">{ui.markingIntro}</p>
+              <p className="text-xs text-slate-500">{ui.markingIntro}</p>
               <dl className="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-200 text-xs">
                 <div className="flex flex-wrap justify-between gap-x-4 px-3 py-2"><dt className="text-slate-700">{ui.diagonal}</dt><dd className="font-semibold text-slate-900">{formatLength(diagonal)}</dd></div>
                 {variant.marks.map((m, i) => (
                   <div key={m.id} className="flex flex-wrap justify-between gap-x-4 px-3 py-2">
-                    <dt className="text-slate-700"><span className="mr-1.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-800 text-[10px] font-bold text-white">{i + 1}</span>{copy.marks[m.id]} <span className="text-slate-500">({m.from === 'end' ? ui.fromEnd : ui.fromSide})</span></dt>
+                    <dt className="text-slate-700"><span className="mr-1.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-800 text-xs font-bold text-white">{i + 1}</span>{copy.marks[m.id]} <span className="text-slate-500">({m.from === 'end' ? ui.fromEnd : ui.fromSide})</span></dt>
                     <dd className="font-semibold text-slate-900">{formatLength(m.m)}</dd>
                   </div>
                 ))}
@@ -142,18 +142,18 @@ const CourtGuide: React.FC<{ fixedSport?: string }> = ({ fixedSport }) => {
           <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-slate-700">{copy.howToPlay.map((line) => <li key={line}>{line}</li>)}</ul>
 
           <h3 className="mt-5 text-sm font-semibold text-slate-900">{ui.rulesTitle.replace('{sport}', copy.name)}</h3>
-          <p className="text-[11px] text-slate-500">{ui.rulesLead}</p>
+          <p className="text-xs text-slate-500">{ui.rulesLead}</p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-slate-700">{copy.rules.map((line) => <li key={line}>{line}</li>)}</ul>
 
           <h3 className="mt-5 text-sm font-semibold text-slate-900">{ui.notes}</h3>
-          <p className="text-[11px] text-slate-500">{ui.notesLead}</p>
+          <p className="text-xs text-slate-500">{ui.notesLead}</p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-slate-700">{copy.notes.map((line) => <li key={line}>{line}</li>)}</ul>
 
           <h3 className="mt-5 text-sm font-semibold text-slate-900">{ui.sources}</h3>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-xs">
             {sourceIds.map((id) => <li key={id}><a href={SOURCES[id].url} target="_blank" rel="noopener noreferrer" className="text-emerald-800 underline">{SOURCES[id].name}</a></li>)}
           </ul>
-          <p className="mt-1 text-[11px] text-slate-500">{ui.checked} {CHECKED_ON}.</p>
+          <p className="mt-1 text-xs text-slate-500">{ui.checked} {CHECKED_ON}.</p>
         </div>
       )}
 

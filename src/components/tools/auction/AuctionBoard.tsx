@@ -67,7 +67,7 @@ export const AuctionBoard: React.FC = () => {
             {(['setup', 'auction', 'final'] as const).map((id, index) => (
               <React.Fragment key={id}>
                 {index > 0 && <span aria-hidden="true" className={`h-0.5 w-5 shrink-0 rounded-full ${done[(['setup', 'auction', 'final'] as const)[index - 1]!] ? 'bg-emerald-400' : 'bg-slate-300'}`} />}
-                <button type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`flex min-h-11 items-center gap-2 rounded-xl px-3 text-left ${tab === id ? 'bg-orange-600 text-white shadow' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
+                <button type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`flex min-h-10 items-center gap-2 rounded-xl px-3 text-left ${tab === id ? 'bg-orange-600 text-white shadow' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
                   <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${done[id] ? 'bg-emerald-500 text-white' : tab === id ? 'bg-white/25' : 'bg-slate-100'}`}>{done[id] ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : index + 1}</span>
                   <span className="leading-tight"><span className="block text-sm font-bold">{ui.tabs[id]}</span><span className={`block text-[10px] font-medium ${tab === id ? 'text-orange-100' : 'text-slate-500'}`}>{status[id]}</span></span>
                 </button>

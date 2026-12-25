@@ -13,7 +13,7 @@ export const PictureButton: React.FC<{ image?: string; label: string; onPick: (i
   return (
     <span className="inline-flex items-center gap-1.5">
       {image && <img src={image} alt="" className="h-9 w-12 rounded border border-stone-200 object-cover" />}
-      <button type="button" onClick={() => input.current?.click()} className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-stone-200 bg-white px-2 text-[11px] font-semibold text-stone-700 hover:bg-stone-50">
+      <button type="button" onClick={() => input.current?.click()} className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-stone-200 bg-white px-2 text-xs font-semibold text-stone-700 hover:bg-stone-50">
         <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" />{image ? 'Change picture' : label}
       </button>
       {image && <button type="button" aria-label="Remove picture" onClick={() => onPick(undefined)} className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-stone-500 hover:bg-stone-100"><X className="h-4 w-4" aria-hidden="true" /></button>}

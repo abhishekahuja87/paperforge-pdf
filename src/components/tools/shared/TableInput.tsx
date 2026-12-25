@@ -30,7 +30,7 @@ interface Props {
   openOnDesktop?: boolean;
 }
 
-const selectClass = 'mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
+const selectClass = 'mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
 const NO_FIELDS: Field[] = [];
 const fill = (text: string, values: Record<string, string | number>) => Object.entries(values).reduce((out, [k, v]) => out.replace(`{${k}}`, String(v)), text);
 
@@ -89,12 +89,12 @@ export const TableInput: React.FC<Props> = ({ name, sampleHeaders, sampleRows, f
 
   const body = (
     <>
-      {intro && <p className="text-[11px] text-slate-500">{intro}</p>}
+      {intro && <p className="text-xs text-slate-500">{intro}</p>}
       <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.mode}</p>
         <ChoiceButtons label={ui.mode} value={mode} onChange={(v) => { setMode(v as 'paste' | 'file'); clear(); }} options={[{ value: 'paste', label: ui.paste }, { value: 'file', label: ui.upload }]} /></div>
 
-      <details className="rounded-xl border border-slate-200 p-3">
-        <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.helpTitle}</summary>
+      <div className="rounded-xl border border-slate-200 p-3">
+        <p className="text-xs font-semibold text-slate-900">{ui.helpTitle}</p>
         <div className="mt-2 space-y-2">
           <ul className="list-disc space-y-1 pl-5 text-xs text-slate-700">{ui.helpRules.map((rule) => <li key={rule}>{rule}</li>)}</ul>
           <p className="text-xs font-semibold text-slate-700">{ui.helpSample}</p>
@@ -106,11 +106,11 @@ export const TableInput: React.FC<Props> = ({ name, sampleHeaders, sampleRows, f
             <button type="button" className={buttonClass} onClick={() => void toXlsx(sampleSheets()).then((blob) => saveBlob(blob, `${name}-sample.xlsx`))}>{ui.sampleXlsx}</button>
           </div>
         </div>
-      </details>
+      </div>
 
       {mode === 'paste' ? (
         <div className="space-y-2">
-          <p className="text-[11px] text-slate-500">{ui.pasteHint}</p>
+          <p className="text-xs text-slate-500">{ui.pasteHint}</p>
           <textarea value={text} onChange={(e) => setText(e.target.value)} rows={7} disabled={disabled} placeholder={ui.pastePlaceholder} aria-label={ui.title}
             className="w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-xs text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
           <div className="flex flex-wrap gap-2">
@@ -120,7 +120,7 @@ export const TableInput: React.FC<Props> = ({ name, sampleHeaders, sampleRows, f
         </div>
       ) : (
         <div className="space-y-2">
-          <p className="text-[11px] text-slate-500">{ui.fileHint}</p>
+          <p className="text-xs text-slate-500">{ui.fileHint}</p>
           <div className="flex flex-wrap gap-2">
             <label className={`${buttonClass} cursor-pointer`}>{ui.chooseFile}<input ref={fileInput} type="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,text/csv" className="sr-only" disabled={disabled} onChange={(e) => void pick(e.target.files?.[0])} /></label>
             {file && <button type="button" className={buttonClass} disabled={disabled} onClick={clear}>{ui.clear}</button>}
@@ -133,7 +133,7 @@ export const TableInput: React.FC<Props> = ({ name, sampleHeaders, sampleRows, f
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3" aria-live="polite">
           <h3 className="text-sm font-bold text-slate-900">{ui.readTitle}</h3>
           <p className="text-xs font-semibold text-slate-800">{fill(ui.readLine, { rows: shaped.rows.length, columns: shaped.headers.length })}</p>
-          <ul className="space-y-0.5 text-[11px] text-slate-600">
+          <ul className="space-y-0.5 text-xs text-slate-600">
             {info.source === 'paste' ? <li>{ui.fromPaste}</li> : <li>{fill(ui.fromFile, { name: info.fileName })}</li>}
             {info.source === 'xlsx' && <li>{fill(ui.fromSheet, { name: info.sheetName })}</li>}
             {info.source !== 'xlsx' && info.delimiter && <li>{fill(ui.separator, { name: (ui.separators as Record<string, string>)[info.delimiter] ?? info.delimiter })}</li>}
@@ -144,32 +144,32 @@ export const TableInput: React.FC<Props> = ({ name, sampleHeaders, sampleRows, f
               <select value={sheet} onChange={(e) => void pick(file ?? undefined, Number(e.target.value))} className={selectClass}>{info.sheetNames.map((n, i) => <option key={n + i} value={i}>{n}</option>)}</select></label>
           )}
           <label className="flex items-start gap-2 text-xs text-slate-800"><input type="checkbox" checked={useHeadings} onChange={(e) => setHeadings(e.target.checked)} className="mt-0.5 h-4 w-4 accent-orange-700" />
-            <span><span className="font-semibold">{ui.firstRowHeadings}</span><span className="block text-[11px] text-slate-500">{guessed ? ui.headingsGuess : ui.noHeadingsGuess}</span></span></label>
-          <p className="text-[11px] font-semibold text-slate-700">{ui.checkRows}</p>
+            <span><span className="font-semibold">{ui.firstRowHeadings}</span><span className="block text-xs text-slate-500">{guessed ? ui.headingsGuess : ui.noHeadingsGuess}</span></span></label>
+          <p className="text-xs font-semibold text-slate-700">{ui.checkRows}</p>
           <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white"><table className="min-w-full border-collapse text-xs">
             <thead>
               <tr><th className="border-b border-slate-200 px-2 py-1 text-left font-semibold text-slate-500">{ui.rowNumber}</th>{shaped.headers.map((h, i) => <th key={i} className="border-b border-slate-200 bg-slate-100 px-2 py-1 text-left font-bold text-slate-900">{h}</th>)}</tr>
-              <tr><th className="px-2 pb-1" />{shaped.kinds.map((k, i) => <th key={i} className="px-2 pb-1 text-left text-[10px] font-normal text-slate-500">{ui.kinds[k]}, {fill(ui.filled, { n: shaped.filled[i]! })}</th>)}</tr>
+              <tr><th className="px-2 pb-1" />{shaped.kinds.map((k, i) => <th key={i} className="px-2 pb-1 text-left text-xs font-normal text-slate-500">{ui.kinds[k]}, {fill(ui.filled, { n: shaped.filled[i]! })}</th>)}</tr>
             </thead>
             <tbody>
               {previewRows.map(({ r, n }, i) => (
                 <Fragment key={`${n}-${i}`}>
-                  {gap > 0 && i === 5 && <tr><td colSpan={shaped.headers.length + 1} className="px-2 py-1 text-center text-[11px] text-slate-500">{fill(ui.moreRows, { n: gap })}</td></tr>}
+                  {gap > 0 && i === 5 && <tr><td colSpan={shaped.headers.length + 1} className="px-2 py-1 text-center text-xs text-slate-500">{fill(ui.moreRows, { n: gap })}</td></tr>}
                   <tr className="border-t border-slate-100"><td className="px-2 py-1 text-slate-500">{n}</td>{r.map((c, j) => <td key={j} className="px-2 py-1 text-slate-900">{c}</td>)}</tr>
                 </Fragment>
               ))}
             </tbody></table></div>
           {fields.length > 0 && (
-            <div className="space-y-2"><h3 className="text-sm font-bold text-slate-900">{ui.mapTitle}</h3><p className="text-[11px] text-slate-500">{ui.mapHint}</p>
+            <div className="space-y-2"><h3 className="text-sm font-bold text-slate-900">{ui.mapTitle}</h3><p className="text-xs text-slate-500">{ui.mapHint}</p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{fields.map((f) => (
                 <label key={f.key} className="block text-xs font-semibold text-slate-700">{f.label}{f.required ? ' *' : ''}
                   <select value={mapping[f.key] ?? -1} onChange={(e) => setOverrides((o) => ({ ...o, [f.key]: Number(e.target.value) }))} className={selectClass}>
                     <option value={-1}>{ui.mapNone}</option>{shaped.headers.map((h, i) => <option key={i} value={i}>{h}</option>)}</select>
-                  {f.required && (mapping[f.key] ?? -1) < 0 && <span className="text-[11px] font-semibold text-red-700">{ui.mapRequired}</span>}</label>))}</div></div>
+                  {f.required && (mapping[f.key] ?? -1) < 0 && <span className="text-xs font-semibold text-red-700">{ui.mapRequired}</span>}</label>))}</div></div>
           )}
           {warnings.length > 0 ? (
-            <div><p className="text-xs font-bold text-slate-900">{ui.warnings}</p><ul className="mt-1 list-disc space-y-1 pl-5 text-[11px] text-slate-700">{warnings.map((w) => <li key={w}>{w}</li>)}</ul></div>
-          ) : <p className="text-[11px] font-semibold text-green-800">{ui.allGood}</p>}
+            <div><p className="text-xs font-bold text-slate-900">{ui.warnings}</p><ul className="mt-1 list-disc space-y-1 pl-5 text-xs text-slate-700">{warnings.map((w) => <li key={w}>{w}</li>)}</ul></div>
+          ) : <p className="text-xs font-semibold text-green-800">{ui.allGood}</p>}
         </div>
       )}
     </>

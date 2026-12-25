@@ -124,7 +124,7 @@ export const QrGenerator: React.FC<{ initialKind?: QrKind }> = ({ initialKind = 
             <h2 className={heading}>What should the code open?</h2>
             <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Content type">
               {KINDS.map((item) => (
-                <button key={item.id} type="button" aria-pressed={kind === item.id} onClick={() => setKind(item.id)} className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-bold ${kind === item.id ? 'border-orange-300 bg-orange-50 text-slate-900' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}>{item.label}</button>
+                <button key={item.id} type="button" aria-pressed={kind === item.id} onClick={() => setKind(item.id)} className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-bold ${kind === item.id ? 'border-orange-700 bg-orange-50 text-slate-900' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}>{item.label}</button>
               ))}
             </div>
             <div className="mt-3 space-y-3">
@@ -139,7 +139,7 @@ export const QrGenerator: React.FC<{ initialKind?: QrKind }> = ({ initialKind = 
                 <SelectField label="Security" value={wifi.security} onChange={(security) => setWifi({ ...wifi, security: security as typeof wifi.security })} options={[{ value: 'WPA', label: 'WPA / WPA2 / WPA3' }, { value: 'WEP', label: 'WEP (old)' }, { value: 'nopass', label: 'Open, no password' }]} />
                 {wifi.security !== 'nopass' && <Field label="Password" value={wifi.password} onChange={(password) => setWifi({ ...wifi, password })} />}
                 <Toggle label="Hidden network" checked={wifi.hidden} onChange={(hidden) => setWifi({ ...wifi, hidden })} />
-                <p className="text-[11px] text-slate-500">Want a sign for a table or wall? <Link to="/wifi-password-sign-printable" className="font-semibold text-orange-800 underline">Print a Wi-Fi sign</Link> with the code, name and password.</p>
+                <p className="text-xs text-slate-500">Want a sign for a table or wall? <Link to="/wifi-password-sign-printable" className="font-semibold text-orange-800 underline">Print a Wi-Fi sign</Link> with the code, name and password.</p>
               </>)}
               {kind === 'contact' && (<>
                 <div className="grid grid-cols-2 gap-3">
@@ -198,14 +198,14 @@ export const QrGenerator: React.FC<{ initialKind?: QrKind }> = ({ initialKind = 
               <SelectField label="Error correction" value={hasLogo ? 'H' : ecc} onChange={(v) => setEcc(v as EccLevel)} options={[{ value: 'L', label: 'Low (7%): smallest code' }, { value: 'M', label: 'Medium (15%): good default' }, { value: 'Q', label: 'Quartile (25%): for print wear' }, { value: 'H', label: 'High (30%): for logos and rough surfaces' }]} />
               <Toggle label="Round dots" checked={style.rounded} onChange={(v) => set('rounded', v)} hint="Softer look. Keep contrast high." />
               <Slider label="Blank border" value={style.quiet} min={2} max={8} step={1} unit="modules" onChange={(v) => set('quiet', v)} />
-              {style.quiet < 4 && <p className="text-[11px] text-amber-700">The standard asks for at least 4 modules of blank border. Smaller borders can fail on some scanners.</p>}
+              {style.quiet < 4 && <p className="text-xs text-amber-700">The standard asks for at least 4 modules of blank border. Smaller borders can fail on some scanners.</p>}
               <div>
                 <label className="block text-xs font-semibold text-slate-700">Logo in the centre (optional)
                   <input type="file" accept="image/*" onChange={(e) => onLogo(e.target.files?.[0])} className="mt-1.5 block w-full text-xs" />
                 </label>
                 {hasLogo && (<div className="mt-2 space-y-2">
                   <Slider label="Logo size" value={Math.round(style.logo * 100)} min={10} max={Math.round(MAX_LOGO * 100)} step={1} unit="% of width" onChange={(v) => set('logo', v / 100)} />
-                  <p className="text-[11px] text-slate-500">Error correction is set to High so the code still reads with the middle covered.</p>
+                  <p className="text-xs text-slate-500">Error correction is set to High so the code still reads with the middle covered.</p>
                   <button type="button" onClick={() => { setLogoHref(''); logoImage.current = null; }} className="text-xs font-semibold text-slate-600 underline">Remove logo</button>
                 </div>)}
               </div>
@@ -235,9 +235,9 @@ export const QrGenerator: React.FC<{ initialKind?: QrKind }> = ({ initialKind = 
                   {[512, 1024, 2048, 4096].map((n) => <option key={n} value={n}>{n} px</option>)}
                 </select>
               </label>
-              <button type="button" disabled={!qr} onClick={savePng} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />PNG</button>
+              <button type="button" disabled={!qr} onClick={savePng} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />PNG</button>
               <ShareFileButton className={shareFileLargeClass} getFile={async () => (qr ? toFile(await qrPng(qr, effective, size, logoImage.current), generateFileName('qr-code', 'png')) : null)} />
-              <button type="button" disabled={!qr} onClick={saveSvg} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />SVG</button>
+              <button type="button" disabled={!qr} onClick={saveSvg} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />SVG</button>
               <CopyButton text={payload} label="Copy content" disabled={!payload} />
             </div>
           </div>
@@ -249,7 +249,7 @@ export const QrGenerator: React.FC<{ initialKind?: QrKind }> = ({ initialKind = 
               <Field label="Caption under each code" value={caption} onChange={setCaption} placeholder="Scan to join the Wi-Fi" />
               <Slider label="Copies" value={copies} min={1} max={24} step={1} unit="" onChange={setCopies} />
             </div>
-            <button type="button" disabled={!qr} onClick={() => printAs('qr-code', { details: kind })} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 disabled:opacity-50"><Printer className="h-4 w-4" aria-hidden="true" />Print the sheet</button><PrintCreditToggle />
+            <button type="button" disabled={!qr} onClick={() => printAs('qr-code', { details: kind })} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 disabled:opacity-50"><Printer className="h-4 w-4" aria-hidden="true" />Print the sheet</button><PrintCreditToggle />
           </div>
           <Note>The code does not expire or depend on this website.</Note>
         </div>

@@ -823,7 +823,7 @@ For every tool: the page opens; the quick start buttons show "Loaded" and the pa
 - [ ] /team-scoreboard-display: quick team buttons; plus and minus change the score by the step; "highest first" sorts and shows 1st, 2nd; equal scores share a place; on the big screen tapping a card and keys 1 to 9 add points; scores survive a reload; Reset scores.
 - [ ] /classroom-seating-plan-display: names plus seats per row make rows numbered from the front; Mix, Keep my order and A to Z behave; tapping two seats swaps them; an incomplete last row shows empty seats; Copy as text; big screen shows the plan; plan survives a reload.
 - [ ] /random-name-picker: "Show on the big screen" fills the screen with the name, picks with space, six colours work.
-- [ ] Share row: every tool page shows "Found this useful?" under the tool (not on calculators that already have the share-this-calculation bar, and not in focus mode); Share opens the phone share sheet or copies the link; the report link opens the contact form.
+- [ ] More menu: every tool page shows a "⋯" button after Pin and Focus mode (not in focus mode) and no "Found this useful?" tile under the tool; it opens as a short list (Share this tool on phones, Copy link, a thin line, Report a problem, Suggest an idea); Copy link turns green "Link copied"; Report and Suggest open the contact form; arrow keys move, Escape or a click outside closes it.
 - [ ] Screen colours: each tool has the colour picker (exam hall, token, timings, spelling bee, menu, routine); the screen uses the chosen colour, text is readable on all six, exam amber and red warnings still show, the timings board highlights NOW and NEXT on every colour, and the choice is still there after reload. The interval timer has no picker by design.
 - [ ] On a phone: forms are usable and fit the width; the screens fill the display. In full screen the buttons are at the top, so the browser's own message along the bottom does not cover them (check Interval timer, Quiz, Workout slideshow too).
 
@@ -1903,3 +1903,61 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Bulk File Renamer and Folder Organiser (/bulk-file-renamer-and-organiser, 24 Dec): in Chrome or Edge choose a folder of test copies (never the only copy); numbering, prefix, suffix, find and replace, date taken, case and spaces show before and after; names that clash are marked or get (2); Rename changes the files; Undo puts all names back; Sort into folders by month, year and kind; Find copies moves extra copies into Duplicates and keeps the oldest; nothing is deleted or overwritten; Firefox, Safari and phones show the support message.
 - [ ] Text to Handwriting Pages (/text-to-handwriting-pages, 24 Dec): the Handwriting style buttons (Flowing, Casual, Neat print, Round and friendly, Playful, Quick scrawl, Slim and tall) change the preview, print and PDF, and each starts loading only when picked; the sample letter looks handwritten; Neat, Natural and Quick scribble differ; Write it again changes the hand without changing the words; ink, ruled, squared and plain paper, A4, A5 and Letter, line spacing and margin line work; Hindi letters give the cannot-draw note; more than one page pages through; print and PDF match the preview.
 - [ ] Calendar photo for each month (24 Dec): on a Photo space design with 12 months, A different photo for each month lists each month with Add and Remove; a picture appears on its own month only; a month without one uses the main photo; nothing is saved when you leave.
+
+## Printable Paper Maker: pinned preview and wider page (2026-12-25)
+
+- [ ] Laptop (1440×900 and 1366×768): /printable-paper-maker is wider than other tools, with a small gap at the left and right. The title, Pin, Focus mode, description and all options sit on the left; the live preview starts at the top right, just below the site header.
+- [ ] Scroll from the top to the end of the questions: the live preview stays in exactly the same place (no small jump when scrolling starts), with a small gap above and below it, and stops just above the footer.
+- [ ] Small laptop (1024×768): the page uses the whole width, the preview fits in the window, nothing scrolls sideways.
+- [ ] Focus mode on and off on this page: the preview stays pinned in the same place, also when scrolled right to the end, where the last option and the bottom of the preview line up; the header keeps its normal height in focus mode (logo, name, Exit focus) on every tool.
+- [ ] Phone (375 px) and tablet (768 px): unchanged, preview first then the options; no sideways scroll.
+- [ ] Other paper addresses (graph, dot grid, Cornell) and other tools keep the normal width and layout.
+- [ ] Printable Paper Maker buttons: big Download PDF with Print and Share joined in one outlined button just to its right; Full screen still at the top of the preview. Set 18 pages: the button reads "PDF" with "18 pages" on a laptop and phone, and the text is never cut (320 px shows "18").
+- [ ] Section 3 (Pages, size and margins) shows Top, Bottom, Left and Right margins straight away, with no Set each margin fold.
+- [ ] Focus mode button has a focus-frame icon, different from the Full screen arrows.
+- [ ] Printable Paper Maker at 1920, 1440, 1366 and 1024 wide (and in focus mode): the logo's left edge lines up with the title, and the Explore tools menu's right edge with the preview's right edge. Other tool pages keep their header as before.
+- [ ] Printable Paper Maker at 1440: Download PDF, Print and Start again are 40 px, as tall as the choice and Save settings buttons; section 4 shows the colours on one line with Lines beside them and the six fonts on one line below; How to use shows its four steps in one row. At 1366 and on the meal and planner makers, colours, Lines and fonts stack, each on one line. No sideways scroll at 375.
+
+### Sizes, corners and spacing (2026-12-25)
+- [ ] Printable Paper Maker at 1440: every button, select and text box in the tool is 40px tall (Download, Print, Start again, choices, Save settings, Page size, Corner label) and Pin, Focus mode, ⋯ and Full screen are 36px; all have 8px corners. Sections are 12px apart; the preview panel has 16px padding.
+- [ ] At 1366x768 and 1280x720 the preview panel ends 16px above the window bottom; in focus mode the options and the preview end on the same line.
+- [ ] Other tools: text boxes and dropdowns look the same, 2px shorter; the calligraphy and planner makers keep their old preview buttons and fit at 768 tall.
+- [ ] Printable Paper Maker breadcrumb: "All tools › Printable Sheets, Planners and Templates › Printable Paper Maker" above the title with a green "Stays in your browser" pill at the right of the same row; All tools opens the home page and the topic opens its page. On a phone the last step is hidden and the pill sits below the trail, no sideways scroll.
+- [ ] Good to know (end of the options) is open on a laptop and closed on a phone; its heading is the same height as the numbered section headings.
+- [ ] How to use (any tool): each step card has the number and title on the first line, and the description starts directly under the number at the card's left edge, on a laptop and a phone.
+- [ ] How to use, About this tool and questions, Related tools (any tool): separate cards as before; step numbers are dark grey circles with white numbers, the same size (24px) as the open section numbers; question titles bold, answers in a softer grey.
+- [ ] Printable Paper Maker history: pick Lined, Dot grid, Music staff, Graph; Back three times shows Music staff, Dot grid, Lined (address and heading follow), Forward shows Dot grid. Lined, Isometric, Habit tracker then Back twice shows Isometric then Lined without the page jumping. Refresh keeps the paper shown. Ctrl-click a style opens it in a new tab.
+- [ ] Printable Paper Maker cleaner look: Live preview dot is still; open section numbers are dark grey; chosen paper and choices have an orange border and light fill, no ring; hints are 12px. Switch to Habit tracker (landscape): the sheet sits centred on a light grey backdrop and the panel still ends 16px above the window bottom (1440x900 and 1366x768). Phone: no grey backdrop, no sideways scroll.
+- [ ] Any tool: the + icons beside questions and in Related tools are grey and darken on hover; Collapse all is a grey underlined link; Good to know notes and the hints under tick boxes are 12px.
+- [ ] Chosen options (paper card, line spacing, ink, margins, fonts, colour circle) have the same dark orange border as the slider fill, tick boxes and the Download button, with a light orange inside.
+
+## Every tool page: pinned panel and size scale (25 Dec)
+
+Quick start on every tool (25 Dec): each tool below opens with one starter chosen; picking another fills in its choices, and changing a choice by hand deselects it. Colour converter, timestamp converter, citations, study planner, freelance rate, rent receipt, tambola, bulk QR, price tags, lucky draw, upload checker, audio cutter, lecture notes, handwriting video, Word templates, and any audio tool after a file is added. No step holds a fold; the syntax guides are their own closed optional step.
+
+Section summaries (25 Dec): on the audio, video, printable and office makers close each step and check its one-line summary; at 375px only one or two steps start open; on a laptop Good to know is open.
+
+PDF Quick starts (25 Dec): on each PDF tool with starters, choose the sample PDF; the first starter is chosen, picking another fills its choices, and changing a setting by hand clears the highlight. Watermark and Crop show no second preset row.
+
+Width check (25 Dec): all 399 tool pages measured at 1440x900 after making wide the default. Every page box is 1360px and no tool card or start screen sits inside a narrower `max-w-*` box (Master Document Studio's start card was the last one). The guide and questions are narrower only where they sit to the left of a pinned panel, which is intended.
+
+- [ ] At 1366x768 and 1440x900 on any tool with a preview or result (a printable, a display tool, a Word/Excel/PowerPoint maker, an audio, video or PDF tool after choosing a file, a developer tool): the panel starts beside the title, stays in place while you scroll through the options, guide and questions, and ends above the bottom of the window.
+- [ ] The header logo lines up with the title, and the menu with the right edge of the panel.
+- [ ] Every tool page starts with the breadcrumb (All tools › topic › tool) and the green badge on the right.
+- [ ] Phones (375px): unchanged one-column page, no sideways scroll.
+- [ ] Buttons and fields in the tool are 40px with 8px corners; Full screen and page arrows 36px; no pulsing dot except a recording light.
+- [ ] Text inside a tool is 12px or larger, except where it is part of a drawing: DeckPreview, TimeZoneVisual strip labels, EmiBalanceChart, MenuBoard, AuctionBoard, PlanStrip, CourtFit, CourtSetOut, the rent receipt preview, the theme swatch letters, the resume template thumbnails, DeckPresenter, JsonTreeNode, SheetPreview, BoardRows and the recording light on Teleprompter.
+
+### Tools still on their own layout (no right-hand result panel yet, 25 Dec sweep)
+
+Swept every tool page in the sitemap at 1366x768 and 375px. 421 tool pages: 271 have the pinned panel. These 150 do not, and move to the family layout one category at a time (trial tool first):
+
+- **File tools that show the panel only after a file is chosen** (expected; check with a file): the PDF tools (merge, split, rotate, compress, images to PDF, delete pages, page numbers, watermark, crop, sanitize, n-up, protect, flatten, unlock, PDF to images, extract text, organize, sign, fill, make fillable, smart split, Bates, resize page size, booklet, grayscale, extract images, redact, compare, inspect, PDF table to Excel, WhatsApp chat to PDF, digitize documents, master document studio, document scanner), the audio tools, background remover, GIF maker, bulk image tools, remove photo location, QR scanner.
+- **Money calculators (narrow single card):** income tax, salary, EMI, HRA, SIP, FD, GST, PPF (`FinanceCalculatorPage`, not wide); simple and compound interest, RD, CAGR, gratuity, inflation, lumpsum, EPF (`UtilityPage`, not in `WIDE`).
+- **Everyday calculators and converters:** age, date difference, percentage, discount, unit converter, number to words, BMI, bill splitter, time zone converter, JSON viewer, JSON to CSV, vCard to CSV.
+- **Photo and image:** image compressor, converter and resizer (narrow pages), passport photo sheet, photo grid splitter, photo collage, photo name and date strip, social image resizer, screenshot redactor, signature maker.
+- **QR and sharing:** QR code, Wi-Fi QR, vCard QR, barcode, WhatsApp link.
+- **Sports and fitness:** the 12 court size pages, the 13 round robin and knockout pages, tournament fixtures, exercise library, workout planner, weekly workout plans, workout log, one rep max, running pace, cricket scorer, quick scoreboard, match score keeper, run rate, player auction board.
+- **Kids lessons** (own lesson layout by design): learn the clock, money shop, shadow explorer, carrying, borrowing, long multiplication, long division, solar system explorer.
+- **Others:** display studio, POS invoice studio, password-protected document maker and lock a file (custom grid; the document maker also scrolls sideways at 1366px, which was already so before this change), secret santa, random name picker, random team generator, MyDailyUtils desk.
+- [ ] Already scrolling sideways before 25 Dec (left for a later fix): time zone converter at 375px (the day strips), player auction board at 375px (the tab row), password-protected document maker at 1366px and 375px.

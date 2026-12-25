@@ -133,11 +133,11 @@ const StatusSplitter: React.FC = () => {
         <MakerSection step={1} title="Quick start" summary={STARTERS.find((item) => item.id === startId)?.label ?? 'Your own numbers'} openAlways openOnDesktop rememberAs="statussplit-start">
           <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Pick where it is going</p>
             <ChoiceButtons label="Where it is going" value={startId} onChange={pickStarter} options={STARTERS.map((item) => ({ value: item.id, label: item.label }))} />
-            <p className="text-[11px] text-slate-500">{STARTERS.find((item) => item.id === startId)?.hint ?? 'You changed the numbers. Pick one again to go back to a ready-made set.'} (These are the usual limits today. Apps change them from time to time, so check the app and change the numbers below if they differ.)</p></div>
+            <p className="text-xs text-slate-500">{STARTERS.find((item) => item.id === startId)?.hint ?? 'You changed the numbers. Pick one again to go back to a ready-made set.'} (These are the usual limits today. Apps change them from time to time, so check the app and change the numbers below if they differ.)</p></div>
         </MakerSection>
         <MakerSection step={2} title="Add your video" summary={file ? file.name : 'Not added yet'} openAlways openOnDesktop rememberAs="statussplit-1">
           <div className="space-y-3">
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800">
+            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800">
               <Video className="h-4 w-4" aria-hidden="true" />{opened ? 'Change video' : 'Add a video'}
               <input type="file" accept="video/*" className="sr-only" onChange={(event) => { const picked = event.target.files?.[0] ?? null; event.target.value = ''; if (picked) void addFile(picked); }} />
             </label>
@@ -152,7 +152,7 @@ const StatusSplitter: React.FC = () => {
             <label className="block text-xs font-semibold text-slate-700">Or type your own number of seconds
               <input type="number" inputMode="numeric" min={3} max={600} step={1} value={clipText} onChange={(event) => setClipText(event.target.value)} className={inputClass} />
             </label>
-            <p className="text-[11px] text-slate-500">(Starting value: {STATUS_DEFAULTS.clipSeconds} seconds, which is the usual length of a WhatsApp status clip. Apps change their limits from time to time, so check the app and change this number if it is different.)</p>
+            <p className="text-xs text-slate-500">(Starting value: {STATUS_DEFAULTS.clipSeconds} seconds, which is the usual length of a WhatsApp status clip. Apps change their limits from time to time, so check the app and change this number if it is different.)</p>
             <Toggle label="Make the parts equal" checked={equal} onChange={setEqual} hint="A 70 second video becomes three parts of 23 seconds instead of 30, 30 and 10." />
             {tooMany && <Note>That would make more than {MAX_CLIPS} parts. Choose longer parts.</Note>}
           </div>
@@ -162,7 +162,7 @@ const StatusSplitter: React.FC = () => {
             <label className="block text-xs font-semibold text-slate-700">Largest size for each part (MB)
               <input type="number" inputMode="decimal" min={1} max={500} step={1} value={limitText} onChange={(event) => setLimitText(event.target.value)} className={inputClass} />
             </label>
-            <p className="text-[11px] text-slate-500">(Starting value: {STATUS_DEFAULTS.limitMb} MB, a little under the 16 MB that WhatsApp allows for a video you send. This can change too, so type the number you need.)</p>
+            <p className="text-xs text-slate-500">(Starting value: {STATUS_DEFAULTS.limitMb} MB, a little under the 16 MB that WhatsApp allows for a video you send. This can change too, so type the number you need.)</p>
             <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Picture size</p>
               <ChoiceButtons label="Picture size" value={String(short)} onChange={(value) => setShort(Number(value))} options={SIZES} /></div>
             <Toggle label="Keep the sound" checked={keepSound} onChange={setKeepSound} />
@@ -179,7 +179,7 @@ const StatusSplitter: React.FC = () => {
           {opened && canMake && !smoothOk && <Note>This browser makes each part at normal speed, so it takes as long as the video. Keep this page open.</Note>}
           {busy && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(((doing.part - 1 + doing.fraction) / Math.max(1, doing.of)) * 100)}%` }} /></div><p className="text-xs text-slate-700">Making part {doing.part} of {doing.of}. Keep this page open.</p></>}
           {busy
-            ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">Cancel</button>
+            ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">Cancel</button>
             : <MainActionButton onClick={() => void make()} disabled={!canMake || soundBusy}><Scissors className="h-5 w-5" aria-hidden="true" />{clips.length ? `Make ${clips.length} part${clips.length === 1 ? '' : 's'}` : 'Make the parts'}</MainActionButton>}
           {message && <Note>{message}</Note>}
           {made.length > 0 && (
@@ -188,7 +188,7 @@ const StatusSplitter: React.FC = () => {
               <ul className="space-y-2">
                 {made.map((item) => <li key={item.name}><SaveResult href={item.url} name={item.name} label={`${item.seconds.toFixed(0)} seconds`} saveLabel="Save" detail={formatBytes(item.size)} /></li>)}
               </ul>
-              {made.length > 1 && !busy && <button type="button" onClick={() => void saveZip()} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50"><Download className="h-4 w-4" aria-hidden="true" />Save all as one ZIP</button>}
+              {made.length > 1 && !busy && <button type="button" onClick={() => void saveZip()} className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50"><Download className="h-4 w-4" aria-hidden="true" />Save all as one ZIP</button>}
             </div>
           )}
           <div className="flex flex-wrap gap-2"><ConfirmButton label="Start again" confirmLabel="Remove the video and the parts?" onConfirm={startAgain} disabled={busy} /></div>

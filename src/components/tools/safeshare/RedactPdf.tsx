@@ -188,12 +188,12 @@ export const RedactPdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
-          <MakerSection step={1} title="Black out what must stay private" openAlways fullScreen>
+          <MakerSection step={1} title="Black out what must stay private" summary={boxes.length ? `${boxes.length} ${boxes.length === 1 ? 'area' : 'areas'} blacked out` : 'Nothing marked yet'} openAlways openOnDesktop fullScreen>
             <div className="space-y-3">
             <label className="block text-xs font-semibold text-slate-700">Find a word or number on every page
               <span className="mt-1.5 flex gap-2">
                 <input value={term} onChange={(event) => setTerm(event.target.value)} placeholder="for example an account number or a name" className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900" />
-                <button type="button" disabled={busy} onClick={() => void findText()} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50"><Search className="h-4 w-4" aria-hidden="true" />Find and cover</button>
+                <button type="button" disabled={busy} onClick={() => void findText()} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50"><Search className="h-4 w-4" aria-hidden="true" />Find and cover</button>
               </span>
             </label>
             <p className="text-xs text-slate-600">Or draw a box on the page below with your finger or mouse. Choose Scroll to move the page.</p>
@@ -222,7 +222,7 @@ export const RedactPdf: React.FC = () => {
             )}
             </div>
           </MakerSection>
-          <MakerSection step={2} title="Download" openAlways>
+          <MakerSection step={2} title="Download" summary={keepText ? 'Keeps other text selectable' : 'Pages as pictures'} openAlways openOnDesktop>
             <div className="space-y-3">
             <Toggle label="Keep other pages as normal text" hint="Pages without black boxes stay searchable and sharp. Turn off to turn every page into a picture." checked={keepText} onChange={setKeepText} />
             <p className="text-xs text-slate-600">{boxes.length} black box{boxes.length === 1 ? '' : 'es'} on {new Set(boxes.map((box) => box.page)).size} page{new Set(boxes.map((box) => box.page)).size === 1 ? '' : 's'}.</p>
