@@ -74,38 +74,38 @@
     ],
     "random-name-picker": [
       [
-        "Add the names",
-        "Type or paste the names, one per line or separated by commas."
+        "Pick a starter",
+        "Quick start fills ten sample names to pick one from a class, three prize winners, or who goes first. Replace them with your own names."
       ],
       [
-        "Choose how many",
-        "Set how many names to pick, and keep Do not pick the same name twice on if you want a fair round."
+        "Add the names",
+        "Type or paste the names, one per line or separated by commas, set how many to pick and whether a name can come up twice."
       ],
       [
         "Press Pick now",
-        "Watch the short spin. The picked names appear in the big box."
+        "Watch the short spin. The picked names appear in the panel, with the ones picked so far listed below."
       ],
       [
-        "Pick again",
-        "Pick the next winner, or press Start over to use the whole list again."
+        "Pick again or show it big",
+        "Pick the next one, press Put everyone back to use the whole list again, or Big screen to fill a projector."
       ]
     ],
     "random-team-generator": [
       [
+        "Pick a starter",
+        "Quick start makes two teams, groups of four, pairs or a presentation order from sample names, and shows the result straight away."
+      ],
+      [
         "Add the names",
-        "Paste the names, one per line or separated by commas."
+        "Paste your names, one per line or separated by commas. Choose Random teams or A shuffled order, and a number of teams or people per team."
       ],
       [
-        "Choose teams or order",
-        "Pick Random teams or A shuffled order. For teams, choose a number of teams or people per team."
-      ],
-      [
-        "Press the button",
-        "Make teams, or shuffle the order for seats, turns or presentations."
+        "Make them again",
+        "Press Make teams again or Shuffle again in the panel for a new random result."
       ],
       [
         "Copy the result",
-        "Copy the teams or the numbered list, or press the button again for a new shuffle."
+        "Copy the teams or the numbered list to send to the group."
       ]
     ],
     "qr-code-scanner": [
@@ -507,7 +507,7 @@
         {
           "heading": "Using it well",
           "paragraphs": [
-            "Check the list for spelling and duplicates before you pick. Keep no-repeat on when everyone should get one turn, and press Start over to begin a new round. For public draws, show the screen while you pick."
+            "Check the list for spelling and duplicates before you pick. Keep no-repeat on when everyone should get one turn, and press Put everyone back to begin a new round. For public draws, show the screen while you pick."
           ]
         }
       ]

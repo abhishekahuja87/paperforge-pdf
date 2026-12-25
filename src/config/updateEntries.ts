@@ -19,6 +19,27 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/random-name-picker',
+    tool: 'Random Name Picker',
+    title: 'Opens with sample names, picks in the panel',
+    summary: 'Starters for one from a class, three winners or who goes first fill the list, and the picked name and Pick now stay in a panel beside it.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/random-team-generator',
+    tool: 'Random Team Generator',
+    title: 'Two teams, groups of four or pairs in one tap',
+    summary: 'The page opens with teams already made from sample names; change the names and press Make teams again, with Copy beside the result.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/secret-santa-generator',
+    tool: 'Secret Santa Generator',
+    title: 'Start from a family, office or friends draw',
+    summary: 'Starters fill sample names, rules and a budget, and the pass-the-phone draw sits in a panel beside the names.',
+  },
+  {
+    date: '2026-12-25',
     path: '/exercise-library',
     tool: 'Exercise Library',
     title: 'Tap an exercise to see it large with its steps',

@@ -2616,5 +2616,118 @@
         "overs": "50"
       }
     }
+  ],
+  "namepicker": [
+    {
+      "id": "class",
+      "label": "Pick one from a class",
+      "hint": "Ten sample names; picked names sit out until everyone has had a turn.",
+      "values": {
+        "names": "Aarav\nAnaya\nArjun\nDiya\nIshaan\nKavya\nMeera\nRohan\nSaanvi\nVivaan",
+        "count": "1",
+        "skip": "yes"
+      }
+    },
+    {
+      "id": "winners",
+      "label": "Three prize winners",
+      "hint": "Picks three different names at once from the sample list.",
+      "values": {
+        "names": "Aarav\nAnaya\nArjun\nDiya\nIshaan\nKavya\nMeera\nRohan\nSaanvi\nVivaan",
+        "count": "3",
+        "skip": "yes"
+      }
+    },
+    {
+      "id": "first",
+      "label": "Who goes first",
+      "hint": "One pick from six names; names can come up again.",
+      "values": {
+        "names": "Asha\nRahul\nMeera\nKabir\nNeha\nVikram",
+        "count": "1",
+        "skip": "no"
+      }
+    }
+  ],
+  "teammaker": [
+    {
+      "id": "two",
+      "label": "Two teams",
+      "hint": "Twelve sample names split into two fair teams.",
+      "values": {
+        "names": "Aarav\nAnaya\nArjun\nDiya\nIshaan\nKavya\nMeera\nRohan\nSaanvi\nVivaan\nZara\nYash",
+        "mode": "teams",
+        "by": "teams",
+        "amount": "2"
+      }
+    },
+    {
+      "id": "fours",
+      "label": "Groups of four",
+      "hint": "Twelve names in groups of four for class work.",
+      "values": {
+        "names": "Aarav\nAnaya\nArjun\nDiya\nIshaan\nKavya\nMeera\nRohan\nSaanvi\nVivaan\nZara\nYash",
+        "mode": "teams",
+        "by": "size",
+        "amount": "4"
+      }
+    },
+    {
+      "id": "pairs",
+      "label": "Pairs",
+      "hint": "Twelve names in pairs.",
+      "values": {
+        "names": "Aarav\nAnaya\nArjun\nDiya\nIshaan\nKavya\nMeera\nRohan\nSaanvi\nVivaan\nZara\nYash",
+        "mode": "teams",
+        "by": "size",
+        "amount": "2"
+      }
+    },
+    {
+      "id": "order",
+      "label": "Presentation order",
+      "hint": "Ten names shuffled into a numbered order for turns or seats.",
+      "values": {
+        "names": "Aarav\nAnaya\nArjun\nDiya\nIshaan\nKavya\nMeera\nRohan\nSaanvi\nVivaan",
+        "mode": "order",
+        "by": "teams",
+        "amount": "2"
+      }
+    }
+  ],
+  "santa": [
+    {
+      "id": "family",
+      "label": "Family of six",
+      "hint": "Six sample names with one couple who must not draw each other.",
+      "values": {
+        "names": "Asha\nRahul\nMeera\nKabir\nNeha\nVikram",
+        "pairs": "Asha - Rahul",
+        "event": "Family Christmas",
+        "budget": "Rs. 500"
+      }
+    },
+    {
+      "id": "office",
+      "label": "Office party",
+      "hint": "Ten sample names, no rules, a Rs. 300 budget.",
+      "values": {
+        "names": "Aarav\nAnaya\nArjun\nDiya\nIshaan\nKavya\nMeera\nRohan\nSaanvi\nVivaan",
+        "pairs": "",
+        "event": "Office party",
+        "budget": "Rs. 300"
+      }
+    },
+    {
+      "id": "friends",
+      "label": "Four friends",
+      "hint": "The smallest group, with no budget set.",
+      "values": {
+        "names": "Asha\nRohan\nMeera\nKabir",
+        "pairs": "",
+        "event": "",
+        "budget": ""
+      }
+    }
   ]
 }

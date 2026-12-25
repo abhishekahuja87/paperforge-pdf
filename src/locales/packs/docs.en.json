@@ -110,20 +110,20 @@
     ],
     "secret-santa-generator": [
       [
-        "Enter the names",
-        "Type each person on a new line. You need at least three different names."
+        "Pick a starter",
+        "Quick start fills a family of six with one couple who must not draw each other, an office party or four friends. Replace the sample names with your own."
       ],
       [
-        "Add rules",
-        "Optionally add pairs who must not draw each other, such as a couple, and a gift budget."
+        "Enter the names and rules",
+        "Type each person on a new line; you need at least three. Add pairs who must not draw each other, and an event name and gift budget if you like."
       ],
       [
         "Draw",
-        "Press Draw the names. The draw happens on your phone and nobody sees the result yet."
+        "Press Draw the names in the panel. The draw happens on your phone and nobody sees the result yet."
       ],
       [
         "Pass the phone",
-        "Each person taps their own name, sees who they got, then hides it. Each name opens only once."
+        "Each person taps their own name, sees who they got, then hides it. Each name opens only once. Changing the names drops the old draw."
       ]
     ],
     "stamp-maker": [
