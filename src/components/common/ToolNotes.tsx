@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ChevronDown, Info } from 'lucide-react';
 import { useFocusMode } from '../../lib/focusMode';
 
@@ -8,8 +8,12 @@ import { useFocusMode } from '../../lib/focusMode';
  * notes are never scattered between the fields. Use it in every tool instead of loose grey lines or several Note boxes.
  * Warnings that depend on what the person chose (a margin too small, a limit crossed) stay next to that field.
  */
-export const ToolNotes: React.FC<{ items: React.ReactNode[]; title?: string; folded?: boolean }> = ({ items, title = 'Good to know', folded = false }) => {
+const isWide = (): boolean => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 1024px)').matches;
+
+export const ToolNotes: React.FC<{ items: React.ReactNode[]; title?: string; folded?: boolean; openOnDesktop?: boolean }> = ({ items, title = 'Good to know', folded = false, openOnDesktop = false }) => {
   const { active: focusOn } = useFocusMode();
+  // openOnDesktop: like the numbered sections, open on a laptop and closed (one line) on a phone.
+  const [open, setOpen] = useState(() => openOnDesktop && isWide());
   const shown = items.filter(Boolean);
   // Focus mode hides everything around the tool, the small print included.
   if (focusOn || shown.length === 0) return null;
@@ -17,13 +21,13 @@ export const ToolNotes: React.FC<{ items: React.ReactNode[]; title?: string; fol
   // notes take one line until someone opens them.
   if (folded) {
     return (
-      <details className="group overflow-hidden rounded-xl border border-slate-200 bg-white print:hidden">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-2 text-left hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
+      <details open={open} onToggle={(event) => setOpen(event.currentTarget.open)} className="group overflow-hidden rounded-xl border border-slate-200 bg-white print:hidden">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-2.5 text-left hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
           <Info className="h-4 w-4 shrink-0 text-orange-700" aria-hidden="true" />
           <span className="min-w-0 flex-1 text-sm font-bold text-slate-900">{title} <span className="text-[11px] font-normal text-slate-500">· {shown.length} {shown.length === 1 ? 'note' : 'notes'}</span></span>
           <ChevronDown className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
-        <ul className="space-y-1.5 border-t border-slate-100 px-4 pb-3 pt-2.5 text-[11px] leading-relaxed text-slate-600">
+        <ul className="space-y-1.5 border-t border-slate-100 px-4 pb-4 pt-3 text-[11px] leading-relaxed text-slate-600">
           {shown.map((item, index) => (
             <li key={index} className="flex gap-2"><span aria-hidden="true" className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-slate-400" /><span>{item}</span></li>
           ))}

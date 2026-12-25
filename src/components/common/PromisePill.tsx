@@ -6,7 +6,7 @@ import { PROMISE, hasNoLimitBadge } from '../../config/promise';
 interface PromisePillProps {
   /** Tool id (the path without slashes). Omit for the home page, which uses the full wording. */
   toolId?: string;
-  /** badge: a small green pill (breadcrumb trial on pinned pages); text: the plain line used everywhere else. */
+  /** badge: a small green pill at the end of the breadcrumb row on pinned pages; text: the plain line used everywhere else. */
   look?: 'text' | 'badge';
 }
 

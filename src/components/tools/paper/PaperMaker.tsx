@@ -336,7 +336,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
             </div>
           </MakerSection>
 
-          <ToolNotes folded items={[
+          <ToolNotes folded openOnDesktop items={[
             'Only the white sheet prints and exports. Nothing outside it is included.',
             'Print uses the sheet shown, at 100% scale. To print every page of a bundle, download the PDF and print it at Actual size.',
             'Printers add their own small unprintable border, so choose Actual size or 100% in the print window and turn off Fit to page.',
