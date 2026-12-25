@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom';
 import { amountInWords, parseAmount } from '../../lib/finance/format';
 import { printAs } from '../../lib/pdf/printName';
 import { CopyButton } from './FieldKit';
-import { compactLabel, compactRow, compactSelect, useCompact } from './compact';
 import { acceptNumber, useShared } from '../../lib/shareState';
 
 export const calcCard = 'mx-auto min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6';
@@ -56,14 +55,6 @@ interface SelectFieldProps {
 
 export const SelectField: React.FC<SelectFieldProps> = ({ label, value, onChange, options }) => {
   useShared(label, value, onChange, (text) => options.some((option) => option.value === text));
-  const compact = useCompact();
-  if (compact) return (
-    <label className={compactRow}><span className={compactLabel}>{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)} className={compactSelect}>
-        {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-      </select>
-    </label>
-  );
   return (
   <label className="block text-xs font-semibold text-slate-700">
     {label}

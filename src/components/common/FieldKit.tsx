@@ -39,18 +39,8 @@ export const DateField: React.FC<{ label: string; value: string; onChange: (valu
   );
 };
 
-import { compactLabel, compactRow, compactSelect, useCompact } from './compact';
-
 export const ChoiceButtons: React.FC<{ label: string; value: string; onChange: (value: string) => void; options: { value: string; label: string }[] }> = ({ label, value, onChange, options }) => {
   useShared(label, value, onChange, (text) => options.some((option) => option.value === text));
-  const compact = useCompact();
-  if (compact) return (
-    <label className={compactRow}><span className={compactLabel}>{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)} className={compactSelect}>
-        {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-      </select>
-    </label>
-  );
   return (
   <div role="group" aria-label={label} className="flex flex-wrap gap-2">
     {options.map((option) => (

@@ -3,30 +3,30 @@ import { useLocation } from 'react-router-dom';
 
 /**
  * Tool layout trials (2026-12-25), on the local dev server only and only on the pages in TRIAL_PATHS. A built site always
- * shows "today", the current layout, so nothing here changes the live site.
+ * shows "today", so nothing here changes the live site.
  *  today    the current page
- *  columns  one screen: a list of steps, the chosen step's options, the preview
- *  print    one screen like a print window: every option as one short row (label left, choice right)
- *  single   one screen: the numbered steps, only one open at a time, all titles always visible
- *  icons    one screen like a design app: a thin bar of step icons, one step's options, a larger preview
+ *  rail     header's width (1280px), the live preview pinned on the right down to the end of the page
+ *  compact  the same, with the options in one tight column (one below the other) and more room around the preview
+ *  split30, split25, split22  the whole window: the live preview takes the right 30%, 25% or 22% and stays pinned,
+ *           the options and everything below them use the rest
  */
 export const TOOL_TRIALS = [
   { id: 'today', name: 'Today' },
-  { id: 'columns', name: 'C. Three columns' },
-  { id: 'print', name: 'D. Print window' },
-  { id: 'single', name: 'E. One step open' },
-  { id: 'icons', name: 'F. Icon bar' },
+  { id: 'rail', name: 'Pinned preview' },
+  { id: 'compact', name: 'Pinned + compact' },
+  { id: 'split30', name: 'Split: preview 30%' },
+  { id: 'split25', name: 'Split: preview 25%' },
+  { id: 'split22', name: 'Split: preview 22%' },
 ] as const;
 export type ToolTrial = (typeof TOOL_TRIALS)[number]['id'];
 
-// The paper maker and its paper pages, so picking another paper keeps the trial.
-const TRIAL_PATHS = new Set(['/printable-paper-maker', '/dot-grid-paper-generator', '/graph-paper-generator', '/cornell-notes-template', '/hexagon-graph-paper-generator', '/calligraphy-practice-sheet-generator', '/cross-stitch-pattern-grid-generator']);
+const TRIAL_PATHS = new Set(['/printable-paper-maker']);
 const KEY = 'tool-layout-trial';
 const listeners = new Set<() => void>();
 const read = (): ToolTrial => {
   if (!import.meta.env.DEV || typeof window === 'undefined') return 'today';
   const saved = window.localStorage.getItem(KEY);
-  return TOOL_TRIALS.find((trial) => trial.id === saved)?.id ?? 'print';
+  return TOOL_TRIALS.find((trial) => trial.id === saved)?.id ?? 'split25';
 };
 let current: ToolTrial = read();
 
@@ -48,8 +48,30 @@ export function useToolTrial(): ToolTrial {
 
 /** Tailwind max-width class for a wide tool page: the header's width (1280px) in the trials, max-w-6xl otherwise. */
 export function useWidePageClass(): string {
-  return useToolTrial() === 'today' ? 'max-w-6xl' : 'max-w-7xl';
+  const trial = useToolTrial();
+  return trial === 'today' ? 'max-w-6xl' : SPLIT_WIDTH[trial] ? 'max-w-none' : 'max-w-7xl';
 }
 
-/** In every trial the tool is exactly one screen tall on a computer: the window less the sticky header and a small gap. */
-export const ONE_SCREEN_HEIGHT = 'lg:h-[calc(100vh-5.5rem)]';
+const SPLIT_WIDTH: Partial<Record<ToolTrial, string>> = { split30: 'max(30vw, 20rem)', split25: 'max(25vw, 18rem)', split22: 'max(22vw, 17rem)' };
+/** Split trials: the preview column's width as a share of the window, or null in the other layouts. */
+export function useSplitWidth(): string | null {
+  return SPLIT_WIDTH[useToolTrial()] ?? null;
+}
+/** Split trials: ToolLayout sets --rail-w on the page box; everything below the tool leaves room for it. */
+export const SPLIT_PAGE = 'relative lg:[&>*:not(header):not(.tool-workshop-controls)]:pr-[calc(var(--rail-w)+2rem)]';
+export const SPLIT_COLUMN = 'lg:absolute lg:bottom-8 lg:right-4 lg:w-[var(--rail-w)] print:static';
+/** The soft frame with room around the live preview (compact and split trials). */
+export const PREVIEW_FRAME = 'lg:rounded-2xl lg:bg-stone-100 lg:p-3 lg:ring-1 lg:ring-stone-200';
+
+/** Both pinned trials keep the live preview on the right down to the end of the page; the guide sits beside it. */
+export function usePreviewRail(): boolean {
+  return useToolTrial() !== 'today';
+}
+
+/** ToolLayout's page box when the preview rail is on: everything below the tool leaves room for the preview column and the gap. */
+export const PREVIEW_RAIL_PAGE = 'relative lg:[&>*:not(header):not(.tool-workshop-controls)]:pr-[27rem]';
+export const PREVIEW_RAIL_PAGE_ROOMY = 'relative lg:[&>*:not(header):not(.tool-workshop-controls)]:pr-[31rem]';
+/** The maker's preview column when the rail is on: from its place beside the options down to the bottom of the page. */
+export const PREVIEW_RAIL_COLUMN = 'lg:absolute lg:bottom-8 lg:right-4 lg:w-[26rem] print:static';
+/** Compact trial: a wider column, so the panel sits in a soft frame with room around it. */
+export const PREVIEW_RAIL_COLUMN_ROOMY = 'lg:absolute lg:bottom-8 lg:right-4 lg:w-[29rem] print:static';
