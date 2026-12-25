@@ -15,6 +15,7 @@ import { LINE_LABEL, LinePicker, StylePicker, choiceButton } from './StylePicker
 import { MakerSection } from '../../common/MakerSection';
 import { PINNED_COLUMN, PINNED_PREVIEW_HEIGHT, usePinnedPreview } from '../../../lib/ui/pageWidth';
 import { usePinnedPreviewTop } from '../../../lib/ui/usePinnedPreviewTop';
+import { useFocusMode } from '../../../lib/focusMode';
 import { optionsColumn } from '../../common/MakerColumns';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
 import { ToolNotes } from '../../common/ToolNotes';
@@ -82,7 +83,8 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
   // Pinned preview layout on a computer (see pageWidth.ts): the preview stays in place from the top of the page to the end.
   const pinned = usePinnedPreview();
   const previewColumn = useRef<HTMLDivElement>(null);
-  usePinnedPreviewTop(previewColumn, pinned);
+  const { active: focusOn } = useFocusMode();
+  usePinnedPreviewTop(previewColumn, pinned, focusOn);
   const arrivedByLink = typeof window !== 'undefined' && decodeShare(window.location.hash) !== null;
   // Page size, colour, font, line weight, binding and header are kept in this browser; a shared link always wins.
   const [settings, setSettings, clearLook] = useSavedLook<PaperSettings, (typeof LOOK_KEYS)[number]>('mdu_saved_paper_look_v1', () => {

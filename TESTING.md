@@ -1909,6 +1909,6 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Laptop (1440×900 and 1366×768): /printable-paper-maker is wider than other tools, with a small gap at the left and right. The title, Pin, Focus mode, description and all options sit on the left; the live preview starts at the top right, just below the site header.
 - [ ] Scroll from the top to the end of the questions: the live preview stays in exactly the same place (no small jump when scrolling starts), with a small gap above and below it, and stops just above the footer.
 - [ ] Small laptop (1024×768): the page uses the whole width, the preview fits in the window, nothing scrolls sideways.
-- [ ] Focus mode on and off on this page: the preview stays pinned in the same place; the header keeps its normal height in focus mode (logo, name, Exit focus) on every tool.
+- [ ] Focus mode on and off on this page: the preview stays pinned in the same place, also when scrolled right to the end, where the last option and the bottom of the preview line up; the header keeps its normal height in focus mode (logo, name, Exit focus) on every tool.
 - [ ] Phone (375 px) and tablet (768 px): unchanged, preview first then the options; no sideways scroll.
 - [ ] Other paper addresses (graph, dot grid, Cornell) and other tools keep the normal width and layout.
