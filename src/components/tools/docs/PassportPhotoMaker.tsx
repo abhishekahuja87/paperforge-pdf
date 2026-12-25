@@ -1,14 +1,21 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, ImagePlus } from 'lucide-react';
 import { CameraButton } from '../../common/CameraButton';
-import { Note } from '../../common/CalcKit';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
-import { Slider, Toggle, card, heading } from '../../common/PanelKit';
+import { Slider, Toggle } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { MakerActions, MakerPreview, actionButton, joinedIconButton } from '../../common/MakerPreview';
+import { optionsColumn } from '../../common/MakerColumns';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ConfirmButton } from '../shared/ConfirmButton';
+import { PhotoStart } from '../photo/PhotoKit';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { canvasToBlob, coverRect, loadBitmap, makeCanvas, saveBlob } from '../../../lib/images/canvas';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { pdfBlob } from '../../../lib/pdf/toBlob';
 import { toFile } from '../../../lib/share/shareFile';
-import { ShareFileButton, shareFileLargeClass } from '../../common/ShareFileButton';
+import { ShareFileButton } from '../../common/ShareFileButton';
 
 const DPI = 300;
 const MM = DPI / 25.4;
@@ -110,66 +117,100 @@ export const PassportPhotoMaker: React.FC = () => {
     loadBitmap(file).then((b) => { setBitmap(b); setZoom(1); setOx(0); setOy(0); setMessage(''); }).catch((e: unknown) => setMessage(e instanceof Error ? e.message : 'Could not open that photo.'));
   };
 
-  return (
-    <section className="mx-auto min-w-0 space-y-4">
-      <div className={`${card} space-y-3`}>
-        <h2 className={heading}>1. Your photo</h2>
-        <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
-          <ImagePlus className="h-4 w-4" aria-hidden="true" />{bitmap ? 'Choose another photo' : 'Choose a photo'}
-          <input type="file" accept="image/*" className="sr-only" onChange={(event) => {
-            const file = event.target.files?.[0]; event.target.value = '';
-            if (file) openPhoto(file);
-          }} />
-        </label>
-        <CameraButton onPhoto={openPhoto} className="ml-2 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50" />
+  const active = STARTERS.passport.find((item) => item.values.size === sizeId && item.values.paper === paperId)?.id ?? '';
+  const pick = (id: string) => { const item = STARTERS.passport.find((entry) => entry.id === id); if (item) { setSizeId(item.values.size); setPaperId(item.values.paper); } };
+  const startAgain = () => { setBitmap(null); setMessage(''); pick('india'); setFill(true); setCopies(6); setCutLines(true); setGuide(true); setZoom(1); setOx(0); setOy(0); };
+  const cameraClass = 'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-50';
+
+  if (!bitmap) {
+    return (
+      <PhotoStart accept="image/*" onFiles={(files) => { if (files[0]) openPhoto(files[0]); }} error={message}>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <CameraButton onPhoto={openPhoto} className={cameraClass} />
+        </div>
         <p className="text-xs text-slate-500">Use a plain, evenly lit background and a straight-on face. This tool crops and lays out; it does not change the background.</p>
-      </div>
+      </PhotoStart>
+    );
+  }
 
-      <div className={`${card} space-y-3`}>
-        <h2 className={heading}>2. Size and crop</h2>
-        <ChoiceButtons label="Photo size" value={sizeId} onChange={setSizeId} options={SIZES.map((s) => ({ value: s.id, label: s.label }))} />
-        {sizeId === 'custom' && (
-          <div className="flex gap-3">
-            <label className="text-xs font-semibold text-slate-700">Width (mm)<input inputMode="decimal" value={custom.w} onChange={(e) => setCustom({ ...custom, w: e.target.value })} className={fieldClass} /></label>
-            <label className="text-xs font-semibold text-slate-700">Height (mm)<input inputMode="decimal" value={custom.h} onChange={(e) => setCustom({ ...custom, h: e.target.value })} className={fieldClass} /></label>
-          </div>
-        )}
-        <p className="text-xs text-slate-500">Check the exact size, background and face position your form or office asks for; rules differ.</p>
-        {bitmap && (
-          <>
-            <div className="relative mx-auto w-48 overflow-hidden rounded-lg border border-slate-300">
-              <canvas ref={frame} className="block h-auto w-full" aria-label="Cropped photo preview" />
-              {guide && <div aria-hidden="true" className="pointer-events-none absolute inset-0"><div className="absolute left-1/2 top-[12%] h-[62%] w-[52%] -translate-x-1/2 rounded-[50%] border-2 border-dashed border-white/90 shadow-[0_0_0_1px_rgba(0,0,0,0.35)]" /></div>}
+  return (
+    <section className="min-w-0">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
+        <div className={optionsColumn}>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(STARTERS.passport, active)} openAlways openOnDesktop rememberAs="passport-start">
+            <StarterChoices starters={STARTERS.passport} active={active} onPick={pick} />
+          </MakerSection>
+          <MakerSection step={2} title="Your photo and crop" summary={`Zoom ${zoom.toFixed(2)}x${guide ? ' · face guide on' : ''}`} openAlways openOnDesktop rememberAs="passport-crop">
+            <div className="grid gap-x-6 gap-y-3 sm:grid-cols-[12rem_minmax(0,1fr)]">
+              <div className="relative mx-auto w-48 overflow-hidden rounded-lg border border-slate-300">
+                <canvas ref={frame} className="block h-auto w-full" aria-label="Cropped photo preview" />
+                {guide && <div aria-hidden="true" className="pointer-events-none absolute inset-0"><div className="absolute left-1/2 top-[12%] h-[62%] w-[52%] -translate-x-1/2 rounded-[50%] border-2 border-dashed border-white/90 shadow-[0_0_0_1px_rgba(0,0,0,0.35)]" /></div>}
+              </div>
+              <div className="space-y-3">
+                <Slider label="Zoom" value={zoom} min={1} max={3} step={0.05} unit="x" onChange={setZoom} />
+                <Slider label="Move left or right" value={ox} min={-1} max={1} step={0.02} unit="" onChange={setOx} />
+                <Slider label="Move up or down" value={oy} min={-1} max={1} step={0.02} unit="" onChange={setOy} />
+                <Toggle label="Show the face guide" checked={guide} onChange={setGuide} hint="Only on this preview, never printed." />
+              </div>
             </div>
-            <Slider label="Zoom" value={zoom} min={1} max={3} step={0.05} unit="x" onChange={setZoom} />
-            <Slider label="Move left or right" value={ox} min={-1} max={1} step={0.02} unit="" onChange={setOx} />
-            <Slider label="Move up or down" value={oy} min={-1} max={1} step={0.02} unit="" onChange={setOy} />
-            <Toggle label="Show the face guide" checked={guide} onChange={setGuide} hint="Only on this preview, never printed." />
-          </>
-        )}
-      </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <label className={cameraClass}>
+                <ImagePlus className="h-4 w-4" aria-hidden="true" />Choose another photo
+                <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) openPhoto(file); }} />
+              </label>
+              <CameraButton onPhoto={openPhoto} className={cameraClass} />
+            </div>
+          </MakerSection>
+          <MakerSection step={3} title="Photo size" summary={sizeId === 'custom' ? `${w} × ${h} mm` : base.label} openOnDesktop rememberAs="passport-size">
+            <ChoiceButtons label="Photo size" value={sizeId} onChange={setSizeId} options={SIZES.map((s) => ({ value: s.id, label: s.label }))} />
+            {sizeId === 'custom' && (
+              <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 sm:max-w-sm">
+                <label className="text-xs font-semibold text-slate-700">Width (mm)<input inputMode="decimal" value={custom.w} onChange={(e) => setCustom({ ...custom, w: e.target.value })} className={fieldClass} /></label>
+                <label className="text-xs font-semibold text-slate-700">Height (mm)<input inputMode="decimal" value={custom.h} onChange={(e) => setCustom({ ...custom, h: e.target.value })} className={fieldClass} /></label>
+              </div>
+            )}
+          </MakerSection>
+          <MakerSection step={4} title="Sheet" summary={`${paper.label} · ${count} ${count === 1 ? 'photo' : 'photos'}${cutLines ? ' · cut lines' : ''}`} openOnDesktop rememberAs="passport-sheet">
+            <div className="space-y-3">
+              <ChoiceButtons label="Paper" value={paperId} onChange={setPaperId} options={PAPERS.map((p) => ({ value: p.id, label: p.label }))} />
+              <Toggle label="Fill the whole sheet" checked={fill} onChange={setFill} hint={`${capacity} photos fit on this paper.`} />
+              {!fill && capacity > 0 && <Slider label="Copies" value={Math.min(copies, capacity)} min={1} max={capacity} step={1} unit="" onChange={setCopies} />}
+              <Toggle label="Thin cut lines" checked={cutLines} onChange={setCutLines} />
+              {capacity === 0 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">That size does not fit this paper. Choose bigger paper or a smaller size.</p>}
+            </div>
+          </MakerSection>
+          <ToolNotes folded items={[
+            'Print at 100% (actual size), not "fit to page", or the photos will come out the wrong size.',
+            'Check the exact size, background and face position your form or office asks for; rules differ.',
+            'Photos are laid out at 300 dpi. This tool crops and lays out; it does not change the background.',
+            'Your photo is processed in this browser and never uploaded.',
+          ]} />
+        </div>
 
-      <div className={`${card} space-y-3`}>
-        <h2 className={heading}>3. Sheet</h2>
-        <ChoiceButtons label="Paper" value={paperId} onChange={setPaperId} options={PAPERS.map((p) => ({ value: p.id, label: p.label }))} />
-        <Toggle label="Fill the whole sheet" checked={fill} onChange={setFill} hint={`${capacity} photos fit on this paper.`} />
-        {!fill && capacity > 0 && <Slider label="Copies" value={Math.min(copies, capacity)} min={1} max={capacity} step={1} unit="" onChange={setCopies} />}
-        <Toggle label="Thin cut lines" checked={cutLines} onChange={setCutLines} />
-        {capacity === 0 && <p role="status" className="text-xs text-red-700">That size does not fit this paper. Choose bigger paper or a smaller size.</p>}
-        {bitmap && capacity > 0 && (
-          <>
-            <canvas ref={sheetView} className="mx-auto block h-auto max-h-[60vh] w-auto max-w-full rounded border border-slate-300 bg-white" aria-label="Sheet preview" />
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => void savePdf()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download PDF</button>
-              <ShareFileButton className={shareFileLargeClass} getFile={async () => { const blob = await makePdf(); return blob ? toFile(blob, generateFileName('passport-photo-sheet', 'pdf')) : null; }} />
-              <button type="button" onClick={() => void savePng()} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800">Download picture (PNG)</button>
+        <div className="order-1 min-w-0 lg:order-2">
+          <MakerPreview
+            size={`${paper.label} · ${count} photos`}
+            actions={(
+              <MakerActions
+                onDownload={() => void savePdf()}
+                disabled={capacity === 0}
+                share={<ShareFileButton iconOnly className={joinedIconButton} getFile={async () => { const blob = await makePdf(); return blob ? toFile(blob, generateFileName('passport-photo-sheet', 'pdf')) : null; }} />}
+              />
+            )}
+            extras={<>
+              <button type="button" disabled={capacity === 0} onClick={() => void savePng()} className={actionButton}><Download className="h-4 w-4" aria-hidden="true" />Picture (PNG)</button>
+              <span className="ml-auto"><ConfirmButton label="Start again" onConfirm={startAgain} /></span>
+            </>}
+          >
+            <div className="flex min-h-64 items-center justify-center">
+              {capacity > 0
+                ? <canvas ref={sheetView} className="mx-auto block h-auto max-h-[calc(100vh-20rem)] w-auto max-w-full rounded border border-slate-300 bg-white" aria-label="Sheet preview" />
+                : <p className="text-center text-xs text-slate-500">That size does not fit this paper.</p>}
             </div>
-            <p className="text-xs text-slate-500">Print at 100% (actual size), not "fit to page", or the photos will come out the wrong size.</p>
-          </>
-        )}
+            {message && <p role="status" className="text-xs text-red-700">{message}</p>}
+          </MakerPreview>
+        </div>
       </div>
-      {message && <p role="status" className="text-xs text-red-700">{message}</p>}
-      <Note>Photos are laid out at 300 dpi.</Note>
     </section>
   );
 };

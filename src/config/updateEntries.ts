@@ -19,6 +19,48 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/image-resizer',
+    tool: 'Image Resizer',
+    title: 'Tap the size your form asks for, then resize',
+    summary: 'The page opens on "Any photo, under 100 KB" with the passport, exam, signature and stamp sizes beside it, a sample photo to try, and the result with its size check in a panel that stays in view.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/image-compressor',
+    tool: 'Image Compressor',
+    title: 'Starters for WhatsApp, websites and forms',
+    summary: 'Pick a starter and the quality, format and largest side are set for you; the picture and the smaller files stay beside the options. Same for the Image Converter.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/passport-photo-sheet-maker',
+    tool: 'Passport Photo Sheet Maker',
+    title: 'Pick India or US passport size in one tap',
+    summary: 'Ready-made starters set the photo size and paper, and the full sheet with every copy and cut line stays in view while you crop.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/photo-collage-maker',
+    tool: 'Photo Collage Maker',
+    title: 'Collage starters and a preview that stays in view',
+    summary: 'Square post, story, edge to edge, rounded or A4: one tap sets the look, and the collage, Download and Share stay beside the options. The grid splitter, name strip and social image resizer got the same.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/screenshot-redactor',
+    tool: 'Screenshot Redactor',
+    title: 'See exactly what will be saved',
+    summary: 'Draw boxes on the left and the panel shows the clean result as it will be saved, with Download, Share and Copy. Starters set black, white or pixel boxes.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/signature-maker',
+    tool: 'Signature Maker',
+    title: 'Signature on white at 140 × 60 px for exam forms',
+    summary: 'Starters give a see-through PNG, a white background, or an exam form size, and the preview shows the signature as it will be saved.',
+  },
+  {
+    date: '2026-12-25',
     path: '/qr-code-generator',
     tool: 'QR Code Generator',
     title: 'Your code stays in view while you choose',

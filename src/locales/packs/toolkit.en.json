@@ -6,16 +6,16 @@
         "Choose a photo from your phone or computer, or tap Take a photo to use the camera."
       ],
       [
-        "Type the name and date",
-        "Enter your name and the date in the way your form asks, such as 20/11/2026. Pick a white, yellow or black strip."
+        "Pick a starter",
+        "Exam form (white strip below, 400 px, under 50 KB), small form photo under 20 KB, strip above the photo, or a black strip."
       ],
       [
-        "Set the size",
-        "Choose the width in pixels and, if the form has a limit, the size in KB. The tool lowers the quality until the file fits."
+        "Type the name and date",
+        "Enter your name and the date in the way your form asks, such as 20/11/2026. Change the strip, width and KB limit in steps 3 and 4 if your form differs."
       ],
       [
         "Download the JPG",
-        "Check the preview, download the JPG and upload it to your form."
+        "Check the preview on the right, download or share the JPG and upload it to your form."
       ]
     ],
     "fill-pdf": [

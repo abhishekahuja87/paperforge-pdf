@@ -1,9 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Download, ImagePlus } from 'lucide-react';
+import { ImagePlus } from 'lucide-react';
 import { CameraButton } from '../../common/CameraButton';
-import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
-import { Slider, card, heading } from '../../common/PanelKit';
+import { Slider } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { MakerActions, MakerPreview, joinedIconButton } from '../../common/MakerPreview';
+import { optionsColumn } from '../../common/MakerColumns';
+import { ShareFileButton } from '../../common/ShareFileButton';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ConfirmButton } from '../shared/ConfirmButton';
+import { PhotoStart } from '../photo/PhotoKit';
+import { toFile } from '../../../lib/share/shareFile';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { canvasToBlob, coverRect, loadBitmap, makeCanvas, saveBlob } from '../../../lib/images/canvas';
 import { generateFileName } from '../../../lib/pdf/naming';
 
@@ -64,55 +73,94 @@ export const PhotoGridSplitter: React.FC = () => {
     return out.sort((a, b) => a.name.localeCompare(b.name));
   };
 
+  /** The zip of every piece, made once for both Download and Share. */
+  const makeZip = async (): Promise<Blob> => {
+    const { default: JSZip } = await import('jszip');
+    const z = new JSZip();
+    (await tiles()).forEach((t) => z.file(t.name, t.blob));
+    return z.generateAsync({ type: 'blob' });
+  };
   const zip = async () => {
     setBusy(true); setMessage('');
-    try {
-      const { default: JSZip } = await import('jszip');
-      const z = new JSZip();
-      (await tiles()).forEach((t) => z.file(t.name, t.blob));
-      saveBlob(await z.generateAsync({ type: 'blob' }), generateFileName('photo-grid', 'zip'));
-    } catch { setMessage('Could not make the zip. Try a smaller grid.'); } finally { setBusy(false); }
+    try { saveBlob(await makeZip(), generateFileName('photo-grid', 'zip')); } catch { setMessage('Could not make the zip. Try a smaller grid.'); } finally { setBusy(false); }
   };
 
   const openPicture = (file: File) => {
     loadBitmap(file).then((b) => { setBitmap(b); setZoom(1); setOx(0); setOy(0); setMessage(''); }).catch((e: unknown) => setMessage(e instanceof Error ? e.message : 'Could not open that picture.'));
   };
 
+  const now = { cols: String(cols), rows: String(rows), shape };
+  const active = STARTERS.grid.find((item) => Object.entries(item.values).every(([key, v]) => now[key as keyof typeof now] === v))?.id ?? '';
+  const pick = (id: string) => { const item = STARTERS.grid.find((entry) => entry.id === id); if (item) { setCols(Number(item.values.cols)); setRows(Number(item.values.rows)); setShape(item.values.shape as 'square' | 'portrait' | 'free'); } };
+  const startAgain = () => { setBitmap(null); setMessage(''); pick('nine'); setZoom(1); setOx(0); setOy(0); };
+  const buttonClass = 'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-50';
+  const shapeLabel = { square: 'square', portrait: 'portrait 4:5', free: 'picture shape' }[shape];
+
+  if (!bitmap) {
+    return (
+      <PhotoStart accept="image/*" onFiles={(files) => { if (files[0]) openPicture(files[0]); }} error={message}>
+        <div className="flex justify-center"><CameraButton onPhoto={openPicture} className={buttonClass} /></div>
+      </PhotoStart>
+    );
+  }
+
   return (
-    <section className="mx-auto min-w-0 space-y-4">
-      <div className={`${card} space-y-3`}>
-        <h2 className={heading}>1. Your picture</h2>
-        <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
-          <ImagePlus className="h-4 w-4" aria-hidden="true" />{bitmap ? 'Choose another picture' : 'Choose a picture'}
-          <input type="file" accept="image/*" className="sr-only" onChange={(event) => {
-            const file = event.target.files?.[0]; event.target.value = '';
-            if (file) openPicture(file);
-          }} />
-        </label>
-        <CameraButton onPhoto={openPicture} className="ml-2 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50" />
-      </div>
-      <div className={`${card} space-y-3`}>
-        <h2 className={heading}>2. Grid</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Slider label="Columns" value={cols} min={1} max={5} step={1} unit="" onChange={setCols} />
-          <Slider label="Rows" value={rows} min={1} max={5} step={1} unit="" onChange={setRows} />
-        </div>
-        <ChoiceButtons label="Each piece" value={shape} onChange={(v) => setShape(v as 'square' | 'portrait' | 'free')} options={[{ value: 'square', label: 'Square (1:1)' }, { value: 'portrait', label: 'Portrait (4:5)' }, { value: 'free', label: 'Keep the picture shape' }]} />
-        {bitmap && (
-          <>
-            <Slider label="Zoom" value={zoom} min={1} max={3} step={0.05} unit="x" onChange={setZoom} />
-            <Slider label="Move left or right" value={ox} min={-1} max={1} step={0.02} unit="" onChange={setOx} />
-            <Slider label="Move up or down" value={oy} min={-1} max={1} step={0.02} unit="" onChange={setOy} />
-            <canvas ref={view} className="mx-auto block h-auto max-h-[60vh] w-auto max-w-full rounded border border-slate-300" aria-label="Preview with the grid and post order" />
-            <p className="text-xs text-slate-500">The numbers show the order to post: start with 1 and finish with the highest number. A profile shows the newest post first, so this builds the grid the right way round.</p>
-            <div className="flex flex-wrap gap-2">
-              <button type="button" disabled={busy} onClick={() => void zip()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Making zip...' : `Download ${cols * rows} pieces (zip)`}</button>
+    <section className="min-w-0">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
+        <div className={optionsColumn}>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(STARTERS.grid, active)} openAlways openOnDesktop rememberAs="grid-start">
+            <StarterChoices starters={STARTERS.grid} active={active} onPick={pick} />
+          </MakerSection>
+          <MakerSection step={2} title="Grid" summary={`${cols} × ${rows} · ${shapeLabel}`} openAlways openOnDesktop rememberAs="grid-size">
+            <div className="space-y-3">
+              <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                <Slider label="Columns" value={cols} min={1} max={5} step={1} unit="" onChange={setCols} />
+                <Slider label="Rows" value={rows} min={1} max={5} step={1} unit="" onChange={setRows} />
+              </div>
+              <ChoiceButtons label="Each piece" value={shape} onChange={(v) => setShape(v as 'square' | 'portrait' | 'free')} options={[{ value: 'square', label: 'Square (1:1)' }, { value: 'portrait', label: 'Portrait (4:5)' }, { value: 'free', label: 'Keep the picture shape' }]} />
             </div>
-          </>
-        )}
+          </MakerSection>
+          <MakerSection step={3} title="Your picture and crop" summary={`Zoom ${zoom.toFixed(2)}x`} openOnDesktop rememberAs="grid-crop">
+            <div className="space-y-3">
+              <Slider label="Zoom" value={zoom} min={1} max={3} step={0.05} unit="x" onChange={setZoom} />
+              <Slider label="Move left or right" value={ox} min={-1} max={1} step={0.02} unit="" onChange={setOx} />
+              <Slider label="Move up or down" value={oy} min={-1} max={1} step={0.02} unit="" onChange={setOy} />
+              <div className="flex flex-wrap gap-2">
+                <label className={buttonClass}>
+                  <ImagePlus className="h-4 w-4" aria-hidden="true" />Choose another picture
+                  <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) openPicture(file); }} />
+                </label>
+                <CameraButton onPhoto={openPicture} className={buttonClass} />
+              </div>
+            </div>
+          </MakerSection>
+          <ToolNotes folded items={[
+            'The numbers show the order to post: start with 1 and finish with the highest number. A profile shows the newest post first, so this builds the grid the right way round.',
+            `Each piece is ${TILE} pixels wide. Phones that cannot open a zip can use the Files app to extract it.`,
+            'Your picture is cut up in this browser and never uploaded.',
+          ]} />
+        </div>
+
+        <div className="order-1 min-w-0 lg:order-2">
+          <MakerPreview
+            size={`${cols * rows} pieces · ${TILE} × ${tileH} px each`}
+            actions={(
+              <MakerActions
+                onDownload={() => void zip()}
+                busy={busy}
+                mainLabel={`Download ${cols * rows} pieces (zip)`}
+                share={<ShareFileButton iconOnly className={joinedIconButton} getFile={async () => toFile(await makeZip(), generateFileName('photo-grid', 'zip'))} />}
+              />
+            )}
+            extras={<span className="ml-auto"><ConfirmButton label="Start again" onConfirm={startAgain} /></span>}
+          >
+            <div className="flex min-h-64 items-center justify-center">
+              <canvas ref={view} className="mx-auto block h-auto max-h-[calc(100vh-20rem)] w-auto max-w-full rounded border border-slate-300" aria-label="Preview with the grid and post order" />
+            </div>
+            {message && <p role="status" className="text-xs text-red-700">{message}</p>}
+          </MakerPreview>
+        </div>
       </div>
-      {message && <p role="status" className="text-xs text-red-700">{message}</p>}
-      <Note>Each piece is {TILE} pixels wide. Phones that cannot open a zip can use the Files app to extract it.</Note>
     </section>
   );
 };

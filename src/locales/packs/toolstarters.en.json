@@ -1790,5 +1790,397 @@
         "sheet": "24"
       }
     }
+  ],
+  "imgcompress": [
+    {
+      "id": "lighter",
+      "label": "Lighter, same size",
+      "hint": "Keeps the format and the width and height, at 75% quality. A good first try for any photo.",
+      "values": {
+        "format": "keep",
+        "quality": "75",
+        "max": "0"
+      }
+    },
+    {
+      "id": "share",
+      "label": "For WhatsApp and email",
+      "hint": "Up to 1920 px on the longest side at 75%: sharp on a phone, a fraction of the size.",
+      "values": {
+        "format": "keep",
+        "quality": "75",
+        "max": "1920"
+      }
+    },
+    {
+      "id": "web",
+      "label": "For a website",
+      "hint": "WebP up to 1280 px at 75%: loads fast and keeps transparency.",
+      "values": {
+        "format": "image/webp",
+        "quality": "75",
+        "max": "1280"
+      }
+    },
+    {
+      "id": "form",
+      "label": "For a form upload",
+      "hint": "JPG up to 800 px at 60%: small enough for most government and job forms that cap the size.",
+      "values": {
+        "format": "image/jpeg",
+        "quality": "60",
+        "max": "800"
+      }
+    },
+    {
+      "id": "best",
+      "label": "Best quality",
+      "hint": "Keeps the size at 90% quality, for printing or archiving.",
+      "values": {
+        "format": "keep",
+        "quality": "90",
+        "max": "0"
+      }
+    }
+  ],
+  "imgconvert": [
+    {
+      "id": "webp",
+      "label": "WebP for the web",
+      "hint": "Small files that keep transparency, at 85% quality. Most browsers and apps open WebP.",
+      "values": {
+        "format": "image/webp",
+        "quality": "85"
+      }
+    },
+    {
+      "id": "jpg",
+      "label": "JPG that opens anywhere",
+      "hint": "For forms, older apps and printers, at 90% quality. Transparent areas become white.",
+      "values": {
+        "format": "image/jpeg",
+        "quality": "90"
+      }
+    },
+    {
+      "id": "png",
+      "label": "PNG, nothing lost",
+      "hint": "Keeps every pixel and the transparency. Files can be larger.",
+      "values": {
+        "format": "image/png",
+        "quality": "85"
+      }
+    },
+    {
+      "id": "small",
+      "label": "Small JPG",
+      "hint": "JPG at 70% quality, for email and chat when the size matters more than detail.",
+      "values": {
+        "format": "image/jpeg",
+        "quality": "70"
+      }
+    }
+  ],
+  "passport": [
+    {
+      "id": "india",
+      "label": "India passport, 35 × 45 mm",
+      "hint": "The usual Indian passport, visa and form size, filling a 4 × 6 inch photo print.",
+      "values": {
+        "size": "35x45",
+        "paper": "4x6"
+      }
+    },
+    {
+      "id": "us",
+      "label": "US passport, 2 × 2 inch",
+      "hint": "The square US passport and visa size, on a 4 × 6 inch print.",
+      "values": {
+        "size": "2x2",
+        "paper": "4x6"
+      }
+    },
+    {
+      "id": "stamp",
+      "label": "Stamp size on A4",
+      "hint": "25 × 35 mm photos filling an A4 sheet, for forms and ID cards that want many small copies.",
+      "values": {
+        "size": "25x35",
+        "paper": "a4"
+      }
+    },
+    {
+      "id": "a4",
+      "label": "Passport size on A4",
+      "hint": "35 × 45 mm photos on an A4 sheet you can print at home.",
+      "values": {
+        "size": "35x45",
+        "paper": "a4"
+      }
+    }
+  ],
+  "grid": [
+    {
+      "id": "nine",
+      "label": "3 × 3 squares",
+      "hint": "Nine square posts that make one big picture on a profile grid.",
+      "values": {
+        "cols": "3",
+        "rows": "3",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "ninep",
+      "label": "3 × 3 portrait",
+      "hint": "Nine 4:5 posts, for profiles that now show posts taller than square.",
+      "values": {
+        "cols": "3",
+        "rows": "3",
+        "shape": "portrait"
+      }
+    },
+    {
+      "id": "six",
+      "label": "3 × 2 squares",
+      "hint": "Six square posts: two rows of the grid.",
+      "values": {
+        "cols": "3",
+        "rows": "2",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "swipe",
+      "label": "Swipe panorama",
+      "hint": "Three portrait pieces side by side, for a carousel that people swipe across.",
+      "values": {
+        "cols": "3",
+        "rows": "1",
+        "shape": "portrait"
+      }
+    },
+    {
+      "id": "row",
+      "label": "One row of three",
+      "hint": "Three square posts in a row.",
+      "values": {
+        "cols": "3",
+        "rows": "1",
+        "shape": "square"
+      }
+    }
+  ],
+  "collage": [
+    {
+      "id": "post",
+      "label": "Square post",
+      "hint": "An even grid on a square, with thin white gaps. Fits any social feed.",
+      "values": {
+        "canvas": "square",
+        "layout": "grid",
+        "gap": "12",
+        "round": "0"
+      }
+    },
+    {
+      "id": "story",
+      "label": "Story with one big photo",
+      "hint": "9:16 for stories and status, the first photo large and the rest beside it, with soft corners.",
+      "values": {
+        "canvas": "story",
+        "layout": "feature",
+        "gap": "12",
+        "round": "24"
+      }
+    },
+    {
+      "id": "edge",
+      "label": "Edge to edge",
+      "hint": "No gaps and square corners, so the photos meet in one picture.",
+      "values": {
+        "canvas": "square",
+        "layout": "grid",
+        "gap": "0",
+        "round": "0"
+      }
+    },
+    {
+      "id": "soft",
+      "label": "Soft and rounded",
+      "hint": "Wider gaps and rounded corners, for a gentle, album look.",
+      "values": {
+        "canvas": "square",
+        "layout": "grid",
+        "gap": "24",
+        "round": "40"
+      }
+    },
+    {
+      "id": "a4",
+      "label": "Print on A4",
+      "hint": "An A4 portrait page with an even grid, to print at home.",
+      "values": {
+        "canvas": "a4p",
+        "layout": "grid",
+        "gap": "24",
+        "round": "0"
+      }
+    }
+  ],
+  "namestrip": [
+    {
+      "id": "exam",
+      "label": "Exam form, white strip below",
+      "hint": "A white strip under the photo with the name and date, 400 px wide and under 50 KB, as many exam forms ask.",
+      "values": {
+        "tone": "white",
+        "place": "bottom",
+        "share": "18",
+        "width": "400",
+        "maxKb": "50"
+      }
+    },
+    {
+      "id": "small",
+      "label": "Small form photo, under 20 KB",
+      "hint": "The same strip on a smaller photo, 200 px wide and under 20 KB, for forms with a tight limit.",
+      "values": {
+        "tone": "white",
+        "place": "bottom",
+        "share": "20",
+        "width": "200",
+        "maxKb": "20"
+      }
+    },
+    {
+      "id": "top",
+      "label": "Strip above the photo",
+      "hint": "A white strip on top instead of below, for forms that ask for it there.",
+      "values": {
+        "tone": "white",
+        "place": "top",
+        "share": "18",
+        "width": "400",
+        "maxKb": "50"
+      }
+    },
+    {
+      "id": "black",
+      "label": "Black strip, white text",
+      "hint": "High contrast for a light background photo, 400 px under 50 KB.",
+      "values": {
+        "tone": "black",
+        "place": "bottom",
+        "share": "18",
+        "width": "400",
+        "maxKb": "50"
+      }
+    }
+  ],
+  "socialsizes": [
+    {
+      "id": "posts",
+      "label": "Posts and story",
+      "hint": "Square, portrait, story and video thumbnail: the four sizes most posts need.",
+      "values": {
+        "sizes": "square,portrait,story,thumbnail",
+        "fit": "fill"
+      }
+    },
+    {
+      "id": "status",
+      "label": "Status and reels",
+      "hint": "The tall 9:16 size for stories, WhatsApp status and reels, plus a square for the feed.",
+      "values": {
+        "sizes": "story,square",
+        "fit": "fill"
+      }
+    },
+    {
+      "id": "profile",
+      "label": "Profile and cover",
+      "hint": "A round-friendly profile picture with a page cover and a wide banner.",
+      "values": {
+        "sizes": "profile,cover,banner",
+        "fit": "fill"
+      }
+    },
+    {
+      "id": "video",
+      "label": "Video and link previews",
+      "hint": "Video thumbnail and the landscape size used for shared links.",
+      "values": {
+        "sizes": "thumbnail,landscape",
+        "fit": "fill"
+      }
+    },
+    {
+      "id": "whole",
+      "label": "Keep the whole picture",
+      "hint": "Every common size, with the whole picture kept on a plain colour instead of cropped.",
+      "values": {
+        "sizes": "square,portrait,story,landscape,thumbnail",
+        "fit": "fit"
+      }
+    }
+  ],
+  "redact": [
+    {
+      "id": "solid",
+      "label": "Hide numbers and passwords",
+      "hint": "Solid black boxes: the safest choice for card numbers, codes, passwords and addresses.",
+      "values": {
+        "style": "solid",
+        "color": "#000000"
+      }
+    },
+    {
+      "id": "white",
+      "label": "Blend into a white page",
+      "hint": "Solid white boxes, so a chat or document screenshot looks as if the line was never there.",
+      "values": {
+        "style": "solid",
+        "color": "#ffffff"
+      }
+    },
+    {
+      "id": "faces",
+      "label": "Pixelate faces",
+      "hint": "Large pixel blocks over faces and number plates in a photo.",
+      "values": {
+        "style": "pixelate",
+        "color": "#000000"
+      }
+    }
+  ],
+  "signature": [
+    {
+      "id": "clear",
+      "label": "See-through PNG",
+      "hint": "A signature with no background, to place on a document or an image.",
+      "values": {
+        "white": "no",
+        "size": "original"
+      }
+    },
+    {
+      "id": "form",
+      "label": "White background",
+      "hint": "A white background, for forms and portals that do not accept see-through pictures.",
+      "values": {
+        "white": "yes",
+        "size": "original"
+      }
+    },
+    {
+      "id": "exam",
+      "label": "Exam form 140 × 60 px",
+      "hint": "The signature fitted on white at 140 × 60 pixels, a size many exam and job forms ask for. Check the size on your own form.",
+      "values": {
+        "white": "yes",
+        "size": "140x60"
+      }
+    }
   ]
 }

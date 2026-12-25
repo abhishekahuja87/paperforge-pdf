@@ -9,6 +9,8 @@ import p8 from '../assets/ac1/6167442.jpg';
 import p9 from '../assets/ac1/15569178.jpg';
 
 const PHOTOS = [p1, p2, p3, p4, p5, p6, p7, p8, p9];
+/** The nine bundled photos, for "Try a sample photo" in the photo tools. */
+export const POSTER_SAMPLE_PHOTOS: readonly string[] = PHOTOS;
 
 const NAMES: [string, string, string][] = [
   ['Body Care Duo', '699', '499'], ['Fresh Start Set', '599', '449'], ['Cleansing Oil', '549', '399'], ['Daily Cleanser', '499', '349'], ['Facial Care Set', '899', '699'],

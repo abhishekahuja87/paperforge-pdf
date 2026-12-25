@@ -1,12 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Download, ImagePlus } from 'lucide-react';
-import { Note } from '../../common/CalcKit';
+import { ImagePlus } from 'lucide-react';
 import { CameraButton } from '../../common/CameraButton';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
-import { Slider, card, heading } from '../../common/PanelKit';
+import { Slider } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { MakerActions, MakerPreview, joinedIconButton } from '../../common/MakerPreview';
+import { optionsColumn } from '../../common/MakerColumns';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ConfirmButton } from '../shared/ConfirmButton';
+import { PhotoStart } from '../photo/PhotoKit';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { canvasToBlob, loadBitmap, makeCanvas, saveBlob } from '../../../lib/images/canvas';
 import { toFile } from '../../../lib/share/shareFile';
-import { ShareFileButton, shareFileLargeClass } from '../../common/ShareFileButton';
+import { ShareFileButton } from '../../common/ShareFileButton';
 import { formatBytes } from '../../../lib/browserTools';
 import { generateFileName } from '../../../lib/pdf/naming';
 
@@ -109,50 +116,91 @@ export const PhotoNameStrip: React.FC = () => {
     } finally { setBusy(false); }
   };
 
+  const now = { tone, place, share: String(share), width, maxKb };
+  const active = STARTERS.namestrip.find((item) => Object.entries(item.values).every(([key, v]) => now[key as keyof typeof now] === v))?.id ?? '';
+  const pick = (id: string) => {
+    const item = STARTERS.namestrip.find((entry) => entry.id === id);
+    if (item) { setTone(item.values.tone as keyof typeof STRIPS); setPlace(item.values.place as 'bottom' | 'top'); setShare(Number(item.values.share)); setWidth(item.values.width); setMaxKb(item.values.maxKb); }
+  };
+  const startAgain = () => { setBitmap(null); setFileName(''); setName(''); setDate(today()); setMessage(''); pick('exam'); };
+  const buttonClass = 'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-50';
+
+  if (!bitmap) {
+    return (
+      <PhotoStart accept="image/*" onFiles={(files) => open(files[0])} error={message}>
+        <div className="flex justify-center"><CameraButton onPhoto={open} className={buttonClass} /></div>
+      </PhotoStart>
+    );
+  }
+
   return (
-    <section className="mx-auto min-w-0 space-y-4">
-      <div className={`${card} space-y-3`}>
-        <h2 className={heading}>1. Your photo</h2>
-        <div className="flex flex-wrap gap-2">
-          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
-            <ImagePlus className="h-4 w-4" aria-hidden="true" />{bitmap ? 'Choose another photo' : 'Choose a photo'}
-            <input type="file" accept="image/*" className="sr-only" onChange={(event) => { open(event.target.files?.[0]); event.target.value = ''; }} />
-          </label>
-          <CameraButton onPhoto={open} />
+    <section className="min-w-0">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
+        <div className={optionsColumn}>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(STARTERS.namestrip, active)} openAlways openOnDesktop rememberAs="namestrip-start">
+            <StarterChoices starters={STARTERS.namestrip} active={active} onPick={pick} />
+          </MakerSection>
+          <MakerSection step={2} title="Name and date" summary={[name.trim() || 'Not added yet', date.trim()].filter(Boolean).join(' · ')} openAlways openOnDesktop rememberAs="namestrip-text">
+            <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+              <label className="text-xs font-semibold text-slate-700">Name
+                <input value={name} maxLength={40} onChange={(event) => setName(event.target.value)} placeholder="ASHA VERMA" className={fieldClass} />
+              </label>
+              <label className="text-xs font-semibold text-slate-700">Date (as the form asks)
+                <input value={date} maxLength={20} onChange={(event) => setDate(event.target.value)} className={fieldClass} />
+              </label>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <label className={buttonClass}>
+                <ImagePlus className="h-4 w-4" aria-hidden="true" />Choose another photo
+                <input type="file" accept="image/*" className="sr-only" onChange={(event) => { open(event.target.files?.[0]); event.target.value = ''; }} />
+              </label>
+              <CameraButton onPhoto={open} className={buttonClass} />
+            </div>
+          </MakerSection>
+          <MakerSection step={3} title="Strip" summary={`${tone} · ${place === 'bottom' ? 'below' : 'above'} · ${share}%`} openOnDesktop rememberAs="namestrip-strip">
+            <div className="space-y-3">
+              <ChoiceButtons label="Strip colour" value={tone} onChange={(v) => setTone(v as keyof typeof STRIPS)} options={[{ value: 'white', label: 'White' }, { value: 'yellow', label: 'Yellow' }, { value: 'black', label: 'Black' }]} />
+              <ChoiceButtons label="Strip position" value={place} onChange={(v) => setPlace(v as 'bottom' | 'top')} options={[{ value: 'bottom', label: 'Below the photo' }, { value: 'top', label: 'Above the photo' }]} />
+              <Slider label="Strip height (share of the photo)" value={share} min={10} max={30} step={1} unit="%" onChange={setShare} />
+            </div>
+          </MakerSection>
+          <MakerSection step={4} title="Size and file limit" summary={`${outWidth} px wide${Number(maxKb) >= 5 ? ` · under ${maxKb} KB` : ''}`} openOnDesktop rememberAs="namestrip-size">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-3">
+              <label className="text-xs font-semibold text-slate-700">Width in pixels
+                <input type="number" inputMode="numeric" min={100} max={3000} value={width} onChange={(event) => setWidth(event.target.value)} className={fieldClass} />
+              </label>
+              <label className="text-xs font-semibold text-slate-700">Keep under (KB, blank for none)
+                <input type="number" inputMode="numeric" min={5} value={maxKb} onChange={(event) => setMaxKb(event.target.value)} className={fieldClass} />
+              </label>
+            </div>
+          </MakerSection>
+          <ToolNotes folded items={[
+            'Forms differ on the strip size, colour, wording and date format, so follow your own form\'s instructions and check the result before you upload it.',
+            'The JPG is made smaller in quality first, then in size, until it is under the limit.',
+            'Your photo is processed in this browser and never uploaded.',
+          ]} />
         </div>
-      </div>
 
-      <div className={`${card} space-y-3`}>
-        <h2 className={heading}>2. Name and date</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="text-xs font-semibold text-slate-700">Name
-            <input value={name} maxLength={40} onChange={(event) => setName(event.target.value)} placeholder="ASHA VERMA" className={fieldClass} />
-          </label>
-          <label className="text-xs font-semibold text-slate-700">Date (as the form asks)
-            <input value={date} maxLength={20} onChange={(event) => setDate(event.target.value)} className={fieldClass} />
-          </label>
+        <div className="order-1 min-w-0 lg:order-2">
+          <MakerPreview
+            size={`${outWidth} px wide JPG`}
+            actions={(
+              <MakerActions
+                onDownload={() => void save()}
+                busy={busy}
+                mainLabel="Download JPG"
+                share={<ShareFileButton iconOnly className={joinedIconButton} getFile={async () => { const made = await makePhoto(); return made ? toFile(made.blob, made.fileName) : null; }} />}
+              />
+            )}
+            extras={<span className="ml-auto"><ConfirmButton label="Start again" onConfirm={startAgain} /></span>}
+          >
+            <div className="flex min-h-64 items-center justify-center">
+              <canvas ref={preview} className="mx-auto block h-auto max-h-[calc(100vh-20rem)] w-auto max-w-full" aria-label="Preview of the photo with the name strip" />
+            </div>
+            {message && <p role="status" className="text-xs text-slate-700">{message}</p>}
+          </MakerPreview>
         </div>
-        <ChoiceButtons label="Strip colour" value={tone} onChange={(v) => setTone(v as keyof typeof STRIPS)} options={[{ value: 'white', label: 'White' }, { value: 'yellow', label: 'Yellow' }, { value: 'black', label: 'Black' }]} />
-        <ChoiceButtons label="Strip position" value={place} onChange={(v) => setPlace(v as 'bottom' | 'top')} options={[{ value: 'bottom', label: 'Below the photo' }, { value: 'top', label: 'Above the photo' }]} />
-        <Slider label="Strip height (share of the photo)" value={share} min={10} max={30} step={1} unit="%" onChange={setShare} />
       </div>
-
-      <div className={`${card} space-y-3`}>
-        <h2 className={heading}>3. Size and download</h2>
-        <div className="grid grid-cols-2 gap-3">
-          <label className="text-xs font-semibold text-slate-700">Width in pixels
-            <input type="number" inputMode="numeric" min={100} max={3000} value={width} onChange={(event) => setWidth(event.target.value)} className={fieldClass} />
-          </label>
-          <label className="text-xs font-semibold text-slate-700">Keep under (KB, blank for none)
-            <input type="number" inputMode="numeric" min={5} value={maxKb} onChange={(event) => setMaxKb(event.target.value)} className={fieldClass} />
-          </label>
-        </div>
-        {bitmap ? <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-2"><canvas ref={preview} className="mx-auto block h-auto max-h-96 w-auto max-w-full" aria-label="Preview of the photo with the name strip" /></div> : <p className="text-xs text-slate-500">Choose a photo to see the preview.</p>}
-        <button type="button" disabled={!bitmap || busy} onClick={() => void save()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Saving...' : 'Download JPG'}</button>
-        <ShareFileButton className={shareFileLargeClass} getFile={async () => { const made = await makePhoto(); return made ? toFile(made.blob, made.fileName) : null; }} />
-        {message && <p role="status" className="text-xs text-slate-700">{message}</p>}
-      </div>
-      <Note>Forms differ on the strip size, colour, wording and date format, so follow your own form's instructions and check the result before you upload it.</Note>
     </section>
   );
 };

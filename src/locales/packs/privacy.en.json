@@ -6,16 +6,16 @@
         "Press Ctrl+V (Cmd+V on a Mac) after copying a screenshot, tap Paste from clipboard, or choose or drop an image file. On a phone, choose the screenshot from your gallery."
       ],
       [
-        "Draw boxes over private details",
-        "Drag across each phone number, account balance, email address, card number or face. Pick a solid box (safest) or pixelate, and a colour for solid boxes. Undo removes the last box."
+        "Pick what you are hiding",
+        "Hide numbers and passwords uses solid black boxes, Blend into a white page uses white boxes, and Pixelate faces uses large blocks. You can change the style in step 3."
       ],
       [
-        "Check the preview",
-        "Zoom in and make sure every private detail is covered, including small text in corners, browser tabs and notification banners."
+        "Draw boxes over private details",
+        "Drag across each phone number, account balance, email address, card number or face. Undo removes the last box. The result on the right shows exactly what will be saved."
       ],
       [
         "Download or copy",
-        "Choose PNG or JPG and a size, then download, or copy the image and paste it straight into a chat or email. The saved file has no hidden layers or camera data."
+        "Choose PNG or JPG and a size, then download, share, or copy the image and paste it straight into a chat or email. The saved file has no hidden layers or camera data."
       ]
     ]
   },

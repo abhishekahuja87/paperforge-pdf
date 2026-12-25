@@ -78,16 +78,16 @@
         "Pick the picture you want to use."
       ],
       [
-        "Choose the sizes",
-        "Tick the sizes you need, such as square, portrait, vertical story, thumbnail, banner and profile, or type your own width and height."
+        "Pick a starter",
+        "Posts and story, status and reels, profile and cover, video and link previews, or keep the whole picture. A starter ticks the sizes and sets how the picture fits."
       ],
       [
-        "Set how it fits",
-        "Fill crops the edges to cover the size, and you can move the crop. Fit keeps the whole picture on a colour you choose."
+        "Adjust the sizes and fit",
+        "Tick more sizes or type your own width and height. Fill crops the edges and you can move the crop; Fit keeps the whole picture on a colour you choose. The previews on the right show every size."
       ],
       [
         "Download",
-        "Download all the sizes together as a ZIP."
+        "Download all the sizes together as a ZIP, or share the ZIP."
       ]
     ],
     "gif-maker": [

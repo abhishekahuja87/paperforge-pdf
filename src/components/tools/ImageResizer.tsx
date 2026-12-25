@@ -1,7 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { ColorField } from '../common/ColorPicker';
-import { AlertCircle, Download, LoaderCircle, Maximize2, RotateCcw } from 'lucide-react';
-import { FileDropZone } from '../common/FileDropZone';
+import { Download, LoaderCircle, Maximize2 } from 'lucide-react';
+import { MakerSection } from '../common/MakerSection';
+import { StarterChoices, starterSummary } from '../common/StarterChoices';
+import { ToolNotes } from '../common/ToolNotes';
+import { ConfirmButton } from './shared/ConfirmButton';
+import { MediaLayout, MediaPanel, mediaSecond } from './media/MediaLayout';
+import { panelMain } from './devtools/DevLayout';
+import { PhotoFileList, PhotoStart, PhotoThumb } from './photo/PhotoKit';
 import { formatBytes } from '../../lib/browserTools';
 import { saveBlob } from '../../lib/images/canvas';
 import { toFile } from '../../lib/share/shareFile';
@@ -12,6 +18,7 @@ import { resizeImageToTarget, type ResizeFit, type ResizeToTargetResult } from '
 
 const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 const MAX_EXACT_SIDE = 8000;
+const ACCEPT = '.png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp';
 
 interface ResizedImage extends ResizeToTargetResult {
   file: File;
@@ -38,7 +45,7 @@ export const ImageResizer: React.FC<ImageResizerProps> = ({ defaultMaxKb = 100, 
   const [width, setWidth] = useState(String(initial?.width ?? 600));
   const [height, setHeight] = useState(String(initial?.height ?? 600));
   const [background, setBackground] = useState('#ffffff');
-  const [activePreset, setActivePreset] = useState(initial?.id ?? '');
+  const [, setActivePreset] = useState(initial?.id ?? '');
   const [fit, setFit] = useState<ResizeFit>('crop');
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState('');
@@ -104,10 +111,24 @@ export const ImageResizer: React.FC<ImageResizerProps> = ({ defaultMaxKb = 100, 
     }
   };
 
+  /** The size presets as Quick start choices, after "Any photo" (a size limit only), which is how the page opens. */
+  const starters = [
+    { id: 'any', label: `Any photo, under ${defaultMaxKb} KB`, hint: 'Keeps the shape and makes the file smaller than the limit. Change the limit in step 3.' },
+    ...PHOTO_PRESETS.map((preset) => ({ id: preset.id, label: preset.label, hint: `${preset.label}, up to ${preset.maxKb} KB, cropped to fill. Forms differ and change, so always follow the size and KB limit written on yours.` })),
+  ];
+  const matches = (preset: PhotoPreset) => useExact && unit === preset.unit && width === String(preset.width) && height === String(preset.height) && maxKb === String(preset.maxKb) && fit === 'crop' && (preset.unit === 'px' || dpi === String(preset.dpi));
+  const chosen = !useExact && maxKb === String(defaultMaxKb) && minKb === '' ? 'any' : PHOTO_PRESETS.find(matches)?.id ?? '';
+  const pickStarter = (id: string) => {
+    const preset = PHOTO_PRESETS.find((item) => item.id === id);
+    if (preset) { applyPreset(preset); setMinKb(''); return; }
+    setActivePreset(''); setUseExact(false); setMaxKb(String(defaultMaxKb)); setMinKb(''); clearResults();
+  };
+
   const reset = () => {
     setFiles([]);
     clearResults();
     setError('');
+    pickStarter(initial?.id ?? 'any');
   };
 
   const applyPreset = (preset: PhotoPreset) => {
@@ -124,170 +145,159 @@ export const ImageResizer: React.FC<ImageResizerProps> = ({ defaultMaxKb = 100, 
   const pixelsW = toPixels(Number(width), unit, Number(dpi));
   const pixelsH = toPixels(Number(height), unit, Number(dpi));
 
-  const field = 'mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm';
+  const field = 'mt-1.5 min-h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm';
 
+  if (files.length === 0) return <PhotoStart accept={ACCEPT} multiple onFiles={addFiles} disabled={isProcessing} error={error} />;
+
+  const first = results[enlarged ?? 0] ?? results[0];
   return (
-    <section className="mx-auto min-w-0 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
-      <div className="space-y-4">
-        <FileDropZone
-          accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
-          multiple
-          disabled={isProcessing}
-          onFiles={addFiles}
-        />
-        {error && <p role="alert" className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs leading-relaxed text-rose-800"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{error}</p>}
-        {files.length > 0 && (
-          <div className="space-y-4">
-            <div className="rounded-xl border border-indigo-100 bg-indigo-50/50 p-3">
-              <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">Tap the size your form asks for</h3>
-              <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Photo size presets">
-                {PHOTO_PRESETS.map((preset) => (
-                  <button key={preset.id} type="button" aria-pressed={activePreset === preset.id} disabled={isProcessing} onClick={() => applyPreset(preset)} className={`min-h-10 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition disabled:opacity-50 ${activePreset === preset.id ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
-                    {preset.label}, up to {preset.maxKb} KB
-                  </button>
-                ))}
-              </div>
-              <p className="mt-1.5 text-xs text-slate-500">These are commonly requested sizes. Forms differ and change, so always follow the size and KB limit written on yours; you can edit every value below.</p>
-            </div>
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-sm font-semibold text-slate-700">{files.length} image{files.length === 1 ? '' : 's'} selected</p>
-              <button type="button" onClick={reset} disabled={isProcessing} className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-indigo-600 disabled:cursor-not-allowed disabled:opacity-50"><RotateCcw className="h-3.5 w-3.5" />Start over</button>
-            </div>
-            <ul className="max-h-40 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-200">
-              {files.map((file, index) => (
-                <li key={`${file.name}-${index}`} className="flex items-center justify-between gap-3 px-3 py-2 text-xs">
-                  <span className="min-w-0 truncate font-medium text-slate-700">{file.name}</span>
-                  <span className="shrink-0 text-slate-400">{formatBytes(file.size)}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="grid gap-4 rounded-xl bg-slate-50 p-4 sm:grid-cols-2">
+    <MediaLayout
+      options={<>
+        <MakerSection step={1} title="Quick start: the size your form asks for" summary={starterSummary(starters, chosen)} openAlways openOnDesktop rememberAs="resize-start">
+          <StarterChoices starters={starters} active={chosen} onPick={pickStarter} />
+        </MakerSection>
+        <MakerSection step={2} title="Your images" summary={`${files.length} image${files.length === 1 ? '' : 's'} · ${formatBytes(files.reduce((sum, file) => sum + file.size, 0))}`} openAlways openOnDesktop rememberAs="resize-files">
+          <PhotoFileList files={files} accept={ACCEPT} onAdd={addFiles} disabled={isProcessing} />
+        </MakerSection>
+        <MakerSection step={3} title="File size limit" summary={`${minKb ? `${minKb} to ` : 'Up to '}${maxKb} KB`} openOnDesktop rememberAs="resize-limit">
+          <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          <label className="text-xs font-semibold text-slate-700 sm:col-span-2">
+            Maximum file size (KB)
+            <input type="number" inputMode="numeric" min={5} max={20000} value={maxKb} disabled={isProcessing} onChange={(event) => { setMaxKb(event.target.value); clearResults(); }} className={field} />
+            <span className="mt-1 block font-normal text-slate-500">The output is a JPG at or under this size whenever that is possible.</span>
+          </label>
+          <label className="text-xs font-semibold text-slate-700 sm:col-span-2">
+            At least (KB, optional)
+            <input type="number" inputMode="numeric" min={0} max={20000} value={minKb} placeholder="No minimum" disabled={isProcessing} onChange={(event) => { setMinKb(event.target.value); clearResults(); }} className={field} />
+            <span className="mt-1 block font-normal text-slate-500">For forms that say, for example, between 10 KB and 20 KB. A small or plain picture is saved at a higher quality, and if it is still too small, blank data is added inside the file to reach the minimum. The picture itself does not change.</span>
+          </label>
+          <div className="flex flex-wrap gap-2 sm:col-span-2" role="group" aria-label="Common file size limits">
+            {[20, 30, 50, 100, 200].map((kb) => (
+              <button key={kb} type="button" aria-pressed={maxKb === String(kb)} disabled={isProcessing} onClick={() => { setMaxKb(String(kb)); clearResults(); }} className={`min-h-10 rounded-lg border px-3 text-xs font-semibold ${maxKb === String(kb) ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
+                {kb} KB
+              </button>
+            ))}
+          </div>
+          </div>
+        </MakerSection>
+        <MakerSection step={4} title="Exact width and height" summary={useExact ? `${width} × ${height} ${unit}${Number.isFinite(pixelsW) && unit !== 'px' ? ` (${pixelsW} × ${pixelsH} px)` : ''}` : 'Keep the shape'} openOnDesktop rememberAs="resize-exact">
+          <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 sm:col-span-2">
+            <input type="checkbox" checked={useExact} disabled={isProcessing} onChange={(event) => { setUseExact(event.target.checked); clearResults(); }} className="h-4 w-4 accent-orange-700" />
+            Set an exact width and height
+          </label>
+          <label className="flex items-center gap-3 text-xs font-semibold text-slate-700 sm:col-span-2">
+            Background colour (for transparent areas{useExact ? ' and white borders' : ''})
+            <ColorField value={background} onChange={(hex) => { setBackground(hex); clearResults(); }} label="Background colour" className="h-10 w-12" disabled={isProcessing} />
+          </label>
+          {useExact && (
+            <>
+              <label className="text-xs font-semibold text-slate-700">
+                Unit
+                <select value={unit} disabled={isProcessing} onChange={(event) => { setUnit(event.target.value as SizeUnit); setActivePreset(''); clearResults(); }} className={field}>
+                  <option value="px">Pixels (px)</option>
+                  <option value="mm">Millimetres (mm)</option>
+                  <option value="cm">Centimetres (cm)</option>
+                  <option value="in">Inches (in)</option>
+                </select>
+              </label>
+              {unit !== 'px' ? (
+                <label className="text-xs font-semibold text-slate-700">
+                  Resolution (DPI)
+                  <input type="number" inputMode="numeric" min={50} max={1200} value={dpi} disabled={isProcessing} onChange={(event) => { setDpi(event.target.value); clearResults(); }} className={field} />
+                  <span className="mt-1 block font-normal text-slate-500">300 DPI is common for printed photos</span>
+                </label>
+              ) : <div className="hidden sm:block" />}
+              <label className="text-xs font-semibold text-slate-700">
+                Width ({unit})
+                <input type="number" inputMode="decimal" step="any" min={0} value={width} disabled={isProcessing} onChange={(event) => { setWidth(event.target.value); setActivePreset(''); clearResults(); }} className={field} />
+              </label>
+              <label className="text-xs font-semibold text-slate-700">
+                Height ({unit})
+                <input type="number" inputMode="decimal" step="any" min={0} value={height} disabled={isProcessing} onChange={(event) => { setHeight(event.target.value); setActivePreset(''); clearResults(); }} className={field} />
+              </label>
+              <p className="text-xs text-slate-600 sm:col-span-2" aria-live="polite">Output size: <strong>{Number.isFinite(pixelsW) && Number.isFinite(pixelsH) ? `${pixelsW} × ${pixelsH} px` : '—'}</strong></p>
               <label className="text-xs font-semibold text-slate-700 sm:col-span-2">
-                Maximum file size (KB)
-                <input type="number" inputMode="numeric" min={5} max={20000} value={maxKb} disabled={isProcessing} onChange={(event) => { setMaxKb(event.target.value); clearResults(); }} className={field} />
-                <span className="mt-1 block font-normal text-slate-500">The output is a JPG at or under this size whenever that is possible.</span>
+                If the shape is different
+                <select value={fit} disabled={isProcessing} onChange={(event) => { setFit(event.target.value as ResizeFit); clearResults(); }} className={field}>
+                  <option value="crop">Crop to fill the size (centered)</option>
+                  <option value="contain">Fit inside with white borders</option>
+                  <option value="stretch">Stretch to the size (may distort)</option>
+                </select>
               </label>
-              <label className="text-xs font-semibold text-slate-700 sm:col-span-2">
-                At least (KB, optional)
-                <input type="number" inputMode="numeric" min={0} max={20000} value={minKb} placeholder="No minimum" disabled={isProcessing} onChange={(event) => { setMinKb(event.target.value); clearResults(); }} className={field} />
-                <span className="mt-1 block font-normal text-slate-500">For forms that say, for example, between 10 KB and 20 KB. A small or plain picture is saved at a higher quality, and if it is still too small, blank data is added inside the file to reach the minimum. The picture itself does not change.</span>
-              </label>
-              <div className="flex flex-wrap gap-2 sm:col-span-2" role="group" aria-label="Common file size limits">
-                {[20, 30, 50, 100, 200].map((kb) => (
-                  <button key={kb} type="button" aria-pressed={maxKb === String(kb)} disabled={isProcessing} onClick={() => { setMaxKb(String(kb)); clearResults(); }} className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-semibold ${maxKb === String(kb) ? 'border-indigo-400 bg-indigo-50 text-indigo-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
-                    {kb} KB
-                  </button>
-                ))}
-              </div>
-              <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 sm:col-span-2">
-                <input type="checkbox" checked={useExact} disabled={isProcessing} onChange={(event) => { setUseExact(event.target.checked); clearResults(); }} className="h-4 w-4 accent-indigo-600" />
-                Set an exact width and height
-              </label>
-              <label className="flex items-center gap-3 text-xs font-semibold text-slate-700 sm:col-span-2">
-                Background colour (for transparent areas{useExact ? ' and white borders' : ''})
-                <ColorField value={background} onChange={(hex) => { setBackground(hex); clearResults(); }} label="Background colour" className="h-9 w-12" disabled={isProcessing} />
-              </label>
-              {useExact && (
-                <>
-                  <label className="text-xs font-semibold text-slate-700">
-                    Unit
-                    <select value={unit} disabled={isProcessing} onChange={(event) => { setUnit(event.target.value as SizeUnit); setActivePreset(''); clearResults(); }} className={field}>
-                      <option value="px">Pixels (px)</option>
-                      <option value="mm">Millimetres (mm)</option>
-                      <option value="cm">Centimetres (cm)</option>
-                      <option value="in">Inches (in)</option>
-                    </select>
-                  </label>
-                  {unit !== 'px' ? (
-                    <label className="text-xs font-semibold text-slate-700">
-                      Resolution (DPI)
-                      <input type="number" inputMode="numeric" min={50} max={1200} value={dpi} disabled={isProcessing} onChange={(event) => { setDpi(event.target.value); clearResults(); }} className={field} />
-                      <span className="mt-1 block font-normal text-slate-500">300 DPI is common for printed photos</span>
-                    </label>
-                  ) : <div className="hidden sm:block" />}
-                  <label className="text-xs font-semibold text-slate-700">
-                    Width ({unit})
-                    <input type="number" inputMode="decimal" step="any" min={0} value={width} disabled={isProcessing} onChange={(event) => { setWidth(event.target.value); setActivePreset(''); clearResults(); }} className={field} />
-                  </label>
-                  <label className="text-xs font-semibold text-slate-700">
-                    Height ({unit})
-                    <input type="number" inputMode="decimal" step="any" min={0} value={height} disabled={isProcessing} onChange={(event) => { setHeight(event.target.value); setActivePreset(''); clearResults(); }} className={field} />
-                  </label>
-                  <p className="text-xs text-slate-600 sm:col-span-2" aria-live="polite">Output size: <strong>{Number.isFinite(pixelsW) && Number.isFinite(pixelsH) ? `${pixelsW} × ${pixelsH} px` : '—'}</strong></p>
-                  <label className="text-xs font-semibold text-slate-700 sm:col-span-2">
-                    If the shape is different
-                    <select value={fit} disabled={isProcessing} onChange={(event) => { setFit(event.target.value as ResizeFit); clearResults(); }} className={field}>
-                      <option value="crop">Crop to fill the size (centered)</option>
-                      <option value="contain">Fit inside with white borders</option>
-                      <option value="stretch">Stretch to the size (may distort)</option>
-                    </select>
-                  </label>
-                </>
-              )}
-            </div>
-            <p className="text-xs leading-relaxed text-slate-500">
-              {useExact
-                ? 'With an exact size, only the quality is lowered to reach the file-size limit. If the limit cannot be reached at that size, you will be told.'
-                : 'Without an exact size, quality is lowered first and the picture is scaled down in small steps only if that is not enough. Proportions are kept.'}
-            </p>
-
-            <button type="button" onClick={() => void run()} disabled={isProcessing} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:cursor-not-allowed disabled:opacity-50">
-              {isProcessing ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Maximize2 className="h-4 w-4" />}
-              {isProcessing ? 'Resizing…' : `Resize ${files.length} image${files.length === 1 ? '' : 's'}`}
+            </>
+          )}
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-slate-500">
+            {useExact
+              ? 'With an exact size, only the quality is lowered to reach the file-size limit. If the limit cannot be reached at that size, you will be told.'
+              : 'Without an exact size, quality is lowered first and the picture is scaled down in small steps only if that is not enough. Proportions are kept.'}
+          </p>
+        </MakerSection>
+        <ToolNotes folded items={[
+          'Processing happens in this browser using canvas. Your photos are never uploaded, and the original files are not changed.',
+          'The output is always a JPG. Transparent areas become the background colour in step 4 (white unless you change it).',
+          'The size presets are commonly requested sizes. Forms differ and change, so always follow the size and KB limit written on yours.',
+        ]} />
+      </>}
+      panel={(
+        <MediaPanel
+          title={results.length ? 'Your result' : 'Live preview'}
+          status={`${files.length} image${files.length === 1 ? '' : 's'} · up to ${maxKb} KB`}
+          error={error || undefined}
+          action={(
+            <button type="button" onClick={() => void run()} disabled={isProcessing} className={panelMain}>
+              {isProcessing ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Maximize2 className="h-4 w-4" aria-hidden="true" />}
+              {isProcessing ? 'Resizing…' : results.length ? 'Resize again' : `Resize ${files.length} image${files.length === 1 ? '' : 's'}`}
             </button>
-
+          )}
+          extras={<>
             {results.length > 0 && (
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">Results</h3>
-                  {results.length > 1 && (
-                    <button type="button" onClick={() => results.forEach((item) => saveBlob(item.blob, generateFileName('resized', 'jpg', { base: item.file.name })))} className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"><Download className="h-3.5 w-3.5" />Download all</button>
-                  )}
-                </div>
-                {results.map((result, index) => {
-                  const outputName = generateFileName('resized', 'jpg', { base: result.file.name });
-                  return (
-                    <div key={`${result.file.name}-${index}`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-3">
-                      <div className="flex min-w-0 items-center gap-3">
-                        <button type="button" onClick={() => setEnlarged(enlarged === index ? null : index)} aria-expanded={enlarged === index} aria-label={`${enlarged === index ? 'Hide' : 'Show'} full-size preview of ${outputName}`} className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200">
-                          <img src={result.previewUrl} alt="" className="h-14 w-14 rounded-lg border border-slate-200 bg-white object-contain" />
-                        </button>
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-semibold text-slate-800">{outputName}</p>
-                          <p className="mt-1 text-xs text-slate-500">{result.width} × {result.height} px · {formatBytes(result.file.size)} → {formatBytes(result.blob.size)} · quality {Math.round(result.quality * 100)}%</p>
-                          <p className={`mt-1 text-xs font-semibold ${result.reachedTarget ? 'text-emerald-700' : 'text-amber-700'}`}>
-                            {result.reachedTarget ? (minBytes ? `Between ${minKb} and ${maxKb} KB` : `Under ${maxKb} KB`) : `Could not reach ${maxKb} KB. Raise the limit${useExact ? ' or use a smaller width and height' : ''}.`}
-                          </p>
-                          {result.padded && <p className="mt-1 text-xs text-slate-500">Blank data was added inside the file to reach {minKb} KB; the picture is unchanged.</p>}
-                          <ul className="mt-1 flex flex-wrap gap-x-3 text-xs text-slate-600" aria-label="Checks against your settings">
-                            <li>{result.reachedTarget ? '✓' : '✗'} Size {formatBytes(result.blob.size)} of {maxKb} KB</li>
-                            {minBytes > 0 && <li>{result.blob.size >= minBytes ? '✓' : '✗'} At least {minKb} KB</li>}
-                            {useExact && <li>{result.width === pixelsW && result.height === pixelsH ? '✓' : '✗'} Exactly {pixelsW} × {pixelsH} px</li>}
-                            <li>✓ JPG</li>
-                          </ul>
-                        </div>
+              <div className="max-h-64 space-y-2 overflow-y-auto">
+              {results.map((result, index) => {
+                const outputName = generateFileName('resized', 'jpg', { base: result.file.name });
+                return (
+                  <div key={`${result.file.name}-${index}`} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <button type="button" onClick={() => setEnlarged(index)} aria-pressed={(enlarged ?? 0) === index} aria-label={`Show ${outputName} in the preview`} className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200">
+                        <img src={result.previewUrl} alt="" className="h-14 w-14 rounded-lg border border-slate-200 bg-white object-contain" />
+                      </button>
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-semibold text-slate-800">{outputName}</p>
+                        <p className="mt-1 text-xs text-slate-500">{result.width} × {result.height} px · {formatBytes(result.file.size)} → {formatBytes(result.blob.size)} · quality {Math.round(result.quality * 100)}%</p>
+                        <p className={`mt-1 text-xs font-semibold ${result.reachedTarget ? 'text-emerald-700' : 'text-amber-700'}`}>
+                          {result.reachedTarget ? (minBytes ? `Between ${minKb} and ${maxKb} KB` : `Under ${maxKb} KB`) : `Could not reach ${maxKb} KB. Raise the limit${useExact ? ' or use a smaller width and height' : ''}.`}
+                        </p>
+                        {result.padded && <p className="mt-1 text-xs text-slate-500">Blank data was added inside the file to reach {minKb} KB; the picture is unchanged.</p>}
+                        <ul className="mt-1 flex flex-wrap gap-x-3 text-xs text-slate-600" aria-label="Checks against your settings">
+                          <li>{result.reachedTarget ? '✓' : '✗'} Size {formatBytes(result.blob.size)} of {maxKb} KB</li>
+                          {minBytes > 0 && <li>{result.blob.size >= minBytes ? '✓' : '✗'} At least {minKb} KB</li>}
+                          {useExact && <li>{result.width === pixelsW && result.height === pixelsH ? '✓' : '✗'} Exactly {pixelsW} × {pixelsH} px</li>}
+                          <li>✓ JPG</li>
+                        </ul>
                       </div>
-                      <div className="flex shrink-0 flex-wrap items-center gap-2">
-                        <button type="button" onClick={() => saveBlob(result.blob, outputName)} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"><Download className="h-3.5 w-3.5" />Download</button>
-                        <ShareFileButton getFile={() => toFile(result.blob, outputName)} />
-                      </div>
-                      {enlarged === index && (
-                        <div className="w-full rounded-lg border border-slate-200 bg-slate-50 p-2">
-                          <img src={result.previewUrl} alt={`Full-size preview of ${outputName}`} className="mx-auto max-h-96 max-w-full object-contain" />
-                          <p className="mt-1 text-center text-xs text-slate-500">Shown at {result.width} × {result.height} px. Check that the face or signature is clear before you upload.</p>
-                        </div>
-                      )}
                     </div>
-                  );
-                })}
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      <button type="button" onClick={() => saveBlob(result.blob, outputName)} className={mediaSecond}><Download className="h-4 w-4" aria-hidden="true" />Download</button>
+                      <ShareFileButton iconOnly className={mediaSecond} getFile={() => toFile(result.blob, outputName)} />
+                    </div>
+                  </div>
+                );
+              })}
               </div>
             )}
+            <div className="flex flex-wrap items-center gap-2">
+              {results.length > 1 && <button type="button" onClick={() => results.forEach((item) => saveBlob(item.blob, generateFileName('resized', 'jpg', { base: item.file.name })))} className={mediaSecond}><Download className="h-4 w-4" aria-hidden="true" />Download all</button>}
+              <span className="ml-auto"><ConfirmButton label="Start again" onConfirm={reset} disabled={isProcessing} /></span>
+            </div>
+          </>}
+        >
+          <div className="flex min-h-48 items-center justify-center">
+            <PhotoThumb file={first ? first.blob : files[0]!} alt={first ? 'The first resized image' : 'The first chosen image'} className="max-h-56" />
           </div>
-        )}
-      </div>
-      <p className="mt-5 border-t border-slate-100 pt-4 text-center text-xs text-slate-400">Processing happens in this browser using canvas. Output is JPG, transparent areas become white, and original files are not changed.</p>
-    </section>
+        </MediaPanel>
+      )}
+    />
   );
 };
 
