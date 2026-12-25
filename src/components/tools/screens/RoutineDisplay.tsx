@@ -122,7 +122,7 @@ export const RoutineDisplay: React.FC = () => {
             page={{ index: shownIndex, count: slides.length, onChange: setShown }}
             summary={steps.length === 0 ? 'Add some steps to start.' : `${steps.length} ${steps.length === 1 ? 'step' : 'steps'}, about ${formatDuration(totalSeconds(slides))} in all.`}
             action={<ShowButton onClick={() => setPlaying(true)} disabled={steps.length === 0} label="Start routine" icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
-            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(SETS[0]!.id); setShown(0); }} disabled={active === SETS[0]!.id} />}
+            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS }); setActive(SETS[0]!.id); setShown(0); }} disabled={active === SETS[0]!.id && !saved.logo} />}
           />
         )}
       />

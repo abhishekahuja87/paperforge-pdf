@@ -56,7 +56,7 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
   const [message, setMessage] = useState('');
   const update = (patch: Partial<MealSettings>) => { setSettings((current) => ({ ...current, ...patch })); setIndex(0); };
 
-  const [brand, setBrand] = useBrand();
+  const [brand, setBrand, clearBrand] = useBrand();
   const built = useMemo(() => buildMealPages(settings), [settings]);
   const pages = useMemo(() => applyBrand(built, brand), [built, brand]);
   const current = pages[Math.min(index, pages.length - 1)];
@@ -263,7 +263,7 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
               />
             )}
             fullView={<SheetPreview sheet={current} id="meal-full" pageLabel={null} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact slim onClear={() => { clearSaved(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact slim onClear={() => { clearSaved(); clearBrand(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="meal-print" className="mx-auto w-full max-w-3xl">
               <SheetPreview sheet={current} id="meal-svg" pageLabel={null} desktopHeight={PREVIEW_HEIGHT} />

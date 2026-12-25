@@ -109,7 +109,7 @@ export const SpellingBee: React.FC = () => {
             page={{ index: shownIndex, count: previewSlides.length, onChange: setShown }}
             summary={words.length === 0 ? 'Add some words to start.' : `${words.length} ${words.length === 1 ? 'word' : 'words'}, ${saved.auto ? 'moves on by itself' : 'moves when you click'}.`}
             action={<ShowButton onClick={start} disabled={words.length === 0} label="Start the bee" icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
-            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(LISTS[0]!.id); setShown(0); }} disabled={active === LISTS[0]!.id && saved.mode === DEFAULTS.mode} />}
+            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS }); setActive(LISTS[0]!.id); setShown(0); }} disabled={active === LISTS[0]!.id && saved.mode === DEFAULTS.mode && !saved.logo} />}
           />
         )}
       />

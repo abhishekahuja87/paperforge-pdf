@@ -1,3 +1,4 @@
+import { StartAgainBoundary } from '../common/StartAgain';
 import React, { useEffect, useRef, useState } from 'react';
 import { AdBanner } from '../common/AdBanner';
 import { PageMetadata } from '../common/PageMetadata';
@@ -131,7 +132,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
 
 
         {/* Main Tool Functional Area */}
-        <div lang={controlsLanguage} className={isWorkshop ? `tool-workshop-controls mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? widePage : 'max-w-3xl'}` : 'w-full'}>{children}</div>
+        <div lang={controlsLanguage} className={isWorkshop ? `tool-workshop-controls mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? widePage : 'max-w-3xl'}` : 'w-full'}><StartAgainBoundary>{children}</StartAgainBoundary></div>
 
 
         {/* Everything foldable sits in one accordion. A guide lists the written sections together with its

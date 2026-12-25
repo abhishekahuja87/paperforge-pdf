@@ -1139,5 +1139,49 @@
         }
       }
     ]
-  }
+  },
+  "wheel": [
+    {
+      "id": "names",
+      "label": "Class names",
+      "hint": "Six sample names; type your own over them. Names stay on the wheel after they win.",
+      "text": "Asha\nRahul\nMeera\nKabir\nIsha\nVikram",
+      "remove": false
+    },
+    {
+      "id": "turns",
+      "label": "Take turns",
+      "hint": "Six sample names, and each winner comes off the wheel, so everyone gets a turn once.",
+      "text": "Asha\nRahul\nMeera\nKabir\nIsha\nVikram",
+      "remove": true
+    },
+    {
+      "id": "yesno",
+      "label": "Yes or no",
+      "hint": "A quick decision: Yes, No and Maybe.",
+      "text": "Yes\nNo\nMaybe\nYes\nNo\nMaybe",
+      "remove": false
+    },
+    {
+      "id": "numbers",
+      "label": "Numbers 1 to 10",
+      "hint": "Pick a number from 1 to 10.",
+      "text": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+      "remove": false
+    },
+    {
+      "id": "prizes",
+      "label": "Prize wheel",
+      "hint": "Prizes for a stall or a party; each prize comes off once won.",
+      "text": "Chocolate\nPen\nSticker\nTry again\nKeychain\nBig prize",
+      "remove": true
+    },
+    {
+      "id": "food",
+      "label": "What to eat",
+      "hint": "Cannot decide on dinner? Spin for it.",
+      "text": "Pizza\nBiryani\nDosa\nNoodles\nThali\nSandwich",
+      "remove": false
+    }
+  ]
 }

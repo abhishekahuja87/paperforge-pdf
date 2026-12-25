@@ -64,7 +64,7 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
   };
   // Only how the sheet looks is kept in this browser (paper, colour, font, binding). Names, medicines and doctors are never saved.
   const [settings, setSettings, clearLook] = useSavedLook<CareSettings, (typeof CARE_LOOK)[number]>('mdu_saved_care_look_v1', make, CARE_LOOK);
-  const [brand, setBrand] = useBrand();
+  const [brand, setBrand, clearBrand] = useBrand();
   const [index, setIndex] = useState(0);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -280,7 +280,7 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
               />
             )}
             fullView={<SheetPreview sheet={current} id="care-full" pageLabel={null} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact slim onClear={() => { clearLook(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact slim onClear={() => { clearLook(); clearBrand(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="care-print" className="mx-auto w-full max-w-3xl">
               <SheetPreview sheet={current} id="care-svg" pageLabel={null} desktopHeight={PREVIEW_HEIGHT} />

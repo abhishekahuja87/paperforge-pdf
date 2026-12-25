@@ -172,7 +172,7 @@ export const ExamHall: React.FC = () => {
             preview={<ExamPreview saved={saved} minutes={minutes} />}
             summary={`${minutes} minutes${warn ? `, amber for the last ${warn}` : ''}. ${saved.startMode === 'clock' ? `Counts down to ${time12(saved.startTime)} first.` : 'Starts the moment you press.'}`}
             action={<ShowButton onClick={start} disabled={saved.startMode === 'clock' && !clockStart} label="Start the exam screen" icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
-            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(null); }} disabled={saved.title === DEFAULTS.title && saved.minutes === DEFAULTS.minutes && saved.rules === DEFAULTS.rules && saved.subject === DEFAULTS.subject} />}
+            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS }); setActive(null); }} disabled={saved.title === DEFAULTS.title && saved.minutes === DEFAULTS.minutes && saved.rules === DEFAULTS.rules && saved.subject === DEFAULTS.subject && !saved.logo} />}
           />
         )}
       />
