@@ -5,6 +5,7 @@ import { useLocation } from 'react-router-dom';
 import { useToolContent } from '../../locales/contentLoader';
 import { AccordionList } from './AccordionList';
 import { FoldToggle } from './FoldToggle';
+import { useGuideLook } from './GuideLookTrial';
 import { GuideRegistryContext } from './guideRegistry';
 import { useArticleSections } from './ToolArticle';
 import { LinkedText } from './LinkedText';
@@ -50,6 +51,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
     : steps;
   const stepsLanguage = hasLocalizedSteps ? i18n.language : contentLanguage;
   const isWorkshop = appearance === 'workshop';
+  const look = useGuideLook();
   const articleSections = useArticleSections(guideId);
   const { setGuideShowsArticle, wide: wideGuide = false, full: fullGuide = false } = useContext(GuideRegistryContext);
   // Other tools named in the text are linked once; the tool's own page is never linked to itself.
@@ -75,6 +77,8 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
         children: <p><LinkedText pieces={linkPieces(faq.answer, { auto: true, seen, exclude: pathname })} /></p>,
       })),
     ];
+    const articleItems = items.filter((item) => item.level === 2);
+    const questionItems = items.filter((item) => item.level === 3);
     // One column: steps (three across when wide, four steps in one row on a wide page), then the accordion, then the privacy note.
     return (
       <div className={`@container mx-auto w-full ${fullGuide ? 'max-w-[96vw]' : wideGuide ? widePage : 'max-w-3xl'}`}>
@@ -82,6 +86,31 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
           {displayedSteps.length > 0 && (
             <section aria-label={t('howToUse')} className="space-y-2">
               <h2 className="px-1 text-lg font-bold tracking-tight text-stone-900">{t('howToUse')}</h2>
+              {look === 'surface' ? (
+                // B: the steps share one white card, split by thin lines instead of four separate boxes.
+                <ol lang={stepsLanguage} className={`grid divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white @xl:grid-cols-3 @xl:divide-x @xl:divide-y-0 ${displayedSteps.length === 4 ? "@3xl:grid-cols-4" : ""}`}>
+                  {displayedSteps.map((step, index) => (
+                    <li key={step.title} className="p-5">
+                      <p className="flex items-center gap-2.5 text-sm font-extrabold text-stone-900"><span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-orange-100 text-xs font-bold text-orange-800">{index + 1}</span>{step.title}</p>
+                      <p className="mt-2 text-[13px] leading-6 text-stone-600">{step.description}</p>
+                    </li>
+                  ))}
+                </ol>
+              ) : look === 'stepper' ? (
+                // C: a step line: orange numbers joined by a thin line across the top, no boxes, on the page background.
+                <ol lang={stepsLanguage} className={`grid gap-6 @xl:grid-cols-3 @xl:gap-5 ${displayedSteps.length === 4 ? "@3xl:grid-cols-4" : ""}`}>
+                  {displayedSteps.map((step, index) => (
+                    <li key={step.title} className="relative">
+                      <div className="flex items-center gap-3">
+                        <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-700 text-sm font-bold text-white">{index + 1}</span>
+                        {index < displayedSteps.length - 1 && <span aria-hidden="true" className="hidden h-px flex-1 bg-orange-200 @xl:block" />}
+                      </div>
+                      <p className="mt-3 text-sm font-extrabold text-stone-900">{step.title}</p>
+                      <p className="mt-1 text-[13px] leading-6 text-stone-600">{step.description}</p>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
               <ol lang={stepsLanguage} className={`grid gap-3 @xl:grid-cols-3 ${displayedSteps.length === 4 ? "@3xl:grid-cols-4" : ""}`}>
                 {displayedSteps.map((step, index) => (
                   // The number and title share the top line; the description runs below from the card's left edge, under the
@@ -95,15 +124,35 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
                   </li>
                 ))}
               </ol>
+              )}
             </section>
           )}
-          {items.length > 0 && (
+          {look === 'stepper' && items.length > 0 && (
+            <>
+              {articleItems.length > 0 && (
+                <section aria-label={t('guideAndQuestions', { defaultValue: 'About this tool and questions' })} className="space-y-2">
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="px-1 text-lg font-bold tracking-tight text-stone-900">{t('aboutThisTool', { defaultValue: 'About this tool' })}</h2>
+                    <FoldToggle />
+                  </div>
+                  <AccordionList items={articleItems} lang={contentLanguage} columns={wideGuide} />
+                </section>
+              )}
+              {questionItems.length > 0 && (
+                <section aria-label={t('commonQuestions', { defaultValue: 'Common questions' })} className="space-y-2">
+                  <h2 className="px-1 text-lg font-bold tracking-tight text-stone-900">{t('commonQuestions', { defaultValue: 'Common questions' })}</h2>
+                  <AccordionList items={questionItems} lang={contentLanguage} surface />
+                </section>
+              )}
+            </>
+          )}
+          {look !== 'stepper' && items.length > 0 && (
             <section aria-label={t('guideAndQuestions', { defaultValue: 'About this tool and questions' })} className="space-y-2">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="px-1 text-lg font-bold tracking-tight text-stone-900">{t('guideAndQuestions', { defaultValue: 'About this tool and questions' })}</h2>
                 <FoldToggle />
               </div>
-              <AccordionList items={items} lang={contentLanguage} columns={wideGuide} />
+              <AccordionList items={items} lang={contentLanguage} columns={wideGuide} surface={look === 'surface'} />
             </section>
           )}
         </div>
