@@ -1926,3 +1926,4 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Good to know (end of the options) is open on a laptop and closed on a phone; its heading is the same height as the numbered section headings.
 - [ ] How to use (any tool): each step card has the number and title on the first line, and the description starts directly under the number at the card's left edge, on a laptop and a phone.
 - [ ] How to use, About this tool and questions, Related tools (any tool): separate cards as before; step numbers are soft orange circles; question titles bold, answers in a softer grey.
+- [ ] Printable Paper Maker history: pick Lined, Dot grid, Music staff, Graph; Back three times shows Music staff, Dot grid, Lined (address and heading follow), Forward shows Dot grid. Lined, Isometric, Habit tracker then Back twice shows Isometric then Lined without the page jumping. Refresh keeps the paper shown. Ctrl-click a style opens it in a new tab.

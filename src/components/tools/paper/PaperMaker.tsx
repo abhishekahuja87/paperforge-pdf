@@ -1,5 +1,5 @@
-import React, { useMemo, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FolderOpen, Save } from 'lucide-react';
 import { SelectField } from '../../common/CalcKit';
 import { ChoiceButtons, CopyButton, fieldClass } from '../../common/FieldKit';
@@ -93,6 +93,19 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
     const base = carry ? { ...DEFAULT_SETTINGS, page: carry.page, pages: carry.pages, landscape: carry.landscape, binding: carry.binding, bindingAlternate: carry.bindingAlternate } : DEFAULT_SETTINGS;
     return forStyle(base, carry?.style ?? initialStyle ?? DEFAULT_SETTINGS.style);
   }, LOOK_KEYS, !arrivedByLink);
+  // Each paper picked is its own step in the browser history (25 Dec; it used to replace the current step, so Back
+  // skipped every paper). Back and Forward between styles that share one address show that step's paper again.
+  const navigate = useNavigate();
+  const entryStyle = (location.state as { carry?: Carry } | null)?.carry?.style ?? initialStyle ?? DEFAULT_SETTINGS.style;
+  const seenEntry = useRef(location.key);
+  useEffect(() => {
+    // The step the page opened on keeps what it opened with (a shared link or saved look may hold another paper).
+    if (seenEntry.current === location.key) return;
+    seenEntry.current = location.key;
+    setSettings((current) => (current.style === entryStyle ? current : forStyle(current, entryStyle)));
+    // Only a new history step should switch the paper, not every change of settings.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key]);
   const [side, setSide] = useState<'front' | 'back'>('front');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -174,11 +187,16 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
                     key={item.id}
                     to={target}
                     state={kindLinkState(carry)}
-                    replace
                     aria-current={on ? 'true' : undefined}
                     onClick={(event) => {
-                      // Same address: just switch the paper here, without reloading the page.
-                      if (target === location.pathname) { event.preventDefault(); setSettings((current) => forStyle(current, item.id)); showPreviewSoon('paper-print'); }
+                      // A new tab or window (Ctrl, Cmd, Shift or middle click) opens the link as usual.
+                      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      event.preventDefault();
+                      if (on) return;
+                      // Note the paper shown now on the current step, so Back returns to it, then add a step for the new one.
+                      navigate({ pathname: location.pathname, search: location.search, hash: location.hash }, { replace: true, state: kindLinkState({ ...carry, style: settings.style }) });
+                      if (target === location.pathname) { setSettings((current) => forStyle(current, item.id)); showPreviewSoon('paper-print'); }
+                      navigate(target, { state: kindLinkState(carry) });
                     }}
                     className={`rounded-lg border px-3 py-2 text-left transition ${on ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
