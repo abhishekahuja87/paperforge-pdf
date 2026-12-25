@@ -1924,3 +1924,4 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Other tools: text boxes and dropdowns look the same, 2px shorter; the calligraphy and planner makers keep their old preview buttons and fit at 768 tall.
 - [ ] Printable Paper Maker breadcrumb: "All tools › Printable Sheets, Planners and Templates › Printable Paper Maker" above the title with a green "Stays in your browser" pill at the right of the same row; All tools opens the home page and the topic opens its page. On a phone the last step is hidden and the pill sits below the trail, no sideways scroll.
 - [ ] Good to know (end of the options) is open on a laptop and closed on a phone; its heading is the same height as the numbered section headings.
+- [ ] How to use (any tool): each step card has the number and title on the first line, and the description starts directly under the number at the card's left edge, on a laptop and a phone.
