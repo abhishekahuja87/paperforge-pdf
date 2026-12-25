@@ -39,6 +39,12 @@
   }
 }
 
+/* Small drop-down menus (ToolMoreMenu): fade in and drop a few pixels. */
+@keyframes menu-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
 @keyframes display-slide-fade {
   from { opacity: 0.25; }
   to { opacity: 1; }
