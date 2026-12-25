@@ -1917,3 +1917,8 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Focus mode button has a focus-frame icon, different from the Full screen arrows.
 - [ ] Printable Paper Maker at 1920, 1440, 1366 and 1024 wide (and in focus mode): the logo's left edge lines up with the title, and the Explore tools menu's right edge with the preview's right edge. Other tool pages keep their header as before.
 - [ ] Printable Paper Maker at 1440: Download PDF, Print and Start again are 40 px, as tall as the choice and Save settings buttons; section 4 shows the colours on one line with Lines beside them and the six fonts on one line below; How to use shows its four steps in one row. At 1366 and on the meal and planner makers, colours, Lines and fonts stack, each on one line. No sideways scroll at 375.
+
+### Sizes, corners and spacing (2026-12-25)
+- [ ] Printable Paper Maker at 1440: every button, select and text box in the tool is 40px tall (Download, Print, Start again, choices, Save settings, Page size, Corner label) and Pin, Focus mode, ⋯ and Full screen are 36px; all have 8px corners. Sections are 12px apart; the preview panel has 16px padding.
+- [ ] At 1366x768 and 1280x720 the preview panel ends 16px above the window bottom; in focus mode the options and the preview end on the same line.
+- [ ] Other tools: text boxes and dropdowns look the same, 2px shorter; the calligraphy and planner makers keep their old preview buttons and fit at 768 tall.

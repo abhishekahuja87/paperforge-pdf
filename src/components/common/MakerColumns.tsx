@@ -13,6 +13,6 @@ export const MakerColumns: React.FC<{ left: React.ReactNode; right: React.ReactN
 );
 
 /** The options column of a maker: step 1 across the top, then the two stacks, then anything wide (such as typed dishes). */
-export const optionsColumn = 'order-2 min-w-0 space-y-2.5 lg:order-1';
+export const optionsColumn = 'order-2 min-w-0 space-y-3 lg:order-1';
 
 export default MakerColumns;

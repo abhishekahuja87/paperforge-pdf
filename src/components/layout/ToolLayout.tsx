@@ -3,6 +3,7 @@ import { AdBanner } from '../common/AdBanner';
 import { PageMetadata } from '../common/PageMetadata';
 import { ArrowLeft, Focus } from 'lucide-react';
 import { ToolMoreMenu } from '../common/ToolMoreMenu';
+import { toolbarButton } from '../../lib/ui/controls';
 import { Link, useLocation } from 'react-router-dom';
 import { ToolArticle } from '../common/ToolArticle';
 import { RelatedTools } from '../common/RelatedTools';
@@ -112,7 +113,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
               <button
                 type="button"
                 onClick={() => setFocus(true)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition hover:border-stone-500 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 print:hidden"
+                className={toolbarButton}
               >
                 <Focus className="h-3.5 w-3.5" aria-hidden="true" />
                 {t('focusMode', { defaultValue: 'Focus mode' })}

@@ -28,4 +28,4 @@ export const PINNED_PAGE = 'relative lg:[&>*:not(.tool-workshop-controls)]:pr-[2
 /** The maker's preview column on a pinned page: from the top of the page down to its bottom. */
 export const PINNED_COLUMN = 'lg:absolute lg:bottom-8 lg:right-4 lg:w-[26rem] print:static';
 /** Height of the page drawing on a pinned page, so the panel ends about 16px above the bottom of the window. */
-export const PINNED_PREVIEW_HEIGHT = 'calc(100vh - 16.5rem)';
+export const PINNED_PREVIEW_HEIGHT = 'calc(100vh - 17.125rem)';

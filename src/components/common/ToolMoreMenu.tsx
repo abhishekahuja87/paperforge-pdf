@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Check, Ellipsis, Flag, Lightbulb, Link2, Share2 } from 'lucide-react';
 import { copyText } from '../../lib/browserTools';
+import { toolbarButton } from '../../lib/ui/controls';
 
-const headerButton = 'inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs font-semibold text-stone-700 transition hover:border-stone-500 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 print:hidden';
 const item = 'flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13px] font-medium text-stone-700 outline-none transition hover:bg-stone-100 hover:text-stone-900 focus-visible:bg-stone-100 focus-visible:text-stone-900';
 const icon = 'h-4 w-4 shrink-0 text-stone-400';
 
@@ -57,7 +57,7 @@ export const ToolMoreMenu: React.FC<{ title: string }> = ({ title }) => {
 
   return (
     <div ref={box} className="relative print:hidden">
-      <button ref={trigger} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="menu" aria-label="More" title="Share or report" className={`${headerButton} ${open ? 'border-stone-500 bg-stone-100 text-stone-900' : ''}`}>
+      <button ref={trigger} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="menu" aria-label="More" title="Share or report" className={`${toolbarButton} w-9 px-0 ${open ? 'border-stone-500 bg-stone-100 text-stone-900' : ''}`}>
         <Ellipsis className="h-4 w-4" aria-hidden="true" />
       </button>
       {open && (

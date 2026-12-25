@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { usePinnedPreview } from '../../lib/ui/pageWidth';
 import { ChevronLeft, ChevronRight, Download, Maximize2, Printer, X } from 'lucide-react';
 
 /** Space kept for the sticky site header plus a small gap. The header is about 57 px tall. */
@@ -28,7 +29,7 @@ interface Props {
   controls?: React.ReactNode;
 }
 
-const pagerButton = 'inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white disabled:opacity-40';
+const pagerButton = 'inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white disabled:opacity-40';
 
 /**
  * The page on its own over the whole window: a dark backdrop, the page as large as fits, the page size, Previous and
@@ -97,14 +98,16 @@ const FullView: React.FC<{ size: string; page?: Props['page']; onClose: () => vo
  * window, because a sticky box taller than the window scrolls away and hid its own label.
  */
 export const MakerPreview: React.FC<Props> = ({ size, page, children, actions, extras, notes, fullView, controls }) => {
+  // Pinned pages use the size scale in lib/ui/controls.ts: 16px inside the panel, 12px between its rows (trial, 25 Dec).
+  const pinned = usePinnedPreview();
   const [full, setFull] = useState(false);
   const closeFull = React.useCallback(() => setFull(false), []);
   return (
   // h-full: the wrapper fills the tall grid column, which is the room the sticky panel moves in.
   <div className="space-y-3 lg:h-full">
-    <div className={`space-y-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky ${STICKY_TOP} lg:z-10 print:static`}>
+    <div className={`${pinned ? 'space-y-3 p-4' : 'space-y-2.5 p-3'} rounded-xl border border-slate-200 bg-white shadow-sm lg:sticky ${STICKY_TOP} lg:z-10 print:static`}>
       {/* One row on a computer. On a narrow phone with large text, the pager and Full screen move together to the next line instead of squeezing. */}
-      <div className="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1.5 text-[11px] text-slate-600">
+      <div className={`flex ${pinned ? 'min-h-9' : 'min-h-8'} flex-wrap items-center gap-x-2 gap-y-1.5 text-[11px] text-slate-600`}>
         <span className="flex min-w-0 items-center gap-2">
           {/* Plain bold green, with a pulsing dot, so people see at once that the page below follows their choices. */}
           <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-emerald-700">
@@ -116,15 +119,15 @@ export const MakerPreview: React.FC<Props> = ({ size, page, children, actions, e
         <span className="ml-auto flex shrink-0 items-center gap-1.5">
         {controls}
         {fullView && (
-          <button type="button" onClick={() => setFull(true)} aria-label="Full screen" title="See the page on its own, as large as your screen allows" className="order-2 inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">
+          <button type="button" onClick={() => setFull(true)} aria-label="Full screen" title="See the page on its own, as large as your screen allows" className={`order-2 inline-flex ${pinned ? 'h-9' : 'h-8'} shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100`}>
             <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" /><span className="hidden sm:inline">Full screen</span>
           </button>
         )}
         {page && page.count > 1 && (
           <span className="flex shrink-0 items-center gap-1">
-            <button type="button" aria-label="Previous page" disabled={page.index === 0} onClick={() => page.onChange(Math.max(0, page.index - 1))} className={pagerButton}><ChevronLeft className="h-4 w-4" aria-hidden="true" /></button>
+            <button type="button" aria-label="Previous page" disabled={page.index === 0} onClick={() => page.onChange(Math.max(0, page.index - 1))} className={pinned ? pagerButton : pagerButton.replace('h-9 w-9', 'h-8 w-8')}><ChevronLeft className="h-4 w-4" aria-hidden="true" /></button>
             <span className="tabular-nums" aria-label={`Page ${Math.min(page.index, page.count - 1) + 1} of ${page.count}`}><span className="sm:hidden lg:inline">{Math.min(page.index, page.count - 1) + 1} / {page.count}</span><span className="hidden sm:inline lg:hidden">Page {Math.min(page.index, page.count - 1) + 1} of {page.count}</span></span>
-            <button type="button" aria-label="Next page" disabled={page.index >= page.count - 1} onClick={() => page.onChange(Math.min(page.count - 1, page.index + 1))} className={pagerButton}><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
+            <button type="button" aria-label="Next page" disabled={page.index >= page.count - 1} onClick={() => page.onChange(Math.min(page.count - 1, page.index + 1))} className={pinned ? pagerButton : pagerButton.replace('h-9 w-9', 'h-8 w-8')}><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
           </span>
         )}
         </span>
@@ -159,15 +162,15 @@ export const MakerActions: React.FC<{ onDownload: () => void; busy?: boolean; pa
   // form one outlined button split by a line, a few pixels to its right. Give the ShareFileButton `joinedIconButton`.
   // 40px tall like the choice and Save settings buttons in the options (trial 25 Dec; was 48px, then 44px).
   // Pair it with <ClearSavedButton compact slim /> so Start again matches.
-  <div className="flex min-h-10 items-stretch gap-1.5">
-    <button type="button" onClick={onDownload} disabled={busy || disabled} className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white shadow-sm hover:bg-orange-800 disabled:opacity-60">
+  <div className="flex min-h-10 items-stretch gap-2">
+    <button type="button" onClick={onDownload} disabled={busy || disabled} className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white shadow-sm hover:bg-orange-800 disabled:opacity-60">
       <MainIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
       {/* With several pages the word Download goes (the icon says it), so the page count always fits: "PDF (18 pages)", or just "18" on a narrow phone. */}
       <span className="truncate">{busy ? 'Building...' : mainLabel ?? (pages > 1 ? 'PDF' : 'Download PDF')}</span>
       {!busy && pages > 1 && <span className="shrink-0 rounded-full bg-white/20 px-2 py-0.5 text-xs font-semibold tabular-nums">{pages}<span className="max-[359px]:hidden"> {countLabel}</span></span>}
     </button>
     {(onPrint || share) && (
-      <div role="group" aria-label="Print or share" className="flex shrink-0 divide-x divide-slate-300 overflow-hidden rounded-xl border border-slate-300 shadow-sm">
+      <div role="group" aria-label="Print or share" className="flex shrink-0 divide-x divide-slate-300 overflow-hidden rounded-lg border border-slate-300 shadow-sm">
         {onPrint && <button type="button" onClick={onPrint} className={joinedIconButton} title="Print the page shown" aria-label="Print"><Printer className="h-4 w-4" aria-hidden="true" /></button>}
         {share}
       </div>

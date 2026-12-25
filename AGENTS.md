@@ -94,6 +94,31 @@ Every tool page follows the same design. It was settled through the printables, 
 - **Multi-mode tools** (such as the GPA calculator's modes) are written as hooks that return their parts, so the page is drawn once and the cursor stays in the field being typed in.
 - **Check the whole category, not just one page.** When the owner asks to fix one tool for one of these rules, fix every tool in the category the same way, so the pages stay symmetrical in look, options and width.
 
+**6. Sizes, corners and spacing: one scale, no new numbers.**
+Every tool page uses the same few sizes, so buttons, fields and gaps line up and the page looks calm and professional. The scale lives in `src/lib/ui/controls.ts`; reuse its classes and the shared pieces (`fieldClass`, `ChoiceButtons`, `MakerActions`, `ClearSavedButton`, `MakerSection`, `toolbarButton`) instead of writing your own.
+
+| What | Size | Tailwind |
+|---|---|---|
+| Fields, choices and action buttons inside a tool (Download, Print, Start again, Save settings) | 40px tall | `min-h-10` |
+| Small tool buttons (Pin, Focus mode, the ⋯ menu, Full screen, page arrows) | 36px tall | `h-9` (`toolbarButton`) |
+| Corners of every button, field and chip | 8px | `rounded-lg` |
+| Corners of sections and the preview panel | 12px | `rounded-xl` |
+| Text on the one main button and in typed fields | 14px | `text-sm` (main button bold) |
+| Text on every other button and chip | 12px semibold | `text-xs font-semibold` |
+| Labels / hints under a field | 12px semibold / 11px | `text-xs font-semibold` / `text-[11px] text-slate-500` |
+| Padding inside sections and the preview panel | 16px | `p-4` / `px-4 pb-4` |
+| Between sections, and between stacked fields | 12px | `space-y-3` / `gap-y-3` |
+| Between two columns of fields | 24px | `gap-x-6` |
+| Between buttons in a row | 8px | `gap-2` |
+| From a label to its control | 6px | `mb-1.5` / `mt-1.5` |
+
+- Never mix heights in one row: a button next to a field is 40px like the field.
+- Never use `rounded-md`, `rounded-xl` or `rounded-2xl` on a control, or `py-2.5`, `min-h-11` or `min-h-12` to make one button stand out. The main button stands out by colour (orange, bold), not by size.
+- Tiles that hold content, such as the paper-style cards, may be taller than 40px, but use the same corners, border and text sizes.
+- On a phone the same sizes apply; 40px is the smallest tap target inside a tool.
+- Before a PR, measure on the page: every button, select and input in the tool is 40px or 36px tall with 8px corners (TESTING.md, "Sizes, corners and spacing").
+- Status: the whole scale is on Printable Paper Maker (pinned preview, 25 Dec). Fields (`fieldClass`, CalcKit inputs), the title-row buttons and the gap between sections already use it on every page. The 40px preview buttons, 16px panel padding and 36px Full screen button reach the other makers with the pinned layout, one category at a time.
+
 ## Tool text is loaded one tool at a time
 
 Guide steps, questions and articles are not one big file. `src/locales/contentIndex.generated.ts` says which text files hold each tool's text, and a tool page loads only those. Never edit that file by hand and never import `locales/content.ts` or `locales/english.ts` from app code. After you add or change a text pack, run `node scripts/build-content-index.mjs` (`pnpm run dev` and `pnpm run build` do it for you). The build runs `scripts/check-content-split.mjs`, which fails when the loader and `content.ts` disagree. Read the text with `useToolContent` or `usePageGuideContent`, which always call React `use()`; do not add an early return that skips it.
