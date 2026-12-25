@@ -22,7 +22,7 @@ export const ENTRIES: SiteUpdate[] = [
     path: '/',
     tool: 'All tools',
     title: 'Share and Report moved into a small menu at the top',
-    summary: 'Buttons and boxes now share one height and corner size, so tool pages look tidier. How to use steps now line their text up under the step number. The "Found this useful?" box under each tool is gone. Share this tool and Report a problem now sit in the ⋯ button beside Pin and Focus mode, and Focus mode has its own icon so it no longer looks like Full screen.',
+    summary: 'Buttons and boxes now share one height and corner size, so tool pages look tidier. How to use steps line their text up under soft orange numbers, and questions are easier to scan. The "Found this useful?" box under each tool is gone. Share this tool and Report a problem now sit in the ⋯ button beside Pin and Focus mode, and Focus mode has its own icon so it no longer looks like Full screen.',
   },
   {
     date: '2026-12-25',

@@ -3,7 +3,6 @@ import { AdBanner } from '../common/AdBanner';
 import { PageMetadata } from '../common/PageMetadata';
 import { ArrowLeft, Focus } from 'lucide-react';
 import { ToolCrumbs } from '../common/ToolCrumbs';
-import { GuideLookSwitcher } from '../common/GuideLookTrial';
 import { ToolMoreMenu } from '../common/ToolMoreMenu';
 import { toolbarButton } from '../../lib/ui/controls';
 import { Link, useLocation } from 'react-router-dom';
@@ -156,7 +155,6 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
                 </div>
               )}
               <RelatedTools id={pathname.replace(/^\/+|\/+$/g, '')} />
-              {import.meta.env.DEV && pinned && <GuideLookSwitcher />}
             </div>
           </GuideRegistryContext.Provider>
         )}
