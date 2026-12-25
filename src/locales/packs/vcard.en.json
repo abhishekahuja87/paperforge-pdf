@@ -3,19 +3,19 @@
     "vcard-to-csv-converter": [
       [
         "Choose your .vcf files",
-        "Pick one or several vCard files exported from a phone, Google Contacts, iCloud or Outlook. Large files are read in pieces with a progress bar."
+        "Pick one or several vCard files exported from a phone, Google Contacts, iCloud or Outlook, or try the sample address book. Large files are read in pieces with a progress bar."
       ],
       [
-        "Check what was found",
-        "See how many contacts were read, how many have a phone or an email, and how many duplicates will be removed."
+        "Pick a starter",
+        "Contacts for Excel, Phone list, Email list, For Google or Outlook import, or Full backup sets the columns and clean-up in one tap."
       ],
       [
-        "Choose columns and clean-up",
-        "Pick the groups of columns you want, decide whether several phones go in separate columns or one cell, and tidy phone numbers or sort by last name if you like."
+        "Adjust columns and clean-up",
+        "Turn kinds of columns on or off, put several phones in separate columns or one cell, remove duplicates, tidy phone numbers or sort by last name. You can add more files at any time."
       ],
       [
         "Download Excel or CSV",
-        "Check the preview, then download an .xlsx file or a CSV. Both open in Excel, Google Sheets, Numbers and LibreOffice."
+        "The preview beside the options shows the first rows as you change them. Download an .xlsx file or a CSV; both open in Excel, Google Sheets, Numbers and LibreOffice."
       ]
     ]
   },
@@ -55,6 +55,10 @@
         [
           "Why does the Excel file have several sheets?",
           "Excel holds about 1,048,576 rows per sheet. Larger lists are split across sheets in one workbook. CSV is always a single file."
+        ],
+        [
+          "What do the starters do?",
+          "Each one sets the columns and the clean-up for a common job. Phone list keeps only names and tidied numbers in one cell each; Email list keeps names and emails; For Google or Outlook import keeps every field and removes duplicates; Full backup keeps everything exactly as it is. Change any option afterwards."
         ],
         [
           "Is my information uploaded or stored?",

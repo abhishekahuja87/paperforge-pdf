@@ -19,6 +19,20 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/time-zone-converter',
+    tool: 'Time Zone Converter',
+    title: 'Ready-made zone sets, and the clocks stay in view',
+    summary: 'Pick India and the US, the Gulf, Europe or Asia-Pacific in one tap, and see every clock beside the options while you drag the time. The page no longer scrolls sideways on a phone.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/vcard-to-csv-converter',
+    tool: 'VCF to CSV and Excel Converter',
+    title: 'Starters for phone and email lists, and a live preview',
+    summary: 'Try a sample address book, pick Contacts for Excel, Phone list, Email list, an import file or a full backup, and watch the preview change beside the options. Add more files without starting over.',
+  },
+  {
+    date: '2026-12-25',
     path: '/bill-splitter',
     tool: 'Bill Splitter',
     title: 'Quick start, and who pays whom stays in view',

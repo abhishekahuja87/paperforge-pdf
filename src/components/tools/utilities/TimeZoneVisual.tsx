@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { SLOTS, dayOffset, handAngles, kindOfHour, localParts, minutesOf, overlapSlots, shiftDate, slotStrip, timeOf, type HourKind } from '../../../lib/utilities/timeZoneVisual';
+import { SLOTS, dayOffset, handAngles, kindOfHour, localParts, minutesOf, overlapSlots, slotStrip, timeOf, type HourKind } from '../../../lib/utilities/timeZoneVisual';
 
 interface Row { zone: string; label: string; time: string; date: string }
 interface Props {
@@ -9,7 +9,6 @@ interface Props {
   fromLabel: string;
   date: string;
   time: string;
-  onDate: (date: string) => void;
   onTime: (time: string) => void;
   rows: Row[];
   /** Zone of each row, used for its strip. */
@@ -47,8 +46,29 @@ const Clock: React.FC<{ hour: number; minute: number }> = ({ hour, minute }) => 
   );
 };
 
-/** Pictures for the same result the table shows: clocks, a half-hour strip per zone with a cursor you can drag, and an overlap bar. */
-export const TimeZoneVisual: React.FC<Props> = ({ instant, dayStart, fromLabel, date, time, onDate, onTime, rows, zones }) => {
+/** One clock per zone, with its time, date, a next or previous day badge and whether it is working hours. For the result panel. */
+export const TimeZoneClocks: React.FC<{ instant: Date; date: string; rows: (Row & { working: boolean })[] }> = ({ instant, date, rows }) => (
+  <ul className="grid grid-cols-[minmax(0,1fr)] gap-2">
+    {rows.map((row) => {
+      const parts = localParts(instant, row.zone);
+      const badge = dayBadge(dayOffset(instant, row.zone, date));
+      return (
+        <li key={row.zone} className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-2">
+          {parts && <Clock hour={parts.hour} minute={parts.minute} />}
+          <span className="min-w-0 flex-1 text-xs">
+            <span className="block truncate font-semibold text-slate-800">{row.label}</span>
+            <span className="text-base font-bold text-slate-900">{row.time}</span>
+            <span className="block text-slate-600">{row.date}{badge && <span className="ml-1.5 rounded bg-orange-50 px-1.5 py-0.5 font-semibold text-orange-900">{badge}</span>}</span>
+          </span>
+          <span className={`shrink-0 text-xs font-semibold ${row.working ? 'text-emerald-700' : 'text-slate-500'}`}>{row.working ? 'Working hours' : 'Outside work'}</span>
+        </li>
+      );
+    })}
+  </ul>
+);
+
+/** The same day as a half-hour strip per zone, with a line you can drag, and the hours when everyone is at work. */
+export const TimeZoneVisual: React.FC<Props> = ({ instant, dayStart, fromLabel, date, time, onTime, rows, zones }) => {
   const strips = zones.map((zone) => slotStrip(dayStart, zone));
   const overlap = overlapSlots(strips);
   const minutes = minutesOf(time);
@@ -65,36 +85,11 @@ export const TimeZoneVisual: React.FC<Props> = ({ instant, dayStart, fromLabel, 
   };
 
   return (
-    <div className="mt-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => onDate(shiftDate(date, -1))} className="min-h-10 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Previous day</button>
-        <span className="text-xs font-semibold text-slate-800">{date} in {fromLabel}</span>
-        <button type="button" onClick={() => onDate(shiftDate(date, 1))} className="min-h-10 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Next day</button>
-      </div>
-
-      <h3 className="mt-4 text-sm font-semibold text-slate-900">Clocks</h3>
-      <ul className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {rows.map((row) => {
-          const parts = localParts(instant, row.zone);
-          const badge = dayBadge(dayOffset(instant, row.zone, date));
-          return (
-            <li key={row.zone} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-2">
-              {parts && <Clock hour={parts.hour} minute={parts.minute} />}
-              <span className="min-w-0 text-xs">
-                <span className="block truncate font-semibold text-slate-800">{row.label}</span>
-                <span className="text-base font-bold text-orange-800">{row.time}</span>
-                <span className="block text-slate-600">{row.date}{badge && <span className="ml-1.5 rounded bg-orange-100 px-1.5 py-0.5 font-semibold text-orange-900">{badge}</span>}</span>
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-
-      <h3 className="mt-5 text-sm font-semibold text-slate-900">The day, half an hour at a time</h3>
-      <p className="mt-1 text-xs text-slate-500">Each strip is the same 24 hours, from midnight to midnight in {fromLabel}. Each thin box is half an hour, with the local hour written at the start of each hour. Drag the orange line, or use the slider below, to choose the time. A small date marks where a new day starts in that zone.</p>
+    <div>
+      <p className="text-xs text-slate-500">Each strip is the same 24 hours, from midnight to midnight in {fromLabel}. Each thin box is half an hour, with the local hour written at the start of each hour. Drag the orange line, or use the slider below, to choose the time. A small date marks where a new day starts in that zone.</p>
       <div
         ref={area}
-        className="relative mt-3 touch-pan-y select-none"
+        className="relative mt-3 touch-pan-y select-none overflow-x-clip"
         onPointerDown={(event) => { dragging.current = true; event.currentTarget.setPointerCapture(event.pointerId); moveTo(event.clientX); }}
         onPointerMove={(event) => { if (dragging.current) moveTo(event.clientX); }}
         onPointerUp={() => { dragging.current = false; }}
@@ -122,7 +117,9 @@ export const TimeZoneVisual: React.FC<Props> = ({ instant, dayStart, fromLabel, 
                   ))}
                 </div>
                 <div className="relative h-4 text-[10px] font-semibold text-orange-800">
-                  {midnight > 0 && <span className="absolute top-0.5 whitespace-nowrap" style={{ left: `${(midnight / SLOTS) * 100}%` }}>| new day</span>}
+                  {midnight > 0 && (midnight / SLOTS < 0.75
+                    ? <span className="absolute top-0.5 whitespace-nowrap" style={{ left: `${(midnight / SLOTS) * 100}%` }}>| new day</span>
+                    : <span className="absolute top-0.5 whitespace-nowrap" style={{ right: `${100 - (midnight / SLOTS) * 100}%` }}>new day |</span>)}
                 </div>
               </div>
             );

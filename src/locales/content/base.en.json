@@ -855,6 +855,10 @@
           "It says whether the converted time is between 9 am and 6 pm in that place, as a quick guide for scheduling a meeting."
         ],
         [
+          "Can I compare India with the US, the Gulf or Europe in one tap?",
+          "Yes. Quick start fills in the zones for India and the world, India and the US, India, UK and Europe, India and the Gulf, or India and Asia-Pacific. Add or remove any zone afterwards, and the clocks beside the options update at once."
+        ],
+        [
           "Is my information sent anywhere?",
           "No. Everything runs in your browser. Nothing you enter is uploaded to {{siteName}}; the page still loads advertising and other resources from the network."
         ]

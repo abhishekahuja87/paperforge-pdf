@@ -1973,15 +1973,19 @@ Age, date difference, percentage, discount, unit converter, number to words, BMI
 - [ ] Bill splitter: "Trip: who paid what" opens group mode with expenses as step 2, people step 3, balances step 4; the panel shows who pays whom, Download picture, Share, Copy picture, Copy as text, Print.
 - [ ] 375px: no sideways scroll.
 
+### Time zone and vCard converters (25 Dec)
+- [ ] Time zone: opens on "India and the world"; each zone set lights only itself; clocks in the Live result panel; the day strips (step 4) drag the time; no sideways scroll at 375px (the "new day" mark flips to the left near the right edge).
+- [ ] vCard: start card with "Try a sample address book"; after reading, Quick start (Contacts for Excel chosen), files with Add another file, Columns, Clean-up; preview, Download Excel, Share, Download CSV and Start again in the panel.
+
 ### Tools still on their own layout (no right-hand result panel yet, 25 Dec sweep)
 
 Swept every tool page in the sitemap at 1366x768 and 375px. 421 tool pages: 271 have the pinned panel. These 150 do not, and move to the family layout one category at a time (trial tool first):
 
 - **File tools that show the panel only after a file is chosen** (expected; check with a file): the PDF tools (merge, split, rotate, compress, images to PDF, delete pages, page numbers, watermark, crop, sanitize, n-up, protect, flatten, unlock, PDF to images, extract text, organize, sign, fill, make fillable, smart split, Bates, resize page size, booklet, grayscale, extract images, redact, compare, inspect, PDF table to Excel, WhatsApp chat to PDF, digitize documents, master document studio, document scanner), the audio tools, background remover, GIF maker, bulk image tools, remove photo location, QR scanner.
-- **Converters still to move:** time zone converter, JSON viewer, JSON to CSV, vCard to CSV. (Age, date difference, percentage, discount, unit converter, number to words, BMI and bill splitter moved to the calculator layout on 25 Dec.)
+- **Everyday calculators and converters:** all moved to the calculator layout on 25 Dec. JSON viewer and JSON to CSV show their panel once JSON is loaded (like the file tools).
 - **Photo and image:** image compressor, converter and resizer (narrow pages), passport photo sheet, photo grid splitter, photo collage, photo name and date strip, social image resizer, screenshot redactor, signature maker.
 - **QR and sharing:** QR code, Wi-Fi QR, vCard QR, barcode, WhatsApp link.
 - **Sports and fitness:** the 12 court size pages, the 13 round robin and knockout pages, tournament fixtures, exercise library, workout planner, weekly workout plans, workout log, one rep max, running pace, cricket scorer, quick scoreboard, match score keeper, run rate, player auction board.
 - **Kids lessons** (own lesson layout by design): learn the clock, money shop, shadow explorer, carrying, borrowing, long multiplication, long division, solar system explorer.
 - **Others:** display studio, POS invoice studio, password-protected document maker and lock a file (custom grid; the document maker also scrolls sideways at 1366px, which was already so before this change), secret santa, random name picker, random team generator, MyDailyUtils desk.
-- [ ] Already scrolling sideways before 25 Dec (left for a later fix): time zone converter at 375px (the day strips), player auction board at 375px (the tab row), password-protected document maker at 1366px and 375px.
+- [ ] Already scrolling sideways before 25 Dec (left for a later fix): player auction board at 375px (the tab row), password-protected document maker at 1366px and 375px.

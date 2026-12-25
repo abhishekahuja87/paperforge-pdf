@@ -1581,5 +1581,74 @@
         "mode": "group"
       }
     }
+  ],
+  "vcard": [
+    {
+      "id": "excel",
+      "label": "Contacts for Excel",
+      "hint": "Names, company, phones, emails, addresses and birthdays, each phone in its own column, duplicates removed, sorted by last name."
+    },
+    {
+      "id": "phones",
+      "label": "Phone list",
+      "hint": "Just names and phone numbers, tidied, with all of a person's numbers in one cell. Good for printing or a WhatsApp broadcast list."
+    },
+    {
+      "id": "emails",
+      "label": "Email list",
+      "hint": "Just names and email addresses, for a mailing list or a newsletter tool."
+    },
+    {
+      "id": "import",
+      "label": "For Google or Outlook import",
+      "hint": "Every field with duplicates removed and phones kept exactly as written, so the list imports cleanly elsewhere."
+    },
+    {
+      "id": "backup",
+      "label": "Full backup",
+      "hint": "Every field including categories and notes, nothing removed or changed."
+    }
+  ],
+  "timezone": [
+    {
+      "id": "world",
+      "label": "India and the world",
+      "hint": "India, UTC, New York and London: the usual mix for a call across continents.",
+      "values": {
+        "targets": "Asia/Kolkata,UTC,America/New_York,Europe/London"
+      }
+    },
+    {
+      "id": "us",
+      "label": "India and the US",
+      "hint": "India with the US east coast, central and west coast, for calls with American teams.",
+      "values": {
+        "targets": "Asia/Kolkata,America/New_York,America/Chicago,America/Los_Angeles"
+      }
+    },
+    {
+      "id": "europe",
+      "label": "India, UK and Europe",
+      "hint": "India, London, Berlin and Paris.",
+      "values": {
+        "targets": "Asia/Kolkata,Europe/London,Europe/Berlin,Europe/Paris"
+      }
+    },
+    {
+      "id": "gulf",
+      "label": "India and the Gulf",
+      "hint": "India, Dubai, Riyadh and Doha, for family and work in the Gulf.",
+      "values": {
+        "targets": "Asia/Kolkata,Asia/Dubai,Asia/Riyadh,Asia/Qatar"
+      }
+    },
+    {
+      "id": "asia",
+      "label": "India and Asia-Pacific",
+      "hint": "India, Singapore, Tokyo and Sydney.",
+      "values": {
+        "targets": "Asia/Kolkata,Asia/Singapore,Asia/Tokyo,Australia/Sydney"
+      }
+    }
   ]
 }
