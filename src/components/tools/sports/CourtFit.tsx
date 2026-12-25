@@ -31,10 +31,10 @@ const CourtFit: React.FC<{ onOpen: (sportId: string, variantId: string) => void 
   const row = (r: (typeof results)[number], ok: boolean) => {
     const label = `${sportsText[r.sport.id].name}: ${sportsText[r.sport.id].variants[r.variant.id]}`;
     return (
-      <li key={`${r.sport.id}-${r.variant.id}`} className="rounded-xl border border-slate-200 bg-white p-3 text-xs">
+      <li key={`${r.sport.id}-${r.variant.id}`} className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <p className="font-semibold text-slate-900">{label}{ok && r.count > 1 ? <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] text-emerald-800">{r.count} {ui.courts}</span> : null}</p>
-          <button type="button" onClick={() => onOpen(r.sport.id, r.variant.id)} className="min-h-9 rounded-lg border border-slate-300 px-3 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">{ui.openIt}</button>
+          <p className="font-semibold text-slate-900">{label}{ok && r.count > 1 ? <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-800">{r.count} {ui.courts}</span> : null}</p>
+          <button type="button" onClick={() => onOpen(r.sport.id, r.variant.id)} className="min-h-10 rounded-lg border border-slate-300 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50">{ui.openIt}</button>
         </div>
         <p className="mt-1 text-slate-600">{ui.needs}: {formatLength(r.need[0])} x {formatLength(r.need[1])}</p>
         <p className={ok ? 'text-emerald-700' : 'text-rose-700'}>
@@ -63,7 +63,7 @@ const CourtFit: React.FC<{ onOpen: (sportId: string, variantId: string) => void 
             <h3 id="court-nofit" className="text-sm font-semibold text-slate-900">{ui.noFit} ({failing.length})</h3>
             <ul className="mt-2 space-y-2">{failing.map((r) => row(r, false))}</ul>
           </section>
-          <p className="text-[11px] text-slate-500">{ui.fitNote}</p>
+          <p className="text-xs text-slate-500">{ui.fitNote}</p>
         </div>
       )}
     </div>

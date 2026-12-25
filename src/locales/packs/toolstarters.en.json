@@ -2182,5 +2182,439 @@
         "size": "140x60"
       }
     }
+  ],
+  "onerepmax": [
+    {
+      "id": "bench",
+      "label": "Bench press set",
+      "hint": "80 kg for 6 reps, loaded on a 20 kg Olympic bar.",
+      "values": {
+        "unit": "kg",
+        "weight": "80",
+        "reps": "6",
+        "target": "100"
+      }
+    },
+    {
+      "id": "squat",
+      "label": "Squat set",
+      "hint": "100 kg for 5 reps, a common working set for the squat.",
+      "values": {
+        "unit": "kg",
+        "weight": "100",
+        "reps": "5",
+        "target": "120"
+      }
+    },
+    {
+      "id": "deadlift",
+      "label": "Deadlift set",
+      "hint": "120 kg for 3 reps, a heavier, lower-rep set.",
+      "values": {
+        "unit": "kg",
+        "weight": "120",
+        "reps": "3",
+        "target": "140"
+      }
+    },
+    {
+      "id": "pounds",
+      "label": "In pounds",
+      "hint": "185 lb for 5 reps, on a 45 lb bar, for gyms that use pounds.",
+      "values": {
+        "unit": "lb",
+        "weight": "185",
+        "reps": "5",
+        "target": "225"
+      }
+    }
+  ],
+  "pace": [
+    {
+      "id": "5k",
+      "label": "5K in 30 minutes",
+      "hint": "Find the pace for a 5 km run in 30 minutes, with race predictions and splits.",
+      "values": {
+        "mode": "pace",
+        "unit": "km",
+        "distance": "5",
+        "h": "0",
+        "m": "30",
+        "s": "0"
+      }
+    },
+    {
+      "id": "10k",
+      "label": "10K in an hour",
+      "hint": "Find the pace for 10 km in 60 minutes.",
+      "values": {
+        "mode": "pace",
+        "unit": "km",
+        "distance": "10",
+        "h": "1",
+        "m": "0",
+        "s": "0"
+      }
+    },
+    {
+      "id": "half",
+      "label": "Half marathon finish time",
+      "hint": "How long 21.1 km takes at 6:00 per km.",
+      "values": {
+        "mode": "time",
+        "unit": "km",
+        "distance": "21.1",
+        "pm": "6",
+        "ps": "0"
+      }
+    },
+    {
+      "id": "walk",
+      "label": "Brisk walk distance",
+      "hint": "How far you go in 45 minutes at 10:00 per km.",
+      "values": {
+        "mode": "distance",
+        "unit": "km",
+        "h": "0",
+        "m": "45",
+        "s": "0",
+        "pm": "10",
+        "ps": "0"
+      }
+    },
+    {
+      "id": "mile",
+      "label": "Mile pace",
+      "hint": "Pace for 3.1 miles (5K) in 27 minutes.",
+      "values": {
+        "mode": "pace",
+        "unit": "mi",
+        "distance": "3.1",
+        "h": "0",
+        "m": "27",
+        "s": "0"
+      }
+    }
+  ],
+  "runrate": [
+    {
+      "id": "t20",
+      "label": "T20 run chase",
+      "hint": "Chasing 180 in 20 overs, 92 after 10: the required and current run rate.",
+      "values": {
+        "tab": "chase",
+        "format": "20",
+        "target": "180",
+        "score": "92",
+        "overs": "10.0"
+      }
+    },
+    {
+      "id": "odi",
+      "label": "One-day run chase",
+      "hint": "Chasing 281 in 50 overs, 120 after 25.",
+      "values": {
+        "tab": "chase",
+        "format": "50",
+        "target": "281",
+        "score": "120",
+        "overs": "25.0"
+      }
+    },
+    {
+      "id": "t10",
+      "label": "Gully T10 chase",
+      "hint": "Chasing 110 in 10 overs, 40 after 5, for short local matches.",
+      "values": {
+        "tab": "chase",
+        "format": "10",
+        "target": "110",
+        "score": "40",
+        "overs": "5.0"
+      }
+    },
+    {
+      "id": "nrr",
+      "label": "Net run rate",
+      "hint": "Your team's net run rate across up to 12 matches, with the bowled-out rule.",
+      "values": {
+        "tab": "nrr"
+      }
+    },
+    {
+      "id": "stats",
+      "label": "Player stats",
+      "hint": "Batting average, strike rate, economy and bowling average for one player.",
+      "values": {
+        "tab": "stats"
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "league4",
+      "label": "4-team league",
+      "hint": "Every team plays every other team once: 3 rounds, 3 points for a win and 1 for a draw.",
+      "values": {
+        "teams": "4",
+        "format": "single",
+        "meets": "1",
+        "win": "3",
+        "draw": "1"
+      }
+    },
+    {
+      "id": "league6",
+      "label": "6-team league, home and away",
+      "hint": "Each pair meets twice: 10 rounds, with a points table.",
+      "values": {
+        "teams": "6",
+        "format": "single",
+        "meets": "2",
+        "win": "3",
+        "draw": "1"
+      }
+    },
+    {
+      "id": "cricket5",
+      "label": "5-team cricket league",
+      "hint": "2 points for a win and 1 for a tie or no result; one team rests each round.",
+      "values": {
+        "teams": "5",
+        "format": "single",
+        "meets": "1",
+        "win": "2",
+        "draw": "1"
+      }
+    },
+    {
+      "id": "ko8",
+      "label": "8-team knockout",
+      "hint": "Quarter-finals, semi-finals and a final. List the strongest teams first to keep them apart.",
+      "values": {
+        "teams": "8",
+        "format": "knockout",
+        "meets": "1",
+        "win": "3",
+        "draw": "1"
+      }
+    },
+    {
+      "id": "ko16",
+      "label": "16-team knockout",
+      "hint": "Four rounds to a champion, for a school or office cup.",
+      "values": {
+        "teams": "16",
+        "format": "knockout",
+        "meets": "1",
+        "win": "3",
+        "draw": "1"
+      }
+    }
+  ],
+  "fixturesPreset": [
+    {
+      "id": "league",
+      "label": "League, play once",
+      "hint": "{n} teams, each pair meets once, 3 points for a win and 1 for a draw.",
+      "values": {
+        "format": "single",
+        "meets": "1",
+        "win": "3",
+        "draw": "1"
+      }
+    },
+    {
+      "id": "home",
+      "label": "Home and away",
+      "hint": "{n} teams, each pair meets twice.",
+      "values": {
+        "format": "single",
+        "meets": "2",
+        "win": "3",
+        "draw": "1"
+      }
+    },
+    {
+      "id": "cricket",
+      "label": "Cricket points",
+      "hint": "{n} teams, once each, 2 points for a win and 1 for a tie or no result.",
+      "values": {
+        "format": "single",
+        "meets": "1",
+        "win": "2",
+        "draw": "1"
+      }
+    },
+    {
+      "id": "knockout",
+      "label": "Knockout",
+      "hint": "{n} teams in a bracket; byes are added where the number is not a power of two.",
+      "values": {
+        "format": "knockout",
+        "meets": "1",
+        "win": "3",
+        "draw": "1"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "all",
+      "label": "Every exercise",
+      "hint": "The whole library, grouped by body area.",
+      "values": {
+        "group": "all",
+        "equipment": "all",
+        "level": "all"
+      }
+    },
+    {
+      "id": "home",
+      "label": "At home, no equipment",
+      "hint": "Bodyweight moves you can do in a room, for every body area.",
+      "values": {
+        "group": "all",
+        "equipment": "bodyweight",
+        "level": "all"
+      }
+    },
+    {
+      "id": "beginner",
+      "label": "Beginner moves",
+      "hint": "Easier exercises to learn first, with any equipment.",
+      "values": {
+        "group": "all",
+        "equipment": "all",
+        "level": "beginner"
+      }
+    },
+    {
+      "id": "dumbbell",
+      "label": "Dumbbells only",
+      "hint": "Everything you can do with a pair of dumbbells.",
+      "values": {
+        "group": "all",
+        "equipment": "dumbbell",
+        "level": "all"
+      }
+    },
+    {
+      "id": "stretch",
+      "label": "Stretches",
+      "hint": "Stretches for before and after a workout.",
+      "values": {
+        "group": "stretching",
+        "equipment": "all",
+        "level": "all"
+      }
+    },
+    {
+      "id": "yoga",
+      "label": "Yoga poses",
+      "hint": "Yoga poses with step-by-step line drawings.",
+      "values": {
+        "group": "yoga",
+        "equipment": "all",
+        "level": "all"
+      }
+    }
+  ],
+  "workoutlog": [
+    {
+      "id": "squat",
+      "label": "Squat, 3 × 8",
+      "hint": "Barbell squat, three sets of 8 at 60 kg. Change the numbers to what you lifted.",
+      "values": {
+        "exercise": "barbell-squat",
+        "sets": "60x8, 60x8, 60x8"
+      }
+    },
+    {
+      "id": "bench",
+      "label": "Bench press, 3 × 8",
+      "hint": "Barbell bench press, three sets of 8 at 50 kg.",
+      "values": {
+        "exercise": "barbell-bench-press-medium-grip",
+        "sets": "50x8, 50x8, 50x8"
+      }
+    },
+    {
+      "id": "deadlift",
+      "label": "Deadlift, 3 × 5",
+      "hint": "Barbell deadlift, three sets of 5 at 80 kg.",
+      "values": {
+        "exercise": "barbell-deadlift",
+        "sets": "80x5, 80x5, 80x5"
+      }
+    },
+    {
+      "id": "row",
+      "label": "Dumbbell row, 3 × 10",
+      "hint": "One-arm dumbbell row, three sets of 10 with 15 kg.",
+      "values": {
+        "exercise": "one-arm-dumbbell-row",
+        "sets": "15x10, 15x10, 15x10"
+      }
+    },
+    {
+      "id": "pushups",
+      "label": "Push-ups, 3 sets",
+      "hint": "Body weight: write 0 as the weight, 15, 12 and 10 reps.",
+      "values": {
+        "exercise": "pushups",
+        "sets": "0x15, 0x12, 0x10"
+      }
+    }
+  ],
+  "cricketscorer": [
+    {
+      "id": "open",
+      "label": "No over limit",
+      "hint": "Score ball by ball until you stop; the run rate and partnership update as you go.",
+      "values": {
+        "overs": "0"
+      }
+    },
+    {
+      "id": "gully",
+      "label": "Gully, 5 overs",
+      "hint": "A short street match: the innings ends after 5 overs or 10 wickets.",
+      "values": {
+        "overs": "5"
+      }
+    },
+    {
+      "id": "box",
+      "label": "Box cricket, 6 overs",
+      "hint": "Six overs an innings, as in most box cricket.",
+      "values": {
+        "overs": "6"
+      }
+    },
+    {
+      "id": "t10",
+      "label": "T10",
+      "hint": "Ten overs an innings, with the projected score.",
+      "values": {
+        "overs": "10"
+      }
+    },
+    {
+      "id": "t20",
+      "label": "T20",
+      "hint": "Twenty overs an innings.",
+      "values": {
+        "overs": "20"
+      }
+    },
+    {
+      "id": "odi",
+      "label": "One day, 50 overs",
+      "hint": "Fifty overs an innings.",
+      "values": {
+        "overs": "50"
+      }
+    }
   ]
 }

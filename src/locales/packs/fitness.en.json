@@ -2,16 +2,16 @@
   "guideSteps": {
     "exercise-library": [
       [
-        "Pick a body area",
-        "Tap Chest, Back, Shoulders, Arms, Legs and glutes, Core, Cardio, Stretching or Yoga, or leave it on All to scroll through every group on one page."
+        "Pick a starter",
+        "Quick start opens on Every exercise. Tap At home, no equipment, Beginner moves, Dumbbells only, Stretches or Yoga poses to set the filters in one tap."
       ],
       [
-        "Narrow it down",
-        "Filter by equipment (none, dumbbell, barbell, machine or bands, kettlebell and ball) and by level, or search for an exercise or a muscle such as squat or biceps."
+        "Search and filter",
+        "Search for an exercise or a muscle such as squat or biceps, or choose a body area, the equipment you have and your level."
       ],
       [
-        "Watch and read",
-        "Each picture fades between the start and the end position so you can see the movement. Open \"How to do it\" for the steps."
+        "Tap an exercise",
+        "Tap any card and the panel on the right shows it large, with the picture moving between the start and end position, the muscles it works and the steps to do it."
       ],
       [
         "Plan your session",
@@ -20,92 +20,92 @@
     ],
     "workout-planner": [
       [
-        "Build a workout or start from a quick plan",
-        "Tap 5, 10, 15, 20 or 30 minutes with or without equipment and the planner fills a warm-up, a main part and a cool-down to fit the time. Or tap a quick plan such as Push day, Home, Morning yoga or Evening wind-down, or start empty and build your own."
+        "Pick a ready plan",
+        "Quick start opens on Mix day. Tap Push day, Pull day, Leg day, Full body, Home, Cardio and core, Morning yoga or Evening wind-down to fill in a warm-up, main part and cool-down."
       ],
       [
-        "Edit warm-up, main and cool-down",
-        "Add exercises from the list, move them up or down, change the note on each one, or remove them. If an exercise is not in the list, add it with your own name and a note. It shows as text without a picture."
+        "Change the exercises",
+        "Add exercises from the list to the warm-up, main part or cool-down, move them up or down, change the note on each one or remove them. Add your own exercise if it is not in the list. Build me a workout fills a plan for the minutes and equipment you have."
       ],
       [
         "Choose what the screen shows",
-        "Set the date, workout name, gym name, seconds per exercise and rest. Switch pictures, muscles, steps, countdown and next exercise on or off."
+        "Set the date, workout name, gym name, seconds per exercise and rest. Switch pictures, muscles, steps, countdown and next exercise on or off. The panel shows each slide as you change it."
       ],
       [
         "Start a view",
-        "Tap Start slideshow for one big exercise at a time, or Show all on one screen to see warm-up, main and cool-down together with small pictures and a timer on each exercise."
+        "Tap Start slideshow for one big exercise at a time, or All on one screen to see warm-up, main and cool-down together. Copy as text sends the plan to a chat."
       ]
     ],
     "weekly-workout-plans": [
       [
-        "Choose gym, home or yoga",
-        "Tap Gym for barbells, dumbbells and machines, At home for body weight and a pair of dumbbells, or Yoga for poses and stretches with no equipment."
+        "Pick a plan",
+        "Quick start lists every plan: gym, at home or yoga, for 3, 4 or 5 days a week. Three days is full body each time and suits beginners; four splits upper and lower body; five gives one muscle area a day."
       ],
       [
-        "Pick 3, 4 or 5 days",
-        "Three days is full body each time and suits beginners. Four days splits upper and lower body. Five days gives one muscle area a day plus a lighter day. The days to train on are shown under the title."
+        "Choose a day",
+        "The week lists each day with its focus and about how long it takes. Tap a day to see it in the panel."
       ],
       [
-        "Open a day and look at the moves",
-        "Each day lists a warm-up, the main moves and a cool-down, each with a picture, the muscles it works and the sets and reps or the hold time. The plan is fixed, so you can follow the same week again and again."
+        "Look at the moves",
+        "The panel lists the warm-up, main moves and cool-down with a picture, the muscles worked and the sets and reps or hold time. The plans are fixed, so you can follow the same week again and again."
       ],
       [
         "Show it or copy it",
-        "Choose Show this day on a screen to open it in the Workout Planner with timers and pictures, or copy the day or the whole week as text for a chat or a note."
+        "Tap Show this day on a screen to open it in the Workout Planner with timers and pictures, or copy the day or the whole week as text."
       ]
     ],
     "one-rep-max-and-plate-calculator": [
+      [
+        "Pick a starter",
+        "Quick start fills a typical hard set, such as a bench press, squat or deadlift. Change the weight and reps to your own."
+      ],
       [
         "Enter a hard set",
         "Type the weight you lifted and the reps you completed with good form. Sets of 2 to 10 reps give the most reliable estimate."
       ],
       [
         "Read your estimated max",
-        "The tool averages the Epley and Brzycki formulas and shows your estimated one-rep max, with each formula alongside."
+        "The panel shows your estimated one-rep max, averaged from the Epley and Brzycki formulas, and the plates for that weight on each side of the bar."
       ],
       [
         "Use the training table",
-        "The table lists the weight at 100, 95, 90 percent and lower, the reps you can usually do at that weight and the plates needed on each side of the bar."
-      ],
-      [
-        "Load any weight",
-        "In the plate calculator, type the weight on the bar, choose your bar and the tool lists the plates for each side, heaviest first."
+        "The table lists the weight at 100, 95, 90 percent and lower, the reps you can usually do there and the plates for each side. The plate calculator loads any weight on your bar."
       ]
     ],
     "running-pace-calculator": [
       [
-        "Choose what to find",
-        "Pick Find my pace, Find my finish time or Find the distance, and choose kilometres or miles."
+        "Pick a starter",
+        "Quick start fills a common run such as a 5K or 10K. Change the numbers to your own run."
       ],
       [
-        "Fill in the boxes",
-        "Enter the distance and your time, or your distance and pace, depending on the mode. Tap 5K, 10K, half marathon or marathon to fill in a common distance."
+        "Choose what to find",
+        "Pick Find my pace, Find my finish time or Find the distance, choose kilometres or miles, and fill in the boxes."
       ],
       [
         "Read your numbers",
-        "See your pace per kilometre or mile, finish time, distance and speed in kilometres or miles an hour."
+        "The panel shows your pace per kilometre or mile, finish time, distance and speed."
       ],
       [
         "Plan your race",
-        "Check the split table for a time at every kilometre or mile, and the predicted race times for other distances based on your run."
+        "Check the split table for a time at every kilometre or mile, and the predicted times for other race distances based on your run."
       ]
     ],
     "workout-log": [
       [
-        "Pick the date and exercise",
-        "Choose the day, then type part of an exercise name and pick it from the list of more than 300 exercises, stretches and yoga poses."
+        "Pick a starter",
+        "Quick start fills a common exercise and sets, such as squat 3 × 8. Change the exercise and numbers to what you did."
       ],
       [
-        "Write your sets",
-        "Type each set as weight x reps, separated by commas, for example 60x8, 60x8, 65x6. For body weight moves use 0 as the weight."
+        "Log the exercise",
+        "Choose the date and the exercise, then write each set as weight x reps, separated by commas, for example 60x8, 60x8, 65x6. For body weight moves use 0 as the weight."
       ],
       [
         "Save it",
-        "Tap Save to my log. It is saved on your device straight away and appears in your history."
+        "Tap Save to my log in the panel. It is saved on this device straight away and appears in the history."
       ],
       [
         "Watch your progress",
-        "Each exercise gets a progress line based on your best set each day, and a New best label when you beat your earlier days."
+        "Each exercise gets a progress line in the panel based on your best set each day, and a New best label when you beat your earlier days. Copy as CSV keeps a backup."
       ]
     ]
   },
@@ -162,7 +162,7 @@
         ],
         [
           "Can I show it on a gym TV or a phone?",
-          "Yes. Open the page on the screen you want, build or load the plan and choose Start slideshow for one exercise at a time, or Show all on one screen for the whole plan at once. Both go fullscreen where the browser allows it and try to keep the screen awake. Press Escape or Close to leave."
+          "Yes. Open the page on the screen you want, build or load the plan and choose Start slideshow for one exercise at a time, or All on one screen for the whole plan at once. Both go fullscreen where the browser allows it and try to keep the screen awake. Press Escape or Close to leave."
         ],
         [
           "What does the one-screen view show?",

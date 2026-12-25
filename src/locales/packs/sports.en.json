@@ -2,84 +2,80 @@
   "guideSteps": {
     "sports-court-size-guide": [
       [
-        "Pick a sport and version",
-        "Choose badminton, tennis, pickleball, basketball, volleyball, football, cricket, hockey, kabaddi, kho kho, table tennis or squash. Then choose the version, such as doubles or 3x3, or the pitch size."
+        "Pick a sport",
+        "Quick start lists all twelve: badminton, tennis, pickleball, basketball, volleyball, football, cricket, hockey, kabaddi, kho kho, table tennis and squash. Each opens its own page."
       ],
       [
-        "Read the size and the space needed",
-        "The court is drawn to scale. Sizes are in metres with feet and inches in brackets, and the space needed includes the clear space around the court that the rules ask for."
+        "Choose the version and read the size",
+        "Pick the version, such as doubles or 3x3. The drawing in the panel is to scale, with sizes in metres and feet and the clear space the rules ask for."
       ],
       [
-        "Use the marking plan",
-        "Mark the outer rectangle, check that both diagonals match, then measure the key lines from the distances listed."
+        "Mark it out on the ground",
+        "Follow the marking steps: the outer rectangle, a check that both diagonals match, then the key lines. Save the drawing as a PDF or picture to take along."
       ],
       [
-        "Try Fit my space",
-        "Enter the length and width of your hall, ground or plot. The guide lists which courts fit, how many, and how much room is spare or missing."
-      ],
-      [
-        "Read the notes and sources",
-        "Each sport lists notes, risks, how to play it, its playing rules, the sources used and the date they were checked. Confirm with the governing body before you build."
+        "Will it fit my space?",
+        "Enter the length and width of your hall, ground or plot. The guide lists which courts fit, how many, and how much room is spare or missing. Confirm with the governing body before you build."
       ]
     ],
     "cricket-run-rate-calculator": [
       [
-        "Choose a calculator",
-        "Pick Run chase for the required run rate, Net run rate for a tournament table or Player stats for averages and strike rates."
-      ],
-      [
-        "Choose the match length",
-        "Select 5, 8, 10, 15, 20, 30 or 50 overs, which sets how many balls each team has."
+        "Pick a starter",
+        "Quick start fills a T20, one-day or T10 chase, or opens the net run rate or player stats calculator."
       ],
       [
         "Enter scores and overs",
-        "Type runs and overs as cricketers write them, so 18.4 means 18 overs and 4 balls. Tick the boxes if a team was bowled out."
+        "Type runs and overs as cricketers write them, so 18.4 means 18 overs and 4 balls. Tick the box if a team was bowled out."
       ],
       [
-        "Read and copy the result",
-        "See the rates at once, and copy the summary to share in a match chat."
+        "Read the result",
+        "The panel shows the required or current run rate, the net run rate or the player averages and strike rates as you type."
+      ],
+      [
+        "Copy and share",
+        "Copy the summary to send to the match chat."
       ]
     ],
     "match-score-keeper": [
       [
-        "Pick the sport and length",
-        "Choose badminton, tennis, volleyball, table tennis, squash or pickleball, then choose a single game or best of 3, 5 or 7 where it applies."
+        "Pick the sport",
+        "Quick start lists badminton, table tennis, volleyball, squash, pickleball and tennis. Each sets its own rules and match length."
       ],
       [
-        "Name the players",
-        "Type the player or team names over Player 1 and Player 2."
+        "Name the players and match length",
+        "Type the player or team names and choose a single game or best of 3, 5 or 7 where it applies."
       ],
       [
         "Tap +1 point",
-        "Press the big button under the side that won the rally. The tool follows the rules for games, sets, deuce, tie-breaks and winning by two."
+        "Press the +1 point button under the side that won the rally. The tool follows the rules for games, sets, deuce, tie-breaks and winning by two."
       ],
       [
         "Fix mistakes and finish",
-        "Use Undo last point if you tapped the wrong side. The tool reminds you to change ends and shows the winner of the match."
+        "Use Undo if you tapped the wrong side. The tool reminds you to change ends and shows the winner. New match keeps the names; Start again clears everything."
       ]
     ],
     "tournament-fixtures-maker": [
+      [
+        "Pick a starter",
+        "Quick start fills a round robin or knockout for a common number of teams. The names you typed stay."
+      ],
       [
         "List your teams",
         "Type one team or player on each line, up to 32. For a knockout, put the strongest first."
       ],
       [
-        "Choose the format",
-        "Pick round robin and choose whether each team plays each other once, twice, three times or four times, or pick a knockout bracket."
-      ],
-      [
         "Enter the results",
-        "In a round robin, type the score of each match. In a knockout, tap the winner of each match."
+        "In a round robin, type the score of each match. In a knockout, tap the winner of each match. The panel shows the points table or the champion."
       ],
       [
-        "Share it",
-        "Read the points table or the champion, and copy the fixtures to send to the group."
+        "Print or share",
+        "Print the fixture sheet or save it as a PDF, or copy the fixtures to send to the group."
       ]
     ],
     "cricket-scorer": [
       [
-        "Start scoring",
-        "Open the page and you are on the first ball. There are no teams, names or overs to set up."
+        "Pick the match length",
+        "Quick start opens with no over limit. Tap gully, box cricket, T10, T20 or one day to set the overs."
       ],
       [
         "Tap what happened",
@@ -87,21 +83,21 @@
       ],
       [
         "Watch the figures",
-        "The score, wickets, overs, run rate, balls of this over, extras, fours and sixes and the partnership update after every ball. Open Over by over to see the runs and balls of every earlier over. It stays closed until you open it."
+        "The score, wickets, overs, run rate, balls of this over, extras, fours and sixes and the partnership update after every ball. Over by over lists every over with its runs and total."
       ],
       [
-        "Fix mistakes and finish",
-        "Tap Undo last ball if you made a mistake. Under Options you can set the overs, set a target for a chase or start the chase after the first innings."
+        "Chase and finish",
+        "Tap Undo if you made a mistake. When the innings ends, start the chase; or set a target yourself in Overs and target."
       ]
     ],
     "quick-scoreboard": [
       [
-        "Choose the game",
-        "Pick basketball, football, hockey, kabaddi, handball or any other game. The buttons change to suit the game."
+        "Pick the game",
+        "Quick start lists basketball, football, hockey, kabaddi, handball and any other game. The buttons change to suit the game."
       ],
       [
-        "Name the sides",
-        "Type over Home and Away to give each side its name."
+        "Name the teams",
+        "Type over Home and Away and choose the period or half."
       ],
       [
         "Tap to score",
@@ -109,7 +105,7 @@
       ],
       [
         "Run the clock and finish",
-        "Start the clock, pick the period or half from the list, and tap Undo for a mistake. Show it on a big screen for the crowd."
+        "Start the clock and tap Undo for a mistake. Full screen shows only the scoreboard for a big screen. New game keeps the names; Start again clears everything."
       ]
     ],
     "kho-kho-court-size": [
@@ -676,7 +672,7 @@
         ],
         [
           "What if I tap the wrong side?",
-          "Press Undo last point. It takes back one point at a time, as far back as the start of the match, and every score is recalculated."
+          "Press Undo. It takes back one point at a time, as far back as the start of the match, and every score is recalculated."
         ],
         [
           "Does it tell me when to change ends?",
@@ -764,7 +760,7 @@
         ],
         [
           "Can I score a chase?",
-          "Yes. Under Options set a target and the overs and the screen shows the runs needed, the balls left and the required run rate. You can also tap End innings and start the chase to take the first innings score plus one as the target."
+          "Yes. In Overs and target set a target and the overs and the screen shows the runs needed, the balls left and the required run rate. You can also tap End innings and start the chase to take the first innings score plus one as the target."
         ],
         [
           "Can I show the score on a bigger screen?",
@@ -794,7 +790,7 @@
         ],
         [
           "What if I add a score by mistake?",
-          "Tap Undo last score. It removes one score at a time, as far back as the start of the game."
+          "Tap Undo. It removes one score at a time, as far back as the start of the game."
         ],
         [
           "Can I show it to a crowd?",
@@ -1986,7 +1982,7 @@
         {
           "heading": "A sample badminton match",
           "paragraphs": [
-            "Choose Badminton and best of three games, type the player names and tap +1 point under the side that wins each rally. The keeper follows the rules: a game goes to 21 with a two-point lead and stops at 30. Tap Undo last point if you pressed the wrong side. It reminds you to change ends and shows the winner at the end, with the earlier games listed under the score."
+            "Choose Badminton and best of three games, type the player names and tap +1 point under the side that wins each rally. The keeper follows the rules: a game goes to 21 with a two-point lead and stops at 30. Tap Undo if you pressed the wrong side. It reminds you to change ends and shows the winner at the end, with the earlier games listed under the score."
           ]
         },
         {
@@ -2066,7 +2062,7 @@
         {
           "heading": "Setting a target and fixing mistakes",
           "paragraphs": [
-            "Choose the kind of ball before the runs, so a wide that went to the boundary is a wide first. Under Options set the overs, or set a target for a chase and the page shows what is needed. Undo takes back one ball at a time. Local rules differ for byes and short runs, so agree them before the match. It keeps the score only, with no teams or names, which is enough for a gully game or a society match."
+            "Choose the kind of ball before the runs, so a wide that went to the boundary is a wide first. Pick the overs in Quick start, or set a target in Overs and target for a chase and the page shows what is needed. Undo takes back one ball at a time. Local rules differ for byes and short runs, so agree them before the match. It keeps the score only, with no teams or names, which is enough for a gully game or a society match."
           ]
         }
       ]

@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react';
 import { EQUIPMENT, EXERCISES, GROUPS, filterExercises, imageUrl, type Exercise, type ExerciseGroup } from '../../../lib/fitness/exercises';
 
 const FIELD = 'min-h-10 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100';
-const chipClass = (on: boolean) => `min-h-8 rounded-full border px-2.5 py-1 text-xs font-semibold transition ${on ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'}`;
+const chipClass = (on: boolean) => `min-h-10 rounded-lg border px-3 text-xs font-semibold transition ${on ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'}`;
 
 interface Props {
   /** Which group the picker opens on. */
@@ -11,19 +11,19 @@ interface Props {
   /** Names the picker for screen readers and the search box. */
   label: string;
   onPick: (exercise: Exercise) => void;
+  /** Show the list straight away, with no fold (inside a numbered section, which may not hold a fold). */
+  inline?: boolean;
 }
 
 /** Pick an exercise or stretch from the Exercise Library (pictures included). Used by the workout planner and the routine display. */
-export const ExercisePicker: React.FC<Props> = ({ startGroup, label, onPick }) => {
+export const ExercisePicker: React.FC<Props> = ({ startGroup, label, onPick, inline = false }) => {
   const [group, setGroup] = useState<ExerciseGroup | 'all'>(startGroup);
   const [query, setQuery] = useState('');
   const choices = useMemo(() => filterExercises({ group, equipment: 'all', level: 'all', query }), [group, query]);
   const shown = choices.slice(0, 40);
 
-  return (
-    <details className="group rounded-xl border border-stone-200 bg-white">
-      <summary className="flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 text-xs font-bold text-orange-800 [&::-webkit-details-marker]:hidden"><Plus className="h-4 w-4" aria-hidden="true" />Add from the exercise list ({EXERCISES.length} exercises with pictures)</summary>
-      <div className="space-y-2 border-t border-stone-200 p-3">
+  const body = (
+      <div className={inline ? 'space-y-2' : 'space-y-2 border-t border-stone-200 p-3'}>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Exercise group">
           <button type="button" className={chipClass(group === 'all')} onClick={() => setGroup('all')}>All</button>
           {GROUPS.map((entry) => <button key={entry.id} type="button" className={chipClass(group === entry.id)} onClick={() => setGroup(entry.id)}>{entry.label}</button>)}
@@ -44,6 +44,12 @@ export const ExercisePicker: React.FC<Props> = ({ startGroup, label, onPick }) =
         )}
         {choices.length > shown.length && <p className="text-xs text-stone-500">Showing the first {shown.length} of {choices.length}. Search or pick a group to narrow the list.</p>}
       </div>
+  );
+  if (inline) return body;
+  return (
+    <details className="group rounded-xl border border-stone-200 bg-white">
+      <summary className="flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 text-xs font-bold text-orange-800 [&::-webkit-details-marker]:hidden"><Plus className="h-4 w-4" aria-hidden="true" />Add from the exercise list ({EXERCISES.length} exercises with pictures)</summary>
+      {body}
     </details>
   );
 };
