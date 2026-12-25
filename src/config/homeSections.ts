@@ -39,7 +39,7 @@ export const SIZE_PRESET_PATTERN = /^resize-image-to-(\d+)kb$/;
  * page shows only the main tool, so these are not listed there.
  */
 export const VARIANT_PAGES = [
-  'wifi-password-sign-printable', 'restaurant-menu-card-printable',
+  'wifi-password-sign-printable', 'restaurant-menu-card-printable', 'colouring-greeting-card-printable',
   'dot-grid-paper-generator', 'graph-paper-generator', 'cornell-notes-template', 'hexagon-graph-paper-generator', 'calligraphy-practice-sheet-generator', 'cross-stitch-pattern-grid-generator',
   'printable-calendar-maker', 'daily-planner-printable', 'daily-menu-planner-printable', 'monthly-menu-planner-printable', 'party-menu-planner-printable',
   'health-log-sheet-printable', 'emergency-info-card-printable', 'doctor-visit-sheet-printable', 'caregiver-daily-log-printable',
@@ -62,7 +62,7 @@ export const COLLECTIONS: CollectionSpec[] = [
     'watermark-pdf', 'crop-pdf', 'protect-pdf', 'unlock-pdf', 'sanitize-pdf', 'flatten-pdf', 'n-up-pdf', 'inspect-pdf', 'generate-sample-pdf', 'sign-pdf', 'document-scanner', 'fill-pdf', 'make-pdf-fillable', 'smart-split-pdf', 'pdf-bates-numbering', 'redact-pdf', 'compare-pdf-and-text', 'resize-pdf-page-size', 'pdf-booklet-maker', 'grayscale-pdf', 'extract-images-from-pdf', 'whatsapp-chat-to-pdf', 'pdf-table-to-excel',
   ] },
   { id: 'images', icon: 'image', tools: [
-    'image-compressor', 'image-converter', 'image-resizer', 'screenshot-redactor', 'signature-maker', 'passport-photo-sheet-maker', 'photo-grid-splitter', 'photo-collage-maker', 'photo-name-date-strip', 'remove-photo-location', 'bulk-image-tools', 'social-image-resizer', 'invitation-card-maker', 'gif-maker', 'background-remover',
+    'image-compressor', 'image-converter', 'image-resizer', 'screenshot-redactor', 'signature-maker', 'passport-photo-sheet-maker', 'photo-grid-splitter', 'photo-collage-maker', 'photo-name-date-strip', 'remove-photo-location', 'bulk-image-tools', 'social-image-resizer', 'invitation-card-maker', 'gif-maker', 'background-remover', 'photo-to-colouring-page',
   ] },
   { id: 'tax', icon: 'receipt', tools: [
     'income-tax-calculator', 'salary-calculator', 'hra-calculator', 'gst-calculator', 'gratuity-calculator', 'epf-calculator',
@@ -71,7 +71,7 @@ export const COLLECTIONS: CollectionSpec[] = [
     'emi-calculator', 'sip-calculator', 'lumpsum-calculator', 'fd-calculator', 'rd-calculator', 'ppf-calculator', 'cagr-calculator', 'simple-compound-interest-calculator', 'inflation-calculator',
   ] },
   { id: 'everyday', icon: 'hash', tools: [
-    'my-daily-utils-desk', 'age-calculator', 'date-difference-calculator', 'percentage-calculator', 'discount-calculator', 'unit-converter', 'bill-splitter', 'time-zone-converter', 'number-to-words', 'secret-santa-generator', 'random-name-picker', 'random-team-generator'
+    'my-daily-utils-desk', 'bulk-file-renamer-and-organiser', 'age-calculator', 'date-difference-calculator', 'percentage-calculator', 'discount-calculator', 'unit-converter', 'bill-splitter', 'time-zone-converter', 'number-to-words', 'secret-santa-generator', 'random-name-picker', 'random-team-generator'
   ] },
   { id: 'sports', icon: 'dumbbell', tools: [
     'sports-court-size-guide', 'cricket-scorer', 'quick-scoreboard', 'player-auction-board', 'match-score-keeper', 'tournament-fixtures-maker', 'cricket-run-rate-calculator', 'exercise-library', 'workout-planner', 'weekly-workout-plans', 'workout-log', 'one-rep-max-and-plate-calculator', 'running-pace-calculator', 'bmi-calculator',
@@ -95,10 +95,10 @@ export const COLLECTIONS: CollectionSpec[] = [
   ] },
   { id: 'present', icon: 'presentation', tools: ['display-studio', 'interval-circuit-timer', 'step-by-step-routine-display', 'exam-hall-display', 'menu-board-display', 'queue-token-display', 'daily-timings-board', 'spelling-bee-display', 'notice-board-display', 'spinner-wheel-display', 'lucky-draw-display', 'team-scoreboard-display', 'classroom-seating-plan-display', 'classroom-quiz-display'] },
   { id: 'study', icon: 'type', tools: [
-    'gpa-cgpa-calculator', 'final-grade-calculator', 'citation-generator', 'study-planner', 'word-counter', 'case-converter', 'class-attendance-register-printable', 'exam-timetable-planner-printable', 'omr-answer-sheet-printable', 'omr-scanner-and-grader', 'question-paper-template-printable', 'report-card-and-rank-list-maker'
+    'gpa-cgpa-calculator', 'final-grade-calculator', 'citation-generator', 'study-planner', 'word-counter', 'text-to-handwriting-pages', 'case-converter', 'class-attendance-register-printable', 'exam-timetable-planner-printable', 'omr-answer-sheet-printable', 'omr-scanner-and-grader', 'question-paper-template-printable', 'report-card-and-rank-list-maker'
   ] },
   { id: 'kids', icon: 'clock', tools: [
-    'learn-the-clock', 'addition-with-carrying-for-kids', 'subtraction-with-borrowing-for-kids', 'long-multiplication-for-kids', 'long-division-for-kids', 'kids-money-shop', 'tambola-ticket-generator', 'shadow-explorer-for-kids', 'solar-system-explorer', 'math-worksheet-generator-printable', 'maze-generator-printable', 'greeting-card-maker-for-kids', 'envelope-template-printable', 'colouring-greeting-card-printable', 'pop-up-card-printable',
+    'learn-the-clock', 'addition-with-carrying-for-kids', 'subtraction-with-borrowing-for-kids', 'long-multiplication-for-kids', 'long-division-for-kids', 'kids-money-shop', 'tambola-ticket-generator', 'shadow-explorer-for-kids', 'solar-system-explorer', 'math-worksheet-generator-printable', 'maze-generator-printable', 'greeting-card-maker-for-kids', 'envelope-template-printable', 'pop-up-card-printable',
   ] },
   { id: 'sharing', icon: 'grid', tools: [
     'password-protected-document-maker', 'qr-code-generator', 'qr-code-scanner', 'bulk-qr-code-generator', 'wifi-qr-code-generator', 'vcard-qr-code-generator', 'vcard-to-csv-converter',
@@ -106,7 +106,7 @@ export const COLLECTIONS: CollectionSpec[] = [
     'barcode-generator',
   ] },
   { id: 'media', icon: 'layers', tools: [
-    'audio-cutter-and-joiner', 'audio-converter', 'compress-audio', 'extract-audio-from-video', 'video-to-mp3-converter', 'audio-speed-changer', 'audio-pitch-changer', 'reverse-audio', 'audio-looper', 'audio-volume-booster', 'bass-booster', 'audio-equalizer', 'audio-echo-effect', 'audio-reverb-effect', 'mp3-bitrate-changer', 'voice-recorder', 'online-metronome', 'white-noise-generator', 'binaural-beats-generator', 'globe-video-maker', 'handwriting-video-maker', 'sequence-diagram-video-maker', 'explainer-video-maker', 'region-map-video-maker', 'chart-reveal-video-maker', 'photo-story-video-maker', 'tap-to-time-captions', 'audio-clip-video-maker', 'app-demo-video-maker', 'speak-to-captions-video-maker', 'video-compressor-and-trimmer', 'burn-subtitles-into-video', 'voice-noise-remover', 'screen-recorder-with-face', 'teleprompter-with-video-recording', 'whiteboard-lesson-recorder', 'before-and-after-video-maker', 'product-comparison-video-maker', 'then-and-now-video-maker', 'blur-faces-or-plates-in-video',
+    'audio-cutter-and-joiner', 'audio-converter', 'compress-audio', 'extract-audio-from-video', 'video-to-mp3-converter', 'audio-speed-changer', 'audio-pitch-changer', 'reverse-audio', 'audio-looper', 'audio-volume-booster', 'bass-booster', 'audio-equalizer', 'audio-echo-effect', 'audio-reverb-effect', 'mp3-bitrate-changer', 'voice-recorder', 'online-metronome', 'white-noise-generator', 'binaural-beats-generator', 'globe-video-maker', 'handwriting-video-maker', 'sequence-diagram-video-maker', 'explainer-video-maker', 'region-map-video-maker', 'chart-reveal-video-maker', 'photo-story-video-maker', 'tap-to-time-captions', 'audio-clip-video-maker', 'app-demo-video-maker', 'speak-to-captions-video-maker', 'video-compressor-and-trimmer', 'whatsapp-status-video-splitter', 'burn-subtitles-into-video', 'voice-noise-remover', 'screen-recorder-with-face', 'teleprompter-with-video-recording', 'whiteboard-lesson-recorder', 'before-and-after-video-maker', 'product-comparison-video-maker', 'then-and-now-video-maker', 'blur-faces-or-plates-in-video',
   ] },
   { id: 'dev', icon: 'file-code', tools: [
     'json-formatter', 'json-viewer', 'json-to-csv-converter', 'base64-tool', 'url-encoder-decoder', 'timestamp-converter', 'uuid-generator', 'color-converter', 'password-generator', 'lorem-ipsum-generator',

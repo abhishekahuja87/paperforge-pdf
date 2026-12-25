@@ -61,7 +61,7 @@ export const SheetPreview: React.FC<Props> = ({ sheet, pageLabel, id, desktopHei
         const outline = getOutline(item.font);
         if (outline) return <path key={index} d={outlinePath(item.bold ? outline.bold : outline.regular, item.text, item.size, item.x, item.y, item.anchor)} fill={item.c} />;
         return (
-        <text key={index} x={item.x} y={item.y} fontSize={item.size * 0.3528} fill={item.c} fontWeight={item.bold ? 700 : 400} textAnchor={item.anchor ?? 'start'} fontFamily={FAMILY[item.font ?? 'sans']}>{item.text}</text>
+        <text key={index} x={item.x} y={item.y} fontSize={item.size * 0.3528} fill={item.c} fontWeight={item.bold ? 700 : 400} textAnchor={item.anchor ?? 'start'} fontFamily={FAMILY[(isOutline(item.font) ? 'hand' : (item.font ?? 'sans')) as FontId]}>{item.text}</text>
         );
       })}
       {number && pageLabel && <text x={number.x} y={number.y} fontSize={number.size * 0.3528} fill={number.c} textAnchor={number.anchor} fontFamily="Helvetica, Arial, sans-serif">{pageLabel}</text>}

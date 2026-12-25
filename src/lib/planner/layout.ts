@@ -1110,7 +1110,10 @@ function twoUpSheets(pages: Sheet[]): Sheet[] {
 }
 
 /** Extras that are not settings: the person's photo, kept in memory only. */
-export interface PlannerExtras { photo?: string; marks?: Mark[] }
+export interface PlannerExtras { photo?: string; /** A photo for each month, keyed by `YYYY-MM`. A month without one uses `photo`. */ photos?: Record<string, string>; marks?: Mark[] }
+
+/** The key of a month in `PlannerExtras.photos`. */
+export const monthKey = (year: number, month: number): string => `${year}-${String(month).padStart(2, '0')}`;
 
 export function buildPlannerPages(settings: PlannerSettings, extras: PlannerExtras = {}): Sheet[] {
   // A phone screen is always upright.
@@ -1140,6 +1143,7 @@ export function buildPlannerPages(settings: PlannerSettings, extras: PlannerExtr
     else if (s.kind === 'month') {
       const step = i - first;
       const index = s.month - 1 + (design === 'quarter' ? step * 3 : step);
+      ctx.photo = extras.photos?.[monthKey(s.year + Math.floor(index / 12), (index % 12) + 1)] ?? extras.photo;
       if (FANCY.has(design)) fancyPage(ctx, s.year + Math.floor(index / 12), (index % 12) + 1, design);
       else if (design === 'quarter') quarterPage(ctx, s.year + Math.floor(index / 12), (index % 12) + 1);
       else monthPage(ctx, s.year + Math.floor(index / 12), (index % 12) + 1);

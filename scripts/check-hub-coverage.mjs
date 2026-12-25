@@ -55,6 +55,10 @@ const credit = spawnSync(process.execPath, [fileURLToPath(new URL('./check-print
 say(credit.stdout.trim());
 if (credit.status !== 0) failed = true;
 
+const sectionRun = spawnSync(process.execPath, [fileURLToPath(new URL('./check-section-pattern.mjs', import.meta.url))], { encoding: 'utf8' });
+say(sectionRun.stdout.trim());
+if (sectionRun.status !== 0) failed = true;
+
 // What's new dates must never be in the future (the page would show tomorrow's date). Today is taken in India time.
 {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());

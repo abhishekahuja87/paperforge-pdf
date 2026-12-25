@@ -3,7 +3,7 @@
     "greeting-card-maker-for-kids": [
       [
         "Choose the occasion",
-        "Tap Birthday, Diwali, Raksha Bandhan, Holi, Eid, Christmas, New Year, Mother's Day, Father's Day, Teachers' Day, Thank you, Get well soon, Congratulations or Friendship. A picture and a greeting are filled in for you."
+        "Tap Birthday, Diwali, Raksha Bandhan, Holi, Eid, Christmas, New Year, Mother's Day, Father's Day, Teachers' Day, Thank you, Get well soon, Congratulations, Friendship, Anniversary, Good luck, Welcome baby or Makar Sankranti. A picture and a greeting are filled in for you."
       ],
       [
         "Check the words",
@@ -21,7 +21,7 @@
     "envelope-template-printable": [
       [
         "Choose the card size",
-        "Pick A6, a square card of 10 or 14 cm, or A5. The envelope is drawn a little bigger than the card so it slides in."
+        "Pick A7, a mini square, A6, a square card of 10 or 14 cm, or A5. The envelope is drawn a little bigger than the card so it slides in."
       ],
       [
         "Print and cut",
@@ -84,7 +84,7 @@
         ],
         [
           "Which occasions are included?",
-          "Birthday, Diwali, Raksha Bandhan, Holi, Eid, Christmas, New Year, Mother's Day, Father's Day, Teachers' Day, Thank you, Get well soon, Congratulations and Friendship."
+          "Birthday, Diwali, Raksha Bandhan, Holi, Eid, Christmas, New Year, Mother's Day, Father's Day, Teachers' Day, Thank you, Get well soon, Congratulations, Friendship, Anniversary, Good luck, Welcome baby and Makar Sankranti."
         ],
         [
           "How do I fold the card?",
@@ -107,6 +107,14 @@
           "A6 when printed on an A5 sheet and A5 when printed on an A4 sheet. Use the envelope page to print a matching envelope."
         ],
         [
+          "Can I change the colours and letters?",
+          "Yes. Under More choices pick grey, pink, blue, green, orange or purple, and a round, fancy, handwriting, book or plain letter style. The picture lines stay light so they are easy to colour over."
+        ],
+        [
+          "Can I make a page to colour instead of a card?",
+          "Yes. Under What to make, choose Single page to colour. You get one flat sheet with a big picture and a line for the child's name."
+        ],
+        [
           "Are the pictures from cartoons?",
           "No. Every picture is original and drawn in the browser as simple lines, so it is safe to print and share."
         ],
@@ -122,7 +130,7 @@
       "faq": [
         [
           "Which card sizes does the envelope fit?",
-          "A6 (105 × 148 mm), a square card of 100 or 140 mm, and A5 (148 × 210 mm). The envelope is 8 mm bigger each way so the card slides in."
+          "A7 (74 × 105 mm), a mini square of 80 mm, A6 (105 × 148 mm), a square card of 100 or 140 mm, and A5 (148 × 210 mm). The envelope is 8 mm bigger each way so the card slides in."
         ],
         [
           "Why does the A5 envelope need A3 paper?",
@@ -139,6 +147,10 @@
         [
           "Can I write the address on it?",
           "Yes. The address lines and stamp box are blank, so you write by hand after folding. Nothing is typed into this page."
+        ],
+        [
+          "Are there other envelope shapes?",
+          "Yes: pointed, round and wavy flaps, and a diamond made of four triangles for small cards."
         ],
         [
           "Can children decorate the envelope?",
@@ -234,7 +246,7 @@
           "heading": "A card a child can make, not just choose",
           "paragraphs": [
             "Most card sites sell a finished design. This page does the opposite: it prints the outline, and the child does the making. The picture is drawn in plain lines to colour in, the greeting is printed in light grey to trace over with a marker, and the card folds from one sheet of paper.",
-            "Each occasion starts with a picture that suits it: a cake for a birthday, a diya for Diwali, a rakhi for Raksha Bandhan, a colour splash for Holi, a crescent moon and star for Eid and a tree for Christmas. You can swap the picture for any of the fourteen."
+            "Each occasion starts with a picture that suits it: a cake for a birthday, a diya for Diwali, a rakhi for Raksha Bandhan, a colour splash for Holi, a crescent moon and star for Eid and a tree for Christmas. You can swap the picture for any of the seventeen."
           ]
         },
         {
@@ -262,6 +274,20 @@
           "paragraphs": [
             "Print at 100% or Actual size. If the printer shrinks the page to fit, the fold will not sit in the middle. For the inside page, put the paper back the right way round: if page 2 comes out upside down, rotate the sheet half a turn and print again. Thin paper bleeds with felt pens, so use pencils or crayons on 80 gsm paper, or choose a card of 120 gsm or more.",
             "Names you type are only drawn on the page. They are not saved or sent anywhere."
+          ]
+        },
+        {
+          "heading": "Layouts, colours and letters",
+          "paragraphs": [
+            "Under More choices you can change how the card looks. There are four layouts: the picture with the words under it, a banner of words across the top with the picture below, small pictures in the four corners around big words, and one big picture with small words. Pick a colour for the lines and the greeting: grey, pink, blue, green, orange or purple. Choose a letter style too: round, fancy, handwriting, book or plain.",
+            "The picture lines stay light so they are easy to colour over, and the greeting is in a lighter tint of the same colour so a child can trace it with a darker pen. Eighteen occasions are included, from Birthday, Diwali and Eid to Good luck, Welcome baby and Makar Sankranti."
+          ]
+        },
+        {
+          "heading": "A single page to colour",
+          "paragraphs": [
+            "Choose Single page to colour under What to make and the card becomes one flat sheet with a big picture, the greeting to trace, a border and an optional line for the child's name. It has its own page for people who search for a colouring page, but it is the same maker, so the picture, layout, colours and letters work in the same way.",
+            "To turn the page into a card, cut it out and glue it on the front of a folded piece of card."
           ]
         },
         {
@@ -310,6 +336,13 @@
           ]
         },
         {
+          "heading": "Four envelope shapes",
+          "paragraphs": [
+            "Choose a shape under More choices. The pointed flap is the classic one. The round flap has a smooth curve at the top, and the wavy flap has five little bumps along the edge, which looks pretty on a birthday or festival card. All three fold the same way.",
+            "The diamond has four triangle flaps that fold into the middle like a kite and meet in the centre. It is wider than the others, so it is offered for small cards only: A7 and a mini square. If you pick it while a bigger card is chosen, the card size changes to A7 for you."
+          ]
+        },
+        {
           "heading": "Instructions on the sheet",
           "paragraphs": [
             "The envelope is marked so a child can follow it without asking. Red solid lines are for cutting, with a pair of scissors and the words cut round the red line in the top corner. Blue dashed lines are for folding, and the flaps are numbered: 1 for the two side flaps, 2 for the bottom flap, and 3 for the pointed top flap, which is folded last.",
@@ -331,13 +364,14 @@
           "heading": "One big picture and some words to trace",
           "paragraphs": [
             "This page makes a single colouring sheet with a large picture, a greeting in light grey letters, an optional border and a line for the child's name. It suits a classroom activity, a festival afternoon at home, or a quiet half hour before a party.",
-            "Because the greeting is grey, the child practises letter shapes by tracing, then colours the picture. The picture is simple and open, with large shapes that younger children can fill without going over the lines."
+            "Because the greeting is grey, the child practises letter shapes by tracing, then colours the picture. The picture is simple and open, with large shapes that younger children can fill without going over the lines.",
+            "This page is the Greeting Card Maker for Kids opened on the single page to colour. You can change the layout, colours and letter style under More choices, or switch to a card that folds."
           ]
         },
         {
           "heading": "Choosing the picture, border and lines",
           "paragraphs": [
-            "There are fourteen pictures, from a cake and balloons to a diya, a rakhi, a Holi colour splash, a crescent moon and star, a Christmas tree, a flower, a medal, a book, a heart, a sunny face, a trophy and a firework. Pick the one that matches the occasion or any other.",
+            "There are seventeen pictures, from a cake and balloons to a diya, a rakhi, a Holi colour splash, a crescent moon and star, a Christmas tree, a flower, a medal, a book, a heart, a sunny face, a trophy, a firework, a star, a rainbow and a kite. Pick the one that matches the occasion or any other.",
             "A border of dots or scallops frames the page, and a plain line is the quietest. Choose Thick lines for children aged 3 to 6, Medium for 7 to 9, and Thin for older children who want to add their own detail."
           ]
         },

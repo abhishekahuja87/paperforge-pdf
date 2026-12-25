@@ -2,7 +2,7 @@ import type { PDFFont, PDFImage, PDFPage } from 'pdf-lib';
 import { buildSheet, hasBackSide, type FontId, type Item, type Sheet, type Side } from './geometry';
 import type { PaperSettings } from './types';
 import { pdfCredit } from '../pdf/printCredit';
-import { getOutline, isOutline, loadOutline, outlinePath } from './outlineFont';
+import { getOutline, isOutline, loadOutline, outlinePath, type HandId } from './outlineFont';
 
 const PT = 72 / 25.4;
 
@@ -60,7 +60,7 @@ export function drawItems(page: PDFPage, items: Item[], height: number, fonts: F
       const outline = getOutline(item.font)!;
       page.drawSvgPath(outlinePath(item.bold ? outline.bold : outline.regular, item.text, item.size, item.x, item.y, item.anchor), { x: 0, y: height * PT, scale: PT, color: color(item.c) });
     } else {
-      const font = pickFont(fonts, item.font, Boolean(item.bold));
+      const font = pickFont(fonts, isOutline(item.font) ? 'hand' : item.font, Boolean(item.bold));
       const text = safeText(font, item.text);
       const width = font.widthOfTextAtSize(text, item.size);
       const x = item.x * PT - (item.anchor === 'middle' ? width / 2 : item.anchor === 'end' ? width : 0);
@@ -99,7 +99,7 @@ function drawCredit(page: import('pdf-lib').PDFPage, heightMm: number, credit: s
 async function loadUsedOutlines(sheets: Sheet[]): Promise<void> {
   const used = new Set<string>();
   for (const sheet of sheets) for (const item of sheet.fixed) if (item.t === 'text' && isOutline(item.font)) used.add(item.font);
-  await Promise.all([...used].map((id) => loadOutline(id as FontId)));
+  await Promise.all([...used].map((id) => loadOutline(id as FontId | HandId)));
 }
 
 /** Builds the whole bundle as a vector PDF. Identical pages are drawn once and reused, so 50 pages stay small. */

@@ -1,24 +1,27 @@
 import type { Item, Sheet } from '../paper/geometry';
+import { LETTERS, THEMES, type Design, type Look } from './look';
 import { motifItems, type MotifId } from './motifs';
 import { makePen } from './pen';
 
-export type Fold = 'side' | 'top';
+export type Fold = 'side' | 'top' | 'flat';
 export type Frame = 'none' | 'line' | 'dots' | 'scallop';
 export type Inside = 'none' | 'lines' | 'message';
 export type Line = 'fine' | 'normal' | 'thick';
 export type CardSize = 'a5' | 'a6';
-export type EnvelopeSize = 'a6' | 'square10' | 'square14' | 'a5';
+export type EnvelopeSize = 'a7' | 'square8' | 'a6' | 'square10' | 'square14' | 'a5';
+export type EnvelopeShape = 'pointed' | 'rounded' | 'scalloped' | 'diamond';
 
 export const LINE_MM: Record<Line, number> = { fine: 0.35, normal: 0.6, thick: 0.9 };
 export const INK = '#737373';
-const GUIDE = '#c7c7c7';
 
 export interface CardSettings {
-  fold: Fold; size: CardSize; frame: Frame; inside: Inside; line: Line;
+  fold: Fold; size: CardSize; frame: Frame; inside: Inside; line: Line; design: Design; look: Look; nameLine: boolean;
   motif: MotifId; greeting: string; message: string; to: string; from: string;
 }
 
 const round = (value: number): number => Math.round(value * 1000) / 1000;
+const inkOf = (look: Look): string => THEMES[look.theme].ink;
+const tintOf = (look: Look): string => THEMES[look.theme].tint;
 
 /** Splits words over lines so that no line is longer than `max` letters. */
 export function wrapWords(text: string, max: number): string[] {
@@ -37,64 +40,95 @@ export const fitSize = (text: string, widthMm: number, wanted: number): number =
 
 interface Panel { x: number; y: number; w: number; h: number }
 
-function frameItems(panel: Panel, frame: Frame, weight: number): Item[] {
+function frameItems(panel: Panel, frame: Frame, weight: number, color: string): Item[] {
   if (frame === 'none') return [];
   const inset = 8; const x0 = panel.x + inset; const y0 = panel.y + inset; const x1 = panel.x + panel.w - inset; const y1 = panel.y + panel.h - inset;
   const items: Item[] = [];
   if (frame === 'line') {
     const corners: [number, number][] = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
-    corners.forEach(([x, y], i) => { const [nx, ny] = corners[(i + 1) % 4]; items.push({ t: 'line', x1: x, y1: y, x2: nx, y2: ny, w: weight, c: INK }); });
+    corners.forEach(([x, y], i) => { const [nx, ny] = corners[(i + 1) % 4]; items.push({ t: 'line', x1: x, y1: y, x2: nx, y2: ny, w: weight, c: color }); });
     return items;
   }
   const step = frame === 'dots' ? 7 : 9;
-  const add = (x: number, y: number): void => { items.push(frame === 'dots' ? { t: 'dot', x: round(x), y: round(y), r: 1.1, c: INK } : { t: 'ring', x: round(x), y: round(y), r: 3.4, w: weight, c: INK }); };
+  const add = (x: number, y: number): void => { items.push(frame === 'dots' ? { t: 'dot', x: round(x), y: round(y), r: 1.1, c: color } : { t: 'ring', x: round(x), y: round(y), r: 3.4, w: weight, c: color }); };
   const nx = Math.max(2, Math.round((x1 - x0) / step)); const ny = Math.max(2, Math.round((y1 - y0) / step));
   for (let i = 0; i <= nx; i += 1) { add(x0 + ((x1 - x0) * i) / nx, y0); add(x0 + ((x1 - x0) * i) / nx, y1); }
   for (let j = 1; j < ny; j += 1) { add(x0, y0 + ((y1 - y0) * j) / ny); add(x1, y0 + ((y1 - y0) * j) / ny); }
   return items;
 }
 
-/** The big greeting, in light grey letters, so a child can trace over it with a pen. */
-function greetingItems(text: string, panel: Panel, top: number, wanted: number, maxHeight = 1000): Item[] {
+/** The big greeting, in light letters, so a child can trace over it with a pen. */
+function greetingItems(text: string, panel: Panel, top: number, wanted: number, look: Look, maxHeight = 1000, width = panel.w - 28): Item[] {
   const lines = wrapWords(text, 14).slice(0, 3);
   const widest = lines.reduce((a, b) => (b.length > a.length ? b : a), '');
-  let size = fitSize(widest, panel.w - 28, wanted);
+  let size = fitSize(widest, width, wanted);
   // Shrink the letters until every line fits in the room that is left.
   while (size > 8 && size * 0.3528 * 1.25 * lines.length > maxHeight) size -= 1;
   const lineHeight = size * 0.3528 * 1.25;
-  return lines.map((line, i): Item => ({ t: 'text', x: round(panel.x + panel.w / 2), y: round(top + lineHeight * (i + 1)), size, text: line, c: GUIDE, bold: true, anchor: 'middle', font: 'rounded' }));
+  return lines.map((line, i): Item => ({ t: 'text', x: round(panel.x + panel.w / 2), y: round(top + lineHeight * (i + 1)), size, text: line, c: tintOf(look), bold: true, anchor: 'middle', font: LETTERS[look.letters].font }));
 }
 
 const sheet = (width: number, height: number, fixed: Item[]): Sheet => ({ width, height, area: { x: 0, y: 0, w: width, h: height }, fixed, pageNumber: null });
 
 const foldLine = (x1: number, y1: number, x2: number, y2: number): Item => ({ t: 'line', x1, y1, x2, y2, w: 0.4, c: CREASE, dash: [4, 2] });
 
-/** One cover panel: frame, picture, greeting to trace, and "From". */
-function coverItems(s: CardSettings, panel: Panel): Item[] {
-  const weight = LINE_MM[s.line];
-  const items: Item[] = [...frameItems(panel, s.frame, weight)];
-  const art = Math.min(panel.w * 0.62, panel.h * 0.5);
-  items.push(...motifItems(s.motif, panel.x + panel.w / 2, panel.y + panel.h * 0.33, art, INK, weight));
-  items.push(...greetingItems(s.greeting, panel, panel.y + panel.h * 0.58, Math.max(20, panel.w * 0.2), panel.h * 0.3));
-  if (s.from.trim()) items.push({ t: 'text', x: round(panel.x + panel.w / 2), y: round(panel.y + panel.h - 15), size: 11, text: `From ${s.from.trim()}`, c: '#555555', bold: false, anchor: 'middle', font: 'rounded' });
+/** One cover (a panel of the card, or the whole flat page): frame, picture, greeting to trace and "From". */
+function coverItems(s: Pick<CardSettings, 'line' | 'frame' | 'design' | 'look' | 'motif' | 'greeting' | 'from'>, panel: Panel): Item[] {
+  const weight = LINE_MM[s.line]; const ink = inkOf(s.look);
+  const items: Item[] = [...frameItems(panel, s.frame, weight, ink)];
+  const cx = panel.x + panel.w / 2; const { w, h } = panel;
+  if (s.design === 'banner') {
+    // A ribbon across the top holds the greeting; the picture sits below it.
+    const bx0 = panel.x + 12; const bx1 = panel.x + w - 12; const by0 = panel.y + h * 0.1; const by1 = by0 + h * 0.17;
+    items.push(seg(bx0 + 6, by0, bx1 - 6, by0, weight, ink), seg(bx0 + 6, by1, bx1 - 6, by1, weight, ink), seg(bx0 + 6, by0, bx0, (by0 + by1) / 2, weight, ink), seg(bx0, (by0 + by1) / 2, bx0 + 6, by1, weight, ink), seg(bx1 - 6, by0, bx1, (by0 + by1) / 2, weight, ink), seg(bx1, (by0 + by1) / 2, bx1 - 6, by1, weight, ink));
+    const ribbon = greetingItems(s.greeting, panel, by0, Math.max(18, w * 0.16), s.look, (by1 - by0) * 0.74, w - 44);
+    // Centre the words in the ribbon: the first baseline sits a little below the top, in the middle of the block.
+    const lh = ribbon.length ? (ribbon[0] as { size: number }).size * 0.3528 * 1.25 : 0;
+    const shift = by0 + ((by1 - by0) - ribbon.length * lh) / 2 + lh * 0.82 - (by0 + lh);
+    items.push(...ribbon.map((item) => (item.t === 'text' ? { ...item, y: round(item.y + shift) } : item)));
+    items.push(...motifItems(s.motif, cx, panel.y + h * 0.6, Math.min(w * 0.66, h * 0.46), ink, weight));
+  } else if (s.design === 'corners') {
+    const small = Math.min(w, h) * 0.17; const inset = Math.min(w, h) * 0.17 + 10;
+    [[panel.x + inset, panel.y + inset], [panel.x + w - inset, panel.y + inset], [panel.x + inset, panel.y + h - inset - 22], [panel.x + w - inset, panel.y + h - inset - 22]].forEach(([x, y]) => items.push(...motifItems(s.motif, x, y, small, ink, weight)));
+    items.push(...greetingItems(s.greeting, panel, panel.y + h * 0.36, Math.max(22, w * 0.22), s.look, h * 0.3));
+  } else if (s.design === 'big') {
+    items.push(...motifItems(s.motif, cx, panel.y + h * 0.37, Math.min(w * 0.8, h * 0.5), ink, weight));
+    items.push(...greetingItems(s.greeting, panel, panel.y + h * 0.66, Math.max(16, w * 0.14), s.look, h * 0.2));
+  } else {
+    items.push(...motifItems(s.motif, cx, panel.y + h * 0.33, Math.min(w * 0.62, h * 0.5), ink, weight));
+    items.push(...greetingItems(s.greeting, panel, panel.y + h * 0.58, Math.max(20, w * 0.2), s.look, h * 0.3));
+  }
+  if (s.from.trim()) items.push(text(cx, panel.y + h - 15, 11, `From ${s.from.trim()}`, '#555555', 'middle'));
   return items;
 }
 
-/** Page 1 (outside) and, when chosen, page 2 (inside) of a fold-it-yourself card. */
+/** A single page to colour: the same covers, on one flat sheet, with an optional line for the child's name. */
+function buildFlatSheet(s: CardSettings): Sheet {
+  const width = s.size === 'a5' ? 210 : 148; const height = s.size === 'a5' ? 297 : 210;
+  // The border goes round the whole page; the picture and words keep clear of the name line at the bottom.
+  const items: Item[] = [...frameItems({ x: 0, y: 0, w: width, h: height }, s.frame, LINE_MM[s.line], inkOf(s.look)), ...coverItems({ ...s, frame: 'none', from: '' }, { x: 0, y: 0, w: width, h: height - 24 })];
+  items.push(text(width / 2, height - 13, 8, 'Colour the picture. Trace the grey letters with a pen.', '#a8a8a8', 'middle'));
+  if (s.nameLine) items.push(text(width * 0.14, height - 20, 11, 'My name:', '#555555'), seg(width * 0.14 + 26, height - 20.5, width * 0.86, height - 20.5, 0.3, '#9a9a9a'));
+  return sheet(width, height, items);
+}
+
+/** Page 1 (outside) and, when chosen, page 2 (inside) of a fold-it-yourself card, or one flat page to colour. */
 export function buildCardSheets(s: CardSettings): { outside: Sheet; inside: Sheet | null; steps: Sheet } {
   const steps = buildCardSteps(s.fold);
+  if (s.fold === 'flat') return { outside: buildFlatSheet(s), inside: null, steps };
+  const ink = inkOf(s.look); const font = LETTERS[s.look.letters].font;
   // The folded card is A5 (from an A4 sheet) or A6 (from an A5 sheet).
   const big = s.size === 'a5';
   const long = big ? 297 : 210; const short = big ? 210 : 148;
   if (s.fold === 'side') {
     const width = long; const height = short; const half = width / 2;
     const front: Panel = { x: half, y: 0, w: half, h: height };
-    const outside: Item[] = [...coverItems(s, front), foldLine(half, 0, half, height), text(half, 5, 7.5, 'fold here', '#a8a8a8', 'middle')];
-    outside.push(...motifItems(s.motif, half / 2, height * 0.45, Math.min(half, height) * 0.32, INK, LINE_MM[s.line]));
-    outside.push({ t: 'text', x: round(half / 2), y: round(height - 18), size: 9, text: s.from.trim() ? `Made by ${s.from.trim()}` : 'Made by me', c: '#555555', anchor: 'middle', font: 'rounded' });
+    const outside: Item[] = [...coverItems(s, front), foldLine(half, 0, half, height), text(half, 3.8, 7, 'fold here', '#a8a8a8', 'middle')];
+    outside.push(...motifItems(s.motif, half / 2, height * 0.45, Math.min(half, height) * 0.32, ink, LINE_MM[s.line]));
+    outside.push(text(half / 2, height - 18, 9, s.from.trim() ? `Made by ${s.from.trim()}` : 'Made by me', '#555555', 'middle'));
     let inside: Sheet | null = null;
     if (s.inside !== 'none') {
-      const items: Item[] = [foldLine(half, 0, half, height), text(half, 5, 7.5, 'fold here', '#a8a8a8', 'middle')];
+      const items: Item[] = [foldLine(half, 0, half, height), text(half, 3.8, 7, 'fold here', '#a8a8a8', 'middle')];
       const right: Panel = { x: half, y: 0, w: half, h: height };
       const left: Panel = { x: 0, y: 0, w: half, h: height };
       if (s.inside === 'message') {
@@ -102,18 +136,18 @@ export function buildCardSheets(s: CardSettings): { outside: Sheet; inside: Shee
         const widest = lines.reduce((a, b) => (b.length > a.length ? b : a), '');
         const size = fitSize(widest, right.w - 30, 16);
         const gap = size * 0.3528 * 1.7;
-        lines.forEach((line, i) => items.push({ t: 'text', x: round(right.x + right.w / 2), y: round(36 + gap * i), size, text: line, c: GUIDE, bold: true, anchor: 'middle', font: 'rounded' }));
-        items.push(...motifItems(s.motif, left.x + left.w / 2, left.y + left.h / 2, Math.min(left.w, left.h) * 0.5, INK, LINE_MM[s.line]));
+        lines.forEach((line, i) => items.push({ t: 'text', x: round(right.x + right.w / 2), y: round(36 + gap * i), size, text: line, c: tintOf(s.look), bold: true, anchor: 'middle', font }));
+        items.push(...motifItems(s.motif, left.x + left.w / 2, left.y + left.h / 2, Math.min(left.w, left.h) * 0.5, ink, LINE_MM[s.line]));
       } else {
         items.push(text(right.x + right.w / 2, 18, 8, 'write your message on the lines', '#a8a8a8', 'middle'));
         const rows = Math.floor((height - 60) / 11);
-        for (let i = 0; i < rows; i += 1) items.push({ t: 'line', x1: right.x + 16, y1: round(46 + i * 11), x2: right.x + right.w - 16, y2: round(46 + i * 11), w: 0.3, c: '#9a9a9a' });
-        items.push({ t: 'text', x: right.x + 16, y: 34, size: 13, text: s.to.trim() ? `Dear ${s.to.trim()},` : 'Dear', c: '#555555', font: 'rounded' });
-        items.push(...frameItems(left, 'line', 0.4).map((item) => (item.t === 'line' ? { ...item, dash: [2.5, 2] as [number, number], c: '#9a9a9a' } : item)));
-        items.push({ t: 'text', x: round(left.x + left.w / 2), y: round(left.y + left.h / 2), size: 12, text: 'Draw or stick a picture here', c: '#9a9a9a', anchor: 'middle', font: 'rounded' });
+        for (let i = 0; i < rows; i += 1) items.push(seg(right.x + 16, 46 + i * 11, right.x + right.w - 16, 46 + i * 11, 0.3, '#9a9a9a'));
+        items.push(text(right.x + 16, 34, 13, s.to.trim() ? `Dear ${s.to.trim()},` : 'Dear', '#555555'));
+        items.push(...frameItems(left, 'line', 0.4, '#9a9a9a').map((item) => (item.t === 'line' ? { ...item, dash: [2.5, 2] as [number, number] } : item)));
+        items.push(text(left.x + left.w / 2, left.y + left.h / 2, 12, 'Draw or stick a picture here', '#9a9a9a', 'middle'));
       }
-      if (s.inside === 'message' && s.to.trim()) items.push({ t: 'text', x: right.x + 16, y: 24, size: 13, text: `Dear ${s.to.trim()},`, c: '#555555', font: 'rounded' });
-      if (s.from.trim()) items.push({ t: 'text', x: right.x + right.w - 16, y: height - 20, size: 12, text: `From ${s.from.trim()}`, c: '#555555', anchor: 'end', font: 'rounded' });
+      if (s.inside === 'message' && s.to.trim()) items.push(text(right.x + 16, 24, 13, `Dear ${s.to.trim()},`, '#555555'));
+      if (s.from.trim()) items.push(text(right.x + right.w - 16, height - 20, 12, `From ${s.from.trim()}`, '#555555', 'end'));
       inside = sheet(width, height, items);
     }
     return { outside: sheet(width, height, outside), inside, steps };
@@ -122,78 +156,89 @@ export function buildCardSheets(s: CardSettings): { outside: Sheet; inside: Shee
   const width = short; const height = long; const half = height / 2;
   const front: Panel = { x: 0, y: half, w: width, h: half };
   const items: Item[] = [...coverItems(s, front), foldLine(0, half, width, half), text(6, half - 2, 7.5, 'fold here', '#a8a8a8')];
-  items.push(...motifItems(s.motif, width / 2, half / 2, Math.min(width, half) * 0.32, INK, LINE_MM[s.line], true));
+  items.push(...motifItems(s.motif, width / 2, half / 2, Math.min(width, half) * 0.32, ink, LINE_MM[s.line], true));
   return { outside: sheet(width, height, items), inside: null, steps };
 }
 
 export const ENVELOPES: Record<EnvelopeSize, { label: string; w: number; h: number; sheet: [number, number]; sheetLabel: string }> = {
+  a7: { label: 'Small card (A7, 74 × 105 mm)', w: 74, h: 105, sheet: [210, 297], sheetLabel: 'A4' },
+  square8: { label: 'Mini square card (80 × 80 mm)', w: 80, h: 80, sheet: [210, 297], sheetLabel: 'A4' },
   a6: { label: 'A6 card (105 × 148 mm)', w: 105, h: 148, sheet: [210, 297], sheetLabel: 'A4' },
   square10: { label: 'Square card (100 × 100 mm)', w: 100, h: 100, sheet: [210, 297], sheetLabel: 'A4' },
   square14: { label: 'Big square card (140 × 140 mm)', w: 140, h: 140, sheet: [210, 297], sheetLabel: 'A4' },
   a5: { label: 'A5 card (148 × 210 mm)', w: 148, h: 210, sheet: [297, 420], sheetLabel: 'A3' },
 };
 
-export interface EnvelopeSettings { size: EnvelopeSize; motif: MotifId | 'none'; address: boolean; stamp: boolean; from: boolean; line: Line }
+export const ENVELOPE_SHAPES: { id: EnvelopeShape; label: string }[] = [{ id: 'pointed', label: 'Pointed flap' }, { id: 'rounded', label: 'Round flap' }, { id: 'scalloped', label: 'Wavy flap' }, { id: 'diamond', label: 'Diamond (four flaps)' }];
 
-/** A flat envelope. Cut along the solid line, fold every flap backwards along the dashed lines, then glue. */
+/** The diamond envelope is as wide as 1.9 cards, so only small cards fit on the paper. */
+export const shapeFits = (size: EnvelopeSize, shape: EnvelopeShape): boolean => shape !== 'diamond' || (ENVELOPES[size].w + 8) * 1.9 <= ENVELOPES[size].sheet[0] - 12;
+
+export interface EnvelopeSettings { size: EnvelopeSize; shape: EnvelopeShape; look: Look; motif: MotifId | 'none'; address: boolean; stamp: boolean; from: boolean; line: Line }
+
+/** A flat envelope. Cut along the red line, fold every flap backwards along the dashed lines, then glue. */
 export function buildEnvelopeSheet(s: EnvelopeSettings): Sheet {
   const spec = ENVELOPES[s.size];
   const [width, height] = spec.sheet;
   const fw = spec.w + 8; const fh = spec.h + 8; // room for the card to slide in
-  const side = Math.min(26, fw * 0.25); const topDepth = fw * 0.5; const bottomDepth = fh * 0.34;
+  const diamond = s.shape === 'diamond';
+  const side = diamond ? fw * 0.45 : Math.min(26, fw * 0.25, Math.max(10, (width - 24 - fw) / 2));
+  const topDepth = diamond ? fh * 0.45 : s.shape === 'pointed' ? fw * 0.5 : fw * 0.42;
+  const bottomDepth = diamond ? fh * 0.45 : fh * 0.34;
   const totalW = fw + side * 2; const totalH = fh + topDepth + bottomDepth;
   const x0 = round((width - totalW) / 2 + side); const x1 = round(x0 + fw);
   const y0 = round((height - totalH) / 2 + topDepth); const y1 = round(y0 + fh);
-  const cx = round((x0 + x1) / 2);
-  const cut = (a: [number, number], b: [number, number]): Item => ({ t: 'line', x1: a[0], y1: a[1], x2: b[0], y2: b[1], w: 0.5, c: CUT });
-  const items: Item[] = [
-    // Top flap (a point), bottom flap and the two side flaps. Solid = cut.
-    cut([x0, y0], [cx, round(y0 - topDepth)]), cut([cx, round(y0 - topDepth)], [x1, y0]),
-    cut([x0, y1], [round(x0 + fw * 0.12), round(y1 + bottomDepth)]), cut([round(x0 + fw * 0.12), round(y1 + bottomDepth)], [round(x1 - fw * 0.12), round(y1 + bottomDepth)]), cut([round(x1 - fw * 0.12), round(y1 + bottomDepth)], [x1, y1]),
-    cut([x0, y0], [round(x0 - side), round(y0 + fh * 0.1)]), cut([round(x0 - side), round(y0 + fh * 0.1)], [round(x0 - side), round(y1 - fh * 0.1)]), cut([round(x0 - side), round(y1 - fh * 0.1)], [x0, y1]),
-    cut([x1, y0], [round(x1 + side), round(y0 + fh * 0.1)]), cut([round(x1 + side), round(y0 + fh * 0.1)], [round(x1 + side), round(y1 - fh * 0.1)]), cut([round(x1 + side), round(y1 - fh * 0.1)], [x1, y1]),
-    // Dashed = fold, all four edges of the front.
-    foldLine(x0, y0, x1, y0), foldLine(x0, y1, x1, y1), foldLine(x0, y0, x0, y1), foldLine(x1, y0, x1, y1),
-  ];
-  const label = (x: number, y: number, text: string): Item => ({ t: 'text', x: round(x), y: round(y), size: 9, text, c: '#8a8a8a', anchor: 'middle', font: 'rounded' });
-  items.push(label(cx, y1 + bottomDepth * 0.5, '2  fold up and glue'), label(cx, y0 - topDepth * 0.3, '3  fold down last, then seal'));
-  items.push(label(x0 - side / 2, (y0 + y1) / 2, '1  fold'), label(x1 + side / 2, (y0 + y1) / 2, '1  fold'));
+  const cx = round((x0 + x1) / 2); const cy = round((y0 + y1) / 2);
+  const cut = (points: [number, number][], closed = false): Item[] => {
+    const list = closed ? [...points, points[0]] : points;
+    return list.slice(1).map((point, i): Item => seg(list[i][0], list[i][1], point[0], point[1], 0.5, CUT));
+  };
+  const items: Item[] = [];
+  // The two side flaps and the bottom flap (solid red = cut).
+  if (diamond) {
+    items.push(...cut([[x0, y0], [x0 - side, cy], [x0, y1]]), ...cut([[x1, y0], [x1 + side, cy], [x1, y1]]), ...cut([[x0, y1], [cx, y1 + bottomDepth], [x1, y1]]));
+  } else {
+    const inset = fw * 0.12;
+    items.push(...cut([[x0, y1], [x0 + inset, y1 + bottomDepth], [x1 - inset, y1 + bottomDepth], [x1, y1]]));
+    items.push(...cut([[x0, y0], [x0 - side, y0 + fh * 0.1], [x0 - side, y1 - fh * 0.1], [x0, y1]]), ...cut([[x1, y0], [x1 + side, y0 + fh * 0.1], [x1 + side, y1 - fh * 0.1], [x1, y1]]));
+  }
+  // The top flap, in the chosen shape.
+  if (diamond || s.shape === 'pointed') items.push(...cut([[x0, y0], [cx, y0 - topDepth], [x1, y0]]));
+  else if (s.shape === 'rounded') {
+    const pts: [number, number][] = [];
+    for (let i = 0; i <= 28; i += 1) { const t = Math.PI - (Math.PI * i) / 28; pts.push([cx + (fw / 2) * Math.cos(t), y0 - topDepth * Math.sin(t)]); }
+    items.push(...cut(pts));
+  } else {
+    // Wavy: slanted sides up to a row of five little round bumps.
+    const shoulder = y0 - topDepth * 0.62; const left = x0 + fw * 0.1; const right = x1 - fw * 0.1; const r = (right - left) / 10;
+    const pts: [number, number][] = [[x0, y0], [left, shoulder]];
+    for (let k = 0; k < 5; k += 1) for (let i = 0; i <= 10; i += 1) { const t = Math.PI + (Math.PI * i) / 10; pts.push([left + r + 2 * r * k + r * Math.cos(t), shoulder + r * 1.1 * Math.sin(t)]); }
+    pts.push([right, shoulder], [x1, y0]);
+    items.push(...cut(pts));
+  }
+  // Dashed blue = fold, all four edges of the front.
+  items.push(foldLine(x0, y0, x1, y0), foldLine(x0, y1, x1, y1), foldLine(x0, y0, x0, y1), foldLine(x1, y0, x1, y1));
+  const label = (x: number, y: number, value: string): Item => text(x, y, 9, value, '#8a8a8a', 'middle');
+  items.push(label(cx, y1 + bottomDepth * (diamond ? 0.4 : 0.5), diamond ? '2  fold up, glue' : '2  fold up and glue'), label(cx, y0 - topDepth * (diamond ? 0.3 : 0.3), diamond ? '3  fold down last, seal' : '3  fold down last, then seal'));
+  items.push(label(x0 - side / 2, cy, diamond ? '1' : '1  fold'), label(x1 + side / 2, cy, diamond ? '1' : '1  fold'));
   items.push(...scissors(16, 16, 0.8), text(26, 14, 8, 'cut round the', CUT), text(26, 19, 8, 'red line', CUT));
   items.push(seg(20, height - 10, 34, height - 10, 0.5, CUT), text(37, height - 8.5, 8, 'cut', CUT), seg(55, height - 10, 69, height - 10, 0.4, CREASE, [4, 2]), text(72, height - 8.5, 8, 'fold', CREASE), text(96, height - 8.5, 8, 'Fold every flap backwards, away from you.', '#a8a8a8'));
   // Address side: stamp square, lines for the name and address, and a small picture.
   const weight = LINE_MM[s.line];
+  const dashed = (xa: number, ya: number, xb: number, yb: number): Item => seg(xa, ya, xb, yb, 0.3, '#9a9a9a', [2, 1.5]);
   if (s.stamp) {
-    items.push({ t: 'line', x1: x1 - 26, y1: y0 + 8, x2: x1 - 8, y2: y0 + 8, w: 0.3, c: '#9a9a9a', dash: [2, 1.5] }, { t: 'line', x1: x1 - 8, y1: y0 + 8, x2: x1 - 8, y2: y0 + 30, w: 0.3, c: '#9a9a9a', dash: [2, 1.5] }, { t: 'line', x1: x1 - 8, y1: y0 + 30, x2: x1 - 26, y2: y0 + 30, w: 0.3, c: '#9a9a9a', dash: [2, 1.5] }, { t: 'line', x1: x1 - 26, y1: y0 + 30, x2: x1 - 26, y2: y0 + 8, w: 0.3, c: '#9a9a9a', dash: [2, 1.5] });
-    items.push({ t: 'text', x: x1 - 17, y: y0 + 21, size: 7, text: 'stamp', c: '#9a9a9a', anchor: 'middle', font: 'rounded' });
+    items.push(dashed(x1 - 26, y0 + 8, x1 - 8, y0 + 8), dashed(x1 - 8, y0 + 8, x1 - 8, y0 + 30), dashed(x1 - 8, y0 + 30, x1 - 26, y0 + 30), dashed(x1 - 26, y0 + 30, x1 - 26, y0 + 8), text(x1 - 17, y0 + 21, 7, 'stamp', '#9a9a9a', 'middle'));
   }
   if (s.address) {
     const top = round(y0 + fh * 0.5);
-    items.push({ t: 'text', x: round(x0 + fw * 0.18), y: top - 3, size: 9, text: 'To', c: '#8a8a8a', font: 'rounded' });
-    for (let i = 0; i < 4; i += 1) items.push({ t: 'line', x1: round(x0 + fw * 0.18), y1: round(top + i * 10), x2: round(x1 - fw * 0.12), y2: round(top + i * 10), w: 0.3, c: '#9a9a9a' });
+    items.push(text(x0 + fw * 0.18, top - 3, 9, 'To', '#8a8a8a'));
+    for (let i = 0; i < 4; i += 1) items.push(seg(x0 + fw * 0.18, top + i * 10, x1 - fw * 0.12, top + i * 10, 0.3, '#9a9a9a'));
   }
   if (s.from) {
-    items.push({ t: 'text', x: round(x0 + 8), y: round(y1 - 22), size: 8, text: 'From', c: '#8a8a8a', font: 'rounded' });
-    for (let i = 0; i < 2; i += 1) items.push({ t: 'line', x1: round(x0 + 8), y1: round(y1 - 14 + i * 7), x2: round(x0 + fw * 0.5), y2: round(y1 - 14 + i * 7), w: 0.3, c: '#9a9a9a' });
+    items.push(text(x0 + 8, y1 - 22, 8, 'From', '#8a8a8a'));
+    for (let i = 0; i < 2; i += 1) items.push(seg(x0 + 8, y1 - 14 + i * 7, x0 + fw * 0.5, y1 - 14 + i * 7, 0.3, '#9a9a9a'));
   }
-  if (s.motif !== 'none') items.push(...motifItems(s.motif, round(x0 + Math.min(34, fw * 0.24)), round(y0 + Math.min(34, fw * 0.24)), Math.min(46, fw * 0.34), INK, weight));
-  return sheet(width, height, items);
-}
-
-export interface ColourSettings { page: 'a4' | 'a5'; motif: MotifId; greeting: string; name: boolean; frame: Frame; line: Line }
-
-/** A single colouring page: one big picture, the greeting in grey letters to trace, and a line for the child's name. */
-export function buildColourSheet(s: ColourSettings): Sheet {
-  const width = s.page === 'a4' ? 210 : 148; const height = s.page === 'a4' ? 297 : 210;
-  const panel: Panel = { x: 0, y: 0, w: width, h: height };
-  const weight = LINE_MM[s.line];
-  const items: Item[] = [...frameItems(panel, s.frame, weight)];
-  items.push(...greetingItems(s.greeting, panel, height * 0.1, Math.max(24, width * 0.22)));
-  items.push(...motifItems(s.motif, width / 2, height * 0.54, Math.min(width * 0.9, height * 0.58), INK, weight));
-  items.push(text(width / 2, height - 13, 8, 'Colour the picture. Trace the grey letters with a pen.', '#a8a8a8', 'middle'));
-  if (s.name) {
-    items.push({ t: 'text', x: round(width * 0.14), y: round(height - 20), size: 11, text: 'My name:', c: '#555555', font: 'rounded' });
-    items.push({ t: 'line', x1: round(width * 0.14 + 26), y1: round(height - 20.5), x2: round(width * 0.86), y2: round(height - 20.5), w: 0.3, c: '#9a9a9a' });
-  }
+  if (s.motif !== 'none') items.push(...motifItems(s.motif, round(x0 + Math.min(34, fw * 0.24)), round(y0 + Math.min(34, fw * 0.24)), Math.min(46, fw * 0.34), inkOf(s.look), weight));
   return sheet(width, height, items);
 }
 
@@ -202,7 +247,7 @@ export function buildColourSheet(s: ColourSettings): Sheet {
 
 export type PopUp = 'cake' | 'gift' | 'heart' | 'star';
 export const POPUPS: { id: PopUp; label: string }[] = [{ id: 'cake', label: 'Cake' }, { id: 'gift', label: 'Gift box' }, { id: 'heart', label: 'Heart' }, { id: 'star', label: 'Star' }];
-export interface PopUpSettings { motif: MotifId; greeting: string; popup: PopUp; line: Line }
+export interface PopUpSettings { motif: MotifId; greeting: string; popup: PopUp; line: Line; look: Look }
 
 const CUT = '#d62828';
 const CREASE = '#2a6fdb';
@@ -224,8 +269,8 @@ function scissors(x: number, y: number, s = 1, c = CUT): Item[] {
 /** One letter under another, for a word written down the page. */
 const stacked = (x: number, y: number, word: string, c: string): Item[] => Array.from(word).map((ch, i) => text(x, y + i * 4.6, 10, ch, c, 'middle', true));
 
-function popupFaces(kind: PopUp, x1: number, x2: number, c: number, d: number, weight: number): Item[] {
-  const pen = makePen(0, 0, 1, INK, weight);
+function popupFaces(kind: PopUp, x1: number, x2: number, c: number, d: number, weight: number, ink: string): Item[] {
+  const pen = makePen(0, 0, 1, ink, weight);
   const mid = (x1 + x2) / 2; const w = x2 - x1;
   if (kind === 'cake') {
     const n = 8; const r = w / n / 2;
@@ -254,10 +299,10 @@ export function buildPopupCard(s: PopUpSettings): Sheet {
   const weight = LINE_MM[s.line];
   const items: Item[] = [];
   // Back wall (top half): greeting to trace and the picture.
-  items.push(...greetingItems(s.greeting, { x: 0, y: 0, w: W, h: c }, 6, 24, 22));
-  items.push(...motifItems(s.motif, mid, 70, 46, INK, weight));
+  items.push(...greetingItems(s.greeting, { x: 0, y: 0, w: W, h: c }, 6, 24, s.look, 22));
+  items.push(...motifItems(s.motif, mid, 70, 46, inkOf(s.look), weight));
   // The strip that pops up: its two halves.
-  items.push(...popupFaces(s.popup, x1, x2, c, d, weight));
+  items.push(...popupFaces(s.popup, x1, x2, c, d, weight, inkOf(s.look)));
   // Lines: cut (red dashes + scissors), fold (blue), creases (grey).
   items.push(seg(0, c, x1, c, 0.5, CREASE, [4, 2]), seg(x2, c, W, c, 0.5, CREASE, [4, 2]), seg(x1, c, x2, c, 0.4, CREASE, [4, 2]));
   items.push(seg(x1, c - d, x2, c - d, 0.35, '#8a8a8a', [1.5, 1.5]), seg(x1, c + d, x2, c + d, 0.35, '#8a8a8a', [1.5, 1.5]));
@@ -329,6 +374,7 @@ function foldArt(x: number, y: number, side: boolean): Item[] {
 
 /** The how-to page for the greeting card. */
 export function buildCardSteps(fold: Fold): Sheet {
+  if (fold === 'flat') return buildFlatSteps();
   const side = fold === 'side';
   const steps: Step[] = [
     { head: 'Colour the picture', body: 'Use pencils, crayons or felt pens. Colour everything inside the lines.', art: (x, y) => crayonArt(x, y) },
@@ -355,4 +401,15 @@ export function buildEnvelopeSteps(): Sheet {
     { head: 'Card in, then seal', body: 'Slide your card in, picture first. Then fold the pointed flap down and glue or tape it shut.', art: (x, y) => [...box(x + 4, y + 14, 30, 22, CUT, [2, 1.5]), ...arrowRight(x + 38, y + 25), ...box(x + 54, y + 6, 26, 32), seg(x + 54, y + 6, x + 67, y + 18, 0.7, INK), seg(x + 80, y + 6, x + 67, y + 18, 0.7, INK)] },
   ];
   return stepsPage('How to make your envelope', 'Ask a grown-up to help with the scissors.', steps, ['Red lines are for cutting. Blue dashed lines are for folding.', 'Write the address on the front after it is glued.']);
+}
+
+/** The how-to page for a single page to colour. */
+function buildFlatSteps(): Sheet {
+  const steps: Step[] = [
+    { head: 'Colour the picture', body: 'Use pencils, crayons or felt pens. Colour everything inside the lines.', art: (x, y) => crayonArt(x, y) },
+    { head: 'Trace the grey letters', body: 'Go over the light words with a darker pen. Press gently and go slowly.', art: (x, y) => [text(x + 4, y + 22, 40, 'Hi!', '#c7c7c7', 'start', true), seg(x + 6, y + 30, x + 60, y + 30, 0.9, '#555555', [3, 2])] },
+    { head: 'Write your name', body: 'Write your name on the line at the bottom, if the page has one.', art: (x, y) => [...box(x + 4, y + 4, 60, 34), seg(x + 12, y + 30, x + 56, y + 30, 0.5, '#9a9a9a'), text(x + 12, y + 28, 9, 'My name:', '#555555')] },
+    { head: 'Make it a card', body: 'Cut round the page and glue it on the front of a folded piece of card. Write inside.', art: (x, y) => [...box(x + 4, y + 8, 30, 28, CUT, [2, 1.5]), ...arrowRight(x + 38, y + 22), ...box(x + 54, y + 4, 24, 34), ...box(x + 58, y + 10, 16, 22, INK)] },
+  ];
+  return stepsPage('How to use your colouring page', 'Ask a grown-up to help with the scissors if you cut it out.', steps, ['Print on plain paper at 100% (Actual size).', 'Thick pens go through thin paper, so put an old page under it.']);
 }

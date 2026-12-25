@@ -37,6 +37,15 @@ Every user-visible improvement needs an entry at the top of the list in `src/con
 - A tool that gives a file to the person builds it in one function (`makePdf`, `build`) used by both Save and Share, saves with `saveBlob` (never its own copy of the create-a-link code) and shows `ShareFileButton` next to the Save button. Tools that show the shared `SaveResult` banner get Share automatically.
 - New print buttons use `printAs()` from `src/lib/pdf/printName.ts`, never a bare `window.print()`. Put `<PrintCreditToggle />` next to every print or download button (the "Made with" tick box). PDFs built with `buildPdfFromSheets`/`buildPaperPdf` add the line themselves; do not pass a credit. A Word file adds `pdfCredit()` as a last small paragraph. `scripts/check-print-credit.mjs` (run by `check-hub-coverage.mjs`) fails when a tool prints or downloads without the toggle; tools meant to stay clean go in its `NO_CREDIT` list with a reason.
 
+## Before you open a PR for a tool page (the checklist that keeps being missed)
+
+1. **Quick start is step 1 of every tool.** The page opens already filled in (ready-made starters such as "WhatsApp status", "Letter to family", "Little kids"), so people only change things. Starters are `ChoiceButtons` with a one-line hint; a starter sets every option, and the choice shows as selected only while the settings still match it. Examples: `VideoCompressor` ("Pick a starter"), `PaperMaker`, `WorkoutPlanner`, `quick/*`. A tool that needs a file shows a sample or an empty-but-working preview, never a blank page.
+2. **Desktop: every section open.** Give each section `openOnDesktop`.
+3. **Phone: only the one or two most important sections open.** Give those `openAlways openOnDesktop` (Quick start, plus the step with the main content). Never more than two. Everything else is `openOnDesktop` only and starts closed with its number. Optional extras stay closed everywhere and say "optional" in the title.
+4. Every section has a `summary` built from the current choices.
+5. Everything runs in the browser; say so in the small print.
+6. `node scripts/check-section-pattern.mjs` enforces points 1 to 4 on every new or changed tool component (`check-hub-coverage.mjs` runs it). Fix a failure; do not add exceptions.
+
 ## One look for every tool page
 
 Every tool page follows the same design. It was settled through the printables, display, PDF, audio and video, developer, sports and kids, students and writing, and Word, Excel and PowerPoint PRs (#356 to #388). Follow it for every new tool and every change. Never invent a new page layout.

@@ -1,3 +1,4 @@
+import type { HandId } from './outlineFont';
 import { clipSegment, fit, r3, type Box } from './util';
 import { calligraphy, crossStitch, hexGrid, holeGuides, stampItem, storyboard, twoUpItems } from './extra';
 import { inkOf, restyle } from './style';
@@ -14,7 +15,7 @@ export type Item =
   | { t: 'line'; x1: number; y1: number; x2: number; y2: number; w: number; c: string; dash?: [number, number] }
   | { t: 'dot'; x: number; y: number; r: number; c: string }
   | { t: 'ring'; x: number; y: number; r: number; w: number; c: string }
-  | { t: 'text'; x: number; y: number; size: number; text: string; c: string; bold?: boolean; anchor?: 'start' | 'middle' | 'end'; font?: FontId };
+  | { t: 'text'; x: number; y: number; size: number; text: string; c: string; bold?: boolean; anchor?: 'start' | 'middle' | 'end'; font?: FontId | HandId };
 
 export type Rect = Box;
 
