@@ -20,6 +20,20 @@ export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
     path: '/',
+    tool: 'Money calculators',
+    title: 'Every money calculator starts filled in and keeps the answer in view',
+    summary: 'Income tax, salary, HRA, SIP, FD, PPF, GST, RD, lumpsum, CAGR, EPF, gratuity, inflation and interest calculators now open with ready examples to pick from, keep the result beside the numbers while you type, and have a Start again button.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/emi-calculator',
+    tool: 'EMI Calculator',
+    title: 'Your EMI stays in view while you change the loan',
+    summary: 'Pick a home, car, personal or education loan to start, then change the numbers on the left. The EMI, total interest and the payment schedule download stay beside them, and the extra payments, repayment table and ways to pay less are their own steps.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/',
     tool: 'All tools',
     title: 'Every tool opens with a ready-made starter',
     summary: 'Converters, planners, receipts, tickets, price tags, audio tools, lecture notes and the Word templates now start with a Quick start such as "Whole financial year for HRA" or "Ringtone", so you only change what differs.',

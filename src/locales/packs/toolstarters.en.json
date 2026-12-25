@@ -565,5 +565,579 @@
       "pageNumbers": true,
       "numbered": false
     }
-  ]
+  ],
+  "emi": [
+    {
+      "id": "home",
+      "label": "Home loan",
+      "hint": "₹25 lakh at 8.5% for 20 years. Rates here are only examples: put in the rate your lender offers.",
+      "amount": "2500000",
+      "rate": "8.5",
+      "tenure": "20",
+      "unit": "years"
+    },
+    {
+      "id": "car",
+      "label": "Car loan",
+      "hint": "₹8 lakh at 9.5% for 5 years. Rates here are only examples: put in the rate your lender offers.",
+      "amount": "800000",
+      "rate": "9.5",
+      "tenure": "5",
+      "unit": "years"
+    },
+    {
+      "id": "personal",
+      "label": "Personal loan",
+      "hint": "₹3 lakh at 13% for 3 years. Rates here are only examples: put in the rate your lender offers.",
+      "amount": "300000",
+      "rate": "13",
+      "tenure": "3",
+      "unit": "years"
+    },
+    {
+      "id": "education",
+      "label": "Education loan",
+      "hint": "₹10 lakh at 10% for 7 years. Rates here are only examples: put in the rate your lender offers.",
+      "amount": "1000000",
+      "rate": "10",
+      "tenure": "7",
+      "unit": "years"
+    }
+  ],
+  "calc": {
+    "ppf": [
+      {
+        "id": "full",
+        "label": "Full yearly deposit",
+        "hint": "₹1,50,000 a year for the standard 15 years at 7.1%. The rate is only an example: use the one that applies to you.",
+        "values": {
+          "deposit": "150000",
+          "rate": "7.1",
+          "years": "15"
+        }
+      },
+      {
+        "id": "small",
+        "label": "Smaller deposit",
+        "hint": "₹50,000 a year for 15 years at 7.1%. The rate is only an example: use the one that applies to you.",
+        "values": {
+          "deposit": "50000",
+          "rate": "7.1",
+          "years": "15"
+        }
+      },
+      {
+        "id": "extended",
+        "label": "Extended to 25 years",
+        "hint": "₹1,50,000 a year with two 5-year extensions, 25 years in all. The rate is only an example: use the one that applies to you.",
+        "values": {
+          "deposit": "150000",
+          "rate": "7.1",
+          "years": "25"
+        }
+      }
+    ],
+    "sip": [
+      {
+        "id": "steady",
+        "label": "₹10,000 a month",
+        "hint": "₹10,000 a month for 15 years at an expected 12%. Returns are not guaranteed.",
+        "values": {
+          "monthly": "10000",
+          "rate": "12",
+          "years": "15",
+          "stepUp": "0"
+        }
+      },
+      {
+        "id": "stepup",
+        "label": "With a 10% yearly step-up",
+        "hint": "The same SIP, raised by 10% every year as your pay grows.",
+        "values": {
+          "monthly": "10000",
+          "rate": "12",
+          "years": "15",
+          "stepUp": "10"
+        }
+      },
+      {
+        "id": "small",
+        "label": "Small start",
+        "hint": "₹2,000 a month for 10 years at an expected 12%.",
+        "values": {
+          "monthly": "2000",
+          "rate": "12",
+          "years": "10",
+          "stepUp": "0"
+        }
+      },
+      {
+        "id": "retire",
+        "label": "Retirement in 25 years",
+        "hint": "₹20,000 a month for 25 years at an expected 10%, raised 5% a year.",
+        "values": {
+          "monthly": "20000",
+          "rate": "10",
+          "years": "25",
+          "stepUp": "5"
+        }
+      }
+    ],
+    "fd": [
+      {
+        "id": "five",
+        "label": "5-year FD",
+        "hint": "₹5 lakh for 5 years at 7%, compounded quarterly. The rate is only an example: use the one that applies to you.",
+        "values": {
+          "amount": "500000",
+          "rate": "7",
+          "years": "5",
+          "months": "0",
+          "compounding": "quarterly",
+          "holder": "regular"
+        }
+      },
+      {
+        "id": "one",
+        "label": "1-year FD",
+        "hint": "₹1 lakh for 1 year at 6.8%, compounded quarterly. The rate is only an example: use the one that applies to you.",
+        "values": {
+          "amount": "100000",
+          "rate": "6.8",
+          "years": "1",
+          "months": "0",
+          "compounding": "quarterly",
+          "holder": "regular"
+        }
+      },
+      {
+        "id": "senior",
+        "label": "Senior citizen FD",
+        "hint": "₹5 lakh for 3 years at 7.5% for a depositor aged 60 or more. The rate is only an example: use the one that applies to you.",
+        "values": {
+          "amount": "500000",
+          "rate": "7.5",
+          "years": "3",
+          "months": "0",
+          "compounding": "quarterly",
+          "holder": "senior"
+        }
+      }
+    ],
+    "gst": [
+      {
+        "id": "add18",
+        "label": "Add 18% GST",
+        "hint": "Add GST at 18% to a price, for a sale within one state.",
+        "values": {
+          "rate": "18",
+          "mode": "add",
+          "supply": "within"
+        }
+      },
+      {
+        "id": "remove18",
+        "label": "Remove 18% GST",
+        "hint": "Take the 18% GST out of a price that already includes it.",
+        "values": {
+          "rate": "18",
+          "mode": "remove",
+          "supply": "within"
+        }
+      },
+      {
+        "id": "add5",
+        "label": "Add 5% GST",
+        "hint": "Add GST at 5% to a price, for a sale within one state.",
+        "values": {
+          "rate": "5",
+          "mode": "add",
+          "supply": "within"
+        }
+      },
+      {
+        "id": "between",
+        "label": "Sale to another state",
+        "hint": "Add 18% as IGST, for a sale from one state to another.",
+        "values": {
+          "rate": "18",
+          "mode": "add",
+          "supply": "between"
+        }
+      }
+    ],
+    "lumpsum": [
+      {
+        "id": "equity",
+        "label": "₹5 lakh for 10 years",
+        "hint": "A one-time ₹5 lakh at an expected 12% a year. Returns are not guaranteed.",
+        "values": {
+          "amount": "500000",
+          "rate": "12",
+          "years": "10"
+        }
+      },
+      {
+        "id": "debt",
+        "label": "Safer, 5 years",
+        "hint": "₹5 lakh for 5 years at an expected 7%, as in a debt fund.",
+        "values": {
+          "amount": "500000",
+          "rate": "7",
+          "years": "5"
+        }
+      },
+      {
+        "id": "long",
+        "label": "₹1 lakh for 20 years",
+        "hint": "A one-time ₹1 lakh left for 20 years at an expected 12%.",
+        "values": {
+          "amount": "100000",
+          "rate": "12",
+          "years": "20"
+        }
+      }
+    ],
+    "rd": [
+      {
+        "id": "five",
+        "label": "₹5,000 for 5 years",
+        "hint": "₹5,000 a month for 60 months at 6.5%. The rate is only an example: use the one that applies to you.",
+        "values": {
+          "monthly": "5000",
+          "rate": "6.5",
+          "months": "60"
+        }
+      },
+      {
+        "id": "one",
+        "label": "₹2,000 for 1 year",
+        "hint": "₹2,000 a month for 12 months at 6.5%. The rate is only an example: use the one that applies to you.",
+        "values": {
+          "monthly": "2000",
+          "rate": "6.5",
+          "months": "12"
+        }
+      },
+      {
+        "id": "three",
+        "label": "₹10,000 for 3 years",
+        "hint": "₹10,000 a month for 36 months at 7%. The rate is only an example: use the one that applies to you.",
+        "values": {
+          "monthly": "10000",
+          "rate": "7",
+          "months": "36"
+        }
+      }
+    ],
+    "cagr": [
+      {
+        "id": "double",
+        "label": "Doubled in 5 years",
+        "hint": "₹1 lakh that grew to ₹2 lakh in 5 years.",
+        "values": {
+          "initial": "100000",
+          "final": "200000",
+          "years": "5"
+        }
+      },
+      {
+        "id": "house",
+        "label": "Flat bought 10 years ago",
+        "hint": "A ₹25 lakh flat now worth ₹60 lakh after 10 years.",
+        "values": {
+          "initial": "2500000",
+          "final": "6000000",
+          "years": "10"
+        }
+      },
+      {
+        "id": "fund",
+        "label": "Fund over 3 years",
+        "hint": "₹50,000 invested that is worth ₹80,000 after 3 years.",
+        "values": {
+          "initial": "50000",
+          "final": "80000",
+          "years": "3"
+        }
+      }
+    ],
+    "epf": [
+      {
+        "id": "mid",
+        "label": "Age 30, ₹30,000 basic",
+        "hint": "₹30,000 basic and DA at age 30, retiring at 58, 5% pay rise a year. The rate is only an example: use the one that applies to you.",
+        "values": {
+          "wage": "30000",
+          "balance": "0",
+          "age": "30",
+          "retire": "58",
+          "raise": "5",
+          "rate": "8.25"
+        }
+      },
+      {
+        "id": "start",
+        "label": "First job at 22",
+        "hint": "₹20,000 basic and DA from age 22, 6% pay rise a year. The rate is only an example: use the one that applies to you.",
+        "values": {
+          "wage": "20000",
+          "balance": "0",
+          "age": "22",
+          "retire": "58",
+          "raise": "6",
+          "rate": "8.25"
+        }
+      },
+      {
+        "id": "late",
+        "label": "Age 45 with ₹15 lakh saved",
+        "hint": "₹60,000 basic and DA at 45 with ₹15 lakh already in EPF, 4% pay rise a year. The rate is only an example: use the one that applies to you.",
+        "values": {
+          "wage": "60000",
+          "balance": "1500000",
+          "age": "45",
+          "retire": "58",
+          "raise": "4",
+          "rate": "8.25"
+        }
+      }
+    ],
+    "gratuity": [
+      {
+        "id": "ten",
+        "label": "10 years 7 months",
+        "hint": "₹50,000 last basic and DA after 10 years and 7 months, employer covered by the Act.",
+        "values": {
+          "pay": "50000",
+          "years": "10",
+          "months": "7",
+          "covered": "yes"
+        }
+      },
+      {
+        "id": "five",
+        "label": "Just 5 years",
+        "hint": "₹40,000 last basic and DA after exactly 5 years.",
+        "values": {
+          "pay": "40000",
+          "years": "5",
+          "months": "0",
+          "covered": "yes"
+        }
+      },
+      {
+        "id": "long",
+        "label": "25 years of service",
+        "hint": "₹1 lakh last basic and DA after 25 years.",
+        "values": {
+          "pay": "100000",
+          "years": "25",
+          "months": "0",
+          "covered": "yes"
+        }
+      },
+      {
+        "id": "notcovered",
+        "label": "Employer not covered",
+        "hint": "₹50,000 after 10 years 7 months where the employer is not covered by the Act.",
+        "values": {
+          "pay": "50000",
+          "years": "10",
+          "months": "7",
+          "covered": "no"
+        }
+      }
+    ],
+    "inflation": [
+      {
+        "id": "ten",
+        "label": "₹1 lakh in 10 years",
+        "hint": "What ₹1 lakh of shopping costs in 10 years at 6% inflation.",
+        "values": {
+          "amount": "100000",
+          "rate": "6",
+          "years": "10"
+        }
+      },
+      {
+        "id": "education",
+        "label": "College fees in 15 years",
+        "hint": "₹10 lakh of fees in 15 years, at 10% a year as education often rises faster.",
+        "values": {
+          "amount": "1000000",
+          "rate": "10",
+          "years": "15"
+        }
+      },
+      {
+        "id": "retire",
+        "label": "Monthly costs at retirement",
+        "hint": "₹50,000 of monthly spending in 25 years at 6% inflation.",
+        "values": {
+          "amount": "50000",
+          "rate": "6",
+          "years": "25"
+        }
+      }
+    ],
+    "interest": [
+      {
+        "id": "loan",
+        "label": "₹1 lakh for 3 years",
+        "hint": "₹1 lakh at 8% for 3 years, compounded quarterly.",
+        "values": {
+          "principal": "100000",
+          "rate": "8",
+          "years": "3",
+          "perYear": "4"
+        }
+      },
+      {
+        "id": "deposit",
+        "label": "₹5 lakh for 5 years",
+        "hint": "₹5 lakh at 7% for 5 years, compounded quarterly as most banks do.",
+        "values": {
+          "principal": "500000",
+          "rate": "7",
+          "years": "5",
+          "perYear": "4"
+        }
+      },
+      {
+        "id": "monthly",
+        "label": "Monthly compounding",
+        "hint": "₹1 lakh at 12% for 2 years, compounded every month.",
+        "values": {
+          "principal": "100000",
+          "rate": "12",
+          "years": "2",
+          "perYear": "12"
+        }
+      }
+    ],
+    "hra": [
+      {
+        "id": "metro",
+        "label": "Metro city",
+        "hint": "₹50,000 basic, ₹25,000 HRA and ₹22,000 rent a month in a metro city.",
+        "values": {
+          "basic": "50000",
+          "hra": "25000",
+          "rent": "22000",
+          "metro": "1"
+        }
+      },
+      {
+        "id": "other",
+        "label": "Other city",
+        "hint": "₹40,000 basic, ₹16,000 HRA and ₹15,000 rent a month outside a metro city.",
+        "values": {
+          "basic": "40000",
+          "hra": "16000",
+          "rent": "15000",
+          "metro": "0"
+        }
+      },
+      {
+        "id": "high",
+        "label": "High rent",
+        "hint": "₹1 lakh basic, ₹50,000 HRA and ₹45,000 rent a month in a metro city.",
+        "values": {
+          "basic": "100000",
+          "hra": "50000",
+          "rent": "45000",
+          "metro": "1"
+        }
+      }
+    ],
+    "salary": [
+      {
+        "id": "twelve",
+        "label": "₹12 lakh CTC",
+        "hint": "₹12 lakh a year, basic 40% of CTC, new tax regime.",
+        "values": {
+          "ctc": "1200000",
+          "basicPercent": "40",
+          "pfCeiling": "capped",
+          "regime": "new"
+        }
+      },
+      {
+        "id": "six",
+        "label": "₹6 lakh CTC",
+        "hint": "₹6 lakh a year, basic 50% of CTC, new tax regime.",
+        "values": {
+          "ctc": "600000",
+          "basicPercent": "50",
+          "pfCeiling": "capped",
+          "regime": "new"
+        }
+      },
+      {
+        "id": "twentyfive",
+        "label": "₹25 lakh CTC",
+        "hint": "₹25 lakh a year, basic 40% of CTC, PF on the full basic, new regime.",
+        "values": {
+          "ctc": "2500000",
+          "basicPercent": "40",
+          "pfCeiling": "full",
+          "regime": "new"
+        }
+      },
+      {
+        "id": "old",
+        "label": "₹12 lakh, old regime",
+        "hint": "₹12 lakh a year in the old tax regime, with PF counted under 80C.",
+        "values": {
+          "ctc": "1200000",
+          "basicPercent": "40",
+          "pfCeiling": "capped",
+          "regime": "old"
+        }
+      }
+    ],
+    "tax": [
+      {
+        "id": "fifteen",
+        "label": "₹15 lakh salary",
+        "hint": "₹15 lakh salary a year, below 60, with ₹1.5 lakh of 80C savings for the old regime.",
+        "values": {
+          "salary": "1500000",
+          "other": "0",
+          "age": "below60"
+        }
+      },
+      {
+        "id": "ten",
+        "label": "₹10 lakh salary",
+        "hint": "₹10 lakh salary a year, below 60.",
+        "values": {
+          "salary": "1000000",
+          "other": "0",
+          "age": "below60"
+        }
+      },
+      {
+        "id": "senior",
+        "label": "Senior citizen",
+        "hint": "₹8 lakh pension and ₹2 lakh interest a year, aged 60 to 79.",
+        "values": {
+          "salary": "800000",
+          "other": "200000",
+          "age": "senior"
+        }
+      },
+      {
+        "id": "thirty",
+        "label": "₹30 lakh salary",
+        "hint": "₹30 lakh salary a year, below 60.",
+        "values": {
+          "salary": "3000000",
+          "other": "0",
+          "age": "below60"
+        }
+      }
+    ]
+  }
 }
