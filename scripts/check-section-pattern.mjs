@@ -22,7 +22,8 @@ import { spawnSync } from 'node:child_process';
 const root = fileURLToPath(new URL('../src/', import.meta.url));
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const STRICT = ['components/tools/quick/'];
-const NOT_A_TOOL = new Set(['components/common/MakerSection.tsx']);
+// Shared parts that hold one numbered step inside many tools; the tools that use them carry the Quick start.
+const NOT_A_TOOL = new Set(['components/common/MakerSection.tsx', 'components/tools/shared/TableInput.tsx', 'components/tools/workbooks/shared.tsx']);
 const NO_STARTER = {
   'components/tools/MergePdf.tsx': 'the work is choosing and ordering the files',
   'components/tools/DeletePagesPdf.tsx': 'the work is picking the pages to delete',
