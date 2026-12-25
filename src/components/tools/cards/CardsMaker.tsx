@@ -112,7 +112,7 @@ const CardsMaker: React.FC<{ mode: CardsMode; startFlat?: boolean }> = ({ mode, 
   return (
     <section className="mx-auto min-w-0">
       <style>{`@media print { html, body { margin: 0 !important; height: ${shown.height}mm !important; max-height: ${shown.height}mm !important; overflow: hidden !important; } body * { visibility: hidden !important; } #cards-print, #cards-print * { visibility: visible !important; } #cards-print { position: fixed; left: 0; top: 0; width: ${shown.width}mm !important; height: ${shown.height}mm !important; box-shadow: none !important; border: 0 !important; } #cards-print svg { width: ${shown.width}mm !important; height: ${shown.height}mm !important; max-height: none !important; } @page { size: ${shown.width}mm ${shown.height}mm; margin: 0; } }`}</style>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
         <div className={optionsColumn}>
           {mode === 'envelope' ? (
             <MakerSection step={1} title="Choose the card size" summary={`${ENVELOPES[envelope.size].label} · ${ENVELOPES[envelope.size].sheetLabel} paper`} openAlways openOnDesktop rememberAs="cards-env-size">

@@ -181,7 +181,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
     <section className="mx-auto min-w-0">
       <style>{`@media print { html, body { margin: 0 !important; height: ${current.height}mm !important; max-height: ${current.height}mm !important; overflow: hidden !important; } body * { visibility: hidden !important; } #planner-print, #planner-print * { visibility: visible !important; } #planner-print { position: fixed; left: 0; top: 0; width: ${current.width}mm !important; height: ${current.height}mm !important; box-shadow: none !important; border: 0 !important; } #planner-print svg { width: ${current.width}mm !important; height: ${current.height}mm !important; max-height: none !important; } @page { size: ${current.width}mm ${current.height}mm; margin: 0; } }`}</style>
       {/* minmax(0,1fr) on phones: an unsized column grows to its widest content, which pushed the page wider than the screen with large text. */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
         {/* Sections one below the other, each as wide as the options column; the choices inside sit side by side. */}
         <div className="order-2 min-w-0 space-y-2.5 lg:order-1">
           <MakerSection step={1} title="Quick start: what to make" summary={designLabel ? `${kindLabel} · ${designLabel}` : kindLabel} openAlways openOnDesktop rememberAs="planner-what">

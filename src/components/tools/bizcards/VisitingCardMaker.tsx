@@ -223,7 +223,7 @@ export const VisitingCardMaker: React.FC = () => {
   return (
     <section className="mx-auto min-w-0">
       {/* Same layout as the printable makers: numbered sections on the left, the card preview sticky on the right. */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
         <div className={optionsColumn}>
           <MakerSection step={1} title="Your details" summary={[data.name, data.company].filter((value) => value.trim()).join(' · ') || 'Not filled in'} openAlways openOnDesktop rememberAs="vcard-details">
             <div className="grid gap-x-6 gap-y-3 md:grid-cols-2 xl:grid-cols-3">

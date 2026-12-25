@@ -44,7 +44,8 @@ Every user-visible improvement needs an entry at the top of the list in `src/con
 3. **Phone: only the one or two most important sections open.** Give those `openAlways openOnDesktop` (Quick start, plus the step with the main content). Never more than two. Everything else is `openOnDesktop` only and starts closed with its number. Optional extras stay closed everywhere and say "optional" in the title.
 4. Every section has a `summary` built from the current choices.
 5. Everything runs in the browser; say so in the small print.
-6. `node scripts/check-section-pattern.mjs` enforces points 1 to 4 on every new or changed tool component (`check-hub-coverage.mjs` runs it). Fix a failure; do not add exceptions.
+6. **Page width:** wide tool pages, the header, footer, home and hub pages share one cap, `max-w-[1600px]`, so a big screen shows more options per row and less scrolling. The right-hand preview/result panel is 26rem, and 32rem from the `xl` breakpoint. Do not add a narrower cap (`max-w-6xl`, `max-w-7xl`) to a page; check at 1440x900 and 1920x1080, as well as 375px.
+7. `node scripts/check-section-pattern.mjs` enforces points 1 to 4 on every new or changed tool component (`check-hub-coverage.mjs` runs it). Fix a failure; do not add exceptions.
 
 ## One look for every tool page
 

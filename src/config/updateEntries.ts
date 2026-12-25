@@ -18,6 +18,13 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-25',
+    path: '/',
+    tool: 'All tools',
+    title: 'Wider pages on big screens: more options in view, less scrolling',
+    summary: 'On a computer the tool pages, home page and topic pages now use much more of the screen (up to 1600 px wide instead of about 1150 px), so quick starts and options sit in longer rows and the live preview is larger. Phones and small screens look the same as before.',
+  },
+  {
     date: '2026-12-24',
     path: '/review-us-sign-maker',
     tool: 'Review Us Sign Maker',

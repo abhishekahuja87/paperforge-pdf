@@ -47,7 +47,7 @@ const HandwritingPages: React.FC = () => {
   const used = settings.text.length;
   return (
     <section className="mx-auto min-w-0">
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] print:m-0 print:block">
         <div className={optionsColumn}>
           <MakerSection step={1} title="Quick start" summary={STARTERS.find((item) => item.id === startId)?.label ?? 'Your own text'} openAlways openOnDesktop rememberAs="handwriting-start">
             <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Pick a ready-made page</p>

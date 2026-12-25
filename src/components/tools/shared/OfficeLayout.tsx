@@ -9,7 +9,7 @@ import { STICKY_TOP } from '../../common/MakerPreview';
  * then the sections, where only the important ones start open.
  */
 export const OfficeLayout: React.FC<{ options: React.ReactNode; panel: React.ReactNode }> = ({ options, panel }) => (
-  <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+  <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
     <div className="order-2 min-w-0 space-y-2.5 lg:order-1">{options}</div>
     <div className="order-1 min-w-0 lg:order-2">{panel}</div>
   </div>

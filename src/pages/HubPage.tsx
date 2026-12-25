@@ -44,7 +44,7 @@ export const HubPage: React.FC<{ hub: Hub }> = ({ hub }) => {
     <div lang="en" className="info-page-content min-h-full bg-[var(--theme-background)] pb-14">
       <PageMetadata title={hub.title} description={hub.description} />
       <header className="bg-orange-800 pb-24 pt-6 sm:pt-8">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 lg:grid-cols-[minmax(0,1fr)_17rem]">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-10 px-4 lg:grid-cols-[minmax(0,1fr)_17rem]">
           <div className="min-w-0">
             <Link to="/" className="inline-flex min-h-8 items-center gap-1.5 text-sm font-medium text-orange-50 hover:text-white hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{t('allTools')}</Link>
             <h1 className="mt-2 text-balance text-2xl font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-4xl sm:leading-[1.15]">{hub.title}</h1>
@@ -55,7 +55,7 @@ export const HubPage: React.FC<{ hub: Hub }> = ({ hub }) => {
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl space-y-10 px-4">
+      <div className="mx-auto max-w-[1600px] space-y-10 px-4">
         {tools.length > 0 && (
           <section id="all-tools" className="-mt-18 scroll-mt-20">
             <h2 className="mb-3 text-lg font-bold tracking-tight text-white">{tools.length === 1 ? '1 tool' : `All ${tools.length} tools`}</h2>

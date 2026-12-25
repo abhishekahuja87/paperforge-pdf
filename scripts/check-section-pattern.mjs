@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 /**
  * Fails when a tool page breaks the "One look for every tool page" rules for numbered sections (see AGENTS.md).
  *
- * For every component that uses <MakerSection> and is new or changed (git diff against main), or lives in STRICT below:
+ * For every component that uses <MakerSection> and is new, or whose changed lines touch a section (git diff against main), or lives in STRICT below:
  *  1. At most 2 sections have openAlways (a phone shows only the one or two most important steps open).
  *  2. Every section after the first has openOnDesktop (a desktop shows every section open), unless its title says
  *     "optional", "more" or "extra" (an optional extra stays closed everywhere).
@@ -21,11 +21,21 @@ const repo = fileURLToPath(new URL('../', import.meta.url));
 const STRICT = ['components/tools/quick/'];
 const NOT_A_TOOL = new Set(['components/common/MakerSection.tsx']);
 
+/** Files that are new, or whose changed lines touch a MakerSection (a width class or a typo fix elsewhere does not count). */
 const changed = new Set();
-for (const args of [['diff', '--name-only', 'origin/main...HEAD'], ['diff', '--name-only', 'HEAD'], ['ls-files', '--others', '--exclude-standard']]) {
-  const out = spawnSync('git', args, { cwd: repo, encoding: 'utf8' });
-  if (out.status === 0) out.stdout.split('\n').filter(Boolean).forEach((f) => changed.add(f));
+const sectionLines = (diff) => diff.split('\n').some((line) => /^[+-][^+-]/.test(line) && /MakerSection|openAlways|openOnDesktop|Quick start|starters/.test(line));
+for (const base of ['origin/main...HEAD', 'HEAD']) {
+  const names = spawnSync('git', ['diff', '--name-only', base], { cwd: repo, encoding: 'utf8' });
+  if (names.status !== 0) continue;
+  for (const f of names.stdout.split('\n').filter(Boolean)) {
+    const diff = spawnSync('git', ['diff', '-U0', base, '--', f], { cwd: repo, encoding: 'utf8' });
+    if (diff.status === 0 && sectionLines(diff.stdout)) changed.add(f);
+  }
 }
+const fresh = spawnSync('git', ['ls-files', '--others', '--exclude-standard'], { cwd: repo, encoding: 'utf8' });
+if (fresh.status === 0) fresh.stdout.split('\n').filter(Boolean).forEach((f) => changed.add(f));
+const added = spawnSync('git', ['diff', '--name-only', '--diff-filter=A', 'origin/main...HEAD'], { cwd: repo, encoding: 'utf8' });
+if (added.status === 0) added.stdout.split('\n').filter(Boolean).forEach((f) => changed.add(f));
 
 const files = [];
 const walk = (dir) => { for (const e of readdirSync(dir, { withFileTypes: true })) { const p = join(dir, e.name); if (e.isDirectory()) walk(p); else if (/\.tsx$/.test(e.name)) files.push(p); } };

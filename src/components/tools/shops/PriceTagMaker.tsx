@@ -103,7 +103,7 @@ export const PriceTagMaker: React.FC = () => {
     <section className="mx-auto min-w-0">
       <style>{`@media print { body * { visibility: hidden !important; } #tag-print, #tag-print * { visibility: visible !important; } #tag-print { position: absolute; left: 0; top: 0; width: 210mm !important; } .tag-sheet { width: 210mm !important; height: 297mm !important; break-after: page; page-break-after: always; border: 0 !important; } .tag-sheet:last-child { break-after: auto; page-break-after: auto; } @page { size: A4; margin: 0; } }`}</style>
       {/* Same layout as the printable makers: numbered sections on the left, the sheet preview sticky on the right. */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:block">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] print:block">
         <div className={`${optionsColumn} print:hidden`}>
           <MakerSection step={1} title="Your products" summary={items.length ? `${items.length} ${items.length === 1 ? 'product' : 'products'}` : 'None yet'} openAlways openOnDesktop rememberAs="tags-products">
             <label className="block text-xs font-semibold text-slate-700">

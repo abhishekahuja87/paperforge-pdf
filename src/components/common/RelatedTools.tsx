@@ -19,7 +19,7 @@ export const RelatedTools: React.FC<{ id: string }> = ({ id }) => {
   if (tools.length === 0 && !offerStudio) return null;
   const title = t('relatedTools', { defaultValue: 'Related tools' });
   return (
-    <div className={`mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? 'max-w-6xl' : 'max-w-3xl'} print:hidden`}>
+    <div className={`mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? 'max-w-[1600px]' : 'max-w-3xl'} print:hidden`}>
       <section aria-label={title} className="rounded-xl border border-stone-200 bg-white">
         <details open className="group px-4 py-3">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">

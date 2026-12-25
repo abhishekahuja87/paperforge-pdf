@@ -113,7 +113,7 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
     <section className="mx-auto min-w-0">
       <style>{`@media print { html, body { margin: 0 !important; height: ${current.height}mm !important; max-height: ${current.height}mm !important; overflow: hidden !important; } body * { visibility: hidden !important; } #meal-print, #meal-print * { visibility: visible !important; } #meal-print { position: fixed; left: 0; top: 0; width: ${current.width}mm !important; height: ${current.height}mm !important; box-shadow: none !important; border: 0 !important; } #meal-print svg { width: ${current.width}mm !important; height: ${current.height}mm !important; max-height: none !important; } @page { size: ${current.width}mm ${current.height}mm; margin: 0; } }`}</style>
       {/* Same layout as the planner: options on the left in numbered sections, the sticky preview on the right. */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
         <div className={optionsColumn}>
           <MakerSection step={1} title="What to make" summary={`${kindLabel} · ${chosen.join(', ')}`} openAlways openOnDesktop rememberAs="meal-what">
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">

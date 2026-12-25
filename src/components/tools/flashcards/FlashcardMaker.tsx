@@ -121,7 +121,7 @@ export const FlashcardMaker: React.FC = () => {
       {/* Print: only the page shown, at its real size (the PDF has every page and is the way to print two-sided). */}
       <style>{`@media print { html, body { margin: 0 !important; } body * { visibility: hidden !important; } #flash-print, #flash-print * { visibility: visible !important; } #flash-print { position: fixed; left: 0; top: 0; width: ${dims.w}mm !important; max-width: none !important; } #flash-print canvas { width: ${dims.w}mm !important; height: ${dims.h}mm !important; box-shadow: none !important; border-radius: 0 !important; } @page { size: ${dims.w}mm ${dims.h}mm; margin: 0; } }`}</style>
       {/* Same layout as the printable makers: numbered sections on the left, the sticky preview on the right. */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
         <div className={optionsColumn}>
           <MakerSection step={1} title="Your cards" summary={`${parsed.cards.length} cards`} openAlways openOnDesktop rememberAs="flash-cards">
             <p className="text-[11px] text-slate-500">One card per line: front, then back, split with a bar (|), a tab or ::. Use \n for a line break inside a side. Any language works.</p>

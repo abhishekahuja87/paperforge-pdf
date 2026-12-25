@@ -137,7 +137,7 @@ export const InvitationCardMaker: React.FC = () => {
   return (
     <section className="mx-auto min-w-0">
       {/* Same layout as the printable makers: numbered sections on the left, the card preview sticky on the right. */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
         <div className={optionsColumn}>
           <MakerSection step={1} title={`${c.occasion} and ${c.size.toLowerCase()}`} summary={`${occasionLabel} · ${c.sizes[s.size][0]}`} openAlways openOnDesktop rememberAs="invite-occasion">
             <div className="space-y-3">

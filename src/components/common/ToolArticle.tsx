@@ -38,7 +38,7 @@ export const ToolArticle: React.FC<{ id: string }> = ({ id }) => {
   if (sections.length === 0 || guideShowsArticle) return null;
 
   return (
-    <article className={`print:hidden mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? 'max-w-6xl' : 'max-w-3xl'}`}>
+    <article className={`print:hidden mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? 'max-w-[1600px]' : 'max-w-3xl'}`}>
       <div className="mb-1 flex justify-end"><FoldToggle /></div>
       <AccordionList
         items={sections.map((section) => ({

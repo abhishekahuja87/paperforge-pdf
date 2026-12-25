@@ -145,6 +145,7 @@ Logic checked in Node: resume checklist findings, month and range formatting, im
 
 Not run: full tsc, vite build, browser check. JSON files parse and round-trip.
 
+- [ ] Wide pages (25 Dec): at 1440x900 and 1920x1080 the tool pages, header, footer, home and topic pages fill up to 1600 px with equal side margins; quick starts and option buttons sit in longer rows; the preview panel is larger from 1280 px; nothing stretches oddly (sheet previews, calendar, video maker, PDF page lists) and text-only tools stay narrow; at 375px and 768px nothing changes and nothing scrolls sideways.
 - [ ] Compress PDF, Image Compressor, Image Converter, Images to PDF, PDF to Images, Protect PDF, Percentage, EMI, SIP and Word Counter pages show the new questions, with the privacy question still reading naturally; EMI examples read about 20,758 EMI and about 2,45,501 interest (10,00,000 at 9 percent for 5 years) and about 12,668 and 5,20,109 for 10 years.
 - [ ] Age Calculator no longer shows the leap-day question twice; Upload File Checker shows one privacy question, not two.
 - [ ] Switch language to German on /image-compressor: the first four questions keep their translations in order and the new ones follow in English.

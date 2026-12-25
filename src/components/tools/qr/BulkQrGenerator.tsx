@@ -82,7 +82,7 @@ export const BulkQrGenerator: React.FC = () => {
     <section className="mx-auto min-w-0">
       <style>{`@media print { body * { visibility: hidden !important; } #bulk-qr-print, #bulk-qr-print * { visibility: visible !important; } #bulk-qr-print { position: absolute; left: 0; top: 0; width: 100% !important; } .bulk-qr-scroll { max-height: none !important; overflow: visible !important; } @page { size: A4; margin: 10mm; } }`}</style>
       {/* Same layout as the printable makers: numbered sections on the left, the codes sticky on the right. */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:block">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] print:block">
         <div className={`${optionsColumn} print:hidden`}>
           <MakerSection step={1} title="Your list" summary={good.length ? `${good.length} codes` : 'None yet'} openAlways openOnDesktop rememberAs="bulkqr-list">
             <label className="block text-xs font-semibold text-slate-700">

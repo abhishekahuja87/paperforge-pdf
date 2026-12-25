@@ -127,7 +127,7 @@ const PhotoColouring: React.FC = () => {
   const detailLabel = DETAILS.find((item) => item.value === String(options.detail))?.label ?? '';
   return (
     <section className="mx-auto min-w-0">
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] print:m-0 print:block">
         <div className={optionsColumn}>
           <MakerSection step={1} title="Quick start" summary={`${STARTERS.find((item) => item.id === activeStarter)?.label ?? 'Your own settings'} · ${source?.sample ? 'sample picture' : source?.name ?? 'No photo yet'}`} openAlways openOnDesktop rememberAs="photocolour-start">
             <div className="space-y-3">
