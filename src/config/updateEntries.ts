@@ -20,6 +20,20 @@ export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
     path: '/',
+    tool: 'Money calculators',
+    title: 'Every money calculator starts filled in and keeps the answer in view',
+    summary: 'Income tax, salary, HRA, SIP, FD, PPF, GST, RD, lumpsum, CAGR, EPF, gratuity, inflation and interest calculators now open with ready examples to pick from, keep the result beside the numbers while you type, and have a Start again button.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/emi-calculator',
+    tool: 'EMI Calculator',
+    title: 'Your EMI stays in view while you change the loan',
+    summary: 'Pick a home, car, personal or education loan to start, then change the numbers on the left. The EMI, total interest and the payment schedule download stay beside them, and the extra payments, repayment table and ways to pay less are their own steps.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/',
     tool: 'All tools',
     title: 'Wider pages on big screens: more options in view, less scrolling',
     summary: 'On a computer the tool pages, home page and topic pages now use much more of the screen (up to 1600 px wide instead of about 1150 px), so quick starts and options sit in longer rows and the live preview is larger. Phones and small screens look the same as before.',
