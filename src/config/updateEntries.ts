@@ -19,10 +19,17 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/compress-pdf',
+    tool: 'Compress PDF',
+    title: 'Compress PDF opens with ready-made size starters',
+    summary: 'Pick Form upload (200 KB), Under 1 MB, Email or Keep text selectable and every choice is filled in for you. Under PDF tools, the studio for mixing several steps now sits with the related tools as a highlighted card.',
+  },
+  {
+    date: '2026-12-25',
     path: '/',
     tool: 'All tools',
     title: 'Every tool now has the wider page and a preview that stays in view',
-    summary: 'The wider page and pinned preview from the paper maker now come to every tool with a preview or result: the preview starts beside the title and stays in place while you scroll. Each page also gets a breadcrumb at the top, buttons of one height, larger small text and one calm orange for what you chose.',
+    summary: 'The wider page and pinned preview from the paper maker now come to every tool with a preview or result: the preview starts beside the title and stays in place while you scroll. Pages that had stayed narrow, such as Compare PDF and Text and the money calculators, now use the full width too. Each page also gets a breadcrumb at the top, buttons of one height, larger small text and one calm orange for what you chose.',
   },
   {
     date: '2026-12-25',

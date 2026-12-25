@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { useSavedSettings } from '../../../lib/persist/useSavedSettings';
 import { Link, useLocation } from 'react-router-dom';
+import { useKindStep } from '../../../lib/ui/makerScroll';
 import { SelectField } from '../../common/CalcKit';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ChoiceButtons, DateField, NumberField, fieldClass } from '../../common/FieldKit';
@@ -59,6 +60,7 @@ type Carry = Pick<PlannerSettings, 'kind' | 'page' | 'landscape' | 'margin' | 't
 /** One planner maker. Each kind has its own address; picking a kind goes to its address, and the heading, guide and FAQ on the page match it. */
 export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialKind }) => {
   const location = useLocation();
+  const kindStep = useKindStep();
   const make = (): PlannerSettings => {
     const carry = (location.state as { carry?: Carry } | null)?.carry;
     return { ...defaultPlanner(), ...carry, kind: carry?.kind ?? initialKind ?? 'month' };
@@ -194,13 +196,13 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                     key={item.id}
                     to={target}
                     state={{ carry, keepScroll: true, showPreview: isNarrow() }}
-                    replace
                     aria-current={settings.kind === item.id ? 'true' : undefined}
                     onClick={(event) => {
                       // Same address: just switch the kind here, without reloading the page.
-                      if (target === location.pathname) { event.preventDefault(); update({ kind: item.id, count: 1 }); if (isNarrow()) window.requestAnimationFrame(() => showPreview()); }
+                      if (target === location.pathname) { event.preventDefault(); update({ kind: item.id, count: 1 }); if (isNarrow()) window.requestAnimationFrame(() => showPreview()); return; }
+                      kindStep(event, target, { carry, keepScroll: true, showPreview: isNarrow() }, { carry: { ...carry, kind: settings.kind, count: settings.count }, keepScroll: true });
                     }}
-                    className={`rounded-lg border px-3 py-2 text-left transition ${settings.kind === item.id ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+                    className={`rounded-lg border px-3 py-2 text-left transition ${settings.kind === item.id ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
                     <span className="block text-xs font-bold text-slate-900">{item.label}</span>
                     <span className="block text-xs text-slate-500">{item.hint}</span>
@@ -216,7 +218,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                     const thumb = buildPlannerPages({ ...settings, design: item.id, count: 1, landscape: LANDSCAPE_ONLY.has(`${settings.kind}:${item.id}`) ? true : settings.landscape })[0]!;
                     const active = !activePreset && designOf(settings) === item.id;
                     return (
-                      <button key={item.id} type="button" aria-pressed={active} onClick={() => update(LANDSCAPE_ONLY.has(`${settings.kind}:${item.id}`) ? { design: item.id, landscape: true } : { design: item.id })} title={item.hint} className={`flex flex-col justify-start rounded-lg border p-1 text-left transition ${active ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                      <button key={item.id} type="button" aria-pressed={active} onClick={() => update(LANDSCAPE_ONLY.has(`${settings.kind}:${item.id}`) ? { design: item.id, landscape: true } : { design: item.id })} title={item.hint} className={`flex flex-col justify-start rounded-lg border p-1 text-left transition ${active ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
                         <span className="flex aspect-[1/1.42] items-center justify-center overflow-hidden rounded border border-slate-200 bg-white" aria-hidden="true"><SheetPreview sheet={thumb} id={`design-${settings.kind}-${item.id}`} pageLabel={null} /></span>
                         <span className="mt-1 line-clamp-2 block min-h-[2.5em] text-xs font-semibold leading-tight text-slate-800">{item.label}</span>
                       </button>
@@ -227,7 +229,7 @@ export const PlannerMaker: React.FC<{ initialKind?: PlannerKind }> = ({ initialK
                     const thumb = buildPlannerPages({ ...preset, count: 1, cover: false, overview: false })[0]!;
                     const active = activePreset === item.id;
                     return (
-                      <button key={`preset-${item.id}`} type="button" aria-pressed={active} onClick={() => update({ ...STARTER_RESET, ...item.patch })} title={item.hint} className={`flex flex-col justify-start rounded-lg border p-1 text-left transition ${active ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                      <button key={`preset-${item.id}`} type="button" aria-pressed={active} onClick={() => update({ ...STARTER_RESET, ...item.patch })} title={item.hint} className={`flex flex-col justify-start rounded-lg border p-1 text-left transition ${active ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
                         <span className="flex aspect-[1/1.42] items-center justify-center overflow-hidden rounded border border-slate-200 bg-white" aria-hidden="true"><SheetPreview sheet={thumb} id={`design-${settings.kind}-p-${item.id}`} pageLabel={null} /></span>
                         <span className="mt-1 line-clamp-3 block min-h-[2.5em] text-xs font-semibold leading-tight text-slate-800">{item.label}</span>
                       </button>

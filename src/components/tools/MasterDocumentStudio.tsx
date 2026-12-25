@@ -420,7 +420,7 @@ export const MasterDocumentStudio: React.FC<{ digitize?: boolean; onHasSourcesCh
             </div>
             <p lang={i18n.language} className="pl-8 text-xs text-slate-500">{t('master.choosePagesHint')}</p>
           </div>}
-          <div className={sources.length > 0 ? 'grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(240px,280px)]' : 'mx-auto max-w-3xl'}>
+          <div className={sources.length > 0 ? 'grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(240px,280px)]' : 'min-w-0'}>
             <section className="min-w-0">
               {inputDeck}
             </section>

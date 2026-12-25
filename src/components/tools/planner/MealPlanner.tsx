@@ -14,7 +14,7 @@ import { MakerSection } from '../../common/MakerSection';
 import { optionsColumn } from '../../common/MakerColumns';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
 import { ToolNotes } from '../../common/ToolNotes';
-import { kindLinkState, showPreviewSoon, useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
+import { kindLinkState, showPreviewSoon, useKindStep, useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
 import { resolveTheme } from '../../../lib/paper/style';
 import { FONTS, THEMES } from '../../../lib/records/theme';
 import { SheetPreview } from '../paper/SheetPreview';
@@ -44,6 +44,7 @@ type Carry = Pick<MealSettings, 'kind' | 'meals' | 'page' | 'landscape' | 'margi
 /** A printable weekly, daily or monthly menu. Each kind has its own address; picking a kind goes to its address. Plain boxes to write in, or type the dishes first. */
 export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind }) => {
   const location = useLocation();
+  const kindStep = useKindStep();
   const make = (): MealSettings => {
     const carry = (location.state as { carry?: Carry } | null)?.carry;
     return { ...defaultMeal(), ...carry, kind: carry?.kind ?? initialKind ?? 'week' };
@@ -125,13 +126,13 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
                     key={item.id}
                     to={target}
                     state={kindLinkState(carry)}
-                    replace
                     aria-current={settings.kind === item.id ? 'true' : undefined}
                     onClick={(event) => {
                       // Same address: just switch the kind here, without reloading the page.
-                      if (target === location.pathname) { event.preventDefault(); update({ kind: item.id as MealKind, count: 1 }); showPreviewSoon('meal-print'); }
+                      if (target === location.pathname) { event.preventDefault(); update({ kind: item.id as MealKind, count: 1 }); showPreviewSoon('meal-print'); return; }
+                      kindStep(event, target, kindLinkState(carry), kindLinkState({ ...carry, kind: settings.kind, count: settings.count }));
                     }}
-                    className={`rounded-lg border px-3 py-2 text-left transition ${settings.kind === item.id ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+                    className={`rounded-lg border px-3 py-2 text-left transition ${settings.kind === item.id ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
                     <span className="block text-xs font-bold text-slate-900">{item.label}</span>
                     <span className="block text-xs text-slate-500">{item.hint}</span>

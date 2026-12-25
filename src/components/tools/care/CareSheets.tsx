@@ -17,7 +17,7 @@ import { optionsColumn } from '../../common/MakerColumns';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
-import { kindLinkState, showPreviewSoon, useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
+import { kindLinkState, showPreviewSoon, useKindStep, useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
 import { resolveTheme } from '../../../lib/paper/style';
 import { FONTS, THEMES } from '../../../lib/records/theme';
 import { SheetPreview } from '../paper/SheetPreview';
@@ -57,6 +57,7 @@ const DETAIL_TITLE: Record<CareKind, string> = { medicine: 'Person and medicines
 /** Printable health and care sheets. Each sheet has its own address; the buttons are links to them. Everything is typed and printed in the browser. */
 export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }) => {
   const location = useLocation();
+  const kindStep = useKindStep();
   const make = (): CareSettings => {
     const carry = (location.state as { carry?: Carry } | null)?.carry;
     return { ...defaultCare(), ...carry, kind: carry?.kind ?? initialKind ?? 'medicine' };
@@ -220,13 +221,13 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
                     key={item.id}
                     to={target}
                     state={kindLinkState(carry)}
-                    replace
                     aria-current={s.kind === item.id ? 'true' : undefined}
                     onClick={(event) => {
                       // Same address: just switch the sheet here, without reloading the page.
-                      if (target === location.pathname) { event.preventDefault(); update({ kind: item.id }); showPreviewSoon('care-print'); }
+                      if (target === location.pathname) { event.preventDefault(); update({ kind: item.id }); showPreviewSoon('care-print'); return; }
+                      kindStep(event, target, kindLinkState(carry), kindLinkState({ ...carry, kind: s.kind }));
                     }}
-                    className={`rounded-lg border px-3 py-2 text-left transition ${s.kind === item.id ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+                    className={`rounded-lg border px-3 py-2 text-left transition ${s.kind === item.id ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
                     <span className="block text-xs font-bold text-slate-900">{item.label}</span>
                     <span className="block text-xs text-slate-500">{item.hint}</span>

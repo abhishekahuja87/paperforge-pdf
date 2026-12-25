@@ -16,7 +16,7 @@ import { optionsColumn } from '../../common/MakerColumns';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
-import { kindLinkState, showPreviewSoon, useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
+import { kindLinkState, showPreviewSoon, useKindStep, useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
 import { resolveTheme } from '../../../lib/paper/style';
 import { FONTS, THEMES } from '../../../lib/records/theme';
 import type { Common, Family, Field, SheetDef, Values } from '../../../lib/records';
@@ -50,6 +50,7 @@ const startValues = (family: Family): Record<string, Values> => Object.fromEntri
 /** A family of printable record sheets. Each sheet has its own address; the buttons are links to them. Everything is typed and printed in the browser. */
 export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ family, initialId }) => {
   const location = useLocation();
+  const kindStep = useKindStep();
   const make = () => {
     const carry = (location.state as { carry?: Carry } | null)?.carry;
     const saved: ReturnType<typeof remembered> = carry ? {} : remembered(family.key);
@@ -177,13 +178,13 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
                     key={item.id}
                     to={item.path}
                     state={kindLinkState(carry)}
-                    replace
                     aria-current={def.id === item.id ? 'true' : undefined}
                     onClick={(event) => {
                       // Same address: just switch the sheet here, without reloading the page.
-                      if (item.path === location.pathname) { event.preventDefault(); setActiveId(item.id); setIndex(0); showPreviewSoon('rec-print'); }
+                      if (item.path === location.pathname) { event.preventDefault(); setActiveId(item.id); setIndex(0); showPreviewSoon('rec-print'); return; }
+                      kindStep(event, item.path, kindLinkState(carry), kindLinkState(carry));
                     }}
-                    className={`rounded-lg border px-3 py-2 text-left transition ${def.id === item.id ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+                    className={`rounded-lg border px-3 py-2 text-left transition ${def.id === item.id ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
                     <span className="block text-xs font-bold text-slate-900">{item.label}</span>
                     <span className="block text-xs text-slate-500">{item.hint}</span>

@@ -1,0 +1,42 @@
+{
+  "form200": {
+    "label": "Form upload (200 KB)",
+    "hint": "Fits most government, exam and job form limits. If cleaning up is not enough, pages become pictures to get under 200 KB.",
+    "mode": "target",
+    "level": "basic",
+    "value": "200",
+    "unit": "KB"
+  },
+  "under1mb": {
+    "label": "Under 1 MB",
+    "hint": "For job portals and websites that ask for a file under 1 MB.",
+    "mode": "target",
+    "level": "basic",
+    "value": "1",
+    "unit": "MB"
+  },
+  "email": {
+    "label": "Email (under 2 MB)",
+    "hint": "Small enough to attach to an email or send on WhatsApp without trouble.",
+    "mode": "target",
+    "level": "basic",
+    "value": "2",
+    "unit": "MB"
+  },
+  "selectable": {
+    "label": "Keep text selectable",
+    "hint": "Cleans up the file and removes hidden extras, without turning pages into pictures. Text stays searchable.",
+    "mode": "clean",
+    "level": "strong",
+    "value": "200",
+    "unit": "KB"
+  },
+  "light": {
+    "label": "Lightest clean-up",
+    "hint": "Only tidies how the file is stored. Nothing you can see changes.",
+    "mode": "clean",
+    "level": "basic",
+    "value": "200",
+    "unit": "KB"
+  }
+}

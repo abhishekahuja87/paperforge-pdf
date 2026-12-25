@@ -40,9 +40,10 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
   children,
   seoContent,
   appearance = 'workshop',
-  wide = false,
+  // Every tool page is wide (25 Dec): the same width as the header, guide and questions.
+  wide = true,
   full = false,
-  wideGuide = false,
+  wideGuide = true,
   contentLanguage = 'en',
   controlsLanguage = 'en',
 }) => {

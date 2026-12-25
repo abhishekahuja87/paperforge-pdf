@@ -52,7 +52,7 @@ Every tool page follows the same design. It was settled through the printables, 
 
 **1. Width: the same wide page everywhere.**
 - Every tool uses the wide page (`WIDE_PAGE` in `src/lib/ui/pageWidth.ts`: the whole window on a small laptop, then up to 1536px with a 2.5rem gap at each side), and the How to use guide, questions and article use the same width (`ToolLayout wide wideGuide`). On a tool page the site header uses the same width, so the logo and the menu line up with the page edges.
-- Pack tools get it from `isWideKind` in `src/config/packs/types.ts`. Add the kind to one of its lists (`MAKER_KIND`, `OFFICE_KIND`, `MEDIA_KINDS`, `PDF_KINDS`, `SPORTS_KINDS`) or set `wide: true, wideGuide: true` on the pack entry. Utility pages go in the `WIDE` set in `src/pages/UtilityPage.tsx`. Hand-made pages pass `wide wideGuide` themselves; `src/pages/CourtSportPage.tsx` is the example.
+- Every tool page is wide by default (25 Dec): `ToolLayout` defaults to `wide` and `wideGuide`, and every pack entry gets them unless it sets `wide: false`. Never pass `wide={false}` or set `wide: false` without a written reason, and never wrap a tool's start screen or card in `mx-auto max-w-3xl` (or any narrower `max-w-*`) on the page.
 - Do not leave a `mx-auto max-w-xl`, `max-w-3xl` or `max-w-4xl` wrapper inside the tool that keeps it narrow on the wide page.
 - A tool with no output to preview (scorers, lessons, a single card) still gets the wide page and wide guide, and its card spans the full width. No tool in a category may be narrower than the others.
 
@@ -130,11 +130,20 @@ Every tool page uses the same few sizes, so buttons, fields and gaps line up and
 - Before a PR, measure on the page: every button, select and input in the tool is 40px or 36px tall with 8px corners (TESTING.md, "Sizes, corners and spacing").
 - Status (25 Dec): the scale, the pinned panel and the page top were settled on Printable Paper Maker and then given to every tool through the shared pieces (`MakerPreview`, `ScreenPanel`, `OfficePanel`, `MediaPanel`, `ResultPanel`, `MakerSection`, `ToolLayout`). Tools that still build their own buttons or panel are listed in TESTING.md ("Tools still on their own layout") and move to the shared pieces one category at a time.
 
-**8. Before a PR that changes any tool page, check these on the page itself:**
+**8. Starters and choices that open another address.**
+- When a Quick start choice or a kind button opens another address of the same tool (Lined paper to Dot grid, Weekly planner to Daily planner), it must be a new step in the browser history, so Back and Forward go through the choices. Never use `replace` on such a link. Use `useKindStep()` from `src/lib/ui/makerScroll.ts` in the link's `onClick`: it notes the current choices on the current step and then opens the new address (see PlannerMaker, CareSheets, MealPlanner, RecordSheets; PaperMaker does the same by hand and also handles several papers on one address with a `location.key` effect).
+- A choice that stays on the same address just changes the tool; it adds no history step.
+
+**9. Every change people can see goes on the What's new page.**
+- Add an entry at the top of `src/config/updateEntries.ts` (today's India date, route, short title, one-line benefit) in the same branch, before the push, never afterwards. Layout, colour and size changes count, and a change to many tools at once uses the route `/`. Also say it in the tool's own page copy, README and TESTING.md (see "Tell people what got better" above).
+
+**10. Before a PR that changes any tool page, check these on the page itself:**
 - 1440x900 and 1366x768: the panel starts beside the title, stays in place while scrolling to the end, and ends above the bottom of the window; the header logo and menu line up with the page edges.
 - 375px: no sideways scroll; the panel order follows point 4; closed sections show their summary.
 - No text under 12px, no pulsing dot, no orange except the main button and chosen options (sliders and tick boxes count as chosen).
 - Every button, field and chip is 40px (36px for the small tool buttons) with 8px corners.
+- A starter that opens another address: Back returns to the previous choice and Forward comes back.
+- The What's new entry is there.
 
 ## Tool text is loaded one tool at a time
 
