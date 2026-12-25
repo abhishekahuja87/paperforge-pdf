@@ -13,6 +13,8 @@ import { SheetPreview } from './SheetPreview';
 import { Slider, Toggle } from '../../common/PanelKit';
 import { LINE_LABEL, LinePicker, StylePicker, choiceButton } from './StylePicker';
 import { MakerSection } from '../../common/MakerSection';
+import { PREVIEW_RAIL_COLUMN, usePreviewRail } from '../../../lib/ui/pageWidth';
+import { usePreviewRailTop } from '../../../lib/ui/usePreviewRailTop';
 import { optionsColumn } from '../../common/MakerColumns';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
 import { ToolNotes } from '../../common/ToolNotes';
@@ -77,6 +79,9 @@ interface Carry { style: PaperStyle; page: PaperSettings['page']; pages: number;
 /** One paper maker. Every paper style has an address; picking a style goes to its address, and the heading, guide and FAQ on the page match it. */
 export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialStyle }) => {
   const location = useLocation();
+  const rail = usePreviewRail();
+  const railColumn = useRef<HTMLDivElement>(null);
+  usePreviewRailTop(railColumn, rail);
   const arrivedByLink = typeof window !== 'undefined' && decodeShare(window.location.hash) !== null;
   // Page size, colour, font, line weight, binding and header are kept in this browser; a shared link always wins.
   const [settings, setSettings, clearLook] = useSavedLook<PaperSettings, (typeof LOOK_KEYS)[number]>('mdu_saved_paper_look_v1', () => {
@@ -337,7 +342,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
           ]} />
         </div>
 
-        <div className="order-1 min-w-0 lg:order-2">
+        <div ref={railColumn} className={`order-1 min-w-0 lg:order-2 ${rail ? PREVIEW_RAIL_COLUMN : ''}`}>
           <MakerPreview
             size={sizeLabel}
             controls={hasBackSide(settings) ? (
