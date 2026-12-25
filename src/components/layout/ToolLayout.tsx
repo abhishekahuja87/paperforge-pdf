@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AdBanner } from '../common/AdBanner';
 import { PageMetadata } from '../common/PageMetadata';
 import { ArrowLeft, Focus } from 'lucide-react';
+import { CrumbTrialSwitcher, ToolCrumbs, useCrumbTrial } from '../common/BreadcrumbTrial';
 import { ToolMoreMenu } from '../common/ToolMoreMenu';
 import { toolbarButton } from '../../lib/ui/controls';
 import { Link, useLocation } from 'react-router-dom';
@@ -50,6 +51,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
   const isWorkshop = appearance === 'workshop';
   const widePage = useWidePageClass();
   const pinned = usePinnedPreview();
+  const crumbTrial = useCrumbTrial();
   const parent = hubForTool(pathname.replace(/^\/+|\/+$/g, ''));
   const { active: focusOn, setFocus, registerToolPage } = useFocusMode();
   const [guideShowsArticle, setGuideShowsArticle] = useState(false);
@@ -98,11 +100,20 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
         ) : isWorkshop ? (
           <header className={`mx-auto w-full space-y-2 ${full ? 'max-w-[96vw]' : wide ? widePage : 'max-w-3xl'}`}>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              {pinned ? (
+                <ToolCrumbs trial={crumbTrial} allTools={t('allTools')} parent={parent} title={title} />
+              ) : (
               <Link to={parent?.path ?? '/'} className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 transition hover:text-orange-800 print:hidden">
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 {parent ? parent.label : t('allTools')}
               </Link>
-              <PromisePill toolId={pathname.replace(/^\/+|\/+$/g, '')} />
+              )}
+              {pinned ? crumbTrial !== 'below' && (
+                <span className={crumbTrial === 'trail' ? 'inline-flex items-center gap-3' : 'ml-auto'}>
+                  {crumbTrial === 'trail' && <span aria-hidden="true" className="hidden text-stone-300 sm:inline">·</span>}
+                  <PromisePill toolId={pathname.replace(/^\/+|\/+$/g, '')} look={crumbTrial === 'trail' ? 'text' : 'badge'} />
+                </span>
+              ) : <PromisePill toolId={pathname.replace(/^\/+|\/+$/g, '')} />}
             </div>
             {/* The title may shrink and wrap long words; when it and the buttons do not fit on one line (long titles on a
                 phone), the buttons move below it instead of pushing past the screen edge. */}
@@ -122,6 +133,8 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
               </div>
             </div>
             <p lang={contentLanguage} className="max-w-3xl text-base leading-6 text-stone-600">{subtitle}</p>
+            {pinned && crumbTrial === 'below' && <PromisePill toolId={pathname.replace(/^\/+|\/+$/g, '')} look="badge" />}
+            {import.meta.env.DEV && pinned && <CrumbTrialSwitcher trial={crumbTrial} />}
           </header>
         ) : (
           <div className="space-y-2 text-center">
