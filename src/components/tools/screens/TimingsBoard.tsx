@@ -132,7 +132,7 @@ export const TimingsBoard: React.FC = () => {
             preview={<SlidePreview slide={previewSlide} theme={saved.theme} sizes={{ ...MEDIUM_SIZES, text: saved.textSize }} empty="Add a timing to see the board." />}
             summary={count === 0 ? 'Add some timings to start.' : `${count} ${count === 1 ? 'timing' : 'timings'}. On the screen the one on now is highlighted and the next one is marked.`}
             action={<ShowButton onClick={() => setPlaying(true)} disabled={count === 0} icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
-            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(BOARDS[0]!.id); }} disabled={active === BOARDS[0]!.id && saved.title === DEFAULTS.title} />}
+            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS }); setActive(BOARDS[0]!.id); }} disabled={active === BOARDS[0]!.id && saved.title === DEFAULTS.title && !saved.logo} />}
           />
         )}
       />

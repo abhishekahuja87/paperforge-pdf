@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Maximize, RotateCcw } from 'lucide-react';
 import { MakerSection } from '../../common/MakerSection';
+import { StarterChoices, starterSummary, type Starter } from '../../common/StarterChoices';
+import STARTER_PACK from '../../../locales/packs/toolstarters.en.json';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ScreenLayout, ScreenPanel, ShowButton } from './ScreenLayout';
 import { beep } from '../../../lib/screens/beep';
@@ -21,7 +23,9 @@ import { CHECK, FIELD, LABEL, OUTLINE } from './ui';
 interface Saved { text: string; remove: boolean; sound: boolean; theme: Theme; logo: string; textSize: SizeId }
 const readBase = (value: unknown): Omit<Saved, 'textSize'> | null => (isRecord(value) ? { text: str(value.text), remove: bool(value.remove, false), sound: bool(value.sound, true), theme: readTheme(value.theme), logo: str(value.logo) } : null);
 const read = (value: unknown): Saved | null => { const base = readBase(value); return base ? { ...base, textSize: readSize(isRecord(value) ? value.textSize : undefined) } : null; };
-const SAMPLE = 'Asha\nRahul\nMeera\nKabir\nIsha\nVikram';
+/** Ready-made wheels (Quick start); the first is what the page opens with. */
+const WHEEL_STARTERS: (Starter & { text: string; remove: boolean })[] = STARTER_PACK.wheel;
+const SAMPLE = WHEEL_STARTERS[0]!.text;
 /** The sample names are on the wheel, so Spin works at once. */
 const DEFAULTS: Saved = { text: SAMPLE, remove: false, sound: true, theme: 'dark', logo: '', textSize: 'm' };
 const MAX_SLICES = 40;
@@ -64,6 +68,7 @@ export const SpinnerWheel: React.FC = () => {
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const all = parseList(saved.text).slice(0, MAX_SLICES);
+  const activeStarter = WHEEL_STARTERS.find((item) => item.text === saved.text && item.remove === saved.remove)?.id ?? '';
   const options = saved.remove ? all.filter((name) => !removed.includes(name)) : all;
   const close = useCallback(() => setFull(false), []);
   const style = THEME_STYLES[saved.theme];
@@ -97,20 +102,22 @@ export const SpinnerWheel: React.FC = () => {
     <>
       <ScreenLayout
         options={<>
-          <MakerSection step={1} title="Choices" summary={`${all.length} ${all.length === 1 ? 'choice' : 'choices'}${removed.length ? `, ${removed.length} taken off` : ''}`} openAlways openOnDesktop rememberAs="wheel-choices">
+          <MakerSection step={1} title="Quick start" summary={starterSummary(WHEEL_STARTERS, activeStarter)} openAlways openOnDesktop rememberAs="wheel-start">
+            <StarterChoices starters={WHEEL_STARTERS} active={activeStarter} onPick={(id) => { const item = WHEEL_STARTERS.find((entry) => entry.id === id); if (item) { setSaved({ ...saved, text: item.text, remove: item.remove }); setRemoved([]); setWinner(''); } }} />
+          </MakerSection>
+          <MakerSection step={2} title="Choices" summary={`${all.length} ${all.length === 1 ? 'choice' : 'choices'}${removed.length ? `, ${removed.length} taken off` : ''}`} openAlways openOnDesktop rememberAs="wheel-choices">
             <div className="space-y-3">
               <label className={LABEL}>Choices, one per line (up to {MAX_SLICES})
                 <textarea rows={7} value={saved.text} onChange={(event) => { setSaved({ ...saved, text: event.target.value }); setRemoved([]); setWinner(''); }} placeholder={'Asha\nRahul\nMeera'} className={FIELD} />
               </label>
               {all.length < parseList(saved.text).length && <p role="status" className="text-xs text-red-700">Only the first {MAX_SLICES} choices are used.</p>}
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => { setSaved({ ...saved, text: SAMPLE }); setRemoved([]); setWinner(''); }} className={OUTLINE}>Try a sample list</button>
                 <button type="button" onClick={() => { setRemoved([]); setWinner(''); }} disabled={removed.length === 0} className={OUTLINE}><RotateCcw className="h-4 w-4" aria-hidden="true" />Put removed names back</button>
                 <ConfirmButton label="Clear the list" confirmLabel="Tap again to clear" onConfirm={() => { setSaved({ ...saved, text: '' }); setRemoved([]); setWinner(''); }} disabled={saved.text.trim() === ''} />
               </div>
             </div>
           </MakerSection>
-          <MakerSection step={2} title="Wheel options" summary={`${saved.remove ? 'winners come off' : 'winners stay on'}${saved.sound ? ' · sound' : ''}`} openOnDesktop rememberAs="wheel-options">
+          <MakerSection step={3} title="Wheel options" summary={`${saved.remove ? 'winners come off' : 'winners stay on'}${saved.sound ? ' · sound' : ''}`} openOnDesktop rememberAs="wheel-options">
             <div className="grid items-start gap-4 md:grid-cols-2">
               <div className="space-y-1">
                 <label className={CHECK}><input type="checkbox" checked={saved.remove} onChange={(event) => { setSaved({ ...saved, remove: event.target.checked }); setRemoved([]); }} className="h-4 w-4 accent-orange-700" />Take a choice off the wheel after it wins</label>
@@ -144,7 +151,7 @@ export const SpinnerWheel: React.FC = () => {
             extras={(
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => setFull(true)} disabled={options.length === 0} className={`${OUTLINE} flex-1`}><Maximize className="h-4 w-4" aria-hidden="true" />Show on the big screen</button>
-                <ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setRemoved([]); setWinner(''); }} disabled={saved.text === DEFAULTS.text && removed.length === 0 && !winner} />
+                <ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS }); setRemoved([]); setWinner(''); }} disabled={saved.text === DEFAULTS.text && removed.length === 0 && !winner && !saved.logo} />
               </div>
             )}
           />

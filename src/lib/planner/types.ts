@@ -179,6 +179,7 @@ export interface Starter { id: string; label: string; hint: string; patch: Parti
 
 export const STARTERS: Record<PlannerKind, Starter[]> = {
   month: [
+    { id: 'one', label: 'One month', hint: 'A single month in the plain classic grid. Pick any design below.', patch: {} },
     { id: 'term', label: 'School term, 6 months', hint: '6 months with goals and to-dos, Sunday off', patch: { design: 'sidebar', count: 6, weekOff: [0], weekNumbers: true, notes: true } },
     { id: 'exam', label: 'Exam month, circled dates', hint: 'Circled dates and week numbers', patch: { design: 'classic', numShape: 'circle', weekNumbers: true, numSize: 'large', notes: true } },
     { id: 'roster', label: 'Shift roster, big numbers', hint: 'Big numbers, no days shaded', patch: { design: 'modern', weekOff: [], numSize: 'large', numBold: true } },
@@ -186,12 +187,15 @@ export const STARTERS: Record<PlannerKind, Starter[]> = {
     { id: 'pack', label: 'Year pack, cover + 12 months', hint: 'A cover, 12 months and a year page in one PDF', patch: { count: 12, cover: true, overview: true, notes: true } },
   ],
   week: [
+    { id: 'plain', label: 'Week, 7:00 to 21:00', hint: 'One week with hourly rows from 7:00 to 21:00', patch: { hours: { from: 7, to: 21, step: 60 } } },
     { id: 'study', label: 'Study timetable, 6:00 to 22:00', hint: 'Days across, hours down, 6:00 to 22:00', patch: { design: 'hours', landscape: true, hours: { from: 6, to: 22, step: 60 } } },
   ],
   day: [
+    { id: 'plain', label: 'Day, hourly', hint: 'One day in hours from 7:00 to 21:00', patch: { hours: { from: 7, to: 21, step: 60 } } },
     { id: 'busy', label: 'Busy day, half hours', hint: 'A schedule in half hours, 6:00 to 22:00', patch: { design: 'classic', hours: { from: 6, to: 22, step: 30 } } },
   ],
   year: [
+    { id: 'calendar', label: 'Calendar year, January to December', hint: 'All twelve months of the year on one page', patch: { yearStart: 1 } },
     { id: 'school', label: 'School year, June to May', hint: 'June to May, months with coloured bands', patch: { design: 'modern', yearStart: 6 } },
     { id: 'finance', label: 'Financial year, April to March', hint: 'April to March', patch: { design: 'classic', yearStart: 4 } },
   ],
@@ -199,6 +203,22 @@ export const STARTERS: Record<PlannerKind, Starter[]> = {
 
 /** What a starter clears first, so choosing one never leaves an option from the last one behind. */
 export const STARTER_RESET: Partial<PlannerSettings> = { design: undefined, weekOff: undefined, numSize: undefined, numShape: undefined, numBold: undefined, numPos: undefined, weekNumbers: undefined, moon: undefined, yearStart: undefined, cover: undefined, overview: undefined, count: 1 };
+
+/** How an option left out is drawn, so a starter's value and the same value left out count as the same choice. */
+const LEFT_OUT: Partial<Record<keyof PlannerSettings, unknown>> = { weekOff: [0, 6], numSize: 'medium', numShape: 'none', numPos: 'auto', weekNumbers: false, moon: false, yearStart: 1, cover: false, overview: false };
+
+/**
+ * Whether a starter is what the settings show now. It checks every option a starter resets (so two starters are never
+ * chosen at once), except the design when the starter leaves the design free: a Year pack in the Coffee design is still
+ * a Year pack, and the Design row shows Coffee.
+ */
+export function starterMatches(settings: PlannerSettings, starter: Starter): boolean {
+  const target = { ...settings, ...STARTER_RESET, ...starter.patch } as PlannerSettings;
+  const keys = new Set<keyof PlannerSettings>([...(Object.keys(STARTER_RESET) as (keyof PlannerSettings)[]), ...(Object.keys(starter.patch) as (keyof PlannerSettings)[])]);
+  if (starter.patch.design === undefined) keys.delete('design');
+  const value = (s: PlannerSettings, key: keyof PlannerSettings) => (key === 'design' ? designOf(s) : s[key] ?? LEFT_OUT[key] ?? null);
+  return [...keys].every((key) => JSON.stringify(value(settings, key)) === JSON.stringify(value(target, key)));
+}
 
 /** Extra margin on the binding side, in mm. */
 export const BINDING_MM = 15;

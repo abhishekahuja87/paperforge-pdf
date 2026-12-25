@@ -81,7 +81,7 @@ export const NoticeBoard: React.FC = () => {
             page={{ index: shownIndex, count: slides.length, onChange: setShown }}
             summary={notices.length === 0 ? 'Add some messages to start.' : `${notices.length} ${notices.length === 1 ? 'message' : 'messages'}, about ${notices.length * seconds} seconds a round. It keeps looping.`}
             action={<ShowButton onClick={() => setPlaying(true)} disabled={notices.length === 0} icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
-            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(BOARDS[0]!.id); setShown(0); }} disabled={active === BOARDS[0]!.id} />}
+            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS }); setActive(BOARDS[0]!.id); setShown(0); }} disabled={active === BOARDS[0]!.id && !saved.logo} />}
           />
         )}
       />

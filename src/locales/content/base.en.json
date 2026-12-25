@@ -1139,6 +1139,10 @@
           "It shows how far your weight is from the healthy range for your height. A doctor or dietitian can advise what is right for you."
         ],
         [
+          "What do the ready-made starts change?",
+          "They set the category scale (Indian or WHO) and the activity level used for the calorie estimate. Your weight, height and age stay as you typed them."
+        ],
+        [
           "Is my information sent anywhere?",
           "No. The calculation runs in your browser and nothing you enter is uploaded to {{siteName}}."
         ]
@@ -1163,6 +1167,10 @@
         [
           "Which currency does it use?",
           "None. It works with plain numbers, so it suits any country. If you want a sign such as $, EUR or Rs on the result, type it in the optional currency box and it is added to the results and the picture."
+        ],
+        [
+          "What are the ready-made starts?",
+          "Quick start sets up a dinner for four with a 10% tip, a bill that already has service charge, shares rounded up to the next 10, or a trip where different people paid, which opens Group settle-up."
         ],
         [
           "Is my information sent anywhere?",
@@ -1323,6 +1331,10 @@
           "Yes. Choose \"Count both dates\" to include the end date."
         ],
         [
+          "What are the ready-made starts?",
+          "Quick start fills the page for a common job: days until 31 December, leave days with both dates counted, a 90-day notice period, three months from today or 30 days ago. Change any date afterwards; the result beside the dates updates as you type."
+        ],
+        [
           "Is my information sent anywhere?",
           "No. The calculation runs in your browser as you type. Nothing you enter is uploaded to {{siteName}}; the page still loads advertising and other resources from the network."
         ]
@@ -1330,7 +1342,7 @@
     },
     "percentageCalc": {
       "title": "Percentage Calculator",
-      "subtitle": "Three quick percentage calculators: X% of Y, X is what percent of Y, and percentage increase or decrease.",
+      "subtitle": "Five percentage questions in one place: X% of Y, X as a percent of Y, percentage change, adding or taking off a percentage, and finding the whole.",
       "faq": [
         [
           "How do I find X% of a number?",
@@ -1351,6 +1363,10 @@
         [
           "Which calculations are included?",
           "Five: X% of Y, X as a percent of Y, percentage change, increase or decrease Y by X%, and the reverse question \"Y is X% of what number?\"."
+        ],
+        [
+          "How do I switch between the five questions?",
+          "Pick the question in Quick start. Each question keeps its own two numbers, so you can go back and forth without retyping, and the answer with its working stays beside the numbers."
         ],
         [
           "Is my information sent anywhere?",
@@ -1383,6 +1399,10 @@
           "Yes. Enter a GST rate in the first mode to see the tax and the total with GST, applied after the discounts."
         ],
         [
+          "What are the ready-made starts?",
+          "Quick start sets up a plain sale, a coupon on top of a sale, a discount followed by 18% GST, or working back to the original price. Then type your own price and percentages."
+        ],
+        [
           "Is my information sent anywhere?",
           "No. The calculation runs in your browser as you type. Nothing you enter is uploaded to {{siteName}}; the page still loads advertising and other resources from the network."
         ]
@@ -1411,6 +1431,10 @@
         [
           "Can I see all units at once?",
           "Yes. A table lists the same value in every unit of the chosen type."
+        ],
+        [
+          "What are the ready-made starts?",
+          "Quick start opens the conversions people look up most: height in feet to centimetres, kilograms to pounds, Celsius to Fahrenheit, square feet to square metres and gigabytes to megabytes. Change the value or the units afterwards."
         ],
         [
           "Is my information sent anywhere?",
@@ -1493,6 +1517,10 @@
         [
           "What is cheque style?",
           "It writes the words in capitals with asterisks before and after, a common way to discourage alteration on a cheque."
+        ],
+        [
+          "What are the ready-made starts?",
+          "Quick start picks how the words are written: rupees in Title Case, cheque style in capitals with asterisks, or a plain number with lakh and crore or with million and billion."
         ],
         [
           "Is my information sent anywhere?",
@@ -2826,7 +2854,7 @@
         {
           "heading": "Checking age eligibility for a form or exam",
           "paragraphs": [
-            "Open the eligibility box, enter the minimum and maximum age from the notice, and set the Age on date to the cut-off date. The calculator says whether you are within the limit on that date and shows the first day you are old enough and the last day you are still within the upper limit.",
+            "Start from a Quick start such as Job form, 21 to 30 years, or open step 3, Age limit for a form or exam, enter the minimum and maximum age from the notice, and set the Age on date to the cut-off date. The calculator says whether you are within the limit on that date and shows the first day you are old enough and the last day you are still within the upper limit.",
             "Notices word the upper limit in two common ways. \"Maximum 30 years\" is usually read as allowed up to the day before you turn 31, while \"below 30 years\" means you must not have turned 30. Pick the option that matches your notice, and add any relaxation years for your category. The notice itself is always the final word."
           ]
         },

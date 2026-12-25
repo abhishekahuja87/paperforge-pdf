@@ -188,7 +188,7 @@ export const MenuBoard: React.FC = () => {
             page={{ index: shownIndex, count: slides.length, onChange: setShown }}
             summary={items.length === 0 ? 'Add some items to start.' : `${items.length} ${items.length === 1 ? 'item' : 'items'} on ${slides.length} ${slides.length === 1 ? 'screen' : 'screens'}, about ${slides.length * seconds} seconds a round. It keeps looping.`}
             action={<ShowButton onClick={() => setPlaying(true)} disabled={items.length === 0} icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
-            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS, logo: saved.logo }); setActive(FIRST.id); setShown(0); scroll(); }} disabled={active === FIRST.id && saved.shop === FIRST.shop} />}
+            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS }); setActive(FIRST.id); setShown(0); scroll(); }} disabled={active === FIRST.id && saved.shop === FIRST.shop && !saved.logo} />}
           />
         )}
       />

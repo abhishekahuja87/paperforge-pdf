@@ -1,10 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { useKeptState } from '../../../lib/persist/useKeptState';
-import { clearKept } from '../../../lib/persist/useKeptState';
 import { MakerSection } from '../../common/MakerSection';
 import { ToolNotes } from '../../common/ToolNotes';
 import { StarterChoices, starterSummary } from '../../common/StarterChoices';
-import { ConfirmButton } from '../shared/ConfirmButton';
+import { StartAgainRow, withStartAgain } from './CalcShell';
 import { DevLayout, ResultPanel, panelMain } from '../devtools/DevLayout';
 import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { InputGrid, NumberField, SelectField, SimpleTable, Stat, StatGrid } from '../../common/CalcKit';
@@ -148,15 +147,12 @@ const EmiCalculatorInner: React.FC<{ onStartAgain: () => void }> = ({ onStartAga
               <ShareFileButton label="Share schedule" getFile={async () => { const made = await makeSchedule(); return made ? toFile(made.blob, made.name) : null; }} />
             </div>
           )}
-          <div className="flex justify-end"><ConfirmButton label="Start again" onConfirm={onStartAgain} disabled={untouched} /></div>
+          <StartAgainRow onStartAgain={onStartAgain} disabled={untouched} />
         </ResultPanel>
       )}
     />
   );
 };
 
-export const EmiCalculator: React.FC = () => {
-  const [round, setRound] = useState(0);
-  return <EmiCalculatorInner key={round} onStartAgain={() => { clearKept('emi'); setRound((n) => n + 1); }} />;
-};
+export const EmiCalculator = withStartAgain('emi', EmiCalculatorInner);
 export default EmiCalculator;

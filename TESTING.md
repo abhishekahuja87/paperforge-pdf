@@ -1938,6 +1938,16 @@ EMI calculator trial (25 Dec): at 1440x900 the Live result sits beside the title
 
 Money calculators (25 Dec): on each of the 14 other calculators the page opens with the first starter chosen; picking another starter changes the numbers and the Live result; typing a different number leaves no starter chosen. At 1440x900 and 1366x768 the Live result sits beside the title and ends above the bottom of the window (tallest measured: EPF, 464px). At 375px the options come first, only Quick start and the numbers step are open, and nothing scrolls sideways. Start again is greyed out until something changes, needs two taps, and brings back the first starter. Income tax: the old-regime deductions are step 3, closed, with their total in the summary; both regime tables are step 4.
 
+Start again (25 Dec): on the medicine chart type a name and a medicine, add a logo under Your name and logo, change the colour, then Start again twice: every field is empty, the logo is gone, the colour is back, and after a refresh nothing comes back (localStorage `mdu_saved_care_look_v1` is `{}` and the brand has no name or logo). Repeat on the calendar maker with a photo and a marked date, on the meal planner, and on one display tool with a logo (the logo goes too). On the paper maker opened from a copied link (#...), Start again also drops the link from the address.
+
+Calendar maker starters (25 Dec): the page opens with One month and Classic grid chosen. Year pack then Coffee break: both stay chosen, 14 pages. School term: School term and Month with goals chosen, 6 pages; then Classic grid: no starter chosen (Your own settings), Classic grid chosen, still 6 pages. Exam month, Wall calendar and Shift roster each light only themselves and their design. Weekly opens on Week, 7:00 to 21:00, Daily on Day, hourly, Year at a glance on Calendar year.
+
+Spinner wheel Quick start (25 Dec): opens on Class names; each of the six starters fills the list (Take turns and Prize wheel also turn on Winners come off); typing over the list leaves no starter chosen; Start again clears a logo too and comes back to Class names.
+
+Age calculator trial (25 Dec): opens with Age today and the Today quick date chosen. Job form, 21 to 30 years sets Age on to 1 January and the limits, and the panel shows the eligibility box; Senior citizen shows Too young for the sample date of birth. Typing your own date of birth keeps the starter chosen (starters never change it). Step 3 is closed with its limits in the summary. Start again is greyed out until something changes, then brings back the sample date of birth and Age today. At 1440x900 the panel ends above the window (577px); at 375px nothing scrolls sideways.
+
+Paper maker settings file (25 Dec): step 6, Settings file (optional), is closed on every screen; Save settings downloads the file and Load settings reads it back.
+
 Quick start on every tool (25 Dec): each tool below opens with one starter chosen; picking another fills in its choices, and changing a choice by hand deselects it. Colour converter, timestamp converter, citations, study planner, freelance rate, rent receipt, tambola, bulk QR, price tags, lucky draw, upload checker, audio cutter, lecture notes, handwriting video, Word templates, and any audio tool after a file is added. No step holds a fold; the syntax guides are their own closed optional step.
 
 Section summaries (25 Dec): on the audio, video, printable and office makers close each step and check its one-line summary; at 375px only one or two steps start open; on a laptop Good to know is open.
@@ -1953,12 +1963,22 @@ Width check (25 Dec): all 399 tool pages measured at 1440x900 after making wide 
 - [ ] Buttons and fields in the tool are 40px with 8px corners; Full screen and page arrows 36px; no pulsing dot except a recording light.
 - [ ] Text inside a tool is 12px or larger, except where it is part of a drawing: DeckPreview, TimeZoneVisual strip labels, EmiBalanceChart, MenuBoard, AuctionBoard, PlanStrip, CourtFit, CourtSetOut, the rent receipt preview, the theme swatch letters, the resume template thumbnails, DeckPresenter, JsonTreeNode, SheetPreview, BoardRows and the recording light on Teleprompter.
 
+### Everyday calculators (25 Dec)
+
+Age, date difference, percentage, discount, unit converter, number to words, BMI, bill splitter (and EMI for Start again):
+- [ ] Each opens with one starter chosen in Quick start; every starter lights only itself, and typing a different number clears the lit starter.
+- [ ] 1440x900: the Live result panel starts beside the title and ends above the window (tallest seen: age 624px, BMI 504px).
+- [ ] Start again (panel, two taps) brings back the first starter and the starting numbers, forgets the numbers kept in this browser (`mdu.calc.v1:<path>`, kept tools `percent`, `discount`, `emi`; the bill splitter's group `mdu-group-settle`), and there is only one Start again on the page (the share bar hides its own when the panel has one).
+- [ ] Date difference: the two jobs (days between, add or subtract) keep their own fields when switching. Percentage: one question at a time, each keeps its numbers.
+- [ ] Bill splitter: "Trip: who paid what" opens group mode with expenses as step 2, people step 3, balances step 4; the panel shows who pays whom, Download picture, Share, Copy picture, Copy as text, Print.
+- [ ] 375px: no sideways scroll.
+
 ### Tools still on their own layout (no right-hand result panel yet, 25 Dec sweep)
 
 Swept every tool page in the sitemap at 1366x768 and 375px. 421 tool pages: 271 have the pinned panel. These 150 do not, and move to the family layout one category at a time (trial tool first):
 
 - **File tools that show the panel only after a file is chosen** (expected; check with a file): the PDF tools (merge, split, rotate, compress, images to PDF, delete pages, page numbers, watermark, crop, sanitize, n-up, protect, flatten, unlock, PDF to images, extract text, organize, sign, fill, make fillable, smart split, Bates, resize page size, booklet, grayscale, extract images, redact, compare, inspect, PDF table to Excel, WhatsApp chat to PDF, digitize documents, master document studio, document scanner), the audio tools, background remover, GIF maker, bulk image tools, remove photo location, QR scanner.
-- **Everyday calculators and converters:** age, date difference, percentage, discount, unit converter, number to words, BMI, bill splitter, time zone converter, JSON viewer, JSON to CSV, vCard to CSV.
+- **Converters still to move:** time zone converter, JSON viewer, JSON to CSV, vCard to CSV. (Age, date difference, percentage, discount, unit converter, number to words, BMI and bill splitter moved to the calculator layout on 25 Dec.)
 - **Photo and image:** image compressor, converter and resizer (narrow pages), passport photo sheet, photo grid splitter, photo collage, photo name and date strip, social image resizer, screenshot redactor, signature maker.
 - **QR and sharing:** QR code, Wi-Fi QR, vCard QR, barcode, WhatsApp link.
 - **Sports and fitness:** the 12 court size pages, the 13 round robin and knockout pages, tournament fixtures, exercise library, workout planner, weekly workout plans, workout log, one rep max, running pace, cricket scorer, quick scoreboard, match score keeper, run rate, player auction board.

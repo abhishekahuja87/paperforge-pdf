@@ -120,7 +120,7 @@ export const IntervalTimer: React.FC = () => {
             extras={(
               <div className="space-y-2">
                 <PlanStrip slides={slides} />
-                <ConfirmButton label="Start again" onConfirm={() => { setS({ ...DEFAULTS, logo: s.logo }); setShown(0); }} disabled={matching(s) === 'hiit' && s.names === DEFAULTS.names} />
+                <ConfirmButton label="Start again" onConfirm={() => { setS({ ...DEFAULTS }); setShown(0); }} disabled={matching(s) === 'hiit' && s.names === DEFAULTS.names && !s.logo} />
               </div>
             )}
           />
