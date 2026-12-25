@@ -11,7 +11,7 @@ export const FoldToggle: React.FC = () => {
     <button
       type="button"
       onClick={folds.toggleAll}
-      className="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-orange-800 underline decoration-orange-300 underline-offset-2 hover:text-orange-900 focus-visible:outline-2 focus-visible:outline-orange-600 print:hidden"
+      className="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-stone-600 underline decoration-stone-300 underline-offset-2 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-orange-600 print:hidden"
     >
       {folds.allOpen ? t('collapseAll', { defaultValue: 'Collapse all' }) : t('expandAll', { defaultValue: 'Expand all' })}
     </button>

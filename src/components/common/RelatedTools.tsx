@@ -26,7 +26,7 @@ export const RelatedTools: React.FC<{ id: string }> = ({ id }) => {
         <details open className="group px-4 py-3">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
             <h2 className="text-sm font-bold text-stone-900">{title}</h2>
-            <span aria-hidden="true" className="text-lg leading-none text-orange-600 transition group-open:rotate-45">+</span>
+            <span aria-hidden="true" className="text-lg leading-none text-stone-400 transition group-hover:text-stone-700 group-open:rotate-45">+</span>
           </summary>
           <div className={`mt-3 grid gap-2 sm:grid-cols-2 ${wide ? "lg:grid-cols-3" : ""}`}>{tools.map((tool) => <HomeToolCard key={tool.id} tool={tool} compact />)}</div>
           {offerStudio && studio && (

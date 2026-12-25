@@ -21,7 +21,7 @@ export const AccordionList: React.FC<{ items: AccordionItem[]; lang?: string; co
         <details key={item.key} open className={columns ? 'group mb-3 break-inside-avoid rounded-xl border border-stone-200 bg-white px-4 py-3' : 'group px-4 py-3'}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
             <Heading className="text-sm font-bold text-stone-900">{item.title}</Heading>
-            <span aria-hidden="true" className="text-lg leading-none text-orange-600 transition group-open:rotate-45">+</span>
+            <span aria-hidden="true" className="text-lg leading-none text-stone-400 transition group-hover:text-stone-700 group-open:rotate-45">+</span>
           </summary>
           <div className="mt-1.5 space-y-2 text-[13px] leading-6 text-stone-600">{item.children}</div>
         </details>

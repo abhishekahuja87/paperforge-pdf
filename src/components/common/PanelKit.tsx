@@ -13,6 +13,6 @@ export const Slider: React.FC<{ label: string; value: number; min: number; max: 
 export const Toggle: React.FC<{ label: string; checked: boolean; onChange: (value: boolean) => void; hint?: string }> = ({ label, checked, onChange, hint }) => (
   <label className="flex items-start gap-2 text-xs text-slate-800">
     <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="mt-0.5 h-4 w-4 accent-orange-700" />
-    <span><span className="font-semibold">{label}</span>{hint && <span className="block text-[11px] text-slate-500">{hint}</span>}</span>
+    <span><span className="font-semibold">{label}</span>{hint && <span className="block text-xs text-slate-500">{hint}</span>}</span>
   </label>
 );
