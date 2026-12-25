@@ -29,7 +29,7 @@ export const ENTRIES: SiteUpdate[] = [
     path: '/printable-paper-maker',
     tool: 'Printable Paper Maker',
     title: 'Wider page, and the live preview never leaves the screen',
-    summary: 'On a laptop the options get more room, and the live preview stays in the same place on the right from the top of the page to the end, so you always see your sheet while you change it. Download is the big button with Print and Share joined beside it, the margins show straight away, and Focus mode keeps the normal header size.',
+    summary: 'On a laptop the options get more room, and the live preview stays in the same place on the right from the top of the page to the end, so you always see your sheet while you change it. Download is the big button with Print and Share joined beside it, the margins show straight away, the logo and menu line up with the page edges, and Focus mode keeps the normal header size.',
   },
   {
     date: '2026-12-24',

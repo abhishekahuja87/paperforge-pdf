@@ -6,12 +6,16 @@ import { HeaderToolsMenu } from './HeaderToolsMenu';
 import { useTranslation } from 'react-i18next';
 import { changeAppLanguage, languages } from '../../i18n';
 import { useFocusMode } from '../../lib/focusMode';
+import { usePinnedPreview, useWidePageClass } from '../../lib/ui/pageWidth';
 
 export const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const { active: focusActive, setFocus } = useFocusMode();
+  // On wide pinned-preview pages the logo and menu line up with the page's left and right edges (25 Dec).
+  const widePage = useWidePageClass();
+  const headerWidth = usePinnedPreview() ? widePage : 'max-w-7xl';
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -34,7 +38,7 @@ export const Header: React.FC = () => {
     return (
       <header className="print:hidden sticky top-0 z-50 border-b border-stone-200 bg-[var(--theme-surface)]/95 backdrop-blur-md">
         {/* Same height and logo as the normal header, so the page does not jump and a pinned preview keeps its place. */}
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4">
+        <div className={`mx-auto flex h-14 ${headerWidth} items-center justify-between px-4`}>
           <Link to="/" aria-label={siteConfig.name} className="flex items-center gap-2">
             <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-lg" />
             <span className="hidden text-lg font-bold tracking-tight text-stone-900 sm:inline">{siteConfig.shortName}</span>
@@ -49,7 +53,7 @@ export const Header: React.FC = () => {
 
   return (
     <header className="print:hidden sticky top-0 z-50 bg-[var(--theme-surface)]/95 backdrop-blur-md border-b border-stone-200">
-      <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div className={`${headerWidth} mx-auto px-4 h-14 flex items-center justify-between`}>
         <Link to="/" aria-label={siteConfig.name} className="flex items-center space-x-2 group">
           <div className="w-8 h-8 rounded-lg bg-orange-700 flex items-center justify-center text-white shadow-sm">
             <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-lg" />
