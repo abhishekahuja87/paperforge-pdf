@@ -146,7 +146,7 @@ export const BeforeAfterMaker: React.FC = () => {
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="beforeafter-1">
+        <MakerSection step={1} title={ui.start} summary={activeStarter ? starters[activeStarter as StarterId].label : ui.summaryOwn} openAlways openOnDesktop rememberAs="beforeafter-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />

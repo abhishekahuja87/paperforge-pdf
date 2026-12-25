@@ -87,7 +87,7 @@ export const SpeakCaptions: React.FC = () => {
     <CaptionVideoPanel storageKey="mdu_speak_captions_style_v1" cues={cues} voice={voice} duration={duration} fileBase="speak-captions" disabled={listening} preset={preset}
       nextStep={3 + (segments.length > 0 && !listening ? 1 : 0)}
       options={<>
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="speakcaptions-1">
+        <MakerSection step={1} title={ui.start} summary={ui.summaryWords.replace('{lang}', saved.lang).replace('{n}', String(saved.words))} openAlways openOnDesktop rememberAs="speakcaptions-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value="" onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
@@ -100,7 +100,7 @@ export const SpeakCaptions: React.FC = () => {
               <p className="mt-1 text-xs text-slate-500">{ui.wordsHint}</p></div>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.speak} openAlways rememberAs="speakcaptions-2">
+        <MakerSection step={2} title={ui.speak} summary={segments.length ? ui.summaryHeard.replace('{n}', String(segments.length)) : ui.notAddedYet} openAlways openOnDesktop rememberAs="speakcaptions-2">
           <div className="space-y-3">
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3" role="note">
               <p className="text-sm font-bold text-amber-900">{ui.privacyTitle}</p>
@@ -125,7 +125,7 @@ export const SpeakCaptions: React.FC = () => {
           </div>
         </MakerSection>
         {segments.length > 0 && !listening && (
-        <MakerSection step={3} title={ui.check} openAlways rememberAs="speakcaptions-3">
+        <MakerSection step={3} title={ui.check} summary={segments.length ? ui.summaryHeard.replace('{n}', String(segments.length)) : ui.notAddedYet} openOnDesktop rememberAs="speakcaptions-3">
           <div className="space-y-3">
             <p className="text-xs text-slate-500">{ui.checkHint}</p>
             <p className="text-xs text-slate-700">{ui.heardCount.replace('{count}', String(segments.length)).replace('{seconds}', secs(duration))}</p>

@@ -494,7 +494,7 @@ export const AudioCutter: React.FC = () => {
         )}
 
         {joined && regions.length > 0 && (
-          <MakerSection step={++step} title={mode === 'keep' ? 'Parts to keep' : 'Parts to cut out'} summary={`${active.length} of ${regions.length} ticked`} openAlways rememberAs="cutter-regions">
+          <MakerSection step={++step} title={mode === 'keep' ? 'Parts to keep' : 'Parts to cut out'} summary={`${active.length} of ${regions.length} ticked`} openOnDesktop rememberAs="cutter-regions">
             <div className="space-y-3">
               <p className="text-xs text-slate-600">{mode === 'keep' ? 'Tick the parts you want and put them in the order you want them. The file is made from the ticked parts only.' : 'Everything ticked here is cut out of the recording. Parts that overlap are cut once.'}</p>
               <ol className="space-y-1">

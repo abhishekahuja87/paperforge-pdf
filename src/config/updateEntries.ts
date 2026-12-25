@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/',
+    tool: 'All tools',
+    title: 'Closed steps say what they hold, and Good to know opens on a laptop',
+    summary: 'Every numbered step in the video, audio, printable and office tools now shows a one-line summary when it is closed, a phone opens only the one or two main steps, and the Good to know notes start open on a laptop.',
+  },
+  {
+    date: '2026-12-25',
     path: '/pdf-tools',
     tool: 'PDF tools',
     title: 'PDF tools open with ready-made starters',

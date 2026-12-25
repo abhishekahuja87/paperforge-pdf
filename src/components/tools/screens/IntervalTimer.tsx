@@ -71,7 +71,7 @@ export const IntervalTimer: React.FC = () => {
     <>
       <ScreenLayout
         options={<>
-          <MakerSection step={1} title="Pick a ready timer" summary={PRESETS.find((preset) => preset.id === matching(s))?.label ?? 'Your own timer'} openAlways openOnDesktop rememberAs="interval-start">
+          <MakerSection step={1} title="Quick start: pick a ready timer" summary={PRESETS.find((preset) => preset.id === matching(s))?.label ?? 'Your own timer'} openAlways openOnDesktop rememberAs="interval-start">
             <PresetGrid compact presets={PRESETS} active={matching(s)} onPick={pick} />
           </MakerSection>
           <MakerSection step={2} title="Rounds and times" summary={`${config.work} s work · ${config.rest} s rest · ${config.rounds} rounds${config.sets > 1 ? ` × ${config.sets} sets` : ''}`} openOnDesktop rememberAs="interval-rounds">

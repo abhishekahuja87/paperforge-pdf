@@ -138,7 +138,7 @@ export const ReportCardMaker: React.FC = () => {
       </div>
       </MakerSection>
 
-      <MakerSection step={4} title={ui.more} rememberAs="report-more">
+      <MakerSection step={4} title={ui.more} summary={saved.passOn ? ui.summaryMore.replace('{p}', String(saved.passMark)) : ui.summaryNoPass} openOnDesktop rememberAs="report-more">
           <div className="space-y-3">
             <div><label className="block text-xs font-semibold text-slate-700">{ui.bands}
               <textarea value={saved.bands} onChange={(event) => change({ bands: event.target.value })} rows={7} spellCheck={false} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-xs text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" /></label>

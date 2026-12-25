@@ -195,7 +195,7 @@ export const VideoBlur: React.FC = () => {
   return (
     <MediaLayout
       options={<>
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="videoblur-1">
+        <MakerSection step={1} title={ui.start} summary={activeStarter ? starters[activeStarter as StarterId].label : ui.summaryOwn} openAlways openOnDesktop rememberAs="videoblur-1">
           <div className="space-y-3">
             <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
             <p className="text-xs text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p>
@@ -216,7 +216,7 @@ export const VideoBlur: React.FC = () => {
           </div>
         </MakerSection>
         {opened && (
-        <MakerSection step={3} title={ui.boxesTitle} openAlways rememberAs="videoblur-3">
+        <MakerSection step={3} title={ui.boxesTitle} summary={boxes.length ? ui.summaryBoxes.replace('{n}', String(boxes.length)) : ui.notAddedYet} openAlways openOnDesktop rememberAs="videoblur-3">
           <div className="space-y-3">
             <p className="text-xs text-slate-500">{ui.boxesHint}</p>
             <div ref={stage} style={{ position: 'relative' }} className="mx-auto w-full max-w-md">

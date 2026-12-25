@@ -152,7 +152,7 @@ export const HandwritingVideoMaker: React.FC = () => {
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.text} openAlways rememberAs="writing-1">
+        <MakerSection step={1} title={ui.text} summary={ui.summaryLines.replace('{n}', String(saved.options.lines.filter((line) => line.trim()).length))} openAlways openOnDesktop rememberAs="writing-1">
           <div className="space-y-4">
             <label className="block text-xs font-semibold text-slate-700">{ui.text}
               <textarea value={textValue} rows={5} maxLength={MAX_LINES * (MAX_LINE_LENGTH + 1)} placeholder={ui.textPlaceholder} onChange={(event) => { update({ lines: event.target.value.split('\n') }); }} className={`${fieldClass} font-normal`} />

@@ -256,7 +256,7 @@ export const OmrGrader: React.FC = () => {
       </div>
       </MakerSection>
 
-      <MakerSection step={5} title={ui.more} rememberAs="omr-more">
+      <MakerSection step={5} title={ui.more} summary={ui.summaryMore.replace('{q}', String(saved.questions)).replace('{o}', String(saved.options))} openOnDesktop rememberAs="omr-more">
           <div className="space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {numberField(ui.questions, saved.questions, (value) => change({ questions: Math.round(value) }, true), 1, 100)}

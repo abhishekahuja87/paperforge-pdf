@@ -174,7 +174,7 @@ export const BulkLetterMaker: React.FC = () => {
             {logo && <button type="button" onClick={() => { output.clear(); setLogo(null); }} className={buttonClass}>{ui.logoRemove}</button>}</div></div>
           </div>
         </MakerSection>
-        <MakerSection step={4} title={ui.list} summary={table ? ui.listCount.replace('{n}', String(rows.length)) : ui.notAddedYet} openAlways openOnDesktop rememberAs="letters-list">
+        <MakerSection step={4} title={ui.list} summary={table ? ui.listCount.replace('{n}', String(rows.length)) : ui.notAddedYet} openOnDesktop rememberAs="letters-list">
   <TableInput key={resetKey} name="letters" sampleHeaders={sample.headers} sampleRows={sample.rows} intro={ui.introList} disabled={busy}
         onChange={(value) => { output.clear(); setIndex(0); setTable(value); }} />
         </MakerSection>
@@ -192,7 +192,7 @@ export const BulkLetterMaker: React.FC = () => {
         {table && rows.length > MAX_LETTERS && <Note>{ui.tooMany.replace('{max}', String(MAX_LETTERS))}</Note>}
           </div>
         </MakerSection>
-        <MakerSection step={6} title={ui.more} summary={joinSummary(labelOf(ui.papers, saved.paper), labelOf(ui.accents, saved.accent), labelOf(ui.outputs, saved.output))} rememberAs="letters-more">
+        <MakerSection step={6} title={ui.more} summary={joinSummary(labelOf(ui.papers, saved.paper), labelOf(ui.accents, saved.accent), labelOf(ui.outputs, saved.output))} openOnDesktop rememberAs="letters-more">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.dateMode}</p><ChoiceButtons label={ui.dateMode} value={saved.dateMode} onChange={(v) => change({ dateMode: v as DateMode })} options={names(ui.dates)} /></div>
             {saved.dateMode === 'typed' && field(ui.dateTyped, 'dateTyped', '26 November 2026', 30)}

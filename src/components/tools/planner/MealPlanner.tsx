@@ -116,7 +116,7 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
       {/* Same layout as the planner: options on the left in numbered sections, the sticky preview on the right. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
         <div className={optionsColumn}>
-          <MakerSection step={1} title="What to make" summary={`${kindLabel} · ${chosen.join(', ')}`} openAlways openOnDesktop rememberAs="meal-what">
+          <MakerSection step={1} title="Quick start: what to make" summary={`${kindLabel} · ${chosen.join(', ')}`} openAlways openOnDesktop rememberAs="meal-what">
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
               {KINDS.map((item) => {
                 const target = KIND_PAGES[item.id];
@@ -201,7 +201,7 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
             </div>
           </MakerSection>
 
-          <MakerSection step={5} title="Your name and logo" summary={brand.name.trim() || (brand.logo ? 'Logo' : 'Optional')} rememberAs="meal-brand">
+          <MakerSection step={5} title="Your name and logo (optional)" summary={brand.name.trim() || (brand.logo ? 'Logo' : 'Optional')} rememberAs="meal-brand">
             <BrandFields brand={brand} onChange={setBrand} fits={brandFits(built)} />
           </MakerSection>
 

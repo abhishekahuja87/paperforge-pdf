@@ -190,7 +190,7 @@ export const AudioClipMaker: React.FC = () => {
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="audioclip-1">
+        <MakerSection step={1} title={ui.start} summary={(() => { const id = (Object.keys(starters) as StarterId[]).find((key) => starters[key].title === title); return id ? starters[id].label : ui.summaryOwn; })()} openAlways openOnDesktop rememberAs="audioclip-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={(Object.keys(starters) as StarterId[]).find((id) => starters[id].title === title) ?? ''} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />

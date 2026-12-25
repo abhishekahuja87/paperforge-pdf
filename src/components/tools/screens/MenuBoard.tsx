@@ -121,7 +121,7 @@ export const MenuBoard: React.FC = () => {
     <>
       <ScreenLayout
         options={<>
-          <MakerSection step={1} title="Pick a ready board" summary={TEMPLATES.find((template) => template.id === active)?.label ?? 'Your own board'} openAlways openOnDesktop rememberAs="menu-start">
+          <MakerSection step={1} title="Quick start: pick a ready board" summary={TEMPLATES.find((template) => template.id === active)?.label ?? 'Your own board'} openAlways openOnDesktop rememberAs="menu-start">
             <div className="space-y-3">
               <p className="text-xs text-stone-500">Each board brings its own items, colours and layout. Pick one, then change the names and prices to your own.</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">

@@ -174,7 +174,7 @@ export const OfferPosterMaker: React.FC = () => {
           ))}
         </div>
         </MakerSection>
-        <MakerSection step={2} title="Design" summary={theme.name} openAlways openOnDesktop rememberAs="offer-design">
+        <MakerSection step={2} title="Design" summary={theme.name} openOnDesktop rememberAs="offer-design">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {POSTER_THEMES.map((item) => (
             <button key={item.id} type="button" onClick={() => setThemeId(item.id)} aria-pressed={themeId === item.id} aria-label={`${item.name} design`}

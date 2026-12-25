@@ -200,7 +200,7 @@ export const TripPlannerDoc: React.FC = () => {
             </div>
           </MakerSection>
 
-          <MakerSection step={6} title={u.bookings} summary={state.bookings.filter((b) => b.what.trim()).map((b) => b.what.trim()).slice(0, 3).join(' · ') || u.notAddedYet}>
+          <MakerSection step={6} title={u.bookings} summary={state.bookings.filter((b) => b.what.trim()).map((b) => b.what.trim()).slice(0, 3).join(' · ') || u.notAddedYet} openOnDesktop>
             <div className="space-y-3">
               {state.bookings.map((b, n) => (
                 <div key={n} className="space-y-2 rounded-xl border border-slate-200 p-3">

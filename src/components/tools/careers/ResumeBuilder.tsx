@@ -296,7 +296,7 @@ export const ResumeBuilder: React.FC = () => {
 
             </div>
           </MakerSection>
-          <MakerSection step={8} title="Save, open and clear" summary={remember ? 'Remembered in this browser' : 'Not saved'} rememberAs="resume-data">
+          <MakerSection step={8} title="Save, open and clear" summary={remember ? 'Remembered in this browser' : 'Not saved'} openOnDesktop rememberAs="resume-data">
             <div className="space-y-3">
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => { setResume(sampleResume()); setMessage('Example loaded. Replace it with your own details.'); }} className="min-h-10 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Load an example</button>

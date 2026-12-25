@@ -391,10 +391,10 @@ export const GlobeVideoMaker: React.FC<{ preset?: string }> = ({ preset }) => {
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.places} openAlways rememberAs="globe-1">
+        <MakerSection step={1} title={ui.places} summary={ui.summaryStops.replace('{n}', String(stops.length))} openAlways openOnDesktop rememberAs="globe-1">
           <div className="space-y-3">
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.startFrom}</p>
-              <div role="group" aria-label={ui.startFrom} className="flex flex-wrap gap-2">
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
+              <div role="group" aria-label={ui.starters} className="flex flex-wrap gap-2">
                 {GLOBE_PRESETS.map((item) => {
                   const page = GLOBE_PAGES.find((entry) => entry.preset === item.id);
                   const selected = preset === item.id;

@@ -125,8 +125,8 @@ export const FlashcardMaker: React.FC = () => {
         <div className={optionsColumn}>
           <MakerSection step={1} title="Your cards" summary={`${parsed.cards.length} cards`} openAlways openOnDesktop rememberAs="flash-cards">
             <p className="text-xs text-slate-500">One card per line: front, then back, split with a bar (|), a tab or ::. Use \n for a line break inside a side. Any language works.</p>
-            <div role="group" aria-label="Ready decks" className="mb-2 flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-semibold text-slate-700">Ready decks:</span>
+            <div role="group" aria-label="Pick a starter deck" className="mb-2 flex flex-wrap items-center gap-1.5">
+              <span className="text-xs font-semibold text-slate-700">Pick a starter deck:</span>
               {STARTER_DECKS.map((deck) => (
                 <button key={deck.id} type="button" onClick={() => { setUndoText(text); setText(deck.text); setIndex(0); }} className="min-h-8 rounded-full border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50">{deck.label}</button>
               ))}

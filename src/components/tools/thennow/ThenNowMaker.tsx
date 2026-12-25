@@ -267,7 +267,7 @@ export const ThenNowMaker: React.FC = () => {
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="thennow-1">
+        <MakerSection step={1} title={ui.start} summary={preset ? examples.presets[preset].label : ui.summaryOwn} openAlways openOnDesktop rememberAs="thennow-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={preset} onChange={(value) => applyPreset(value as PresetId)} options={PRESET_IDS.map((id) => ({ value: id, label: examples.presets[id].label }))} />

@@ -37,9 +37,9 @@
   "more": "More options: timing nudge",
   "nudge": "Timing nudge",
   "nudges": {
+    "0": "None",
     "-0.3": "0.3 s earlier",
     "-0.15": "0.15 s earlier",
-    "0": "None",
     "0.15": "0.15 s later",
     "0.3": "0.3 s later"
   },
@@ -53,5 +53,9 @@
     "Today we have a big festival sale",
     "Everything is thirty percent off",
     "Order now, the link is in my bio"
-  ]
+  ],
+  "summaryOwn": "Your own settings",
+  "notAddedYet": "Not added yet",
+  "summaryWords": "{lang} · {n} words a line",
+  "summaryHeard": "{n} lines heard"
 }

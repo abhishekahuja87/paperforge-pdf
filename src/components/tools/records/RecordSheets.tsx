@@ -169,7 +169,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
       {/* Same layout as the planner: options on the left in numbered sections, the sticky preview on the right. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
         <div className={optionsColumn}>
-          <MakerSection step={1} title="Which sheet" summary={def.label} openAlways openOnDesktop rememberAs={`rec-what-${family.key}`}>
+          <MakerSection step={1} title="Quick start: which sheet" summary={def.label} openAlways openOnDesktop rememberAs={`rec-what-${family.key}`}>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {family.sheets.map((item) => {
                 const carry: Carry = { common: { page: paper.page, margin: paper.margin, binding: paper.binding, tone: paper.tone, weight: paper.weight, heading: paper.heading, theme: paper.theme, font: paper.font, logo: paper.logo }, valuesById };

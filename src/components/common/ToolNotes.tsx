@@ -10,9 +10,9 @@ import { useFocusMode } from '../../lib/focusMode';
  */
 const isWide = (): boolean => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 1024px)').matches;
 
-export const ToolNotes: React.FC<{ items: React.ReactNode[]; title?: string; folded?: boolean; openOnDesktop?: boolean }> = ({ items, title = 'Good to know', folded = false, openOnDesktop = false }) => {
+export const ToolNotes: React.FC<{ items: React.ReactNode[]; title?: string; folded?: boolean; openOnDesktop?: boolean }> = ({ items, title = 'Good to know', folded = false, openOnDesktop = true }) => {
   const { active: focusOn } = useFocusMode();
-  // openOnDesktop: like the numbered sections, open on a laptop and closed (one line) on a phone.
+  // openOnDesktop (the default since 25 Dec): like the numbered sections, open on a laptop and closed (one line) on a phone.
   const [open, setOpen] = useState(() => openOnDesktop && isWide());
   const shown = items.filter(Boolean);
   // Focus mode hides everything around the tool, the small print included.
@@ -23,7 +23,7 @@ export const ToolNotes: React.FC<{ items: React.ReactNode[]; title?: string; fol
     return (
       <details open={open} onToggle={(event) => setOpen(event.currentTarget.open)} className="group overflow-hidden rounded-xl border border-slate-200 bg-white print:hidden">
         <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-2.5 text-left hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
-          <Info className="h-4 w-4 shrink-0 text-orange-700" aria-hidden="true" />
+          <Info className="h-4 w-4 shrink-0 text-stone-500" aria-hidden="true" />
           <span className="min-w-0 flex-1 text-sm font-bold text-slate-900">{title} <span className="text-xs font-normal text-slate-500">· {shown.length} {shown.length === 1 ? 'note' : 'notes'}</span></span>
           <ChevronDown className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
@@ -38,7 +38,7 @@ export const ToolNotes: React.FC<{ items: React.ReactNode[]; title?: string; fol
   return (
     <aside aria-label={title} className="mt-4 rounded-xl border border-slate-200 bg-white px-4 py-3 print:hidden">
       <h2 className="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-        <Info className="h-3.5 w-3.5 text-orange-700" aria-hidden="true" />
+        <Info className="h-3.5 w-3.5 text-stone-500" aria-hidden="true" />
         {title}
       </h2>
       <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-600">

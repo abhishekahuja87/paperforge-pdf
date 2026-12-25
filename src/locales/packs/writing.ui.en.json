@@ -7,21 +7,49 @@
   "textPlaceholder": "How shipping works\nFactory in China\nPort of Colombo\nMumbai port",
   "look": "Look",
   "font": "Handwriting style",
-  "fonts": { "script": "Script", "brush": "Brush", "marker": "Marker", "clean": "Clean" },
+  "fonts": {
+    "script": "Script",
+    "brush": "Brush",
+    "marker": "Marker",
+    "clean": "Clean"
+  },
   "background": "Background",
-  "backgrounds": { "whiteboard": "Whiteboard", "chalkboard": "Chalkboard", "paper": "Paper", "green": "Green screen", "black": "Black" },
+  "backgrounds": {
+    "whiteboard": "Whiteboard",
+    "chalkboard": "Chalkboard",
+    "paper": "Paper",
+    "green": "Green screen",
+    "black": "Black"
+  },
   "backgroundHint": "Green screen can be keyed out in most editors, so the writing can sit over your own video. Black works with the Screen blend mode.",
   "ink": "Ink colour",
   "speed": "Writing speed",
-  "speeds": { "slow": "Slow", "normal": "Normal", "fast": "Fast" },
+  "speeds": {
+    "slow": "Slow",
+    "normal": "Normal",
+    "fast": "Fast"
+  },
   "pen": "Show a pen while writing",
   "bigFirst": "Make the first line bigger (a title)",
   "underline": "Underline the first line",
-  "underlines": { "none": "None", "line": "Straight", "wave": "Wavy" },
+  "underlines": {
+    "none": "None",
+    "line": "Straight",
+    "wave": "Wavy"
+  },
   "shape": "Shape and quality",
-  "shapes": { "reel": "9:16 Reel, Short", "wide": "16:9 YouTube", "square": "1:1 Square", "portrait": "4:5 Post" },
+  "shapes": {
+    "reel": "9:16 Reel, Short",
+    "wide": "16:9 YouTube",
+    "square": "1:1 Square",
+    "portrait": "4:5 Post"
+  },
   "quality": "Quality",
-  "qualities": { "720": "720p", "1080": "1080p", "2160": "4K (slowest)" },
+  "qualities": {
+    "720": "720p",
+    "1080": "1080p",
+    "2160": "4K (slowest)"
+  },
   "fourKHint": "4K needs a recent computer or phone and takes the longest. The file is large.",
   "make": "Make video",
   "cancel": "Cancel",
@@ -44,5 +72,8 @@
   "length": "Video length",
   "lengthNote": "{seconds} seconds, worked out from how much you write and how fast.",
   "tip": "Tip: save the video, then drop it into Instagram Edits, CapCut or InShot and add your sound there. A green screen background can be keyed out so the writing sits over your own video.",
-  "credit": "Letters are drawn by your device and traced into a pen path, so any text and language the font can show works."
+  "credit": "Letters are drawn by your device and traced into a pen path, so any text and language the font can show works.",
+  "summaryOwn": "Your own settings",
+  "notAddedYet": "Not added yet",
+  "summaryLines": "{n} lines"
 }

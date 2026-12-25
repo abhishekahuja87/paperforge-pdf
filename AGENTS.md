@@ -138,7 +138,17 @@ Every tool page uses the same few sizes, so buttons, fields and gaps line up and
 **9. Every change people can see goes on the What's new page.**
 - Add an entry at the top of `src/config/updateEntries.ts` (today's India date, route, short title, one-line benefit) in the same branch, before the push, never afterwards. Layout, colour and size changes count, and a change to many tools at once uses the route `/`. Also say it in the tool's own page copy, README and TESTING.md (see "Tell people what got better" above).
 
-**10. Before a PR that changes any tool page, check these on the page itself:**
+**10. Settled on 24 and 25 Dec: do not undo these.**
+- **Good to know** (`ToolNotes folded`) is one closed-looking line at the end of the options column. It opens by itself on a laptop (1024px and wider) and starts closed on a phone; this is the default, so never pass `openOnDesktop={false}`. Its icon is quiet grey, never orange. All small print goes in it, never loose grey lines between options.
+- **No fold inside a fold.** A numbered section never holds another `<details>`, "Show more" or accordion. Help text and "how it works" lists go in Good to know; extra options become their own closed section with "optional" in the title. Show margins, colours and similar settings directly, not behind a second click.
+- **Section headings:** step number in a 24px dark grey circle (`bg-stone-800 text-white`), title 14px bold, the summary 12px grey under it when closed; fold icons and Collapse all are grey.
+- **Options inside a section:** one row per group (colours on one line, fonts on one line), 12px semibold labels 6px above the control, 12px grey hints, tick boxes with 12px hints. A chosen option is a dark orange border with a light orange fill and no ring.
+- **How to use** (`ToolGuide`): four steps in one row on a laptop, each step a separate card; the number is a 24px dark grey circle like the section numbers, the step text starts under the number. **Questions** are separate cards with a bold title and lighter answer text.
+- **Related tools:** compact tool cards in a grid. A special link, such as the studio for mixing PDF steps, is a card in the same grid with a light orange tint and a small tag, never a wide banner.
+- **Panel:** still green dot and label, 36px Full screen and page arrows, the main button with the page count badge ("PDF 18"), Print and Share joined beside it, then the Made with tick box and Start again in one row. Output buttons only (see point 6).
+- **Header and page edges:** on every tool page the site header uses the page width, so the logo and the menu line up with the breadcrumb and the panel.
+
+**11. Before a PR that changes any tool page, check these on the page itself:**
 - 1440x900 and 1366x768: the panel starts beside the title, stays in place while scrolling to the end, and ends above the bottom of the window; the header logo and menu line up with the page edges.
 - 375px: no sideways scroll; the panel order follows point 4; closed sections show their summary.
 - No text under 12px, no pulsing dot, no orange except the main button and chosen options (sliders and tick boxes count as chosen).

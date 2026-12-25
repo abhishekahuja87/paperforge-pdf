@@ -99,7 +99,7 @@ export const TapCaptions: React.FC = () => {
     <CaptionVideoPanel storageKey="mdu_tap_captions_style_v1" cues={cues} voice={voice} duration={total} fileBase={fileBase} disabled={running}
       nextStep={4 + (lines.length > 0 ? 1 : 0)}
       options={<>
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="tapcaptions-1">
+        <MakerSection step={1} title={ui.start} summary={(() => { const id = (Object.keys(starters) as StarterId[]).find((key) => starters[key].script === script); return id ? starters[id].label : ui.summaryOwn; })()} openAlways openOnDesktop rememberAs="tapcaptions-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={(Object.keys(starters) as StarterId[]).find((id) => starters[id].script === script) ?? ''} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
@@ -128,7 +128,7 @@ export const TapCaptions: React.FC = () => {
             {timerOnly && <p className="text-xs text-slate-800">{ui.soundNone}</p>}
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.tap} openAlways rememberAs="tapcaptions-3">
+        <MakerSection step={3} title={ui.tap} summary={times.length ? ui.summaryTaps.replace('{n}', String(times.length)) : ui.notAddedYet} openAlways openOnDesktop rememberAs="tapcaptions-3">
           <div className="space-y-3">
             {lines.length === 0 ? <Note>{ui.needLines}</Note> : (
               <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-3">
@@ -158,7 +158,7 @@ export const TapCaptions: React.FC = () => {
           </div>
         </MakerSection>
         {lines.length > 0 && (
-        <MakerSection step={4} title={ui.timesTitle} openAlways rememberAs="tapcaptions-4">
+        <MakerSection step={4} title={ui.timesTitle} summary={times.length ? ui.summaryTaps.replace('{n}', String(times.length)) : ui.notAddedYet} openOnDesktop rememberAs="tapcaptions-4">
           <div className="space-y-3">
             <p className="text-xs text-slate-500">{ui.timesHint}</p>
             <ul className="space-y-2">

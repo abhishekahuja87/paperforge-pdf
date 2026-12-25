@@ -146,5 +146,8 @@
   "pictureHint": "Add a diagram, a map or a page from a book (a photo or image file) and draw on top of it. It stays on this device and is only on the current page.",
   "addPicture": "Add a picture",
   "removePicture": "Remove picture",
-  "pictureFailed": "That picture could not be opened. Use a JPG, PNG or WebP image."
+  "pictureFailed": "That picture could not be opened. Use a JPG, PNG or WebP image.",
+  "summaryOwn": "Your own settings",
+  "notAddedYet": "Not added yet",
+  "summaryPages": "{n} pages"
 }

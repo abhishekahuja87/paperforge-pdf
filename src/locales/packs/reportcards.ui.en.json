@@ -87,5 +87,7 @@
     "passed": "Passed",
     "name": "Name"
   },
-  "saveCsv": "Save CSV"
+  "saveCsv": "Save CSV",
+  "summaryMore": "Pass mark {p}",
+  "summaryNoPass": "No pass mark"
 }

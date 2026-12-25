@@ -65,5 +65,6 @@
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to clear everything",
   "notSaved": "Your audio is never uploaded. Only your settings are remembered on this device, not the sound.",
-  "notAddedYet": "Not added yet"
+  "notAddedYet": "Not added yet",
+  "summaryOwn": "Your own settings"
 }

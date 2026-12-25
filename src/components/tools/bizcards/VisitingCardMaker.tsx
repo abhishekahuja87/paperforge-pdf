@@ -371,7 +371,7 @@ export const VisitingCardMaker: React.FC = () => {
             </div>
           </MakerSection>
 
-          <MakerSection step={4} title="Sizes" summary={sizesChanged ? 'Changed' : 'As the layout'} rememberAs="vcard-sizes">
+          <MakerSection step={4} title="Sizes" summary={sizesChanged ? 'Changed' : 'As the layout'} openOnDesktop rememberAs="vcard-sizes">
             <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {SIZES.map((item) => (
                 <label key={item.key} className="block text-xs font-semibold text-slate-700">

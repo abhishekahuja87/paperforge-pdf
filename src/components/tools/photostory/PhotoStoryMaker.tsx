@@ -274,7 +274,7 @@ export const PhotoStoryMaker: React.FC = () => {
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.photos} openAlways rememberAs="photostory-1">
+        <MakerSection step={1} title={ui.photos} summary={photos.length ? ui.summaryPhotos.replace('{n}', String(photos.length)) : ui.notAddedYet} openAlways openOnDesktop rememberAs="photostory-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={currentStarter} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />

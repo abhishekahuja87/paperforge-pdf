@@ -251,7 +251,7 @@ export const AppDemoMaker: React.FC = () => {
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="appdemo-1">
+        <MakerSection step={1} title={ui.start} summary={ui.summaryLook.replace('{shape}', saved.shape).replace('{quality}', String(saved.quality))} openAlways openOnDesktop rememberAs="appdemo-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value="" onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
@@ -274,7 +274,7 @@ export const AppDemoMaker: React.FC = () => {
           </div>
         </MakerSection>
         {items.length > 0 && (
-          <MakerSection step={2} title={ui.screensTitle} openAlways rememberAs="appdemo-screens">
+          <MakerSection step={2} title={ui.screensTitle} summary={items.length ? ui.summaryScreens.replace('{n}', String(items.length)) : ui.notAddedYet} openAlways openOnDesktop rememberAs="appdemo-screens">
             <div className="space-y-3">
             <p className="text-xs text-slate-500">{ui.pointerHint}</p>
             <ul className="space-y-3">

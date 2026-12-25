@@ -64,7 +64,7 @@
   "musicAdded": "Music: {name}",
   "musicFailed": "This sound file could not be read. Try an MP3, M4A or WAV file.",
   "make": "Make the video",
-  "making": "Making the video\u2026 {done}%",
+  "making": "Making the video… {done}%",
   "keepOpen": "Keep this page open until it is done.",
   "cancel": "Stop",
   "failed": "The video could not be made. Try a smaller video size.",
@@ -76,5 +76,7 @@
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to start over",
   "notSaved": "Your photos and video stay on this device and are never uploaded. Only your look choices are remembered in this browser.",
-  "photoCanvas": "Preview of the before and after video"
+  "photoCanvas": "Preview of the before and after video",
+  "summaryOwn": "Your own settings",
+  "notAddedYet": "Not added yet"
 }

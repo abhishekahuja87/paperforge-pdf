@@ -224,8 +224,8 @@ export const ChartVideoMaker: React.FC = () => {
       options={<>
         <MakerSection step={1} title={ui.text} summary={`${stepCount} ${stepCount === 1 ? 'step' : 'steps'}${deck.issues.length ? ` · ${deck.issues.length} to fix` : ''}`} openAlways rememberAs="chart-video-text">
           <div className="space-y-3">
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.examples}</p>
-              <ChoiceButtons label={ui.examples} value={currentExample} onChange={(value) => { if (!busy) { const example = examples[value as ExampleId]; reset(); setTime(END); setSaved((current) => ({ ...current, code: example.code, options: { ...current.options, type: example.type as ChartType } })); } }} options={(Object.keys(examples) as ExampleId[]).map((id) => ({ value: id, label: examples[id].label }))} /></div>
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
+              <ChoiceButtons label={ui.starters} value={currentExample} onChange={(value) => { if (!busy) { const example = examples[value as ExampleId]; reset(); setTime(END); setSaved((current) => ({ ...current, code: example.code, options: { ...current.options, type: example.type as ChartType } })); } }} options={(Object.keys(examples) as ExampleId[]).map((id) => ({ value: id, label: examples[id].label }))} /></div>
             <label className="block text-xs font-semibold text-slate-700">{ui.textLabel}
               <textarea value={code} rows={10} maxLength={MAX_CODE} spellCheck={false} autoCapitalize="off" autoCorrect="off" disabled={tapping} onChange={(event) => setCode(event.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-sm font-normal leading-6 text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
             </label>

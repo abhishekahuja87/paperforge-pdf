@@ -235,10 +235,10 @@ export const RegionMapVideoMaker: React.FC = () => {
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.text} openAlways rememberAs="regionmap-1">
+        <MakerSection step={1} title={ui.text} summary={currentExample ? examples[currentExample].label : ui.summaryOwn} openAlways openOnDesktop rememberAs="regionmap-1">
           <div className="space-y-3">
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.examples}</p>
-              <ChoiceButtons label={ui.examples} value={currentExample} onChange={(value) => { if (!busy) setCode(examples[value as ExampleId].code); }} options={(Object.keys(examples) as ExampleId[]).map((id) => ({ value: id, label: examples[id].label }))} /></div>
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
+              <ChoiceButtons label={ui.starters} value={currentExample} onChange={(value) => { if (!busy) setCode(examples[value as ExampleId].code); }} options={(Object.keys(examples) as ExampleId[]).map((id) => ({ value: id, label: examples[id].label }))} /></div>
             <label className="block text-xs font-semibold text-slate-700">{ui.textLabel}
               <textarea value={code} rows={10} spellCheck={false} autoCapitalize="off" autoCorrect="off" disabled={tapping} onChange={(event) => setCode(event.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-sm font-normal leading-6 text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
             </label>

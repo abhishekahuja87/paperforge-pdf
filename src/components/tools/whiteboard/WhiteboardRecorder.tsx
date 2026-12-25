@@ -215,7 +215,7 @@ export const WhiteboardRecorder: React.FC = () => {
     <MediaLayout
       options={<>
         {!supported && <Note>{ui.unsupported}</Note>}
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="whiteboard-1">
+        <MakerSection step={1} title={ui.start} summary={activeStarter ? starters[activeStarter as StarterId].label : ui.summaryOwn} openAlways openOnDesktop rememberAs="whiteboard-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
@@ -223,7 +223,7 @@ export const WhiteboardRecorder: React.FC = () => {
             <button type="button" onClick={addSample} disabled={recording} className={buttonClass}>{ui.sample}</button>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.board} openAlways rememberAs="whiteboard-2">
+        <MakerSection step={2} title={ui.board} summary={ui.summaryPages.replace('{n}', String(pageCount))} openAlways openOnDesktop rememberAs="whiteboard-2">
           <div className="space-y-3">
             <p className="text-xs text-slate-500">{ui.boardHint}</p>
             <TeachingTools value={teach} onChange={(patch) => { if (patch.mode && tool === 'eraser' && patch.mode !== 'free') setTool('main'); setMessage(''); setTeach((current) => ({ ...current, ...patch })); }} />
