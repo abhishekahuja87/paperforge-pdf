@@ -16,7 +16,8 @@ import { GuideRegistryContext } from '../common/guideRegistry';
 import { hubForTool } from '../../lib/hubForTool';
 import { ShareBarContext } from '../common/shareBarContext';
 import { ShareToolBar } from '../common/ShareToolBar';
-import { PREVIEW_RAIL_PAGE, usePreviewRail, useWidePageClass } from '../../lib/ui/pageWidth';
+import { PREVIEW_RAIL_PAGE, isTrialPage, usePreviewRail, useWidePageClass } from '../../lib/ui/pageWidth';
+import { ToolTrialSwitcher } from '../common/ToolTrialSwitcher';
 
 interface ToolLayoutProps {
   title: string;
@@ -165,6 +166,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
         </section>
         )}
       </div>
+      {isTrialPage(pathname) && <ToolTrialSwitcher />}
     </div>
   );
 };

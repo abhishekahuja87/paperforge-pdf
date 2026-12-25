@@ -13,7 +13,8 @@ import { SheetPreview } from './SheetPreview';
 import { Slider, Toggle } from '../../common/PanelKit';
 import { LINE_LABEL, LinePicker, StylePicker, choiceButton } from './StylePicker';
 import { MakerSection } from '../../common/MakerSection';
-import { PREVIEW_RAIL_COLUMN, usePreviewRail } from '../../../lib/ui/pageWidth';
+import { ONE_SCREEN_HEIGHT, PREVIEW_RAIL_COLUMN, isOneScreen, useToolTrial } from '../../../lib/ui/pageWidth';
+import { MakerStepNav, MakerStepsProvider } from '../../common/MakerSteps';
 import { usePreviewRailTop } from '../../../lib/ui/usePreviewRailTop';
 import { optionsColumn } from '../../common/MakerColumns';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
@@ -79,7 +80,9 @@ interface Carry { style: PaperStyle; page: PaperSettings['page']; pages: number;
 /** One paper maker. Every paper style has an address; picking a style goes to its address, and the heading, guide and FAQ on the page match it. */
 export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialStyle }) => {
   const location = useLocation();
-  const rail = usePreviewRail();
+  const trial = useToolTrial();
+  const rail = trial === 'rail';
+  const oneScreen = isOneScreen(trial);
   const railColumn = useRef<HTMLDivElement>(null);
   usePreviewRailTop(railColumn, rail);
   const arrivedByLink = typeof window !== 'undefined' && decodeShare(window.location.hash) !== null;
@@ -158,8 +161,11 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
 
       {/* Same layout as the planner: options in the wide left column (sections in two columns on a computer), the
           sticky preview on the right. On a phone the preview comes first and only step 1 starts open. */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
-        <div className={optionsColumn}>
+      <MakerStepsProvider on={trial === 'tabs' || trial === 'columns'}>
+      <div className={`grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] ${trial === 'columns' ? 'xl:grid-cols-[15rem_minmax(0,1fr)_minmax(0,26rem)]' : ''} ${oneScreen ? `${ONE_SCREEN_HEIGHT} lg:scroll-mt-[4.5rem]` : ''} print:m-0 print:block print:h-0 print:overflow-hidden`}>
+        {trial === 'columns' && <MakerStepNav variant="list" className="hidden self-start xl:block xl:order-0" />}
+        <div className={`${optionsColumn} ${oneScreen ? 'lg:overflow-y-auto lg:overscroll-contain lg:pr-1' : ''}`}>
+          {(trial === 'tabs' || trial === 'columns') && <MakerStepNav variant="tabs" className={`sticky top-0 z-10 ${trial === 'columns' ? 'xl:hidden' : ''}`} />}
           <MakerSection step={1} title="Choose the paper" summary={styleLabel} openAlways openOnDesktop rememberAs="paper-what">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {STYLES.map((item) => {
@@ -368,6 +374,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
           </MakerPreview>
         </div>
       </div>
+      </MakerStepsProvider>
     </section>
   );
 };

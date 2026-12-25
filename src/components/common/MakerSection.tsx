@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useState } from 'react';
 import { ChevronDown, Maximize2, Minimize2 } from 'lucide-react';
+import { MakerStepButtons, useMakerSteps } from './MakerSteps';
 
 /** True on screens of 1024 px and wider (the two-column layout), read once when the section first appears. */
 const isWide = (): boolean => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 1024px)').matches;
@@ -56,6 +57,25 @@ export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesk
   }, [big]);
   const shown = open || big;
   const name = title.replace(/^\d+[.)]\s+/, '');
+  // Trial: one step at a time on a computer (see MakerSteps). The section registers its name and summary for the picker.
+  const steps = useMakerSteps();
+  const register = steps?.register;
+  const summaryText = typeof summary === 'string' ? summary : '';
+  useEffect(() => {
+    if (!register) return undefined;
+    register(step, { name, summary: summaryText });
+    return () => register(step, null);
+  }, [register, step, name, summaryText]);
+  if (steps?.stepped) {
+    // Kept in the page while another step shows, so typed values never reset.
+    return (
+      <section hidden={steps.active !== step} aria-label={name} className={`rounded-xl border border-slate-200 bg-white ${className}`}>
+        <h2 className="flex min-h-12 items-center gap-3 px-4 py-2.5 text-sm font-bold text-slate-900"><span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-700 text-[11px] font-bold text-white">{step}</span>{name}</h2>
+        <div className="border-t border-slate-100 px-4 pb-4 pt-3">{children}</div>
+        <MakerStepButtons step={step} />
+      </section>
+    );
+  }
 
   const heading = (
     <h2 className={fullScreen ? 'min-w-0 flex-1' : undefined}>
