@@ -105,7 +105,7 @@ Every tool page uses the same few sizes, so buttons, fields and gaps line up and
 | Corners of sections and the preview panel | 12px | `rounded-xl` |
 | Text on the one main button and in typed fields | 14px | `text-sm` (main button bold) |
 | Text on every other button and chip | 12px semibold | `text-xs font-semibold` |
-| Labels / hints under a field | 12px semibold / 11px | `text-xs font-semibold` / `text-[11px] text-slate-500` |
+| Labels / hints under a field, section summaries | 12px semibold / 12px | `text-xs font-semibold` / `text-xs text-slate-500` (never `text-[11px]` in new work) |
 | Padding inside sections and the preview panel | 16px | `p-4` / `px-4 pb-4` |
 | Between sections, and between stacked fields | 12px | `space-y-3` / `gap-y-3` |
 | Between two columns of fields | 24px | `gap-x-6` |
@@ -113,6 +113,9 @@ Every tool page uses the same few sizes, so buttons, fields and gaps line up and
 | From a label to its control | 6px | `mb-1.5` / `mt-1.5` |
 
 - Never mix heights in one row: a button next to a field is 40px like the field.
+- Orange is for the main button and the chosen option only. Step numbers, icons and other markers are dark grey (`bg-stone-800`) or quiet grey; a chosen option is an orange border and a light orange fill, with no extra ring.
+- No decoration that moves or shouts: no pulsing dots, no gradients on controls, no emoji in labels. A still dot or plain text says the same thing.
+- A preview area keeps one height: put the sheet on a light grey backdrop (`bg-slate-100`) as tall as the preview, so a landscape page sits in the middle and the panel does not shrink.
 - Never use `rounded-md`, `rounded-xl` or `rounded-2xl` on a control, or `py-2.5`, `min-h-11` or `min-h-12` to make one button stand out. The main button stands out by colour (orange, bold), not by size.
 - Tiles that hold content, such as the paper-style cards, may be taller than 40px, but use the same corners, border and text sizes.
 - On a phone the same sizes apply; 40px is the smallest tap target inside a tool.

@@ -198,10 +198,10 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
                       if (target === location.pathname) { setSettings((current) => forStyle(current, item.id)); showPreviewSoon('paper-print'); }
                       navigate(target, { state: kindLinkState(carry) });
                     }}
-                    className={`rounded-lg border px-3 py-2 text-left transition ${on ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+                    className={`rounded-lg border px-3 py-2 text-left transition ${on ? 'border-orange-400 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
                     <span className="block text-xs font-bold text-slate-900">{item.label}</span>
-                    <span className="block text-[11px] text-slate-500">{item.hint}</span>
+                    <span className="block text-xs text-slate-500">{item.hint}</span>
                   </Link>
                 );
               })}
@@ -264,7 +264,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
             {settings.style === 'crossstitch' && (<>
               {presetButtons([{ label: 'Beads 5 mm', value: 5 }, { label: '11 count', value: 11 }, { label: '14 count', value: 14 }, { label: '16 count', value: 16 }, { label: '18 count', value: 18 }], settings.crossstitch.count, (count) => update({ crossstitch: { ...settings.crossstitch, count } }))}
               <Slider label="Stitches per inch (Aida count)" value={settings.crossstitch.count} min={5} max={32} step={1} unit="" onChange={(count) => update({ crossstitch: { ...settings.crossstitch, count } })} />
-              <p className="text-[11px] text-slate-500">Each square is {Math.round((25.4 / settings.crossstitch.count) * 100) / 100} mm, the size of one stitch on this fabric count.</p>
+              <p className="text-xs text-slate-500">Each square is {Math.round((25.4 / settings.crossstitch.count) * 100) / 100} mm, the size of one stitch on this fabric count.</p>
               <Toggle label="Darker line every 10 squares" checked={settings.crossstitch.major} onChange={(major) => update({ crossstitch: { ...settings.crossstitch, major } })} hint="Makes counting stitches faster" />
               <Toggle label="Dashed centre lines" checked={settings.crossstitch.centerLines} onChange={(centerLines) => update({ crossstitch: { ...settings.crossstitch, centerLines } })} hint="Start stitching from the middle of the fabric" />
             </>)}
@@ -292,7 +292,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
             <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
               <div>
                 <Slider label={settings.twoUp && twoUpOk ? 'Sheets in the PDF (2 pages each)' : 'Pages in the PDF'} value={settings.pages} min={1} max={50} step={1} unit="pages" onChange={(pages) => update({ pages })} />
-                <p className="mt-1 text-[11px] text-slate-500">A ready-to-print notebook or binder refill in one file.</p>
+                <p className="mt-1 text-xs text-slate-500">A ready-to-print notebook or binder refill in one file.</p>
               </div>
               <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
                 <SelectField label="Page size" value={settings.page} onChange={(page) => update({ page: page as PaperSettings['page'] })} options={Object.entries(PAGE_SIZES).map(([value, item]) => ({ value, label: item.label }))} />
@@ -307,12 +307,12 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
                     <Slider label="Left" value={margins.left} min={0} max={40} step={1} onChange={(v) => setMargin('left', v)} />
                     <Slider label="Right" value={margins.right} min={0} max={40} step={1} onChange={(v) => setMargin('right', v)} />
                 </div>
-                {tightMargin && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge, so lines near the edge may be cut off. Use 5 mm or more to be safe.</p>}
+                {tightMargin && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">Many home printers cannot print closer than about 5 mm to the edge, so lines near the edge may be cut off. Use 5 mm or more to be safe.</p>}
               </div>
               <div className="space-y-2">
                 <p className="text-xs font-semibold text-slate-700">Binding and punch holes</p>
                 <ChoiceButtons label="Binding and punch holes" value={settings.holes !== 'none' ? settings.holes : settings.binding ? 'margin' : 'none'} onChange={(choice) => update(choice === 'none' ? { binding: false, bindingAlternate: false, holes: 'none' } : choice === 'margin' ? { binding: true, holes: 'none' } : { binding: true, holes: choice as PaperSettings['holes'] })} options={[{ value: 'none', label: 'None' }, { value: 'margin', label: 'Margin only' }, { value: '2', label: '2 holes' }, { value: '3', label: '3 holes' }, { value: '4', label: '4 holes' }]} />
-                <p className="text-[11px] text-slate-500">{settings.holes !== 'none' ? `Adds a 12 mm binding margin on the ${settings.landscape ? 'top' : 'left'} edge and draws punch-hole marks in it (${settings.holes === '3' ? '108 mm apart, US 3-ring' : '80 mm apart'}). Use the marks as a guide for your punch.` : settings.binding ? `Adds a 12 mm blank margin on the ${settings.landscape ? 'top' : 'left'} edge for a punch or spiral, with no marks.` : 'No extra binding margin.'}</p>
+                <p className="text-xs text-slate-500">{settings.holes !== 'none' ? `Adds a 12 mm binding margin on the ${settings.landscape ? 'top' : 'left'} edge and draws punch-hole marks in it (${settings.holes === '3' ? '108 mm apart, US 3-ring' : '80 mm apart'}). Use the marks as a guide for your punch.` : settings.binding ? `Adds a 12 mm blank margin on the ${settings.landscape ? 'top' : 'left'} edge for a punch or spiral, with no marks.` : 'No extra binding margin.'}</p>
                 {settings.binding && <Toggle label="Printing on both sides of the paper?" checked={settings.bindingAlternate} onChange={(bindingAlternate) => update({ bindingAlternate })} hint="Turn on if you print front and back. The margin and marks then move to the other edge on even pages, so they line up when you flip the sheet." />}
               </div>
             </div>
@@ -335,7 +335,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
                     ))}
                   </div>
                 )}
-                {isCornell && <p className="text-[11px] text-slate-500">Cornell notes always have Topic, Date and Subject lines. You can add a page number.</p>}
+                {isCornell && <p className="text-xs text-slate-500">Cornell notes always have Topic, Date and Subject lines. You can add a page number.</p>}
                 {settings.pages > 1 && <Slider label="First page number" value={settings.startPage} min={1} max={500} step={1} unit="" onChange={(startPage) => update({ startPage })} />}
               </div>
               <div className="space-y-2">
@@ -367,7 +367,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
             size={sizeLabel}
             controls={hasBackSide(settings) ? (
               <span className="flex gap-1" role="group" aria-label="Preview side">
-                {(['front', 'back'] as const).map((value) => <button key={value} type="button" aria-pressed={side === value} onClick={() => setSide(value)} className={`h-8 rounded-md border px-2 text-[11px] font-semibold ${side === value ? 'border-orange-400 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{value === 'front' ? 'Front' : 'Back'}</button>)}
+                {(['front', 'back'] as const).map((value) => <button key={value} type="button" aria-pressed={side === value} onClick={() => setSide(value)} className={`h-8 rounded-md border px-2 text-xs font-semibold ${side === value ? 'border-orange-400 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{value === 'front' ? 'Front' : 'Back'}</button>)}
               </span>
             ) : undefined}
             actions={(
@@ -383,8 +383,12 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
             extras={<><PrintCreditToggle compact /><ClearSavedButton compact slim={pinned} onClear={() => { clearLook(); setSettings(forStyle(DEFAULT_SETTINGS, initialStyle ?? DEFAULT_SETTINGS.style)); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
             fullView={<SheetPreview sheet={sheet} id="paper-full" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} fitHeight="calc(100vh - 4.5rem)" />}
           >
+            {/* Pinned: the sheet sits on a light grey desk as tall as the preview area (PINNED_PREVIEW_HEIGHT), so a
+                landscape page is centred in it and the panel keeps the same height instead of ending halfway down. */}
+            <div className={pinned ? 'lg:flex lg:min-h-[calc(100vh-17.125rem)] lg:items-center lg:rounded-lg lg:bg-slate-100 print:contents' : ''}>
             <div id="paper-print" className="mx-auto w-full max-w-xl">
               <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} desktopHeight={pinned ? PINNED_PREVIEW_HEIGHT : PREVIEW_HEIGHT} />
+            </div>
             </div>
           </MakerPreview>
         </div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useState } from 'react';
 import { ChevronDown, Maximize2, Minimize2 } from 'lucide-react';
+import { usePinnedPreview } from '../../lib/ui/pageWidth';
 
 /** True on screens of 1024 px and wider (the two-column layout), read once when the section first appears. */
 const isWide = (): boolean => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 1024px)').matches;
@@ -38,6 +39,9 @@ const remembered = new Map<string, boolean>();
  * Shared by the printable makers: change the look here, not in each tool.
  */
 export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesktop = false, openAlways = false, rememberAs, className = '', fullScreen = false, children }) => {
+  // Pinned pages (cleaner-look trial, 25 Dec): open step numbers in dark grey so orange is left for the main button and
+  // the chosen option, and the closed summary at 12px.
+  const pinned = usePinnedPreview();
   const [open, setOpenState] = useState(() => (rememberAs !== undefined ? remembered.get(rememberAs) : undefined) ?? (openAlways || (openOnDesktop && isWide())));
   const setOpen = (value: boolean) => {
     setOpenState(value);
@@ -66,10 +70,10 @@ export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesk
         onClick={() => { if (big) setBig(false); else setOpen(!open); }}
         className="flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left transition hover:bg-slate-50"
       >
-        <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${shown ? 'bg-orange-700 text-white' : 'bg-slate-100 text-slate-700'}`}>{step}</span>
+        <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${shown ? (pinned ? 'bg-stone-800 text-white' : 'bg-orange-700 text-white') : 'bg-slate-100 text-slate-700'}`}>{step}</span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-bold text-slate-900">{name}</span>
-          {summary && !shown && <span className="block truncate text-[11px] font-normal text-slate-500">{summary}</span>}
+          {summary && !shown && <span className={`block truncate ${pinned ? 'text-xs' : 'text-[11px]'} font-normal text-slate-500`}>{summary}</span>}
         </span>
         {!big && <ChevronDown className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />}
       </button>

@@ -6,7 +6,7 @@ import type { Weight } from '../../../lib/paper/types';
 
 /** Look of a simple choice button (font, line thickness): the same in every printable maker. */
 export const choiceButton = (active: boolean): string =>
-  `min-h-10 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${active ? 'border-orange-400 bg-orange-50 text-orange-900 ring-1 ring-orange-200' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
+  `min-h-10 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${active ? 'border-orange-400 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
 
 /** Plain names for the line thickness choices, used on the buttons and in section summaries. */
 export const LINE_LABEL: Record<Weight, string> = { hairline: 'Thin', normal: 'Normal', bold: 'Thick' };
@@ -20,7 +20,7 @@ export const LinePicker: React.FC<{ value: Weight; onChange: (weight: Weight) =>
         <button key={weight} type="button" aria-pressed={value === weight} onClick={() => onChange(weight)} className={choiceButton(value === weight)}>{LINE_LABEL[weight]}</button>
       ))}
     </div>
-    <p className="mt-1 text-[11px] text-slate-500">Thin suits small handwriting; Thick shows up better on a light printer.</p>
+    <p className="mt-1 text-xs text-slate-500">Thin suits small handwriting; Thick shows up better on a light printer.</p>
   </div>
 );
 
