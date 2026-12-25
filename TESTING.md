@@ -1903,3 +1903,12 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Bulk File Renamer and Folder Organiser (/bulk-file-renamer-and-organiser, 24 Dec): in Chrome or Edge choose a folder of test copies (never the only copy); numbering, prefix, suffix, find and replace, date taken, case and spaces show before and after; names that clash are marked or get (2); Rename changes the files; Undo puts all names back; Sort into folders by month, year and kind; Find copies moves extra copies into Duplicates and keeps the oldest; nothing is deleted or overwritten; Firefox, Safari and phones show the support message.
 - [ ] Text to Handwriting Pages (/text-to-handwriting-pages, 24 Dec): the Handwriting style buttons (Flowing, Casual, Neat print, Round and friendly, Playful, Quick scrawl, Slim and tall) change the preview, print and PDF, and each starts loading only when picked; the sample letter looks handwritten; Neat, Natural and Quick scribble differ; Write it again changes the hand without changing the words; ink, ruled, squared and plain paper, A4, A5 and Letter, line spacing and margin line work; Hindi letters give the cannot-draw note; more than one page pages through; print and PDF match the preview.
 - [ ] Calendar photo for each month (24 Dec): on a Photo space design with 12 months, A different photo for each month lists each month with Add and Remove; a picture appears on its own month only; a month without one uses the main photo; nothing is saved when you leave.
+
+## Printable Paper Maker: pinned preview and wider page (2026-12-25)
+
+- [ ] Laptop (1440×900 and 1366×768): /printable-paper-maker is wider than other tools, with a small gap at the left and right. The title, Pin, Focus mode, description and all options sit on the left; the live preview starts at the top right, just below the site header.
+- [ ] Scroll from the top to the end of the questions: the live preview stays in exactly the same place (no small jump when scrolling starts), with a small gap above and below it, and stops just above the footer.
+- [ ] Small laptop (1024×768): the page uses the whole width, the preview fits in the window, nothing scrolls sideways.
+- [ ] Focus mode on and off on this page: the preview stays pinned in the same place; the header keeps its normal height in focus mode (logo, name, Exit focus) on every tool.
+- [ ] Phone (375 px) and tablet (768 px): unchanged, preview first then the options; no sideways scroll.
+- [ ] Other paper addresses (graph, dot grid, Cornell) and other tools keep the normal width and layout.

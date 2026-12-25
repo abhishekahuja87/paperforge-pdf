@@ -33,12 +33,13 @@ export const Header: React.FC = () => {
   if (focusActive) {
     return (
       <header className="print:hidden sticky top-0 z-50 border-b border-stone-200 bg-[var(--theme-surface)]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-4">
+        {/* Same height and logo as the normal header, so the page does not jump and a pinned preview keeps its place. */}
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4">
           <Link to="/" aria-label={siteConfig.name} className="flex items-center gap-2">
-            <img src="/favicon.svg" alt="" className="h-6 w-6 rounded-md" />
-            <span className="text-xs font-bold text-stone-700">{siteConfig.shortName}</span>
+            <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-lg" />
+            <span className="hidden text-lg font-bold tracking-tight text-stone-900 sm:inline">{siteConfig.shortName}</span>
           </Link>
-          <button type="button" onClick={() => setFocus(false)} className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-orange-800 underline decoration-orange-300 underline-offset-2 hover:text-orange-900 focus-visible:outline-2 focus-visible:outline-orange-600">
+          <button type="button" onClick={() => setFocus(false)} className="rounded-lg px-3 py-2 text-sm font-semibold text-orange-800 underline decoration-orange-300 underline-offset-2 hover:text-orange-900 focus-visible:outline-2 focus-visible:outline-orange-600">
             {t('exitFocus', { defaultValue: 'Exit focus' })} (Esc)
           </button>
         </div>

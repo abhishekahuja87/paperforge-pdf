@@ -88,7 +88,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
 
   return (
     <div className={isWorkshop ? 'min-h-full bg-[var(--theme-background)] text-stone-900' : ''}>
-      <div className={`mx-auto px-4 ${pinned && !focusOn ? PINNED_PAGE : ''} ${focusOn ? `${full ? 'max-w-[96vw]' : widePage} space-y-2.5 py-3 sm:py-4` : isWorkshop ? `${full ? 'max-w-[96vw]' : widePage} space-y-6 py-8 sm:py-8` : 'max-w-5xl space-y-8 py-8'}`}>
+      <div className={`mx-auto px-4 ${pinned ? PINNED_PAGE : ''} ${focusOn ? `${full ? 'max-w-[96vw]' : widePage} space-y-2.5 py-3 sm:py-4` : isWorkshop ? `${full ? 'max-w-[96vw]' : widePage} space-y-6 py-8 sm:py-8` : 'max-w-5xl space-y-8 py-8'}`}>
         <PageMetadata
           title={toolPageTitle(title)}
           description={metaDescription(subtitle)}
