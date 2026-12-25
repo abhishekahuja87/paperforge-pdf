@@ -19,6 +19,20 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/password-protected-document-maker',
+    tool: 'Private Document Maker',
+    title: 'The writing toolbar fits on a phone',
+    summary: 'The text, box and table buttons now wrap onto a second line instead of pushing the page sideways on a small screen.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/player-auction-board',
+    tool: 'Player Auction Board',
+    title: 'The three steps fit on a phone',
+    summary: 'Setup, Auction and Final teams share the width on a small screen, so the page no longer scrolls sideways, and the open step is marked like every other choice.',
+  },
+  {
+    date: '2026-12-25',
     path: '/time-zone-converter',
     tool: 'Time Zone Converter',
     title: 'Ready-made zone sets, and the clocks stay in view',
