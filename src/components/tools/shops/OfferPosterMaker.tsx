@@ -260,8 +260,8 @@ export const OfferPosterMaker: React.FC = () => {
                 {row.badgeEdited && <button type="button" onClick={() => update(row.id, { badgeEdited: false, badge: autoBadge(row.original, row.price) })} className={small}>Automatic badge</button>}
               </div>
               {row.image && (
-                <details className="mt-2">
-                  <summary className="cursor-pointer text-xs font-semibold text-slate-600">Adjust photo</summary>
+                <div className="mt-2">
+                  <p className="text-xs font-semibold text-slate-700">Adjust photo</p>
                   <div className="mt-2 space-y-2">
                     <Toggle label="Show the whole photo" checked={row.fit === 'contain'} onChange={(on) => update(row.id, { fit: on ? 'contain' : 'cover' })} />
                     {row.fit === 'cover' && (
@@ -272,7 +272,7 @@ export const OfferPosterMaker: React.FC = () => {
                       </>
                     )}
                   </div>
-                </details>
+                </div>
               )}
             </div>
           ))}

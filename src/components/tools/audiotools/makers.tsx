@@ -17,7 +17,7 @@ import { FORMATS } from '../../../lib/more/audioFormats';
 import { binaural, loop, matchLoudness, metronome, mixUnder, noise, type NoiseKind } from '../../../lib/more/audioFx';
 import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 import { SwapPlayer } from '../media/SwapPlayer';
-import { OutputPicker, RATE, defaultOutput, estimateOutput, isLossy, makeOutput, previewBlob, readSound, sampleTune, smallButton, type Output } from './kit';
+import { OutputPicker, OutputQuickStart, RATE, defaultOutput, estimateOutput, isLossy, makeOutput, previewBlob, readSound, sampleTune, smallButton, type Output } from './kit';
 
 type Made = { sound: Channels; rate: number };
 
@@ -78,10 +78,12 @@ const Generator: React.FC<GeneratorProps> = ({ fileBase, make, preview, keyOf, s
   return (
     <MediaLayout
       options={<>
-        <MakerSection step={1} title={title} summary={summary} openAlways rememberAs={`${fileBase}-settings`}>
+        {/* Quick start: ready file settings. */}
+        <OutputQuickStart step={1} formats={['mp3', 'm4a', 'opus', 'flac', 'wav']} base="mp3" value={output} onChange={setOutput} rememberAs={`${fileBase}-start`} />
+        <MakerSection step={2} title={title} summary={summary} openAlways openOnDesktop rememberAs={`${fileBase}-settings`}>
           <div className="space-y-3">{children}</div>
         </MakerSection>
-        <MakerSection step={2} title="File type and size" summary={outputLine(output, seconds)} openOnDesktop rememberAs={`${fileBase}-output`}>
+        <MakerSection step={3} title="File type and size" summary={outputLine(output, seconds)} openOnDesktop rememberAs={`${fileBase}-output`}>
           <OutputPicker bare formats={['mp3', 'm4a', 'opus', 'flac', 'wav']} value={output} onChange={setOutput} seconds={seconds} />
         </MakerSection>
         <ToolNotes folded items={['Everything is made in this browser. Nothing is uploaded.', ...notes]} />

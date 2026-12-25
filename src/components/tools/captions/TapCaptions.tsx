@@ -108,10 +108,6 @@ export const TapCaptions: React.FC = () => {
               <textarea value={script} rows={8} spellCheck={false} disabled={running} placeholder={ui.scriptPlaceholder} onChange={(event) => setScript(event.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm font-normal leading-6 text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
             </label>
             <p className="text-xs text-slate-500">{ui.scriptHint} {ui.lineCount.replace('{count}', String(lines.length))}</p>
-            <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.help}</summary>
-              <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs leading-relaxed text-slate-700">{ui.helpItems.map((item) => <li key={item}>{item}</li>)}</ol>
-            </details>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.sound} summary={voice ? joinSummary(voice.name, `${secs(voice.seconds)} s`) : timerOnly ? ui.soundNone : ui.notAddedYet} openOnDesktop rememberAs="tapcaptions-2">
@@ -179,7 +175,7 @@ export const TapCaptions: React.FC = () => {
         </MakerSection>
         )}
       </>}
-      notes={[ui.notSaved]}
+      notes={[...ui.helpItems, ui.notSaved]}
       extras={<>
             <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={running} />
       </>}

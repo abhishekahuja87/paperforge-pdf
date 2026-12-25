@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { SelectField } from '../../common/CalcKit';
 import { Printer } from 'lucide-react';
 import { MakerSection } from '../../common/MakerSection';
@@ -135,13 +137,21 @@ export const RentReceiptGenerator: React.FC = () => {
     </ResultPanel>
   );
 
+  const starters = STARTERS.rent;
+  const fyNow = financialYear(today, 0);
+  const spanOf = (span: string) => (span === 'fy' ? fyNow : { start: thisMonth(), end: thisMonth() });
+  const activeStarter = starters.find((s) => { const range = spanOf(s.span); return range.start === start && range.end === end && s.mode === mode && s.stamp === stamp; })?.id ?? '';
+  const pickStarter = (id: string) => { const s = starters.find((item) => item.id === id); if (!s) return; const range = spanOf(s.span); setStart(range.start); setEnd(range.end); setMode(s.mode); setStamp(s.stamp); };
   return (
     <>
             <style>{`@media print { body * { visibility: hidden !important; } #rent-print, #rent-print * { visibility: visible !important; } #rent-print { position: absolute; left: 0; top: 0; width: 100% !important; } .rent-page { break-after: page; page-break-after: always; } .rent-page:last-child { break-after: auto; page-break-after: auto; } @page { size: A4; margin: 8mm; } }`}</style>
       <PrintPortal id="rent-print">{receipts}</PrintPortal>
       <DevLayout
         options={<>
-          <MakerSection step={1} title="Tenant, landlord and property" summary={joinSummary(details.tenant, details.landlord) || 'Not added yet'} openAlways openOnDesktop rememberAs="rent-who">
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="rent-start">
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Tenant, landlord and property" summary={joinSummary(details.tenant, details.landlord) || 'Not added yet'} openAlways openOnDesktop rememberAs="rent-who">
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Tenant name" value={details.tenant} onChange={setD('tenant')} placeholder="Who pays the rent" />
               <Field label="Landlord name" value={details.landlord} onChange={setD('landlord')} placeholder="Who receives the rent" />
@@ -151,7 +161,7 @@ export const RentReceiptGenerator: React.FC = () => {
             {pan && !isPanShape(pan) && <p role="alert" className="mt-2 text-xs text-rose-800">A PAN has five letters, four digits and one letter, for example ABCDE1234F.</p>}
             {currency === 'INR' && amount > 0 && annual > HRA_PAN_LIMIT && !isPanShape(pan) && <p role="status" className="mt-2 text-xs text-amber-800">Yearly rent is about {formatMoney(annual, 'INR', 0)}. For an HRA claim above Rs 1 lakh a year, employers usually ask for the landlord's PAN, so add it above.</p>}
           </MakerSection>
-          <MakerSection step={2} title="Rent and payment" summary={joinSummary(amount > 0 ? formatMoney(amount, currency, 0) : '', mode) || 'Not added yet'} openAlways openOnDesktop rememberAs="rent-amount">
+          <MakerSection step={3} title="Rent and payment" summary={joinSummary(amount > 0 ? formatMoney(amount, currency, 0) : '', mode) || 'Not added yet'} openOnDesktop rememberAs="rent-amount">
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Monthly rent" value={rent} onChange={setRent} placeholder="15000" />
               <SelectField label="Currency" value={currency} onChange={setCurrency} options={CURRENCIES.map((item) => ({ value: item.code, label: `${item.code} - ${item.name}` }))} />
@@ -161,7 +171,7 @@ export const RentReceiptGenerator: React.FC = () => {
             </div>
             {amountInvalid && <p role="alert" className="mt-2 text-xs text-rose-800">Enter the monthly rent as a positive number, for example 15000.</p>}
           </MakerSection>
-          <MakerSection step={3} title="Months" summary={months.length > 0 ? `${months.length} ${months.length === 1 ? 'month' : 'months'}: ${start} to ${end}` : 'Choose the months'} openOnDesktop rememberAs="rent-months">
+          <MakerSection step={4} title="Months" summary={months.length > 0 ? `${months.length} ${months.length === 1 ? 'month' : 'months'}: ${start} to ${end}` : 'Choose the months'} openOnDesktop rememberAs="rent-months">
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="First month" type="month" value={start} onChange={setStart} />
               <Field label="Last month" type="month" value={end} onChange={setEnd} />
@@ -177,7 +187,7 @@ export const RentReceiptGenerator: React.FC = () => {
             {revFrom && revRent.trim() !== '' && revised === 0 && <p role="alert" className="mt-2 text-xs text-rose-800">Enter the new monthly rent as a positive number, for example 16500.</p>}
             {amount > 0 && months.length > 0 && <p role="status" className="mt-2 text-xs text-slate-700">{months.length} {months.length === 1 ? 'receipt' : 'receipts'}, rent paid in total <strong>{formatMoney(total, currency, 0)}</strong>{revFrom && revised > 0 ? ' (with the change of rent)' : ''}. Keep this total handy for your HRA claim.</p>}
           </MakerSection>
-          <MakerSection step={4} title="Extras" summary={joinSummary(stamp ? 'Revenue stamp box' : '', remember ? 'Details remembered' : '') || 'None'} openOnDesktop rememberAs="rent-extras">
+          <MakerSection step={5} title="Extras" summary={joinSummary(stamp ? 'Revenue stamp box' : '', remember ? 'Details remembered' : '') || 'None'} openOnDesktop rememberAs="rent-extras">
             <label className="flex items-center gap-2 text-xs text-slate-700">
               <input type="checkbox" checked={stamp} onChange={(event) => setStamp(event.target.checked)} />
               Leave a small box on each receipt for a revenue stamp

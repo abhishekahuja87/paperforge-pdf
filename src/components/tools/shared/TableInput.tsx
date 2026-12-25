@@ -93,8 +93,8 @@ export const TableInput: React.FC<Props> = ({ name, sampleHeaders, sampleRows, f
       <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.mode}</p>
         <ChoiceButtons label={ui.mode} value={mode} onChange={(v) => { setMode(v as 'paste' | 'file'); clear(); }} options={[{ value: 'paste', label: ui.paste }, { value: 'file', label: ui.upload }]} /></div>
 
-      <details className="rounded-xl border border-slate-200 p-3">
-        <summary className="cursor-pointer text-sm font-bold text-slate-900">{ui.helpTitle}</summary>
+      <div className="rounded-xl border border-slate-200 p-3">
+        <p className="text-xs font-semibold text-slate-900">{ui.helpTitle}</p>
         <div className="mt-2 space-y-2">
           <ul className="list-disc space-y-1 pl-5 text-xs text-slate-700">{ui.helpRules.map((rule) => <li key={rule}>{rule}</li>)}</ul>
           <p className="text-xs font-semibold text-slate-700">{ui.helpSample}</p>
@@ -106,7 +106,7 @@ export const TableInput: React.FC<Props> = ({ name, sampleHeaders, sampleRows, f
             <button type="button" className={buttonClass} onClick={() => void toXlsx(sampleSheets()).then((blob) => saveBlob(blob, `${name}-sample.xlsx`))}>{ui.sampleXlsx}</button>
           </div>
         </div>
-      </details>
+      </div>
 
       {mode === 'paste' ? (
         <div className="space-y-2">

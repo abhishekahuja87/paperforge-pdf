@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { ArrowDown, ArrowUp, Check, Pause, Pencil, Play, Plus, Scissors, Trash2, Undo2, ZoomIn, ZoomOut } from 'lucide-react';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
 import { Toggle } from '../../common/PanelKit';
@@ -383,6 +385,23 @@ export const AudioCutter: React.FC = () => {
   }
 
   let step = 0;
+  // Quick start: each starter sets what to do with the part, the fade, the loudness and the quality.
+  const starters = STARTERS.cutter;
+  const cutterMatch: Record<string, boolean> = {
+    trim: mode === 'keep' && fade === '0' && !loud && output === 'full',
+    ringtone: mode === 'keep' && fade === '1' && loud,
+    cut: mode === 'remove' && fade === '0' && !loud && output === 'full',
+    voice: mode === 'keep' && fade === '0' && !loud && output === 'small',
+  };
+  const activeStarter = starters.find((item) => cutterMatch[item.id])?.id ?? '';
+  const pickStarter = (id: string) => {
+    setMode(id === 'cut' ? 'remove' : 'keep');
+    setFade(id === 'ringtone' ? '1' : '0');
+    setLoud(id === 'ringtone');
+    setOutput(id === 'voice' ? 'small' : 'full');
+    if (id === 'ringtone' && formats.includes('m4r')) setFormat('m4r');
+    if (id === 'voice') { const small = formats.find((item) => item === 'opus' || item === 'm4a' || item === 'mp3'); if (small && (format === 'wav' || format === 'flac' || format === 'm4r')) setFormat(small); }
+  };
   const resultKind: PlayKind = usingRegions && mode === 'keep' ? 'parts' : mode === 'remove' ? 'left' : 'selection';
   const playResult = usingRegions && mode === 'keep' ? playParts : mode === 'remove' ? playLeft : playSelection;
   const resultOn = now?.kind === resultKind && now.id === null;
@@ -391,7 +410,10 @@ export const AudioCutter: React.FC = () => {
   return (
     <MediaLayout
       options={<>
-        <MakerSection step={++step} title={clips.length > 1 ? 'Your files' : 'Your file'} summary={`${clips.length} ${clips.length === 1 ? 'file' : 'files'} · ${formatTime(clips.reduce((sum, clip) => sum + clip.seconds, 0))}`} openAlways rememberAs="cutter-files">
+        <MakerSection step={++step} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="cutter-start">
+          <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+        </MakerSection>
+        <MakerSection step={++step} title={clips.length > 1 ? 'Your files' : 'Your file'} summary={`${clips.length} ${clips.length === 1 ? 'file' : 'files'} · ${formatTime(clips.reduce((sum, clip) => sum + clip.seconds, 0))}`} openOnDesktop rememberAs="cutter-files">
           <div className="space-y-2">
             <ol className="space-y-1">
               {clips.map((clip, index) => (
@@ -424,7 +446,7 @@ export const AudioCutter: React.FC = () => {
         )}
 
         {joined && (
-          <MakerSection step={++step} title="Choose the part" summary={`${mode === 'keep' ? 'Keep' : 'Cut out'} ${usingRegions ? `${active.length} ${active.length === 1 ? 'part' : 'parts'}` : `${formatTime(start)} to ${formatTime(end)}`}`} openAlways rememberAs="cutter-part">
+          <MakerSection step={++step} title="Choose the part" summary={`${mode === 'keep' ? 'Keep' : 'Cut out'} ${usingRegions ? `${active.length} ${active.length === 1 ? 'part' : 'parts'}` : `${formatTime(start)} to ${formatTime(end)}`}`} openAlways openOnDesktop rememberAs="cutter-part">
             <div className="space-y-3">
               <ChoiceButtons label="What to do" value={mode} onChange={(value) => setMode(value as Mode)} options={[{ value: 'keep', label: 'Keep the part' }, { value: 'remove', label: 'Cut the part out' }]} />
               <div ref={strip} className="relative select-none rounded-lg bg-stone-50" style={{ touchAction: 'pan-y' }}

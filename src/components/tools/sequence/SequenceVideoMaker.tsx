@@ -271,23 +271,24 @@ export const SequenceVideoMaker: React.FC = () => {
               <div role="alert" className="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"><p className="font-semibold">{ui.errors}</p>
                 <ul className="mt-1 list-disc space-y-0.5 pl-5">{diagram.issues.map((problem, k) => <li key={`${problem.line}-${k}`}>{ui.line.replace('{n}', String(problem.line))}: {problem.message}</li>)}</ul></div>
             )}
-            <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.syntax}</summary>
-              <p className="mt-2 text-xs text-slate-500">{ui.syntaxHint}</p>
-              <ul className="mt-2 space-y-3">
-                {ui.syntaxItems.map((item) => (
-                  <li key={item.title} className="rounded-lg border border-slate-200 bg-white p-3">
-                    <p className="text-xs font-bold text-slate-900">{item.title}</p>
-                    <p className="mt-0.5 text-xs text-slate-600">{item.note}</p>
-                    <pre className="mt-1 overflow-x-auto rounded-lg bg-slate-100 p-2 font-mono text-xs text-slate-900">{item.code}</pre>
-                    <button type="button" disabled={busy} onClick={() => setCode(`${code.replace(/\n+$/, '')}\n${item.code}`)} className="mt-2 min-h-10 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.add}</button>
-                  </li>
-                ))}
-              </ul>
-            </details>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.look} summary={joinSummary(labelOf(ui.themes, options.theme), labelOf(ui.fonts, options.font), labelOf(ui.speeds, options.speed))} openOnDesktop rememberAs="sequence-2">
+        <MakerSection step={2} title="Syntax guide (optional)" summary={ui.syntaxItems.slice(0, 3).map((item) => item.title).join(' · ')} rememberAs="sequence-syntax">
+          <div>
+          <p className="text-xs text-slate-500">{ui.syntaxHint}</p>
+          <ul className="mt-2 space-y-3">
+            {ui.syntaxItems.map((item) => (
+              <li key={item.title} className="rounded-lg border border-slate-200 bg-white p-3">
+                <p className="text-xs font-bold text-slate-900">{item.title}</p>
+                <p className="mt-0.5 text-xs text-slate-600">{item.note}</p>
+                <pre className="mt-1 overflow-x-auto rounded-lg bg-slate-100 p-2 font-mono text-xs text-slate-900">{item.code}</pre>
+                <button type="button" disabled={busy} onClick={() => setCode(`${code.replace(/\n+$/, '')}\n${item.code}`)} className="mt-2 min-h-10 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.add}</button>
+              </li>
+            ))}
+          </ul>
+          </div>
+        </MakerSection>
+        <MakerSection step={3} title={ui.look} summary={joinSummary(labelOf(ui.themes, options.theme), labelOf(ui.fonts, options.font), labelOf(ui.speeds, options.speed))} openOnDesktop rememberAs="sequence-2">
           <div className="space-y-4">
             <Toggle label={ui.arrows} checked={options.arrows} onChange={(value) => update({ arrows: value })} />
             <p className="-mt-2 text-xs text-slate-500">{ui.arrowsHint}</p>
@@ -300,7 +301,7 @@ export const SequenceVideoMaker: React.FC = () => {
               <ChoiceButtons label={ui.speed} value={options.speed} onChange={(value) => update({ speed: value as SpeedId })} options={names(ui.speeds)} /></div>
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.voice} summary={voice ? ui.voiceSummary.replace('{seconds}', secs(voice.seconds)) : ui.notAddedYet} openOnDesktop rememberAs="sequence-3">
+        <MakerSection step={4} title={ui.voice} summary={voice ? ui.voiceSummary.replace('{seconds}', secs(voice.seconds)) : ui.notAddedYet} openOnDesktop rememberAs="sequence-3">
           <div className="space-y-3">
             <p className="text-xs text-slate-500">{ui.voiceHint}</p>
             {tapping ? (
@@ -350,7 +351,7 @@ export const SequenceVideoMaker: React.FC = () => {
             )}
           </div>
         </MakerSection>
-        <MakerSection step={4} title={ui.shape} summary={joinSummary(labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="sequence-4">
+        <MakerSection step={5} title={ui.shape} summary={joinSummary(labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="sequence-4">
           <div className="space-y-4">
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>

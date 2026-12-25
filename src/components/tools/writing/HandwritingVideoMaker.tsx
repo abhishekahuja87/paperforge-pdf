@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { Image as ImageIcon, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
@@ -148,11 +150,23 @@ export const HandwritingVideoMaker: React.FC = () => {
   const ratio = `${full.width} / ${full.height}`;
   const textValue = options.lines.join('\n');
 
+  const starters = STARTERS.writing;
+  const activeStarter = starters.find((s) => s.background === options.background && s.fontId === options.fontId && s.speed === options.speed && s.shape === shape)?.id ?? '';
+  const pickStarter = (id: string) => {
+    const s = starters.find((item) => item.id === id);
+    if (!s) return;
+    const background = s.background as BackgroundId;
+    setResult(null); setPicture(null);
+    setSaved((current) => ({ ...current, shape: s.shape as Shape, options: { ...current.options, background, ink: BACKGROUNDS[background].ink, fontId: s.fontId as WriteOptions['fontId'], speed: s.speed as WriteOptions['speed'] } }));
+  };
   return (
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.text} summary={ui.summaryLines.replace('{n}', String(saved.options.lines.filter((line) => line.trim()).length))} openAlways openOnDesktop rememberAs="writing-1">
+        <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="writing-start">
+          <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+        </MakerSection>
+        <MakerSection step={2} title={ui.text} summary={ui.summaryLines.replace('{n}', String(saved.options.lines.filter((line) => line.trim()).length))} openAlways openOnDesktop rememberAs="writing-1">
           <div className="space-y-4">
             <label className="block text-xs font-semibold text-slate-700">{ui.text}
               <textarea value={textValue} rows={5} maxLength={MAX_LINES * (MAX_LINE_LENGTH + 1)} placeholder={ui.textPlaceholder} onChange={(event) => { update({ lines: event.target.value.split('\n') }); }} className={`${fieldClass} font-normal`} />
@@ -160,7 +174,7 @@ export const HandwritingVideoMaker: React.FC = () => {
             <p className="text-xs text-slate-500">{ui.textHint}</p>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.look} summary={joinSummary(labelOf(ui.fonts, options.fontId), labelOf(ui.backgrounds, options.background), labelOf(ui.speeds, options.speed))} openOnDesktop rememberAs="writing-2">
+        <MakerSection step={3} title={ui.look} summary={joinSummary(labelOf(ui.fonts, options.fontId), labelOf(ui.backgrounds, options.background), labelOf(ui.speeds, options.speed))} openOnDesktop rememberAs="writing-2">
           <div className="space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.font}</p>
               <ChoiceButtons label={ui.font} value={options.fontId} onChange={(value) => update({ fontId: value as FontId })} options={names(ui.fonts)} /></div>
@@ -181,7 +195,7 @@ export const HandwritingVideoMaker: React.FC = () => {
             </div></div>
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.shape} summary={joinSummary(labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="writing-3">
+        <MakerSection step={4} title={ui.shape} summary={joinSummary(labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="writing-3">
           <div className="space-y-4">
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); setResult(null); setPicture(null); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>

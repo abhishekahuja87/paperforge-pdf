@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { ArrowLeft, ArrowRight, FileText, Trash2, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -120,11 +122,21 @@ export const LectureNotesMaker: React.FC = () => {
   const cropKey = useMemo(() => (Object.keys(CROPS) as (keyof typeof CROPS)[]).find((key) => (Object.keys(FULL_CROP) as (keyof Crop)[]).every((side) => CROPS[key][side] === crop[side])) ?? '', [crop]);
   const long = opened && opened.duration > 1800;
 
+  const starters = STARTERS.lecture;
+  const activeStarter = starters.find((s) => s.mode === mode && s.sensitivity === sensitivity && s.every === every && s.crop === cropKey && s.layout === layout)?.id ?? '';
+  const pickStarter = (id: string) => {
+    const s = starters.find((item) => item.id === id);
+    if (!s) return;
+    setMode(s.mode as NotesMode); setSensitivity(s.sensitivity as Sensitivity); setEvery(s.every); setCrop(CROPS[s.crop as keyof typeof CROPS]); setLayout(s.layout as NotesLayout); clearResult();
+  };
   return (
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.videoStep} summary={file?.name ?? ''} openAlways rememberAs="lecture-1">
+        <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="lecture-start">
+          <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+        </MakerSection>
+        <MakerSection step={2} title={ui.videoStep} summary={file?.name ?? ''} openAlways openOnDesktop rememberAs="lecture-1">
           <div className="space-y-2">
             <label className={`${buttonClass} cursor-pointer ${scanning ? 'pointer-events-none opacity-60' : ''}`}><Video className="h-4 w-4" aria-hidden="true" />{file ? ui.change : ui.choose}
               <input type="file" accept="video/*" className="sr-only" onChange={(event) => { const picked = event.target.files?.[0] ?? null; event.target.value = ''; if (picked) void addFile(picked); }} /></label>
@@ -133,7 +145,7 @@ export const LectureNotesMaker: React.FC = () => {
             {error && <p role="alert" className="text-xs text-rose-700">{error}</p>}
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.lookStep} summary={ui.modes[mode]} openAlways rememberAs="lecture-2">
+        <MakerSection step={3} title={ui.lookStep} summary={ui.modes[mode]} openOnDesktop rememberAs="lecture-2">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.modeLabel}</p>
               <ChoiceButtons label={ui.modeLabel} value={mode} onChange={(value) => setMode(value as NotesMode)} options={names(ui.modes)} />
@@ -153,7 +165,7 @@ export const LectureNotesMaker: React.FC = () => {
               <p className="mt-1 text-xs text-slate-500">{ui.cropHint}</p></div>
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.pdfStep} summary={ui.layouts[layout]} openOnDesktop rememberAs="lecture-3">
+        <MakerSection step={4} title={ui.pdfStep} summary={ui.layouts[layout]} openOnDesktop rememberAs="lecture-3">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.layoutLabel}</p>
               <ChoiceButtons label={ui.layoutLabel} value={layout} onChange={(value) => { setLayout(value as NotesLayout); clearResult(); }} options={names(ui.layouts)} /></div>

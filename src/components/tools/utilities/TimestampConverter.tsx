@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { MakerSection } from '../../common/MakerSection';
 import { ToolNotes } from '../../common/ToolNotes';
 import { CopyMain, DevLayout, ResultPanel } from '../devtools/DevLayout';
@@ -53,10 +55,23 @@ export const TimestampConverter: React.FC = () => {
     return instant && !Number.isNaN(instant.getTime()) ? instant : null;
   }, [date, time, zone]);
 
+  const starters = STARTERS.timestamp;
+  const [picked, setPicked] = useState<{ id: string; value: string }>(() => ({ id: 'now', value: stamp }));
+  const starterValue = (id: string): string => {
+    const fixed = starters.find((item) => item.id === id)?.value;
+    if (fixed) return fixed;
+    if (id === 'today') { const day = new Date(); day.setHours(0, 0, 0, 0); return String(Math.floor(day.getTime() / 1000)); }
+    return String(Math.floor(Date.now() / 1000));
+  };
+  const activeStarter = picked.value === stamp ? picked.id : (starters.find((s) => s.value === stamp)?.id ?? '');
+  const pickStarter = (id: string) => { const value = starterValue(id); setStamp(value); setPicked({ id, value }); };
   return (
     <DevLayout
       options={<>
-        <MakerSection step={1} title="Timestamp to date" summary={parsed ? `${stamp} · read as ${parsed.unit}` : 'Enter a timestamp'} openAlways openOnDesktop rememberAs="timestamp-to-date">
+        <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="timestamp-start">
+          <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+        </MakerSection>
+        <MakerSection step={2} title="Timestamp to date" summary={parsed ? `${stamp} · read as ${parsed.unit}` : 'Enter a timestamp'} openAlways openOnDesktop rememberAs="timestamp-to-date">
           <div className="space-y-2">
             <div className="grid gap-3 sm:grid-cols-[1fr_16rem]">
               <label className="block min-w-0 text-xs font-semibold text-slate-700">Unix timestamp
@@ -70,7 +85,7 @@ export const TimestampConverter: React.FC = () => {
             <p className="text-xs text-slate-500">Up to 11 digits are read as seconds, 12 to 14 as milliseconds, 15 to 17 as microseconds and longer numbers as nanoseconds.</p>
           </div>
         </MakerSection>
-        <MakerSection step={2} title="Date to timestamp" summary={reverse ? `${date} ${time} → ${Math.floor(reverse.getTime() / 1000)}` : 'Enter a date and time'} openAlways openOnDesktop rememberAs="timestamp-from-date">
+        <MakerSection step={3} title="Date to timestamp" summary={reverse ? `${date} ${time} → ${Math.floor(reverse.getTime() / 1000)}` : 'Enter a date and time'} openOnDesktop rememberAs="timestamp-from-date">
           <div className="space-y-3">
             <div className="grid gap-3 sm:grid-cols-3">
               <DateField label="Date" value={date} onChange={setDate} />
@@ -86,13 +101,13 @@ export const TimestampConverter: React.FC = () => {
             ) : <p className="text-xs text-red-700" role="alert">Enter a valid date and time.</p>}
           </div>
         </MakerSection>
-        <MakerSection step={3} title="Right now" summary="The current Unix time, ticking" openOnDesktop rememberAs="timestamp-now">
+        <MakerSection step={4} title="Right now" summary="The current Unix time, ticking" openOnDesktop rememberAs="timestamp-now">
           <LiveEpoch />
         </MakerSection>
-        <MakerSection step={4} title="Timestamp maths" summary="Add or subtract time, or find the time between two" openOnDesktop rememberAs="timestamp-maths">
+        <MakerSection step={5} title="Timestamp maths" summary="Add or subtract time, or find the time between two" openOnDesktop rememberAs="timestamp-maths">
           <TimestampMath start={stamp} />
         </MakerSection>
-        <MakerSection step={5} title="Many timestamps at once" summary="Paste a list, get a table" openOnDesktop rememberAs="timestamp-batch">
+        <MakerSection step={6} title="Many timestamps at once" summary="Paste a list, get a table" openOnDesktop rememberAs="timestamp-batch">
           <TimestampBatch />
         </MakerSection>
         <ToolNotes folded items={[

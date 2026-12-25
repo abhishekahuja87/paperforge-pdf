@@ -1933,6 +1933,8 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 
 ## Every tool page: pinned panel and size scale (25 Dec)
 
+Quick start on every tool (25 Dec): each tool below opens with one starter chosen; picking another fills in its choices, and changing a choice by hand deselects it. Colour converter, timestamp converter, citations, study planner, freelance rate, rent receipt, tambola, bulk QR, price tags, lucky draw, upload checker, audio cutter, lecture notes, handwriting video, Word templates, and any audio tool after a file is added. No step holds a fold; the syntax guides are their own closed optional step.
+
 Section summaries (25 Dec): on the audio, video, printable and office makers close each step and check its one-line summary; at 375px only one or two steps start open; on a laptop Good to know is open.
 
 PDF Quick starts (25 Dec): on each PDF tool with starters, choose the sample PDF; the first starter is chosen, picking another fills its choices, and changing a setting by hand clears the highlight. Watermark and Crop show no second preset row.

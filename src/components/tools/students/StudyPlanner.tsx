@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { CalcFooter, InputGrid, NumberField, ResultActions, Stat, StatGrid } from '../../common/CalcKit';
 import { DateField } from '../../common/FieldKit';
 import { MakerSection } from '../../common/MakerSection';
@@ -33,10 +35,17 @@ export const StudyPlanner: React.FC = () => {
   );
   const text = planToText(plan);
 
+  const starters = STARTERS.study;
+  const sameDays = (a: number[], b: number[]) => a.length === b.length && a.every((day) => b.includes(day));
+  const activeStarter = starters.find((s) => sameDays(s.weekdays, weekdays) && s.perDay === perDay && s.revision === revision)?.id ?? '';
+  const pickStarter = (id: string) => { const s = starters.find((item) => item.id === id); if (s) { setWeekdays([...s.weekdays]); setPerDay(s.perDay); setRevision(s.revision); } };
   return (
     <DevLayout
       options={<>
-        <MakerSection step={1} title="Your subjects" summary={`${subjects.length} ${subjects.length === 1 ? 'subject' : 'subjects'}`} openAlways rememberAs="study-subjects">
+        <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="study-start">
+          <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+        </MakerSection>
+        <MakerSection step={2} title="Your subjects" summary={`${subjects.length} ${subjects.length === 1 ? 'subject' : 'subjects'}`} openAlways openOnDesktop rememberAs="study-subjects">
           <p className="text-xs text-slate-600">Add each subject with its exam date and the hours of study it still needs. The plan fills your study days, giving the most time to whatever is most urgent.</p>
           <div className="mt-3 space-y-2">
             {subjects.map((item, index) => (
@@ -51,7 +60,7 @@ export const StudyPlanner: React.FC = () => {
           <div className="mt-3"><RowButton onClick={() => setSubjects((list) => [...list, newSubject()])}>Add a subject</RowButton></div>
         </MakerSection>
 
-        <MakerSection step={2} title="When you can study" summary={`${perDay}h a day · ${weekdays.length} days a week`} openOnDesktop rememberAs="study-time">
+        <MakerSection step={3} title="When you can study" summary={`${perDay}h a day · ${weekdays.length} days a week`} openOnDesktop rememberAs="study-time">
           <InputGrid>
             <DateField label="Start studying on" value={start} onChange={setStart} />
             <NumberField label="Hours you can study per day" value={perDay} onChange={setPerDay} step="0.5" />

@@ -140,13 +140,22 @@ Every tool page uses the same few sizes, so buttons, fields and gaps line up and
 
 **10. Settled on 24 and 25 Dec: do not undo these.**
 - **Good to know** (`ToolNotes folded`) is one closed-looking line at the end of the options column. It opens by itself on a laptop (1024px and wider) and starts closed on a phone; this is the default, so never pass `openOnDesktop={false}`. Its icon is quiet grey, never orange. All small print goes in it, never loose grey lines between options.
-- **No fold inside a fold.** A numbered section never holds another `<details>`, "Show more" or accordion. Help text and "how it works" lists go in Good to know; extra options become their own closed section with "optional" in the title. Show margins, colours and similar settings directly, not behind a second click.
+- **No fold inside a fold.** A numbered section never holds another `<details>`, "Show more" or accordion. Help text and "how it works" lists go in Good to know; extra options or a reference with buttons (such as a syntax guide with Add buttons) become their own closed section with "optional" in the title. Show margins, colours, photo adjustments and similar settings directly, not behind a second click. The one allowed fold is "Watch the saved video" in a video tool's result panel, because a second player would make the panel taller than the window.
 - **Section headings:** step number in a 24px dark grey circle (`bg-stone-800 text-white`), title 14px bold, the summary 12px grey under it when closed; fold icons and Collapse all are grey.
 - **Options inside a section:** one row per group (colours on one line, fonts on one line), 12px semibold labels 6px above the control, 12px grey hints, tick boxes with 12px hints. A chosen option is a dark orange border with a light orange fill and no ring.
 - **How to use** (`ToolGuide`): four steps in one row on a laptop, each step a separate card; the number is a 24px dark grey circle like the section numbers, the step text starts under the number. **Questions** are separate cards with a bold title and lighter answer text.
 - **Related tools:** compact tool cards in a grid. A special link, such as the studio for mixing PDF steps, is a card in the same grid with a light orange tint and a small tag, never a wide banner.
 - **Panel:** still green dot and label, 36px Full screen and page arrows, the main button with the page count badge ("PDF 18"), Print and Share joined beside it, then the Made with tick box and Start again in one row. Output buttons only (see point 6).
 - **Header and page edges:** on every tool page the site header uses the page width, so the logo and the menu line up with the breadcrumb and the panel.
+
+- **Preview backdrop is white.** A page drawing sits on the white panel, centred in a box as tall as the preview. No grey (`bg-slate-100`) backdrop behind sheets. Video stages may stay dark.
+- **One Quick start, no second preset row.** When a tool gets a Quick start, fold any older "Quick presets" or "Ready decks" row into it and delete the old row. Two rows of ready-made choices in one tool is a mistake.
+- **Shared parts own their own Quick start.** When many tools share one part (the audio file tools share `FileTool` and `OutputQuickStart`), give the shared part the Quick start so every tool that uses it gets the same step. Starters for small tools live in `locales/packs/toolstarters.en.json`, one key per tool.
+- **Quick start is built the same way everywhere.** Use `StarterChoices` and `starterSummary` (`components/common/StarterChoices.tsx`). Starter labels, hints and values go in a text pack (`locales/packs/*.examples.en.json`, or `pdfstarters.en.json` for PDF tools), never inline. A starter sets every main choice; `activeStarter` is worked out from the current settings, so it shows as chosen only while they match, and the tool's default settings must match one starter so the page opens with one chosen. The label above the buttons is "Pick a starter".
+- **A ready-made step is the Quick start.** If a tool already has a step of ready designs, templates, occasions or kinds that fills everything in, move it to step 1 and title it "Quick start: …" (for example "Quick start: pick a design") instead of adding a second set.
+- **Summary text lives in the text pack.** Closed-section summaries use keys such as `summaryOwn` ("Your own settings") and `notAddedYet` ("Not added yet") in the tool's `*.ui.en.json`, with `{n}` placeholders for counts; hard-coded English only where the whole tool is still hard-coded.
+- **No inner width box.** A tool never wraps its options, start screen or studio in `mx-auto max-w-*` (`3xl`, `6xl`, `7xl`); full-screen show content (boards, players) is the only exception.
+- **Tools where the work is by hand.** Merge, split, delete, organize, sign, redact, fill, make fillable, extract pictures, digitize and the scanner have no Quick start (listed with reasons in `NO_STARTER` in `scripts/check-section-pattern.mjs`, owner's decision of 25 Dec). Add a tool there only with the owner's agreement.
 
 **11. Before a PR that changes any tool page, check these on the page itself:**
 - 1440x900 and 1366x768: the panel starts beside the title, stays in place while scrolling to the end, and ends above the bottom of the window; the header logo and menu line up with the page edges.
@@ -155,6 +164,7 @@ Every tool page uses the same few sizes, so buttons, fields and gaps line up and
 - Every button, field and chip is 40px (36px for the small tool buttons) with 8px corners.
 - A starter that opens another address: Back returns to the previous choice and Forward comes back.
 - The What's new entry is there.
+- The preview sits on white, there is one row of starters, and no section holds a fold.
 
 ## Tool text is loaded one tool at a time
 

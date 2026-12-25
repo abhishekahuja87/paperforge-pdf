@@ -234,24 +234,25 @@ export const ChartVideoMaker: React.FC = () => {
               <div role="alert" className="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"><p className="font-semibold">{ui.errors}</p>
                 <ul className="mt-1 list-disc space-y-0.5 pl-5">{deck.issues.map((problem, k) => <li key={`${problem.line}-${k}`}>{problem.line ? `${ui.line.replace('{n}', String(problem.line))}: ` : ''}{problem.message}</li>)}</ul></div>
             )}
-            <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.syntax}</summary>
-              <p className="mt-2 text-xs text-slate-500">{ui.syntaxHint}</p>
-              <ul className="mt-2 grid gap-3 xl:grid-cols-2">
-                {ui.syntaxItems.map((item) => (
-                  <li key={item.title} className="rounded-lg border border-slate-200 bg-white p-3">
-                    <p className="text-xs font-bold text-slate-900">{item.title}</p>
-                    <p className="mt-0.5 text-xs text-slate-600">{item.note}</p>
-                    <pre className="mt-1 overflow-x-auto rounded-lg bg-slate-100 p-2 font-mono text-xs text-slate-900">{item.code}</pre>
-                    <button type="button" disabled={busy} onClick={() => append(item.code)} className="mt-2 min-h-10 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.add}</button>
-                  </li>
-                ))}
-              </ul>
-            </details>
+          </div>
+        </MakerSection>
+        <MakerSection step={2} title="Syntax guide (optional)" summary={ui.syntaxItems.slice(0, 3).map((item) => item.title).join(' · ')} rememberAs="chart-syntax">
+          <div>
+          <p className="text-xs text-slate-500">{ui.syntaxHint}</p>
+          <ul className="mt-2 grid gap-3 xl:grid-cols-2">
+            {ui.syntaxItems.map((item) => (
+              <li key={item.title} className="rounded-lg border border-slate-200 bg-white p-3">
+                <p className="text-xs font-bold text-slate-900">{item.title}</p>
+                <p className="mt-0.5 text-xs text-slate-600">{item.note}</p>
+                <pre className="mt-1 overflow-x-auto rounded-lg bg-slate-100 p-2 font-mono text-xs text-slate-900">{item.code}</pre>
+                <button type="button" disabled={busy} onClick={() => append(item.code)} className="mt-2 min-h-10 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.add}</button>
+              </li>
+            ))}
+          </ul>
           </div>
         </MakerSection>
 
-        <MakerSection step={2} title={ui.chart} summary={`${ui.types[options.type]} · ${(ui.styles as Record<string, string>)[options.style] ?? options.style}`} openOnDesktop rememberAs="chart-video-chart">
+        <MakerSection step={3} title={ui.chart} summary={`${ui.types[options.type]} · ${(ui.styles as Record<string, string>)[options.style] ?? options.style}`} openOnDesktop rememberAs="chart-video-chart">
           <div className="space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.type}</p>
               <ChoiceButtons label={ui.type} value={options.type} onChange={(value) => update({ type: value as ChartType })} options={names(ui.types)} />
@@ -279,7 +280,7 @@ export const ChartVideoMaker: React.FC = () => {
           </div>
         </MakerSection>
 
-        <MakerSection step={3} title={ui.numbers} summary={[(ui.groupings as Record<string, string>)[options.grouping] ?? '', options.prefix, options.suffix].filter(Boolean).join(' · ')} openOnDesktop rememberAs="chart-video-numbers">
+        <MakerSection step={4} title={ui.numbers} summary={[(ui.groupings as Record<string, string>)[options.grouping] ?? '', options.prefix, options.suffix].filter(Boolean).join(' · ')} openOnDesktop rememberAs="chart-video-numbers">
           <div className="space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.grouping}</p>
               <ChoiceButtons label={ui.grouping} value={options.grouping} onChange={(value) => update({ grouping: value as GroupingId })} options={names(ui.groupings)} /></div>
@@ -295,7 +296,7 @@ export const ChartVideoMaker: React.FC = () => {
           </div>
         </MakerSection>
 
-        <MakerSection step={4} title={ui.voice} summary={voice ? voice.name : 'None'} openOnDesktop={Boolean(voice)} rememberAs="chart-video-voice">
+        <MakerSection step={5} title={ui.voice} summary={voice ? voice.name : 'None'} openOnDesktop={Boolean(voice)} rememberAs="chart-video-voice">
           <div className="space-y-3">
             <p className="text-xs text-slate-500">{ui.voiceHint}</p>
             {tapping ? (
@@ -330,7 +331,7 @@ export const ChartVideoMaker: React.FC = () => {
           </div>
         </MakerSection>
 
-        <MakerSection step={5} title={ui.shape} summary={`${shapeLabel} · ${qualityLabel}`} openOnDesktop rememberAs="chart-video-shape">
+        <MakerSection step={6} title={ui.shape} summary={`${shapeLabel} · ${qualityLabel}`} openOnDesktop rememberAs="chart-video-shape">
           <div className="space-y-4">
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>

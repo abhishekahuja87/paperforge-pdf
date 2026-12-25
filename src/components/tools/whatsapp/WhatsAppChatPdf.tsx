@@ -6,6 +6,7 @@ import { Toggle } from '../../common/PanelKit';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
+import { ToolNotes } from '../../common/ToolNotes';
 import { formatBytes } from '../../../lib/browserTools';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { useResultFile } from '../../../lib/useResultFile';
@@ -150,14 +151,14 @@ export const WhatsAppChatPdf: React.FC = () => {
     <MediaStartCard>
       <p className="text-xs text-slate-500">{ui.addHint}</p>
       <div className="flex flex-wrap gap-2">
-        <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy ? 'pointer-events-none opacity-40' : ''}`}><FileText className="h-4 w-4" aria-hidden="true" />{ui.addFile}
+        <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy ? 'pointer-events-none opacity-40' : ''}`}><FileText className="h-4 w-4" aria-hidden="true" />{ui.addFile}
           <input type="file" accept=".txt,.zip,text/plain,application/zip" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addFile(file); }} /></label>
         <button type="button" onClick={addSample} disabled={busy} className={buttonClass}>{ui.useSample}</button>
       </div>
-      <details className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
-        <summary className="cursor-pointer font-semibold text-slate-800">{ui.helpTitle}</summary>
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+        <p className="font-semibold text-slate-800">{ui.helpTitle}</p>
         <p className="mt-2">{ui.helpAndroid}</p><p className="mt-1">{ui.helpIphone}</p><p className="mt-1">{ui.helpZip}</p>
-      </details>
+      </div>
       {message && !busy && <Note>{message}</Note>}
     </MediaStartCard>
   );
@@ -175,15 +176,11 @@ export const WhatsAppChatPdf: React.FC = () => {
           <div className="space-y-3">
             <p className="text-xs text-slate-500">{ui.addHint}</p>
             <div className="flex flex-wrap gap-2">
-              <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy ? 'pointer-events-none opacity-40' : ''}`}><FileText className="h-4 w-4" aria-hidden="true" />{ui.addFile}
+              <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy ? 'pointer-events-none opacity-40' : ''}`}><FileText className="h-4 w-4" aria-hidden="true" />{ui.addFile}
                 <input type="file" accept=".txt,.zip,text/plain,application/zip" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addFile(file); }} /></label>
               <button type="button" onClick={addSample} disabled={busy} className={buttonClass}>{ui.useSample}</button>
               {source && <button type="button" onClick={() => { setSource(null); resetChat(); }} disabled={busy} className={buttonClass}>{ui.remove}</button>}
             </div>
-            <details className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
-              <summary className="cursor-pointer font-semibold text-slate-800">{ui.helpTitle}</summary>
-              <p className="mt-2">{ui.helpAndroid}</p><p className="mt-1">{ui.helpIphone}</p><p className="mt-1">{ui.helpZip}</p>
-            </details>
             {message && !busy && <Note>{message}</Note>}
             {chat && source && <p className="text-xs text-slate-800">{ui.loaded.replace('{name}', source.name).replace('{count}', String(chat.messages.length)).replace('{people}', peopleLine).replace('{range}', range)}</p>}
             {chat?.ambiguous && (
@@ -242,6 +239,7 @@ export const WhatsAppChatPdf: React.FC = () => {
               </div>
           </div>
         </MakerSection>
+        <ToolNotes folded items={[ui.helpAndroid, ui.helpIphone, ui.helpZip]} />
       </>}
       panel={(
         <MediaPanel large={built ? <CanvasCopy source={canvas} label={ui.preview} /> : undefined} largeTitle={ui.pageOf.replace('{n}', String(shown + 1)).replace('{total}', tooLong ? `${MAX_PAGES}+` : String(pages))}>

@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { ColorField } from '../../common/ColorPicker';
 import { CalcFooter, SelectField } from '../../common/CalcKit';
 import { MakerSection } from '../../common/MakerSection';
@@ -78,13 +80,19 @@ export const BulkQrGenerator: React.FC = () => {
     </div>
   );
 
+  const starters = STARTERS.bulkqr;
+  const activeStarter = starters.find((s) => s.format === format && s.size === size && s.columns === columns && s.fg.toLowerCase() === fg.toLowerCase() && s.bg.toLowerCase() === bg.toLowerCase())?.id ?? '';
+  const pickStarter = (id: string) => { const s = starters.find((item) => item.id === id); if (s) { setFormat(s.format); setSize(s.size); setColumns(s.columns); setFg(s.fg); setBg(s.bg); } };
   return (
     <section className="mx-auto min-w-0">
       <style>{`@media print { body * { visibility: hidden !important; } #bulk-qr-print, #bulk-qr-print * { visibility: visible !important; } #bulk-qr-print { position: absolute; left: 0; top: 0; width: 100% !important; } .bulk-qr-scroll { max-height: none !important; overflow: visible !important; } @page { size: A4; margin: 10mm; } }`}</style>
       {/* Same layout as the printable makers: numbered sections on the left, the codes sticky on the right. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:block">
         <div className={`${optionsColumn} print:hidden`}>
-          <MakerSection step={1} title="Your list" summary={good.length ? `${good.length} codes` : 'None yet'} openAlways openOnDesktop rememberAs="bulkqr-list">
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="bulkqr-start">
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Your list" summary={good.length ? `${good.length} codes` : 'None yet'} openAlways openOnDesktop rememberAs="bulkqr-list">
             <label className="block text-xs font-semibold text-slate-700">
               One code per line: label, then what the code holds
               <textarea value={text} rows={8} onChange={(event) => setText(event.target.value)} placeholder={SAMPLE} className={`${fieldClass} font-mono text-xs`} />
@@ -97,7 +105,7 @@ export const BulkQrGenerator: React.FC = () => {
             {failed > 0 && <p role="alert" className="mt-2 text-xs text-rose-800">{failed} {failed === 1 ? 'line is' : 'lines are'} too long for a QR code and will be skipped.</p>}
           </MakerSection>
 
-          <MakerSection step={2} title="Files and printed sheet" summary={`${format === 'svg' ? 'SVG' : `PNG ${size} px`} · ${columns} a row`} openOnDesktop rememberAs="bulkqr-files">
+          <MakerSection step={3} title="Files and printed sheet" summary={`${format === 'svg' ? 'SVG' : `PNG ${size} px`} · ${columns} a row`} openOnDesktop rememberAs="bulkqr-files">
             <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-3">
               <SelectField label="File type" value={format} onChange={setFormat} options={[{ value: 'png', label: 'PNG pictures' }, { value: 'svg', label: 'SVG (sharp at any size)' }]} />
               <SelectField label="PNG size" value={size} onChange={setSize} options={[{ value: '512', label: '512 px' }, { value: '1024', label: '1024 px' }, { value: '2048', label: '2048 px' }]} />
@@ -105,7 +113,7 @@ export const BulkQrGenerator: React.FC = () => {
             </div>
           </MakerSection>
 
-          <MakerSection step={3} title="Colours" summary={fg === '#000000' && bg === '#ffffff' ? 'Black on white' : 'Your colours'} openOnDesktop rememberAs="bulkqr-colours">
+          <MakerSection step={4} title="Colours" summary={fg === '#000000' && bg === '#ffffff' ? 'Black on white' : 'Your colours'} openOnDesktop rememberAs="bulkqr-colours">
             <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
               <label className="block text-xs font-semibold text-slate-700">Code colour<ColorField value={fg} onChange={setFg} label="Code colour" className="mt-1.5 block h-11 w-full" /></label>
               <label className="block text-xs font-semibold text-slate-700">Background colour<ColorField value={bg} onChange={setBg} label="Background colour" className="mt-1.5 block h-11 w-full" /></label>

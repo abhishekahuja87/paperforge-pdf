@@ -190,7 +190,7 @@ export const QuizMaker: React.FC = () => {
     <>
       <ScreenLayout
         options={<>
-          <MakerSection step={1} title="Quiz and quick start" summary={[quiz.title.trim(), quiz.subject.trim()].filter(Boolean).join(' · ') || 'Name your quiz'} openAlways openOnDesktop rememberAs="quiz-start">
+          <MakerSection step={1} title="Quick start: your quiz" summary={[quiz.title.trim(), quiz.subject.trim()].filter(Boolean).join(' · ') || 'Name your quiz'} openAlways openOnDesktop rememberAs="quiz-start">
             <div className="space-y-4">
               <div className="grid gap-3 sm:grid-cols-3">
                 <label className={LABEL}>{ui.quizName}<input type="text" value={quiz.title} onChange={(event) => setQuiz({ ...quiz, title: event.target.value })} className={FIELD} /></label>

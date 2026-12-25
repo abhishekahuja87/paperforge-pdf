@@ -17,7 +17,7 @@ import { encodeWav, formatTime, type Channels } from '../../../lib/more/audio';
 import { FORMATS, type AudioFormat } from '../../../lib/more/audioFormats';
 import { MediaFileBar, MediaLayout, MediaPanel, MediaStartCard } from '../media/MediaLayout';
 import { SwapPlayer } from '../media/SwapPlayer';
-import { OutputPicker, RATE, defaultOutput, estimateOutput, isLossy, makeOutput, previewBlob, readSound, sampleTune, type Output } from './kit';
+import { OutputPicker, OutputQuickStart, RATE, defaultOutput, estimateOutput, isLossy, makeOutput, previewBlob, readSound, sampleTune, type Output } from './kit';
 
 export type Settings = Record<string, number | boolean | string>;
 
@@ -182,8 +182,10 @@ export const FileTool: React.FC<{ config: FileToolConfig }> = ({ config }) => {
     <MediaLayout
       options={<>
         <MediaFileBar name={file.name} facts={[formatTime(file.seconds), formatFileSize(file.size)]} video={config.video} onChange={startOver} />
+        {/* Quick start: ready file settings. */}
+        <OutputQuickStart step={++step} formats={config.formats} base={config.defaultFormat ?? config.formats[0] ?? 'mp3'} lockFormat={config.lockFormat} value={output} onChange={setOutput} rememberAs={`${config.fileBase}-start`} />
         {config.controls && (
-          <MakerSection step={++step} title={config.controlsTitle ?? 'Settings'} summary={config.summary?.(settings)} openAlways rememberAs={`${config.fileBase}-settings`}>
+          <MakerSection step={++step} title={config.controlsTitle ?? 'Settings'} summary={config.summary?.(settings)} openAlways openOnDesktop rememberAs={`${config.fileBase}-settings`}>
             <div className="space-y-3">{config.controls(settings, set, { seconds })}</div>
           </MakerSection>
         )}

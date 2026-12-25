@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../../common/StarterChoices';
+import STARTERS from '../../../../locales/packs/toolstarters.en.json';
 import { clearKept, useKeptState } from '../../../../lib/persist/useKeptState';
 import { Download, Shuffle } from 'lucide-react';
 import { MakerSection } from '../../../common/MakerSection';
@@ -70,12 +72,18 @@ const TicketMakerInner: React.FC<{ onStartAgain: () => void }> = ({ onStartAgain
     </div>
   );
 
+  const starters = STARTERS.tambola;
+  const activeStarter = starters.find((s) => s.books === books && s.title === title && s.theme === theme)?.id ?? '';
+  const pickStarter = (id: string) => { const s = starters.find((item) => item.id === id); if (s) { setBooks(s.books); setTitle(s.title); setTheme(s.theme); setShown(0); } };
   return (
     <section className="mx-auto min-w-0">
       {/* Same layout as the printable makers: options on the left, the sheet preview sticky on the right. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <div className={optionsColumn}>
-          <MakerSection step={1} title="Your tickets" summary={`${books} ${books === 1 ? 'sheet' : 'sheets'} · ${books * 6} tickets`} openAlways openOnDesktop rememberAs="tambola-tickets">
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="tambola-start">
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Your tickets" summary={`${books} ${books === 1 ? 'sheet' : 'sheets'} · ${books * 6} tickets`} openAlways openOnDesktop rememberAs="tambola-tickets">
             <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
               <label className="block text-xs font-semibold text-slate-700">
                 Title on top

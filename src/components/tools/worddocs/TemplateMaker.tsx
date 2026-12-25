@@ -1,4 +1,6 @@
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { Download } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -83,11 +85,18 @@ export const TemplateMaker: React.FC<{ template: TemplateDef }> = ({ template })
   const ticked = template.sections.filter((x) => state.on[x.id]).length;
   const ownCount = state.custom.filter((x) => x.h.trim() || x.text.trim()).length;
 
+  const starters = STARTERS.wordtemplate;
+  const activeStarter = starters.find((s) => s.cover === state.cover && s.contents === state.contents && s.pageNumbers === state.pageNumbers && s.numbered === state.numbered)?.id ?? '';
+  const pickStarter = (id: string) => { const s = starters.find((item) => item.id === id); if (s) setState((current) => ({ ...current, cover: s.cover, contents: s.contents, pageNumbers: s.pageNumbers, numbered: s.numbered })); };
   return (
     <OfficeLayout
       options={(
         <>
-          <MakerSection step={1} title={c.fields} summary={[state.title, state.org].filter((x) => x.trim()).join(' · ')} openAlways openOnDesktop>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          
+          <MakerSection step={2} title={c.fields} summary={[state.title, state.org].filter((x) => x.trim()).join(' · ')} openAlways openOnDesktop>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {([['title', c.title], ['subtitle', c.subtitle], ['org', c.org], ['author', c.author], ['version', c.version]] as const).map(([k, label]) => (
                 <label key={k} className="block text-xs font-semibold text-slate-700">{label}<input type="text" value={state[k]} maxLength={120} onChange={(e) => set(k, e.target.value)} className={inputClass} /></label>
@@ -97,7 +106,7 @@ export const TemplateMaker: React.FC<{ template: TemplateDef }> = ({ template })
             </div>
           </MakerSection>
 
-          <MakerSection step={2} title={c.options} summary={`${designName} · ${state.font}`} openOnDesktop>
+          <MakerSection step={3} title={c.options} summary={`${designName} · ${state.font}`} openOnDesktop>
             <div className="space-y-3">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Tick label={c.cover} hint={c.coverHint} checked={state.cover} onChange={(v) => set('cover', v)} />
@@ -110,7 +119,7 @@ export const TemplateMaker: React.FC<{ template: TemplateDef }> = ({ template })
             </div>
           </MakerSection>
 
-          <MakerSection step={3} title={c.sections} summary={c.sectionsSummary.replace('{n}', String(ticked)).replace('{total}', String(template.sections.length))} openOnDesktop>
+          <MakerSection step={4} title={c.sections} summary={c.sectionsSummary.replace('{n}', String(ticked)).replace('{total}', String(template.sections.length))} openOnDesktop>
             <div className="space-y-3">
               <p className="text-xs text-slate-500">{c.sectionsIntro}</p>
               <div className="flex flex-wrap gap-2"><button type="button" onClick={() => setAll(true)} className={buttonClass}>{c.all}</button><button type="button" onClick={() => setAll(false)} className={buttonClass}>{c.none}</button></div>
@@ -128,7 +137,7 @@ export const TemplateMaker: React.FC<{ template: TemplateDef }> = ({ template })
             </div>
           </MakerSection>
 
-          <MakerSection step={4} title={c.custom} summary={ownCount === 0 ? c.empty : c.customSummary.replace('{n}', String(ownCount))} openOnDesktop>
+          <MakerSection step={5} title={c.custom} summary={ownCount === 0 ? c.empty : c.customSummary.replace('{n}', String(ownCount))} openOnDesktop>
             <div className="space-y-3">
               {state.custom.length === 0 && <p className="text-xs text-slate-500">{c.empty}</p>}
               {state.custom.map((x, i) => (

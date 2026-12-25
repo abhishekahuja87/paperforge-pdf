@@ -267,10 +267,6 @@ export const AppDemoMaker: React.FC = () => {
             </div>
             <p className="text-xs text-slate-500">{ui.screensHint.replace('{max}', String(MAX_SCREENS))}</p>
             {notice && <Note>{notice}</Note>}
-            <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.help}</summary>
-              <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs leading-relaxed text-slate-700">{ui.helpItems.map((item) => <li key={item}>{item}</li>)}</ol>
-            </details>
           </div>
         </MakerSection>
         {items.length > 0 && (
@@ -373,7 +369,7 @@ export const AppDemoMaker: React.FC = () => {
               {quality === 2160 && <p className="mt-1 text-xs text-slate-500">{ui.fourKHint}</p>}</div>
           </div>
         </MakerSection>
-        <ToolNotes folded items={[ui.tip, ui.notSaved]} />
+        <ToolNotes folded items={[...ui.helpItems, ui.tip, ui.notSaved]} />
       </>}
       panel={(
         <MediaPanel>

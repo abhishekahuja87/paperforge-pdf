@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { InputGrid, NumberField, ResultActions, SelectField, SimpleTable, Stat, StatGrid } from '../../common/CalcKit';
 import { MakerSection } from '../../common/MakerSection';
 import { ToolNotes } from '../../common/ToolNotes';
@@ -74,10 +76,22 @@ export const FreelanceRateCalculator: React.FC = () => {
       </div>
     </ResultPanel>
   );
+  const starters = STARTERS.rate;
+  const activeStarter = starters.find((s) => s.currency === currency && s.income === income && s.overhead === overhead && s.benefits === benefits && s.tax === tax
+    && s.hours === hoursPerWeek && s.weeksOff === weeksOff && s.days === daysPerWeek && s.billable === billable && s.buffer === buffer)?.id ?? '';
+  const pickStarter = (id: string) => {
+    const s = starters.find((item) => item.id === id);
+    if (!s) return;
+    setCurrency(s.currency); setIncome(s.income); setOverhead(s.overhead); setBenefits(s.benefits); setTax(s.tax);
+    setHoursPerWeek(s.hours); setWeeksOff(s.weeksOff); setDaysPerWeek(s.days); setBillable(s.billable); setBuffer(s.buffer);
+  };
   return (
     <DevLayout
       options={<>
-        <MakerSection step={1} title="Your income goal" summary={joinSummary(money(Number(income)), `${tax}% tax`)} openAlways openOnDesktop rememberAs="rate-income">
+        <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="rate-start">
+          <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+        </MakerSection>
+        <MakerSection step={2} title="Your income goal" summary={joinSummary(money(Number(income)), `${tax}% tax`)} openAlways openOnDesktop rememberAs="rate-income">
           <InputGrid>
             <SelectField label="Currency" value={currency} onChange={setCurrency} options={CURRENCIES.map((item) => ({ value: item.code, label: `${item.code} - ${item.name}` }))} />
             <NumberField label="Take-home income you want per year" value={income} onChange={setIncome} hint="After tax" />
@@ -86,7 +100,7 @@ export const FreelanceRateCalculator: React.FC = () => {
             <NumberField label="Tax to set aside" value={tax} onChange={setTax} suffix="%" hint="Share of revenue; ask an accountant for your figure" />
           </InputGrid>
         </MakerSection>
-        <MakerSection step={2} title="Your working time" summary={`${daysPerWeek} days · ${hoursPerWeek} h a week · ${billable}% billable`} openAlways openOnDesktop rememberAs="rate-time">
+        <MakerSection step={3} title="Your working time" summary={`${daysPerWeek} days · ${hoursPerWeek} h a week · ${billable}% billable`} openOnDesktop rememberAs="rate-time">
           <InputGrid>
             <NumberField label="Weeks off per year" value={weeksOff} onChange={setWeeksOff} hint="Holidays, public holidays, sick days" />
             <NumberField label="Working days per week" value={daysPerWeek} onChange={setDaysPerWeek} />
@@ -95,14 +109,14 @@ export const FreelanceRateCalculator: React.FC = () => {
             <NumberField label="Buffer for slow months and growth" value={buffer} onChange={setBuffer} suffix="%" />
           </InputGrid>
         </MakerSection>
-        <MakerSection step={3} title="Check the rate you charge today" summary={myRate.trim() ? money(Number(myRate), 2) : 'Optional'} openOnDesktop rememberAs="rate-current">
+        <MakerSection step={4} title="Check the rate you charge today" summary={myRate.trim() ? money(Number(myRate), 2) : 'Optional'} openOnDesktop rememberAs="rate-current">
             <div className="mt-3"><InputGrid><NumberField label="Your current hourly rate" value={myRate} onChange={setMyRate} /></InputGrid></div>
             {current !== null && (
               <p className="mt-3 text-sm text-slate-800">At {money(Number(myRate), 2)} per hour you would take home about <strong>{money(current)}</strong> a year, {current >= Number(income) ? 'which meets your goal.' : `which is ${money(Number(income) - current)} short of your goal.`}</p>
             )}
 
         </MakerSection>
-        <MakerSection step={4} title="Price a project" summary={project !== null ? money(project) : 'Optional'} openOnDesktop rememberAs="rate-project">
+        <MakerSection step={5} title="Price a project" summary={project !== null ? money(project) : 'Optional'} openOnDesktop rememberAs="rate-project">
             <div className="mt-3"><InputGrid>
               <NumberField label="Hours you expect the project to take" value={projectHours} onChange={setProjectHours} />
               <NumberField label="Cushion for changes and revisions" value={cushion} onChange={setCushion} suffix="%" />

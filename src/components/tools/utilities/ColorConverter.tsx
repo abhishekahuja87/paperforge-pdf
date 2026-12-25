@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { ArrowDownUp } from 'lucide-react';
 import { clearKept, useKeptState } from '../../../lib/persist/useKeptState';
 import { ColorField } from '../../common/ColorPicker';
@@ -44,10 +46,16 @@ const ColorConverterInner: React.FC<{ onStartAgain: () => void }> = ({ onStartAg
   const num = 'mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm';
   const hexText = rgb ? toHex(rgb) : '';
 
+  const starters = STARTERS.color;
+  const activeStarter = starters.find((s) => s.hex.toLowerCase() === hex.toLowerCase() && s.bg.toLowerCase() === background.toLowerCase())?.id ?? '';
+  const pickStarter = (id: string) => { const s = starters.find((item) => item.id === id); if (s) { setHex(s.hex); setBackground(s.bg); } };
   return (
     <DevLayout
       options={<>
-        <MakerSection step={1} title="Your colour" summary={hexText || 'Not a valid colour'} openAlways openOnDesktop rememberAs="color-main">
+        <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="color-start">
+          <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+        </MakerSection>
+        <MakerSection step={2} title="Your colour" summary={hexText || 'Not a valid colour'} openAlways openOnDesktop rememberAs="color-main">
           <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-[auto_1fr]">
               <label className="block text-xs font-semibold text-slate-700">Pick a colour<ColorField value={rgb ? toHex(rgb) : '#000000'} onChange={setHex} label="Pick a colour" className="mt-1.5 block h-12 w-20" /></label>
@@ -76,7 +84,7 @@ const ColorConverterInner: React.FC<{ onStartAgain: () => void }> = ({ onStartAg
             )}
           </div>
         </MakerSection>
-        <MakerSection step={2} title="Text contrast check (WCAG)" summary={ratio !== null ? `${ratio.toFixed(2)} : 1 on ${background}` : 'Check both colours'} openAlways openOnDesktop rememberAs="color-contrast">
+        <MakerSection step={3} title="Text contrast check (WCAG)" summary={ratio !== null ? `${ratio.toFixed(2)} : 1 on ${background}` : 'Check both colours'} openOnDesktop rememberAs="color-contrast">
           <div className="space-y-2">
             <p className="text-xs text-slate-500">Uses your colour as the text colour on this background.</p>
             <div className="flex flex-wrap items-end gap-3">
