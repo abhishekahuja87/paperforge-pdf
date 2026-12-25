@@ -13,8 +13,8 @@ import { SheetPreview } from './SheetPreview';
 import { Slider, Toggle } from '../../common/PanelKit';
 import { LINE_LABEL, LinePicker, StylePicker, choiceButton } from './StylePicker';
 import { MakerSection } from '../../common/MakerSection';
-import { PREVIEW_FRAME, PREVIEW_RAIL_COLUMN, PREVIEW_RAIL_COLUMN_ROOMY, SPLIT_COLUMN, usePreviewRail, useSplitWidth, useToolTrial } from '../../../lib/ui/pageWidth';
-import { usePreviewRailTop } from '../../../lib/ui/usePreviewRailTop';
+import { PINNED_COLUMN, PINNED_PREVIEW_HEIGHT, usePinnedPreview } from '../../../lib/ui/pageWidth';
+import { usePinnedPreviewTop } from '../../../lib/ui/usePinnedPreviewTop';
 import { optionsColumn } from '../../common/MakerColumns';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
 import { ToolNotes } from '../../common/ToolNotes';
@@ -79,14 +79,10 @@ interface Carry { style: PaperStyle; page: PaperSettings['page']; pages: number;
 /** One paper maker. Every paper style has an address; picking a style goes to its address, and the heading, guide and FAQ on the page match it. */
 export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialStyle }) => {
   const location = useLocation();
-  const rail = usePreviewRail();
-  // Compact trial: the options one below the other in a tight column, and a soft frame with room around the live preview.
-  const stack = useToolTrial() === 'compact';
-  const split = useSplitWidth();
-  const twoCol = stack ? 'grid items-start gap-y-2.5' : 'grid items-start gap-x-6 gap-y-3 md:grid-cols-2';
-  const railColumn = useRef<HTMLDivElement>(null);
-  const atTop = useToolTrial() === 'top';
-  usePreviewRailTop(railColumn, rail, atTop);
+  // Pinned preview layout on a computer (see pageWidth.ts): the preview stays in place from the top of the page to the end.
+  const pinned = usePinnedPreview();
+  const previewColumn = useRef<HTMLDivElement>(null);
+  usePinnedPreviewTop(previewColumn, pinned);
   const arrivedByLink = typeof window !== 'undefined' && decodeShare(window.location.hash) !== null;
   // Page size, colour, font, line weight, binding and header are kept in this browser; a shared link always wins.
   const [settings, setSettings, clearLook] = useSavedLook<PaperSettings, (typeof LOOK_KEYS)[number]>('mdu_saved_paper_look_v1', () => {
@@ -163,8 +159,8 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
 
       {/* Same layout as the planner: options in the wide left column (sections in two columns on a computer), the
           sticky preview on the right. On a phone the preview comes first and only step 1 starts open. */}
-      <div className={`grid grid-cols-[minmax(0,1fr)] gap-4 ${split ? 'lg:grid-cols-[minmax(0,1fr)_var(--rail-w)] lg:gap-x-8' : stack ? 'lg:grid-cols-[minmax(0,1fr)_29rem] lg:gap-x-8' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]'} print:m-0 print:block print:h-0 print:overflow-hidden`}>
-        <div className={stack ? `${optionsColumn} lg:space-y-2` : optionsColumn}>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
+        <div className={optionsColumn}>
           <MakerSection step={1} title="Choose the paper" summary={styleLabel} openAlways openOnDesktop rememberAs="paper-what">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {STYLES.map((item) => {
@@ -193,7 +189,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
           </MakerSection>
 
           <MakerSection step={2} title={`${styleLabel} settings`} summary={styleSummary} openOnDesktop rememberAs="paper-style">
-            <div className={twoCol}>
+            <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
             {settings.style === 'dot' && (<>
               {presetButtons([{ label: 'Compact 3.5 mm', value: 3.5 }, { label: 'Standard 5 mm', value: 5 }, { label: 'Wide 7 mm', value: 7 }], settings.dot.spacing, (spacing) => update({ dot: { ...settings.dot, spacing } }))}
               <Slider label="Dot spacing" value={settings.dot.spacing} min={2} max={15} step={0.5} onChange={(spacing) => update({ dot: { ...settings.dot, spacing } })} />
@@ -273,7 +269,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
           </MakerSection>
 
           <MakerSection step={3} title="Pages, size and margins" summary={pageSummary} openOnDesktop rememberAs="paper-page">
-            <div className={twoCol}>
+            <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
               <div>
                 <Slider label={settings.twoUp && twoUpOk ? 'Sheets in the PDF (2 pages each)' : 'Pages in the PDF'} value={settings.pages} min={1} max={50} step={1} unit="pages" onChange={(pages) => update({ pages })} />
                 <p className="mt-1 text-[11px] text-slate-500">A ready-to-print notebook or binder refill in one file.</p>
@@ -310,7 +306,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
           </MakerSection>
 
           <MakerSection step={5} title="Header, label and extras" summary={extrasSummary} openOnDesktop rememberAs="paper-extras">
-            <div className={twoCol}>
+            <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
               <div className="space-y-2">
                 {headerApplies && <Toggle label="Add a header bar" checked={settings.header} onChange={(header) => update({ header })} />}
                 {(settings.header || !headerApplies) && (
@@ -347,7 +343,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
           ]} />
         </div>
 
-        <div ref={railColumn} className={`order-1 min-w-0 lg:order-2 ${rail ? (split ? `${SPLIT_COLUMN} ${PREVIEW_FRAME}` : stack ? `${PREVIEW_RAIL_COLUMN_ROOMY} ${PREVIEW_FRAME}` : PREVIEW_RAIL_COLUMN) : ''}`}>
+        <div ref={previewColumn} className={`order-1 min-w-0 lg:order-2 ${pinned ? PINNED_COLUMN : ''}`}>
           <MakerPreview
             size={sizeLabel}
             controls={hasBackSide(settings) ? (
@@ -368,7 +364,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
             extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={() => { clearLook(); setSettings(forStyle(DEFAULT_SETTINGS, initialStyle ?? DEFAULT_SETTINGS.style)); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="paper-print" className="mx-auto w-full max-w-xl">
-              <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} desktopHeight={atTop ? 'calc(100vh - 16.5rem)' : PREVIEW_HEIGHT} />
+              <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} desktopHeight={pinned ? PINNED_PREVIEW_HEIGHT : PREVIEW_HEIGHT} />
             </div>
           </MakerPreview>
         </div>

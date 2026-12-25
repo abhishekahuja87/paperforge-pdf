@@ -16,8 +16,7 @@ import { GuideRegistryContext } from '../common/guideRegistry';
 import { hubForTool } from '../../lib/hubForTool';
 import { ShareBarContext } from '../common/shareBarContext';
 import { ShareToolBar } from '../common/ShareToolBar';
-import { PREVIEW_RAIL_PAGE, PREVIEW_RAIL_PAGE_ROOMY, SPLIT_PAGE, TOP_PAGE, isTrialPage, usePreviewRail, useSplitWidth, useToolTrial, useWidePageClass } from '../../lib/ui/pageWidth';
-import { ToolTrialSwitcher } from '../common/ToolTrialSwitcher';
+import { PINNED_PAGE, usePinnedPreview, useWidePageClass } from '../../lib/ui/pageWidth';
 
 interface ToolLayoutProps {
   title: string;
@@ -50,10 +49,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
   const { pathname } = useLocation();
   const isWorkshop = appearance === 'workshop';
   const widePage = useWidePageClass();
-  const rail = usePreviewRail();
-  const roomy = useToolTrial() === 'compact';
-  const split = useSplitWidth();
-  const top = useToolTrial() === 'top';
+  const pinned = usePinnedPreview();
   const parent = hubForTool(pathname.replace(/^\/+|\/+$/g, ''));
   const { active: focusOn, setFocus, registerToolPage } = useFocusMode();
   const [guideShowsArticle, setGuideShowsArticle] = useState(false);
@@ -92,7 +88,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
 
   return (
     <div className={isWorkshop ? 'min-h-full bg-[var(--theme-background)] text-stone-900' : ''}>
-      <div style={split ? ({ ["--rail-w" as string]: split } as React.CSSProperties) : undefined} className={`mx-auto px-4 ${rail && !focusOn ? (top ? TOP_PAGE : split ? SPLIT_PAGE : roomy ? PREVIEW_RAIL_PAGE_ROOMY : PREVIEW_RAIL_PAGE) : ''} ${focusOn ? `${full ? 'max-w-[96vw]' : widePage} space-y-2.5 py-3 sm:py-4` : isWorkshop ? `${full ? 'max-w-[96vw]' : widePage} space-y-6 py-8 sm:py-8` : 'max-w-5xl space-y-8 py-8'}`}>
+      <div className={`mx-auto px-4 ${pinned && !focusOn ? PINNED_PAGE : ''} ${focusOn ? `${full ? 'max-w-[96vw]' : widePage} space-y-2.5 py-3 sm:py-4` : isWorkshop ? `${full ? 'max-w-[96vw]' : widePage} space-y-6 py-8 sm:py-8` : 'max-w-5xl space-y-8 py-8'}`}>
         <PageMetadata
           title={toolPageTitle(title)}
           description={metaDescription(subtitle)}
@@ -169,7 +165,6 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
         </section>
         )}
       </div>
-      {isTrialPage(pathname) && <ToolTrialSwitcher />}
     </div>
   );
 };
