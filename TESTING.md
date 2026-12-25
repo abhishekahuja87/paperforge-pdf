@@ -1916,3 +1916,4 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Section 3 (Pages, size and margins) shows Top, Bottom, Left and Right margins straight away, with no Set each margin fold.
 - [ ] Focus mode button has a focus-frame icon, different from the Full screen arrows.
 - [ ] Printable Paper Maker at 1920, 1440, 1366 and 1024 wide (and in focus mode): the logo's left edge lines up with the title, and the Explore tools menu's right edge with the preview's right edge. Other tool pages keep their header as before.
+- [ ] Printable Paper Maker at 1440: Download PDF and Print are as tall as Start again; section 4 shows the colours on one line with Lines beside them and the six fonts on one line below; How to use shows its four steps in one row. At 1366 and on the meal and planner makers, colours, Lines and fonts stack, each on one line. No sideways scroll at 375.

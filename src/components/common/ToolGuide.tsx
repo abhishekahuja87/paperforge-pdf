@@ -82,7 +82,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
           {displayedSteps.length > 0 && (
             <section aria-label={t('howToUse')} className="space-y-2">
               <h2 className="px-1 text-lg font-bold tracking-tight text-stone-900">{t('howToUse')}</h2>
-              <ol lang={stepsLanguage} className={`grid gap-3 @xl:grid-cols-3 ${displayedSteps.length === 4 ? "@5xl:grid-cols-4" : ""}`}>
+              <ol lang={stepsLanguage} className={`grid gap-3 @xl:grid-cols-3 ${displayedSteps.length === 4 ? "@3xl:grid-cols-4" : ""}`}>
                 {displayedSteps.map((step, index) => (
                   <li key={step.title} className="flex items-start gap-3 rounded-xl border border-stone-200 bg-white p-4">
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xs font-semibold text-white">{index + 1}</span>

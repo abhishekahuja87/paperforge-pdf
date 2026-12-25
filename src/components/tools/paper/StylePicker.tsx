@@ -47,7 +47,10 @@ export const StylePicker: React.FC<{ value: StyleChoice; onChange: (patch: { the
   const themes = Object.entries(THEMES) as [ThemeId, { label: string; ink: string; accent: string }][];
   const fonts = Object.entries(FONTS) as [FontId, { label: string }][];
   return (
-    <div className="space-y-3">
+    // beside (Lines): when the section is wide enough (52rem) the colours and that short choice share the first row and
+    // the fonts get a whole row below, so each fits on one line (25 Dec). Narrower, the three stack in reading order.
+    <div className={beside ? '@container' : ''}>
+    <div className={beside ? 'grid items-start gap-x-6 gap-y-3 @min-[52rem]:grid-cols-[minmax(0,1fr)_15rem]' : 'space-y-3'}>
       <div>
         <p className="mb-1.5 text-xs font-semibold text-slate-700">Colour: <span className="font-normal text-slate-600">{THEMES[current]?.label}</span></p>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Colour">
@@ -66,10 +69,8 @@ export const StylePicker: React.FC<{ value: StyleChoice; onChange: (patch: { the
           ))}
         </div>
       </div>
-      {/* beside: for a section as wide as the options column (meal planner trial), the colours take one row and
-          another short choice, such as Lines, sits next to the fonts. */}
-      <div className={beside ? 'grid gap-x-6 gap-y-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}>
-      <div>
+      {beside && <div className="max-w-[15rem]">{beside}</div>}
+      <div className={beside ? '@min-[52rem]:col-span-2' : ''}>
         <p className="mb-1.5 text-xs font-semibold text-slate-700">Font</p>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Font">
           {fonts.map(([id, item]) => (
@@ -79,8 +80,7 @@ export const StylePicker: React.FC<{ value: StyleChoice; onChange: (patch: { the
           ))}
         </div>
       </div>
-      {beside}
-      </div>
+    </div>
     </div>
   );
 };
