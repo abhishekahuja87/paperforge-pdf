@@ -1,7 +1,9 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Link, useLocation } from 'react-router-dom';
-import { FolderOpen, Save } from 'lucide-react';
+import { Download, FolderOpen, Maximize2, Printer, Save } from 'lucide-react';
+import { useButtonTrial } from '../../../lib/ui/buttonTrial';
+import { ButtonTrialSwitcher } from '../../common/ButtonTrialSwitcher';
 import { SelectField } from '../../common/CalcKit';
 import { ChoiceButtons, CopyButton, fieldClass } from '../../common/FieldKit';
 import { buildSheet, hasBackSide } from '../../../lib/paper/geometry';
@@ -154,6 +156,75 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
     if (loaded) setSettings(loaded);
     if (fileRef.current) fileRef.current.value = '';
   };
+
+  // Trial (2026-12-25, dev server only): ways to arrange the buttons around the live preview. See lib/ui/buttonTrial.ts.
+  const buttonTrial = useButtonTrial(pinned);
+  const doDownload = () => void download();
+  const doPrint = () => printAs('paper', { details: `${settings.style}-${settings.page}${settings.pages > 1 ? `-${settings.pages}pages` : ''}` });
+  const getShareFile = async () => { const { blob, name } = await makePdf(); return toFile(blob, name); };
+  const credit = <PrintCreditToggle compact />;
+  const startAgain = <ClearSavedButton compact onClear={() => { clearLook(); setSettings(forStyle(DEFAULT_SETTINGS, initialStyle ?? DEFAULT_SETTINGS.style)); setMessage(''); }} />;
+  const status = message ? <p role="status" className="w-full text-xs text-slate-700">{message}</p> : null;
+  const downloadText = (
+    <>
+      <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span className="truncate">{busy ? 'Building...' : 'Download PDF'}</span>
+      {!busy && settings.pages > 1 && <span className="shrink-0 rounded-full bg-white/20 px-1.5 text-[11px] font-semibold">{settings.pages} pages</span>}
+    </>
+  );
+  const bigDownload = <button type="button" onClick={doDownload} disabled={busy} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-base font-bold text-white shadow-sm hover:bg-orange-800 disabled:opacity-60">{downloadText}</button>;
+  const toolGroup = 'inline-flex divide-x divide-slate-200 overflow-hidden rounded-md border border-slate-200 bg-white';
+  const toolIcon = 'inline-flex h-8 w-8 items-center justify-center text-slate-700 hover:bg-slate-100 disabled:opacity-60';
+  const labelled = 'inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-60';
+  const joined = 'inline-flex w-12 shrink-0 items-center justify-center border-l border-orange-500 bg-orange-800 text-white hover:bg-orange-900 disabled:opacity-60';
+  const todayButtons = {
+    actions: <MakerActions onDownload={doDownload} busy={busy} pages={settings.pages} onPrint={doPrint} share={<ShareFileButton iconOnly className={iconButton} getFile={getShareFile} />} />,
+    extras: <>{credit}{startAgain}{status}</>,
+  };
+  const trialButtons = buttonTrial === 'top' ? {
+    fullButton: 'none' as const,
+    headerTools: (openFull: () => void) => (
+      <span className={toolGroup}>
+        <button type="button" onClick={doPrint} className={toolIcon} title="Print the page shown" aria-label="Print"><Printer className="h-4 w-4" aria-hidden="true" /></button>
+        <ShareFileButton iconOnly className={toolIcon} getFile={getShareFile} />
+        <button type="button" onClick={openFull} className={toolIcon} title="See the page on its own, as large as your screen allows" aria-label="Full screen"><Maximize2 className="h-4 w-4" aria-hidden="true" /></button>
+      </span>
+    ),
+    actions: bigDownload,
+    extras: <>{credit}{startAgain}{status}</>,
+  } : buttonTrial === 'labels' ? {
+    fullButton: 'none' as const,
+    actions: (openFull: () => void) => (
+      <div className="space-y-2">
+        {bigDownload}
+        <div className="flex gap-2">
+          <button type="button" onClick={doPrint} className={labelled}><Printer className="h-4 w-4" aria-hidden="true" />Print</button>
+          <ShareFileButton className={labelled} getFile={getShareFile} />
+          <button type="button" onClick={openFull} className={labelled}><Maximize2 className="h-4 w-4" aria-hidden="true" />Full screen</button>
+        </div>
+      </div>
+    ),
+    extras: <>{credit}{startAgain}{status}</>,
+  } : buttonTrial === 'bar' ? {
+    fullButton: 'corner' as const,
+    actions: (
+      <div className="flex min-h-12 overflow-hidden rounded-xl shadow-sm">
+        <button type="button" onClick={doDownload} disabled={busy} className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 bg-orange-700 px-4 text-base font-bold text-white hover:bg-orange-800 disabled:opacity-60">{downloadText}</button>
+        <button type="button" onClick={doPrint} className={joined} title="Print the page shown" aria-label="Print"><Printer className="h-4 w-4" aria-hidden="true" /></button>
+        <ShareFileButton iconOnly className={joined} getFile={getShareFile} />
+      </div>
+    ),
+    footer: <>{credit}{startAgain}{status}</>,
+  } : buttonTrial === 'pair' ? {
+    headerTools: <ShareFileButton iconOnly className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-100" getFile={getShareFile} />,
+    actions: (
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" onClick={doDownload} disabled={busy} className="inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-xl bg-orange-700 px-3 text-sm font-bold text-white shadow-sm hover:bg-orange-800 disabled:opacity-60">{downloadText}</button>
+        <button type="button" onClick={doPrint} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-orange-700 bg-white px-3 text-sm font-bold text-orange-800 hover:bg-orange-50"><Printer className="h-4 w-4" aria-hidden="true" />Print</button>
+      </div>
+    ),
+    extras: <>{credit}{startAgain}{status}</>,
+  } : todayButtons;
 
   return (
     <section className="mx-auto min-w-0">
@@ -353,22 +424,14 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
                 {(['front', 'back'] as const).map((value) => <button key={value} type="button" aria-pressed={side === value} onClick={() => setSide(value)} className={`h-8 rounded-md border px-2 text-[11px] font-semibold ${side === value ? 'border-orange-400 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{value === 'front' ? 'Front' : 'Back'}</button>)}
               </span>
             ) : undefined}
-            actions={(
-              <MakerActions
-                onDownload={() => void download()}
-                busy={busy}
-                pages={settings.pages}
-                onPrint={() => printAs('paper', { details: `${settings.style}-${settings.page}${settings.pages > 1 ? `-${settings.pages}pages` : ''}` })}
-                share={<ShareFileButton iconOnly className={iconButton} getFile={async () => { const { blob, name } = await makePdf(); return toFile(blob, name); }} />}
-              />
-            )}
+            {...trialButtons}
             fullView={<SheetPreview sheet={sheet} id="paper-full" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={() => { clearLook(); setSettings(forStyle(DEFAULT_SETTINGS, initialStyle ?? DEFAULT_SETTINGS.style)); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="paper-print" className="mx-auto w-full max-w-xl">
-              <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} desktopHeight={pinned ? PINNED_PREVIEW_HEIGHT : PREVIEW_HEIGHT} />
+              <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} desktopHeight={!pinned ? PREVIEW_HEIGHT : buttonTrial === 'labels' ? 'calc(100vh - 20rem)' : buttonTrial === 'today' ? PINNED_PREVIEW_HEIGHT : 'calc(100vh - 17.25rem)'} />
             </div>
           </MakerPreview>
+          {import.meta.env.DEV && pinned && <ButtonTrialSwitcher trial={buttonTrial} />}
         </div>
       </div>
     </section>

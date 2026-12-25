@@ -13,8 +13,14 @@ interface Props {
   page?: { index: number; count: number; onChange: (index: number) => void };
   /** The page drawing. Give its id to the print rule of the tool. */
   children: React.ReactNode;
-  /** The one-row actions (see MakerActions). */
-  actions: React.ReactNode;
+  /** The one-row actions (see MakerActions). A function gets the opener of the full-screen view, for a Full screen button among the actions. */
+  actions: React.ReactNode | ((openFull: () => void) => React.ReactNode);
+  /** Trial (2026-12-25): where the Full screen button sits: in the label row (default), over the page corner, or nowhere (the tool places it). */
+  fullButton?: 'header' | 'corner' | 'none';
+  /** Trial: small tools in the label row, after the controls. A function gets the opener of the full-screen view. */
+  headerTools?: React.ReactNode | ((openFull: () => void) => React.ReactNode);
+  /** Trial: a tinted strip along the bottom of the panel, for small settings such as the print credit. */
+  footer?: React.ReactNode;
   /** Small options under the buttons, such as the print credit and Clear saved. */
   extras?: React.ReactNode;
   /** Notes shown under the panel; they are not sticky, so the panel never grows taller than the window. */
@@ -96,9 +102,10 @@ const FullView: React.FC<{ size: string; page?: Props['page']; onClose: () => vo
  * On a wide screen it stays in view below the sticky header while the options scroll; it is kept shorter than the
  * window, because a sticky box taller than the window scrolls away and hid its own label.
  */
-export const MakerPreview: React.FC<Props> = ({ size, page, children, actions, extras, notes, fullView, controls }) => {
+export const MakerPreview: React.FC<Props> = ({ size, page, children, actions, extras, notes, fullView, controls, fullButton = 'header', headerTools, footer }) => {
   const [full, setFull] = useState(false);
   const closeFull = React.useCallback(() => setFull(false), []);
+  const openFull = React.useCallback(() => setFull(true), []);
   return (
   // h-full: the wrapper fills the tall grid column, which is the room the sticky panel moves in.
   <div className="space-y-3 lg:h-full">
@@ -115,7 +122,8 @@ export const MakerPreview: React.FC<Props> = ({ size, page, children, actions, e
         </span>
         <span className="ml-auto flex shrink-0 items-center gap-1.5">
         {controls}
-        {fullView && (
+        {typeof headerTools === 'function' ? headerTools(openFull) : headerTools}
+        {fullView && fullButton === 'header' && (
           <button type="button" onClick={() => setFull(true)} aria-label="Full screen" title="See the page on its own, as large as your screen allows" className="order-2 inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">
             <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" /><span className="hidden sm:inline">Full screen</span>
           </button>
@@ -129,9 +137,17 @@ export const MakerPreview: React.FC<Props> = ({ size, page, children, actions, e
         )}
         </span>
       </div>
-      {children}
-      {actions}
+      {fullView && fullButton === 'corner' ? (
+        <div className="relative">
+          {children}
+          <button type="button" onClick={openFull} aria-label="Full screen" title="See the page on its own, as large as your screen allows" className="absolute right-2 top-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/70 text-white shadow hover:bg-slate-900 print:hidden">
+            <Maximize2 className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      ) : children}
+      {typeof actions === 'function' ? actions(openFull) : actions}
       {extras && <div className="flex flex-wrap items-center gap-x-4 gap-y-1">{extras}</div>}
+      {footer && <div className="-mx-3 -mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-b-xl border-t border-slate-200 bg-slate-50 px-3 py-2">{footer}</div>}
     </div>
     {notes && <div className="space-y-1 px-1 text-[11px] text-slate-500">{notes}</div>}
     {full && fullView && <FullView size={size} page={page} onClose={closeFull}>{fullView}</FullView>}
