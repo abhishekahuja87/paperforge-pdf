@@ -7,11 +7,14 @@ import { useLocation } from 'react-router-dom';
  *  today    the current page
  *  rail     header's width (1280px), the live preview pinned on the right down to the end of the page
  *  compact  the same, with the options in one tight column (one below the other) and more room around the preview
+ *  top      wider page with a gap at both sides; the live preview starts at the top of the page, right below the site
+ *           header, and stays pinned; the title, pin and focus buttons, the options and everything else sit to its left
  *  split30, split25, split22  the whole window: the live preview takes the right 30%, 25% or 22% and stays pinned,
  *           the options and everything below them use the rest
  */
 export const TOOL_TRIALS = [
   { id: 'today', name: 'Today' },
+  { id: 'top', name: 'Pinned, preview at top' },
   { id: 'rail', name: 'Pinned preview' },
   { id: 'compact', name: 'Pinned + compact' },
   { id: 'split30', name: 'Split: preview 30%' },
@@ -26,7 +29,7 @@ const listeners = new Set<() => void>();
 const read = (): ToolTrial => {
   if (!import.meta.env.DEV || typeof window === 'undefined') return 'today';
   const saved = window.localStorage.getItem(KEY);
-  return TOOL_TRIALS.find((trial) => trial.id === saved)?.id ?? 'split25';
+  return TOOL_TRIALS.find((trial) => trial.id === saved)?.id ?? 'top';
 };
 let current: ToolTrial = read();
 
@@ -49,8 +52,13 @@ export function useToolTrial(): ToolTrial {
 /** Tailwind max-width class for a wide tool page: the header's width (1280px) in the trials, max-w-6xl otherwise. */
 export function useWidePageClass(): string {
   const trial = useToolTrial();
-  return trial === 'today' ? 'max-w-6xl' : SPLIT_WIDTH[trial] ? 'max-w-none' : 'max-w-7xl';
+  return trial === 'today' ? 'max-w-6xl' : SPLIT_WIDTH[trial] ? 'max-w-none' : trial === 'top' ? TOP_WIDTH : 'max-w-7xl';
 }
+
+/** Top trial: up to 1536px, and always a 2.5rem gap at each side of the window (on a small laptop the whole width; phones as today). */
+const TOP_WIDTH = 'max-w-6xl lg:max-w-none xl:max-w-[min(1536px,calc(100vw-5rem))]';
+/** Top trial: the title and everything else leave room for the preview, which runs from the top of the page to the end. */
+export const TOP_PAGE = 'relative lg:[&>*:not(.tool-workshop-controls)]:pr-[27rem]';
 
 const SPLIT_WIDTH: Partial<Record<ToolTrial, string>> = { split30: 'max(30vw, 20rem)', split25: 'max(25vw, 18rem)', split22: 'max(22vw, 17rem)' };
 /** Split trials: the preview column's width as a share of the window, or null in the other layouts. */

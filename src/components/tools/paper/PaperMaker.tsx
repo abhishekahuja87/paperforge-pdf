@@ -85,7 +85,8 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
   const split = useSplitWidth();
   const twoCol = stack ? 'grid items-start gap-y-2.5' : 'grid items-start gap-x-6 gap-y-3 md:grid-cols-2';
   const railColumn = useRef<HTMLDivElement>(null);
-  usePreviewRailTop(railColumn, rail);
+  const atTop = useToolTrial() === 'top';
+  usePreviewRailTop(railColumn, rail, atTop);
   const arrivedByLink = typeof window !== 'undefined' && decodeShare(window.location.hash) !== null;
   // Page size, colour, font, line weight, binding and header are kept in this browser; a shared link always wins.
   const [settings, setSettings, clearLook] = useSavedLook<PaperSettings, (typeof LOOK_KEYS)[number]>('mdu_saved_paper_look_v1', () => {
