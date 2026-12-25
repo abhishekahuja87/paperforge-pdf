@@ -19,6 +19,27 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/qr-code-generator',
+    tool: 'QR Code Generator',
+    title: 'Your code stays in view while you choose',
+    summary: 'The code, Download, Print and Share now sit beside the options and stay there as you scroll, and the page opens with a sample code so you can see the look before you type. Same for the Wi-Fi and contact QR pages.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/barcode-generator',
+    tool: 'Barcode Generator',
+    title: 'Starters for shelf, box and retail labels',
+    summary: 'Pick a starter to set the type, bar height and label sheet in one tap, and see the barcode beside the options with Download, Share and the label sheet.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/whatsapp-link-generator',
+    tool: 'WhatsApp Link Generator',
+    title: 'Ready first messages for orders, bookings and support',
+    summary: 'Pick a starter for the first message, and see the link and its QR code beside the number as you type.',
+  },
+  {
+    date: '2026-12-25',
     path: '/password-protected-document-maker',
     tool: 'Private Document Maker',
     title: 'The writing toolbar fits on a phone',

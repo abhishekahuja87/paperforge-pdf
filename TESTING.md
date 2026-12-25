@@ -1977,6 +1977,11 @@ Age, date difference, percentage, discount, unit converter, number to words, BMI
 - [ ] Time zone: opens on "India and the world"; each zone set lights only itself; clocks in the Live result panel; the day strips (step 4) drag the time; no sideways scroll at 375px (the "new day" mark flips to the left near the right edge).
 - [ ] vCard: start card with "Try a sample address book"; after reading, Quick start (Contacts for Excel chosen), files with Add another file, Columns, Clean-up; preview, Download Excel, Share, Download CSV and Start again in the panel.
 
+### QR and sharing (25 Dec)
+- [ ] QR, Wi-Fi QR, contact QR: Quick start shows the kind of the page chosen; a faded "Sample" code until step 2 is filled; Download PNG and Print are inactive until then (Print explains why); the preview panel is first on a phone.
+- [ ] Barcode: opens on "Shelf and stock labels"; each starter lights only itself; switching type clears the value; Label sheet (PDF) in the panel.
+- [ ] WhatsApp link: opens on "Just open the chat"; the link and QR appear in the panel after typing a number; Start again empties the number.
+
 ### Tools still on their own layout (no right-hand result panel yet, 25 Dec sweep)
 
 Swept every tool page in the sitemap at 1366x768 and 375px. 421 tool pages: 271 have the pinned panel. These 150 do not, and move to the family layout one category at a time (trial tool first):
@@ -1984,7 +1989,7 @@ Swept every tool page in the sitemap at 1366x768 and 375px. 421 tool pages: 271 
 - **File tools that show the panel only after a file is chosen** (expected; check with a file): the PDF tools (merge, split, rotate, compress, images to PDF, delete pages, page numbers, watermark, crop, sanitize, n-up, protect, flatten, unlock, PDF to images, extract text, organize, sign, fill, make fillable, smart split, Bates, resize page size, booklet, grayscale, extract images, redact, compare, inspect, PDF table to Excel, WhatsApp chat to PDF, digitize documents, master document studio, document scanner), the audio tools, background remover, GIF maker, bulk image tools, remove photo location, QR scanner.
 - **Everyday calculators and converters:** all moved to the calculator layout on 25 Dec. JSON viewer and JSON to CSV show their panel once JSON is loaded (like the file tools).
 - **Photo and image:** image compressor, converter and resizer (narrow pages), passport photo sheet, photo grid splitter, photo collage, photo name and date strip, social image resizer, screenshot redactor, signature maker.
-- **QR and sharing:** QR code, Wi-Fi QR, vCard QR, barcode, WhatsApp link.
+- **QR and sharing:** moved 25 Dec (QR, Wi-Fi QR and contact QR use `MakerPreview`; barcode `MakerPreview`; WhatsApp link `DevLayout`). Bulk QR keeps its own layout.
 - **Sports and fitness:** the 12 court size pages, the 13 round robin and knockout pages, tournament fixtures, exercise library, workout planner, weekly workout plans, workout log, one rep max, running pace, cricket scorer, quick scoreboard, match score keeper, run rate, player auction board.
 - **Kids lessons** (own lesson layout by design): learn the clock, money shop, shadow explorer, carrying, borrowing, long multiplication, long division, solar system explorer.
 - **Others:** display studio, POS invoice studio, password-protected document maker and lock a file (custom grid; the document maker also scrolls sideways at 1366px, which was already so before this change), secret santa, random name picker, random team generator, MyDailyUtils desk.

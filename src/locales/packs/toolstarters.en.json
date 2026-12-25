@@ -1650,5 +1650,145 @@
         "targets": "Asia/Kolkata,Asia/Singapore,Asia/Tokyo,Australia/Sydney"
       }
     }
+  ],
+  "qr": [
+    {
+      "id": "url",
+      "label": "Link",
+      "hint": "Opens a web page: your shop, a menu, a form or a review page."
+    },
+    {
+      "id": "text",
+      "label": "Text",
+      "hint": "Shows plain text: a note, a code or a serial number. No internet needed."
+    },
+    {
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "hint": "Opens a WhatsApp chat with your number, with a first message ready to send."
+    },
+    {
+      "id": "wifi",
+      "label": "Wi-Fi",
+      "hint": "Joins your Wi-Fi network without typing the password. For guests, a café or an office."
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "hint": "Saves your name, phone, email and company to the phone's contacts."
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "hint": "Opens a new email with the address, subject and message filled in."
+    },
+    {
+      "id": "phone",
+      "label": "Phone",
+      "hint": "Calls a number."
+    },
+    {
+      "id": "sms",
+      "label": "SMS",
+      "hint": "Opens a text message with the number and message filled in."
+    },
+    {
+      "id": "geo",
+      "label": "Location",
+      "hint": "Opens a place on the map."
+    },
+    {
+      "id": "event",
+      "label": "Event",
+      "hint": "Adds an event to the phone's calendar."
+    }
+  ],
+  "whatsapp": [
+    {
+      "id": "chat",
+      "label": "Just open the chat",
+      "hint": "The chat opens with nothing typed, so people write their own message.",
+      "values": {
+        "message": ""
+      }
+    },
+    {
+      "id": "order",
+      "label": "Orders for my shop",
+      "hint": "For a shop or home kitchen: the customer starts with a ready order message.",
+      "values": {
+        "message": "Hi, I would like to place an order."
+      }
+    },
+    {
+      "id": "booking",
+      "label": "Book an appointment",
+      "hint": "For a salon, clinic, tutor or repair service.",
+      "values": {
+        "message": "Hello, I would like to book an appointment. What times are free this week?"
+      }
+    },
+    {
+      "id": "price",
+      "label": "Ask about a product",
+      "hint": "For a poster, catalogue or online listing.",
+      "values": {
+        "message": "Hi, I saw your listing. Is it still available, and what is the price?"
+      }
+    },
+    {
+      "id": "support",
+      "label": "Customer support",
+      "hint": "For a bill, receipt or packaging, so people reach you with the right details.",
+      "values": {
+        "message": "Hello, I need help with my order. My order number is "
+      }
+    }
+  ],
+  "barcode": [
+    {
+      "id": "shelf",
+      "label": "Shelf and stock labels",
+      "hint": "Code 128 for any code or SKU, with the number printed under the bars, 24 labels to an A4 sheet.",
+      "values": {
+        "kind": "code128",
+        "height": "90",
+        "showText": "yes",
+        "sheet": "24"
+      }
+    },
+    {
+      "id": "boxes",
+      "label": "Big labels for boxes",
+      "hint": "Taller bars that scan from further away, 12 big labels to a sheet.",
+      "values": {
+        "kind": "code128",
+        "height": "140",
+        "showText": "yes",
+        "sheet": "12"
+      }
+    },
+    {
+      "id": "retail",
+      "label": "Retail number (EAN-13)",
+      "hint": "The 13-digit kind on shop products, 21 labels to a sheet.",
+      "values": {
+        "kind": "ean13",
+        "height": "90",
+        "showText": "yes",
+        "sheet": "21"
+      }
+    },
+    {
+      "id": "small",
+      "label": "Small, bars only",
+      "hint": "Short bars without the number, for tight spaces such as files and tubes.",
+      "values": {
+        "kind": "code128",
+        "height": "60",
+        "showText": "no",
+        "sheet": "24"
+      }
+    }
   ]
 }

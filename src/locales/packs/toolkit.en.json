@@ -38,16 +38,16 @@
     ],
     "whatsapp-link-generator": [
       [
+        "Pick a starter",
+        "Just open the chat, Orders for my shop, Book an appointment, Ask about a product or Customer support fills in a first message. Change it as you like."
+      ],
+      [
         "Enter the number",
         "Choose the country code and type the WhatsApp number without the country code."
       ],
       [
-        "Add a message",
-        "Optionally type the first message people will see ready to send, such as Hi, I want to order."
-      ],
-      [
         "Copy the link",
-        "Copy the wa.me link or use Test the link to check it opens the chat."
+        "The link and its QR code appear beside the number. Copy the wa.me link, share the QR picture, or use Test the link to check it opens the chat."
       ],
       [
         "Download the QR code",
@@ -56,20 +56,20 @@
     ],
     "barcode-generator": [
       [
-        "Choose the type",
-        "Pick Code 128 for any text or number, or EAN-13 for a 12 or 13 digit retail number."
+        "Pick a starter",
+        "Shelf and stock labels, Big labels for boxes, Retail number (EAN-13) or Small, bars only sets the type, bar height and label sheet. A faded sample shows until you type."
       ],
       [
         "Type the value",
-        "Enter the SKU, number or text. The barcode appears straight away, and a mistake is explained in plain words."
+        "Enter the SKU, number or text in step 2. The barcode appears in the preview straight away, and a mistake is explained in plain words."
       ],
       [
         "Adjust and download",
-        "Set the bar height and whether the number shows, then download the PNG."
+        "Set the bar height and whether the number shows, then press Download PNG or Share in the preview."
       ],
       [
         "Print a label sheet",
-        "Add an item name or price, choose 12, 21 or 24 labels, and download an A4 PDF to print."
+        "Add an item name or price, choose 12, 21 or 24 labels in step 4, and press Label sheet (PDF) in the preview."
       ]
     ],
     "random-name-picker": [

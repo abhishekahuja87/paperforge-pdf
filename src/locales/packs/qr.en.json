@@ -3,11 +3,11 @@
     "qr-code-generator": [
       [
         "Choose what the code opens",
-        "Pick Link, Text, WhatsApp, Wi-Fi, Contact, Email, Phone, SMS, Location or Event, then fill in the fields. The code updates as you type."
+        "In Quick start pick Link, Text, WhatsApp, Wi-Fi, Contact, Email, Phone, SMS, Location or Event, then fill in step 2. A faded sample shows until you type, and your own code replaces it as you type."
       ],
       [
-        "Set the look and reliability",
-        "Choose colours, an error correction level, the blank border and, if you want one, a logo for the middle. The tool warns you about low contrast and inverted colours."
+        "Set the colours, and a logo if you want one",
+        "Step 3 has the colours, round dots and the PNG size. Step 4 (optional) has error correction, the blank border and a logo for the middle. The tool warns you about low contrast and inverted colours."
       ],
       [
         "Check the code",
@@ -15,7 +15,7 @@
       ],
       [
         "Download or print",
-        "Save a PNG for documents and screens, an SVG for professional printing, or print a sheet with several copies and a caption under each one."
+        "The preview beside the options has Download PNG, Print and Share, then SVG and Copy content. Set the number of copies and a caption in step 5 to print a sheet of the same code."
       ]
     ],
     "wifi-qr-code-generator": [
@@ -33,7 +33,7 @@
       ],
       [
         "Print table cards",
-        "Choose how many copies you want on a sheet, print, cut and place them where guests sit."
+        "Set how many copies and a caption in step 5, press Print in the preview, then cut the cards and place them where guests sit."
       ]
     ],
     "vcard-qr-code-generator": [
@@ -51,7 +51,7 @@
       ],
       [
         "Download or print",
-        "Save a PNG or SVG for your business card design, or print a sheet of copies for badges and handouts."
+        "Save a PNG or SVG from the preview for your business card design, or set copies in step 5 and print a sheet for badges and handouts."
       ]
     ],
     "bulk-qr-code-generator": [
