@@ -19,10 +19,17 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/',
+    tool: 'All tools',
+    title: 'Share and Report moved into a small menu at the top',
+    summary: 'The "Found this useful?" box under each tool is gone. Share this tool and Report a problem now sit in the ⋯ button beside Pin and Focus mode, and Focus mode has its own icon so it no longer looks like Full screen.',
+  },
+  {
+    date: '2026-12-25',
     path: '/printable-paper-maker',
     tool: 'Printable Paper Maker',
     title: 'Wider page, and the live preview never leaves the screen',
-    summary: 'On a laptop the options get more room, and the live preview stays in the same place on the right from the top of the page to the end, so you always see your sheet while you change it. Focus mode keeps the normal header size, so nothing jumps.',
+    summary: 'On a laptop the options get more room, and the live preview stays in the same place on the right from the top of the page to the end, so you always see your sheet while you change it. Download is the big button with Print and Share joined beside it, the margins show straight away, and Focus mode keeps the normal header size.',
   },
   {
     date: '2026-12-24',

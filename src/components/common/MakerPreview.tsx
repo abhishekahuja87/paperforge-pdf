@@ -160,8 +160,9 @@ export const MakerActions: React.FC<{ onDownload: () => void; busy?: boolean; pa
   <div className="flex min-h-12 items-stretch gap-1.5">
     <button type="button" onClick={onDownload} disabled={busy || disabled} className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-base font-bold text-white shadow-sm hover:bg-orange-800 disabled:opacity-60">
       <MainIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-      <span className="truncate">{busy ? 'Building...' : mainLabel ?? 'Download PDF'}</span>
-      {!busy && pages > 1 && <span className="shrink-0 rounded-full bg-white/20 px-1.5 text-[11px] font-semibold">{pages} {countLabel}</span>}
+      {/* With several pages the word Download goes (the icon says it), so the page count always fits: "PDF (18 pages)", or just "18" on a narrow phone. */}
+      <span className="truncate">{busy ? 'Building...' : mainLabel ?? (pages > 1 ? 'PDF' : 'Download PDF')}</span>
+      {!busy && pages > 1 && <span className="shrink-0 rounded-full bg-white/20 px-2 py-0.5 text-xs font-semibold tabular-nums">{pages}<span className="max-[359px]:hidden"> {countLabel}</span></span>}
     </button>
     {(onPrint || share) && (
       <div role="group" aria-label="Print or share" className="flex shrink-0 divide-x divide-slate-300 overflow-hidden rounded-xl border border-slate-300 shadow-sm">

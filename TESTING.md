@@ -823,7 +823,7 @@ For every tool: the page opens; the quick start buttons show "Loaded" and the pa
 - [ ] /team-scoreboard-display: quick team buttons; plus and minus change the score by the step; "highest first" sorts and shows 1st, 2nd; equal scores share a place; on the big screen tapping a card and keys 1 to 9 add points; scores survive a reload; Reset scores.
 - [ ] /classroom-seating-plan-display: names plus seats per row make rows numbered from the front; Mix, Keep my order and A to Z behave; tapping two seats swaps them; an incomplete last row shows empty seats; Copy as text; big screen shows the plan; plan survives a reload.
 - [ ] /random-name-picker: "Show on the big screen" fills the screen with the name, picks with space, six colours work.
-- [ ] Share row: every tool page shows "Found this useful?" under the tool (not on calculators that already have the share-this-calculation bar, and not in focus mode); Share opens the phone share sheet or copies the link; the report link opens the contact form.
+- [ ] More menu: every tool page shows a "⋯" button after Pin and Focus mode (not in focus mode) and no "Found this useful?" tile under the tool; its Share this tool opens the phone share sheet or copies the link ("Link copied"); Report a problem opens the contact form; Escape or a click outside closes it.
 - [ ] Screen colours: each tool has the colour picker (exam hall, token, timings, spelling bee, menu, routine); the screen uses the chosen colour, text is readable on all six, exam amber and red warnings still show, the timings board highlights NOW and NEXT on every colour, and the choice is still there after reload. The interval timer has no picker by design.
 - [ ] On a phone: forms are usable and fit the width; the screens fill the display. In full screen the buttons are at the top, so the browser's own message along the bottom does not cover them (check Interval timer, Quiz, Workout slideshow too).
 
@@ -1912,3 +1912,6 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Focus mode on and off on this page: the preview stays pinned in the same place, also when scrolled right to the end, where the last option and the bottom of the preview line up; the header keeps its normal height in focus mode (logo, name, Exit focus) on every tool.
 - [ ] Phone (375 px) and tablet (768 px): unchanged, preview first then the options; no sideways scroll.
 - [ ] Other paper addresses (graph, dot grid, Cornell) and other tools keep the normal width and layout.
+- [ ] Printable Paper Maker buttons: big Download PDF with Print and Share joined in one outlined button just to its right; Full screen still at the top of the preview. Set 18 pages: the button reads "PDF" with "18 pages" on a laptop and phone, and the text is never cut (320 px shows "18").
+- [ ] Section 3 (Pages, size and margins) shows Top, Bottom, Left and Right margins straight away, with no Set each margin fold.
+- [ ] Focus mode button has a focus-frame icon, different from the Full screen arrows.

@@ -1,5 +1,4 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { AdvancedOptions } from '../../common/AdvancedOptions';
 import { Link, useLocation } from 'react-router-dom';
 import { FolderOpen, Save } from 'lucide-react';
 import { SelectField } from '../../common/CalcKit';
@@ -283,14 +282,13 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
               </div>
               <div className="space-y-2">
                 <ChoiceButtons label="Page margins" value={evenMargin} onChange={(size) => { if (size !== 'custom') update({ margins: { top: Number(size), bottom: Number(size), left: Number(size), right: Number(size) } }); }} options={[{ value: '12', label: 'Normal 12 mm' }, { value: '6', label: 'Narrow 6 mm' }, { value: '0', label: 'Edge to edge' }, { value: 'custom', label: 'Custom' }]} />
-                <AdvancedOptions showLabel="Set each margin" hideLabel="Hide margins" defaultOpen={evenMargin === 'custom'}>
-                  <div className="mt-2 grid grid-cols-2 gap-3">
+                {/* Always shown: the section already opens and closes, so a second fold inside it only hid the margins. */}
+                <div className="grid grid-cols-2 gap-3">
                     <Slider label="Top" value={margins.top} min={0} max={40} step={1} onChange={(v) => setMargin('top', v)} />
                     <Slider label="Bottom" value={margins.bottom} min={0} max={40} step={1} onChange={(v) => setMargin('bottom', v)} />
                     <Slider label="Left" value={margins.left} min={0} max={40} step={1} onChange={(v) => setMargin('left', v)} />
                     <Slider label="Right" value={margins.right} min={0} max={40} step={1} onChange={(v) => setMargin('right', v)} />
-                  </div>
-                </AdvancedOptions>
+                </div>
                 {tightMargin && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge, so lines near the edge may be cut off. Use 5 mm or more to be safe.</p>}
               </div>
               <div className="space-y-2">
