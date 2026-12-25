@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/emi-calculator',
+    tool: 'EMI Calculator',
+    title: 'Your EMI stays in view while you change the loan',
+    summary: 'Pick a home, car, personal or education loan to start, then change the numbers on the left. The EMI, total interest and the payment schedule download stay beside them, and the extra payments, repayment table and ways to pay less are their own steps.',
+  },
+  {
+    date: '2026-12-25',
     path: '/',
     tool: 'All tools',
     title: 'Every tool opens with a ready-made starter',

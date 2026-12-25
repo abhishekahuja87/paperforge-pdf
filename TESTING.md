@@ -1933,6 +1933,8 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 
 ## Every tool page: pinned panel and size scale (25 Dec)
 
+EMI calculator trial (25 Dec): at 1440x900 the Live result sits beside the title and stays in place; it shows the EMI, total interest, total payment and share, the Payment schedule (PDF) button and Start again. Pick Car loan and the numbers change; type a different amount and no starter is chosen. Add an extra payment and the green "Loan ends in" and "Interest saved" figures appear. The table switches between year-wise and month-wise. At 375px the options come first and only Quick start and Your loan are open.
+
 Quick start on every tool (25 Dec): each tool below opens with one starter chosen; picking another fills in its choices, and changing a choice by hand deselects it. Colour converter, timestamp converter, citations, study planner, freelance rate, rent receipt, tambola, bulk QR, price tags, lucky draw, upload checker, audio cutter, lecture notes, handwriting video, Word templates, and any audio tool after a file is added. No step holds a fold; the syntax guides are their own closed optional step.
 
 Section summaries (25 Dec): on the audio, video, printable and office makers close each step and check its one-line summary; at 375px only one or two steps start open; on a laptop Good to know is open.

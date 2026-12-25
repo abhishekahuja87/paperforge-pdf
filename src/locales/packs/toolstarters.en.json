@@ -565,5 +565,43 @@
       "pageNumbers": true,
       "numbered": false
     }
+  ],
+  "emi": [
+    {
+      "id": "home",
+      "label": "Home loan",
+      "hint": "₹25 lakh at 8.5% for 20 years. Rates here are only examples: put in the rate your lender offers.",
+      "amount": "2500000",
+      "rate": "8.5",
+      "tenure": "20",
+      "unit": "years"
+    },
+    {
+      "id": "car",
+      "label": "Car loan",
+      "hint": "₹8 lakh at 9.5% for 5 years. Rates here are only examples: put in the rate your lender offers.",
+      "amount": "800000",
+      "rate": "9.5",
+      "tenure": "5",
+      "unit": "years"
+    },
+    {
+      "id": "personal",
+      "label": "Personal loan",
+      "hint": "₹3 lakh at 13% for 3 years. Rates here are only examples: put in the rate your lender offers.",
+      "amount": "300000",
+      "rate": "13",
+      "tenure": "3",
+      "unit": "years"
+    },
+    {
+      "id": "education",
+      "label": "Education loan",
+      "hint": "₹10 lakh at 10% for 7 years. Rates here are only examples: put in the rate your lender offers.",
+      "amount": "1000000",
+      "rate": "10",
+      "tenure": "7",
+      "unit": "years"
+    }
   ]
 }
