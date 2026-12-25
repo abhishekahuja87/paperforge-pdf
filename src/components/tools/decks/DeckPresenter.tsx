@@ -132,26 +132,26 @@ export const DeckPresenter: React.FC<{ deck: DeckModel; onClose: () => void }> =
             <button type="button" onClick={onClose} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100" aria-label={c.presentCancel}><X className="h-5 w-5" aria-hidden="true" /></button>
           </div>
           <p className="text-sm text-slate-700">{c.presentIntro}</p>
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-900">
+          <label className="flex min-h-10 cursor-pointer items-center gap-3 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-900">
             <input type="checkbox" checked={auto} onChange={(event) => setAuto(event.target.checked)} className="h-5 w-5 accent-orange-500" />{c.presentAuto}
           </label>
           {auto && (
-            <div className="space-y-3 rounded-xl bg-slate-50 p-3">
+            <div className="space-y-3 rounded-lg bg-slate-50 p-3">
               <NumberField label={c.presentSeconds} value={seconds} min={2} max={300} onChange={setSeconds} />
-              <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold text-slate-900">
+              <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm font-semibold text-slate-900">
                 <input type="checkbox" checked={loop} onChange={(event) => setLoop(event.target.checked)} className="h-5 w-5 accent-orange-500" />{c.presentLoop}
               </label>
             </div>
           )}
-          <div className="rounded-xl border border-dashed border-slate-300 p-3">
+          <div className="rounded-lg border border-dashed border-slate-300 p-3">
             <p className="text-sm font-bold text-slate-900">{c.presentTest}</p>
             <p className="mt-1 text-xs text-slate-600">{c.presentTestHint}</p>
             {tested && <p role="status" className="mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-900">{tested}</p>}
           </div>
           <p className="text-xs text-slate-600">{c.presentKeys}</p>
           <div className="flex flex-wrap gap-2">
-            <button type="button" autoFocus onClick={() => { setIndex(0); setStarted(true); }} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2 text-sm font-bold text-white hover:bg-orange-600"><Play className="h-4 w-4" aria-hidden="true" />{c.presentStart}</button>
-            <button type="button" onClick={onClose} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">{c.presentCancel}</button>
+            <button type="button" autoFocus onClick={() => { setIndex(0); setStarted(true); }} className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-orange-500 px-4 py-2 text-sm font-bold text-white hover:bg-orange-600"><Play className="h-4 w-4" aria-hidden="true" />{c.presentStart}</button>
+            <button type="button" onClick={onClose} className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">{c.presentCancel}</button>
           </div>
         </div>
       </div>

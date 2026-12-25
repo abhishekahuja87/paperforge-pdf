@@ -6,16 +6,16 @@
         "Choose a photo from your phone or computer, or tap Take a photo to use the camera."
       ],
       [
-        "Type the name and date",
-        "Enter your name and the date in the way your form asks, such as 20/11/2026. Pick a white, yellow or black strip."
+        "Pick a starter",
+        "Exam form (white strip below, 400 px, under 50 KB), small form photo under 20 KB, strip above the photo, or a black strip."
       ],
       [
-        "Set the size",
-        "Choose the width in pixels and, if the form has a limit, the size in KB. The tool lowers the quality until the file fits."
+        "Type the name and date",
+        "Enter your name and the date in the way your form asks, such as 20/11/2026. Change the strip, width and KB limit in steps 3 and 4 if your form differs."
       ],
       [
         "Download the JPG",
-        "Check the preview, download the JPG and upload it to your form."
+        "Check the preview on the right, download or share the JPG and upload it to your form."
       ]
     ],
     "fill-pdf": [
@@ -38,16 +38,16 @@
     ],
     "whatsapp-link-generator": [
       [
+        "Pick a starter",
+        "Just open the chat, Orders for my shop, Book an appointment, Ask about a product or Customer support fills in a first message. Change it as you like."
+      ],
+      [
         "Enter the number",
         "Choose the country code and type the WhatsApp number without the country code."
       ],
       [
-        "Add a message",
-        "Optionally type the first message people will see ready to send, such as Hi, I want to order."
-      ],
-      [
         "Copy the link",
-        "Copy the wa.me link or use Test the link to check it opens the chat."
+        "The link and its QR code appear beside the number. Copy the wa.me link, share the QR picture, or use Test the link to check it opens the chat."
       ],
       [
         "Download the QR code",
@@ -56,56 +56,56 @@
     ],
     "barcode-generator": [
       [
-        "Choose the type",
-        "Pick Code 128 for any text or number, or EAN-13 for a 12 or 13 digit retail number."
+        "Pick a starter",
+        "Shelf and stock labels, Big labels for boxes, Retail number (EAN-13) or Small, bars only sets the type, bar height and label sheet. A faded sample shows until you type."
       ],
       [
         "Type the value",
-        "Enter the SKU, number or text. The barcode appears straight away, and a mistake is explained in plain words."
+        "Enter the SKU, number or text in step 2. The barcode appears in the preview straight away, and a mistake is explained in plain words."
       ],
       [
         "Adjust and download",
-        "Set the bar height and whether the number shows, then download the PNG."
+        "Set the bar height and whether the number shows, then press Download PNG or Share in the preview."
       ],
       [
         "Print a label sheet",
-        "Add an item name or price, choose 12, 21 or 24 labels, and download an A4 PDF to print."
+        "Add an item name or price, choose 12, 21 or 24 labels in step 4, and press Label sheet (PDF) in the preview."
       ]
     ],
     "random-name-picker": [
       [
-        "Add the names",
-        "Type or paste the names, one per line or separated by commas."
+        "Pick a starter",
+        "Quick start fills ten sample names to pick one from a class, three prize winners, or who goes first. Replace them with your own names."
       ],
       [
-        "Choose how many",
-        "Set how many names to pick, and keep Do not pick the same name twice on if you want a fair round."
+        "Add the names",
+        "Type or paste the names, one per line or separated by commas, set how many to pick and whether a name can come up twice."
       ],
       [
         "Press Pick now",
-        "Watch the short spin. The picked names appear in the big box."
+        "Watch the short spin. The picked names appear in the panel, with the ones picked so far listed below."
       ],
       [
-        "Pick again",
-        "Pick the next winner, or press Start over to use the whole list again."
+        "Pick again or show it big",
+        "Pick the next one, press Put everyone back to use the whole list again, or Big screen to fill a projector."
       ]
     ],
     "random-team-generator": [
       [
+        "Pick a starter",
+        "Quick start makes two teams, groups of four, pairs or a presentation order from sample names, and shows the result straight away."
+      ],
+      [
         "Add the names",
-        "Paste the names, one per line or separated by commas."
+        "Paste your names, one per line or separated by commas. Choose Random teams or A shuffled order, and a number of teams or people per team."
       ],
       [
-        "Choose teams or order",
-        "Pick Random teams or A shuffled order. For teams, choose a number of teams or people per team."
-      ],
-      [
-        "Press the button",
-        "Make teams, or shuffle the order for seats, turns or presentations."
+        "Make them again",
+        "Press Make teams again or Shuffle again in the panel for a new random result."
       ],
       [
         "Copy the result",
-        "Copy the teams or the numbered list, or press the button again for a new shuffle."
+        "Copy the teams or the numbered list to send to the group."
       ]
     ],
     "qr-code-scanner": [
@@ -507,7 +507,7 @@
         {
           "heading": "Using it well",
           "paragraphs": [
-            "Check the list for spelling and duplicates before you pick. Keep no-repeat on when everyone should get one turn, and press Start over to begin a new round. For public draws, show the screen while you pick."
+            "Check the list for spelling and duplicates before you pick. Keep no-repeat on when everyone should get one turn, and press Put everyone back to begin a new round. For public draws, show the screen while you pick."
           ]
         }
       ]

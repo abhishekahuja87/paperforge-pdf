@@ -32,8 +32,8 @@ export const ResumeTemplatePicker: React.FC<{ value: string; accent: string; onC
           className={`flex flex-col items-center gap-1 rounded-lg border p-1.5 text-center transition ${selected ? 'border-orange-700 bg-orange-50' : 'border-transparent hover:border-slate-200 hover:bg-white'}`}
         >
           <Thumb spec={spec} accent={selected ? accent : spec.accent} />
-          <span className="text-[11px] font-bold leading-tight text-slate-900">{spec.name}</span>
-          <span className="text-[10px] leading-tight text-slate-500">{spec.sidebar ? 'Two columns' : spec.colour ? 'Colour' : 'Plain'}</span>
+          <span className="text-xs font-bold leading-tight text-slate-900">{spec.name}</span>
+          <span className="text-xs leading-tight text-slate-500">{spec.sidebar ? 'Two columns' : spec.colour ? 'Colour' : 'Plain'}</span>
         </button>
       );
     })}

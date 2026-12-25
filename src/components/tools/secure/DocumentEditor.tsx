@@ -157,7 +157,7 @@ export const DocumentEditor: React.FC<Props> = ({ editorRef, style, header, foot
     <div className="min-w-0">
       <style>{docCss(style) + EDITOR_CSS}</style>
       <div className="sticky top-0 z-20 rounded-t-xl border border-b-0 border-slate-200 bg-white">
-        <div className="flex gap-1 overflow-x-auto p-1.5" role="toolbar" aria-label={ui.textFormatting}>
+        <div className="flex flex-wrap items-center gap-1 p-1.5" role="toolbar" aria-label={ui.textFormatting}>
           <Tool label="Undo" onClick={() => exec('undo')}><Undo2 className="h-4 w-4" aria-hidden="true" /></Tool>
           <Tool label="Redo" onClick={() => exec('redo')}><Icon name="redo" /></Tool>
           <Sep />
@@ -203,7 +203,7 @@ export const DocumentEditor: React.FC<Props> = ({ editorRef, style, header, foot
           <Tool label="Signature line" onClick={() => insert('<p class="sd-sign">{ui.nameAndDate}</p><p><br></p>')}><Icon name="sign" /></Tool>
           <Tool label="Today's date" onClick={() => insert(new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }))}><Icon name="calendar" /></Tool>
         </div>
-        <div className="flex gap-1 overflow-x-auto border-t border-slate-100 p-1.5 text-xs" aria-label={ui.highlightedBoxes}>
+        <div className="flex flex-wrap items-center gap-1 border-t border-slate-100 p-1.5 text-xs" aria-label={ui.highlightedBoxes}>
           <span className="shrink-0 self-center px-1 font-semibold text-slate-500">{ui.boxes}</span>
           {([['info', 'Note', 'bg-sky-100 text-sky-900'], ['ok', 'Good', 'bg-emerald-100 text-emerald-900'], ['warn', 'Warning', 'bg-amber-100 text-amber-900'], ['danger', 'Important', 'bg-rose-100 text-rose-900']] as const).map(([kind, label, tone]) => (
             <button key={kind} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => insert(`<div class="sd-callout sd-${kind}"><p>${(saved.current?.toString() || `${label}: type here`).replace(/</g, '&lt;')}</p></div><p><br></p>`)} className={`shrink-0 rounded-lg px-2.5 py-1.5 font-semibold ${tone}`}>{label} box</button>
@@ -239,7 +239,7 @@ export const DocumentEditor: React.FC<Props> = ({ editorRef, style, header, foot
           </div>
         )}
         {table && look && (
-          <div className="flex gap-1 overflow-x-auto border-t border-slate-100 bg-orange-50/60 p-1.5 text-xs" aria-label={ui.tableTools}>
+          <div className="flex flex-wrap items-center gap-1 border-t border-slate-100 bg-orange-50/60 p-1.5 text-xs" aria-label={ui.tableTools}>
             <span className="shrink-0 self-center px-1 font-semibold text-orange-900">{ui.table}</span>
             {([['Row above', () => tableAct((c) => addRow(c, false))], ['Row below', () => tableAct((c) => addRow(c, true))], ['Column left', () => tableAct((c) => addColumn(c, false))], ['Column right', () => tableAct((c) => addColumn(c, true))], ['Delete row', () => tableAct((c) => deleteRow(c))], ['Delete column', () => tableAct((c) => deleteColumn(c))]] as const).map(([label, run]) => (
               <button key={label} type="button" onMouseDown={(event) => event.preventDefault()} onClick={run} className="shrink-0 rounded-lg border border-slate-200 bg-white px-2 py-1.5 font-semibold text-slate-800">{label}</button>

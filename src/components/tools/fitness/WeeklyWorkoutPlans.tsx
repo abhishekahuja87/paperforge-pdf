@@ -1,14 +1,18 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Copy, MonitorPlay } from 'lucide-react';
-import { calcCard, Note } from '../../common/CalcKit';
+import { ChoiceButtons } from '../../common/FieldKit';
+import { MakerSection } from '../../common/MakerSection';
+import { MakerPreview, actionButton } from '../../common/MakerPreview';
+import { optionsColumn } from '../../common/MakerColumns';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import { ToolNotes } from '../../common/ToolNotes';
+import { panelMain } from '../devtools/DevLayout';
 import { EQUIPMENT, EXERCISES, imageUrl } from '../../../lib/fitness/exercises';
 import { PLAN_STORAGE_KEY, newKey, todayIso, type WorkoutItem, type WorkoutPlan } from '../../../lib/fitness/workout';
 import { KINDS, WEEKLY_PLANS, dayMinutes, type Move, type PlanDay, type PlanKind, type WeeklyPlan } from '../../../lib/fitness/weeklyPlans';
 
 const BY_ID = new Map(EXERCISES.map((exercise) => [exercise.id, exercise]));
-const CHIP = 'min-h-10 rounded-full border px-4 py-2 text-sm font-semibold transition';
-const chipClass = (on: boolean) => `${CHIP} ${on ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
 const EQUIPMENT_LABEL = new Map(EQUIPMENT.map((entry) => [entry.id, entry.label]));
 
 const nameOf = (id: string): string => BY_ID.get(id)?.name ?? id;
@@ -43,14 +47,14 @@ const MoveRow: React.FC<{ move: Move }> = ({ move: [id, note] }) => {
           {exercise && exercise.group !== 'yoga' && exercise.group !== 'stretching' ? `${EQUIPMENT_LABEL.get(exercise.equipment) ?? ''} · ` : ''}{exercise?.muscles.join(', ')}
         </span>
       </span>
-      <span className="shrink-0 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-900">{note}</span>
+      <span className="shrink-0 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-800">{note}</span>
     </li>
   );
 };
 
 const Part: React.FC<{ label: string; moves: Move[] }> = ({ label, moves }) => (
   <div>
-    <h4 className="mt-3 text-xs font-bold uppercase tracking-wide text-slate-500">{label}</h4>
+    <p className="mt-3 text-xs font-semibold text-slate-700">{label}</p>
     <ul className="divide-y divide-slate-100">{moves.map((move, index) => <MoveRow key={`${move[0]}-${index}`} move={move} />)}</ul>
   </div>
 );
@@ -81,51 +85,67 @@ export const WeeklyWorkoutPlans: React.FC = () => {
     navigate('/workout-planner');
   };
 
+  const [dayIndex, setDayIndex] = useState(0);
+  const day = plan.plan[Math.min(dayIndex, plan.plan.length - 1)] ?? plan.plan[0]!;
+  const starters = WEEKLY_PLANS.map((entry) => ({ id: `${entry.kind}-${entry.days}`, label: `${KINDS.find((k) => k.id === entry.kind)?.label}, ${entry.days} days a week`, hint: entry.blurb }));
+  const choose = (nextKind: PlanKind, nextDays: 3 | 4 | 5) => { setKind(nextKind); setDays(nextDays); setDayIndex(0); setNotice(''); };
+  const pick = (id: string) => { const [k, d] = id.split('-'); choose(k as PlanKind, Number(d) as 3 | 4 | 5); };
+  const title = plan.name[0]!.toUpperCase() + plan.name.slice(1);
+
   return (
-    <section className={`${calcCard} space-y-4`}>
-      <div role="group" aria-label="Type of plan" className="flex flex-wrap gap-2">
-        {KINDS.map((entry) => <button key={entry.id} type="button" aria-pressed={kind === entry.id} onClick={() => { setKind(entry.id); setNotice(''); }} className={chipClass(kind === entry.id)}>{entry.label}</button>)}
+    <section className="min-w-0">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
+        <div className={`order-2 lg:order-1 ${optionsColumn}`}>
+          <MakerSection step={1} title="Quick start: pick a plan" summary={starterSummary(starters, `${kind}-${days}`)} openAlways openOnDesktop rememberAs="weekly-start">
+            <StarterChoices starters={starters} active={`${kind}-${days}`} onPick={pick} />
+          </MakerSection>
+          <MakerSection step={2} title="The week" summary={`${plan.plan.length} days · ${plan.schedule}`} openAlways openOnDesktop rememberAs="weekly-days">
+            <p className="text-sm font-bold text-slate-900">{title}</p>
+            <p className="mt-1 text-xs text-slate-700">{plan.blurb}</p>
+            <p className="mt-1 text-xs text-slate-600"><span className="font-semibold">Train on:</span> {plan.schedule} <span className="font-semibold">Needs:</span> {kindInfo?.blurb}</p>
+            <ol className="mt-3 grid gap-2 sm:grid-cols-2">
+              {plan.plan.map((entry, index) => (
+                <li key={entry.title}>
+                  <button type="button" aria-pressed={entry === day} onClick={() => setDayIndex(index)} className={`h-full w-full rounded-lg border p-3 text-left ${entry === day ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                    <span className="block text-sm font-bold text-slate-900">{entry.title}</span>
+                    <span className="block text-xs text-slate-600">{entry.focus} · about {dayMinutes(entry, kind)} min</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </MakerSection>
+          <MakerSection step={3} title="Type and days" summary={`${kindInfo?.label} · ${days} days a week`} openOnDesktop rememberAs="weekly-kind">
+            <div className="space-y-3">
+              <ChoiceButtons label="Type of plan" value={kind} onChange={(v) => choose(v as PlanKind, days)} options={KINDS.map((entry) => ({ value: entry.id, label: entry.label }))} />
+              <ChoiceButtons label="Days per week" value={String(days)} onChange={(v) => choose(kind, Number(v) as 3 | 4 | 5)} options={[3, 4, 5].map((count) => ({ value: String(count), label: `${count} days a week` }))} />
+            </div>
+          </MakerSection>
+          <ToolNotes folded items={[
+            'The plans never change, so you can follow the same week after week.',
+            'Show this day on a screen opens the Workout Planner with the day filled in. It replaces the plan saved there.',
+            'Start light, keep good form, stop if anything hurts and check with a doctor first if you have a health condition.',
+            'The home plans use body weight and a pair of dumbbells, so a few moves such as calf raises and curls need them.',
+          ]} />
+        </div>
+        <div className="order-1 min-w-0 lg:order-2">
+          <MakerPreview
+            size={`${day.title} · about ${dayMinutes(day, kind)} min`}
+            actions={<button type="button" onClick={() => show(day)} className={panelMain}><MonitorPlay className="h-4 w-4" aria-hidden="true" />Show this day on a screen</button>}
+            extras={<>
+              <button type="button" onClick={() => void copy(dayToText(plan, day), `Copied ${day.title}.`)} className={actionButton}><Copy className="h-4 w-4" aria-hidden="true" />Copy this day</button>
+              <button type="button" onClick={() => void copy(planToText(plan), 'Copied the whole week. Paste it into a chat or a note.')} className={actionButton}><Copy className="h-4 w-4" aria-hidden="true" />Copy the week</button>
+            </>}
+          >
+            <p className="text-xs text-slate-600">{day.focus}</p>
+            <div className="max-h-[calc(100vh-22rem)] overflow-y-auto">
+              <Part label="Warm-up" moves={day.warmup} />
+              <Part label="Main" moves={day.main} />
+              <Part label="Cool-down" moves={day.cooldown} />
+            </div>
+            {notice && <p role="status" className="rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-800">{notice}</p>}
+          </MakerPreview>
+        </div>
       </div>
-      <div role="group" aria-label="Days per week" className="flex flex-wrap gap-2">
-        {([3, 4, 5] as const).map((count) => <button key={count} type="button" aria-pressed={days === count} onClick={() => { setDays(count); setNotice(''); }} className={chipClass(days === count)}>{count} days a week</button>)}
-      </div>
-
-      <div className="rounded-xl bg-slate-50 p-3">
-        <h2 className="text-base font-bold text-slate-900">{plan.name[0].toUpperCase() + plan.name.slice(1)}</h2>
-        <p className="mt-1 text-sm text-slate-700">{plan.blurb}</p>
-        <p className="mt-1 text-xs text-slate-600"><span className="font-semibold">Train on:</span> {plan.schedule} <span className="font-semibold">Needs:</span> {kindInfo?.blurb}</p>
-        <button type="button" onClick={() => void copy(planToText(plan), 'Copied the whole week. Paste it into a chat or a note.')} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-300 px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50"><Copy className="h-4 w-4" aria-hidden="true" />Copy the whole week as text</button>
-      </div>
-
-      {notice && <p role="status" className="rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-800">{notice}</p>}
-
-      <ol className="space-y-3">
-        {plan.plan.map((day) => (
-          <li key={day.title}>
-            <details className="group rounded-xl border border-slate-200 bg-white" open={day === plan.plan[0]}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-3 [&::-webkit-details-marker]:hidden">
-                <span>
-                  <span className="block text-sm font-bold text-slate-900">{day.title}</span>
-                  <span className="block text-xs text-slate-600">{day.focus} · about {dayMinutes(day, kind)} min</span>
-                </span>
-                <span aria-hidden="true" className="text-lg font-bold text-orange-700 transition group-open:rotate-45">+</span>
-              </summary>
-              <div className="border-t border-slate-100 px-3 pb-3">
-                <Part label="Warm-up" moves={day.warmup} />
-                <Part label="Main" moves={day.main} />
-                <Part label="Cool-down" moves={day.cooldown} />
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" onClick={() => show(day)} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-600 px-4 py-2 text-sm font-bold text-white hover:bg-orange-700"><MonitorPlay className="h-4 w-4" aria-hidden="true" />Show this day on a screen</button>
-                  <button type="button" onClick={() => void copy(dayToText(plan, day), `Copied ${day.title}.`)} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-300 px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50"><Copy className="h-4 w-4" aria-hidden="true" />Copy this day</button>
-                </div>
-                <p className="mt-2 text-xs text-slate-500">Opens the Workout Planner with this day filled in. It replaces the plan saved there.</p>
-              </div>
-            </details>
-          </li>
-        ))}
-      </ol>
-
-      <Note>The plans never change, so you can follow the same week after week. Start light, keep good form, stop if anything hurts and check with a doctor first if you have a health condition. The home plans use body weight and a pair of dumbbells, so a few moves such as calf raises and curls need them.</Note>
     </section>
   );
 };

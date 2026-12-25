@@ -134,7 +134,7 @@ export const MenuBoard: React.FC = () => {
             <MakerSection step={2} title="Items" summary={`${items.length} ${items.length === 1 ? 'item' : 'items'}`} openOnDesktop rememberAs="menu-items">
               <div className="space-y-2">
                 <RowsEditor bare title="Items" columns={COLUMNS} rows={saved.rows} onChange={(rows) => { update({ rows }); setActive(null); }} blank={{ section: '', icon: '', name: '', price: '', note: '', image: '' }} addLabel="Add an item" empty="No items yet. Pick a ready board above, add an item, or paste many at once." bulk={{ keys: ['name', 'price', 'note'], hint: 'One item per line: name | price | note. Items you paste go in no section, so set the Section afterwards if you use sections.', example: 'Masala chai | 20\nSamosa | 15 | Served hot' }} />
-                <p className="text-[11px] text-stone-500">Tip: each Section gets its own screen. A picture shows in place of the icon; on Picture cards pictures are shown big.</p>
+                <p className="text-xs text-stone-500">Tip: each Section gets its own screen. A picture shows in place of the icon; on Picture cards pictures are shown big.</p>
               </div>
             </MakerSection>
           </div>
@@ -145,7 +145,7 @@ export const MenuBoard: React.FC = () => {
                   <label key={entry.id} className={`cursor-pointer rounded-xl border p-2.5 transition ${saved.layout === entry.id ? 'border-orange-700 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
                     <input type="radio" name="menu-layout" value={entry.id} checked={saved.layout === entry.id} onChange={() => update({ layout: entry.id })} className="sr-only" />
                     <span className="block text-sm font-bold text-stone-900">{entry.label}</span>
-                    <span className="mt-0.5 block text-[11px] leading-4 text-stone-600">{entry.blurb}</span>
+                    <span className="mt-0.5 block text-xs leading-4 text-stone-600">{entry.blurb}</span>
                   </label>
                 ))}
               </div>
@@ -156,7 +156,7 @@ export const MenuBoard: React.FC = () => {
                   <p className="text-xs font-bold text-stone-700">Background picture (optional, shown faded)</p>
                   <span className="inline-flex flex-wrap items-center gap-2">
                     <PictureButton image={saved.backdrop || undefined} label="Add a background picture" onPick={(image) => { update({ backdrop: image ?? '' }); setPictureError(''); }} onError={setPictureError} />
-                    {saved.backdrop && <button type="button" onClick={() => update({ backdrop: '' })} className="text-[11px] font-semibold text-stone-600 underline">Remove</button>}
+                    {saved.backdrop && <button type="button" onClick={() => update({ backdrop: '' })} className="text-xs font-semibold text-stone-600 underline">Remove</button>}
                   </span>
                   {pictureError && <p role="alert" className="text-xs font-semibold text-red-700">{pictureError}</p>}
                 </div>

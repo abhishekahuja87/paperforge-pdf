@@ -2,9 +2,17 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ColorField } from '../../common/ColorPicker';
 import { ClipboardPaste, Download, Undo2 } from 'lucide-react';
 import { FileDropZone } from '../../common/FileDropZone';
-import { Note } from '../../common/CalcKit';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
-import { Toggle, card, heading } from '../../common/PanelKit';
+import { Toggle } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import { ToolNotes } from '../../common/ToolNotes';
+import { ConfirmButton } from '../shared/ConfirmButton';
+import { MediaLayout, MediaPanel, MediaStartCard, mediaSecond } from '../media/MediaLayout';
+import { panelMain } from '../devtools/DevLayout';
+import { UploadNote } from '../../common/UploadNote';
+import { samplePhotoFile } from '../../../lib/images/samplePhoto';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { MAX_PIXELS, exportSize, paintRegions, rectFromPoints, type RedactStyle, type Region } from '../../../lib/privacy/redact';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { saveBlob } from '../../../lib/images/canvas';
@@ -34,6 +42,7 @@ const small = 'inline-flex min-h-10 items-center gap-1.5 rounded-lg border borde
 
 export const ScreenshotRedactor: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const resultRef = useRef<HTMLCanvasElement>(null);
   const [source, setSource] = useState<Source | null>(null);
   const [regions, setRegions] = useState<Region[]>([]);
   const [style, setStyle] = useState<RedactStyle>('solid');
@@ -111,6 +120,20 @@ export const ScreenshotRedactor: React.FC = () => {
     }
   }, [source, regions, drag]);
 
+  // The clean result (no drag outline) for the panel, drawn small.
+  useEffect(() => {
+    const canvas = resultRef.current;
+    if (!canvas || !source) return;
+    const flat = document.createElement('canvas');
+    flat.width = source.width; flat.height = source.height;
+    const fctx = flat.getContext('2d');
+    if (!fctx) return;
+    paintRegions(fctx, source.bitmap, source.width, source.height, regions);
+    const scale = Math.min(1, 640 / Math.max(source.width, source.height));
+    canvas.width = Math.round(source.width * scale); canvas.height = Math.round(source.height * scale);
+    canvas.getContext('2d')?.drawImage(flat, 0, 0, canvas.width, canvas.height);
+  }, [source, regions]);
+
   const point = (event: React.PointerEvent<HTMLCanvasElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     return { x: ((event.clientX - rect.left) / rect.width) * (source?.width ?? 1), y: ((event.clientY - rect.top) / rect.height) * (source?.height ?? 1) };
@@ -175,100 +198,118 @@ export const ScreenshotRedactor: React.FC = () => {
 
   const undo = () => setRegions((current) => current.slice(0, -1));
 
+  const active = STARTERS.redact.find((item) => item.values.style === style && (style === 'pixelate' || item.values.color.toLowerCase() === color.toLowerCase()))?.id ?? '';
+  const pick = (id: string) => { const item = STARTERS.redact.find((entry) => entry.id === id); if (item) { setStyle(item.values.style as RedactStyle); setColor(item.values.color); } };
+  const startAgain = () => { setSource(null); setRegions([]); setMessage(''); pick('solid'); setDrawMode(true); setFormat('png'); setLongSide('0'); };
+  const trySample = async () => { const file = await samplePhotoFile(0, 'sample-photo.jpg'); await load(file, file.name); };
+
   if (!source) {
     return (
-      <div className="space-y-4">
-        <div className={card}>
-          <h2 className={heading}>Add a screenshot or photo</h2>
-          <div className="mt-3">
-            <FileDropZone accept="image/*" onFiles={(files) => void load(files[0]!, files[0]!.name)} />
-          </div>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => void pasteButton()} className={small}><ClipboardPaste className="h-4 w-4" aria-hidden="true" />Paste from clipboard</button>
-            <span className="text-xs text-slate-500">or press Ctrl+V (Cmd+V on Mac) anywhere on this page.</span>
-          </div>
+      <MediaStartCard>
+        <FileDropZone accept="image/*" onFiles={(files) => void load(files[0]!, files[0]!.name)} onSample={() => void trySample()} sampleLabel="No screenshot handy? Try a sample photo" />
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <button type="button" onClick={() => void pasteButton()} className={small}><ClipboardPaste className="h-4 w-4" aria-hidden="true" />Paste from clipboard</button>
+          <span className="text-xs text-slate-500">or press Ctrl+V (Cmd+V on Mac) anywhere on this page.</span>
         </div>
-        {message && <Note>{message}</Note>}
-      </div>
+        {message && <p role="alert" className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">{message}</p>}
+        <UploadNote>Your picture is edited in this browser and never uploaded.</UploadNote>
+      </MediaStartCard>
     );
   }
 
+  const boxes = `${regions.length} box${regions.length === 1 ? '' : 'es'}`;
   return (
-    <div className="space-y-4">
-      <div className={card}>
-        <h2 className={heading}>Draw over what to hide</h2>
-        <p className="mt-1 text-xs text-slate-600">Drag on the picture to add a box. Each box permanently replaces the pixels under it when you save.</p>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <div>
-            <p className="mb-1.5 text-xs font-semibold text-slate-700">Style of new boxes</p>
-            <ChoiceButtons label="Redaction style" value={style} onChange={(v) => setStyle(v as RedactStyle)} options={[{ value: 'solid', label: 'Solid box (safest)' }, { value: 'pixelate', label: 'Pixelate' }]} />
+    <MediaLayout
+      options={<>
+        <MakerSection step={1} title="Quick start: what are you hiding?" summary={starterSummary(STARTERS.redact, active)} openAlways openOnDesktop rememberAs="redact-start">
+          <StarterChoices starters={STARTERS.redact} active={active} onPick={pick} />
+        </MakerSection>
+        <MakerSection step={2} title="Draw over what to hide" summary={boxes} openAlways openOnDesktop rememberAs="redact-draw">
+          <p className="text-xs text-slate-600">Drag on the picture to add a box. Each box permanently replaces the pixels under it when you save.</p>
+          <div className="mt-3 overflow-hidden rounded-lg border border-slate-200 bg-white p-2">
+            <canvas
+              ref={canvasRef}
+              aria-label="Image being redacted. Drag to add a box."
+              onPointerDown={onDown}
+              onPointerMove={onMove}
+              onPointerUp={onUp}
+              onPointerCancel={() => setDrag(null)}
+              style={{ touchAction: drawMode ? 'none' : 'auto', cursor: drawMode ? 'crosshair' : 'default', maxHeight: '75vh' }}
+              className="mx-auto block h-auto max-w-full rounded bg-white object-contain"
+            />
           </div>
-          {style === 'solid' && (
-            <label className="block text-xs font-semibold text-slate-700">Box colour
-              <ColorField value={color} onChange={setColor} label="Box colour" className="mt-1.5 block h-10 w-24" />
-            </label>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <button type="button" onClick={undo} disabled={regions.length === 0} className={small}><Undo2 className="h-4 w-4" aria-hidden="true" />Undo last box</button>
+            <button type="button" onClick={() => setRegions([])} disabled={regions.length === 0} className={small}>Remove all boxes</button>
+            <button type="button" onClick={() => { setSource(null); setRegions([]); setMessage(''); }} className={small}>Use a different image</button>
+          </div>
+          {regions.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {regions.map((r, i) => (
+                <li key={r.id}>
+                  <button type="button" onClick={() => setRegions((current) => current.filter((x) => x.id !== r.id))} className="inline-flex min-h-10 items-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-red-50" aria-label={`Remove box ${i + 1}`}>
+                    {i + 1}. {r.style === 'solid' ? 'Solid' : 'Pixelate'} ✕
+                  </button>
+                </li>
+              ))}
+            </ul>
           )}
-        </div>
-        <div className="mt-3"><Toggle label="Draw mode" checked={drawMode} onChange={setDrawMode} hint="Turn off to scroll or zoom the page with your finger instead of drawing." /></div>
-      </div>
-
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-2">
-        <canvas
-          ref={canvasRef}
-          aria-label="Image being redacted. Drag to add a box."
-          onPointerDown={onDown}
-          onPointerMove={onMove}
-          onPointerUp={onUp}
-          onPointerCancel={() => setDrag(null)}
-          style={{ touchAction: drawMode ? 'none' : 'auto', cursor: drawMode ? 'crosshair' : 'default', maxHeight: '75vh' }}
-          className="mx-auto block h-auto max-w-full rounded bg-white object-contain"
-        />
-      </div>
-
-      <div className={card}>
-        <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={undo} disabled={regions.length === 0} className={small}><Undo2 className="h-4 w-4" aria-hidden="true" />Undo last box</button>
-          <button type="button" onClick={() => setRegions([])} disabled={regions.length === 0} className={small}>Remove all boxes</button>
-          <button type="button" onClick={() => { setSource(null); setRegions([]); setMessage(''); }} className={small}>Use a different image</button>
-          <span className="text-xs text-slate-500">{regions.length} box{regions.length === 1 ? '' : 'es'}</span>
-        </div>
-        {regions.length > 0 && (
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {regions.map((r, i) => (
-              <li key={r.id}>
-                <button type="button" onClick={() => setRegions((current) => current.filter((x) => x.id !== r.id))} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700 hover:bg-red-50" aria-label={`Remove box ${i + 1}`}>
-                  {i + 1}. {r.style === 'solid' ? 'Solid' : 'Pixelate'} ✕
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-
-      <div className={card}>
-        <h2 className={heading}>Save the result</h2>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <div>
-            <p className="mb-1.5 text-xs font-semibold text-slate-700">File type</p>
-            <ChoiceButtons label="Output file type" value={format} onChange={(v) => setFormat(v as 'png' | 'jpg')} options={[{ value: 'png', label: 'PNG (sharp text)' }, { value: 'jpg', label: 'JPG (smaller)' }]} />
+        </MakerSection>
+        <MakerSection step={3} title="Style of new boxes" summary={`${style === 'solid' ? 'Solid box' : 'Pixelate'}${drawMode ? '' : ' · draw mode off'}`} openOnDesktop rememberAs="redact-style">
+          <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+            <div>
+              <p className="mb-1.5 text-xs font-semibold text-slate-700">Style of new boxes</p>
+              <ChoiceButtons label="Redaction style" value={style} onChange={(v) => setStyle(v as RedactStyle)} options={[{ value: 'solid', label: 'Solid box (safest)' }, { value: 'pixelate', label: 'Pixelate' }]} />
+            </div>
+            {style === 'solid' && (
+              <label className="block text-xs font-semibold text-slate-700">Box colour
+                <ColorField value={color} onChange={setColor} label="Box colour" className="mt-1.5 block h-10 w-24" />
+              </label>
+            )}
           </div>
-          <label className="block text-xs font-semibold text-slate-700">Size
-            <select value={longSide} onChange={(e) => setLongSide(e.target.value)} className={fieldClass}>
-              <option value="0">Original size ({source.width} × {source.height})</option>
-              <option value="2048">Longest side 2048 px</option>
-              <option value="1280">Longest side 1280 px</option>
-            </select>
-          </label>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button type="button" onClick={() => void download()} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-orange-700 px-4 py-2 text-xs font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download</button>
-          <ShareFileButton className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-orange-300 bg-white px-4 py-2 text-xs font-bold text-orange-800 hover:bg-orange-50" getFile={async () => { const blob = await toBlob(); return blob && source ? toFile(blob, generateFileName('redacted', format, { base: source.name })) : null; }} />
-          <button type="button" onClick={() => void copy()} className={small}>Copy image</button>
-        </div>
-        <p className="mt-3 text-xs text-slate-500">The saved file is drawn fresh from the pixels, so camera, location and device details stored in the original are not carried over. A solid box is the safest choice for passwords, card numbers and codes; pixelation here uses very large blocks, and a light blur is deliberately not offered because it can be partly reversed.</p>
-      </div>
-      {message && <Note>{message}</Note>}
-    </div>
+          <div className="mt-3"><Toggle label="Draw mode" checked={drawMode} onChange={setDrawMode} hint="Turn off to scroll or zoom the page with your finger instead of drawing." /></div>
+        </MakerSection>
+        <MakerSection step={4} title="File type and size" summary={`${format.toUpperCase()} · ${longSide === '0' ? 'original size' : `longest side ${longSide} px`}`} openOnDesktop rememberAs="redact-save">
+          <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+            <div>
+              <p className="mb-1.5 text-xs font-semibold text-slate-700">File type</p>
+              <ChoiceButtons label="Output file type" value={format} onChange={(v) => setFormat(v as 'png' | 'jpg')} options={[{ value: 'png', label: 'PNG (sharp text)' }, { value: 'jpg', label: 'JPG (smaller)' }]} />
+            </div>
+            <label className="block text-xs font-semibold text-slate-700">Size
+              <select value={longSide} onChange={(e) => setLongSide(e.target.value)} className={fieldClass}>
+                <option value="0">Original size ({source.width} × {source.height})</option>
+                <option value="2048">Longest side 2048 px</option>
+                <option value="1280">Longest side 1280 px</option>
+              </select>
+            </label>
+          </div>
+        </MakerSection>
+        <ToolNotes folded items={[
+          'The saved file is drawn fresh from the pixels, so camera, location and device details stored in the original are not carried over.',
+          'A solid box is the safest choice for passwords, card numbers and codes; pixelation here uses very large blocks, and a light blur is deliberately not offered because it can be partly reversed.',
+          'Your picture is edited in this browser and never uploaded.',
+        ]} />
+      </>}
+      panel={(
+        <MediaPanel
+          title="Your result"
+          status={boxes}
+          error={message || undefined}
+          action={<button type="button" onClick={() => void download()} className={panelMain}><Download className="h-4 w-4" aria-hidden="true" />Download {format.toUpperCase()}</button>}
+          extras={(
+            <div className="flex flex-wrap items-center gap-2">
+              <ShareFileButton iconOnly className={mediaSecond} getFile={async () => { const blob = await toBlob(); return blob && source ? toFile(blob, generateFileName('redacted', format, { base: source.name })) : null; }} />
+              <button type="button" onClick={() => void copy()} className={mediaSecond}>Copy image</button>
+              <span className="ml-auto"><ConfirmButton label="Start again" onConfirm={startAgain} /></span>
+            </div>
+          )}
+        >
+          <div className="flex min-h-48 items-center justify-center">
+            <canvas ref={resultRef} aria-label="The redacted picture as it will be saved" className="mx-auto block h-auto max-h-[calc(100vh-22rem)] w-auto max-w-full rounded border border-slate-200" />
+          </div>
+        </MediaPanel>
+      )}
+    />
   );
 };
 

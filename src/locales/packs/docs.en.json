@@ -2,20 +2,20 @@
   "guideSteps": {
     "signature-maker": [
       [
-        "Draw or type",
-        "Choose Draw it and sign with your finger or mouse, or choose Type it and enter your name in a handwriting style."
+        "Pick a starter",
+        "Choose See-through PNG, White background, or Exam form 140 × 60 px. The starter sets the background and the picture size."
       ],
       [
-        "Pick the ink",
-        "Choose black, blue, dark red or green, and the pen thickness. Undo or clear and try again until you like it."
+        "Draw or type",
+        "Choose Draw it and sign with your finger or mouse, or choose Type it and enter your name in a handwriting style. Pick the ink and pen thickness; undo or clear until you like it."
       ],
       [
         "Check the preview",
-        "The preview shows your signature trimmed to the ink on a checkered see-through background."
+        "The preview on the right shows the signature as it will be saved: see-through on a checkered background, or on white at the size you chose."
       ],
       [
         "Download",
-        "Download the PNG, with a see-through or white background, and add it to a form, document or the Sign PDF tool."
+        "Download the PNG or share it, and add it to a form, document or the Sign PDF tool."
       ]
     ],
     "sign-pdf": [
@@ -57,15 +57,15 @@
     "passport-photo-sheet-maker": [
       [
         "Choose your photo",
-        "Choose a clear, straight-on photo with a plain background and even light."
+        "Choose a clear, straight-on photo with a plain background and even light, or take one with the camera."
       ],
       [
-        "Size and crop",
-        "Pick 35 x 45 mm, 2 x 2 inch, 30 x 40 mm, 25 x 35 mm or your own size, then zoom and move the photo inside the frame."
+        "Pick a starter",
+        "India passport 35 × 45 mm, US passport 2 × 2 inch, stamp size on A4 or passport size on A4. You can still change the photo size and paper in steps 3 and 4."
       ],
       [
-        "Choose the sheet",
-        "Pick 4 x 6 inch, 5 x 7 inch or A4 paper and how many copies. The sheet preview shows the layout and cut lines."
+        "Crop",
+        "Zoom and move the photo inside the frame, with the face guide to line it up. The sheet preview on the right shows every copy and the cut lines."
       ],
       [
         "Download and print",
@@ -78,52 +78,52 @@
         "Choose the picture you want to spread across the grid."
       ],
       [
-        "Set the grid",
-        "Pick up to 5 columns and 5 rows, and choose square, portrait or keep-the-picture-shape pieces."
+        "Pick a starter",
+        "3 × 3 squares, 3 × 3 portrait, 3 × 2, a swipe panorama or one row of three. Change the columns, rows and piece shape in step 2."
       ],
       [
         "Zoom and move",
-        "Zoom and move the picture until the part you want sits across the grid. The preview shows the lines and post order."
+        "Zoom and move the picture until the part you want sits across the grid. The preview on the right shows the lines and post order."
       ],
       [
         "Download the zip",
-        "Download all pieces as one zip. Post them from number 1 to the highest number."
+        "Download or share all pieces as one zip. Post them from number 1 to the highest number."
       ]
     ],
     "photo-collage-maker": [
       [
         "Add photos",
-        "Choose between two and nine photos. Move them earlier or later to change the order."
+        "Choose between two and nine photos. Move them earlier or later to change the order, or add and remove photos."
       ],
       [
-        "Choose the layout",
-        "Pick an even grid or one big photo, and a size for a square post, a story, or A4 portrait or landscape."
+        "Pick a starter",
+        "Square post, story with one big photo, edge to edge, soft and rounded, or print on A4. A starter sets the size, layout, gaps and corners."
       ],
       [
         "Style it",
-        "Set the space between photos, rounded corners and the background colour. The preview updates as you go."
+        "Change the size, layout, space between photos, rounded corners and background colour. The preview on the right updates as you go."
       ],
       [
         "Download",
-        "Download the collage as a JPG for sharing or a PNG for the best quality."
+        "Download the collage as a JPG for sharing or a PNG for the best quality, or share it straight from the page."
       ]
     ],
     "secret-santa-generator": [
       [
-        "Enter the names",
-        "Type each person on a new line. You need at least three different names."
+        "Pick a starter",
+        "Quick start fills a family of six with one couple who must not draw each other, an office party or four friends. Replace the sample names with your own."
       ],
       [
-        "Add rules",
-        "Optionally add pairs who must not draw each other, such as a couple, and a gift budget."
+        "Enter the names and rules",
+        "Type each person on a new line; you need at least three. Add pairs who must not draw each other, and an event name and gift budget if you like."
       ],
       [
         "Draw",
-        "Press Draw the names. The draw happens on your phone and nobody sees the result yet."
+        "Press Draw the names in the panel. The draw happens on your phone and nobody sees the result yet."
       ],
       [
         "Pass the phone",
-        "Each person taps their own name, sees who they got, then hides it. Each name opens only once."
+        "Each person taps their own name, sees who they got, then hides it. Each name opens only once. Changing the names drops the old draw."
       ]
     ],
     "stamp-maker": [

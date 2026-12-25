@@ -1,14 +1,19 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Download, FileDown } from 'lucide-react';
-import { Note } from '../../common/CalcKit';
+import { FileDown } from 'lucide-react';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
-import { Slider, Toggle, card, heading } from '../../common/PanelKit';
+import { Slider, Toggle } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { MakerActions, MakerPreview, actionButton, joinedIconButton } from '../../common/MakerPreview';
+import { optionsColumn } from '../../common/MakerColumns';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import { ToolNotes } from '../../common/ToolNotes';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { drawBarcode, encodeCode128, encodeEan13, type Barcode } from '../../../lib/toolkit/barcode';
 import { canvasToBlob, makeCanvas, saveBlob } from '../../../lib/images/canvas';
 import { generateFileName } from '../../../lib/pdf/naming';
 import { pdfBlob } from '../../../lib/pdf/toBlob';
 import { toFile } from '../../../lib/share/shareFile';
-import { ShareFileButton, shareFileLargeClass } from '../../common/ShareFileButton';
+import { ShareFileButton } from '../../common/ShareFileButton';
 
 type Kind = 'code128' | 'ean13';
 const SHEETS: Record<string, { cols: number; rows: number; label: string }> = {
@@ -16,6 +21,9 @@ const SHEETS: Record<string, { cols: number; rows: number; label: string }> = {
   '21': { cols: 3, rows: 7, label: '21 labels (3 x 7)' },
   '12': { cols: 2, rows: 6, label: '12 big labels (2 x 6)' },
 };
+
+/** What the preview shows before anything is typed. Downloads stay off until the code is your own. */
+const SAMPLE: Record<Kind, string> = { code128: 'SKU-1042', ean13: '400638133393' };
 
 /** Barcodes for shelves, bags and files: Code 128 for any text, EAN-13 for retail numbers. PNG or a sheet of labels to print. */
 export const BarcodeMaker: React.FC = () => {
@@ -28,10 +36,19 @@ export const BarcodeMaker: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
 
+  const isSample = !value.trim();
+  const used = isSample ? SAMPLE[kind] : value;
+  const chooseKind = (next: string) => { if (next !== kind) { setKind(next as Kind); setValue(''); } };
+  const now = { kind, height: String(height), showText: showText ? 'yes' : 'no', sheet };
+  const active = STARTERS.barcode.find((item) => Object.entries(item.values).every(([key, v]) => now[key as keyof typeof now] === v))?.id ?? '';
+  const pick = (id: string) => {
+    const item = STARTERS.barcode.find((entry) => entry.id === id);
+    if (!item) return;
+    chooseKind(item.values.kind); setHeight(Number(item.values.height)); setShowText(item.values.showText === 'yes'); setSheet(item.values.sheet);
+  };
   const built = useMemo<{ code: Barcode | null; error: string }>(() => {
-    if (!value.trim()) return { code: null, error: '' };
-    try { return { code: kind === 'ean13' ? encodeEan13(value) : encodeCode128(value.trim()), error: '' }; } catch (e) { return { code: null, error: e instanceof Error ? e.message : 'Check the value.' }; }
-  }, [kind, value]);
+    try { return { code: kind === 'ean13' ? encodeEan13(used) : encodeCode128(used.trim()), error: '' }; } catch (e) { return { code: null, error: e instanceof Error ? e.message : 'Check the value.' }; }
+  }, [kind, used]);
 
   useEffect(() => {
     const el = canvas.current;
@@ -44,10 +61,10 @@ export const BarcodeMaker: React.FC = () => {
     return canvasToBlob(el, 'image/png');
   };
 
-  const downloadPng = async () => { if (built.code) saveBlob(await png(4), generateFileName('barcode', 'png', { base: built.code.label })); };
+  const downloadPng = async () => { if (built.code && !isSample) saveBlob(await png(4), generateFileName('barcode', 'png', { base: built.code.label })); };
 
   const downloadSheet = async () => {
-    if (!built.code) return;
+    if (!built.code || isSample) return;
     setBusy(true);
     try {
       const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib');
@@ -79,40 +96,67 @@ export const BarcodeMaker: React.FC = () => {
     } finally { setBusy(false); }
   };
 
+  const ready = Boolean(built.code) && !isSample;
   return (
-    <section className="mx-auto min-w-0 space-y-4">
-      <div className={`${card} space-y-3`}>
-        <h2 className={heading}>1. What to encode</h2>
-        <ChoiceButtons label="Barcode type" value={kind} onChange={(v) => { setKind(v as Kind); setValue(''); }} options={[{ value: 'code128', label: 'Code 128 (any text)' }, { value: 'ean13', label: 'EAN-13 (retail number)' }]} />
-        <label className="block text-xs font-semibold text-slate-700">{kind === 'ean13' ? 'Number (12 or 13 digits)' : 'Text or number'}
-          <input value={value} onChange={(event) => setValue(kind === 'ean13' ? event.target.value.replace(/[^\d\s]/g, '') : event.target.value)} inputMode={kind === 'ean13' ? 'numeric' : 'text'} placeholder={kind === 'ean13' ? '400638133393' : 'SKU-1042'} className={fieldClass} />
-        </label>
-        {built.error && <p role="status" className="text-xs text-red-700">{built.error}</p>}
+    <section className="min-w-0">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
+        <div className={optionsColumn}>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(STARTERS.barcode, active)} openAlways openOnDesktop rememberAs="barcode-start">
+            <StarterChoices starters={STARTERS.barcode} active={active} onPick={pick} />
+          </MakerSection>
+          <MakerSection step={2} title="What to encode" summary={value.trim() ? `${kind === 'ean13' ? 'EAN-13' : 'Code 128'} · ${value.trim()}` : 'Not added yet'} openAlways openOnDesktop rememberAs="barcode-value">
+            <div className="space-y-3">
+              <ChoiceButtons label="Barcode type" value={kind} onChange={chooseKind} options={[{ value: 'code128', label: 'Code 128 (any text)' }, { value: 'ean13', label: 'EAN-13 (retail number)' }]} />
+              <label className="block text-xs font-semibold text-slate-700">{kind === 'ean13' ? 'Number (12 or 13 digits)' : 'Text or number'}
+                <input value={value} onChange={(event) => setValue(event.target.value)} inputMode={kind === 'ean13' ? 'numeric' : 'text'} placeholder={SAMPLE[kind]} className={fieldClass} />
+              </label>
+              {kind === 'ean13' && <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">EAN-13 numbers for products sold in shops are issued through GS1. Use your own numbers here only for internal or pretend products; use Code 128 for shelf, stock and file labels.</p>}
+              {built.error && <p role="status" className="text-xs text-red-700">{built.error}</p>}
+            </div>
+          </MakerSection>
+          <MakerSection step={3} title="Look" summary={`${height} px bars · ${showText ? 'number shown' : 'bars only'}`} openOnDesktop rememberAs="barcode-look">
+            <div className="space-y-3">
+              <Slider label="Bar height" value={height} min={50} max={160} step={5} unit="px" onChange={setHeight} />
+              <Toggle label="Show the number under the bars" checked={showText} onChange={setShowText} />
+            </div>
+          </MakerSection>
+          <MakerSection step={4} title="A sheet of labels to print" summary={`${SHEETS[sheet]!.label}${title.trim() ? ` · ${title.trim()}` : ''}`} openOnDesktop rememberAs="barcode-sheet">
+            <div className="space-y-3">
+              <label className="block text-xs font-semibold text-slate-700">Name or price on each label (optional)
+                <input value={title} maxLength={40} onChange={(event) => setTitle(event.target.value)} placeholder="Basmati rice 1 kg" className={fieldClass} />
+              </label>
+              <ChoiceButtons label="Labels per A4 sheet" value={sheet} onChange={setSheet} options={Object.entries(SHEETS).map(([key, item]) => ({ value: key, label: item.label }))} />
+            </div>
+          </MakerSection>
+          <ToolNotes folded items={[
+            'Print the label sheet at 100% (actual size) on plain paper or label sheets, then test one with a scanner before you print a full roll.',
+            'Code 128 takes letters, numbers and symbols; EAN-13 takes 12 digits and works out the 13th (the check digit) itself.',
+            'Everything is made in this browser. Nothing you type is uploaded or saved.',
+          ]} />
+        </div>
+
+        <div className="order-1 min-w-0 lg:order-2">
+          <MakerPreview
+            size={kind === 'ean13' ? 'EAN-13' : 'Code 128'}
+            actions={(
+              <MakerActions
+                onDownload={() => void downloadPng()}
+                disabled={!ready}
+                mainLabel="Download PNG"
+                share={<ShareFileButton iconOnly className={joinedIconButton} getFile={async () => (built.code && ready ? toFile(await png(4), generateFileName('barcode', 'png', { base: built.code.label })) : null)} />}
+              />
+            )}
+            extras={<button type="button" disabled={busy || !ready} onClick={() => void downloadSheet()} className={actionButton}><FileDown className="h-4 w-4" aria-hidden="true" />{busy ? 'Making...' : 'Label sheet (PDF)'}</button>}
+          >
+            <div className="relative flex min-h-48 items-center justify-center p-2">
+              {built.code
+                ? <canvas ref={canvas} className={`mx-auto block h-auto max-w-full ${isSample ? 'opacity-40' : ''}`} aria-label={isSample ? 'Sample barcode' : `Barcode for ${built.code.label}`} />
+                : <p className="text-center text-sm text-slate-500">{built.error}</p>}
+              {isSample && built.code && <span className="absolute rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow">Sample: type your code in step 2</span>}
+            </div>
+          </MakerPreview>
+        </div>
       </div>
-
-      {built.code && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>2. Look and download</h2>
-          <Slider label="Bar height" value={height} min={50} max={160} step={5} onChange={setHeight} />
-          <Toggle label="Show the number under the bars" checked={showText} onChange={setShowText} />
-          <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white p-2"><canvas ref={canvas} className="mx-auto block h-auto max-w-full" aria-label={`Barcode for ${built.code.label}`} /></div>
-          <button type="button" onClick={() => void downloadPng()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download PNG</button>
-          <ShareFileButton className={shareFileLargeClass} getFile={async () => (built.code ? toFile(await png(4), generateFileName('barcode', 'png', { base: built.code.label })) : null)} />
-        </div>
-      )}
-
-      {built.code && (
-        <div className={`${card} space-y-3`}>
-          <h2 className={heading}>3. A sheet of labels to print</h2>
-          <label className="block text-xs font-semibold text-slate-700">Name or price on each label (optional)
-            <input value={title} maxLength={40} onChange={(event) => setTitle(event.target.value)} placeholder="Basmati rice 1 kg" className={fieldClass} />
-          </label>
-          <ChoiceButtons label="Labels per A4 sheet" value={sheet} onChange={setSheet} options={Object.entries(SHEETS).map(([value, item]) => ({ value, label: item.label }))} />
-          <button type="button" disabled={busy} onClick={() => void downloadSheet()} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-700 bg-white px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50 disabled:opacity-50"><FileDown className="h-4 w-4" aria-hidden="true" />{busy ? 'Making...' : 'Download label sheet (PDF)'}</button>
-          <p className="text-xs text-slate-500">Print at 100% (actual size) on plain paper or label sheets, then test one with a scanner before you print a full roll.</p>
-        </div>
-      )}
-      <Note>EAN-13 numbers for products sold in shops are issued through GS1, so use EAN-13 for your own pretend or internal numbers only, and Code 128 for shelf, stock and file labels.</Note>
     </section>
   );
 };

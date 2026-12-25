@@ -5,7 +5,7 @@ import { customItem, itemFromExercise, type WorkoutItem } from '../../../lib/fit
 import { ExercisePicker } from '../shared/ExercisePicker';
 
 const FIELD = 'min-h-10 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100';
-const SMALL_BUTTON = 'inline-flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 disabled:opacity-40';
+const SMALL_BUTTON = 'inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 disabled:opacity-40';
 
 interface Props {
   label: string;
@@ -14,10 +14,12 @@ interface Props {
   onChange: (items: WorkoutItem[]) => void;
   /** Which exercise group the picker opens on. */
   startGroup: ExerciseGroup | 'all';
+  /** Show only the list; the planner adds exercises from one shared step. */
+  listOnly?: boolean;
 }
 
 /** One part of the day (warm-up, main workout or cool-down): its list, a picker for the Exercise Library, and a form for your own entries. */
-export const WorkoutBlockEditor: React.FC<Props> = ({ label, hint, items, onChange, startGroup }) => {
+export const WorkoutBlockEditor: React.FC<Props> = ({ label, hint, items, onChange, startGroup, listOnly = false }) => {
   const [ownName, setOwnName] = useState('');
   const [ownNote, setOwnNote] = useState('');
 
@@ -38,14 +40,14 @@ export const WorkoutBlockEditor: React.FC<Props> = ({ label, hint, items, onChan
   };
 
   return (
-    <section className="space-y-2 rounded-2xl border border-stone-200 bg-white/70 p-3 sm:p-4" aria-label={label}>
+    <section className="space-y-2 rounded-lg border border-stone-200 bg-white p-3" aria-label={label}>
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-base font-black tracking-tight text-stone-900">{label} <span className="text-xs font-semibold text-stone-500">({items.length})</span></h3>
+        <h3 className="text-sm font-bold text-stone-900">{label} <span className="text-xs font-semibold text-stone-500">({items.length})</span></h3>
         <p className="text-xs text-stone-500">{hint}</p>
       </div>
 
       {items.length === 0 ? (
-        <p className="rounded-lg bg-stone-50 px-3 py-2 text-xs text-stone-500">Nothing here yet. Pick a quick start above or add exercises below.</p>
+        <p className="rounded-lg bg-stone-50 px-3 py-2 text-xs text-stone-500">Nothing here yet. Pick a starter in step 1 or add exercises in step 3.</p>
       ) : (
         <ol className="space-y-1.5">
           {items.map((item, index) => (
@@ -53,9 +55,9 @@ export const WorkoutBlockEditor: React.FC<Props> = ({ label, hint, items, onChan
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-100 text-xs font-bold text-orange-800">{index + 1}</span>
               {item.exerciseId
                 ? <img src={imageUrl(item.exerciseId, 0)} alt="" width={48} height={32} loading="lazy" className="h-8 w-12 shrink-0 rounded object-cover" />
-                : <span className="flex h-8 w-12 shrink-0 items-center justify-center rounded bg-stone-100 text-[9px] font-semibold text-stone-500">No picture</span>}
+                : <span className="flex h-8 w-12 shrink-0 items-center justify-center rounded bg-stone-100 text-xs font-semibold text-stone-500">No picture</span>}
               <span className="min-w-0 flex-1 basis-32 truncate text-sm font-semibold text-stone-900">{item.name}</span>
-              <input type="text" value={item.detail} onChange={(event) => setDetail(item.key, event.target.value)} placeholder="Sets, reps or a note" aria-label={`Note for ${item.name}`} className={`${FIELD} !min-h-8 basis-40 !py-1 text-xs sm:w-44 sm:flex-none`} />
+              <input type="text" value={item.detail} onChange={(event) => setDetail(item.key, event.target.value)} placeholder="Sets, reps or a note" aria-label={`Note for ${item.name}`} className={`${FIELD} basis-40 text-xs sm:w-44 sm:flex-none`} />
               <span className="flex gap-1">
                 <button type="button" className={SMALL_BUTTON} aria-label={`Move ${item.name} up`} disabled={index === 0} onClick={() => move(index, -1)}><ArrowUp className="h-4 w-4" aria-hidden="true" /></button>
                 <button type="button" className={SMALL_BUTTON} aria-label={`Move ${item.name} down`} disabled={index === items.length - 1} onClick={() => move(index, 1)}><ArrowDown className="h-4 w-4" aria-hidden="true" /></button>
@@ -66,9 +68,9 @@ export const WorkoutBlockEditor: React.FC<Props> = ({ label, hint, items, onChan
         </ol>
       )}
 
-      <ExercisePicker startGroup={startGroup} label={label} onPick={(exercise) => onChange([...items, itemFromExercise(exercise)])} />
+      {!listOnly && <ExercisePicker startGroup={startGroup} label={label} onPick={(exercise) => onChange([...items, itemFromExercise(exercise)])} />}
 
-      <details className="group rounded-xl border border-stone-200 bg-white">
+      {!listOnly && <details className="group rounded-xl border border-stone-200 bg-white">
         <summary className="flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 text-xs font-bold text-orange-800 [&::-webkit-details-marker]:hidden"><Plus className="h-4 w-4" aria-hidden="true" />Add your own (not in the list)</summary>
         <div className="space-y-2 border-t border-stone-200 p-3">
           <p className="text-xs leading-4 text-stone-500">Type any name, for example foam rolling or yoga flow, and a note such as the time or the reason. These show on the slide without a picture.</p>
@@ -78,7 +80,7 @@ export const WorkoutBlockEditor: React.FC<Props> = ({ label, hint, items, onChan
             <button type="button" onClick={addOwn} disabled={ownName.trim() === ''} className="min-h-10 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:bg-stone-300 disabled:text-stone-500">Add</button>
           </div>
         </div>
-      </details>
+      </details>}
     </section>
   );
 };

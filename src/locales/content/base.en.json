@@ -473,15 +473,15 @@
     "image-resizer": [
       [
         "Choose images",
-        "Select one or more PNG, JPG or WebP images."
+        "Select one or more PNG, JPG or WebP images, or try the sample photo."
       ],
       [
-        "Set the limit",
-        "Enter the maximum file size in KB and, if the form needs it, an exact width and height."
+        "Pick the size your form asks for",
+        "Any photo under 100 KB, or a passport, exam photo, signature, stamp or thumbnail size. Change the KB limit or the exact width and height in steps 3 and 4."
       ],
       [
         "Resize and download",
-        "Check the size shown for each result and download the JPG."
+        "Press Resize. Each result shows its size and a tick when it fits; download one or all, or share them."
       ]
     ],
     "generate-sample-pdf": [
@@ -585,29 +585,29 @@
     "image-converter": [
       [
         "Choose images",
-        "Select one or more PNG, JPG or WebP images."
+        "Select one or more PNG, JPG or WebP images, or try the sample photo."
       ],
       [
-        "Choose format",
-        "Select PNG, JPG or WebP and adjust quality for JPG or WebP."
+        "Pick a starter",
+        "WebP for the web, JPG for everywhere, PNG for screenshots or a small JPG. Change the format and quality in step 3."
       ],
       [
         "Convert and save",
-        "Review dimensions and sizes, then download each image."
+        "Press Convert, review the new sizes, then download or share each image."
       ]
     ],
     "image-compressor": [
       [
         "Choose images",
-        "Select one or more PNG, JPG or WebP images."
+        "Select one or more PNG, JPG or WebP images, or try the sample photo."
       ],
       [
-        "Set size and quality",
-        "Choose format and quality, and optionally limit the maximum dimension."
+        "Pick a starter",
+        "Lighter at the same size, ready to share, for a website, for a form, or best quality. Change the format, quality and largest side in step 3."
       ],
       [
         "Compare and download",
-        "Review each result’s size and download the files you want to keep."
+        "Press Compress, review each result's size and download or share the files you want to keep."
       ]
     ],
     "json-formatter": [
@@ -853,6 +853,10 @@
         [
           "What does the working-hours column mean?",
           "It says whether the converted time is between 9 am and 6 pm in that place, as a quick guide for scheduling a meeting."
+        ],
+        [
+          "Can I compare India with the US, the Gulf or Europe in one tap?",
+          "Yes. Quick start fills in the zones for India and the world, India and the US, India, UK and Europe, India and the Gulf, or India and Asia-Pacific. Add or remove any zone afterwards, and the clocks beside the options update at once."
         ],
         [
           "Is my information sent anywhere?",
