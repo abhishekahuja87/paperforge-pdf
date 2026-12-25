@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FullScreenButton, LargeView } from '../../common/LargeView';
 import { STICKY_TOP } from '../../common/MakerPreview';
+import { PinnedPanel } from '../../common/PinnedPanel';
 
 /**
  * The layout of the Word, Excel and PowerPoint makers, the same as the printables and display tools: numbered option
@@ -22,11 +23,11 @@ export const OfficeLayout: React.FC<{ options: React.ReactNode; panel: React.Rea
 export const OfficePanel: React.FC<{ status?: React.ReactNode; children: React.ReactNode; action: React.ReactNode; title?: string; large?: React.ReactNode; largeTitle?: string }> = ({ status, children, action, title = 'Live preview', large, largeTitle }) => {
   const [big, setBig] = useState(false);
   return (
-  <div className="lg:h-full">
-    <div className={`space-y-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky ${STICKY_TOP} lg:z-10`}>
-      <div className="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-600">
+  <PinnedPanel>
+    <div className={`space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm lg:sticky ${STICKY_TOP} lg:z-10 print:static`}>
+      <div className="flex min-h-9 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
         <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-emerald-700">
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600 motion-safe:animate-pulse" />
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600" />
           {title}
         </span>
         <span className="ml-auto flex items-center gap-2">
@@ -38,7 +39,7 @@ export const OfficePanel: React.FC<{ status?: React.ReactNode; children: React.R
       <div className="space-y-2.5">{action}</div>
     </div>
     {big && large && <LargeView title={largeTitle ?? title} onClose={() => setBig(false)}>{large}</LargeView>}
-  </div>
+  </PinnedPanel>
   );
 };
 

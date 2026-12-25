@@ -52,14 +52,14 @@ const HandwritingPages: React.FC = () => {
           <MakerSection step={1} title="Quick start" summary={STARTERS.find((item) => item.id === startId)?.label ?? 'Your own text'} openAlways openOnDesktop rememberAs="handwriting-start">
             <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Pick a ready-made page</p>
               <ChoiceButtons label="Ready-made page" value={startId} onChange={pickStarter} options={STARTERS.map((item) => ({ value: item.id, label: item.label }))} />
-              <p className="text-[11px] text-slate-500">{STARTERS.find((item) => item.id === startId)?.hint ?? 'You changed the text or settings. Pick one again to go back to a ready-made page.'} Then change the words and anything else you like.</p></div>
+              <p className="text-xs text-slate-500">{STARTERS.find((item) => item.id === startId)?.hint ?? 'You changed the text or settings. Pick one again to go back to a ready-made page.'} Then change the words and anything else you like.</p></div>
           </MakerSection>
           <MakerSection step={2} title="Type or paste your text" summary={`${used} letters`} openAlways openOnDesktop rememberAs="handwriting-text">
             <div className="space-y-3">
               <label className="block text-xs font-semibold text-slate-700">Your text
                 <textarea rows={9} maxLength={MAX_CHARS} value={settings.text} onChange={(event) => patch({ text: event.target.value })} className={fieldClass} placeholder="Type or paste here" />
               </label>
-              <p className="text-[11px] text-slate-500">Press Enter for a new line, and twice for a blank line. Up to {MAX_CHARS.toLocaleString('en-IN')} letters. English letters, numbers and common marks work. Hindi and other scripts cannot be drawn; write them in English letters.</p>
+              <p className="text-xs text-slate-500">Press Enter for a new line, and twice for a blank line. Up to {MAX_CHARS.toLocaleString('en-IN')} letters. English letters, numbers and common marks work. Hindi and other scripts cannot be drawn; write them in English letters.</p>
               <label className="block text-xs font-semibold text-slate-700">Top line (optional, first page only)
                 <input type="text" maxLength={80} value={settings.header} onChange={(event) => patch({ header: event.target.value })} placeholder="Name: …   Date: …" className={fieldClass} />
               </label>
@@ -71,7 +71,7 @@ const HandwritingPages: React.FC = () => {
               <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">How neat</p><ChoiceButtons label="How neat" value={settings.neatness} onChange={(value) => patch({ neatness: value as HandwritingSettings['neatness'] })} options={NEAT} /></div>
               <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Letter size</p><ChoiceButtons label="Letter size" value={settings.size} onChange={(value) => patch({ size: value as HandwritingSettings['size'] })} options={SIZES} /></div>
               <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Ink</p><ChoiceButtons label="Ink" value={settings.ink} onChange={(ink) => patch({ ink })} options={INKS.map((item) => ({ value: item.id, label: item.label }))} /></div>
-              <button type="button" onClick={() => patch({ seed: settings.seed + 1 })} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50"><Shuffle className="h-4 w-4" aria-hidden="true" />Write it again, a little differently</button>
+              <button type="button" onClick={() => patch({ seed: settings.seed + 1 })} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50"><Shuffle className="h-4 w-4" aria-hidden="true" />Write it again, a little differently</button>
             </div>
           </MakerSection>
           <MakerSection step={4} title="The paper" summary={`${PAGES.find((item) => item.value === settings.page)?.label} · ${PAPERS.find((item) => item.value === settings.paper)?.label}`} openOnDesktop rememberAs="handwriting-paper">
@@ -86,8 +86,8 @@ const HandwritingPages: React.FC = () => {
         </div>
         <div className="order-1 min-w-0 lg:order-2">
           <SheetsPanel sheets={built?.sheets ?? []} printId="handwriting-print" feature="handwriting-pages" details={settings.paper} title="Handwriting pages" empty={failed ? 'The handwriting could not be loaded. Check your connection and reload the page.' : 'Loading the handwriting…'} />
-          {built && built.missing.length > 0 && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">These letters cannot be drawn and print as a question mark: {built.missing.slice(0, 12).join(' ')}. Write them in English letters instead.</p>}
-          {built?.cut && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Only the first {MAX_PAGES} pages are made. Split your text into two parts.</p>}
+          {built && built.missing.length > 0 && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">These letters cannot be drawn and print as a question mark: {built.missing.slice(0, 12).join(' ')}. Write them in English letters instead.</p>}
+          {built?.cut && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">Only the first {MAX_PAGES} pages are made. Split your text into two parts.</p>}
         </div>
       </div>
     </section>

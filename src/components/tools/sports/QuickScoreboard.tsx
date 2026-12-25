@@ -77,7 +77,7 @@ export const QuickScoreboard: React.FC = () => {
         </div>
       </div>
 
-      <p className="text-center text-[11px] text-slate-500">{game.help}</p>
+      <p className="text-center text-xs text-slate-500">{game.help}</p>
 
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => setSaved({ ...saved, log: saved.log.slice(0, -1) })} disabled={saved.log.length === 0} className={ghostButton}><Undo2 className="h-4 w-4" aria-hidden="true" />Undo last score</button>
@@ -91,7 +91,7 @@ export const QuickScoreboard: React.FC = () => {
         <FullscreenButton target={board} />
         <ConfirmButton label="New game" confirmLabel="Tap again to start a new game" onConfirm={newGame} disabled={saved.log.length === 0 && saved.banked === 0 && !running && saved.fouls[0] === 0 && saved.fouls[1] === 0} />
       </div>
-      <p className="text-center text-[11px] text-slate-500">The score, names and clock are saved on this device, so they are still here if you close the page.</p>
+      <p className="text-center text-xs text-slate-500">The score, names and clock are saved on this device, so they are still here if you close the page.</p>
     </section>
   );
 };

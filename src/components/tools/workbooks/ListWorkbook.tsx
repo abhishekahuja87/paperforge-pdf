@@ -52,7 +52,7 @@ export const ListWorkbook: React.FC<{ spec: ListSpec }> = ({ spec }) => {
         {starterIds.length > 1 && (
           <div><p className="mb-1 text-xs font-semibold text-slate-700">{spec.ui.starters}</p>
             <ChoiceButtons label={spec.ui.starters} value={starterId} onChange={(v) => change({ starter: v, ...(spec.starters[v]?.set ?? {}) })} options={starterIds.map((id) => ({ value: id, label: spec.starters[id]!.label }))} />
-            <p className="mt-1 text-[11px] text-slate-500">{starter.hint}</p></div>
+            <p className="mt-1 text-xs text-slate-500">{starter.hint}</p></div>
         )}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {spec.texts.filter((f) => !inMore.has(f.key)).map(textField)}

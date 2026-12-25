@@ -163,38 +163,38 @@ export const OfferPosterMaker: React.FC = () => {
   return (
     <DevLayout
       options={<>
-        <MakerSection step={1} title="Size" summary={`${POSTER_FORMATS[format].label} · ${FORMAT_HINT[format]}`} openAlways openOnDesktop rememberAs="offer-size">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {FORMAT_ORDER.map((id) => (
-            <button key={id} type="button" onClick={() => setFormat(id)} aria-pressed={format === id}
-              className={`min-h-12 rounded-lg border px-2 py-2 text-left text-xs ${format === id ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>
-              <span className="block font-bold">{POSTER_FORMATS[id].label}</span>
-              <span className="block text-[11px] opacity-80">{FORMAT_HINT[id]}</span>
-            </button>
-          ))}
-        </div>
-        </MakerSection>
-        <MakerSection step={2} title="Design" summary={theme.name} openAlways openOnDesktop rememberAs="offer-design">
+        <MakerSection step={1} title="Quick start: pick a design" summary={theme.name} openAlways openOnDesktop rememberAs="offer-design">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {POSTER_THEMES.map((item) => (
             <button key={item.id} type="button" onClick={() => setThemeId(item.id)} aria-pressed={themeId === item.id} aria-label={`${item.name} design`}
               className={`rounded-lg border-2 p-1.5 text-left ${themeId === item.id ? 'border-orange-700' : 'border-transparent hover:border-slate-300'}`}>
               <PosterThumb themeId={item.id} format={format} input={thumbInput} ready={fonts} />
               <span className="mt-1 block text-xs font-bold text-slate-900">{item.name}</span>
-              <span className="block text-[11px] text-slate-500">{item.description}</span>
+              <span className="block text-xs text-slate-500">{item.description}</span>
+            </button>
+          ))}
+        </div>
+        </MakerSection>
+        <MakerSection step={2} title="Size" summary={`${POSTER_FORMATS[format].label} · ${FORMAT_HINT[format]}`} openOnDesktop rememberAs="offer-size">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {FORMAT_ORDER.map((id) => (
+            <button key={id} type="button" onClick={() => setFormat(id)} aria-pressed={format === id}
+              className={`min-h-12 rounded-lg border px-2 py-2 text-left text-xs ${format === id ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>
+              <span className="block font-bold">{POSTER_FORMATS[id].label}</span>
+              <span className="block text-xs opacity-80">{FORMAT_HINT[id]}</span>
             </button>
           ))}
         </div>
         </MakerSection>
         <MakerSection step={3} title="Top of the poster" summary={joinSummary(shop.name, shop.headline) || 'Not added yet'} openOnDesktop rememberAs="offer-top">
-        <p className="mt-1 text-[11px] text-slate-500">Everything is optional. Leave a box empty and that part is left out.</p>
+        <p className="mt-1 text-xs text-slate-500">Everything is optional. Leave a box empty and that part is left out.</p>
         <div className="mt-2 grid gap-3 sm:grid-cols-2">
           <label className="block text-xs font-semibold text-slate-700">Shop name<input className={fieldClass} value={shop.name} maxLength={50} onChange={setField('name')} /></label>
           <label className="block text-xs font-semibold text-slate-700">Big heading<input className={fieldClass} value={shop.headline} maxLength={24} onChange={setField('headline')} placeholder="DIWALI SALE" /></label>
           <label className="block text-xs font-semibold text-slate-700 sm:col-span-2">Small line<input className={fieldClass} value={shop.tagline} maxLength={90} onChange={setField('tagline')} placeholder="Best prices this week · New stock in" /></label>
           <label className="block text-xs font-semibold text-slate-700 sm:col-span-2">Badge in the corner
             <input className={fieldClass} value={offerBadge} maxLength={28} onChange={(e) => setOfferText(e.target.value)} placeholder="UP TO 30% OFF, FLAT 200 OFF, NEW" />
-            <span className="mt-1 block text-[11px] font-normal text-slate-500">
+            <span className="mt-1 block text-xs font-normal text-slate-500">
               Type anything: a percentage, an amount or words. It follows your biggest discount until you change it.
               {offerText !== null && <button type="button" onClick={() => setOfferText(null)} className="ml-1 font-semibold text-orange-700 underline">Use automatic</button>}
             </span>
@@ -212,20 +212,20 @@ export const OfferPosterMaker: React.FC = () => {
           {qr && (
             <label className="mt-2 block max-w-[14rem] text-xs font-semibold text-slate-700">Country code for the WhatsApp link
               <input className={fieldClass} value={shop.countryCode ?? ''} inputMode="numeric" maxLength={4} placeholder="91" onChange={setField('countryCode')} />
-              <span className="mt-1 block text-[11px] font-normal text-slate-500">Added before your number. Leave empty if the number already starts with +.</span>
+              <span className="mt-1 block text-xs font-normal text-slate-500">Added before your number. Leave empty if the number already starts with +.</span>
             </label>
           )}
         </div>
-        <p className="mt-2 text-[11px] text-slate-500">
+        <p className="mt-2 text-xs text-slate-500">
           A picture cannot hold a clickable link, so people see your name or ID. Turn on QR codes to let them scan to open it, and put the full link in your post caption. Empty boxes are left out. Your details are remembered in this browser.
         </p>
         </MakerSection>
         <MakerSection step={5} title="Products" summary={`${count} products`} openAlways openOnDesktop rememberAs="offer-products">
-        <p className="mt-1 text-[11px] text-slate-500">Fewer products means bigger photos. Name, prices and badge are all optional; empty ones are left out.</p>
+        <p className="mt-1 text-xs text-slate-500">Fewer products means bigger photos. Name, prices and badge are all optional; empty ones are left out.</p>
         <div className="mt-2 grid grid-cols-6 gap-1.5" role="group" aria-label="Number of products">
           {POSTER_COUNTS.map((n) => (
             <button key={n} type="button" onClick={() => setCount(n)} aria-pressed={count === n}
-              className={`min-h-11 rounded-lg border text-sm font-bold ${count === n ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{n}</button>
+              className={`min-h-10 rounded-lg border text-sm font-bold ${count === n ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{n}</button>
           ))}
         </div>
         <div className="mt-3">
@@ -247,10 +247,10 @@ export const OfferPosterMaker: React.FC = () => {
                   <PhotoThumb image={row.image} />
                 </button>
                 <div className="grid min-w-0 flex-1 grid-cols-2 gap-2">
-                  <label className="col-span-2 block text-[11px] font-semibold text-slate-600">Name<input className={fieldClass} value={row.name} maxLength={60} onChange={(e) => update(row.id, { name: e.target.value })} /></label>
-                  <label className="block text-[11px] font-semibold text-slate-600">Old price<input className={fieldClass} value={row.original} maxLength={14} onChange={(e) => update(row.id, { original: e.target.value })} /></label>
-                  <label className="block text-[11px] font-semibold text-slate-600">New price<input className={fieldClass} value={row.price} maxLength={14} onChange={(e) => update(row.id, { price: e.target.value })} /></label>
-                  <label className="col-span-2 block text-[11px] font-semibold text-slate-600">Badge on photo
+                  <label className="col-span-2 block text-xs font-semibold text-slate-600">Name<input className={fieldClass} value={row.name} maxLength={60} onChange={(e) => update(row.id, { name: e.target.value })} /></label>
+                  <label className="block text-xs font-semibold text-slate-600">Old price<input className={fieldClass} value={row.original} maxLength={14} onChange={(e) => update(row.id, { original: e.target.value })} /></label>
+                  <label className="block text-xs font-semibold text-slate-600">New price<input className={fieldClass} value={row.price} maxLength={14} onChange={(e) => update(row.id, { price: e.target.value })} /></label>
+                  <label className="col-span-2 block text-xs font-semibold text-slate-600">Badge on photo
                     <input className={fieldClass} value={row.badge} maxLength={16} placeholder="29% OFF, 200 OFF, NEW" onChange={(e) => update(row.id, { badge: e.target.value, badgeEdited: true })} />
                   </label>
                 </div>
@@ -260,8 +260,8 @@ export const OfferPosterMaker: React.FC = () => {
                 {row.badgeEdited && <button type="button" onClick={() => update(row.id, { badgeEdited: false, badge: autoBadge(row.original, row.price) })} className={small}>Automatic badge</button>}
               </div>
               {row.image && (
-                <details className="mt-2">
-                  <summary className="cursor-pointer text-xs font-semibold text-slate-600">Adjust photo</summary>
+                <div className="mt-2">
+                  <p className="text-xs font-semibold text-slate-700">Adjust photo</p>
                   <div className="mt-2 space-y-2">
                     <Toggle label="Show the whole photo" checked={row.fit === 'contain'} onChange={(on) => update(row.id, { fit: on ? 'contain' : 'cover' })} />
                     {row.fit === 'cover' && (
@@ -272,7 +272,7 @@ export const OfferPosterMaker: React.FC = () => {
                       </>
                     )}
                   </div>
-                </details>
+                </div>
               )}
             </div>
           ))}

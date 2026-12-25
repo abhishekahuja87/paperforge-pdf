@@ -16,7 +16,7 @@ import { optionsColumn } from '../../common/MakerColumns';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
-import { kindLinkState, showPreviewSoon, useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
+import { kindLinkState, showPreviewSoon, useKindStep, useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
 import { resolveTheme } from '../../../lib/paper/style';
 import { FONTS, THEMES } from '../../../lib/records/theme';
 import type { Common, Family, Field, SheetDef, Values } from '../../../lib/records';
@@ -50,6 +50,7 @@ const startValues = (family: Family): Record<string, Values> => Object.fromEntri
 /** A family of printable record sheets. Each sheet has its own address; the buttons are links to them. Everything is typed and printed in the browser. */
 export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ family, initialId }) => {
   const location = useLocation();
+  const kindStep = useKindStep();
   const make = () => {
     const carry = (location.state as { carry?: Carry } | null)?.carry;
     const saved: ReturnType<typeof remembered> = carry ? {} : remembered(family.key);
@@ -138,7 +139,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
       case 'list':
         return (
           <label key={field.key} className="block text-xs font-semibold text-slate-700">{field.label}
-            {field.hint && <span className="block text-[11px] font-normal text-slate-500">{field.hint}</span>}
+            {field.hint && <span className="block text-xs font-normal text-slate-500">{field.hint}</span>}
             <textarea rows={4} value={String(value ?? '')} placeholder={field.placeholder} maxLength={(field.max ?? 20) * LIST_CHARS_PER_LINE} onChange={(event) => setValue(field.key, event.target.value)} className={fieldClass} />
           </label>
         );
@@ -168,7 +169,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
       {/* Same layout as the planner: options on the left in numbered sections, the sticky preview on the right. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
         <div className={optionsColumn}>
-          <MakerSection step={1} title="Which sheet" summary={def.label} openAlways openOnDesktop rememberAs={`rec-what-${family.key}`}>
+          <MakerSection step={1} title="Quick start: which sheet" summary={def.label} openAlways openOnDesktop rememberAs={`rec-what-${family.key}`}>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {family.sheets.map((item) => {
                 const carry: Carry = { common: { page: paper.page, margin: paper.margin, binding: paper.binding, tone: paper.tone, weight: paper.weight, heading: paper.heading, theme: paper.theme, font: paper.font, logo: paper.logo }, valuesById };
@@ -177,16 +178,16 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
                     key={item.id}
                     to={item.path}
                     state={kindLinkState(carry)}
-                    replace
                     aria-current={def.id === item.id ? 'true' : undefined}
                     onClick={(event) => {
                       // Same address: just switch the sheet here, without reloading the page.
-                      if (item.path === location.pathname) { event.preventDefault(); setActiveId(item.id); setIndex(0); showPreviewSoon('rec-print'); }
+                      if (item.path === location.pathname) { event.preventDefault(); setActiveId(item.id); setIndex(0); showPreviewSoon('rec-print'); return; }
+                      kindStep(event, item.path, kindLinkState(carry), kindLinkState(carry));
                     }}
-                    className={`rounded-lg border px-3 py-2 text-left transition ${def.id === item.id ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+                    className={`rounded-lg border px-3 py-2 text-left transition ${def.id === item.id ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
                     <span className="block text-xs font-bold text-slate-900">{item.label}</span>
-                    <span className="block text-[11px] text-slate-500">{item.hint}</span>
+                    <span className="block text-xs text-slate-500">{item.hint}</span>
                   </Link>
                 );
               })}
@@ -217,7 +218,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
               <div className="space-y-2">
                 <Slider label="Margin" value={paper.margin} min={4} max={30} step={1} onChange={(margin) => setPaperValue({ margin })} />
                 <Toggle label="Binding edge" checked={Boolean(paper.binding)} onChange={(binding) => setPaperValue({ binding })} hint={landscape ? 'Adds 12 mm at the top for spiral or wire binding' : 'Adds 12 mm on the left for punch holes or a file'} />
-                {paper.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
+                {paper.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
               </div>
             </div>
           </MakerSection>
@@ -244,7 +245,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
               />
             )}
             fullView={<SheetPreview sheet={current} id="rec-full" pageLabel={null} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={startAgain} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact slim onClear={startAgain} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="rec-print" className="mx-auto w-full max-w-3xl">
               <SheetPreview sheet={current} id="rec-svg" pageLabel={null} desktopHeight={PREVIEW_HEIGHT} />

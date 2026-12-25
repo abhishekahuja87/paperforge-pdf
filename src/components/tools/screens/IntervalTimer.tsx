@@ -71,7 +71,7 @@ export const IntervalTimer: React.FC = () => {
     <>
       <ScreenLayout
         options={<>
-          <MakerSection step={1} title="Pick a ready timer" summary={PRESETS.find((preset) => preset.id === matching(s))?.label ?? 'Your own timer'} openAlways openOnDesktop rememberAs="interval-start">
+          <MakerSection step={1} title="Quick start: pick a ready timer" summary={PRESETS.find((preset) => preset.id === matching(s))?.label ?? 'Your own timer'} openAlways openOnDesktop rememberAs="interval-start">
             <PresetGrid compact presets={PRESETS} active={matching(s)} onPick={pick} />
           </MakerSection>
           <MakerSection step={2} title="Rounds and times" summary={`${config.work} s work · ${config.rest} s rest · ${config.rounds} rounds${config.sets > 1 ? ` × ${config.sets} sets` : ''}`} openOnDesktop rememberAs="interval-rounds">
@@ -89,7 +89,7 @@ export const IntervalTimer: React.FC = () => {
                 </div>
               </div>
               <div className="space-y-1">
-                <div className="flex items-center justify-between gap-2"><label htmlFor="interval-names" className="text-xs font-bold text-stone-700">Round names (optional, one per line)</label>{s.names !== '' && <button type="button" onClick={() => set('names', '')} className="text-[11px] font-semibold text-stone-500 underline hover:text-orange-800">Clear</button>}</div>
+                <div className="flex items-center justify-between gap-2"><label htmlFor="interval-names" className="text-xs font-bold text-stone-700">Round names (optional, one per line)</label>{s.names !== '' && <button type="button" onClick={() => set('names', '')} className="text-xs font-semibold text-stone-500 underline hover:text-orange-800">Clear</button>}</div>
                 <textarea id="interval-names" rows={4} value={s.names} onChange={(event) => set('names', event.target.value)} placeholder={'Squats\nPush-ups\nPlank'} className={FIELD} />
               </div>
             </div>

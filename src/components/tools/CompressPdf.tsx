@@ -20,6 +20,11 @@ import { getPdfPageCount } from '../../lib/pdf/split';
 import { generatePdfFilename } from '../../lib/pdf/naming';
 import { useProtectedPdf } from '../common/ProtectedPdfGate';
 import { MakerSection } from '../common/MakerSection';
+import { ChoiceButtons } from '../common/FieldKit';
+import starters from '../../locales/packs/compresspdf.examples.en.json';
+
+type StarterId = keyof typeof starters;
+const STARTER_IDS = Object.keys(starters) as StarterId[];
 import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const CompressPdf: React.FC = () => {
@@ -31,6 +36,10 @@ export const CompressPdf: React.FC = () => {
   const [mode, setMode] = useState<'clean' | 'target'>('clean');
   const [targetValue, setTargetValue] = useState('200');
   const [targetUnit, setTargetUnit] = useState<'KB' | 'MB'>('KB');
+  // Quick start: a starter sets every choice, and shows as chosen only while the choices still match it.
+  const applyStarter = (id: StarterId) => { const st = starters[id]; setMode(st.mode as 'clean' | 'target'); setLevel(st.level as CompressionLevel); setTargetValue(st.value); setTargetUnit(st.unit as 'KB' | 'MB'); };
+  const activeStarter = STARTER_IDS.find((id) => { const st = starters[id]; return st.mode === mode && (mode === 'target' ? st.value === targetValue && st.unit === targetUnit : st.level === level); }) ?? '';
+  const goalSummary = mode === 'target' ? `Reduce to ${targetValue} ${targetUnit}` : `Clean up only · ${level === 'strong' ? 'Strong' : 'Basic'}`;
   const [progress, setProgress] = useState('');
   const [targetResult, setTargetResult] = useState<TargetCompressResult | null>(null);
 
@@ -161,7 +170,11 @@ export const CompressPdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-          <MakerSection step={1} title="Compression goal" openAlways>
+          <MakerSection step={1} title="Quick start" summary={activeStarter ? starters[activeStarter].label : 'Your own settings'} openAlways openOnDesktop>
+            <ChoiceButtons label="Pick a starter" value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
+            <p className="mt-1.5 text-xs text-slate-500">{activeStarter ? starters[activeStarter].hint : 'Your own settings. Pick a starter to fill in every choice again.'}</p>
+          </MakerSection>
+          <MakerSection step={2} title="Compression goal" summary={goalSummary} openAlways openOnDesktop>
             <div className="space-y-5">
               <div role="group" aria-label="Compression goal" className="grid grid-cols-2 gap-2">
                 {([['clean', 'Clean up only', 'Keeps text selectable'], ['target', 'Reduce to a size', 'Fit a limit like 200 KB']] as const).map(([value, title, hint]) => (
@@ -170,10 +183,10 @@ export const CompressPdf: React.FC = () => {
                     type="button"
                     aria-pressed={mode === value}
                     onClick={() => setMode(value)}
-                    className={`rounded-xl border p-3 text-left text-xs transition ${mode === value ? 'border-indigo-600 bg-indigo-50/60 ring-1 ring-indigo-600' : 'border-slate-200 bg-white hover:border-slate-300'}`}
+                    className={`rounded-lg border p-3 text-left text-xs transition ${mode === value ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
                     <span className="block font-semibold text-slate-800">{title}</span>
-                    <span className="block text-[11px] text-slate-500">{hint}</span>
+                    <span className="block text-xs text-slate-500">{hint}</span>
                   </button>
                 ))}
               </div>
@@ -208,13 +221,13 @@ export const CompressPdf: React.FC = () => {
                         key={`${value}${unit}`}
                         type="button"
                         onClick={() => { setTargetValue(value); setTargetUnit(unit); }}
-                        className={`min-h-9 rounded-lg border px-3 text-xs font-semibold ${targetValue === value && targetUnit === unit ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
+                        className={`min-h-9 rounded-lg border px-3 text-xs font-semibold ${targetValue === value && targetUnit === unit ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
                       >
                         {value} {unit}
                       </button>
                     ))}
                   </div>
-                  <p className="text-[11px] leading-relaxed text-slate-500">
+                  <p className="text-xs leading-relaxed text-slate-500">
                     The tool first tries a lossless clean-up. If the file is still too big, it turns each page into a picture and picks the sharpest quality that fits. Pictures cannot be selected or searched as text, so keep the original if you need the text.
                   </p>
                 </div>
@@ -228,17 +241,17 @@ export const CompressPdf: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setLevel('basic')}
-                    className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                    className={`p-3 rounded-lg border text-left transition cursor-pointer ${
                       level === 'basic'
-                        ? 'border-indigo-600 bg-indigo-50/60 text-indigo-950 ring-1 ring-indigo-600'
+                        ? 'border-orange-700 bg-orange-50 text-orange-950'
                         : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-xs font-semibold">
-                      <ShieldCheck className="w-4 h-4 text-indigo-600" />
+                      <ShieldCheck className="w-4 h-4 text-stone-600" />
                       Basic Optimization (Lossless)
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1">
+                    <p className="text-xs text-slate-500 mt-1">
                       Compresses object streams and purges dead dictionary pointers without touching metadata.
                     </p>
                   </button>
@@ -246,17 +259,17 @@ export const CompressPdf: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setLevel('strong')}
-                    className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                    className={`p-3 rounded-lg border text-left transition cursor-pointer ${
                       level === 'strong'
-                        ? 'border-indigo-600 bg-indigo-50/60 text-indigo-950 ring-1 ring-indigo-600'
+                        ? 'border-orange-700 bg-orange-50 text-orange-950'
                         : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-xs font-semibold">
-                      <Zap className="w-4 h-4 text-amber-600" />
+                      <Zap className="w-4 h-4 text-stone-600" />
                       Strong Optimization (Recommended)
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1">
+                    <p className="text-xs text-slate-500 mt-1">
                       Purges bulky XMP metadata, creator footprints, embedded thumbnail caches, and compacts cross-reference tables.
                     </p>
                   </button>
@@ -293,15 +306,15 @@ export const CompressPdf: React.FC = () => {
                 </div>
                 <div className="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
                   <div className="p-2 bg-white/70 rounded-lg border border-emerald-100">
-                    <span className="block text-[10px] text-slate-500">Original</span>
+                    <span className="block text-xs text-slate-500">Original</span>
                     <strong className="text-slate-800">{formatBytes(result.originalSize)}</strong>
                   </div>
                   <div className="p-2 bg-white/70 rounded-lg border border-emerald-100">
-                    <span className="block text-[10px] text-slate-500">Optimized</span>
+                    <span className="block text-xs text-slate-500">Optimized</span>
                     <strong className="text-emerald-700">{formatBytes(result.compressedSize)}</strong>
                   </div>
                   <div className="p-2 bg-white/70 rounded-lg border border-emerald-100">
-                    <span className="block text-[10px] text-slate-500">Saved</span>
+                    <span className="block text-xs text-slate-500">Saved</span>
                     <strong className="text-emerald-700">{formatBytes(result.savedBytes)}</strong>
                   </div>
                 </div>
@@ -365,10 +378,10 @@ export const CompressPdf: React.FC = () => {
       {!file && (
         <UploadNote>
           <p className="font-semibold text-stone-600">Typical size limits</p>
-          <table className="mt-1 w-full text-left">
+          <table className="mt-1 w-auto text-left">
             <tbody>
-              <tr><th scope="row" className="py-1 pr-3 font-medium">Email attachment</th><td className="py-1">about 20–25 MB in total</td></tr>
-              <tr><th scope="row" className="py-1 pr-3 font-medium">Government and job portals</th><td className="py-1">about 100 KB to 2 MB per file</td></tr>
+              <tr><th scope="row" className="py-0.5 pr-6 font-medium text-stone-600">Email attachment</th><td className="py-0.5">about 20–25 MB in total</td></tr>
+              <tr><th scope="row" className="py-0.5 pr-6 font-medium text-stone-600">Government and job portals</th><td className="py-0.5">about 100 KB to 2 MB per file</td></tr>
             </tbody>
           </table>
           <p className="mt-1">Limits differ by use case, so follow the one that applies to you.</p>

@@ -23,7 +23,7 @@ const read = (value: unknown): Saved | null => {
 };
 const score = (value: string) => Math.max(0, Math.floor(Number(value) || 0));
 const key = (round: number, index: number) => `${round}-${index}`;
-const input = 'min-h-8 w-12 rounded-md border border-slate-300 bg-white px-1 text-center text-sm outline-none focus:border-orange-500';
+const input = 'min-h-8 w-12 rounded-lg border border-slate-300 bg-white px-1 text-center text-sm outline-none focus:border-orange-500';
 
 /** Fixtures for the auction's teams: made from the team names, saved in this browser, shared with the PDF, picture and print of Final teams. */
 export function useFixtures(state: AuctionState) {
@@ -75,7 +75,7 @@ export const FixturesPanel: React.FC<{ fx: FixturesApi }> = ({ fx }) => {
                     {tie.a && tie.b ? (
                       <div className="grid grid-cols-2 gap-1" role="group" aria-label={`${tie.a} against ${tie.b}`}>
                         {[tie.a, tie.b].map((team) => (
-                          <button key={team} type="button" aria-pressed={tie.winner === team} onClick={() => setSaved({ ...saved, picks: { ...saved.picks, [key(r, i)]: tie.winner === team ? '' : team } })} className={`min-h-8 truncate rounded-md border px-1.5 text-xs font-bold ${tie.winner === team ? 'border-green-300 bg-green-50 text-green-900' : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'}`}>{team}{tie.winner === team ? ' ✓' : ''}</button>
+                          <button key={team} type="button" aria-pressed={tie.winner === team} onClick={() => setSaved({ ...saved, picks: { ...saved.picks, [key(r, i)]: tie.winner === team ? '' : team } })} className={`min-h-8 truncate rounded-lg border px-1.5 text-xs font-bold ${tie.winner === team ? 'border-green-300 bg-green-50 text-green-900' : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'}`}>{team}{tie.winner === team ? ' ✓' : ''}</button>
                         ))}
                       </div>
                     ) : <p className="px-1 py-1 text-xs text-slate-600">{r === 0 && (tie.a || tie.b) ? `${tie.a || tie.b} — ${t.bye}` : t.waiting}</p>}
@@ -116,7 +116,7 @@ export const FixturesPanel: React.FC<{ fx: FixturesApi }> = ({ fx }) => {
           </table>
         </div>
       )}
-      <p className="mt-2 text-[11px] text-slate-500">{names.length % 2 === 1 && saved.format !== 'knockout' ? `${t.oddHelp} ` : ''}{t.help}</p>
+      <p className="mt-2 text-xs text-slate-500">{names.length % 2 === 1 && saved.format !== 'knockout' ? `${t.oddHelp} ` : ''}{t.help}</p>
     </section>
   );
 };

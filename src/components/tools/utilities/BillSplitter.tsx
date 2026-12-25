@@ -34,7 +34,7 @@ export const BillSplitter: React.FC = () => {
     <section className={calcCard}>
       <div role="group" aria-label="Splitting method" className="mb-4 flex flex-wrap gap-2">
         {MODES.map((item) => (
-          <button key={item.value} type="button" aria-pressed={mode === item.value} onClick={() => setMode(item.value)} className={`min-h-10 rounded-lg border px-3 py-2 text-xs font-semibold transition ${mode === item.value ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>{item.label}</button>
+          <button key={item.value} type="button" aria-pressed={mode === item.value} onClick={() => setMode(item.value)} className={`min-h-10 rounded-lg border px-3 py-2 text-xs font-semibold transition ${mode === item.value ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>{item.label}</button>
         ))}
       </div>
       {mode === 'group' ? (

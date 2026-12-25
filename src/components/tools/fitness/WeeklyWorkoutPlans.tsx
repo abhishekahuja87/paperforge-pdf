@@ -8,7 +8,7 @@ import { KINDS, WEEKLY_PLANS, dayMinutes, type Move, type PlanDay, type PlanKind
 
 const BY_ID = new Map(EXERCISES.map((exercise) => [exercise.id, exercise]));
 const CHIP = 'min-h-10 rounded-full border px-4 py-2 text-sm font-semibold transition';
-const chipClass = (on: boolean) => `${CHIP} ${on ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
+const chipClass = (on: boolean) => `${CHIP} ${on ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
 const EQUIPMENT_LABEL = new Map(EQUIPMENT.map((entry) => [entry.id, entry.label]));
 
 const nameOf = (id: string): string => BY_ID.get(id)?.name ?? id;
@@ -50,7 +50,7 @@ const MoveRow: React.FC<{ move: Move }> = ({ move: [id, note] }) => {
 
 const Part: React.FC<{ label: string; moves: Move[] }> = ({ label, moves }) => (
   <div>
-    <h4 className="mt-3 text-[11px] font-bold uppercase tracking-wide text-slate-500">{label}</h4>
+    <h4 className="mt-3 text-xs font-bold uppercase tracking-wide text-slate-500">{label}</h4>
     <ul className="divide-y divide-slate-100">{moves.map((move, index) => <MoveRow key={`${move[0]}-${index}`} move={move} />)}</ul>
   </div>
 );
@@ -94,7 +94,7 @@ export const WeeklyWorkoutPlans: React.FC = () => {
         <h2 className="text-base font-bold text-slate-900">{plan.name[0].toUpperCase() + plan.name.slice(1)}</h2>
         <p className="mt-1 text-sm text-slate-700">{plan.blurb}</p>
         <p className="mt-1 text-xs text-slate-600"><span className="font-semibold">Train on:</span> {plan.schedule} <span className="font-semibold">Needs:</span> {kindInfo?.blurb}</p>
-        <button type="button" onClick={() => void copy(planToText(plan), 'Copied the whole week. Paste it into a chat or a note.')} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-xl border border-orange-300 px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50"><Copy className="h-4 w-4" aria-hidden="true" />Copy the whole week as text</button>
+        <button type="button" onClick={() => void copy(planToText(plan), 'Copied the whole week. Paste it into a chat or a note.')} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-300 px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50"><Copy className="h-4 w-4" aria-hidden="true" />Copy the whole week as text</button>
       </div>
 
       {notice && <p role="status" className="rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-800">{notice}</p>}
@@ -115,10 +115,10 @@ export const WeeklyWorkoutPlans: React.FC = () => {
                 <Part label="Main" moves={day.main} />
                 <Part label="Cool-down" moves={day.cooldown} />
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" onClick={() => show(day)} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-orange-600 px-4 py-2 text-sm font-bold text-white hover:bg-orange-700"><MonitorPlay className="h-4 w-4" aria-hidden="true" />Show this day on a screen</button>
-                  <button type="button" onClick={() => void copy(dayToText(plan, day), `Copied ${day.title}.`)} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-orange-300 px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50"><Copy className="h-4 w-4" aria-hidden="true" />Copy this day</button>
+                  <button type="button" onClick={() => show(day)} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-600 px-4 py-2 text-sm font-bold text-white hover:bg-orange-700"><MonitorPlay className="h-4 w-4" aria-hidden="true" />Show this day on a screen</button>
+                  <button type="button" onClick={() => void copy(dayToText(plan, day), `Copied ${day.title}.`)} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-300 px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50"><Copy className="h-4 w-4" aria-hidden="true" />Copy this day</button>
                 </div>
-                <p className="mt-2 text-[11px] text-slate-500">Opens the Workout Planner with this day filled in. It replaces the plan saved there.</p>
+                <p className="mt-2 text-xs text-slate-500">Opens the Workout Planner with this day filled in. It replaces the plan saved there.</p>
               </div>
             </details>
           </li>

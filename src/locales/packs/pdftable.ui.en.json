@@ -28,14 +28,19 @@
   "numbers": "Save numbers as numbers",
   "numbersHint": "So Excel can add them up. Phone numbers, account numbers and anything starting with 0 stay as text. Dates always stay as text.",
   "output": "File type",
-  "outputs": { "xlsx": "Excel (.xlsx)", "csv": "CSV (.csv)" },
+  "outputs": {
+    "xlsx": "Excel (.xlsx)",
+    "csv": "CSV (.csv)"
+  },
   "outputHint": "Both open in Excel, Google Sheets and Numbers. CSV has no sheets, so the pages are placed one after another.",
   "make": "Save as {type}",
   "ready": "Your table is ready",
-  "another": "Convert another PDF",
+  "another": "Another PDF",
   "saveXlsx": "Save Excel file",
   "saveCsv": "Save CSV file",
   "detail": "{rows} rows, {size}",
-  "another": "Another PDF",
-  "notSaved": "The PDF and the table stay on this device. Nothing is uploaded."
+  "notSaved": "The PDF and the table stay on this device. Nothing is uploaded.",
+  "summaryOwn": "Your own settings",
+  "notAddedYet": "Not added yet",
+  "summaryOptions": "{n} of 5 tidy-ups on"
 }

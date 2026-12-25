@@ -83,21 +83,21 @@ export const DocumentScanner: React.FC = () => {
   if (pages.length > 0) return (
     <MediaLayout narrow
       options={<>
-        <MakerSection step={1} title="Pages" openAlways>
+        <MakerSection step={1} title="Pages" summary={pages.length ? `${pages.length} ${pages.length === 1 ? 'page' : 'pages'}` : 'Not added yet'} openAlways openOnDesktop>
           <div className="space-y-3">
             <FileDropZone accept="image/*" multiple onFiles={(files) => { void add(files); }} />
-            <p className="text-[11px] text-slate-500">Lay the page flat in good light and fill the frame. Take one photo per page; add more at any time.</p>
+            <p className="text-xs text-slate-500">Lay the page flat in good light and fill the frame. Take one photo per page; add more at any time.</p>
             {pages.length > 0 && (
               <ul className="flex gap-2 overflow-x-auto pb-1" aria-label="Pages">
                 {pages.map((item, i) => (
-                  <li key={item.id}><button type="button" aria-pressed={i === current} aria-label={`Page ${i + 1}`} onClick={() => setCurrent(i)} className={`block rounded-lg border-2 p-0.5 ${i === current ? 'border-orange-500' : 'border-slate-200'}`}><img src={thumbs[i]} alt="" className="h-20 w-auto rounded" /><span className="block text-center text-[10px] text-slate-600">{i + 1}</span></button></li>
+                  <li key={item.id}><button type="button" aria-pressed={i === current} aria-label={`Page ${i + 1}`} onClick={() => setCurrent(i)} className={`block rounded-lg border-2 p-0.5 ${i === current ? 'border-orange-500' : 'border-slate-200'}`}><img src={thumbs[i]} alt="" className="h-20 w-auto rounded" /><span className="block text-center text-xs text-slate-600">{i + 1}</span></button></li>
                 ))}
               </ul>
             )}
           </div>
         </MakerSection>
         {page && (
-          <MakerSection step={2} title={`Clean up page ${Math.min(current, pages.length - 1) + 1}`} openAlways fullScreen>
+          <MakerSection step={2} title={`Clean up page ${Math.min(current, pages.length - 1) + 1}`} summary={`Page ${Math.min(current, pages.length - 1) + 1} of ${pages.length}`} openAlways openOnDesktop fullScreen>
             <div className="space-y-3">
               <div className="mx-auto max-w-xl overflow-hidden rounded-lg border border-slate-300 bg-slate-100"><canvas ref={preview} className="block h-auto max-h-[60vh] w-full object-contain" /></div>
               <div className="flex flex-wrap gap-2">
@@ -108,7 +108,7 @@ export const DocumentScanner: React.FC = () => {
                 <button type="button" onClick={() => { setPages((all) => all.filter((_, i) => i !== current)); setCurrent((c) => Math.max(0, c - 1)); }} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 text-xs font-semibold text-red-800"><Trash2 className="h-4 w-4" aria-hidden="true" />Remove</button>
               </div>
               <ChoiceButtons label="Look" value={page.filter} onChange={(value) => update({ filter: value as ScanFilter })} options={FILTERS.map((f) => ({ value: f.value, label: f.label }))} />
-              <p className="text-[11px] text-slate-500">{FILTERS.find((f) => f.value === page.filter)?.hint}. Black and white is best for text pages; keep colour for photos and stamps.</p>
+              <p className="text-xs text-slate-500">{FILTERS.find((f) => f.value === page.filter)?.hint}. Black and white is best for text pages; keep colour for photos and stamps.</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <Slider label="Trim top" value={page.crop.top} min={0} max={40} step={1} unit="%" onChange={(top) => update({ crop: { ...page.crop, top } })} />
                 <Slider label="Trim bottom" value={page.crop.bottom} min={0} max={40} step={1} unit="%" onChange={(bottom) => update({ crop: { ...page.crop, bottom } })} />
@@ -120,7 +120,7 @@ export const DocumentScanner: React.FC = () => {
             </div>
           </MakerSection>
         )}
-        <MakerSection step={3} title="PDF settings" openAlways>
+        <MakerSection step={3} title="PDF settings" summary={size === 'a4' ? 'A4 pages' : 'Same size as the photos'} openOnDesktop>
           <div className="space-y-3">
             <ChoiceButtons label="Page size" value={size} onChange={(v) => setSize(v as 'a4' | 'fit')} options={[{ value: 'a4', label: 'A4 pages' }, { value: 'fit', label: 'Same size as the picture' }]} />
           </div>
@@ -148,11 +148,11 @@ export const DocumentScanner: React.FC = () => {
     <section className="mx-auto min-w-0 space-y-4 rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
       <FileDropZone accept="image/*" multiple onFiles={(files) => { void add(files); }} />
       <div className={`${card} space-y-3`}>
-        <p className="text-[11px] text-slate-500">Lay the page flat in good light and fill the frame. Take one photo per page; add more at any time.</p>
+        <p className="text-xs text-slate-500">Lay the page flat in good light and fill the frame. Take one photo per page; add more at any time.</p>
         {pages.length > 0 && (
           <ul className="flex gap-2 overflow-x-auto pb-1" aria-label="Pages">
             {pages.map((item, i) => (
-              <li key={item.id}><button type="button" aria-pressed={i === current} aria-label={`Page ${i + 1}`} onClick={() => setCurrent(i)} className={`block rounded-lg border-2 p-0.5 ${i === current ? 'border-orange-500' : 'border-slate-200'}`}><img src={thumbs[i]} alt="" className="h-20 w-auto rounded" /><span className="block text-center text-[10px] text-slate-600">{i + 1}</span></button></li>
+              <li key={item.id}><button type="button" aria-pressed={i === current} aria-label={`Page ${i + 1}`} onClick={() => setCurrent(i)} className={`block rounded-lg border-2 p-0.5 ${i === current ? 'border-orange-500' : 'border-slate-200'}`}><img src={thumbs[i]} alt="" className="h-20 w-auto rounded" /><span className="block text-center text-xs text-slate-600">{i + 1}</span></button></li>
             ))}
           </ul>
         )}

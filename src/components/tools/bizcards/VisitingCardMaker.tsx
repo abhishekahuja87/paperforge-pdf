@@ -225,7 +225,39 @@ export const VisitingCardMaker: React.FC = () => {
       {/* Same layout as the printable makers: numbered sections on the left, the card preview sticky on the right. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
         <div className={optionsColumn}>
-          <MakerSection step={1} title="Your details" summary={[data.name, data.company].filter((value) => value.trim()).join(' · ') || 'Not filled in'} openAlways openOnDesktop rememberAs="vcard-details">
+          <MakerSection step={1} title="Quick start: pick a layout" summary={designName} openAlways openOnDesktop rememberAs="vcard-design">
+            <div className="mb-3">
+              <p className="mb-1 text-xs font-semibold text-slate-700">Whole colour look <span className="font-normal text-slate-500">(colours, paper and shine together, for any layout)</span></p>
+              <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                {[{ name: 'As the layout', accent: spec.accent, second: 'own', page: 'own', fill: 'own', swatch: spec.page }, ...COLOURWAYS.map((way) => ({ ...way, swatch: way.page }))].map((way) => {
+                  const own = way.second === 'own';
+                  const on = own ? style.second === 'own' && style.page === 'own' && style.fill === 'own' : accent.toLowerCase() === way.accent.toLowerCase() && String(style.second).toLowerCase() === way.second.toLowerCase() && String(style.page).toLowerCase() === way.page.toLowerCase() && style.fill === way.fill;
+                  return (
+                    <li key={way.name}>
+                      <button type="button" aria-pressed={on} onClick={() => { setAccent(way.accent); setStyle((current) => ({ ...current, second: way.second, page: way.page, fill: way.fill } as CardStyle)); }}
+                        className={`flex w-full items-center gap-2 rounded-lg border p-1.5 text-left text-xs font-semibold leading-tight ${on ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                        <span aria-hidden="true" className="flex h-7 w-10 shrink-0 overflow-hidden rounded border border-slate-300" style={{ background: way.swatch }}>{!own && <><span className="h-full w-1/3" style={{ background: way.accent }} /><span className="h-full w-1/3" style={{ background: way.second }} /></>}</span>
+                        <span>{way.name}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
+              {CARD_TEMPLATES.map((item) => (
+                <li key={item.id}>
+                  <button type="button" onClick={() => pick(item.id)} aria-pressed={item.id === template}
+                    className={`w-full rounded-lg border p-1.5 text-left transition ${item.id === template ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                    <CardThumb spec={item} data={deferredData} accent={item.id === template ? deferredAccent : item.accent} style={deferredStyle} />
+                    <span className="mt-1 block text-xs font-bold text-slate-900">{item.name}</span>
+                    <span className="block text-xs leading-tight text-slate-500">{item.blurb}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </MakerSection>
+          <MakerSection step={2} title="Your details" summary={[data.name, data.company].filter((value) => value.trim()).join(' · ') || 'Not filled in'} openAlways openOnDesktop rememberAs="vcard-details">
             <div className="grid gap-x-6 gap-y-3 md:grid-cols-2 xl:grid-cols-3">
               {PARTS.map((field) => {
                 const shown = !style.hidden[field.key];
@@ -262,41 +294,9 @@ export const VisitingCardMaker: React.FC = () => {
                 )}
               </div>
             </div>
-            <p className="mt-2 text-[11px] text-slate-500">Untick Show to leave a line off the card without losing what you typed.</p>
+            <p className="mt-2 text-xs text-slate-500">Untick Show to leave a line off the card without losing what you typed.</p>
           </MakerSection>
 
-          <MakerSection step={2} title="Layout" summary={designName} openOnDesktop rememberAs="vcard-design">
-            <div className="mb-3">
-              <p className="mb-1 text-xs font-semibold text-slate-700">Whole colour look <span className="font-normal text-slate-500">(colours, paper and shine together, for any layout)</span></p>
-              <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                {[{ name: 'As the layout', accent: spec.accent, second: 'own', page: 'own', fill: 'own', swatch: spec.page }, ...COLOURWAYS.map((way) => ({ ...way, swatch: way.page }))].map((way) => {
-                  const own = way.second === 'own';
-                  const on = own ? style.second === 'own' && style.page === 'own' && style.fill === 'own' : accent.toLowerCase() === way.accent.toLowerCase() && String(style.second).toLowerCase() === way.second.toLowerCase() && String(style.page).toLowerCase() === way.page.toLowerCase() && style.fill === way.fill;
-                  return (
-                    <li key={way.name}>
-                      <button type="button" aria-pressed={on} onClick={() => { setAccent(way.accent); setStyle((current) => ({ ...current, second: way.second, page: way.page, fill: way.fill } as CardStyle)); }}
-                        className={`flex w-full items-center gap-2 rounded-lg border p-1.5 text-left text-[11px] font-semibold leading-tight ${on ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
-                        <span aria-hidden="true" className="flex h-7 w-10 shrink-0 overflow-hidden rounded border border-slate-300" style={{ background: way.swatch }}>{!own && <><span className="h-full w-1/3" style={{ background: way.accent }} /><span className="h-full w-1/3" style={{ background: way.second }} /></>}</span>
-                        <span>{way.name}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
-              {CARD_TEMPLATES.map((item) => (
-                <li key={item.id}>
-                  <button type="button" onClick={() => pick(item.id)} aria-pressed={item.id === template}
-                    className={`w-full rounded-lg border p-1.5 text-left transition ${item.id === template ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
-                    <CardThumb spec={item} data={deferredData} accent={item.id === template ? deferredAccent : item.accent} style={deferredStyle} />
-                    <span className="mt-1 block text-xs font-bold text-slate-900">{item.name}</span>
-                    <span className="block text-[11px] leading-tight text-slate-500">{item.blurb}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </MakerSection>
 
           <MakerSection step={3} title="Look" summary={[style.font === 'own' ? '' : FONT_NAMES[style.font], style.paper === 'own' ? '' : PAPER_NAMES[style.paper]].filter(Boolean).join(' · ') || 'As the layout'} openOnDesktop rememberAs="vcard-look">
             <div className="space-y-3">
@@ -307,7 +307,7 @@ export const VisitingCardMaker: React.FC = () => {
                     const pairs = [...(group === 'bold' ? [{ name: 'Design colours', accent: spec.accent, second: resolveSecond(spec, spec.accent), page: undefined as string | undefined, fill: undefined as CardStyle['fill'] | undefined, own: true }] : []), ...COLOUR_PAIRS[spec.palette!].filter((pair) => (group === 'light' ? pair.light : !pair.light)).map((pair) => ({ ...pair, own: false }))];
                     return (
                       <div key={heading} className="mb-2">
-                        <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{heading}</p>
+                        <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">{heading}</p>
                         <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
                           {pairs.map((pair) => {
                             const wantPage = (pair.page ?? spec.page).toLowerCase();
@@ -316,7 +316,7 @@ export const VisitingCardMaker: React.FC = () => {
                             return (
                               <li key={pair.name}>
                                 <button type="button" aria-pressed={on} onClick={() => { setAccent(pair.accent); setStyle((current) => ({ ...current, second: pair.own ? 'own' : pair.second, page: pair.page ?? 'own', fill: pair.fill ?? 'own' })); }}
-                                  className={`flex w-full items-center gap-2 rounded-lg border p-1.5 text-left text-[11px] font-semibold leading-tight ${on ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                                  className={`flex w-full items-center gap-2 rounded-lg border p-1.5 text-left text-xs font-semibold leading-tight ${on ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
                                   <span aria-hidden="true" className="flex h-7 w-10 shrink-0 overflow-hidden rounded border border-slate-300" style={{ background: pair.page ?? spec.page }}><span className="h-full w-1/3" style={{ background: pair.accent }} /><span className="h-full w-1/3" style={{ background: pair.second }} /></span>
                                   <span>{pair.name}</span>
                                 </button>
@@ -335,7 +335,7 @@ export const VisitingCardMaker: React.FC = () => {
                     {[{ name: 'Design colour', value: spec.accent }, ...SINGLE_COLOURS].map((swatch) => (
                       <li key={swatch.name}>
                         <button type="button" title={swatch.name} aria-label={swatch.name} aria-pressed={accent.toLowerCase() === swatch.value.toLowerCase()} onClick={() => setAccent(swatch.value)}
-                          className={`h-8 w-8 rounded-full border-2 ${accent.toLowerCase() === swatch.value.toLowerCase() ? 'border-orange-500 ring-2 ring-orange-200' : 'border-slate-300'}`} style={{ background: swatch.value }} />
+                          className={`h-8 w-8 rounded-full border-2 ${accent.toLowerCase() === swatch.value.toLowerCase() ? 'border-orange-500' : 'border-slate-300'}`} style={{ background: swatch.value }} />
                       </li>
                     ))}
                   </ul>
@@ -371,7 +371,7 @@ export const VisitingCardMaker: React.FC = () => {
             </div>
           </MakerSection>
 
-          <MakerSection step={4} title="Sizes" summary={sizesChanged ? 'Changed' : 'As the layout'} rememberAs="vcard-sizes">
+          <MakerSection step={4} title="Sizes" summary={sizesChanged ? 'Changed' : 'As the layout'} openOnDesktop rememberAs="vcard-sizes">
             <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {SIZES.map((item) => (
                 <label key={item.key} className="block text-xs font-semibold text-slate-700">
@@ -381,7 +381,7 @@ export const VisitingCardMaker: React.FC = () => {
               ))}
             </div>
             {sizesChanged && <button type="button" onClick={() => setStyle((current) => ({ ...current, sizes: DEFAULT_STYLE.sizes }))} className="mt-2 text-xs font-semibold text-orange-700 underline">Reset sizes</button>}
-            <p className="mt-2 text-[11px] text-slate-500">Text shrinks to fit when it is too wide. The QR code size only matters when the QR code is on.</p>
+            <p className="mt-2 text-xs text-slate-500">Text shrinks to fit when it is too wide. The QR code size only matters when the QR code is on.</p>
           </MakerSection>
 
           <ToolNotes folded items={[
@@ -395,7 +395,7 @@ export const VisitingCardMaker: React.FC = () => {
             size="89 × 51 mm card"
             actions={(
               <div className="space-y-2">
-                <button type="button" disabled={busy} onClick={() => void downloadPdf('sheet')} className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-orange-700 px-3 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="min-w-0 text-center leading-tight">{busy ? 'Building...' : 'A4 sheet of 10 (PDF)'}</span></button>
+                <button type="button" disabled={busy} onClick={() => void downloadPdf('sheet')} className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-orange-700 px-3 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="min-w-0 text-center leading-tight">{busy ? 'Building...' : 'A4 sheet of 10 (PDF)'}</span></button>
                 <div className="grid grid-cols-2 gap-2 min-[380px]:flex min-[380px]:flex-nowrap">
                   <button type="button" onClick={() => void downloadPng()} className={actionButton}><Download className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="truncate">PNG</span></button>
                   <button type="button" disabled={busy} onClick={() => void downloadPdf('single')} className={actionButton}><FileText className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="truncate">PDF</span></button>

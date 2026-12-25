@@ -168,9 +168,9 @@ export const FillPdf: React.FC = () => {
         options={<>
           <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
           {fields.length > 0 && (
-            <MakerSection step={1} title="Fill the form fields in this PDF" openAlways>
+            <MakerSection step={1} title="Fill the form fields in this PDF" summary={`${fields.length} ${fields.length === 1 ? 'field' : 'fields'}`} openAlways openOnDesktop>
               <div className="space-y-3">
-              <p className="text-[11px] text-slate-500">This PDF has {fields.length} fillable field{fields.length === 1 ? '' : 's'}. Type into them here. You can still add text and marks anywhere with the steps below.</p>
+              <p className="text-xs text-slate-500">This PDF has {fields.length} fillable field{fields.length === 1 ? '' : 's'}. Type into them here. You can still add text and marks anywhere with the steps below.</p>
               <div className="max-h-96 space-y-2 overflow-auto pr-1">
                 {fields.map((field) => {
                   const entry = entries[field.name] ?? { value: field.value, checked: field.checked };
@@ -194,7 +194,7 @@ export const FillPdf: React.FC = () => {
               </div>
             </MakerSection>
           )}
-          <MakerSection step={fields.length > 0 ? 2 : 1} title={fields.length > 0 ? 'Add text or marks anywhere' : 'What to add'} openAlways>
+          <MakerSection step={fields.length > 0 ? 2 : 1} title={fields.length > 0 ? 'Add text or marks anywhere' : 'What to add'} summary={`${mode === 'text' ? 'Text' : 'Mark'} · ${size} pt · ${color}`} openOnDesktop>
             <div className="space-y-3">
             <ChoiceButtons label="Add" value={mode} onChange={(v) => setMode(v as Mode)} options={[{ value: 'text', label: 'Text' }, { value: 'tick', label: 'Tick' }, { value: 'cross', label: 'Cross' }]} />
             {mode === 'text' && (
@@ -202,16 +202,16 @@ export const FillPdf: React.FC = () => {
                 <label className="min-w-0 flex-1 text-xs font-semibold text-slate-700">Text
                   <input value={text} maxLength={120} onChange={(event) => setText(event.target.value)} placeholder="Asha Verma" className={fieldClass} />
                 </label>
-                <button type="button" onClick={() => setText(todayText())} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"><CalendarDays className="h-4 w-4" aria-hidden="true" />Today's date</button>
+                <button type="button" onClick={() => setText(todayText())} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"><CalendarDays className="h-4 w-4" aria-hidden="true" />Today's date</button>
               </div>
             )}
             <Slider label={mode === 'text' ? 'Text size' : 'Mark size'} value={size} min={6} max={40} step={1} unit=" pt" onChange={setSize} />
             <ChoiceButtons label="Colour" value={color} onChange={(v) => setColor(v as keyof typeof COLORS)} options={[{ value: 'black', label: 'Black' }, { value: 'blue', label: 'Blue' }, { value: 'red', label: 'Red' }]} />
             </div>
           </MakerSection>
-          <MakerSection step={fields.length > 0 ? 3 : 2} title="Tap the page to place it" openAlways fullScreen>
+          <MakerSection step={fields.length > 0 ? 3 : 2} title="Tap the page to place it" summary={`Page ${page} of ${pages}`} openAlways openOnDesktop fullScreen>
             <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">Tap a spot to add. The text is centred on the spot you tap, so tap on the line or in the box. Drag something you added to move it, and swipe to scroll. Use Zoom for small boxes.</p>
+            <p className="text-xs text-slate-500">Tap a spot to add. The text is centred on the spot you tap, so tap on the line or in the box. Drag something you added to move it, and swipe to scroll. Use Zoom for small boxes.</p>
             <label className="text-xs font-semibold text-slate-700">Page
               <select value={page} onChange={(event) => setPage(Number(event.target.value))} className="ml-2 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs">
                 {Array.from({ length: pages }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}

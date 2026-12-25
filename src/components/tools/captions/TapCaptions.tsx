@@ -99,28 +99,24 @@ export const TapCaptions: React.FC = () => {
     <CaptionVideoPanel storageKey="mdu_tap_captions_style_v1" cues={cues} voice={voice} duration={total} fileBase={fileBase} disabled={running}
       nextStep={4 + (lines.length > 0 ? 1 : 0)}
       options={<>
-        <MakerSection step={1} title={ui.start} openAlways rememberAs="tapcaptions-1">
+        <MakerSection step={1} title={ui.start} summary={(() => { const id = (Object.keys(starters) as StarterId[]).find((key) => starters[key].script === script); return id ? starters[id].label : ui.summaryOwn; })()} openAlways openOnDesktop rememberAs="tapcaptions-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={(Object.keys(starters) as StarterId[]).find((id) => starters[id].script === script) ?? ''} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.startersHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.startersHint}</p></div>
             <label className="block text-xs font-semibold text-slate-700">{ui.scriptLabel}
               <textarea value={script} rows={8} spellCheck={false} disabled={running} placeholder={ui.scriptPlaceholder} onChange={(event) => setScript(event.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm font-normal leading-6 text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
             </label>
-            <p className="text-[11px] text-slate-500">{ui.scriptHint} {ui.lineCount.replace('{count}', String(lines.length))}</p>
-            <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.help}</summary>
-              <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs leading-relaxed text-slate-700">{ui.helpItems.map((item) => <li key={item}>{item}</li>)}</ol>
-            </details>
+            <p className="text-xs text-slate-500">{ui.scriptHint} {ui.lineCount.replace('{count}', String(lines.length))}</p>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.sound} summary={voice ? joinSummary(voice.name, `${secs(voice.seconds)} s`) : timerOnly ? ui.soundNone : ui.notAddedYet} openOnDesktop rememberAs="tapcaptions-2">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.soundHint}</p>
+            <p className="text-xs text-slate-500">{ui.soundHint}</p>
             <div className="flex flex-wrap gap-2">
-              <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${running ? 'pointer-events-none opacity-40' : ''}`}><Mic className="h-4 w-4" aria-hidden="true" />{ui.addAudio}
+              <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${running ? 'pointer-events-none opacity-40' : ''}`}><Mic className="h-4 w-4" aria-hidden="true" />{ui.addAudio}
                 <input type="file" accept="audio/*,video/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addSound(file); }} /></label>
-              <button type="button" disabled={running} onClick={() => { setVoice(null); setTimerOnly(true); setTimes([]); }} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.noAudio}</button>
+              <button type="button" disabled={running} onClick={() => { setVoice(null); setTimerOnly(true); setTimes([]); }} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.noAudio}</button>
               {ready && <button type="button" disabled={running} onClick={removeSound} className={smallButton}>{ui.removeSound}</button>}
             </div>
             {soundMessage && <Note>{soundMessage}</Note>}
@@ -128,7 +124,7 @@ export const TapCaptions: React.FC = () => {
             {timerOnly && <p className="text-xs text-slate-800">{ui.soundNone}</p>}
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.tap} openAlways rememberAs="tapcaptions-3">
+        <MakerSection step={3} title={ui.tap} summary={times.length ? ui.summaryTaps.replace('{n}', String(times.length)) : ui.notAddedYet} openAlways openOnDesktop rememberAs="tapcaptions-3">
           <div className="space-y-3">
             {lines.length === 0 ? <Note>{ui.needLines}</Note> : (
               <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-3">
@@ -149,18 +145,18 @@ export const TapCaptions: React.FC = () => {
               <div className="mt-3 space-y-4">
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shift}</p>
                   <ChoiceButtons label={ui.shift} value={String(shift)} onChange={(value) => setSaved({ ...saved, shift: Number(value) })} options={names(ui.shifts)} />
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.shiftHint}</p></div>
+                  <p className="mt-1 text-xs text-slate-500">{ui.shiftHint}</p></div>
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.hold}</p>
                   <ChoiceButtons label={ui.hold} value={String(hold)} onChange={(value) => setSaved({ ...saved, hold: Number(value) })} options={names(ui.holds)} />
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.holdHint}</p></div>
+                  <p className="mt-1 text-xs text-slate-500">{ui.holdHint}</p></div>
               </div>
             </div>
           </div>
         </MakerSection>
         {lines.length > 0 && (
-        <MakerSection step={4} title={ui.timesTitle} openAlways rememberAs="tapcaptions-4">
+        <MakerSection step={4} title={ui.timesTitle} summary={times.length ? ui.summaryTaps.replace('{n}', String(times.length)) : ui.notAddedYet} openOnDesktop rememberAs="tapcaptions-4">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.timesHint}</p>
+            <p className="text-xs text-slate-500">{ui.timesHint}</p>
             <ul className="space-y-2">
               {lines.map((line, k) => (
                 <li key={`${k}-${line}`} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
@@ -171,7 +167,7 @@ export const TapCaptions: React.FC = () => {
                       <input type="number" step={0.1} min={0} value={Math.round((times[k] ?? 0) * 10) / 10} disabled={running} aria-label={ui.timeOf.replace('{n}', String(k + 1))} onChange={(event) => { const value = Number(event.target.value); if (Number.isFinite(value)) setTime(k, value); }} className={inputClass} />
                       <button type="button" onClick={() => nudge(k, 0.1)} disabled={running} className={smallButton} aria-label={`${ui.later} ${k + 1}`}>+ 0.1</button>
                     </div>
-                  ) : <p className="mt-1 text-[11px] text-slate-500">{ui.notTapped}</p>}
+                  ) : <p className="mt-1 text-xs text-slate-500">{ui.notTapped}</p>}
                 </li>
               ))}
             </ul>
@@ -179,7 +175,7 @@ export const TapCaptions: React.FC = () => {
         </MakerSection>
         )}
       </>}
-      notes={[ui.notSaved]}
+      notes={[...ui.helpItems, ui.notSaved]}
       extras={<>
             <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={running} />
       </>}

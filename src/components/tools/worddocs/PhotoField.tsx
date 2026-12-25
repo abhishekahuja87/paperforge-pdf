@@ -20,13 +20,13 @@ export const PhotoField: React.FC<{ label: string; hint?: string; ratio?: number
     <div className="text-xs font-semibold text-slate-700">
       <p>{label}</p>
       <div className="mt-1 flex flex-wrap items-center gap-3">
-        {image && <img src={image.url} alt="" className="h-16 rounded-md object-cover" style={{ aspectRatio: String(ratio) }} />}
+        {image && <img src={image.url} alt="" className="h-16 rounded-lg object-cover" style={{ aspectRatio: String(ratio) }} />}
         <input ref={ref} type="file" accept="image/*" className="sr-only" aria-label={label} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ''; }} />
         <button type="button" onClick={() => ref.current?.click()} className={buttonClass}><ImagePlus className="h-4 w-4" aria-hidden="true" />{image ? c.photoChange : c.photoAdd}</button>
         {image && <button type="button" onClick={() => onChange(undefined)} className="text-xs font-semibold text-red-700 underline">{c.photoRemove}</button>}
       </div>
-      <span className="mt-0.5 block text-[11px] font-normal text-slate-500">{hint ?? c.photoHint}</span>
-      {error && <span role="alert" className="mt-1 block text-[11px] font-semibold text-red-700">{c.photoFailed}</span>}
+      <span className="mt-0.5 block text-xs font-normal text-slate-500">{hint ?? c.photoHint}</span>
+      {error && <span role="alert" className="mt-1 block text-xs font-semibold text-red-700">{c.photoFailed}</span>}
     </div>
   );
 };

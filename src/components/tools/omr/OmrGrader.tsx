@@ -181,7 +181,7 @@ export const OmrGrader: React.FC = () => {
   const read = rows.filter((r) => r.entry.scan.found), graded = read.filter((r) => r.graded);
   const average = graded.length ? Math.round((graded.reduce((sum, r) => sum + r.graded!.percent, 0) / graded.length) * 10) / 10 : 0;
   const numberField = (label: string, value: number, onChange: (value: number) => void, min: number, max: number, step = 1, hint = '') => (
-    <label className="block text-xs font-semibold text-slate-700">{label}<input type="number" inputMode="decimal" min={min} max={max} step={step} value={value} onChange={(event) => onChange(clamp(Number(event.target.value), min, max))} className={inputClass} />{hint && <span className="mt-1 block text-[11px] font-normal text-slate-500">{hint}</span>}</label>
+    <label className="block text-xs font-semibold text-slate-700">{label}<input type="number" inputMode="decimal" min={min} max={max} step={step} value={value} onChange={(event) => onChange(clamp(Number(event.target.value), min, max))} className={inputClass} />{hint && <span className="mt-1 block text-xs font-normal text-slate-500">{hint}</span>}</label>
   );
 
   return (
@@ -192,13 +192,13 @@ export const OmrGrader: React.FC = () => {
       <MakerSection step={1} title={ui.start} summary={activeStarter ? starters[activeStarter].label : undefined} openOnDesktop rememberAs="omr-start">
       <div className="space-y-3">
         <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => pickStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
-        <p className="text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p>
+        <p className="text-xs text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p>
       </div>
       </MakerSection>
 
       <MakerSection step={2} title={ui.printTitle} summary={saved.title || undefined} openOnDesktop rememberAs="omr-print">
       <div className="space-y-3">
-        <p className="text-[11px] text-slate-500">{ui.printHint}</p>
+        <p className="text-xs text-slate-500">{ui.printHint}</p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="block text-xs font-semibold text-slate-700">{ui.sheetTitle}<input type="text" maxLength={40} value={saved.title} onChange={(event) => change({ title: event.target.value })} className={inputClass} /></label>
           <label className="block text-xs font-semibold text-slate-700">{ui.exam}<input type="text" maxLength={60} value={saved.exam} placeholder={ui.examPlaceholder} onChange={(event) => change({ exam: event.target.value })} className={inputClass} /></label>
@@ -211,7 +211,7 @@ export const OmrGrader: React.FC = () => {
 
       <MakerSection step={3} title={ui.keyTitle} summary={`${keyCount} / ${layout.questions}`} openAlways rememberAs="omr-key">
       <div className="space-y-3">
-        <p className="text-[11px] text-slate-500">{ui.keyHint}</p>
+        <p className="text-xs text-slate-500">{ui.keyHint}</p>
         <textarea value={keyText} onChange={(event) => { results.clear(); setKeyText(event.target.value); }} rows={3} spellCheck={false} aria-label={ui.keyTitle} placeholder={ui.keyPlaceholder} className="w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-sm uppercase text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
         <p className="text-xs font-semibold text-slate-800">{ui.keyCount.replace('{count}', String(keyCount)).replace('{total}', String(layout.questions))}</p>
       </div>
@@ -219,13 +219,13 @@ export const OmrGrader: React.FC = () => {
 
       <MakerSection step={4} title={ui.photosTitle} summary={entries.length > 0 ? String(entries.length) : undefined} openAlways rememberAs="omr-photos">
       <div className="space-y-3">
-        <p className="text-[11px] text-slate-500">{ui.photosHint}</p>
+        <p className="text-xs text-slate-500">{ui.photosHint}</p>
         <FileDropZone accept="image/*" multiple onFiles={(files) => void readFiles(files)} />
-        <div className="flex flex-wrap items-center gap-2"><button type="button" onClick={() => void trySample()} disabled={!!reading} className={buttonClass}>{ui.trySample}</button><span className="text-[11px] text-slate-500">{ui.sampleNote}</span></div>
+        <div className="flex flex-wrap items-center gap-2"><button type="button" onClick={() => void trySample()} disabled={!!reading} className={buttonClass}>{ui.trySample}</button><span className="text-xs text-slate-500">{ui.sampleNote}</span></div>
         {reading && (<div className="space-y-1"><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round((reading.done / Math.max(1, reading.total)) * 100)}%` }} /></div><div className="flex items-center justify-between gap-2"><p className="text-xs text-slate-700">{ui.reading.replace('{done}', String(reading.done + 1)).replace('{total}', String(reading.total))}</p><button type="button" onClick={() => { cancelled.current = true; }} className="text-xs font-bold text-slate-700 underline">{ui.stop}</button></div></div>)}
         {message && <Note>{message}</Note>}
         {entries.length > 0 && keyCount === 0 && <Note>{ui.noKey}</Note>}
-        {entries.length > 0 && <p className="text-[11px] text-slate-500">{ui.legend}</p>}
+        {entries.length > 0 && <p className="text-xs text-slate-500">{ui.legend}</p>}
         <ul className="space-y-3">
           {rows.map(({ entry, marks, roll, graded }) => {
             const big = bigId === entry.id, dup = roll && !roll.includes('?') && (rollCounts.get(roll) ?? 0) > 1;
@@ -241,9 +241,9 @@ export const OmrGrader: React.FC = () => {
                     {entry.scan.found && (
                       <>
                         <label className="block text-xs font-semibold text-slate-700">{ui.rollLabel}<input type="text" inputMode="numeric" maxLength={8} value={roll} onChange={(event) => { results.clear(); setEntries((current) => current.map((e) => (e.id === entry.id ? { ...e, roll: event.target.value } : e))); }} className={`${inputClass} max-w-[10rem]`} /></label>
-                        {roll.includes('?') && <p className="text-[11px] font-semibold text-red-700">{ui.rollFix}</p>}
-                        {dup && <p className="text-[11px] font-semibold text-red-700">{ui.rollSame}</p>}
-                        {graded && (<><p className="text-sm font-bold text-slate-900">{ui.scoreLine.replace('{score}', String(graded.score)).replace('{total}', String(graded.total)).replace('{percent}', String(graded.percent))}</p><p className="text-[11px] text-slate-600">{ui.countsLine.replace('{right}', String(graded.right)).replace('{wrong}', String(graded.wrong)).replace('{blank}', String(graded.blank)).replace('{multiple}', String(graded.multiple))}</p></>)}
+                        {roll.includes('?') && <p className="text-xs font-semibold text-red-700">{ui.rollFix}</p>}
+                        {dup && <p className="text-xs font-semibold text-red-700">{ui.rollSame}</p>}
+                        {graded && (<><p className="text-sm font-bold text-slate-900">{ui.scoreLine.replace('{score}', String(graded.score)).replace('{total}', String(graded.total)).replace('{percent}', String(graded.percent))}</p><p className="text-xs text-slate-600">{ui.countsLine.replace('{right}', String(graded.right)).replace('{wrong}', String(graded.wrong)).replace('{blank}', String(graded.blank)).replace('{multiple}', String(graded.multiple))}</p></>)}
                       </>
                     )}
                     <button type="button" onClick={() => { results.clear(); setEntries((current) => current.filter((e) => e.id !== entry.id)); }} className="text-xs font-bold text-slate-700 underline">{ui.remove}</button>
@@ -256,7 +256,7 @@ export const OmrGrader: React.FC = () => {
       </div>
       </MakerSection>
 
-      <MakerSection step={5} title={ui.more} rememberAs="omr-more">
+      <MakerSection step={5} title={ui.more} summary={ui.summaryMore.replace('{q}', String(saved.questions)).replace('{o}', String(saved.options))} openOnDesktop rememberAs="omr-more">
           <div className="space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {numberField(ui.questions, saved.questions, (value) => change({ questions: Math.round(value) }, true), 1, 100)}
@@ -268,8 +268,8 @@ export const OmrGrader: React.FC = () => {
               {numberField(ui.perRight, saved.perRight, (value) => change({ perRight: value }), 0.25, 20, 0.25)}
               {numberField(ui.perWrong, saved.perWrong, (value) => change({ perWrong: value }), 0, 20, 0.05)}
             </div>
-            <p className="text-[11px] text-slate-500">{ui.perWrongHint}</p>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.sensitivity}</p><ChoiceButtons label={ui.sensitivity} value={saved.sensitivity} onChange={(value) => change({ sensitivity: value as SensitivityId })} options={[{ value: 'normal', label: ui.sensitivities.normal }, { value: 'light', label: ui.sensitivities.light }, { value: 'dark', label: ui.sensitivities.dark }]} /><p className="mt-1 text-[11px] text-slate-500">{ui.sensitivityHint}</p></div>
+            <p className="text-xs text-slate-500">{ui.perWrongHint}</p>
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.sensitivity}</p><ChoiceButtons label={ui.sensitivity} value={saved.sensitivity} onChange={(value) => change({ sensitivity: value as SensitivityId })} options={[{ value: 'normal', label: ui.sensitivities.normal }, { value: 'light', label: ui.sensitivities.light }, { value: 'dark', label: ui.sensitivities.dark }]} /><p className="mt-1 text-xs text-slate-500">{ui.sensitivityHint}</p></div>
             <Toggle label={ui.includeAnswers} checked={saved.includeAnswers} onChange={(value) => change({ includeAnswers: value })} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(value) => change({ output: value as OutputId })} options={[{ value: 'xlsx', label: ui.outputs.xlsx }, { value: 'csv', label: ui.outputs.csv }]} /></div>
           </div>
@@ -282,7 +282,7 @@ export const OmrGrader: React.FC = () => {
         <MainActionButton onClick={() => void saveResults()} disabled={read.length === 0}>{ui.saveResults.replace('{type}', saved.output === 'xlsx' ? 'Excel' : 'CSV')}</MainActionButton>
         {results.result && <SaveResult href={results.result.url} name={results.result.name} label={ui.resultsReady} saveLabel={results.result.key === 'csv' ? ui.saveCsv : ui.saveXlsx} detail={results.result.detail} />}
         <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} />
-        <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
+        <p className="text-xs text-slate-500">{ui.notSaved}</p>
       </div>
       </MediaPanel>
       }

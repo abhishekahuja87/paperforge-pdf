@@ -17,6 +17,8 @@ import { cropPdf, convertToPoints, type CropUnit, type CropMargins } from '../..
 import { generatePdfFilename } from '../../lib/pdf/naming';
 import { useProtectedPdf } from '../common/ProtectedPdfGate';
 import { MakerSection } from '../common/MakerSection';
+import { StarterChoices, starterSummary } from '../common/StarterChoices';
+import STARTERS from '../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const CropPdf: React.FC = () => {
@@ -29,6 +31,10 @@ export const CropPdf: React.FC = () => {
   const [unit, setUnit] = useState<CropUnit>('pt');
   const [isLinked, setIsLinked] = useState<boolean>(true);
   const [margins, setMargins] = useState<CropMargins>({ top: 20, bottom: 20, left: 20, right: 20 });
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.crop;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setUnit('pt'); setIsLinked(st.top === st.left); setMargins({ top: st.top, bottom: st.bottom, left: st.left, right: st.right }); };
+  const activeStarter = starters.find((st) => unit === 'pt' && margins.top === st.top && margins.bottom === st.bottom && margins.left === st.left && margins.right === st.right)?.id ?? '';
   const [scope, setScope] = useState<'all' | 'odd' | 'even' | 'custom'>('all');
   const [rangeString, setRangeString] = useState<string>('');
 
@@ -87,10 +93,7 @@ export const CropPdf: React.FC = () => {
     }
   };
 
-  const applyPreset = (t: number, b: number, l: number, r: number) => {
-    setIsLinked(false);
-    setMargins({ top: t, bottom: b, left: l, right: r });
-  };
+
 
   const handleApply = async () => {
     if (!file) return;
@@ -149,47 +152,11 @@ export const CropPdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-          <MakerSection step={1} title="Crop" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Crop" summary={`${margins.top} · ${margins.right} · ${margins.bottom} · ${margins.left} ${unit} · ${scope === 'all' ? 'all pages' : scope === 'custom' ? 'some pages' : `${scope} pages`}`} openAlways openOnDesktop>
             <div className="space-y-5">
-              {/* Quick Presets */}
-              <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700">Quick Trim Presets</label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => applyPreset(15, 15, 15, 15)}
-                    className="p-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer text-xs"
-                  >
-                    <span className="font-semibold block text-slate-800">Bleed Clean</span>
-                    <span className="text-[10px] text-slate-400">15pt all sides</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => applyPreset(35, 35, 10, 10)}
-                    className="p-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer text-xs"
-                  >
-                    <span className="font-semibold block text-slate-800">Header & Footer</span>
-                    <span className="text-[10px] text-slate-400">35pt top & bottom</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => applyPreset(10, 10, 30, 30)}
-                    className="p-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer text-xs"
-                  >
-                    <span className="font-semibold block text-slate-800">Side Margins</span>
-                    <span className="text-[10px] text-slate-400">30pt left & right</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => applyPreset(0, 0, 0, 0)}
-                    className="p-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer text-xs"
-                  >
-                    <span className="font-semibold block text-slate-800">Reset to 0</span>
-                    <span className="text-[10px] text-slate-400">No trimming</span>
-                  </button>
-                </div>
-              </div>
-
               {/* Margins Configuration Box */}
               <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-4">
                 <div className="flex items-center justify-between">
@@ -198,7 +165,7 @@ export const CropPdf: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setIsLinked(!isLinked)}
-                      className={`p-1.5 rounded-lg border transition cursor-pointer flex items-center gap-1 text-[11px] ${
+                      className={`p-1.5 rounded-lg border transition cursor-pointer flex items-center gap-1 text-xs ${
                         isLinked
                           ? 'bg-indigo-50 border-indigo-300 text-indigo-700 font-medium'
                           : 'bg-white border-slate-200 text-slate-500'
@@ -209,7 +176,7 @@ export const CropPdf: React.FC = () => {
                       <span>{isLinked ? 'Linked' : 'Unlinked'}</span>
                     </button>
 
-                    <div className="flex bg-white rounded-lg border border-slate-200 p-0.5 text-[11px]">
+                    <div className="flex bg-white rounded-lg border border-slate-200 p-0.5 text-xs">
                       {(['pt', 'mm', 'in'] as CropUnit[]).map((u) => (
                         <button
                           key={u}
@@ -230,7 +197,7 @@ export const CropPdf: React.FC = () => {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {(['top', 'bottom', 'left', 'right'] as (keyof CropMargins)[]).map((side) => (
                     <div key={side} className="space-y-1">
-                      <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider" htmlFor="CropPdf-262">
+                      <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider" htmlFor="CropPdf-262">
                         {side}
                       </label>
                       <div className="relative">
@@ -242,7 +209,7 @@ export const CropPdf: React.FC = () => {
                           onChange={(e) => updateMargin(side, parseFloat(e.target.value) || 0)}
                           className="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500 font-mono"
                         />
-                        <span className="absolute right-2.5 top-1.5 text-[10px] text-slate-400 font-mono">
+                        <span className="absolute right-2.5 top-1.5 text-xs text-slate-400 font-mono">
                           {unit}
                         </span>
                       </div>
@@ -253,7 +220,7 @@ export const CropPdf: React.FC = () => {
                 {/* Scope Selection */}
                 <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-slate-200/60">
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="CropPdf-282">Apply Crop To</label>
+                    <label className="block text-xs font-semibold text-slate-700" htmlFor="CropPdf-282">Apply Crop To</label>
                     <select id="CropPdf-282"
                       value={scope}
                       onChange={(e) => setScope(e.target.value as any)}
@@ -283,7 +250,7 @@ export const CropPdf: React.FC = () => {
                       placeholder={`e.g. 1-2, 4, 6-${pageCount}`}
                       className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500 bg-white"
                     />
-                    <p className="text-[10px] text-slate-400 mt-1">Separate pages with commas or hyphens.</p>
+                    <p className="text-xs text-slate-400 mt-1">Separate pages with commas or hyphens.</p>
                   </div>
                 )}
               </div>

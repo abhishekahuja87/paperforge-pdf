@@ -6,7 +6,7 @@ export const Money: React.FC<{ value: number; size?: 'sm' | 'md' }> = ({ value, 
   const note = NOTE_STYLE[value];
   if (note) {
     return (
-      <span aria-hidden="true" className={`inline-flex flex-col items-center justify-center rounded-md border-2 border-black/30 font-black shadow-sm ${size === 'md' ? 'h-14 w-28 text-xl' : 'h-9 w-[4.5rem] text-sm'}`} style={{ background: note.bg, color: note.fg }}>
+      <span aria-hidden="true" className={`inline-flex flex-col items-center justify-center rounded-lg border-2 border-black/30 font-black shadow-sm ${size === 'md' ? 'h-14 w-28 text-xl' : 'h-9 w-[4.5rem] text-sm'}`} style={{ background: note.bg, color: note.fg }}>
         {rupees(value)}
         <span className={`font-semibold uppercase tracking-wide opacity-70 ${size === 'md' ? 'text-[9px]' : 'text-[7px]'}`}>play money</span>
       </span>

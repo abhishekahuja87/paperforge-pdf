@@ -191,23 +191,23 @@ export const CaptionVideoPanel: React.FC<Props> = ({ storageKey, cues, voice, du
                 <Toggle label={ui.boxed} checked={options.boxed} onChange={(value) => update({ boxed: value })} />
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.background}</p>
                   <div className="flex flex-wrap gap-2">
-                    <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.backgroundAdd}
+                    <label className="inline-flex min-h-10 cursor-pointer items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.backgroundAdd}
                       <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addBackground(file); }} /></label>
-                    {background && <button type="button" onClick={() => { setBackground(null); reset(); }} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.backgroundRemove}</button>}
+                    {background && <button type="button" onClick={() => { setBackground(null); reset(); }} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.backgroundRemove}</button>}
                   </div>
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.backgroundHint}</p>
+                  <p className="mt-1 text-xs text-slate-500">{ui.backgroundHint}</p>
                   {backgroundNote && <Note>{backgroundNote}</Note>}</div>
               </div>
             </div>
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
               <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { setSaved({ ...saved, quality: value === '2160' ? 2160 : value === '1080' ? 1080 : 720 }); reset(); }} options={names(ui.qualities).filter((item) => item.value !== '2160' || fourK || quality === 2160)} />
-              {quality === 2160 && <p className="mt-1 text-[11px] text-slate-500">{ui.fourKHint}</p>}</div>
+              {quality === 2160 && <p className="mt-1 text-xs text-slate-500">{ui.fourKHint}</p>}</div>
           </div>
         </MakerSection>
         <MakerSection step={nextStep + 1} title={ui.subtitles} summary={files ? ui.subtitlesReady : ui.subtitlesNotYet} openOnDesktop rememberAs={`${storageKey}-files`}>
           <div className="space-y-4">
-            <p className="text-[11px] text-slate-500">{ui.subtitlesHint}</p>
+            <p className="text-xs text-slate-500">{ui.subtitlesHint}</p>
             {files ? (
               <div className="space-y-2">
                 <SaveResult href={files.srt} name={`${fileBase}.srt`} label={ui.srtReady} saveLabel={ui.saveSrt} />
@@ -221,15 +221,15 @@ export const CaptionVideoPanel: React.FC<Props> = ({ storageKey, cues, voice, du
       panel={(
         <MediaPanel>
           <div className="flex justify-center rounded-lg bg-slate-900 p-2">
-            <canvas ref={canvas} width={previewW} height={previewH} style={fitBox(ratio, 46, 26)} className="rounded-lg" role="img" aria-label={ui.preview} />
+            <canvas ref={canvas} width={previewW} height={previewH} style={fitBox(ratio, 44, 26)} className="rounded-lg" role="img" aria-label={ui.preview} />
           </div>
           {!preview && <p className="text-xs text-slate-600">{ui.empty}</p>}
           <PreviewScrubber playing={playing} onToggle={togglePlay} disabled={recording || !preview || disabled} max={total} value={Math.min(time, total)} onSeek={(seconds) => { setPlaying(false); setTime(seconds); }} playLabel={ui.play} pauseLabel={ui.pause} label={ui.preview} />
-          {preview && <p className="text-[11px] text-slate-500">{ui.lengthNote.replace('{seconds}', secs(total)).replace('{count}', String(cues.length))}</p>}
+          {preview && <p className="text-xs text-slate-500">{ui.lengthNote.replace('{seconds}', secs(total)).replace('{count}', String(cues.length))}</p>}
           {!canMake && preview && !disabled && <Note>{ui.noRecord}</Note>}
           {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.03 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
           {recording
-            ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
+            ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
             : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
           {message && <Note>{message}</Note>}
           {result && (
@@ -240,7 +240,7 @@ export const CaptionVideoPanel: React.FC<Props> = ({ storageKey, cues, voice, du
             </div>
           )}
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={savePicture} disabled={recording || !preview} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
+            <button type="button" onClick={savePicture} disabled={recording || !preview} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
             {picture && <div className="w-full"><SaveResult href={picture.url} name={picture.name} label={ui.pictureReady} saveLabel={ui.savePicture} /></div>}
           </div>
           {extras}

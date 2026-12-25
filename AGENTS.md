@@ -52,13 +52,14 @@ Every user-visible improvement needs an entry at the top of the list in `src/con
 Every tool page follows the same design. It was settled through the printables, display, PDF, audio and video, developer, sports and kids, students and writing, and Word, Excel and PowerPoint PRs (#356 to #388). Follow it for every new tool and every change. Never invent a new page layout.
 
 **1. Width: the same wide page everywhere.**
-- Every tool uses the wide page (1120px on a laptop), and the How to use guide, questions and article use the same width (`ToolLayout wide wideGuide`).
-- Pack tools get it from `isWideKind` in `src/config/packs/types.ts`. Add the kind to one of its lists (`MAKER_KIND`, `OFFICE_KIND`, `MEDIA_KINDS`, `PDF_KINDS`, `SPORTS_KINDS`) or set `wide: true, wideGuide: true` on the pack entry. Utility pages go in the `WIDE` set in `src/pages/UtilityPage.tsx`. Hand-made pages pass `wide wideGuide` themselves; `src/pages/CourtSportPage.tsx` is the example.
+- Every tool uses the wide page (`WIDE_PAGE` in `src/lib/ui/pageWidth.ts`: the whole window on a small laptop, then up to 1600px with a 2.5rem gap at each side), and the How to use guide, questions and article use the same width (`ToolLayout wide wideGuide`). On a tool page the site header uses the same width, so the logo and the menu line up with the page edges.
+- Every tool page is wide by default (25 Dec): `ToolLayout` defaults to `wide` and `wideGuide`, and every pack entry gets them unless it sets `wide: false`. Never pass `wide={false}` or set `wide: false` without a written reason, and never wrap a tool's start screen or card in `mx-auto max-w-3xl` (or any narrower `max-w-*`) on the page.
 - Do not leave a `mx-auto max-w-xl`, `max-w-3xl` or `max-w-4xl` wrapper inside the tool that keeps it narrow on the wide page.
 - A tool with no output to preview (scorers, lessons, a single card) still gets the wide page and wide guide, and its card spans the full width. No tool in a category may be narrower than the others.
 
 **2. Two columns when there is something to show: options left, output right, sticky.**
-- Whenever the tool has a preview, a result, a file to download or a live number, the options go in the left column. The output, the main button, the green `SaveResult` banner and start over go in a sticky right-hand panel (`lg:sticky` with `STICKY_TOP` from `components/common/MakerPreview.tsx`).
+- Whenever the tool has a preview, a result, a file to download or a live number, the options go in the left column. The output, the main button, the green `SaveResult` banner and start over go in the right-hand panel.
+- **The panel is pinned (25 Dec).** On a computer (1024px and wider) the panel starts at the top of the page, beside the title, and stays in the same place from there to the end of the page, beside the guide and questions too. The title, options, guide and questions use the width to its left. Every shared panel does this by itself through `PinnedPanel` (`components/common/PinnedPanel.tsx`), so a tool that uses the family layout below gets it without any code of its own. Never write `lg:sticky`, a new grid or your own pinning in a tool; a new panel wraps its content in `PinnedPanel`.
 - Use the existing layout for the family; never write a new grid:
 
   | Family | Layout | Panel width |
@@ -72,7 +73,9 @@ Every tool page follows the same design. It was settled through the printables, 
 - **Panel label.** The panel starts with a green label: Live preview, Live result or Your result.
 - **Panel order.** Then always: the preview or result, the main button, `SaveResult`, start over. Nothing jumps when the file is ready.
 - **The preview shows the real result:** the rotated pages, the watermark, the actual sheets or slides. Never show an unchanged page 1 or a decorative picture.
-- **The sticky panel must never be taller than the window,** or it scrolls away and hides its own label. Long previews scroll inside a box (`officePreviewBox`, `PREVIEW_HEIGHT`). Check at 1440x900 after pressing the main button, so the `SaveResult` banner is showing.
+- **The panel must never be taller than the window,** or it scrolls away and hides its own label. Long previews scroll inside a box (`officePreviewBox`, `PREVIEW_HEIGHT`). Check at 1366x768 and 1440x900 after pressing the main button, so the `SaveResult` banner is showing: the panel ends at least 8px above the bottom of the window.
+- **Panel look.** 16px inside (`p-4`), 12px between its rows (`space-y-3`), a 36px label row with a still green dot (never pulsing), 36px Full screen and page arrows, 40px main button with 8px corners. A page drawing sits on the white panel itself, centred in a box as tall as the preview area (white like the planner; the grey backdrop was dropped on 25 Dec).
+- **Printables' buttons** are one row: the orange Download (with a page count badge when there are several pages) and Print and Share joined in one outlined button beside it (`MakerActions` with `ShareFileButton className={joinedIconButton}`), then `PrintCreditToggle` and `ClearSavedButton compact slim` below.
 
 **3. Numbered steps: all open on a laptop, only the important ones on a phone.**
 - Every group of options is a numbered `MakerSection` (`components/common/MakerSection.tsx`), never a loose card with its own heading.
@@ -94,6 +97,75 @@ Every tool page follows the same design. It was settled through the printables, 
 - **Check at 375px:** which sections start open, that every closed one has a summary, no sideways scroll, the start card in place, the panel order.
 - **Multi-mode tools** (such as the GPA calculator's modes) are written as hooks that return their parts, so the page is drawn once and the cursor stays in the field being typed in.
 - **Check the whole category, not just one page.** When the owner asks to fix one tool for one of these rules, fix every tool in the category the same way, so the pages stay symmetrical in look, options and width.
+
+**6. The top of every tool page.**
+- A breadcrumb trail on the left: All tools › the topic › the tool (`ToolCrumbs`), and the green "free, in your browser" badge on the right (`PromisePill look="badge"`).
+- The title row: the title, then Pin, Focus mode and the ⋯ More menu (`ToolMoreMenu`: Share this tool, Copy link, Report a problem, Suggest an idea), all 36px `toolbarButton`s. Never add a share or report tile of its own.
+- Then one line of description. The tool starts below it.
+- **What goes at the top and what goes in the panel.** The buttons at the top (Pin, Focus mode, the ⋯ menu with Share this tool and Copy link) are about the tool page itself. The buttons in the Live preview or result panel are about the output: Download, Print, Share the file, Save as picture, Copy a link to these settings, the Made with tick box and Start again. Never move an output button to the top, and never put a page button (Pin, Focus, Report) in the panel. The panel's buttons stay in two rows at most: the main button with the joined icon group, then the tick box with any small icon buttons and Start again (`ClearSavedButton compact slim`).
+
+**7. Sizes, corners and spacing: one scale, no new numbers.**
+Every tool page uses the same few sizes, so buttons, fields and gaps line up and the page looks calm and professional. The scale lives in `src/lib/ui/controls.ts`; reuse its classes and the shared pieces (`fieldClass`, `ChoiceButtons`, `MakerActions`, `ClearSavedButton`, `MakerSection`, `toolbarButton`) instead of writing your own.
+
+| What | Size | Tailwind |
+|---|---|---|
+| Fields, choices and action buttons inside a tool (Download, Print, Start again, Save settings) | 40px tall | `min-h-10` |
+| Small tool buttons (Pin, Focus mode, the ⋯ menu, Full screen, page arrows) | 36px tall | `h-9` (`toolbarButton`) |
+| Corners of every button, field and chip | 8px | `rounded-lg` |
+| Corners of sections and the preview panel | 12px | `rounded-xl` |
+| Text on the one main button and in typed fields | 14px | `text-sm` (main button bold) |
+| Text on every other button and chip | 12px semibold | `text-xs font-semibold` |
+| Labels / hints under a field, section summaries | 12px semibold / 12px | `text-xs font-semibold` / `text-xs text-slate-500` (never `text-[11px]` in new work) |
+| Padding inside sections and the preview panel | 16px | `p-4` / `px-4 pb-4` |
+| Between sections, and between stacked fields | 12px | `space-y-3` / `gap-y-3` |
+| Between two columns of fields | 24px | `gap-x-6` |
+| Between buttons in a row | 8px | `gap-2` |
+| From a label to its control | 6px | `mb-1.5` / `mt-1.5` |
+
+- Never mix heights in one row: a button next to a field is 40px like the field.
+- Orange is for the main button and the chosen option only. Step numbers, icons and other markers are dark grey (`bg-stone-800`) or quiet grey; a chosen option is a dark orange border (`border-orange-700`, the same orange as the main button, sliders and tick boxes) with a light orange fill (`bg-orange-50 text-orange-900`) and no extra ring. Only the main button is solid orange.
+- No decoration that moves or shouts: no pulsing dots, no gradients on controls, no emoji in labels. A still dot or plain text says the same thing.
+- A preview area keeps one height: centre the sheet in a box as tall as the preview, on the white panel (no grey backdrop), so a landscape page sits in the middle and the panel does not shrink.
+- Never use `rounded-md`, `rounded-xl` or `rounded-2xl` on a control, or `py-2.5`, `min-h-11` or `min-h-12` to make one button stand out. The main button stands out by colour (orange, bold), not by size.
+- Tiles that hold content, such as the paper-style cards, may be taller than 40px, but use the same corners, border and text sizes.
+- On a phone the same sizes apply; 40px is the smallest tap target inside a tool.
+- Before a PR, measure on the page: every button, select and input in the tool is 40px or 36px tall with 8px corners (TESTING.md, "Sizes, corners and spacing").
+- Status (25 Dec): the scale, the pinned panel and the page top were settled on Printable Paper Maker and then given to every tool through the shared pieces (`MakerPreview`, `ScreenPanel`, `OfficePanel`, `MediaPanel`, `ResultPanel`, `MakerSection`, `ToolLayout`). Tools that still build their own buttons or panel are listed in TESTING.md ("Tools still on their own layout") and move to the shared pieces one category at a time.
+
+**8. Starters and choices that open another address.**
+- When a Quick start choice or a kind button opens another address of the same tool (Lined paper to Dot grid, Weekly planner to Daily planner), it must be a new step in the browser history, so Back and Forward go through the choices. Never use `replace` on such a link. Use `useKindStep()` from `src/lib/ui/makerScroll.ts` in the link's `onClick`: it notes the current choices on the current step and then opens the new address (see PlannerMaker, CareSheets, MealPlanner, RecordSheets; PaperMaker does the same by hand and also handles several papers on one address with a `location.key` effect).
+- A choice that stays on the same address just changes the tool; it adds no history step.
+
+**9. Every change people can see goes on the What's new page.**
+- Add an entry at the top of `src/config/updateEntries.ts` (today's India date, route, short title, one-line benefit) in the same branch, before the push, never afterwards. Layout, colour and size changes count, and a change to many tools at once uses the route `/`. Also say it in the tool's own page copy, README and TESTING.md (see "Tell people what got better" above).
+
+**10. Settled on 24 and 25 Dec: do not undo these.**
+- **Good to know** (`ToolNotes folded`) is one closed-looking line at the end of the options column. It opens by itself on a laptop (1024px and wider) and starts closed on a phone; this is the default, so never pass `openOnDesktop={false}`. Its icon is quiet grey, never orange. All small print goes in it, never loose grey lines between options.
+- **No fold inside a fold.** A numbered section never holds another `<details>`, "Show more" or accordion. Help text and "how it works" lists go in Good to know; extra options or a reference with buttons (such as a syntax guide with Add buttons) become their own closed section with "optional" in the title. Show margins, colours, photo adjustments and similar settings directly, not behind a second click. The one allowed fold is "Watch the saved video" in a video tool's result panel, because a second player would make the panel taller than the window.
+- **Section headings:** step number in a 24px dark grey circle (`bg-stone-800 text-white`), title 14px bold, the summary 12px grey under it when closed; fold icons and Collapse all are grey.
+- **Options inside a section:** one row per group (colours on one line, fonts on one line), 12px semibold labels 6px above the control, 12px grey hints, tick boxes with 12px hints. A chosen option is a dark orange border with a light orange fill and no ring.
+- **How to use** (`ToolGuide`): four steps in one row on a laptop, each step a separate card; the number is a 24px dark grey circle like the section numbers, the step text starts under the number. **Questions** are separate cards with a bold title and lighter answer text.
+- **Related tools:** compact tool cards in a grid. A special link, such as the studio for mixing PDF steps, is a card in the same grid with a light orange tint and a small tag, never a wide banner.
+- **Panel:** still green dot and label, 36px Full screen and page arrows, the main button with the page count badge ("PDF 18"), Print and Share joined beside it, then the Made with tick box and Start again in one row. Output buttons only (see point 6).
+- **Header and page edges:** on every tool page the site header uses the page width, so the logo and the menu line up with the breadcrumb and the panel.
+
+- **Preview backdrop is white.** A page drawing sits on the white panel, centred in a box as tall as the preview. No grey (`bg-slate-100`) backdrop behind sheets. Video stages may stay dark.
+- **One Quick start, no second preset row.** When a tool gets a Quick start, fold any older "Quick presets" or "Ready decks" row into it and delete the old row. Two rows of ready-made choices in one tool is a mistake.
+- **Shared parts own their own Quick start.** When many tools share one part (the audio file tools share `FileTool` and `OutputQuickStart`), give the shared part the Quick start so every tool that uses it gets the same step. Starters for small tools live in `locales/packs/toolstarters.en.json`, one key per tool.
+- **Quick start is built the same way everywhere.** Use `StarterChoices` and `starterSummary` (`components/common/StarterChoices.tsx`). Starter labels, hints and values go in a text pack (`locales/packs/*.examples.en.json`, or `pdfstarters.en.json` for PDF tools), never inline. A starter sets every main choice; `activeStarter` is worked out from the current settings, so it shows as chosen only while they match, and the tool's default settings must match one starter so the page opens with one chosen. The label above the buttons is "Pick a starter".
+- **A ready-made step is the Quick start.** If a tool already has a step of ready designs, templates, occasions or kinds that fills everything in, move it to step 1 and title it "Quick start: …" (for example "Quick start: pick a design") instead of adding a second set.
+- **Summary text lives in the text pack.** Closed-section summaries use keys such as `summaryOwn` ("Your own settings") and `notAddedYet` ("Not added yet") in the tool's `*.ui.en.json`, with `{n}` placeholders for counts; hard-coded English only where the whole tool is still hard-coded.
+- **No inner width box.** A tool never wraps its options, start screen or studio in `mx-auto max-w-*` (`3xl`, `6xl`, `7xl`); full-screen show content (boards, players) is the only exception.
+- **Tools where the work is by hand.** Merge, split, delete, organize, sign, redact, fill, make fillable, extract pictures, digitize and the scanner have no Quick start (listed with reasons in `NO_STARTER` in `scripts/check-section-pattern.mjs`, owner's decision of 25 Dec). Add a tool there only with the owner's agreement.
+
+**11. Before a PR that changes any tool page, check these on the page itself:**
+- 1440x900 and 1366x768: the panel starts beside the title, stays in place while scrolling to the end, and ends above the bottom of the window; the header logo and menu line up with the page edges.
+- 375px: no sideways scroll; the panel order follows point 4; closed sections show their summary.
+- No text under 12px, no pulsing dot, no orange except the main button and chosen options (sliders and tick boxes count as chosen).
+- Every button, field and chip is 40px (36px for the small tool buttons) with 8px corners.
+- A starter that opens another address: Back returns to the previous choice and Forward comes back.
+- The What's new entry is there.
+- The preview sits on white, there is one row of starters, and no section holds a fold.
 
 ## Tool text is loaded one tool at a time
 

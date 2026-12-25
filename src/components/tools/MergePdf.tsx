@@ -130,7 +130,7 @@ export const MergePdf: React.FC = () => {
       {passwordDialog}
       <MediaLayout narrow
         options={<>
-          <MakerSection step={1} title={t('order')} openAlways>
+          <MakerSection step={1} title={t('order')} summary={files.length ? `${files.length} ${files.length === 1 ? 'file' : 'files'}` : 'No files yet'} openAlways openOnDesktop>
             <div className="space-y-2" aria-label={t('order')}>
               <FileDropZone
                 accept=".pdf,application/pdf"
@@ -142,9 +142,9 @@ export const MergePdf: React.FC = () => {
                 <h3 className="text-xs font-bold uppercase tracking-wider text-stone-600" aria-live="polite">
                   {t('orderCount', { count: files.length })}
                 </h3>
-                <span className="text-[10px] text-stone-400">{t('firstPage')}</span>
+                <span className="text-xs text-stone-400">{t('firstPage')}</span>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-stone-600">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-stone-600">
                 <span aria-live="polite">{allCounted ? t('totalPages', { count: totalPages, defaultValue: '{{count}} pages in the merged file' }) : ''}</span>
                 {files.length > 1 && (
                   <button type="button" onClick={sortByName} className="rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 font-semibold text-stone-700 hover:bg-orange-50">{t('sortByName', { defaultValue: 'Sort A to Z' })}</button>
@@ -163,11 +163,11 @@ export const MergePdf: React.FC = () => {
                       <FileText className="h-4 w-4 shrink-0 text-orange-700" aria-hidden="true" />
                       <span className="min-w-0">
                         <span className="block truncate text-xs font-semibold text-stone-800" title={file.name}>{file.name}</span>
-                        <span className="mt-0.5 block text-[10px] text-stone-400">
+                        <span className="mt-0.5 block text-xs text-stone-400">
                           {pageCounts.has(file) ? `${pageCounts.get(file)} ${pageCounts.get(file) === 1 ? 'page' : 'pages'} • ` : ''}
                           {formatFileSize(file.size)}
                         </span>
-                        <label className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[10px] text-stone-500">
+                        <label className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-stone-500">
                           {t('pagesToUse', { defaultValue: 'Pages to use' })}
                           <input
                             type="text"
@@ -175,7 +175,7 @@ export const MergePdf: React.FC = () => {
                             value={ranges.get(file) ?? ''}
                             onChange={(event) => setRange(file, event.target.value)}
                             placeholder={t('allPages', { defaultValue: 'all, or e.g. 1-3, 5' })}
-                            className="w-full max-w-[10rem] rounded-md border border-stone-200 px-2 py-1 text-[11px] text-stone-800 sm:w-32"
+                            className="w-full max-w-[10rem] rounded-lg border border-stone-200 px-2 py-1 text-xs text-stone-800 sm:w-32"
                           />
                           {(ranges.get(file) ?? '').trim() && pagesFrom(file) !== null && (
                             <span className={pagesFrom(file) === 0 ? 'font-semibold text-rose-700' : ''}>{pagesFrom(file) === 0 ? 'no pages match' : `${pagesFrom(file)} selected`}</span>

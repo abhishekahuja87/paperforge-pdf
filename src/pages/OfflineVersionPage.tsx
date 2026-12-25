@@ -55,7 +55,7 @@ export const OfflineVersionPage: React.FC = () => {
           <h2 className="text-xl font-bold text-slate-900">{section.heading}</h2>
           {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {section.heading === OFFLINE_SAMPLE_HEADING && (
-            <a href={OFFLINE_SAMPLE_FILE} download="image-resizer-offline.html" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+            <a href={OFFLINE_SAMPLE_FILE} download="image-resizer-offline.html" className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-indigo-600 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
               <Download className="h-4 w-4" aria-hidden="true" />Download the Image resizer (one file)
             </a>
           )}
@@ -105,7 +105,7 @@ export const OfflineVersionPage: React.FC = () => {
               <legend className={LABEL}>Which tools</legend>
               <div className="flex flex-wrap gap-2" role="radiogroup">
                 {([['all', 'All tools'], ['some', 'Only some topics']] as const).map(([id, label]) => (
-                  <label key={id} className={`flex min-h-10 cursor-pointer items-center rounded-full border px-4 text-sm font-semibold ${scope === id ? 'border-orange-500 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>
+                  <label key={id} className={`flex min-h-10 cursor-pointer items-center rounded-full border px-4 text-sm font-semibold ${scope === id ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>
                     <input type="radio" name="scope-choice" className="sr-only" checked={scope === id} onChange={() => setScope(id)} />{label}
                   </label>
                 ))}

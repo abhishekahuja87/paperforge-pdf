@@ -153,5 +153,8 @@
     "Write a short sentence for each screen, tap Play to watch it, then tap Make video. Add your voice if you like."
   ],
   "notAddedYet": "Not added yet",
-  "voiceSummary": "Voice added, {seconds} s"
+  "voiceSummary": "Voice added, {seconds} s",
+  "summaryOwn": "Your own settings",
+  "summaryLook": "{shape} · {quality}p",
+  "summaryScreens": "{n} screens"
 }

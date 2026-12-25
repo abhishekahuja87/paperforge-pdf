@@ -89,5 +89,6 @@
     "score": "Marks",
     "total": "Out of",
     "percent": "Percent"
-  }
+  },
+  "summaryMore": "{q} questions · {o} options"
 }

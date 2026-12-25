@@ -35,10 +35,10 @@
   "pictureSize": "Picture size",
   "sizes": {
     "0": "Original",
-    "1080": "1080p",
-    "720": "720p",
+    "360": "360p",
     "480": "480p",
-    "360": "360p"
+    "720": "720p",
+    "1080": "1080p"
   },
   "sizeHint": "A smaller picture makes a much smaller file. A video is never made bigger than the original.",
   "quality": "Quality (when there is no size limit)",
@@ -50,9 +50,9 @@
   "qualityHint": "Medium looks good on a phone screen. High keeps more detail and makes a bigger file.",
   "smooth": "Smoothness",
   "rates": {
-    "30": "30 frames a second",
+    "15": "15 frames a second",
     "24": "24 frames a second",
-    "15": "15 frames a second"
+    "30": "30 frames a second"
   },
   "smoothHint": "Fewer frames a second makes a smaller file, but fast movement looks less smooth. A video that has fewer frames than this keeps what it has.",
   "keepSound": "Keep the sound",
@@ -78,5 +78,6 @@
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to clear everything",
   "notSaved": "Your video is never uploaded. Only your size and quality choices are remembered on this device, not the video.",
-  "notAddedYet": "Not added yet"
+  "notAddedYet": "Not added yet",
+  "summaryOwn": "Your own settings"
 }

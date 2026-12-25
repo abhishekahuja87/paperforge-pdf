@@ -64,7 +64,7 @@ export const GifMaker: React.FC = () => {
     <section className="mx-auto min-w-0 space-y-4">
       <div className={`${card} space-y-3`}>
         <h2 className={heading}>1. Add the pictures</h2>
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+        <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
           <ImagePlus className="h-4 w-4" aria-hidden="true" />Add pictures
           <input type="file" accept="image/*" multiple className="sr-only" onChange={(event) => { setFiles((list) => [...list, ...Array.from(event.target.files ?? []).filter((file) => file.type.startsWith('image/'))]); setResult(null); event.target.value = ''; }} />
         </label>
@@ -80,7 +80,7 @@ export const GifMaker: React.FC = () => {
             ))}
           </ol>
         )}
-        <p className="text-[11px] text-slate-500">The first picture sets the shape of the GIF.</p>
+        <p className="text-xs text-slate-500">The first picture sets the shape of the GIF.</p>
       </div>
 
       <div className={`${card} space-y-3`}>
@@ -88,8 +88,8 @@ export const GifMaker: React.FC = () => {
         <Slider label="Time on each picture" value={seconds} min={0.1} max={5} step={0.1} unit=" s" onChange={setSeconds} />
         <ChoiceButtons label="Width" value={width} onChange={setWidth} options={[{ value: '320', label: '320 px (small)' }, { value: '480', label: '480 px' }, { value: '640', label: '640 px' }, { value: '800', label: '800 px' }]} />
         <Toggle label="Play again and again" checked={forever} onChange={setForever} />
-        <button type="button" disabled={busy || files.length === 0} onClick={() => void make()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-50">{busy ? progress || 'Working…' : 'Make the GIF'}</button>
-        <p className="text-[11px] text-slate-500">A GIF can only show 256 colours, so photos look a little flatter than the originals. Plain graphics and screenshots look best.</p>
+        <button type="button" disabled={busy || files.length === 0} onClick={() => void make()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-50">{busy ? progress || 'Working…' : 'Make the GIF'}</button>
+        <p className="text-xs text-slate-500">A GIF can only show 256 colours, so photos look a little flatter than the originals. Plain graphics and screenshots look best.</p>
       </div>
 
       {result && (
@@ -97,7 +97,7 @@ export const GifMaker: React.FC = () => {
           <h2 className={heading}>3. Your GIF</h2>
           <img src={result.url} alt="The animated GIF you made" width={result.w} height={result.h} className="mx-auto h-auto max-w-full rounded-lg border border-slate-200" />
           <p className="text-xs text-slate-600">{result.frames} picture{result.frames === 1 ? '' : 's'}, {result.w} × {result.h} px, {Math.max(1, Math.round(result.blob.size / 1024))} KB</p>
-          <button type="button" onClick={() => saveBlob(result.blob, 'animation.gif')} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download GIF</button>
+          <button type="button" onClick={() => saveBlob(result.blob, 'animation.gif')} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download GIF</button>
           <ShareFileButton className={shareFileLargeClass} getFile={() => toFile(result.blob, 'animation.gif')} />
         </div>
       )}

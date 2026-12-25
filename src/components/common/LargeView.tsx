@@ -4,7 +4,7 @@ import { Maximize2, X } from 'lucide-react';
 
 /** The small "Full screen" button beside a panel's green label, the same as the printables. */
 export const FullScreenButton: React.FC<{ onClick: () => void; title?: string }> = ({ onClick, title = 'See it on its own, as large as your screen allows' }) => (
-  <button type="button" onClick={onClick} aria-label="Full screen" title={title} className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">
+  <button type="button" onClick={onClick} aria-label="Full screen" title={title} className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">
     <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" /><span className="hidden sm:inline">Full screen</span>
   </button>
 );

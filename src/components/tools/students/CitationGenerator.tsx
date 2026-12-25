@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { StarterChoices } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { CalcFooter, SelectField } from '../../common/CalcKit';
 import { ChoiceButtons, CopyButton, fieldClass } from '../../common/FieldKit';
 import { buildCitation, emptyCitation, toHtml, toPlainText, type CitationInput, type CitationStyle, type SourceType } from '../../../lib/students/citation';
@@ -16,7 +18,7 @@ const Field: React.FC<{ label: string; value: string; onChange: (value: string) 
   <label className="block text-xs font-semibold text-slate-700">
     {label}
     <input type={type} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} className={fieldClass} />
-    {hint && <span className="mt-1 block text-[11px] font-normal text-slate-500">{hint}</span>}
+    {hint && <span className="mt-1 block text-xs font-normal text-slate-500">{hint}</span>}
   </label>
 );
 
@@ -49,11 +51,15 @@ export const CitationGenerator: React.FC = () => {
     }
   };
 
+  const starters = STARTERS.citation;
+  const activeStarter = starters.find((s) => s.style === input.style && s.type === input.type)?.id ?? '';
+  const pickStarter = (id: string) => { const s = starters.find((item) => item.id === id); if (s) setInput((current) => ({ ...current, style: s.style as CitationStyle, type: s.type as SourceType })); };
   return (
     // Same layout as the developer tools: style and source details on the left, the citation and the reference list on the right.
     <DevLayout
       options={<>
-      <MakerSection step={1} title="Style and source type" summary={`${STYLES.find((item) => item.value === input.style)?.label ?? ''} · ${input.type === 'journal' ? 'Journal article' : isBook ? 'Book' : 'Website'}`} openOnDesktop rememberAs="citation-style">
+      <MakerSection step={1} title="Quick start: style and source type" summary={`${STYLES.find((item) => item.value === input.style)?.label ?? ''} · ${input.type === 'journal' ? 'Journal article' : isBook ? 'Book' : 'Website'}`} openAlways openOnDesktop rememberAs="citation-style">
+      <div className="mb-3"><StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} /></div>
       <div className="grid gap-4 sm:grid-cols-2">
         <SelectField label="Citation style" value={input.style} onChange={(value) => set('style')(value)} options={STYLES} />
         <div>
@@ -65,12 +71,12 @@ export const CitationGenerator: React.FC = () => {
       </div>
       </MakerSection>
 
-      <MakerSection step={2} title="Source details" summary={input.title.trim() || 'No title yet'} openAlways rememberAs="citation-details">
+      <MakerSection step={2} title="Source details" summary={input.title.trim() || 'No title yet'} openAlways openOnDesktop rememberAs="citation-details">
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block text-xs font-semibold text-slate-700 sm:col-span-2">
           Authors (one per line)
           <textarea value={input.authors} onChange={(event) => set('authors')(event.target.value)} rows={3} placeholder={'Jane Doe\nPatel, Raj'} className={fieldClass} />
-          <span className="mt-1 block text-[11px] font-normal text-slate-500">Write "First Last" or "Last, First". Leave empty if there is no author.</span>
+          <span className="mt-1 block text-xs font-normal text-slate-500">Write "First Last" or "Last, First". Leave empty if there is no author.</span>
         </label>
         <div className="sm:col-span-2"><Field label="Title" value={input.title} onChange={set('title')} placeholder={isJournal ? 'Title of the article' : isBook ? 'Title of the book' : 'Title of the page'} /></div>
         {!isBook && <Field label={isJournal ? 'Journal name' : 'Website name'} value={input.container} onChange={set('container')} />}

@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { Toggle, card, heading } from '../../common/PanelKit';
+import { MakerSection } from '../../common/MakerSection';
+import { StarterChoices, starterSummary, type Starter } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { formatFileSize } from '../../../lib/pdf/fileName';
 import { bytesToBlob } from '../../../lib/pdf/toBlob';
 import { encodeWav, formatTime, toMono, type Channels } from '../../../lib/more/audio';
@@ -132,3 +135,31 @@ export function previewBlob(sound: Channels, rate: number, seconds = 15): Blob {
   const length = Math.min(sound[0]!.length, Math.round(seconds * rate));
   return bytesToBlob(encodeWav(sound.map((channel) => channel.subarray(0, length)), rate), 'audio/wav');
 }
+
+interface OutputStarter extends Starter { output: Output }
+
+/** Ready file settings for the audio tools' Quick start, worked out from the file types the tool can save. */
+export function outputStarters(formats: AudioFormat[], base: AudioFormat, lockFormat = false): OutputStarter[] {
+  const text = (id: string): Starter => STARTERS.audioOutput.find((item) => item.id === id) ?? { id, label: id, hint: '' };
+  const list: OutputStarter[] = [];
+  if (isLossy(base)) {
+    list.push({ ...text('everyday'), output: { format: base, kbps: 128, mono: false } });
+    list.push({ ...text('voice'), output: { format: base, kbps: 64, mono: true } });
+    list.push({ ...text('best'), output: { format: base, kbps: Math.max(...kbpsFor(base)), mono: false } });
+  } else list.push({ ...text('full'), output: { format: base, kbps: 128, mono: false } });
+  if (!lockFormat && base !== 'wav' && formats.includes('wav')) list.push({ ...text('edit'), output: { format: 'wav', kbps: 128, mono: false } });
+  return list;
+}
+
+const sameOutput = (a: Output, b: Output): boolean => a.format === b.format && a.mono === b.mono && (!isLossy(a.format) || a.kbps === b.kbps);
+
+/** Step 1 of the audio file tools and makers (Quick start): ready file settings that fill in the File type and size step. */
+export const OutputQuickStart: React.FC<{ step: number; formats: AudioFormat[]; base: AudioFormat; lockFormat?: boolean; value: Output; onChange: (output: Output) => void; rememberAs: string }> = ({ step, formats, base, lockFormat, value, onChange, rememberAs }) => {
+  const starters = outputStarters(formats, base, lockFormat);
+  const active = starters.find((item) => sameOutput(item.output, value))?.id ?? '';
+  return (
+    <MakerSection step={step} title="Quick start" summary={starterSummary(starters, active)} openAlways openOnDesktop rememberAs={rememberAs}>
+      <StarterChoices starters={starters} active={active} onPick={(id) => { const found = starters.find((item) => item.id === id); if (found) onChange({ ...found.output }); }} />
+    </MakerSection>
+  );
+};

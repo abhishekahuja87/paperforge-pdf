@@ -155,13 +155,13 @@ const FolderOrganiser: React.FC = () => {
         <MakerSection step={1} title="Quick start" summary={STARTERS.find((item) => item.id === startId)?.label ?? 'Your own rules'} openAlways openOnDesktop rememberAs="organiser-start">
           <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Pick a job</p>
             <ChoiceButtons label="Job" value={startId} onChange={pickStarter} options={STARTERS.map((item) => ({ value: item.id, label: item.label }))} />
-            <p className="text-[11px] text-slate-500">{STARTERS.find((item) => item.id === startId)?.hint ?? 'You changed the rules. Pick a job again to go back to a ready-made one.'} You always see a list of changes first, and nothing happens until you press the button.</p></div>
+            <p className="text-xs text-slate-500">{STARTERS.find((item) => item.id === startId)?.hint ?? 'You changed the rules. Pick a job again to go back to a ready-made one.'} You always see a list of changes first, and nothing happens until you press the button.</p></div>
         </MakerSection>
         <MakerSection step={2} title="Choose a folder" summary={dir ? `${dir.name} · ${rows.length} files` : 'No folder yet'} openAlways openOnDesktop rememberAs="organiser-1">
           <div className="space-y-3">
             {!supported && <Note>This tool needs folder access, which Chrome and Edge give on a computer. Open this page in one of them. Phones and Firefox and Safari cannot do it yet.</Note>}
-            <button type="button" onClick={() => void choose()} disabled={!supported || loading || busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><FolderOpen className="h-4 w-4" aria-hidden="true" />{dir ? 'Choose another folder' : 'Choose a folder'}</button>
-            <p className="text-[11px] text-slate-500">Only the files directly inside the folder are used, not the folders in it. Your browser asks you to allow access. Nothing is uploaded and nothing is deleted or overwritten.</p>
+            <button type="button" onClick={() => void choose()} disabled={!supported || loading || busy} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><FolderOpen className="h-4 w-4" aria-hidden="true" />{dir ? 'Choose another folder' : 'Choose a folder'}</button>
+            <p className="text-xs text-slate-500">Only the files directly inside the folder are used, not the folders in it. Your browser asks you to allow access. Nothing is uploaded and nothing is deleted or overwritten.</p>
             {loading && <p className="text-xs text-slate-600" role="status">Reading the folder…</p>}
           </div>
         </MakerSection>
@@ -191,7 +191,7 @@ const FolderOrganiser: React.FC = () => {
                   <div className="space-y-3">
                     <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Add the date</p><ChoiceButtons label="Date" value={rules.date} onChange={(value) => patch({ date: value as RenameRules['date'] })} options={DATES} />
                       {rules.date !== 'none' && <ChoiceButtons label="Date style" value={rules.dateFormat} onChange={(value) => patch({ dateFormat: value as RenameRules['dateFormat'] })} options={DATE_FORMATS} />}
-                      {rules.date !== 'none' && <p className="text-[11px] text-slate-500">Photos use the date they were taken. Other files use the date they were last changed.</p>}</div>
+                      {rules.date !== 'none' && <p className="text-xs text-slate-500">Photos use the date they were taken. Other files use the date they were last changed.</p>}</div>
                     <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Letters</p><ChoiceButtons label="Letters" value={rules.caseMode} onChange={(value) => patch({ caseMode: value as RenameRules['caseMode'] })} options={CASES} /></div>
                     <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Spaces</p><ChoiceButtons label="Spaces" value={rules.spaces} onChange={(value) => patch({ spaces: value as RenameRules['spaces'] })} options={SPACES} /></div>
                     <div className="grid gap-2 sm:grid-cols-2">
@@ -207,13 +207,13 @@ const FolderOrganiser: React.FC = () => {
             {mode === 'sort' && (
               <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Put each file in a folder</p>
                 <ChoiceButtons label="Sort by" value={sortBy} onChange={(value) => { setSortBy(value as SortBy); setConfirming(false); }} options={SORTS} />
-                <p className="text-[11px] text-slate-500">The folders are made inside the folder you chose. Photos use the date taken; other files use the date changed.</p></div>
+                <p className="text-xs text-slate-500">The folders are made inside the folder you chose. Photos use the date taken; other files use the date changed.</p></div>
             )}
             {mode === 'duplicates' && (
               <div className="space-y-2">
-                <p className="text-[11px] text-slate-500">Finds files with exactly the same content, even if the names differ. The oldest of each set stays; the extra copies are moved into a folder called Duplicates, so you can look before deleting anything yourself.</p>
-                <button type="button" onClick={() => void scan()} disabled={!dir || busy || !rows.length} className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{busy ? 'Comparing…' : 'Look for copies'}</button>
-                {scanNote && <p className="text-[11px] text-slate-500">{scanNote}</p>}
+                <p className="text-xs text-slate-500">Finds files with exactly the same content, even if the names differ. The oldest of each set stays; the extra copies are moved into a folder called Duplicates, so you can look before deleting anything yourself.</p>
+                <button type="button" onClick={() => void scan()} disabled={!dir || busy || !rows.length} className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{busy ? 'Comparing…' : 'Look for copies'}</button>
+                {scanNote && <p className="text-xs text-slate-500">{scanNote}</p>}
               </div>
             )}
           </div>
@@ -227,7 +227,7 @@ const FolderOrganiser: React.FC = () => {
               {mode === 'rename' && (
                 <>
                   <p className="text-xs font-semibold text-slate-800">{renamed.length} of {rows.length} files will be renamed{blocked.length ? `, ${blocked.length} left alone` : ''}.</p>
-                  <ul className="max-h-[46vh] space-y-1.5 overflow-auto rounded-lg border border-slate-200 bg-white p-2 text-[11px]" aria-label="Names before and after">
+                  <ul className="max-h-[46vh] space-y-1.5 overflow-auto rounded-lg border border-slate-200 bg-white p-2 text-xs" aria-label="Names before and after">
                     {rowsShown.slice(0, MAX_SHOWN).map((item) => (
                       <li key={item.from} className={`break-all rounded px-1.5 py-1 ${item.problem ? 'bg-amber-50 text-amber-900' : 'text-slate-800'}`}>
                         <span className="text-slate-500">{item.from}</span><br />→ <span className="font-semibold">{item.to || '(empty name)'}</span>
@@ -238,31 +238,31 @@ const FolderOrganiser: React.FC = () => {
                     ))}
                     {!rowsShown.length && <li className="text-slate-500">Nothing to change yet. Add a rule on the left.</li>}
                   </ul>
-                  {rowsShown.length > MAX_SHOWN && <p className="text-[11px] text-slate-500">Showing the first {MAX_SHOWN}. All {rowsShown.length} will be changed.</p>}
+                  {rowsShown.length > MAX_SHOWN && <p className="text-xs text-slate-500">Showing the first {MAX_SHOWN}. All {rowsShown.length} will be changed.</p>}
                 </>
               )}
               {mode === 'sort' && (
                 <>
                   <p className="text-xs font-semibold text-slate-800">{sortPlan.length} files will move into {new Set(sortPlan.map((move) => move.folder)).size} folders.</p>
-                  <ul className="max-h-[46vh] space-y-1 overflow-auto rounded-lg border border-slate-200 bg-white p-2 text-[11px]" aria-label="Where files go">
+                  <ul className="max-h-[46vh] space-y-1 overflow-auto rounded-lg border border-slate-200 bg-white p-2 text-xs" aria-label="Where files go">
                     {sortPlan.slice(0, MAX_SHOWN).map((move) => <li key={move.name} className="break-all text-slate-800"><span className="text-slate-500">{move.name}</span> → <span className="font-semibold">{move.folder}/{move.to}</span></li>)}
                   </ul>
-                  {sortPlan.length > MAX_SHOWN && <p className="text-[11px] text-slate-500">Showing the first {MAX_SHOWN} of {sortPlan.length}.</p>}
+                  {sortPlan.length > MAX_SHOWN && <p className="text-xs text-slate-500">Showing the first {MAX_SHOWN} of {sortPlan.length}.</p>}
                 </>
               )}
               {mode === 'duplicates' && (groups === null ? <p className="text-xs text-slate-600">Press Look for copies on the left.</p> : (
                 <>
                   <p className="text-xs font-semibold text-slate-800">{groups.length ? `${groups.length} sets of copies. ${countToDo} extra files can be moved.` : 'No copies found.'}</p>
-                  <ul className="max-h-[46vh] space-y-2 overflow-auto rounded-lg border border-slate-200 bg-white p-2 text-[11px]">
+                  <ul className="max-h-[46vh] space-y-2 overflow-auto rounded-lg border border-slate-200 bg-white p-2 text-xs">
                     {groups.slice(0, 60).map((group) => <li key={group[0]!.name} className="break-all"><span className="font-semibold text-slate-800">{group[0]!.name}</span> <span className="text-slate-500">({formatBytes(group[0]!.size)}) stays</span>{group.slice(1).map((row) => <span key={row.name} className="block text-slate-700">→ {row.name} moves to Duplicates</span>)}</li>)}
                   </ul>
                 </>
               ))}
               {countToDo > 0 && !confirming && <MainActionButton onClick={() => setConfirming(true)} disabled={busy}>{mode === 'rename' ? `Rename ${countToDo} files` : mode === 'sort' ? `Move ${countToDo} files` : `Move ${countToDo} copies`}</MainActionButton>}
               {countToDo > 0 && confirming && (
-                <div className="space-y-2 rounded-xl border border-orange-300 bg-orange-50 p-3">
+                <div className="space-y-2 rounded-xl border border-orange-700 bg-orange-50 p-3">
                   <p className="text-xs font-semibold text-orange-900">This changes real files in “{dir.name}”. Nothing is overwritten or deleted, and you can undo it afterwards.</p>
-                  <div className="flex gap-2"><button type="button" onClick={() => void apply()} disabled={busy} className="min-h-11 flex-1 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40">{busy ? 'Working…' : 'Yes, do it'}</button><button type="button" onClick={() => setConfirming(false)} disabled={busy} className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800">Not yet</button></div>
+                  <div className="flex gap-2"><button type="button" onClick={() => void apply()} disabled={busy} className="min-h-10 flex-1 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40">{busy ? 'Working…' : 'Yes, do it'}</button><button type="button" onClick={() => setConfirming(false)} disabled={busy} className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800">Not yet</button></div>
                 </div>
               )}
             </div>
@@ -270,8 +270,8 @@ const FolderOrganiser: React.FC = () => {
           {message && <Note>{message}</Note>}
           {done.length > 0 && (
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => void undo()} disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><Undo2 className="h-4 w-4" aria-hidden="true" />Undo these {done.length} changes</button>
-              <button type="button" onClick={saveList} className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">Save the list (CSV)</button>
+              <button type="button" onClick={() => void undo()} disabled={busy} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><Undo2 className="h-4 w-4" aria-hidden="true" />Undo these {done.length} changes</button>
+              <button type="button" onClick={saveList} className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">Save the list (CSV)</button>
             </div>
           )}
         </MediaPanel>

@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { ArrowDownUp } from 'lucide-react';
 import { clearKept, useKeptState } from '../../../lib/persist/useKeptState';
 import { ColorField } from '../../common/ColorPicker';
@@ -13,13 +15,13 @@ const START = { hex: '#ea580c', background: '#ffffff' };
 
 const Code: React.FC<{ label: string; value: string }> = ({ label, value }) => (
   <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5">
-    <div className="min-w-0"><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{label}</p><p className="truncate font-mono text-sm font-bold text-slate-900">{value}</p></div>
+    <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p><p className="truncate font-mono text-sm font-bold text-slate-900">{value}</p></div>
     <CopyButton text={value} label="Copy" />
   </div>
 );
 
 const Verdict: React.FC<{ label: string; pass: boolean }> = ({ label, pass }) => (
-  <li className={`rounded-md px-2 py-1 text-[11px] font-semibold ${pass ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}>{label}: {pass ? 'Pass' : 'Fail'}</li>
+  <li className={`rounded-lg px-2 py-1 text-xs font-semibold ${pass ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}>{label}: {pass ? 'Pass' : 'Fail'}</li>
 );
 
 const ColorConverterInner: React.FC<{ onStartAgain: () => void }> = ({ onStartAgain }) => {
@@ -44,10 +46,16 @@ const ColorConverterInner: React.FC<{ onStartAgain: () => void }> = ({ onStartAg
   const num = 'mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm';
   const hexText = rgb ? toHex(rgb) : '';
 
+  const starters = STARTERS.color;
+  const activeStarter = starters.find((s) => s.hex.toLowerCase() === hex.toLowerCase() && s.bg.toLowerCase() === background.toLowerCase())?.id ?? '';
+  const pickStarter = (id: string) => { const s = starters.find((item) => item.id === id); if (s) { setHex(s.hex); setBackground(s.bg); } };
   return (
     <DevLayout
       options={<>
-        <MakerSection step={1} title="Your colour" summary={hexText || 'Not a valid colour'} openAlways openOnDesktop rememberAs="color-main">
+        <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="color-start">
+          <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+        </MakerSection>
+        <MakerSection step={2} title="Your colour" summary={hexText || 'Not a valid colour'} openAlways openOnDesktop rememberAs="color-main">
           <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-[auto_1fr]">
               <label className="block text-xs font-semibold text-slate-700">Pick a colour<ColorField value={rgb ? toHex(rgb) : '#000000'} onChange={setHex} label="Pick a colour" className="mt-1.5 block h-12 w-20" /></label>
@@ -59,10 +67,10 @@ const ColorConverterInner: React.FC<{ onStartAgain: () => void }> = ({ onStartAg
             {rgb && hsl && (
               <div className="grid gap-3 sm:grid-cols-2">
                 <fieldset className="rounded-xl border border-slate-200 p-3"><legend className="px-1 text-xs font-bold text-slate-700">RGB</legend>
-                  <div className="grid grid-cols-3 gap-2">{(['r', 'g', 'b'] as const).map((key) => <label key={key} className="block text-[11px] font-semibold uppercase text-slate-600">{key}<input type="number" min={0} max={255} value={rgb[key]} onChange={(event) => setRgbPart(key, event.target.value)} className={num} /></label>)}</div>
+                  <div className="grid grid-cols-3 gap-2">{(['r', 'g', 'b'] as const).map((key) => <label key={key} className="block text-xs font-semibold uppercase text-slate-600">{key}<input type="number" min={0} max={255} value={rgb[key]} onChange={(event) => setRgbPart(key, event.target.value)} className={num} /></label>)}</div>
                 </fieldset>
                 <fieldset className="rounded-xl border border-slate-200 p-3"><legend className="px-1 text-xs font-bold text-slate-700">HSL</legend>
-                  <div className="grid grid-cols-3 gap-2">{(['h', 's', 'l'] as const).map((key) => <label key={key} className="block text-[11px] font-semibold uppercase text-slate-600">{key}<input type="number" min={0} max={key === 'h' ? 360 : 100} value={Math.round(hsl[key])} onChange={(event) => setHslPart(key, event.target.value)} className={num} /></label>)}</div>
+                  <div className="grid grid-cols-3 gap-2">{(['h', 's', 'l'] as const).map((key) => <label key={key} className="block text-xs font-semibold uppercase text-slate-600">{key}<input type="number" min={0} max={key === 'h' ? 360 : 100} value={Math.round(hsl[key])} onChange={(event) => setHslPart(key, event.target.value)} className={num} /></label>)}</div>
                 </fieldset>
               </div>
             )}
@@ -76,7 +84,7 @@ const ColorConverterInner: React.FC<{ onStartAgain: () => void }> = ({ onStartAg
             )}
           </div>
         </MakerSection>
-        <MakerSection step={2} title="Text contrast check (WCAG)" summary={ratio !== null ? `${ratio.toFixed(2)} : 1 on ${background}` : 'Check both colours'} openAlways openOnDesktop rememberAs="color-contrast">
+        <MakerSection step={3} title="Text contrast check (WCAG)" summary={ratio !== null ? `${ratio.toFixed(2)} : 1 on ${background}` : 'Check both colours'} openOnDesktop rememberAs="color-contrast">
           <div className="space-y-2">
             <p className="text-xs text-slate-500">Uses your colour as the text colour on this background.</p>
             <div className="flex flex-wrap items-end gap-3">

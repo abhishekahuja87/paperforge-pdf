@@ -116,5 +116,7 @@
   "words": {
     "sourcePrefix": "Source:",
     "empty": "Add a date, a picture or a few words"
-  }
+  },
+  "summaryOwn": "Your own settings",
+  "notAddedYet": "Not added yet"
 }

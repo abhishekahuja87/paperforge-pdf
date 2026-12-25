@@ -62,7 +62,7 @@ const PickerDialog: React.FC<{ value: string; title: string; onChange: (hex: str
         >
           <span className="pointer-events-none absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.4)]" style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%`, backgroundColor: hex }} />
         </div>
-        <label className="mt-3 block text-[11px] font-semibold text-slate-600">Shade
+        <label className="mt-3 block text-xs font-semibold text-slate-600">Shade
           <input
             type="range" min={0} max={360} value={Math.round(hsv.h)} onChange={(event) => apply({ ...hsv, h: Number(event.target.value) })}
             className="mt-1 h-3 w-full cursor-pointer appearance-none rounded-full [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-slate-700 [&::-webkit-slider-thumb]:shadow"
@@ -71,31 +71,31 @@ const PickerDialog: React.FC<{ value: string; title: string; onChange: (hex: str
         </label>
         <div className="mt-3 flex items-end gap-2">
           <span className="h-10 w-10 shrink-0 rounded-lg border border-slate-300" style={{ backgroundColor: hex }} aria-hidden="true" />
-          <label className="min-w-0 flex-1 text-[11px] font-semibold text-slate-600">Hex code
+          <label className="min-w-0 flex-1 text-xs font-semibold text-slate-600">Hex code
             <input value={typed} onChange={(event) => { setTyped(event.target.value); if (/^#?[0-9a-f]{6}$/i.test(event.target.value.trim())) applyHex(event.target.value.trim(), true); }} className={`${small} mt-1 font-mono`} spellCheck={false} />
           </label>
           {hasDropper && <button type="button" onClick={() => void pick()} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50"><Pipette className="h-4 w-4" aria-hidden="true" />Pick from screen</button>}
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2">
           {(['r', 'g', 'b'] as const).map((key) => (
-            <label key={key} className="text-[11px] font-semibold uppercase text-slate-600">{key}
+            <label key={key} className="text-xs font-semibold uppercase text-slate-600">{key}
               <input type="number" min={0} max={255} value={rgb[key]} onChange={(event) => applyHex(toHex({ ...rgb, [key]: Math.max(0, Math.min(255, Number(event.target.value) || 0)) }))} className={`${small} mt-1`} />
             </label>
           ))}
         </div>
         {recent.length > 0 && (
           <div className="mt-3">
-            <p className="text-[11px] font-semibold text-slate-600">Recently used</p>
-            <div className="mt-1 flex flex-wrap gap-1.5">{recent.map((item) => <button key={item} type="button" aria-label={`Use ${item}`} title={item} onClick={() => applyHex(item)} className="h-8 w-8 rounded-md border border-slate-300" style={{ backgroundColor: item }} />)}</div>
+            <p className="text-xs font-semibold text-slate-600">Recently used</p>
+            <div className="mt-1 flex flex-wrap gap-1.5">{recent.map((item) => <button key={item} type="button" aria-label={`Use ${item}`} title={item} onClick={() => applyHex(item)} className="h-8 w-8 rounded-lg border border-slate-300" style={{ backgroundColor: item }} />)}</div>
           </div>
         )}
         <div className="mt-3">
-          <p className="text-[11px] font-semibold text-slate-600">Ready colours</p>
-          <div className="mt-1 grid grid-cols-6 gap-1.5">{SWATCHES.map((item) => <button key={item} type="button" aria-label={`Use ${item}`} title={item} onClick={() => applyHex(item)} className="h-8 rounded-md border border-slate-300" style={{ backgroundColor: item }} />)}</div>
+          <p className="text-xs font-semibold text-slate-600">Ready colours</p>
+          <div className="mt-1 grid grid-cols-6 gap-1.5">{SWATCHES.map((item) => <button key={item} type="button" aria-label={`Use ${item}`} title={item} onClick={() => applyHex(item)} className="h-8 rounded-lg border border-slate-300" style={{ backgroundColor: item }} />)}</div>
         </div>
         <div className="mt-4 flex gap-2">
-          <button type="button" onClick={cancel} className="min-h-11 flex-1 rounded-xl bg-stone-100 px-4 text-sm font-bold text-stone-700 hover:bg-stone-200">Cancel</button>
-          <button type="button" onClick={done} className="min-h-11 flex-1 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800">Done</button>
+          <button type="button" onClick={cancel} className="min-h-10 flex-1 rounded-lg bg-stone-100 px-4 text-sm font-bold text-stone-700 hover:bg-stone-200">Cancel</button>
+          <button type="button" onClick={done} className="min-h-10 flex-1 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800">Done</button>
         </div>
       </div>
     </div>
@@ -127,7 +127,7 @@ export const ColorField: React.FC<ColorFieldProps> = ({ value, onChange, label, 
         onClick={() => setOpen(true)}
         className={`${className} shrink-0 cursor-pointer rounded-lg border border-slate-300 p-1 shadow-sm outline-none transition hover:border-orange-400 focus-visible:ring-4 focus-visible:ring-orange-200 disabled:cursor-not-allowed disabled:opacity-50`}
       >
-        <span className="block h-full w-full rounded-md" style={{ backgroundColor: safe }} />
+        <span className="block h-full w-full rounded-lg" style={{ backgroundColor: safe }} />
       </button>
       {open && <PickerDialog value={safe} title={label} onChange={onChange} onClose={() => setOpen(false)} />}
     </>

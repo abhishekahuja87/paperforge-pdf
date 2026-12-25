@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { ColorField } from '../../common/ColorPicker';
 import { Printer } from 'lucide-react';
 import { CalcFooter, SelectField } from '../../common/CalcKit';
@@ -99,26 +101,32 @@ export const PriceTagMaker: React.FC = () => {
     </div>
   );
 
+  const starters = STARTERS.pricetags;
+  const activeStarter = starters.find((s) => s.sizeId === sizeId && s.codeKind === codeKind && s.prefix === prefix && s.accent.toLowerCase() === accent.toLowerCase())?.id ?? '';
+  const pickStarter = (id: string) => { const s = starters.find((item) => item.id === id); if (s) patch({ sizeId: s.sizeId as TagSize['id'], codeKind: s.codeKind, prefix: s.prefix, accent: s.accent }); };
   return (
     <section className="mx-auto min-w-0">
       <style>{`@media print { body * { visibility: hidden !important; } #tag-print, #tag-print * { visibility: visible !important; } #tag-print { position: absolute; left: 0; top: 0; width: 210mm !important; } .tag-sheet { width: 210mm !important; height: 297mm !important; break-after: page; page-break-after: always; border: 0 !important; } .tag-sheet:last-child { break-after: auto; page-break-after: auto; } @page { size: A4; margin: 0; } }`}</style>
       {/* Same layout as the printable makers: numbered sections on the left, the sheet preview sticky on the right. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] print:block">
         <div className={`${optionsColumn} print:hidden`}>
-          <MakerSection step={1} title="Your products" summary={items.length ? `${items.length} ${items.length === 1 ? 'product' : 'products'}` : 'None yet'} openAlways openOnDesktop rememberAs="tags-products">
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="tags-start">
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Your products" summary={items.length ? `${items.length} ${items.length === 1 ? 'product' : 'products'}` : 'None yet'} openAlways openOnDesktop rememberAs="tags-products">
             <label className="block text-xs font-semibold text-slate-700">
               One product per line: name | price | old price (optional) | code (optional)
               <textarea value={text} rows={7} onChange={(event) => setText(event.target.value)} placeholder={SAMPLE} className={`${fieldClass} font-mono text-xs`} />
             </label>
             <div className="mt-1.5 flex flex-wrap items-start justify-between gap-2">
-              <p className="min-w-0 flex-1 text-[11px] text-slate-500">Separate the parts with | or a tab (paste columns from a spreadsheet). Commas also work when no price has a comma in it. Leave a part empty to skip it.</p>
+              <p className="min-w-0 flex-1 text-xs text-slate-500">Separate the parts with | or a tab (paste columns from a spreadsheet). Commas also work when no price has a comma in it. Leave a part empty to skip it.</p>
               <button type="button" onClick={() => setText(SAMPLE)} className="inline-flex min-h-10 items-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50">Fill with an example</button>
             </div>
             {skippedCodes > 0 && <p role="alert" className="mt-2 text-xs text-rose-800">{skippedCodes} {skippedCodes === 1 ? 'code cannot' : 'codes cannot'} be drawn as a barcode (letters, digits and simple symbols only, up to 40 characters). Those tags print without a code.</p>}
             {items.length > 0 && tags.length >= MAX_TAGS && <p role="status" className="mt-2 text-xs text-amber-800">Limited to {MAX_TAGS} tags in one go. Print this set, then make the next one.</p>}
           </MakerSection>
 
-          <MakerSection step={2} title="Tag size and code" summary={`${size.label} · ${codeKind === 'none' ? 'no code' : codeKind === 'qr' ? 'QR code' : 'barcode'} · ${copies || 1} ${Number(copies) === 1 ? 'copy' : 'copies'}`} openOnDesktop rememberAs="tags-size">
+          <MakerSection step={3} title="Tag size and code" summary={`${size.label} · ${codeKind === 'none' ? 'no code' : codeKind === 'qr' ? 'QR code' : 'barcode'} · ${copies || 1} ${Number(copies) === 1 ? 'copy' : 'copies'}`} openOnDesktop rememberAs="tags-size">
             <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-3">
               <SelectField label="Tag size" value={sizeId} onChange={(value) => setSizeId(value as TagSize['id'])} options={TAG_SIZES.map((item) => ({ value: item.id, label: item.label }))} />
               <SelectField label="Code on the tag" value={codeKind} onChange={setCodeKind} options={[{ value: 'barcode', label: 'Barcode (Code 128)' }, { value: 'qr', label: 'QR code' }, { value: 'none', label: 'None' }]} />
@@ -126,7 +134,7 @@ export const PriceTagMaker: React.FC = () => {
             </div>
           </MakerSection>
 
-          <MakerSection step={3} title="Price, shop and colour" summary={[shop.trim(), prefix.trim() ? `"${prefix.trim()}" before the price` : '', showSave ? 'shows the saving' : ''].filter(Boolean).join(' · ') || 'Optional'} openOnDesktop rememberAs="tags-look">
+          <MakerSection step={4} title="Price, shop and colour" summary={[shop.trim(), prefix.trim() ? `"${prefix.trim()}" before the price` : '', showSave ? 'shows the saving' : ''].filter(Boolean).join(' · ') || 'Optional'} openOnDesktop rememberAs="tags-look">
             <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-3">
               <label className="block text-xs font-semibold text-slate-700">Text before the price<input value={prefix} onChange={(event) => setPrefix(event.target.value)} className={fieldClass} placeholder="Rs " /></label>
               <label className="block text-xs font-semibold text-slate-700">Shop name on the tag (optional)<input value={shop} onChange={(event) => setShop(event.target.value)} className={fieldClass} /></label>

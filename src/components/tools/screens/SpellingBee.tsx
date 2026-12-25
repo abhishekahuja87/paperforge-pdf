@@ -74,10 +74,10 @@ export const SpellingBee: React.FC = () => {
             <div className="space-y-4">
               <div role="radiogroup" aria-label="Game type" className="grid gap-2 sm:grid-cols-2">
                 {([['spell', 'Spell it', 'The clue shows first. Reveal shows the word and its letters.'], ['read', 'Read it', 'The word shows first. Reveal shows its meaning.']] as const).map(([id, label, blurb]) => (
-                  <label key={id} className={`cursor-pointer rounded-xl border p-3 transition ${saved.mode === id ? 'border-orange-500 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
+                  <label key={id} className={`cursor-pointer rounded-xl border p-3 transition ${saved.mode === id ? 'border-orange-700 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
                     <input type="radio" name="bee-mode" value={id} checked={saved.mode === id} onChange={() => update({ mode: id })} className="sr-only" />
                     <span className="block text-sm font-bold text-stone-900">{label}</span>
-                    <span className="mt-0.5 block text-[11px] leading-4 text-stone-600">{blurb}</span>
+                    <span className="mt-0.5 block text-xs leading-4 text-stone-600">{blurb}</span>
                   </label>
                 ))}
               </div>

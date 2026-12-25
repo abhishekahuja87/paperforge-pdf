@@ -50,7 +50,7 @@ const Swatches: React.FC<{ label: string; value: string; onChange: (value: strin
     <span className="block text-xs font-semibold text-slate-700">{label}</span>
     <div className="mt-1.5 flex flex-wrap gap-1.5">
       {SWATCHES.map((swatch) => (
-        <button key={swatch.value} type="button" title={swatch.label} aria-label={swatch.label} aria-pressed={value === swatch.value} onClick={() => onChange(swatch.value)} className={`h-9 w-9 rounded-full border-2 transition ${value === swatch.value ? 'border-orange-600 ring-2 ring-orange-200' : 'border-slate-200 hover:border-slate-400'}`} style={{ background: swatch.value }} />
+        <button key={swatch.value} type="button" title={swatch.label} aria-label={swatch.label} aria-pressed={value === swatch.value} onClick={() => onChange(swatch.value)} className={`h-9 w-9 rounded-full border-2 transition ${value === swatch.value ? 'border-orange-600' : 'border-slate-200 hover:border-slate-400'}`} style={{ background: swatch.value }} />
       ))}
     </div>
   </div>
@@ -124,17 +124,17 @@ export const FlashcardMaker: React.FC = () => {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
         <div className={optionsColumn}>
           <MakerSection step={1} title="Your cards" summary={`${parsed.cards.length} cards`} openAlways openOnDesktop rememberAs="flash-cards">
-            <p className="text-[11px] text-slate-500">One card per line: front, then back, split with a bar (|), a tab or ::. Use \n for a line break inside a side. Any language works.</p>
-            <div role="group" aria-label="Ready decks" className="mb-2 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-semibold text-slate-700">Ready decks:</span>
+            <p className="text-xs text-slate-500">One card per line: front, then back, split with a bar (|), a tab or ::. Use \n for a line break inside a side. Any language works.</p>
+            <div role="group" aria-label="Pick a starter deck" className="mb-2 flex flex-wrap items-center gap-1.5">
+              <span className="text-xs font-semibold text-slate-700">Pick a starter deck:</span>
               {STARTER_DECKS.map((deck) => (
-                <button key={deck.id} type="button" onClick={() => { setUndoText(text); setText(deck.text); setIndex(0); }} className="min-h-8 rounded-full border border-slate-300 bg-white px-3 text-[11px] font-semibold text-slate-800 hover:bg-slate-50">{deck.label}</button>
+                <button key={deck.id} type="button" onClick={() => { setUndoText(text); setText(deck.text); setIndex(0); }} className="min-h-8 rounded-full border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50">{deck.label}</button>
               ))}
-              {undoText !== null && <button type="button" onClick={() => { setText(undoText); setUndoText(null); setIndex(0); }} className="min-h-8 rounded-full border border-orange-300 bg-orange-50 px-3 text-[11px] font-semibold text-orange-900">Undo, bring my cards back</button>}
+              {undoText !== null && <button type="button" onClick={() => { setText(undoText); setUndoText(null); setIndex(0); }} className="min-h-8 rounded-full border border-orange-700 bg-orange-50 px-3 text-xs font-semibold text-orange-900">Undo, bring my cards back</button>}
             </div>
             <textarea value={text} rows={8} onChange={(event) => { setText(event.target.value); setIndex(0); }} aria-label="Cards, one per line" className={`${fieldClass} font-mono`} placeholder={'Question | Answer'} />
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[11px] text-slate-600">{parsed.cards.length} cards{parsed.noBack > 0 ? ` · ${parsed.noBack} with no back side` : ''}{parsed.truncated ? ` · only the first ${MAX_CARDS} are used` : ''}</p>
+              <p className="text-xs text-slate-600">{parsed.cards.length} cards{parsed.noBack > 0 ? ` · ${parsed.noBack} with no back side` : ''}{parsed.truncated ? ` · only the first ${MAX_CARDS} are used` : ''}</p>
               <div className="flex flex-wrap items-center gap-3">
                 <Toggle label="First row is a header" checked={hasHeader} onChange={setHasHeader} />
                 <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50"><FileUp className="h-4 w-4" aria-hidden="true" />Import CSV, TSV or text</button>
@@ -163,18 +163,18 @@ export const FlashcardMaker: React.FC = () => {
                 <Slider label="Page margin" value={settings.margin} min={4} max={25} step={1} onChange={(margin) => update({ margin })} />
                 <Slider label="Gap between cards" value={settings.gap} min={0} max={10} step={1} onChange={(gap) => update({ gap })} />
               </div>
-              <p className="text-[11px] text-slate-500">Each card is {cardSize}{settings.mode === 'fold' ? ' when folded open (half that wide when folded shut)' : ''}.</p>
+              <p className="text-xs text-slate-500">Each card is {cardSize}{settings.mode === 'fold' ? ' when folded open (half that wide when folded shut)' : ''}.</p>
             </div>
           </MakerSection>
 
           <MakerSection step={3} title="How you will print" summary={modeLabel} openOnDesktop rememberAs="flash-print">
             <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
               <ChoiceButtons label="Printing" value={settings.mode} onChange={(mode) => update({ mode: mode as FlashSettings['mode'] })} options={[{ value: 'long', label: 'Two-sided, long edge' }, { value: 'short', label: 'Two-sided, short edge' }, { value: 'fold', label: 'One-sided, fold' }]} />
-              <p className="text-[11px] text-slate-600">{flipHelp}</p>
+              <p className="text-xs text-slate-600">{flipHelp}</p>
               {duplex && (
                 <div className="rounded-lg bg-slate-50 p-3">
                   <p className="text-xs font-semibold text-slate-800">Test your printer first</p>
-                  <p className="mt-1 text-[11px] text-slate-500">Print this one-sheet test with the same settings and hold it to the light: every FRONT n should sit behind BACK n. If not, switch between the two flip options.</p>
+                  <p className="mt-1 text-xs text-slate-500">Print this one-sheet test with the same settings and hold it to the light: every FRONT n should sit behind BACK n. If not, switch between the two flip options.</p>
                   <button type="button" disabled={busy !== null} onClick={() => void download(alignmentDeck(grid.perPage), 'flashcards-alignment-test.pdf')} className="mt-2 inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />Download alignment test (2 pages)</button>
                 </div>
               )}
@@ -190,7 +190,7 @@ export const FlashcardMaker: React.FC = () => {
                 </div>
               </div>
               <Slider label="Largest text size" value={settings.maxFont} min={10} max={60} step={1} unit="pt" onChange={(maxFont) => update({ maxFont })} />
-              <p className="text-[11px] text-slate-500">Text shrinks automatically so long answers still fit on the card.</p>
+              <p className="text-xs text-slate-500">Text shrinks automatically so long answers still fit on the card.</p>
               <Swatches label="Front colour" value={settings.frontColor} onChange={(frontColor) => update({ frontColor })} />
               <Swatches label="Back colour" value={settings.backColor} onChange={(backColor) => update({ backColor })} />
             </div>

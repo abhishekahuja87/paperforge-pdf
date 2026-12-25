@@ -78,7 +78,7 @@ export const PhotoPrivacy: React.FC = () => {
       <div className={`${card} space-y-3`}>
         <h2 className={heading}>1. Choose your photos</h2>
         <div className="flex flex-wrap gap-2">
-          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />Choose photos
             <input type="file" accept="image/*" multiple className="sr-only" onChange={(event) => { void add(Array.from(event.target.files ?? [])); event.target.value = ''; }} />
           </label>
@@ -95,7 +95,7 @@ export const PhotoPrivacy: React.FC = () => {
               <img src={item.url} alt="" className="h-20 w-20 shrink-0 rounded-lg object-cover" />
               <div className="min-w-0 flex-1">
                 <p className="break-all text-sm font-bold text-slate-900">{item.file.name}</p>
-                <p className="text-[11px] text-slate-500">{Math.round(item.file.size / 1024)} KB</p>
+                <p className="text-xs text-slate-500">{Math.round(item.file.size / 1024)} KB</p>
                 {facts.readable ? (
                   <p className={`mt-1 text-xs font-bold ${facts.gps ? 'text-red-800' : found ? 'text-amber-800' : 'text-emerald-800'}`}>
                     {facts.gps ? 'This photo shows exactly where it was taken.' : found ? 'This photo carries hidden details.' : 'No hidden details found.'}
@@ -121,7 +121,7 @@ export const PhotoPrivacy: React.FC = () => {
               </dl>
             )}
             <div className="flex flex-wrap items-center gap-3">
-              <button type="button" onClick={() => void clean(item)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download clean copy</button>
+              <button type="button" onClick={() => void clean(item)} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download clean copy</button>
               <ShareFileButton className={shareFileLargeClass} getFile={async () => { const { blob, name } = await makeClean(item); return toFile(blob, name); }} />
               {item.cleanedKb !== null && <span className="text-xs font-semibold text-emerald-800" role="status">Saved a clean copy ({item.cleanedKb} KB) with no hidden details.</span>}
             </div>
@@ -130,9 +130,9 @@ export const PhotoPrivacy: React.FC = () => {
       })}
 
       {items.length > 1 && (
-        <button type="button" disabled={busy} onClick={() => void cleanAll()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-orange-300 bg-orange-50 px-4 py-2 text-sm font-bold text-orange-900 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Cleaning…' : `Clean all ${items.length} photos`}</button>
+        <button type="button" disabled={busy} onClick={() => void cleanAll()} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-700 bg-orange-50 px-4 py-2 text-sm font-bold text-orange-900 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Cleaning…' : `Clean all ${items.length} photos`}</button>
       )}
-      {items.length > 1 && <p className="text-[11px] text-slate-500">If your browser asks, allow multiple downloads.</p>}
+      {items.length > 1 && <p className="text-xs text-slate-500">If your browser asks, allow multiple downloads.</p>}
       {message && <Note>{message}</Note>}
     </section>
   );

@@ -5,6 +5,7 @@ import { useToolContent } from '../../locales/contentLoader';
 import { AccordionList } from './AccordionList';
 import { FoldToggle } from './FoldToggle';
 import { GuideRegistryContext } from './guideRegistry';
+import { useWidePageClass } from '../../lib/ui/pageWidth';
 
 export interface ArticleSection {
   heading: string;
@@ -33,12 +34,13 @@ export function useArticleSections(id: string): ArticleSection[] {
  * sections together with its questions, this renders nothing so the text appears once.
  */
 export const ToolArticle: React.FC<{ id: string }> = ({ id }) => {
+  const widePage = useWidePageClass();
   const sections = useArticleSections(id);
   const { guideShowsArticle, wide = false, full = false } = useContext(GuideRegistryContext);
   if (sections.length === 0 || guideShowsArticle) return null;
 
   return (
-    <article className={`print:hidden mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? 'max-w-[1600px]' : 'max-w-3xl'}`}>
+    <article className={`print:hidden mx-auto w-full ${full ? 'max-w-[96vw]' : wide ? widePage : 'max-w-3xl'}`}>
       <div className="mb-1 flex justify-end"><FoldToggle /></div>
       <AccordionList
         items={sections.map((section) => ({

@@ -7,7 +7,7 @@ interface Variation { key: string; label: string; principal: number; interest: n
 
 const Big: React.FC<{ label: string; value: string }> = ({ label, value }) => (
   <div>
-    <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{label}</p>
+    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
     <p className="mt-0.5 text-lg font-black tracking-tight text-slate-900">{value}</p>
   </div>
 );
@@ -21,7 +21,7 @@ const VariationCard: React.FC<{ item: Variation }> = ({ item }) => (
       <Big label="Interest" value={formatInr(item.interest)} />
       <Big label="Years" value={durationText(item.months)} />
     </div>
-    <p className="mt-2 text-[11px] text-slate-600">
+    <p className="mt-2 text-xs text-slate-600">
       {item.emi !== undefined ? `EMI ${formatInr(item.emi)} a month` : ''}
       {item.emi !== undefined && item.saved !== undefined ? ' · ' : ''}
       {item.saved !== undefined ? (item.saved > 0 ? `Interest saved ${formatInr(item.saved)}` : 'As entered') : ''}
@@ -60,7 +60,7 @@ export const EmiAdvice: React.FC<{ advice: Advice; tenureMonths: number; princip
       <Group title="Same loan, a little extra each month or year" items={extra} />
       <Group title="Borrow less (a bigger down payment)" items={smaller} />
       <Group title="A lower interest rate" items={cheaper} />
-      {cheaper.length > 0 && <p className="mt-1 text-[11px] text-slate-500">Banks and NBFCs differ, so compare offers, ask your lender for a rate cut, or check the cost of moving the loan to another lender.</p>}
+      {cheaper.length > 0 && <p className="mt-1 text-xs text-slate-500">Banks and NBFCs differ, so compare offers, ask your lender for a rate cut, or check the cost of moving the loan to another lender.</p>}
 
       <Note>Check before you prepay: some loans, such as fixed-rate or business loans, charge a prepayment fee, and your lender may handle part payments differently from this estimate. Keep an emergency fund and do not empty your savings to prepay. Interest saved on a home loan can reduce the tax benefit you claim, and if you can earn more on an investment than your loan costs, prepaying is not always the best use of money. These are estimates for planning, not advice.</Note>
     </section>

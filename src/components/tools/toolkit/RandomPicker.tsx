@@ -60,15 +60,15 @@ export const RandomPicker: React.FC = () => {
           </label>
           <Toggle label="Do not pick the same name twice" checked={skipPicked} onChange={setSkipPicked} />
         </div>
-        <p className="text-[11px] text-slate-500">{all.length} name{all.length === 1 ? '' : 's'}{skipPicked && picked.length ? `, ${pool.length} left` : ''}</p>
+        <p className="text-xs text-slate-500">{all.length} name{all.length === 1 ? '' : 's'}{skipPicked && picked.length ? `, ${pool.length} left` : ''}</p>
       </div>
 
       <div className={`${card} space-y-3 text-center`}>
         <h2 className={heading}>2. Pick</h2>
         <div role="status" aria-live="polite" className="flex min-h-24 items-center justify-center rounded-xl border-2 border-orange-200 bg-orange-50 px-3 py-4 text-2xl font-extrabold text-slate-900 sm:text-3xl">{shown || 'Ready'}</div>
         <div className="flex flex-wrap justify-center gap-2">
-          <button type="button" disabled={spinning} onClick={pick} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-5 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-50"><Shuffle className="h-4 w-4" aria-hidden="true" />{spinning ? 'Picking...' : 'Pick now'}</button>
-          <button type="button" disabled={spinning} onClick={() => { setPicked([]); setShown(''); setMessage(''); }} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50"><RotateCcw className="h-4 w-4" aria-hidden="true" />Start over</button>
+          <button type="button" disabled={spinning} onClick={pick} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-5 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-50"><Shuffle className="h-4 w-4" aria-hidden="true" />{spinning ? 'Picking...' : 'Pick now'}</button>
+          <button type="button" disabled={spinning} onClick={() => { setPicked([]); setShown(''); setMessage(''); }} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50"><RotateCcw className="h-4 w-4" aria-hidden="true" />Start over</button>
         </div>
         {message && <p role="status" className="text-xs text-red-700">{message}</p>}
         {picked.length > 0 && <p className="text-left text-xs text-slate-600"><span className="font-semibold">Picked so far:</span> {picked.join(', ')}</p>}
@@ -77,7 +77,7 @@ export const RandomPicker: React.FC = () => {
         <h2 className={heading}>3. Show it to the class</h2>
         <p className="text-xs text-slate-600">Fill a projector or TV with the name, and pick with the space bar or the button.</p>
         <ThemePicker name="picker-theme" label="Screen colour" value={theme} onChange={setTheme} />
-        <button type="button" onClick={() => setFull(true)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-orange-300 bg-white px-5 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50"><Maximize className="h-4 w-4" aria-hidden="true" />Show on the big screen</button>
+        <button type="button" onClick={() => setFull(true)} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-300 bg-white px-5 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50"><Maximize className="h-4 w-4" aria-hidden="true" />Show on the big screen</button>
       </div>
       {full && (
         <ScreenShell

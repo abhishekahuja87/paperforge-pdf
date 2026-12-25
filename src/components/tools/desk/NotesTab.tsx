@@ -126,7 +126,7 @@ export const NotesTab: React.FC<{ data: DeskData; setData: (change: (current: De
             <li key={kind}>
               <button type="button" onClick={() => add(kind)} className="flex min-h-14 w-full flex-col items-start justify-center rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-left hover:border-orange-300 hover:bg-orange-50">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">{KIND_ICON[kind]}{t.kinds[kind]}</span>
-                <span className="text-[11px] leading-tight text-slate-500">{t.blurbs[kind]}</span>
+                <span className="text-xs leading-tight text-slate-500">{t.blurbs[kind]}</span>
               </button>
             </li>
           ))}
@@ -135,9 +135,9 @@ export const NotesTab: React.FC<{ data: DeskData; setData: (change: (current: De
       <div className="flex flex-wrap items-center gap-2">
         <label className="relative min-w-0 flex-1 basis-48">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t.search} aria-label={t.search} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white pl-9 pr-3 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t.search} aria-label={t.search} className="min-h-10 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
         </label>
-        <button type="button" onClick={() => setArchived((value) => !value)} aria-pressed={archived} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">
+        <button type="button" onClick={() => setArchived((value) => !value)} aria-pressed={archived} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">
           {archived ? <ArrowLeft className="h-4 w-4" aria-hidden="true" /> : <Archive className="h-4 w-4" aria-hidden="true" />}{archived ? t.showActive : `${t.showArchived}${archivedCount ? ` (${archivedCount})` : ''}`}
         </button>
       </div>

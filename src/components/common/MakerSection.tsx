@@ -38,6 +38,7 @@ const remembered = new Map<string, boolean>();
  * Shared by the printable makers: change the look here, not in each tool.
  */
 export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesktop = false, openAlways = false, rememberAs, className = '', fullScreen = false, children }) => {
+  // Open step numbers are dark grey so orange is left for the main button and the chosen option (25 Dec).
   const [open, setOpenState] = useState(() => (rememberAs !== undefined ? remembered.get(rememberAs) : undefined) ?? (openAlways || (openOnDesktop && isWide())));
   const setOpen = (value: boolean) => {
     setOpenState(value);
@@ -66,10 +67,10 @@ export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesk
         onClick={() => { if (big) setBig(false); else setOpen(!open); }}
         className="flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left transition hover:bg-slate-50"
       >
-        <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${shown ? 'bg-orange-700 text-white' : 'bg-slate-100 text-slate-700'}`}>{step}</span>
+        <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${shown ? 'bg-stone-800 text-white' : 'bg-slate-100 text-slate-700'}`}>{step}</span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-bold text-slate-900">{name}</span>
-          {summary && !shown && <span className="block truncate text-[11px] font-normal text-slate-500">{summary}</span>}
+          {summary && !shown && <span className="block truncate text-xs font-normal text-slate-500">{summary}</span>}
         </span>
         {!big && <ChevronDown className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />}
       </button>

@@ -190,5 +190,7 @@
   "addIcon": "Add icon",
   "notAddedYet": "Not added yet",
   "voiceSummary": "Voice added, {seconds} s",
-  "iconsUsed": "{n} in your slides"
+  "iconsUsed": "{n} in your slides",
+  "summaryOwn": "Your own settings",
+  "starters": "Pick a starter"
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronLeft, ChevronRight, Monitor } from 'lucide-react';
 import { STICKY_TOP } from '../../common/MakerPreview';
+import { PinnedPanel } from '../../common/PinnedPanel';
 import { THEME_STYLES } from '../../../lib/screens/themes';
 import { formatClock, type Theme, type TimedSlide } from '../../../lib/screens/timed';
 import { BoardRows } from './BoardRows';
@@ -30,15 +31,15 @@ interface PanelProps {
   page?: { index: number; count: number; onChange: (index: number) => void };
 }
 
-const pagerButton = 'inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white disabled:opacity-40';
+const pagerButton = 'inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white disabled:opacity-40';
 
 /** The right-hand panel of a display tool: "Screen preview", the picture, the summary and the main button. */
 export const ScreenPanel: React.FC<PanelProps> = ({ preview, summary, action, extras, page }) => (
-  <div className="space-y-3 lg:h-full">
-    <div className={`space-y-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky ${STICKY_TOP} lg:z-10`}>
-      <div className="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1.5 text-[11px] text-slate-600">
+  <PinnedPanel className="space-y-3">
+    <div className={`space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm lg:sticky ${STICKY_TOP} lg:z-10 print:static`}>
+      <div className="flex min-h-9 flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-slate-600">
         <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-emerald-700">
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600 motion-safe:animate-pulse" />
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600" />
           Screen preview
         </span>
         {page && page.count > 1 && (
@@ -54,7 +55,7 @@ export const ScreenPanel: React.FC<PanelProps> = ({ preview, summary, action, ex
       {action}
       {extras}
     </div>
-  </div>
+  </PinnedPanel>
 );
 
 /** A small, simplified picture of one timed slide in the screen colours: chip, title, note, picture or rows, and what is next. */
@@ -103,7 +104,7 @@ export const SlidePreview: React.FC<{ slide?: TimedSlide; theme: Theme; empty?: 
 
 /** The main "Show on screen" button of a display tool. */
 export const ShowButton: React.FC<{ onClick: () => void; disabled?: boolean; label?: string; icon?: React.ReactNode }> = ({ onClick, disabled = false, label = 'Show on screen', icon }) => (
-  <button type="button" onClick={onClick} disabled={disabled} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white shadow-sm hover:bg-orange-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500">
+  <button type="button" onClick={onClick} disabled={disabled} className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white shadow-sm hover:bg-orange-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500">
     {icon}{label}
   </button>
 );

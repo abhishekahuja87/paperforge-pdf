@@ -193,12 +193,12 @@ export const MakePdfFillable: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={`${name}.pdf`} size={fileSize} pages={pages} onChange={startOver} />
-          <MakerSection step={1} title="Draw the fields" openAlways fullScreen>
+          <MakerSection step={1} title="Draw the fields" summary={fields.length ? `${fields.length} ${fields.length === 1 ? 'field' : 'fields'}` : 'Not added yet'} openAlways openOnDesktop fullScreen>
             <div className="space-y-3">
-            <button type="button" onClick={() => void findFields()} disabled={finding} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-orange-300 bg-orange-50 px-4 text-sm font-bold text-orange-900 transition hover:bg-orange-100 disabled:opacity-60">
+            <button type="button" onClick={() => void findFields()} disabled={finding} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-700 bg-orange-50 px-4 text-sm font-bold text-orange-900 transition hover:bg-orange-100 disabled:opacity-60">
               <Wand2 className="h-4 w-4" aria-hidden="true" />{finding ? 'Looking at every page...' : 'Find fields automatically'}
             </button>
-            <p className="text-[11px] text-slate-500">Finds blank lines such as Name: ______, dotted lines, empty boxes and small squares for ticks, and names each field from the label beside it. You can then remove, rename or add fields.</p>
+            <p className="text-xs text-slate-500">Finds blank lines such as Name: ______, dotted lines, empty boxes and small squares for ticks, and names each field from the label beside it. You can then remove, rename or add fields.</p>
             <ChoiceButtons label="Add a" value={kind} onChange={(value) => setKind(value as Kind)} options={(['text', 'check', 'choice'] as Kind[]).map((value) => ({ value, label: KIND_LABEL[value] }))} />
             <p className="text-xs text-slate-600">{kind === 'check' ? 'Tap the page where the tick box should go.' : 'Drag across the page to draw the box.'}</p>
             <label className="text-xs font-semibold text-slate-700">Page
@@ -214,7 +214,7 @@ export const MakePdfFillable: React.FC = () => {
             </div>
           </MakerSection>
           {fields.length > 0 && (
-            <MakerSection step={2} title="Name the fields" openAlways>
+            <MakerSection step={2} title="Name the fields" summary={`${fields.length} ${fields.length === 1 ? 'field' : 'fields'}`} openAlways openOnDesktop>
               <div className="space-y-3">
               <ul className="space-y-2">
                 {fields.map((field) => (
@@ -223,7 +223,7 @@ export const MakePdfFillable: React.FC = () => {
                       <label className="min-w-0 flex-1 text-xs font-semibold text-slate-700">{KIND_LABEL[field.kind]} on page {field.page}
                         <input value={field.name} maxLength={60} onChange={(event) => patch(field.id, { name: event.target.value })} className={fieldClass} />
                       </label>
-                      <button type="button" onClick={() => setFields((list) => list.filter((item) => item.id !== field.id))} aria-label={`Remove ${field.name}`} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+                      <button type="button" onClick={() => setFields((list) => list.filter((item) => item.id !== field.id))} aria-label={`Remove ${field.name}`} className="inline-flex min-h-10 min-w-11 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
                     </div>
                     {field.kind === 'text' && <Toggle label="Allow several lines" checked={field.multiline} onChange={(multiline) => patch(field.id, { multiline })} />}
                     {field.kind === 'choice' && (
@@ -234,7 +234,7 @@ export const MakePdfFillable: React.FC = () => {
                   </li>
                 ))}
               </ul>
-              <p className="text-[11px] text-slate-500">Then fill it in with <Link to="/fill-pdf" className="font-semibold text-orange-800 underline">Fill PDF</Link>, or send it to someone to fill in.</p>
+              <p className="text-xs text-slate-500">Then fill it in with <Link to="/fill-pdf" className="font-semibold text-orange-800 underline">Fill PDF</Link>, or send it to someone to fill in.</p>
               </div>
             </MakerSection>
           )}

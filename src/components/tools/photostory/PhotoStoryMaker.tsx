@@ -274,18 +274,18 @@ export const PhotoStoryMaker: React.FC = () => {
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.photos} openAlways rememberAs="photostory-1">
+        <MakerSection step={1} title={ui.photos} summary={photos.length ? ui.summaryPhotos.replace('{n}', String(photos.length)) : ui.notAddedYet} openAlways openOnDesktop rememberAs="photostory-1">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={currentStarter} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.startersHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.startersHint}</p></div>
             <div className="flex flex-wrap gap-2">
-              <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy || adding || photos.length >= MAX_PHOTOS ? 'pointer-events-none opacity-40' : ''}`}><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.addPhotos}
+              <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy || adding || photos.length >= MAX_PHOTOS ? 'pointer-events-none opacity-40' : ''}`}><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.addPhotos}
                 <input type="file" accept="image/*" multiple className="sr-only" onChange={(event) => { const files = event.target.files; void addFiles(files).finally(() => { event.target.value = ''; }); }} /></label>
-              <button type="button" onClick={() => void addSamples()} disabled={busy || adding || photos.length >= MAX_PHOTOS} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.useSamples}</button>
-              {hasEmptyCaption && <button type="button" onClick={fillHints} disabled={busy} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.fillHints}</button>}
+              <button type="button" onClick={() => void addSamples()} disabled={busy || adding || photos.length >= MAX_PHOTOS} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.useSamples}</button>
+              {hasEmptyCaption && <button type="button" onClick={fillHints} disabled={busy} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.fillHints}</button>}
             </div>
-            <p className="text-[11px] text-slate-500">{ui.photosHint.replace('{max}', String(MAX_PHOTOS))}</p>
+            <p className="text-xs text-slate-500">{ui.photosHint.replace('{max}', String(MAX_PHOTOS))}</p>
             {notice && <Note>{notice}</Note>}
             {photos.length > 0 && (
               <ul className="space-y-3">
@@ -317,7 +317,7 @@ export const PhotoStoryMaker: React.FC = () => {
               <label className="block text-xs font-semibold text-slate-700">{ui.endLabel}
                 <input type="text" value={end} maxLength={80} placeholder={ui.endPlaceholder} disabled={tapping} onChange={(event) => { reset(); setStepTimes(null); setSaved({ ...saved, end: event.target.value }); }} className={inputClass} /></label>
             </div>
-            <p className="text-[11px] text-slate-500">{ui.cardsHint}</p>
+            <p className="text-xs text-slate-500">{ui.cardsHint}</p>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.look} summary={joinSummary(labelOf(ui.looks, options.look), labelOf(ui.transitions, options.transition), labelOf(ui.speeds, options.speed))} openOnDesktop rememberAs="photostory-2">
@@ -327,12 +327,12 @@ export const PhotoStoryMaker: React.FC = () => {
             <div><div className="space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.fill}</p>
               <ChoiceButtons label={ui.fill} value={options.fill} onChange={(value) => update({ fill: value as FillId })} options={names(ui.fills)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.fillHint[options.fill]}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.fillHint[options.fill]}</p></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.captionStyle}</p>
               <ChoiceButtons label={ui.captionStyle} value={options.caption} onChange={(value) => update({ caption: value as CaptionId })} options={names(ui.captions)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.defaultMotion}</p>
               <ChoiceButtons label={ui.defaultMotion} value={options.motion} onChange={(value) => update({ motion: value as MotionId })} options={names(ui.motions)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.motionHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.motionHint}</p></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.transition}</p>
               <ChoiceButtons label={ui.transition} value={options.transition} onChange={(value) => update({ transition: value as TransitionId })} options={names(ui.transitions)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.font}</p>
@@ -344,7 +344,7 @@ export const PhotoStoryMaker: React.FC = () => {
         </MakerSection>
         <MakerSection step={3} title={ui.voice} summary={voice ? ui.voiceSummary.replace('{seconds}', secs(voice.seconds)) : ui.notAddedYet} openOnDesktop rememberAs="photostory-3">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.voiceHint}</p>
+            <p className="text-xs text-slate-500">{ui.voiceHint}</p>
             {tapping ? (
               <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-3" role="group" aria-label={ui.voiceTapTitle}>
                 <p className="text-sm font-bold text-slate-900">{ui.voiceTapTitle}</p>
@@ -360,8 +360,8 @@ export const PhotoStoryMaker: React.FC = () => {
               </div>
             ) : (
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => void startTapping()} disabled={recording || !preview || stepCount === 0} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.voiceRecord}</button>
-                <label className={`inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 ${recording ? 'pointer-events-none opacity-40' : ''}`}>{ui.voiceFile}
+                <button type="button" onClick={() => void startTapping()} disabled={recording || !preview || stepCount === 0} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.voiceRecord}</button>
+                <label className={`inline-flex min-h-10 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 ${recording ? 'pointer-events-none opacity-40' : ''}`}>{ui.voiceFile}
                   <input type="file" accept="audio/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addVoiceFile(file); }} /></label>
               </div>
             )}
@@ -381,7 +381,7 @@ export const PhotoStoryMaker: React.FC = () => {
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
               <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { setSaved({ ...saved, quality: value === '2160' ? 2160 : value === '1080' ? 1080 : 720 }); reset(); }} options={names(ui.qualities).filter((item) => item.value !== '2160' || fourK || quality === 2160)} />
-              {quality === 2160 && <p className="mt-1 text-[11px] text-slate-500">{ui.fourKHint}</p>}</div>
+              {quality === 2160 && <p className="mt-1 text-xs text-slate-500">{ui.fourKHint}</p>}</div>
           </div>
         </MakerSection>
         <ToolNotes folded items={[ui.credit, ui.tip, ui.notSaved]} />
@@ -393,11 +393,11 @@ export const PhotoStoryMaker: React.FC = () => {
             </div>
             {!preview && <p className="mt-2 text-xs text-slate-600">{ui.empty}</p>}
             <PreviewScrubber playing={playing} onToggle={togglePlay} disabled={busy || !preview} max={duration} value={Math.min(time, duration)} onSeek={(seconds) => { setPlaying(false); setTime(seconds); }} playLabel={ui.play} pauseLabel={ui.pause} label={ui.preview} />
-            {preview && <p className="mt-1 text-[11px] text-slate-500">{ui.lengthNote.replace('{seconds}', secs(duration)).replace('{photos}', String(photos.length))}</p>}
+            {preview && <p className="mt-1 text-xs text-slate-500">{ui.lengthNote.replace('{seconds}', secs(duration)).replace('{photos}', String(photos.length))}</p>}
             {!canMake && preview && !tapping && <Note>{ui.noRecord}</Note>}
             {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.03 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
             {recording
-              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
+              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
               : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
             {message && <Note>{message}</Note>}
             {result && (
@@ -408,7 +408,7 @@ export const PhotoStoryMaker: React.FC = () => {
               </div>
             )}
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={savePicture} disabled={busy || !preview} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
+              <button type="button" onClick={savePicture} disabled={busy || !preview} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
               {picture && <div className="w-full"><SaveResult href={picture.url} name={picture.name} label={ui.pictureReady} saveLabel={ui.savePicture} /></div>}
               <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} />
             </div>

@@ -31,7 +31,7 @@ const Sketch: React.FC<{ layout: CoverStyle; a: string; b: string }> = ({ layout
   return <span aria-hidden="true" className="relative block h-14 w-11 shrink-0 overflow-hidden rounded-sm border border-slate-200 bg-white shadow-sm">{parts[layout]}</span>;
 };
 
-const card = (on: boolean) => `flex min-h-11 items-center gap-2 rounded-xl border p-2 text-left text-[11px] font-semibold text-slate-700 ${on ? 'border-orange-500 bg-orange-50 ring-2 ring-orange-300' : 'border-slate-200 bg-white hover:border-slate-300'}`;
+const card = (on: boolean) => `flex min-h-10 items-center gap-2 rounded-xl border p-2 text-left text-xs font-semibold text-slate-700 ${on ? 'border-orange-700 bg-orange-50 ring-2 ring-orange-300' : 'border-slate-200 bg-white hover:border-slate-300'}`;
 
 /** Layout and colours for the Word makers, chosen apart: any layout with any colour scheme, and a warm paper page. Without `layouts` only the colours and the page are shown, for tools with a layout of their own. */
 export const DesignPicker: React.FC<{ value: string; onChange: (look: string) => void; layouts?: boolean }> = ({ value, onChange, layouts = true }) => {
@@ -56,7 +56,7 @@ export const DesignPicker: React.FC<{ value: string; onChange: (look: string) =>
         <div role="radiogroup" aria-label={c.colours} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {WORD_DESIGNS.map((d) => (
             <button key={d.id} type="button" role="radio" aria-checked={d.id === p.colours} onClick={() => set({ colours: d.id })} className={card(d.id === p.colours)}>
-              <span aria-hidden="true" className="flex h-6 w-9 shrink-0 overflow-hidden rounded-md border border-slate-200">
+              <span aria-hidden="true" className="flex h-6 w-9 shrink-0 overflow-hidden rounded-lg border border-slate-200">
                 <span className="w-1/2" style={{ background: `#${d.accent}` }} />
                 <span className="w-1/4" style={{ background: `#${d.accent2}` }} />
                 <span className="w-1/4" style={{ background: `#${tint(d.accent, 0.88)}` }} />
@@ -69,7 +69,7 @@ export const DesignPicker: React.FC<{ value: string; onChange: (look: string) =>
       <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
         <input type="checkbox" checked={p.paper} onChange={(e) => set({ paper: e.target.checked })} className="h-4 w-4 accent-orange-600" />{c.paperPage}
       </label>
-      <p className="text-[11px] text-slate-500">{layouts ? c.designHint : c.coloursHint}</p>
+      <p className="text-xs text-slate-500">{layouts ? c.designHint : c.coloursHint}</p>
     </div>
   );
 };

@@ -119,9 +119,9 @@ export const WorkoutPlanner: React.FC = () => {
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {QUICK_STARTS.map((start) => (
               <li key={start.id}>
-                <button type="button" aria-pressed={activeStart === start.id} onClick={() => applyStart(start)} className={`h-full w-full rounded-xl border p-3 text-left transition ${activeStart === start.id ? 'border-orange-500 bg-orange-50 ring-2 ring-orange-200' : 'border-orange-200 bg-white hover:border-orange-400 hover:bg-orange-50'}`}>
-                  <span className="flex items-center justify-between gap-2 text-sm font-bold text-stone-900">{start.label}{activeStart === start.id && <span className="inline-flex items-center gap-1 rounded-full bg-orange-700 px-2 py-0.5 text-[10px] font-bold text-white"><Check className="h-3 w-3" aria-hidden="true" />Loaded</span>}</span>
-                  <span className="mt-0.5 block text-[11px] leading-4 text-stone-500">{start.blurb}</span>
+                <button type="button" aria-pressed={activeStart === start.id} onClick={() => applyStart(start)} className={`h-full w-full rounded-xl border p-3 text-left transition ${activeStart === start.id ? 'border-orange-700 bg-orange-50' : 'border-orange-200 bg-white hover:border-orange-400 hover:bg-orange-50'}`}>
+                  <span className="flex items-center justify-between gap-2 text-sm font-bold text-stone-900">{start.label}{activeStart === start.id && <span className="inline-flex items-center gap-1 rounded-full bg-orange-700 px-2 py-0.5 text-xs font-bold text-white"><Check className="h-3 w-3" aria-hidden="true" />Loaded</span>}</span>
+                  <span className="mt-0.5 block text-xs leading-4 text-stone-500">{start.blurb}</span>
                 </button>
               </li>
             ))}
@@ -159,14 +159,14 @@ export const WorkoutPlanner: React.FC = () => {
         </div>
         <p className="text-sm font-semibold text-stone-800">{count === 0 ? 'Add some exercises to start.' : `${count} ${count === 1 ? 'exercise' : 'exercises'}, about ${duration} on screen.`}</p>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => setPlaying('slides')} disabled={count === 0} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500">
+          <button type="button" onClick={() => setPlaying('slides')} disabled={count === 0} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-orange-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500">
             <Play className="h-4 w-4" aria-hidden="true" />Start slideshow
           </button>
-          <button type="button" onClick={() => setPlaying('board')} disabled={count === 0} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500">
+          <button type="button" onClick={() => setPlaying('board')} disabled={count === 0} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-orange-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500">
             <LayoutGrid className="h-4 w-4" aria-hidden="true" />Show all on one screen
           </button>
-          <button type="button" onClick={() => void copyText()} disabled={count === 0} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-orange-300 px-4 py-2.5 text-sm font-bold text-orange-800 hover:bg-orange-50 disabled:opacity-50"><Copy className="h-4 w-4" aria-hidden="true" />Copy plan as text</button>
-          <button type="button" onClick={clearAll} disabled={count === 0} className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-stone-600 hover:bg-stone-100 disabled:opacity-50"><Trash2 className="h-4 w-4" aria-hidden="true" />Clear exercises</button>
+          <button type="button" onClick={() => void copyText()} disabled={count === 0} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-300 px-4 py-2.5 text-sm font-bold text-orange-800 hover:bg-orange-50 disabled:opacity-50"><Copy className="h-4 w-4" aria-hidden="true" />Copy plan as text</button>
+          <button type="button" onClick={clearAll} disabled={count === 0} className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold text-stone-600 hover:bg-stone-100 disabled:opacity-50"><Trash2 className="h-4 w-4" aria-hidden="true" />Clear exercises</button>
         </div>
         <Note>Your plan is saved only in this browser. The slideshow and the one-screen view fill the screen and try to keep it awake; use the arrow keys, space bar or the buttons to move, pause and close. This is general information, not medical advice: start light, keep good form and stop if something hurts.</Note>
       </section>

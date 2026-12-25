@@ -20,6 +20,8 @@ import { sanitizePdf, type SanitizeResult } from '../../lib/pdf/sanitize';
 import { getPdfPageCount } from '../../lib/pdf/split';
 import { generatePdfFilename } from '../../lib/pdf/naming';
 import { MakerSection } from '../common/MakerSection';
+import { StarterChoices, starterSummary } from '../common/StarterChoices';
+import STARTERS from '../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const SanitizePdf: React.FC = () => {
@@ -34,6 +36,10 @@ export const SanitizePdf: React.FC = () => {
   const [stripThumbnails, setStripThumbnails] = useState<boolean>(true);
   const [stripFormScripts, setStripFormScripts] = useState<boolean>(true);
   const [stripEmbeddedFiles, setStripEmbeddedFiles] = useState<boolean>(true);
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.sanitize;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setStripDocumentInfo(st.info); setStripXmpMetadata(st.xmp); setStripPieceInfo(st.piece); setStripThumbnails(st.thumbs); setStripFormScripts(st.scripts); setStripEmbeddedFiles(st.files); };
+  const activeStarter = starters.find((st) => st.info === stripDocumentInfo && st.xmp === stripXmpMetadata && st.piece === stripPieceInfo && st.thumbs === stripThumbnails && st.scripts === stripFormScripts && st.files === stripEmbeddedFiles)?.id ?? '';
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'processing' | 'done' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
@@ -134,7 +140,10 @@ export const SanitizePdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
         <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-          <MakerSection step={1} title="What to remove" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="What to remove" summary={`${[stripDocumentInfo, stripXmpMetadata, stripPieceInfo, stripThumbnails, stripFormScripts, stripEmbeddedFiles].filter(Boolean).length} of 6 kinds removed`} openAlways openOnDesktop>
             <div className="space-y-2">
               <label className="block text-xs font-semibold text-slate-700">Select Metadata & Artifacts to Purge</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -148,7 +157,7 @@ export const SanitizePdf: React.FC = () => {
                   />
                   <div>
                     <span className="text-xs font-semibold text-slate-800 block">Document Info Fields</span>
-                    <p className="text-[11px] text-slate-400">Purges Author, Title, Subject, Keywords, Creator tool, and Producer library.</p>
+                    <p className="text-xs text-slate-400">Purges Author, Title, Subject, Keywords, Creator tool, and Producer library.</p>
                   </div>
                 </label>
 
@@ -161,7 +170,7 @@ export const SanitizePdf: React.FC = () => {
                   />
                   <div>
                     <span className="text-xs font-semibold text-slate-800 block">XMP Stream & Revision History</span>
-                    <p className="text-[11px] text-slate-400">Purges raw XML streams containing edit history, revision IDs, and timestamps.</p>
+                    <p className="text-xs text-slate-400">Purges raw XML streams containing edit history, revision IDs, and timestamps.</p>
                   </div>
                 </label>
 
@@ -174,7 +183,7 @@ export const SanitizePdf: React.FC = () => {
                   />
                   <div>
                     <span className="text-xs font-semibold text-slate-800 block">Application Fingerprints (PieceInfo)</span>
-                    <p className="text-[11px] text-slate-400">Removes hidden Illustrator, InDesign, Word, and Acrobat workspace states.</p>
+                    <p className="text-xs text-slate-400">Removes hidden Illustrator, InDesign, Word, and Acrobat workspace states.</p>
                   </div>
                 </label>
 
@@ -187,7 +196,7 @@ export const SanitizePdf: React.FC = () => {
                   />
                   <div>
                     <span className="text-xs font-semibold text-slate-800 block">Embedded Page Thumbnails</span>
-                    <p className="text-[11px] text-slate-400">Deletes embedded thumbnail streams that may retain unredacted previews.</p>
+                    <p className="text-xs text-slate-400">Deletes embedded thumbnail streams that may retain unredacted previews.</p>
                   </div>
                 </label>
 
@@ -200,7 +209,7 @@ export const SanitizePdf: React.FC = () => {
                   />
                   <div>
                     <span className="text-xs font-semibold text-slate-800 block">JavaScript & Auto-Actions</span>
-                    <p className="text-[11px] text-slate-400">Neutralizes document JavaScript, OpenAction hooks, and button scripts.</p>
+                    <p className="text-xs text-slate-400">Neutralizes document JavaScript, OpenAction hooks, and button scripts.</p>
                   </div>
                 </label>
 
@@ -213,7 +222,7 @@ export const SanitizePdf: React.FC = () => {
                   />
                   <div>
                     <span className="text-xs font-semibold text-slate-800 block">Embedded File Attachments</span>
-                    <p className="text-[11px] text-slate-400">Strips invisible files and packages bundled inside the PDF structure.</p>
+                    <p className="text-xs text-slate-400">Strips invisible files and packages bundled inside the PDF structure.</p>
                   </div>
                 </label>
 
@@ -235,8 +244,8 @@ export const SanitizePdf: React.FC = () => {
                 </span>
               </div>
               <div className="pt-1 space-y-1">
-                <span className="text-[11px] font-semibold text-emerald-900 block">Purged Security Artifacts:</span>
-                <ul className="text-[11px] text-emerald-800 list-disc list-inside space-y-0.5">
+                <span className="text-xs font-semibold text-emerald-900 block">Purged Security Artifacts:</span>
+                <ul className="text-xs text-emerald-800 list-disc list-inside space-y-0.5">
                   {result.itemsRemoved.map((item, idx) => (
                     <li key={idx}>{item}</li>
                   ))}

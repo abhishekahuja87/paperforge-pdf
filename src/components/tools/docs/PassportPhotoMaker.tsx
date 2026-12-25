@@ -114,15 +114,15 @@ export const PassportPhotoMaker: React.FC = () => {
     <section className="mx-auto min-w-0 space-y-4">
       <div className={`${card} space-y-3`}>
         <h2 className={heading}>1. Your photo</h2>
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+        <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
           <ImagePlus className="h-4 w-4" aria-hidden="true" />{bitmap ? 'Choose another photo' : 'Choose a photo'}
           <input type="file" accept="image/*" className="sr-only" onChange={(event) => {
             const file = event.target.files?.[0]; event.target.value = '';
             if (file) openPhoto(file);
           }} />
         </label>
-        <CameraButton onPhoto={openPhoto} className="ml-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50" />
-        <p className="text-[11px] text-slate-500">Use a plain, evenly lit background and a straight-on face. This tool crops and lays out; it does not change the background.</p>
+        <CameraButton onPhoto={openPhoto} className="ml-2 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50" />
+        <p className="text-xs text-slate-500">Use a plain, evenly lit background and a straight-on face. This tool crops and lays out; it does not change the background.</p>
       </div>
 
       <div className={`${card} space-y-3`}>
@@ -134,7 +134,7 @@ export const PassportPhotoMaker: React.FC = () => {
             <label className="text-xs font-semibold text-slate-700">Height (mm)<input inputMode="decimal" value={custom.h} onChange={(e) => setCustom({ ...custom, h: e.target.value })} className={fieldClass} /></label>
           </div>
         )}
-        <p className="text-[11px] text-slate-500">Check the exact size, background and face position your form or office asks for; rules differ.</p>
+        <p className="text-xs text-slate-500">Check the exact size, background and face position your form or office asks for; rules differ.</p>
         {bitmap && (
           <>
             <div className="relative mx-auto w-48 overflow-hidden rounded-lg border border-slate-300">
@@ -160,11 +160,11 @@ export const PassportPhotoMaker: React.FC = () => {
           <>
             <canvas ref={sheetView} className="mx-auto block h-auto max-h-[60vh] w-auto max-w-full rounded border border-slate-300 bg-white" aria-label="Sheet preview" />
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => void savePdf()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download PDF</button>
+              <button type="button" onClick={() => void savePdf()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download PDF</button>
               <ShareFileButton className={shareFileLargeClass} getFile={async () => { const blob = await makePdf(); return blob ? toFile(blob, generateFileName('passport-photo-sheet', 'pdf')) : null; }} />
-              <button type="button" onClick={() => void savePng()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800">Download picture (PNG)</button>
+              <button type="button" onClick={() => void savePng()} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800">Download picture (PNG)</button>
             </div>
-            <p className="text-[11px] text-slate-500">Print at 100% (actual size), not "fit to page", or the photos will come out the wrong size.</p>
+            <p className="text-xs text-slate-500">Print at 100% (actual size), not "fit to page", or the photos will come out the wrong size.</p>
           </>
         )}
       </div>

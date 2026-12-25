@@ -26,7 +26,7 @@ interface CameraButtonProps {
   className?: string;
 }
 
-const DEFAULT_CLASS = 'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50';
+const DEFAULT_CLASS = 'inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50';
 
 /** "Take photo" button that opens the phone camera in one tap. Hidden on computers; the photo stays on the device. */
 export const CameraButton: React.FC<CameraButtonProps> = ({ onPhoto, facing = 'environment', disabled = false, className = DEFAULT_CLASS }) => {

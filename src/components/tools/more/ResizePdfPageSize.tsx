@@ -13,6 +13,8 @@ import { generateFileName } from '../../../lib/pdf/naming';
 import { PAGE_SIZES, fitScales, readPageSizes, resizePdf, sameSize, sizeSummary, targetFor, type FitMode, type Orientation, type PageSizeId, type ResizeOptions } from '../../../lib/more/pageSize';
 import { usePdfSource } from './usePdfSource';
 import { MakerSection } from '../../common/MakerSection';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from '../media/MediaLayout';
 
 type SizeChoice = PageSizeId | 'custom';
@@ -29,6 +31,10 @@ export const ResizePdfPageSize: React.FC = () => {
   const [fit, setFit] = useState<FitMode>('fit');
   const [margin, setMargin] = useState('0');
   const [keepMatching, setKeepMatching] = useState(true);
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.resize;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setSize(st.size as SizeChoice); setFit(st.fit as FitMode); };
+  const activeStarter = starters.find((st) => st.size === size && st.fit === fit)?.id ?? '';
   const [sizes, setSizes] = useState<{ w: number; h: number }[]>([]);
   const [busy, setBusy] = useState(false);
 
@@ -71,7 +77,10 @@ export const ResizePdfPageSize: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={pdf.source.name} size={pdf.source.size} pages={pdf.source.pages} onChange={startOver} />
-          <MakerSection step={1} title="New page size" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="New page size" summary={`${size === 'custom' ? `${customW} × ${customH} mm` : size.toUpperCase()} · ${fit === 'fit' ? 'fit' : fit}`} openAlways openOnDesktop>
             <div className="space-y-3">
             {sizes.length > 0 && <p className="text-xs text-slate-700"><span className="font-semibold text-slate-900">Your pages now:</span> {sizeSummary(sizes)}.</p>}
             <ChoiceButtons label="Paper size" value={size} onChange={(value) => setSize(value as SizeChoice)} options={[...Object.entries(PAGE_SIZES).map(([value, item]) => ({ value, label: item.label })), { value: 'custom', label: 'Custom (mm)' }]} />
@@ -100,7 +109,7 @@ export const ResizePdfPageSize: React.FC = () => {
               <Note>Some pages will shrink to about {Math.round(smallest * 100)}% of their size, so small print may be hard to read. A larger paper size, a smaller margin or Fill keeps text bigger.</Note>
             )}
             {sizes.length > 0 && fit === 'fit' && smallest >= 0.85 && largest > 1.15 && (
-              <p className="text-[11px] text-slate-500">Some pages will be enlarged to about {Math.round(largest * 100)}% of their size. Scanned pages may look softer when enlarged.</p>
+              <p className="text-xs text-slate-500">Some pages will be enlarged to about {Math.round(largest * 100)}% of their size. Scanned pages may look softer when enlarged.</p>
             )}
             </div>
           </MakerSection>

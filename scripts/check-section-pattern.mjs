@@ -9,6 +9,9 @@ import { fileURLToPath } from 'node:url';
  *  3. Every section has a summary (the line shown while it is closed).
  *  4. The file offers a Quick start: the text "Quick start", "Pick a starter" or "starters" appears, so the page opens filled in.
  * Older tools are not forced to change until they are touched.
+ * Point 4 does not apply to the tools in NO_STARTER below: the owner decided (25 Dec) that a tool whose work is picking
+ * pages or placing things by hand gets a Quick start only where there is a real common case. Each entry gives the reason.
+ * Points 1 to 3 still apply to them.
  *
  * Run by scripts/check-hub-coverage.mjs, or alone: node scripts/check-section-pattern.mjs
  */
@@ -19,7 +22,21 @@ import { spawnSync } from 'node:child_process';
 const root = fileURLToPath(new URL('../src/', import.meta.url));
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const STRICT = ['components/tools/quick/'];
-const NOT_A_TOOL = new Set(['components/common/MakerSection.tsx']);
+// Shared parts that hold one numbered step inside many tools; the tools that use them carry the Quick start.
+const NOT_A_TOOL = new Set(['components/common/MakerSection.tsx', 'components/tools/shared/TableInput.tsx', 'components/tools/workbooks/shared.tsx']);
+const NO_STARTER = {
+  'components/tools/MergePdf.tsx': 'the work is choosing and ordering the files',
+  'components/tools/DeletePagesPdf.tsx': 'the work is picking the pages to delete',
+  'components/tools/OrganizePdf.tsx': 'the work is dragging pages into order',
+  'components/tools/SplitPdf.tsx': 'the work is picking the pages to keep',
+  'components/tools/DigitizeTool.tsx': 'the work is adding the pictures in order',
+  'components/tools/docs/DocumentScanner.tsx': 'the work is taking photos and cleaning each page',
+  'components/tools/docs/SignPdf.tsx': 'the work is drawing and placing a signature',
+  'components/tools/safeshare/RedactPdf.tsx': 'the work is marking what to black out',
+  'components/tools/toolkit/FillPdf.tsx': 'the work is typing into the form fields',
+  'components/tools/unlimited/MakePdfFillable.tsx': 'the work is drawing the fields on the page',
+  'components/tools/more/ExtractPdfImages.tsx': 'one choice only: which pictures to save',
+};
 
 /** Files that are new, or whose changed lines touch a MakerSection (a width class or a typo fix elsewhere does not count). */
 const changed = new Set();
@@ -80,7 +97,7 @@ for (const file of files) {
     const exempt = /optional|more|extra/i.test(title);
     if (index > 0 && !exempt && !/\bopenOnDesktop\b/.test(tag) && !/\bopenAlways\b/.test(tag)) fail(rel, `step ${step} "${title}" has no openOnDesktop. On a desktop every section is open. If it is an optional extra, put "optional" in its title.`);
   });
-  if (!/Quick start|Pick a starter|starters/.test(text)) fail(rel, 'no Quick start. Every tool opens filled in with a ready-made starter as step 1, so people only change things (see VideoCompressor, PaperMaker, WorkoutPlanner).');
+  if (!(rel in NO_STARTER) && !/Quick start|Pick a starter|starters/.test(text)) fail(rel, 'no Quick start. Every tool opens filled in with a ready-made starter as step 1, so people only change things (see VideoCompressor, PaperMaker, WorkoutPlanner).');
 }
 if (failed) process.exit(1);
 console.log('Section pattern check passed.');

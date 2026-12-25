@@ -13,7 +13,7 @@ const Row: React.FC<{ title: string; children: React.ReactNode; result: string; 
     <h2 className="text-sm font-bold text-slate-900">{title}</h2>
     <div className="mt-2 grid grid-cols-2 gap-3">{children}</div>
     <p className="mt-3 text-lg font-black text-orange-800" aria-live="polite">{result}</p>
-    {working && result !== '—' && <p className="mt-1 text-[11px] text-slate-500">Working: {working}</p>}
+    {working && result !== '—' && <p className="mt-1 text-xs text-slate-500">Working: {working}</p>}
   </div>
 );
 
@@ -69,7 +69,7 @@ const PercentageCalculatorInner: React.FC = () => {
         <Field label="Percentage (X)" value={a5} onChange={setA5} share="a5" />
         <Field label="Known part (Y)" value={b5} onChange={setB5} share="b5" />
       </Row>
-      <p className="text-[11px] text-slate-500">Tip: a rise of 25% followed by a fall of 25% does not return to the start, because the second percentage applies to a different base.</p>
+      <p className="text-xs text-slate-500">Tip: a rise of 25% followed by a fall of 25% does not return to the start, because the second percentage applies to a different base.</p>
       <CalcFooter />
     </section>
   );

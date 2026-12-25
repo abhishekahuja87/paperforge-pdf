@@ -96,7 +96,7 @@ export const BarcodeMaker: React.FC = () => {
           <Slider label="Bar height" value={height} min={50} max={160} step={5} onChange={setHeight} />
           <Toggle label="Show the number under the bars" checked={showText} onChange={setShowText} />
           <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white p-2"><canvas ref={canvas} className="mx-auto block h-auto max-w-full" aria-label={`Barcode for ${built.code.label}`} /></div>
-          <button type="button" onClick={() => void downloadPng()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download PNG</button>
+          <button type="button" onClick={() => void downloadPng()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download PNG</button>
           <ShareFileButton className={shareFileLargeClass} getFile={async () => (built.code ? toFile(await png(4), generateFileName('barcode', 'png', { base: built.code.label })) : null)} />
         </div>
       )}
@@ -108,8 +108,8 @@ export const BarcodeMaker: React.FC = () => {
             <input value={title} maxLength={40} onChange={(event) => setTitle(event.target.value)} placeholder="Basmati rice 1 kg" className={fieldClass} />
           </label>
           <ChoiceButtons label="Labels per A4 sheet" value={sheet} onChange={setSheet} options={Object.entries(SHEETS).map(([value, item]) => ({ value, label: item.label }))} />
-          <button type="button" disabled={busy} onClick={() => void downloadSheet()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-orange-700 bg-white px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50 disabled:opacity-50"><FileDown className="h-4 w-4" aria-hidden="true" />{busy ? 'Making...' : 'Download label sheet (PDF)'}</button>
-          <p className="text-[11px] text-slate-500">Print at 100% (actual size) on plain paper or label sheets, then test one with a scanner before you print a full roll.</p>
+          <button type="button" disabled={busy} onClick={() => void downloadSheet()} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-700 bg-white px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50 disabled:opacity-50"><FileDown className="h-4 w-4" aria-hidden="true" />{busy ? 'Making...' : 'Download label sheet (PDF)'}</button>
+          <p className="text-xs text-slate-500">Print at 100% (actual size) on plain paper or label sheets, then test one with a scanner before you print a full roll.</p>
         </div>
       )}
       <Note>EAN-13 numbers for products sold in shops are issued through GS1, so use EAN-13 for your own pretend or internal numbers only, and Code 128 for shelf, stock and file labels.</Note>

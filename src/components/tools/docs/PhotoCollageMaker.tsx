@@ -88,14 +88,14 @@ export const PhotoCollageMaker: React.FC = () => {
     <section className="mx-auto min-w-0 space-y-4">
       <div className={`${card} space-y-3`}>
         <h2 className={heading}>1. Add photos ({photos.length} of {MAX})</h2>
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+        <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
           <ImagePlus className="h-4 w-4" aria-hidden="true" />Choose photos
           <input type="file" accept="image/*" multiple className="sr-only" onChange={async (event) => {
             const files = Array.from(event.target.files ?? []); event.target.value = '';
             await addFiles(files);
           }} />
         </label>
-        <CameraButton onPhoto={(file) => void addFiles([file])} className="ml-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50" />
+        <CameraButton onPhoto={(file) => void addFiles([file])} className="ml-2 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50" />
         {photos.length > 0 && (
           <ul className="space-y-1">
             {photos.map((_, i) => (
@@ -121,8 +121,8 @@ export const PhotoCollageMaker: React.FC = () => {
           <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">Background<ColorField value={bg} onChange={setBg} label="Background" className="h-9 w-14" /></label>
           <canvas ref={view} className="mx-auto block h-auto max-h-[65vh] w-auto max-w-full rounded border border-slate-300" aria-label="Collage preview" />
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={async () => saveBlob(await canvasToBlob(draw(), 'image/jpeg', 0.92), generateFileName('collage', 'jpg'))} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download JPG</button>
-            <button type="button" onClick={async () => saveBlob(await canvasToBlob(draw(), 'image/png'), generateFileName('collage', 'png'))} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800">Download PNG</button>
+            <button type="button" onClick={async () => saveBlob(await canvasToBlob(draw(), 'image/jpeg', 0.92), generateFileName('collage', 'jpg'))} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download JPG</button>
+            <button type="button" onClick={async () => saveBlob(await canvasToBlob(draw(), 'image/png'), generateFileName('collage', 'png'))} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800">Download PNG</button>
             <ShareFileButton className={shareFileLargeClass} getFile={async () => toFile(await canvasToBlob(draw(), 'image/jpeg', 0.92), generateFileName('collage', 'jpg'))} />
           </div>
         </div>

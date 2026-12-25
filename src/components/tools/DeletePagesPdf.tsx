@@ -120,7 +120,7 @@ export const DeletePagesPdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-          <MakerSection step={1} title="Pages to delete" openAlways>
+          <MakerSection step={1} title="Pages to delete" summary={pagesInput.trim() ? `Delete ${pagesInput.trim()}` : 'No pages chosen yet'} openAlways openOnDesktop>
             <div className="space-y-5">
               {/* Deletion Input */}
               <div className="space-y-2">
@@ -152,7 +152,7 @@ export const DeletePagesPdf: React.FC = () => {
                     </button>
                   </div>
                 </div>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   Enter individual pages (e.g. <code className="text-slate-700">1, 4</code>) or ranges (e.g. <code className="text-slate-700">2-4</code>). You must retain at least one page.
                 </p>
               </div>

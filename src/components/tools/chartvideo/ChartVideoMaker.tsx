@@ -224,38 +224,39 @@ export const ChartVideoMaker: React.FC = () => {
       options={<>
         <MakerSection step={1} title={ui.text} summary={`${stepCount} ${stepCount === 1 ? 'step' : 'steps'}${deck.issues.length ? ` · ${deck.issues.length} to fix` : ''}`} openAlways rememberAs="chart-video-text">
           <div className="space-y-3">
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.examples}</p>
-              <ChoiceButtons label={ui.examples} value={currentExample} onChange={(value) => { if (!busy) { const example = examples[value as ExampleId]; reset(); setTime(END); setSaved((current) => ({ ...current, code: example.code, options: { ...current.options, type: example.type as ChartType } })); } }} options={(Object.keys(examples) as ExampleId[]).map((id) => ({ value: id, label: examples[id].label }))} /></div>
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
+              <ChoiceButtons label={ui.starters} value={currentExample} onChange={(value) => { if (!busy) { const example = examples[value as ExampleId]; reset(); setTime(END); setSaved((current) => ({ ...current, code: example.code, options: { ...current.options, type: example.type as ChartType } })); } }} options={(Object.keys(examples) as ExampleId[]).map((id) => ({ value: id, label: examples[id].label }))} /></div>
             <label className="block text-xs font-semibold text-slate-700">{ui.textLabel}
               <textarea value={code} rows={10} maxLength={MAX_CODE} spellCheck={false} autoCapitalize="off" autoCorrect="off" disabled={tapping} onChange={(event) => setCode(event.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-sm font-normal leading-6 text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
             </label>
-            <p className="text-[11px] text-slate-500">{ui.textHint}</p>
+            <p className="text-xs text-slate-500">{ui.textHint}</p>
             {deck.issues.length > 0 && (
               <div role="alert" className="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"><p className="font-semibold">{ui.errors}</p>
                 <ul className="mt-1 list-disc space-y-0.5 pl-5">{deck.issues.map((problem, k) => <li key={`${problem.line}-${k}`}>{problem.line ? `${ui.line.replace('{n}', String(problem.line))}: ` : ''}{problem.message}</li>)}</ul></div>
             )}
-            <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.syntax}</summary>
-              <p className="mt-2 text-[11px] text-slate-500">{ui.syntaxHint}</p>
-              <ul className="mt-2 grid gap-3 xl:grid-cols-2">
-                {ui.syntaxItems.map((item) => (
-                  <li key={item.title} className="rounded-lg border border-slate-200 bg-white p-3">
-                    <p className="text-xs font-bold text-slate-900">{item.title}</p>
-                    <p className="mt-0.5 text-[11px] text-slate-600">{item.note}</p>
-                    <pre className="mt-1 overflow-x-auto rounded-md bg-slate-100 p-2 font-mono text-xs text-slate-900">{item.code}</pre>
-                    <button type="button" disabled={busy} onClick={() => append(item.code)} className="mt-2 min-h-10 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.add}</button>
-                  </li>
-                ))}
-              </ul>
-            </details>
+          </div>
+        </MakerSection>
+        <MakerSection step={2} title="Syntax guide (optional)" summary={ui.syntaxItems.slice(0, 3).map((item) => item.title).join(' · ')} rememberAs="chart-syntax">
+          <div>
+          <p className="text-xs text-slate-500">{ui.syntaxHint}</p>
+          <ul className="mt-2 grid gap-3 xl:grid-cols-2">
+            {ui.syntaxItems.map((item) => (
+              <li key={item.title} className="rounded-lg border border-slate-200 bg-white p-3">
+                <p className="text-xs font-bold text-slate-900">{item.title}</p>
+                <p className="mt-0.5 text-xs text-slate-600">{item.note}</p>
+                <pre className="mt-1 overflow-x-auto rounded-lg bg-slate-100 p-2 font-mono text-xs text-slate-900">{item.code}</pre>
+                <button type="button" disabled={busy} onClick={() => append(item.code)} className="mt-2 min-h-10 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.add}</button>
+              </li>
+            ))}
+          </ul>
           </div>
         </MakerSection>
 
-        <MakerSection step={2} title={ui.chart} summary={`${ui.types[options.type]} · ${(ui.styles as Record<string, string>)[options.style] ?? options.style}`} openOnDesktop rememberAs="chart-video-chart">
+        <MakerSection step={3} title={ui.chart} summary={`${ui.types[options.type]} · ${(ui.styles as Record<string, string>)[options.style] ?? options.style}`} openOnDesktop rememberAs="chart-video-chart">
           <div className="space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.type}</p>
               <ChoiceButtons label={ui.type} value={options.type} onChange={(value) => update({ type: value as ChartType })} options={names(ui.types)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.typeHint[options.type]}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.typeHint[options.type]}</p></div>
             <div className="grid gap-4 xl:grid-cols-2">
               <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.style}</p>
                 <ChoiceButtons label={ui.style} value={options.style} onChange={(value) => update({ style: value as StyleId, font: STYLES[value as StyleId].font })} options={names(ui.styles)} /></div>
@@ -279,25 +280,25 @@ export const ChartVideoMaker: React.FC = () => {
           </div>
         </MakerSection>
 
-        <MakerSection step={3} title={ui.numbers} summary={[(ui.groupings as Record<string, string>)[options.grouping] ?? '', options.prefix, options.suffix].filter(Boolean).join(' · ')} openOnDesktop rememberAs="chart-video-numbers">
+        <MakerSection step={4} title={ui.numbers} summary={[(ui.groupings as Record<string, string>)[options.grouping] ?? '', options.prefix, options.suffix].filter(Boolean).join(' · ')} openOnDesktop rememberAs="chart-video-numbers">
           <div className="space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.grouping}</p>
               <ChoiceButtons label={ui.grouping} value={options.grouping} onChange={(value) => update({ grouping: value as GroupingId })} options={names(ui.groupings)} /></div>
             <div className="grid grid-cols-2 gap-3">
               <label className="block text-xs font-semibold text-slate-700">{ui.prefix}
-                <input type="text" value={options.prefix} maxLength={6} placeholder="₹" onChange={(event) => update({ prefix: event.target.value })} className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" /></label>
+                <input type="text" value={options.prefix} maxLength={6} placeholder="₹" onChange={(event) => update({ prefix: event.target.value })} className="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" /></label>
               <label className="block text-xs font-semibold text-slate-700">{ui.suffix}
-                <input type="text" value={options.suffix} maxLength={10} placeholder="%" onChange={(event) => update({ suffix: event.target.value })} className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" /></label>
+                <input type="text" value={options.suffix} maxLength={10} placeholder="%" onChange={(event) => update({ suffix: event.target.value })} className="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" /></label>
             </div>
             <label className="block text-xs font-semibold text-slate-700">{ui.endText}
-              <input type="text" value={options.endText} maxLength={80} placeholder={ui.endPlaceholder} onChange={(event) => update({ endText: event.target.value })} className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" /></label>
-            <p className="text-[11px] text-slate-500">{ui.numbersHint}</p>
+              <input type="text" value={options.endText} maxLength={80} placeholder={ui.endPlaceholder} onChange={(event) => update({ endText: event.target.value })} className="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" /></label>
+            <p className="text-xs text-slate-500">{ui.numbersHint}</p>
           </div>
         </MakerSection>
 
-        <MakerSection step={4} title={ui.voice} summary={voice ? voice.name : 'None'} openOnDesktop={Boolean(voice)} rememberAs="chart-video-voice">
+        <MakerSection step={5} title={ui.voice} summary={voice ? voice.name : 'None'} openOnDesktop={Boolean(voice)} rememberAs="chart-video-voice">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.voiceHint}</p>
+            <p className="text-xs text-slate-500">{ui.voiceHint}</p>
             {tapping ? (
               <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-3" role="group" aria-label={ui.voiceTapTitle}>
                 <p className="text-sm font-bold text-slate-900">{ui.voiceTapTitle}</p>
@@ -313,8 +314,8 @@ export const ChartVideoMaker: React.FC = () => {
               </div>
             ) : (
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => void startTapping()} disabled={recording || !preview || stepCount === 0} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.voiceRecord}</button>
-                <label className={`inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 ${recording ? 'pointer-events-none opacity-40' : ''}`}>{ui.voiceFile}
+                <button type="button" onClick={() => void startTapping()} disabled={recording || !preview || stepCount === 0} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.voiceRecord}</button>
+                <label className={`inline-flex min-h-10 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 ${recording ? 'pointer-events-none opacity-40' : ''}`}>{ui.voiceFile}
                   <input type="file" accept="audio/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addVoiceFile(file); }} /></label>
               </div>
             )}
@@ -330,12 +331,12 @@ export const ChartVideoMaker: React.FC = () => {
           </div>
         </MakerSection>
 
-        <MakerSection step={5} title={ui.shape} summary={`${shapeLabel} · ${qualityLabel}`} openOnDesktop rememberAs="chart-video-shape">
+        <MakerSection step={6} title={ui.shape} summary={`${shapeLabel} · ${qualityLabel}`} openOnDesktop rememberAs="chart-video-shape">
           <div className="space-y-4">
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
               <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { setSaved({ ...saved, quality: value === '2160' ? 2160 : value === '1080' ? 1080 : 720 }); reset(); }} options={names(ui.qualities).filter((item) => item.value !== '2160' || fourK || quality === 2160)} />
-              {quality === 2160 && <p className="mt-1 text-[11px] text-slate-500">{ui.fourKHint}</p>}</div>
+              {quality === 2160 && <p className="mt-1 text-xs text-slate-500">{ui.fourKHint}</p>}</div>
           </div>
         </MakerSection>
 
@@ -357,7 +358,7 @@ export const ChartVideoMaker: React.FC = () => {
             {result && (
               <div className="space-y-2">
                 <SaveResult href={result.url} name={result.name} label={ui.ready} saveLabel={ui.saveVideo} detail={formatBytes(result.size)} />
-                <p className="text-[11px] text-slate-500">{result.extension === 'mp4' ? (wasSmooth ? ui.smoothNote : ui.mp4Note) : ui.webmNote}</p>
+                <p className="text-xs text-slate-500">{result.extension === 'mp4' ? (wasSmooth ? ui.smoothNote : ui.mp4Note) : ui.webmNote}</p>
                 <details className="rounded-lg border border-slate-200 bg-slate-50 p-2">
                   <summary className="cursor-pointer text-xs font-semibold text-slate-700">{ui.watchSaved}</summary>
                   <video src={result.url} controls playsInline className="mx-auto mt-2 max-h-[50vh] w-full rounded-lg bg-black" style={{ aspectRatio: ratio }} />
@@ -372,7 +373,7 @@ export const ChartVideoMaker: React.FC = () => {
           </>}
         >
           <div className="flex justify-center rounded-lg bg-slate-900 p-2">
-            <canvas ref={canvas} width={previewW} height={previewH} style={fitBox(ratio, 46, 26)} className="rounded-md" role="img" aria-label={deck.title || ui.preview} />
+            <canvas ref={canvas} width={previewW} height={previewH} style={fitBox(ratio, 46, 26)} className="rounded-lg" role="img" aria-label={deck.title || ui.preview} />
           </div>
           {!preview && <p className="text-xs text-slate-600">{ui.empty}</p>}
           <PreviewScrubber playing={playing} onToggle={togglePlay} disabled={busy || !preview} max={duration} value={Math.min(time, duration)} onSeek={(seconds) => { setPlaying(false); setTime(seconds); }} playLabel={ui.play} pauseLabel={ui.pause} label={ui.preview} />

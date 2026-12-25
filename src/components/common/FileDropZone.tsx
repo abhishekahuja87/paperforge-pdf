@@ -128,14 +128,14 @@ export const FileDropZone: React.FC<FileDropZoneProps> = ({
         }}
         className={`group flex min-h-36 w-full cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed px-4 py-5 text-center outline-none transition duration-200 focus-visible:ring-4 focus-visible:ring-orange-100 disabled:cursor-not-allowed disabled:opacity-50 ${dragging ? 'border-orange-500 bg-orange-100/70' : 'border-orange-200 bg-orange-50/60 hover:border-orange-400 hover:bg-orange-50'}`}
       >
-        <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-orange-800 shadow-sm transition group-hover:-translate-y-0.5 group-hover:shadow">
+        <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-orange-800 shadow-sm transition group-hover:-translate-y-0.5 group-hover:shadow">
           <FilePlus2 className="h-5 w-5" aria-hidden="true" />
         </span>
         <span lang={i18n.language} className="text-sm font-bold text-stone-900">{readingPdf ? t('dropZone.reading') : t(multiple ? 'dropZone.chooseMany' : 'dropZone.chooseOne')}</span>
         <span lang={i18n.language} className="mt-1 text-xs text-stone-500">{formats ? t('dropZone.hint', { formats }) : t('dropZone.hintPlain')}</span>
       </button>
       {acceptsPhotosOnly(accept) && !disabled && (
-        <div className="mt-2 flex justify-center"><CameraButton onPhoto={(file) => selectFiles([file])} className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-orange-900 hover:bg-orange-50" /></div>
+        <div className="mt-2 flex justify-center"><CameraButton onPhoto={(file) => selectFiles([file])} className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-orange-900 hover:bg-orange-50" /></div>
       )}
       {onSample && !disabled && (
         <div className="mt-2 flex justify-center">

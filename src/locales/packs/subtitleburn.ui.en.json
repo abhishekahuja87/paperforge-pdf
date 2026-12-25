@@ -62,9 +62,9 @@
   "pictureSize": "Picture size",
   "pictureSizes": {
     "0": "Original",
-    "1080": "1080p",
+    "480": "480p",
     "720": "720p",
-    "480": "480p"
+    "1080": "1080p"
   },
   "pictureSizeHint": "Smaller makes a smaller file. A video is never made bigger than the original.",
   "quality": "Quality",
@@ -90,5 +90,6 @@
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to clear everything",
   "notSaved": "Your video and subtitles are never uploaded. Only your look choices are remembered on this device.",
-  "notAddedYet": "Not added yet"
+  "notAddedYet": "Not added yet",
+  "summaryOwn": "Your own settings"
 }

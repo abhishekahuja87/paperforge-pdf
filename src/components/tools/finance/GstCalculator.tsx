@@ -46,7 +46,7 @@ const GstCalculatorInner: React.FC = () => {
           <p className="text-xs font-semibold text-slate-700">Quick rates</p>
           <div className="mt-1.5 flex flex-wrap gap-2">
             {QUICK_RATES.map((quick) => (
-              <button key={quick} type="button" onClick={() => setRate(String(quick))} aria-pressed={parseAmount(rate) === quick} className={`rounded-lg border px-3 py-2 text-xs font-semibold ${parseAmount(rate) === quick ? 'border-orange-300 bg-orange-50 text-orange-800' : 'border-slate-200 bg-white text-slate-700 hover:border-orange-200'}`}>{quick}%</button>
+              <button key={quick} type="button" onClick={() => setRate(String(quick))} aria-pressed={parseAmount(rate) === quick} className={`rounded-lg border px-3 py-2 text-xs font-semibold ${parseAmount(rate) === quick ? 'border-orange-700 bg-orange-50 text-orange-800' : 'border-slate-200 bg-white text-slate-700 hover:border-orange-200'}`}>{quick}%</button>
             ))}
           </div>
         </div>}

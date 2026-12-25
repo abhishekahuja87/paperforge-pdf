@@ -18,7 +18,7 @@ export const LearnTab: React.FC = () => {
   const [step, setStep] = useState(5);
   const [numbers, setNumbers] = useState(true);
 
-  const chip = 'min-h-11 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50';
+  const chip = 'min-h-10 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50';
 
   return (
     <div className="grid gap-4 md:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] md:items-start lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-8">
@@ -34,7 +34,7 @@ export const LearnTab: React.FC = () => {
       <div className="space-y-4">
         <div className={card}>
           <button type="button" onClick={() => setShown((value) => !value)} aria-expanded={shown}
-            className="flex min-h-28 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-orange-300 bg-orange-50 px-4 py-4 text-center hover:bg-orange-100">
+            className="flex min-h-28 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-orange-700 bg-orange-50 px-4 py-4 text-center hover:bg-orange-100">
             {shown ? (
               <>
                 <span className="text-5xl font-black tabular-nums text-slate-900">{digital(time)}</span>
@@ -54,7 +54,7 @@ export const LearnTab: React.FC = () => {
         <div className={card}>
           <p className="text-xs font-bold uppercase tracking-wide text-slate-600">Try these</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {QUICK.map((item) => <button key={item.label} type="button" aria-pressed={time.m === item.m} className={time.m === item.m ? 'min-h-11 rounded-full border border-orange-600 bg-orange-50 px-4 py-2 text-sm font-bold text-orange-900' : chip} onClick={() => setTime((current) => ({ h: current.h, m: item.m }))}>{item.label}</button>)}
+            {QUICK.map((item) => <button key={item.label} type="button" aria-pressed={time.m === item.m} className={time.m === item.m ? 'min-h-10 rounded-full border border-orange-700 bg-orange-50 px-4 py-2 text-sm font-bold text-orange-900' : chip} onClick={() => setTime((current) => ({ h: current.h, m: item.m }))}>{item.label}</button>)}
             <button type="button" className={`${chip} inline-flex items-center gap-2`} onClick={() => { setTime((current) => randomTime('any', current)); setShown(false); }}><Shuffle className="h-4 w-4" aria-hidden="true" />Random time</button>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">

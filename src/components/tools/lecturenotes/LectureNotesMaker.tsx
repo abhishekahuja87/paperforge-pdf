@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { ArrowLeft, ArrowRight, FileText, Trash2, Video } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
@@ -120,11 +122,21 @@ export const LectureNotesMaker: React.FC = () => {
   const cropKey = useMemo(() => (Object.keys(CROPS) as (keyof typeof CROPS)[]).find((key) => (Object.keys(FULL_CROP) as (keyof Crop)[]).every((side) => CROPS[key][side] === crop[side])) ?? '', [crop]);
   const long = opened && opened.duration > 1800;
 
+  const starters = STARTERS.lecture;
+  const activeStarter = starters.find((s) => s.mode === mode && s.sensitivity === sensitivity && s.every === every && s.crop === cropKey && s.layout === layout)?.id ?? '';
+  const pickStarter = (id: string) => {
+    const s = starters.find((item) => item.id === id);
+    if (!s) return;
+    setMode(s.mode as NotesMode); setSensitivity(s.sensitivity as Sensitivity); setEvery(s.every); setCrop(CROPS[s.crop as keyof typeof CROPS]); setLayout(s.layout as NotesLayout); clearResult();
+  };
   return (
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.videoStep} summary={file?.name ?? ''} openAlways rememberAs="lecture-1">
+        <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="lecture-start">
+          <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+        </MakerSection>
+        <MakerSection step={2} title={ui.videoStep} summary={file?.name ?? ''} openAlways openOnDesktop rememberAs="lecture-1">
           <div className="space-y-2">
             <label className={`${buttonClass} cursor-pointer ${scanning ? 'pointer-events-none opacity-60' : ''}`}><Video className="h-4 w-4" aria-hidden="true" />{file ? ui.change : ui.choose}
               <input type="file" accept="video/*" className="sr-only" onChange={(event) => { const picked = event.target.files?.[0] ?? null; event.target.value = ''; if (picked) void addFile(picked); }} /></label>
@@ -133,11 +145,11 @@ export const LectureNotesMaker: React.FC = () => {
             {error && <p role="alert" className="text-xs text-rose-700">{error}</p>}
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.lookStep} summary={ui.modes[mode]} openAlways rememberAs="lecture-2">
+        <MakerSection step={3} title={ui.lookStep} summary={ui.modes[mode]} openOnDesktop rememberAs="lecture-2">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.modeLabel}</p>
               <ChoiceButtons label={ui.modeLabel} value={mode} onChange={(value) => setMode(value as NotesMode)} options={names(ui.modes)} />
-              <p className="mt-1 text-[11px] text-slate-500">{mode === 'slides' ? ui.modeSlides : ui.modeBoard}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{mode === 'slides' ? ui.modeSlides : ui.modeBoard}</p></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.sensitivityLabel}</p>
               <ChoiceButtons label={ui.sensitivityLabel} value={sensitivity} onChange={(value) => setSensitivity(value as Sensitivity)} options={names(ui.sensitivities)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.everyLabel}</p>
@@ -146,14 +158,14 @@ export const LectureNotesMaker: React.FC = () => {
               <ChoiceButtons label={ui.cropLabel} value={cropKey} onChange={(value) => setCrop(CROPS[value as keyof typeof CROPS])} options={names(ui.crops)} />
               <div className="mt-2 grid grid-cols-2 gap-2">
                 {(['left', 'right', 'top', 'bottom'] as const).map((side) => (
-                  <label key={side} className="block text-[11px] font-semibold text-slate-700">{ui.cropSide[side]}: {Math.round(crop[side] * 100)}%
+                  <label key={side} className="block text-xs font-semibold text-slate-700">{ui.cropSide[side]}: {Math.round(crop[side] * 100)}%
                     <input type="range" min={0} max={60} value={Math.round(crop[side] * 100)} onChange={(event) => changeCrop({ [side]: Number(event.target.value) / 100 })} className="w-full accent-orange-700" /></label>
                 ))}
               </div>
-              <p className="mt-1 text-[11px] text-slate-500">{ui.cropHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.cropHint}</p></div>
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.pdfStep} summary={ui.layouts[layout]} openOnDesktop rememberAs="lecture-3">
+        <MakerSection step={4} title={ui.pdfStep} summary={ui.layouts[layout]} openOnDesktop rememberAs="lecture-3">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.layoutLabel}</p>
               <ChoiceButtons label={ui.layoutLabel} value={layout} onChange={(value) => { setLayout(value as NotesLayout); clearResult(); }} options={names(ui.layouts)} /></div>
@@ -187,13 +199,13 @@ export const LectureNotesMaker: React.FC = () => {
           {frames.length > 0 && (
             <div className="mt-3 space-y-2">
               <p className="text-xs font-bold text-slate-900">{ui.pictures.replace('{n}', String(frames.length))}</p>
-              <p className="text-[11px] text-slate-500">{ui.picturesHint}</p>
+              <p className="text-xs text-slate-500">{ui.picturesHint}</p>
               <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {frames.map((frame, index) => (
                   <li key={frame.id} className="rounded-lg border border-slate-200 p-1.5">
                     <img src={frame.url} alt={ui.pictureAt.replace('{time}', clock(frame.seconds))} loading="lazy" className="w-full rounded" />
                     <div className="mt-1 flex items-center justify-between gap-1">
-                      <span className="text-[11px] font-semibold text-slate-700">{clock(frame.seconds)}</span>
+                      <span className="text-xs font-semibold text-slate-700">{clock(frame.seconds)}</span>
                       <span className="flex gap-1">
                         <button type="button" onClick={() => move(index, -1)} disabled={index === 0 || scanning} aria-label={ui.left} title={ui.left} className="rounded border border-slate-200 p-1.5 disabled:opacity-30"><ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /></button>
                         <button type="button" onClick={() => move(index, 1)} disabled={index === frames.length - 1 || scanning} aria-label={ui.right} title={ui.right} className="rounded border border-slate-200 p-1.5 disabled:opacity-30"><ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></button>

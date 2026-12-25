@@ -5,7 +5,7 @@ import { ConfirmButton } from '../shared/ConfirmButton';
 /** A small two-tap text button: the first tap asks, the second does it. */
 const InlineReset: React.FC<{ label: string; onConfirm: () => void }> = ({ label, onConfirm }) => {
   const [asked, setAsked] = React.useState(false);
-  return <button type="button" onClick={() => { if (asked) { setAsked(false); onConfirm(); } else setAsked(true); }} onBlur={() => setAsked(false)} className={`text-[11px] font-semibold underline ${asked ? 'text-red-700' : 'text-stone-500 hover:text-orange-800'}`}>{asked ? 'Tap again to reset' : label}</button>;
+  return <button type="button" onClick={() => { if (asked) { setAsked(false); onConfirm(); } else setAsked(true); }} onBlur={() => setAsked(false)} className={`text-xs font-semibold underline ${asked ? 'text-red-700' : 'text-stone-500 hover:text-orange-800'}`}>{asked ? 'Tap again to reset' : label}</button>;
 };
 
 export interface Preset { id: string; label: string; blurb: string }
@@ -24,15 +24,15 @@ export const PresetGrid: React.FC<{ title?: string; hint?: string; presets: Pres
             </button>
           ))}
         </div>
-        {presets.find((preset) => preset.id === active) && <p className="text-[11px] text-stone-500">{presets.find((preset) => preset.id === active)?.blurb}</p>}
+        {presets.find((preset) => preset.id === active) && <p className="text-xs text-stone-500">{presets.find((preset) => preset.id === active)?.blurb}</p>}
       </>
     ) : (
     <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
       {presets.map((preset) => (
         <li key={preset.id}>
-          <button type="button" aria-pressed={active === preset.id} onClick={() => onPick(preset.id)} className={`h-full w-full rounded-xl border p-3 text-left transition ${active === preset.id ? 'border-orange-500 bg-orange-50 ring-2 ring-orange-200' : 'border-orange-200 bg-white hover:border-orange-400 hover:bg-orange-50'}`}>
-            <span className="flex items-center justify-between gap-2 text-sm font-bold text-stone-900">{preset.label}{active === preset.id && <span className="inline-flex items-center gap-1 rounded-full bg-orange-700 px-2 py-0.5 text-[10px] font-bold text-white"><Check className="h-3 w-3" aria-hidden="true" />Loaded</span>}</span>
-            <span className="mt-0.5 block text-[11px] leading-4 text-stone-500">{preset.blurb}</span>
+          <button type="button" aria-pressed={active === preset.id} onClick={() => onPick(preset.id)} className={`h-full w-full rounded-xl border p-3 text-left transition ${active === preset.id ? 'border-orange-700 bg-orange-50' : 'border-orange-200 bg-white hover:border-orange-400 hover:bg-orange-50'}`}>
+            <span className="flex items-center justify-between gap-2 text-sm font-bold text-stone-900">{preset.label}{active === preset.id && <span className="inline-flex items-center gap-1 rounded-full bg-orange-700 px-2 py-0.5 text-xs font-bold text-white"><Check className="h-3 w-3" aria-hidden="true" />Loaded</span>}</span>
+            <span className="mt-0.5 block text-xs leading-4 text-stone-500">{preset.blurb}</span>
           </button>
         </li>
       ))}

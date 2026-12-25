@@ -35,7 +35,7 @@ const Field: React.FC<{ f: DocField; value: string; onChange: (v: string) => voi
     {f.kind === 'textarea' ? <textarea value={value} rows={f.rows ?? 3} maxLength={f.max ?? 1000} placeholder={f.placeholder} onChange={(e) => onChange(e.target.value)} className={`${inputClass} py-2`} />
       : f.kind === 'select' ? <select value={value} onChange={(e) => onChange(e.target.value)} className={inputClass}>{(f.options ?? []).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>
         : <input type={f.kind === 'date' ? 'date' : 'text'} value={value} maxLength={f.max ?? 100} placeholder={f.placeholder} onChange={(e) => onChange(e.target.value)} className={inputClass} />}
-    {f.hint && <span className="mt-0.5 block text-[11px] font-normal text-slate-500">{f.hint}</span>}
+    {f.hint && <span className="mt-0.5 block text-xs font-normal text-slate-500">{f.hint}</span>}
   </label>
 );
 
@@ -93,7 +93,7 @@ export const DocMaker: React.FC<{ spec: DocSpec }> = ({ spec }) => {
               <div>
                 <p className="mb-1 text-xs font-semibold text-slate-700">{c.starters}</p>
                 <ChoiceButtons label={c.starters} value={starterId} onChange={chooseStarter} options={starterIds.map((id) => ({ value: id, label: spec.starters[id]!.label }))} />
-                <p className="mt-1 text-[11px] text-slate-500">{spec.starters[starterId]!.hint} {c.startersNote}</p>
+                <p className="mt-1 text-xs text-slate-500">{spec.starters[starterId]!.hint} {c.startersNote}</p>
               </div>
               <div><p className="mb-2 text-xs font-bold text-slate-800">{c.design}</p><DesignPicker value={look} onChange={setLook} /></div>
             </div>

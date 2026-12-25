@@ -113,7 +113,7 @@ export const SplitPdf: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-          <MakerSection step={1} title="Pages to extract" openAlways>
+          <MakerSection step={1} title="Pages to extract" summary={rangeInput.trim() ? `Pages ${rangeInput.trim()}` : 'No pages chosen yet'} openAlways openOnDesktop>
             <div className="space-y-5">
               <div className="space-y-2">
                 <label className="block text-xs font-semibold text-slate-700" htmlFor="SplitPdf-137">
@@ -138,14 +138,14 @@ export const SplitPdf: React.FC = () => {
                   <button type="button" onClick={() => setRangeInput(oddEven(pageCount, 2))} className="px-3 py-2 text-xs font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition cursor-pointer">Even pages</button>
                 </div>
                 {rangeInput.trim() && (
-                  <p role="status" className={`text-[11px] ${selectedCount === 0 ? 'font-semibold text-rose-700' : 'text-slate-600'}`}>
+                  <p role="status" className={`text-xs ${selectedCount === 0 ? 'font-semibold text-rose-700' : 'text-slate-600'}`}>
                     {selectedCount === 0 ? `No pages match. Use numbers from 1 to ${pageCount}.` : `${selectedCount} of ${pageCount} pages selected, in page order. Each page is used once even if listed twice.`}
                   </p>
                 )}
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   Enter individual pages (e.g. <code className="text-slate-700 font-mono">1, 4, 7</code>) or ranges (e.g. <code className="text-slate-700 font-mono">2-5</code>). Max: {pageCount}.
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   Want many smaller files instead of one? <Link to="/smart-split-pdf" className="font-semibold text-indigo-700 underline">Smart Split PDF</Link> cuts a PDF every few pages, at blank pages, at bookmarks or by file size, and gives you all the parts together.
                 </p>
               </div>

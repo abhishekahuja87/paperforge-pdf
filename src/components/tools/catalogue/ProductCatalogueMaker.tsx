@@ -27,7 +27,7 @@ import '../shops/posterFonts.css';
 const c = T.common;
 const STORE_KEY = 'mdu.catalogue.business.v1';
 const pick = 'min-h-10 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition';
-const on = 'border-orange-400 bg-orange-50 text-orange-900 ring-1 ring-orange-200', off = 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50';
+const on = 'border-orange-700 bg-orange-50 text-orange-900 ring-1 ring-orange-200', off = 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50';
 const ghost = 'inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40';
 
 interface Row extends Omit<CatProduct, 'image'> { id: number; image: CatImage | null }
@@ -182,8 +182,19 @@ export const ProductCatalogueMaker: React.FC = () => {
       {/* Same layout as the printable makers: numbered sections on the left, the page preview sticky on the right. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
         <div className={optionsColumn}>
-          <MakerSection step={1} title={`${c.products} (${rows.length}/${MAX_PRODUCTS})`} summary={sample ? c.samples : `${rows.length} products`} openAlways openOnDesktop rememberAs="cat-products">
-            <p className="text-[11px] text-slate-500">{sample ? c.samples : c.productsHint}</p>
+          <MakerSection step={1} title="Quick start: pick a design" summary={d.name} openAlways openOnDesktop rememberAs="cat-design">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4" role="radiogroup" aria-label={c.design}>
+              {CATALOGUE_DESIGNS.map((x) => (
+                <button key={x.id} type="button" role="radio" aria-checked={design === x.id} onClick={() => setDesign(x.id)} className={`rounded-lg border p-1.5 text-left transition ${design === x.id ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                  <CatalogueThumb spec={{ kind: 'cover' }} business={dBusiness} products={dProducts} options={{ ...dOptions, design: x, pal: palOf(palette || x.pal), headFont: headFont || x.headFont, bodyFont: bodyFont || x.bodyFont }} ready={fonts} />
+                  <span className="mt-1 block text-xs font-bold text-slate-900">{x.name}</span>
+                  <span className="block text-xs text-slate-500">{x.blurb}</span>
+                </button>
+              ))}
+            </div>
+          </MakerSection>
+          <MakerSection step={2} title={`${c.products} (${rows.length}/${MAX_PRODUCTS})`} summary={sample ? c.samples : `${rows.length} products`} openAlways openOnDesktop rememberAs="cat-products">
+            <p className="text-xs text-slate-500">{sample ? c.samples : c.productsHint}</p>
             <input ref={photoPicker} type="file" accept="image/*" multiple className="hidden" onChange={(e) => void onPhotos(e)} />
             <input ref={rowPicker} type="file" accept="image/*" className="hidden" onChange={(e) => void onRowPhoto(e)} />
             <div className="mt-2 flex flex-wrap gap-2">
@@ -223,8 +234,8 @@ export const ProductCatalogueMaker: React.FC = () => {
             </ul>
           </MakerSection>
 
-          <MakerSection step={2} title={c.business} summary={[b.name, b.whatsapp].filter((v) => v.trim()).join(' · ')} openOnDesktop rememberAs="cat-business">
-            <p className="text-[11px] text-slate-500">{c.businessHint}</p>
+          <MakerSection step={3} title={c.business} summary={[b.name, b.whatsapp].filter((v) => v.trim()).join(' · ')} openOnDesktop rememberAs="cat-business">
+            <p className="text-xs text-slate-500">{c.businessHint}</p>
             <div className="mt-2 grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-2">
               <Field label={c.title} value={b.title} max={40} onChange={(v) => setField('title', v)} />
               <Field label={c.subtitle} value={b.subtitle} max={50} onChange={(v) => setField('subtitle', v)} />
@@ -244,7 +255,7 @@ export const ProductCatalogueMaker: React.FC = () => {
             </div>
           </MakerSection>
 
-          <MakerSection step={3} title={`${c.layout} and ${c.pageSize.toLowerCase()}`} summary={`${c.layouts[layout]} · ${c.sizes[sizeId][0]}`} openOnDesktop rememberAs="cat-layout">
+          <MakerSection step={4} title={`${c.layout} and ${c.pageSize.toLowerCase()}`} summary={`${c.layouts[layout]} · ${c.sizes[sizeId][0]}`} openOnDesktop rememberAs="cat-layout">
             <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
               <div>
                 <p className="mb-1.5 text-xs font-semibold text-slate-700">{c.layout}</p>
@@ -256,24 +267,13 @@ export const ProductCatalogueMaker: React.FC = () => {
                 <p className="mb-1.5 text-xs font-semibold text-slate-700">{c.pageSize}</p>
                 <div className="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label={c.pageSize}>
                   {(Object.keys(PAGE_SIZES) as PageSizeId[]).map((id) => (
-                    <button key={id} type="button" role="radio" aria-checked={sizeId === id} onClick={() => setSizeId(id)} className={`${pick} text-left ${sizeId === id ? on : off}`}><span className="block">{c.sizes[id][0]}</span><span className="block text-[11px] font-normal opacity-80">{c.sizes[id][1]}</span></button>
+                    <button key={id} type="button" role="radio" aria-checked={sizeId === id} onClick={() => setSizeId(id)} className={`${pick} text-left ${sizeId === id ? on : off}`}><span className="block">{c.sizes[id][0]}</span><span className="block text-xs font-normal opacity-80">{c.sizes[id][1]}</span></button>
                   ))}
                 </div>
               </div>
             </div>
           </MakerSection>
 
-          <MakerSection step={4} title={c.design} summary={d.name} openOnDesktop rememberAs="cat-design">
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4" role="radiogroup" aria-label={c.design}>
-              {CATALOGUE_DESIGNS.map((x) => (
-                <button key={x.id} type="button" role="radio" aria-checked={design === x.id} onClick={() => setDesign(x.id)} className={`rounded-lg border p-1.5 text-left transition ${design === x.id ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
-                  <CatalogueThumb spec={{ kind: 'cover' }} business={dBusiness} products={dProducts} options={{ ...dOptions, design: x, pal: palOf(palette || x.pal), headFont: headFont || x.headFont, bodyFont: bodyFont || x.bodyFont }} ready={fonts} />
-                  <span className="mt-1 block text-xs font-bold text-slate-900">{x.name}</span>
-                  <span className="block text-[11px] text-slate-500">{x.blurb}</span>
-                </button>
-              ))}
-            </div>
-          </MakerSection>
 
           <MakerSection step={5} title={c.look} summary={lookSummary} openOnDesktop rememberAs="cat-look">
             <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
@@ -282,7 +282,7 @@ export const ProductCatalogueMaker: React.FC = () => {
                 <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={c.palette}>
                   <button type="button" role="radio" aria-checked={palette === ''} onClick={() => setPalette('')} className={`${pick} ${palette === '' ? on : off}`}>{c.paletteDefault}</button>
                   {PALETTES.map((pp) => (
-                    <button key={pp.id} type="button" role="radio" aria-checked={palette === pp.id} aria-label={pp.id.replace('-', ' ')} onClick={() => setPalette(pp.id)} className={`flex h-10 w-14 overflow-hidden rounded-lg border-2 ${palette === pp.id ? 'border-orange-600 ring-2 ring-orange-200' : 'border-slate-200'}`}>
+                    <button key={pp.id} type="button" role="radio" aria-checked={palette === pp.id} aria-label={pp.id.replace('-', ' ')} onClick={() => setPalette(pp.id)} className={`flex h-10 w-14 overflow-hidden rounded-lg border-2 ${palette === pp.id ? 'border-orange-600' : 'border-slate-200'}`}>
                       <span className="w-1/2" style={{ background: `#${pp.bg}` }} /><span className="w-1/4" style={{ background: `#${pp.accent}` }} /><span className="w-1/4" style={{ background: `#${pp.accent2}` }} />
                     </button>
                   ))}
@@ -322,7 +322,7 @@ export const ProductCatalogueMaker: React.FC = () => {
             page={{ index: last, count: pages.length, onChange: setPage }}
             actions={(
               <div className="space-y-2">
-                <button type="button" disabled={busy !== ''} onClick={() => void make('pdf')} className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-orange-700 px-3 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="min-w-0 text-center leading-tight">{busy === 'pdf' ? c.working : c.downloadPdf}</span>{busy !== 'pdf' && pages.length > 1 && <span className="shrink-0 rounded-full bg-white/20 px-1.5 text-[11px] font-semibold max-[340px]:hidden">{pages.length} pages</span>}</button>
+                <button type="button" disabled={busy !== ''} onClick={() => void make('pdf')} className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-orange-700 px-3 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="min-w-0 text-center leading-tight">{busy === 'pdf' ? c.working : c.downloadPdf}</span>{busy !== 'pdf' && pages.length > 1 && <span className="shrink-0 rounded-full bg-white/20 px-1.5 text-xs font-semibold max-[340px]:hidden">{pages.length} pages</span>}</button>
                 <div className="grid grid-cols-2 gap-2 min-[380px]:flex min-[380px]:flex-nowrap">
                   <button type="button" disabled={busy !== ''} onClick={() => void make('zip')} className={actionButton}><Download className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="truncate">{busy === 'zip' ? c.working : 'ZIP'}</span></button>
                   <ShareFileButton iconOnly className={iconButton} getFile={async () => { const { blob, name } = await build('pdf'); return toFile(blob, name); }} />

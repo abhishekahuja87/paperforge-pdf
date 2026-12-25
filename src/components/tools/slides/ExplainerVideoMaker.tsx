@@ -259,41 +259,42 @@ export const ExplainerVideoMaker: React.FC = () => {
     <MediaLayout
       panelFirst
       options={<>
-        <MakerSection step={1} title={ui.text} openAlways rememberAs="explainer-1">
+        <MakerSection step={1} title={ui.text} summary={currentExample ? examples[currentExample].label : ui.summaryOwn} openAlways openOnDesktop rememberAs="explainer-1">
           <div className="space-y-3">
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.examples}</p>
-              <ChoiceButtons label={ui.examples} value={currentExample} onChange={(value) => { if (!busy) setCode(examples[value as ExampleId].code); }} options={(Object.keys(examples) as ExampleId[]).map((id) => ({ value: id, label: examples[id].label }))} /></div>
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
+              <ChoiceButtons label={ui.starters} value={currentExample} onChange={(value) => { if (!busy) setCode(examples[value as ExampleId].code); }} options={(Object.keys(examples) as ExampleId[]).map((id) => ({ value: id, label: examples[id].label }))} /></div>
             <label className="block text-xs font-semibold text-slate-700">{ui.textLabel}
               <textarea value={code} rows={12} spellCheck={false} autoCapitalize="off" autoCorrect="off" disabled={tapping} onChange={(event) => setCode(event.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-sm font-normal leading-6 text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
             </label>
-            <p className="text-[11px] text-slate-500">{ui.textHint}</p>
+            <p className="text-xs text-slate-500">{ui.textHint}</p>
             {deck.issues.length > 0 && (
               <div role="alert" className="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"><p className="font-semibold">{ui.errors}</p>
                 <ul className="mt-1 list-disc space-y-0.5 pl-5">{deck.issues.map((problem, k) => <li key={`${problem.line}-${k}`}>{problem.line ? `${ui.line.replace('{n}', String(problem.line))}: ` : ''}{problem.message}</li>)}</ul></div>
             )}
-            <details className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <summary className="cursor-pointer text-sm font-bold text-slate-800">{ui.syntax}</summary>
-              <p className="mt-2 text-[11px] text-slate-500">{ui.syntaxHint}</p>
-              <ul className="mt-2 space-y-3">
-                {ui.syntaxItems.map((item) => (
-                  <li key={item.title} className="rounded-lg border border-slate-200 bg-white p-3">
-                    <p className="text-xs font-bold text-slate-900">{item.title}</p>
-                    <p className="mt-0.5 text-[11px] text-slate-600">{item.note}</p>
-                    <pre className="mt-1 overflow-x-auto rounded-md bg-slate-100 p-2 font-mono text-xs text-slate-900">{item.code}</pre>
-                    <button type="button" disabled={busy} onClick={() => setCode(`${code.replace(/\n+$/, '')}\n${item.code}`)} className="mt-2 min-h-10 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.add}</button>
-                  </li>
-                ))}
-              </ul>
-            </details>
           </div>
         </MakerSection>
-        <MakerSection step={2} title={ui.look} summary={joinSummary(labelOf(ui.styles, options.style), labelOf(ui.layouts, options.layout), labelOf(ui.speeds, options.speed))} openOnDesktop rememberAs="explainer-2">
+        <MakerSection step={2} title="Syntax guide (optional)" summary={ui.syntaxItems.slice(0, 3).map((item) => item.title).join(' · ')} rememberAs="explainer-syntax">
+          <div>
+          <p className="text-xs text-slate-500">{ui.syntaxHint}</p>
+          <ul className="mt-2 space-y-3">
+            {ui.syntaxItems.map((item) => (
+              <li key={item.title} className="rounded-lg border border-slate-200 bg-white p-3">
+                <p className="text-xs font-bold text-slate-900">{item.title}</p>
+                <p className="mt-0.5 text-xs text-slate-600">{item.note}</p>
+                <pre className="mt-1 overflow-x-auto rounded-lg bg-slate-100 p-2 font-mono text-xs text-slate-900">{item.code}</pre>
+                <button type="button" disabled={busy} onClick={() => setCode(`${code.replace(/\n+$/, '')}\n${item.code}`)} className="mt-2 min-h-10 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.add}</button>
+              </li>
+            ))}
+          </ul>
+          </div>
+        </MakerSection>
+        <MakerSection step={3} title={ui.look} summary={joinSummary(labelOf(ui.styles, options.style), labelOf(ui.layouts, options.layout), labelOf(ui.speeds, options.speed))} openOnDesktop rememberAs="explainer-2">
           <div className="space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.style}</p>
               <ChoiceButtons label={ui.style} value={options.style} onChange={(value) => update({ style: value as StyleId, font: STYLES[value as StyleId].font })} options={names(ui.styles)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.layout}</p>
               <ChoiceButtons label={ui.layout} value={options.layout} onChange={(value) => update({ layout: value as LayoutId })} options={names(ui.layouts)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.layoutHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.layoutHint}</p></div>
             <div><div className="space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.reveal}</p>
               <ChoiceButtons label={ui.reveal} value={options.reveal} onChange={(value) => update({ reveal: value as RevealId })} options={names(ui.reveals)} /></div>
@@ -306,20 +307,20 @@ export const ExplainerVideoMaker: React.FC = () => {
             </div></div>
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.icons} summary={(code.match(/^icon:/gm)?.length ?? 0) > 0 ? ui.iconsUsed.replace('{n}', String(code.match(/^icon:/gm)!.length)) : ui.notAddedYet} openOnDesktop rememberAs="explainer-3">
+        <MakerSection step={4} title={ui.icons} summary={(code.match(/^icon:/gm)?.length ?? 0) > 0 ? ui.iconsUsed.replace('{n}', String(code.match(/^icon:/gm)!.length)) : ui.notAddedYet} openOnDesktop rememberAs="explainer-3">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.iconsHint}</p>
+            <p className="text-xs text-slate-500">{ui.iconsHint}</p>
             <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5">
               {ICON_NAMES.map((name) => (
-                <li key={name}><button type="button" disabled={busy} onClick={() => setCode(`${code.replace(/\n+$/, '')}\nicon: ${name} ${ui.iconCaption}`)} aria-label={`${ui.addIcon} ${name}`} className="flex min-h-14 w-full flex-col items-center rounded-xl border border-slate-200 bg-white p-1 hover:bg-slate-50 disabled:opacity-40"><IconPreview name={name} style={options.style} /><span className="text-[11px] font-semibold text-slate-700">{name}</span></button></li>
+                <li key={name}><button type="button" disabled={busy} onClick={() => setCode(`${code.replace(/\n+$/, '')}\nicon: ${name} ${ui.iconCaption}`)} aria-label={`${ui.addIcon} ${name}`} className="flex min-h-14 w-full flex-col items-center rounded-xl border border-slate-200 bg-white p-1 hover:bg-slate-50 disabled:opacity-40"><IconPreview name={name} style={options.style} /><span className="text-xs font-semibold text-slate-700">{name}</span></button></li>
               ))}
             </ul>
           </div>
         </MakerSection>
-        <MakerSection step={4} title={ui.pictures} summary={added.length > 0 ? added.map((item) => item.name).join(', ') : ui.notAddedYet} openOnDesktop rememberAs="explainer-4">
+        <MakerSection step={5} title={ui.pictures} summary={added.length > 0 ? added.map((item) => item.name).join(', ') : ui.notAddedYet} openOnDesktop rememberAs="explainer-4">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.picturesHint}</p>
-            <label className={`inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 ${busy || added.length >= MAX_PICTURES ? 'pointer-events-none opacity-40' : ''}`}>{ui.addPicture}
+            <p className="text-xs text-slate-500">{ui.picturesHint}</p>
+            <label className={`inline-flex min-h-10 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 ${busy || added.length >= MAX_PICTURES ? 'pointer-events-none opacity-40' : ''}`}>{ui.addPicture}
               <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addPicture(file); }} /></label>
             {pictureMessage && <Note>{pictureMessage}</Note>}
             <ul className="space-y-2">
@@ -334,9 +335,9 @@ export const ExplainerVideoMaker: React.FC = () => {
             </ul>
           </div>
         </MakerSection>
-        <MakerSection step={5} title={ui.voice} summary={voice ? ui.voiceSummary.replace('{seconds}', secs(voice.seconds)) : ui.notAddedYet} openOnDesktop rememberAs="explainer-5">
+        <MakerSection step={6} title={ui.voice} summary={voice ? ui.voiceSummary.replace('{seconds}', secs(voice.seconds)) : ui.notAddedYet} openOnDesktop rememberAs="explainer-5">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.voiceHint}</p>
+            <p className="text-xs text-slate-500">{ui.voiceHint}</p>
             {tapping ? (
               <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-3" role="group" aria-label={ui.voiceTapTitle}>
                 <p className="text-sm font-bold text-slate-900">{ui.voiceTapTitle}</p>
@@ -352,8 +353,8 @@ export const ExplainerVideoMaker: React.FC = () => {
               </div>
             ) : (
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => void startTapping()} disabled={recording || !preview || stepCount === 0} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.voiceRecord}</button>
-                <label className={`inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 ${recording ? 'pointer-events-none opacity-40' : ''}`}>{ui.voiceFile}
+                <button type="button" onClick={() => void startTapping()} disabled={recording || !preview || stepCount === 0} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.voiceRecord}</button>
+                <label className={`inline-flex min-h-10 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 ${recording ? 'pointer-events-none opacity-40' : ''}`}>{ui.voiceFile}
                   <input type="file" accept="audio/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addVoiceFile(file); }} /></label>
               </div>
             )}
@@ -368,12 +369,12 @@ export const ExplainerVideoMaker: React.FC = () => {
             )}
           </div>
         </MakerSection>
-        <MakerSection step={6} title={ui.shape} summary={joinSummary(labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="explainer-6">
+        <MakerSection step={7} title={ui.shape} summary={joinSummary(labelOf(ui.shapes, shape), labelOf(ui.qualities, String(quality)))} openOnDesktop rememberAs="explainer-6">
           <div className="space-y-4">
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); reset(); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
               <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { setSaved({ ...saved, quality: value === '2160' ? 2160 : value === '1080' ? 1080 : 720 }); reset(); }} options={names(ui.qualities).filter((item) => item.value !== '2160' || fourK || quality === 2160)} />
-              {quality === 2160 && <p className="mt-1 text-[11px] text-slate-500">{ui.fourKHint}</p>}</div>
+              {quality === 2160 && <p className="mt-1 text-xs text-slate-500">{ui.fourKHint}</p>}</div>
           </div>
         </MakerSection>
         <ToolNotes folded items={[ui.credit, ui.tip]} />
@@ -385,11 +386,11 @@ export const ExplainerVideoMaker: React.FC = () => {
             </div>
             {!preview && <p className="mt-2 text-xs text-slate-600">{ui.empty}</p>}
             <PreviewScrubber playing={playing} onToggle={togglePlay} disabled={busy || !preview} max={duration} value={Math.min(time, duration)} onSeek={(seconds) => { setPlaying(false); setTime(seconds); }} playLabel={ui.play} pauseLabel={ui.pause} label={ui.preview} />
-            {preview && <p className="mt-1 text-[11px] text-slate-500">{ui.lengthNote.replace('{seconds}', secs(duration)).replace('{steps}', String(stepCount)).replace('{slides}', String(deck.slides.filter((slide) => slide.firstStep >= 0).length))}{preview.crowded.length ? ` ${ui.crowdedNote.replace('{n}', preview.crowded.map((k) => k + 1).join(', '))}` : ''}</p>}
+            {preview && <p className="mt-1 text-xs text-slate-500">{ui.lengthNote.replace('{seconds}', secs(duration)).replace('{steps}', String(stepCount)).replace('{slides}', String(deck.slides.filter((slide) => slide.firstStep >= 0).length))}{preview.crowded.length ? ` ${ui.crowdedNote.replace('{n}', preview.crowded.map((k) => k + 1).join(', '))}` : ''}</p>}
             {!canMake && preview && !tapping && <Note>{ui.noRecord}</Note>}
             {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.03 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
             {recording
-              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
+              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
               : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
             {message && <Note>{message}</Note>}
             {result && (
@@ -400,7 +401,7 @@ export const ExplainerVideoMaker: React.FC = () => {
               </div>
             )}
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={savePicture} disabled={busy || !preview} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
+              <button type="button" onClick={savePicture} disabled={busy || !preview} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
               {picture && <div className="w-full"><SaveResult href={picture.url} name={picture.name} label={ui.pictureReady} saveLabel={ui.savePicture} /></div>}
               <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} />
             </div>

@@ -21,6 +21,8 @@ import {
 import { generatePdfFilename } from '../../lib/pdf/naming';
 import { useProtectedPdf } from '../common/ProtectedPdfGate';
 import { MakerSection } from '../common/MakerSection';
+import { StarterChoices, starterSummary } from '../common/StarterChoices';
+import STARTERS from '../../locales/packs/pdfstarters.en.json';
 import { MediaLayout, MediaPanel } from './media/MediaLayout';
 
 export const AddPageNumbers: React.FC = () => {
@@ -36,6 +38,10 @@ export const AddPageNumbers: React.FC = () => {
   const [margin, setMargin] = useState<number>(30);
   const [startNumber, setStartNumber] = useState<number>(1);
   const [skipFirstPage, setSkipFirstPage] = useState<boolean>(false);
+  // Quick start: a starter sets the main choices and shows as chosen only while they still match it.
+  const starters = STARTERS.pageNumbers;
+  const pickStarter = (id: string) => { const st = starters.find((item) => item.id === id); if (!st) return; setPosition(st.position as PageNumberPosition); setFormat(st.format as PageNumberFormat); setSkipFirstPage(st.skipFirst); };
+  const activeStarter = starters.find((st) => st.position === position && st.format === format && st.skipFirst === skipFirstPage)?.id ?? '';
   const [scope, setScope] = useState<'all' | 'custom'>('all');
   const [rangeString, setRangeString] = useState<string>('');
 
@@ -162,7 +168,10 @@ export const AddPageNumbers: React.FC = () => {
       <MediaLayout narrow
         options={<>
           <PdfFileBar name={file.name} size={file.size} pages={pageCount} onChange={handleReset} />
-          <MakerSection step={1} title="Page numbers" openAlways>
+          <MakerSection step={1} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop>
+            <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+          </MakerSection>
+          <MakerSection step={2} title="Page numbers" summary={[{ 'page-x-of-y': 'Page 1 of 10', 'number-only': '1, 2, 3', slash: '1 / 10', hyphen: '- 1 -' }[format], position.replace('-', ' '), skipFirstPage && 'skip page 1'].filter(Boolean).join(' · ')} openAlways openOnDesktop>
             <div className="space-y-5">
               {/* Position Selector (Visual Grid) */}
               <div className="space-y-1.5">
@@ -201,7 +210,7 @@ export const AddPageNumbers: React.FC = () => {
                       }`}
                     >
                       <div className="text-xs font-semibold">{fmt.label}</div>
-                      <div className="text-[10px] text-indigo-600 font-mono mt-0.5">{fmt.preview}</div>
+                      <div className="text-xs text-indigo-600 font-mono mt-0.5">{fmt.preview}</div>
                     </button>
                   ))}
                 </div>
@@ -212,7 +221,7 @@ export const AddPageNumbers: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="AddPageNumbers-239">Typography Font</label>
+                    <label className="block text-xs font-semibold text-slate-700" htmlFor="AddPageNumbers-239">Typography Font</label>
                     <select id="AddPageNumbers-239"
                       value={fontChoice}
                       onChange={(e) => setFontChoice(e.target.value as NumberingFont)}
@@ -225,7 +234,7 @@ export const AddPageNumbers: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="AddPageNumbers-254">
+                    <label className="block text-xs font-semibold text-slate-700" htmlFor="AddPageNumbers-254">
                       Font Size: <span className="text-indigo-600 font-bold">{fontSize}pt</span>
                     </label>
                     <input id="AddPageNumbers-254"
@@ -239,7 +248,7 @@ export const AddPageNumbers: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="AddPageNumbers-268">
+                    <label className="block text-xs font-semibold text-slate-700" htmlFor="AddPageNumbers-268">
                       Page Margin: <span className="text-indigo-600 font-bold">{margin}pt</span>
                     </label>
                     <input id="AddPageNumbers-268"

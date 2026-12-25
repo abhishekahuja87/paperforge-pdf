@@ -5,7 +5,7 @@ import { SCENE, SHADOW_LEVELS, describe, makeShadowQuestion, type ShadowLevel, t
 import { ShadowScene } from './ShadowScene';
 
 const ROUND = 10;
-const chip = (active: boolean) => `min-h-11 rounded-full border px-4 py-2 text-sm font-bold ${active ? 'border-orange-600 bg-orange-600 text-white' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`;
+const chip = (active: boolean) => `min-h-10 rounded-full border px-4 py-2 text-sm font-bold ${active ? 'border-orange-600 bg-orange-600 text-white' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`;
 const bigButton = 'min-h-12 rounded-xl px-5 py-3 text-base font-bold disabled:opacity-50';
 
 /** Guess where the shadow falls, then see it. Ten questions a round. */

@@ -17,7 +17,7 @@ import { optionsColumn } from '../../common/MakerColumns';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
-import { kindLinkState, showPreviewSoon, useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
+import { kindLinkState, showPreviewSoon, useKindStep, useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
 import { resolveTheme } from '../../../lib/paper/style';
 import { FONTS, THEMES } from '../../../lib/records/theme';
 import { SheetPreview } from '../paper/SheetPreview';
@@ -57,6 +57,7 @@ const DETAIL_TITLE: Record<CareKind, string> = { medicine: 'Person and medicines
 /** Printable health and care sheets. Each sheet has its own address; the buttons are links to them. Everything is typed and printed in the browser. */
 export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }) => {
   const location = useLocation();
+  const kindStep = useKindStep();
   const make = (): CareSettings => {
     const carry = (location.state as { carry?: Carry } | null)?.carry;
     return { ...defaultCare(), ...carry, kind: carry?.kind ?? initialKind ?? 'medicine' };
@@ -118,22 +119,22 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
     {textField('Name', 'person', 'e.g. Savitri Devi')}
     {s.kind !== 'log' && s.kind !== 'caregiver' && textField('Doctor or clinic (optional)', 'doctor')}
       {s.kind === 'medicine' && (<>
-    <p className="text-[11px] text-slate-500 md:col-span-2">Type what the doctor wrote on the prescription. In each part of the day, write how much to take, such as 1 or 1/2, and leave it empty if not taken then.</p>
+    <p className="text-xs text-slate-500 md:col-span-2">Type what the doctor wrote on the prescription. In each part of the day, write how much to take, such as 1 or 1/2, and leave it empty if not taken then.</p>
     <div className="grid gap-3 md:col-span-2 lg:grid-cols-2">
     {s.medicines.map((m, row) => (
       <fieldset key={row} className="space-y-2 rounded-lg border border-slate-200 p-2">
         <legend className="px-1 text-xs font-bold text-slate-800">Medicine {row + 1}</legend>
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,6.5rem)] gap-2">
-          <label className="block text-[11px] font-semibold text-slate-600">Name
+          <label className="block text-xs font-semibold text-slate-600">Name
             <input type="text" maxLength={MAX_NAME} value={m.name} onChange={(event) => setMedicine(row, { name: event.target.value })} className={fieldClass} />
           </label>
-          <label className="block text-[11px] font-semibold text-slate-600">Strength
+          <label className="block text-xs font-semibold text-slate-600">Strength
             <input type="text" maxLength={MAX_STRENGTH} value={m.strength} placeholder="500 mg" onChange={(event) => setMedicine(row, { strength: event.target.value })} className={fieldClass} />
           </label>
         </div>
         <div className="grid grid-cols-4 gap-2">
           {SLOTS.map((slot) => (
-            <label key={slot} className="block text-[11px] font-semibold text-slate-600">{slot}
+            <label key={slot} className="block text-xs font-semibold text-slate-600">{slot}
               <input type="text" inputMode="text" maxLength={MAX_AMOUNT} value={m.amounts[slot]} onChange={(event) => setAmount(row, slot, event.target.value)} className={fieldClass} />
             </label>
           ))}
@@ -160,12 +161,12 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
     <div className="flex flex-wrap gap-2 md:col-span-2" role="group" aria-label="Columns to print">
       {LOG_COLUMNS.map((col) => {
         const on = s.logColumns.includes(col.id);
-        return <button key={col.id} type="button" aria-pressed={on} onClick={() => toggleColumn(col.id)} className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-semibold ${on ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>{col.label}</button>;
+        return <button key={col.id} type="button" aria-pressed={on} onClick={() => toggleColumn(col.id)} className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-semibold ${on ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>{col.label}</button>;
       })}
     </div>
     <Slider label="Rows on each page" value={s.logRows} min={8} max={40} step={1} unit="rows" onChange={(logRows) => update({ logRows })} />
     <Slider label="Pages" value={s.logPages} min={1} max={MAX_LOG_PAGES} step={1} unit="pages" onChange={(logPages) => update({ logPages })} />
-    <p className="text-[11px] text-slate-500 md:col-span-2">The sheet is blank to write in. It has no normal ranges; ask the doctor what values to watch for.</p>
+    <p className="text-xs text-slate-500 md:col-span-2">The sheet is blank to write in. It has no normal ranges; ask the doctor what values to watch for.</p>
       </>)}
       {s.kind === 'emergency' && (<>
     <ChoiceButtons label="Print as" value={s.format} onChange={(format) => update({ format: format as 'cards' | 'sheet' })} options={[{ value: 'cards', label: 'Wallet cards (cut out)' }, { value: 'sheet', label: 'One big fridge sheet' }]} />
@@ -210,7 +211,7 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
       {/* Same layout as the planner: options on the left in numbered sections, the sticky preview on the right. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] print:m-0 print:block print:h-0 print:overflow-hidden">
         <div className={optionsColumn}>
-          <MakerSection step={1} title="Which sheet" summary={kindLabel} openAlways openOnDesktop rememberAs="care-what">
+          <MakerSection step={1} title="Quick start: which sheet" summary={kindLabel} openAlways openOnDesktop rememberAs="care-what">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
               {KINDS.map((item) => {
                 const target = KIND_PAGES[item.id];
@@ -220,16 +221,16 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
                     key={item.id}
                     to={target}
                     state={kindLinkState(carry)}
-                    replace
                     aria-current={s.kind === item.id ? 'true' : undefined}
                     onClick={(event) => {
                       // Same address: just switch the sheet here, without reloading the page.
-                      if (target === location.pathname) { event.preventDefault(); update({ kind: item.id }); showPreviewSoon('care-print'); }
+                      if (target === location.pathname) { event.preventDefault(); update({ kind: item.id }); showPreviewSoon('care-print'); return; }
+                      kindStep(event, target, kindLinkState(carry), kindLinkState({ ...carry, kind: s.kind }));
                     }}
-                    className={`rounded-lg border px-3 py-2 text-left transition ${s.kind === item.id ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+                    className={`rounded-lg border px-3 py-2 text-left transition ${s.kind === item.id ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
                     <span className="block text-xs font-bold text-slate-900">{item.label}</span>
-                    <span className="block text-[11px] text-slate-500">{item.hint}</span>
+                    <span className="block text-xs text-slate-500">{item.hint}</span>
                   </Link>
                 );
               })}
@@ -249,12 +250,12 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
               <div className="space-y-2">
                 <Slider label="Margin" value={s.margin} min={4} max={30} step={1} onChange={(margin) => update({ margin })} />
                 <Toggle label="Binding edge" checked={Boolean(s.binding)} onChange={(binding) => update({ binding })} hint={s.landscape ? 'Adds 12 mm at the top for spiral or wire binding' : 'Adds 12 mm on the left for punch holes or a file'} />
-                {s.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
+                {s.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
               </div>
             </div>
           </MakerSection>
 
-          <MakerSection step={5} title="Your name and logo" summary={brand.name.trim() || (brand.logo ? 'Logo' : 'Optional')} rememberAs="care-brand">
+          <MakerSection step={5} title="Your name and logo (optional)" summary={brand.name.trim() || (brand.logo ? 'Logo' : 'Optional')} rememberAs="care-brand">
             <BrandFields brand={brand} onChange={setBrand} fits={brandFits(built)} />
           </MakerSection>
 
@@ -279,7 +280,7 @@ export const CareSheets: React.FC<{ initialKind?: CareKind }> = ({ initialKind }
               />
             )}
             fullView={<SheetPreview sheet={current} id="care-full" pageLabel={null} fitHeight="calc(100vh - 4.5rem)" />}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={() => { clearLook(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact slim onClear={() => { clearLook(); setIndex(0); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="care-print" className="mx-auto w-full max-w-3xl">
               <SheetPreview sheet={current} id="care-svg" pageLabel={null} desktopHeight={PREVIEW_HEIGHT} />

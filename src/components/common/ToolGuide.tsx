@@ -9,6 +9,7 @@ import { GuideRegistryContext } from './guideRegistry';
 import { useArticleSections } from './ToolArticle';
 import { LinkedText } from './LinkedText';
 import { linkPieces } from '../../lib/toolLinks';
+import { useWidePageClass } from '../../lib/ui/pageWidth';
 
 export interface GuideStep {
   title: string;
@@ -35,6 +36,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
   appearance = 'workshop',
   contentLanguage = 'en',
 }) => {
+  const widePage = useWidePageClass();
   const { t, i18n } = useTranslation();
   const { pathname } = useLocation();
   const guideId = pathname.replace(/^\/|\/$/g, '');
@@ -75,19 +77,21 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
     ];
     // One column: steps (three across when wide, four steps in one row on a wide page), then the accordion, then the privacy note.
     return (
-      <div className={`@container mx-auto w-full ${fullGuide ? 'max-w-[96vw]' : wideGuide ? 'max-w-[1600px]' : 'max-w-3xl'}`}>
+      <div className={`@container mx-auto w-full ${fullGuide ? 'max-w-[96vw]' : wideGuide ? widePage : 'max-w-3xl'}`}>
         <div className="space-y-5">
           {displayedSteps.length > 0 && (
             <section aria-label={t('howToUse')} className="space-y-2">
               <h2 className="px-1 text-lg font-bold tracking-tight text-stone-900">{t('howToUse')}</h2>
-              <ol lang={stepsLanguage} className={`grid gap-3 @xl:grid-cols-3 ${displayedSteps.length === 4 ? "@5xl:grid-cols-4" : ""}`}>
+              <ol lang={stepsLanguage} className={`grid gap-3 @xl:grid-cols-3 ${displayedSteps.length === 4 ? "@3xl:grid-cols-4" : ""}`}>
                 {displayedSteps.map((step, index) => (
-                  <li key={step.title} className="flex items-start gap-3 rounded-xl border border-stone-200 bg-white p-4">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xs font-semibold text-white">{index + 1}</span>
-                    <div>
-                      <p className="text-sm font-extrabold text-stone-900">{step.title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-stone-600">{step.description}</p>
-                    </div>
+                  // The number and title share the top line; the description runs below from the card's left edge, under the
+                  // number, so narrow cards are not indented by the number's width (25 Dec).
+                  <li key={step.title} className="rounded-xl border border-stone-200 bg-white p-4">
+                    <p className="flex items-start gap-2.5 text-sm font-extrabold text-stone-900">
+                      <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-stone-800 text-xs font-bold text-white">{index + 1}</span>
+                      <span className="pt-0.5">{step.title}</span>
+                    </p>
+                    <p className="mt-2 text-[13px] leading-6 text-stone-600">{step.description}</p>
                   </li>
                 ))}
               </ol>

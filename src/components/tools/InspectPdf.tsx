@@ -71,23 +71,23 @@ export const InspectPdf: React.FC = () => {
           {/* Quick Metrics Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl text-center">
-              <span className="block text-[10px] text-slate-500 uppercase tracking-wider font-semibold">PDF Version</span>
+              <span className="block text-xs text-slate-500 uppercase tracking-wider font-semibold">PDF Version</span>
               <strong className="text-base text-slate-800 font-mono">{report.pdfHeaderVersion}</strong>
             </div>
             <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl text-center">
-              <span className="block text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Encrypted</span>
+              <span className="block text-xs text-slate-500 uppercase tracking-wider font-semibold">Encrypted</span>
               <strong className={`text-base font-mono ${report.isEncrypted ? 'text-amber-600' : 'text-emerald-600'}`}>
                 {report.isEncrypted ? 'Yes' : 'No'}
               </strong>
             </div>
             <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl text-center">
-              <span className="block text-[10px] text-slate-500 uppercase tracking-wider font-semibold">XMP Stream</span>
+              <span className="block text-xs text-slate-500 uppercase tracking-wider font-semibold">XMP Stream</span>
               <strong className={`text-base font-mono ${report.hasXmpMetadata ? 'text-indigo-600' : 'text-slate-400'}`}>
                 {report.hasXmpMetadata ? 'Present' : 'None'}
               </strong>
             </div>
             <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl text-center">
-              <span className="block text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Scripts / Hooks</span>
+              <span className="block text-xs text-slate-500 uppercase tracking-wider font-semibold">Scripts / Hooks</span>
               <strong className={`text-base font-mono ${report.hasJavaScript ? 'text-red-600' : 'text-emerald-600'}`}>
                 {report.hasJavaScript ? 'Detected' : 'Clean'}
               </strong>
@@ -99,19 +99,19 @@ export const InspectPdf: React.FC = () => {
             <span className="text-xs font-semibold text-slate-700 block">Standard Info Dictionary</span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
               <div className="p-2 bg-white rounded-lg border border-slate-200/60 truncate">
-                <span className="text-slate-400 block text-[10px]">Title:</span>
+                <span className="text-slate-400 block text-xs">Title:</span>
                 <span className="text-slate-800">{report.metadata.title || '<empty>'}</span>
               </div>
               <div className="p-2 bg-white rounded-lg border border-slate-200/60 truncate">
-                <span className="text-slate-400 block text-[10px]">Author:</span>
+                <span className="text-slate-400 block text-xs">Author:</span>
                 <span className="text-slate-800">{report.metadata.author || '<empty>'}</span>
               </div>
               <div className="p-2 bg-white rounded-lg border border-slate-200/60 truncate">
-                <span className="text-slate-400 block text-[10px]">Creator Tool:</span>
+                <span className="text-slate-400 block text-xs">Creator Tool:</span>
                 <span className="text-slate-800">{report.metadata.creator || '<empty>'}</span>
               </div>
               <div className="p-2 bg-white rounded-lg border border-slate-200/60 truncate">
-                <span className="text-slate-400 block text-[10px]">Producer Library:</span>
+                <span className="text-slate-400 block text-xs">Producer Library:</span>
                 <span className="text-slate-800">{report.metadata.producer || '<empty>'}</span>
               </div>
             </div>
@@ -130,7 +130,7 @@ export const InspectPdf: React.FC = () => {
                     <th className="p-2.5">Rotation</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 font-mono text-[11px] bg-white">
+                <tbody className="divide-y divide-slate-200 font-mono text-xs bg-white">
                   {report.pages.map((p) => (
                     <tr key={p.pageNumber} className="hover:bg-slate-50">
                       <td className="p-2.5 font-bold text-slate-700">#{p.pageNumber}</td>

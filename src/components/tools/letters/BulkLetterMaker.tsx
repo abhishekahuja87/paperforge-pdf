@@ -122,14 +122,14 @@ export const BulkLetterMaker: React.FC = () => {
           {output.result && (
             <div className="space-y-2">
               <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={output.result.key === 'zip' ? ui.saveZip : ui.savePdf} detail={output.result.detail} />
-              <p className="text-[11px] text-slate-500">{ui.notSelectable}</p>
+              <p className="text-xs text-slate-500">{ui.notSelectable}</p>
             </div>
           )}
           <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} /></div>
         </div>
       )}>
         <div className="space-y-2">
-          {!table && <p className="text-[11px] text-slate-500">{ui.previewSample}</p>}
+          {!table && <p className="text-xs text-slate-500">{ui.previewSample}</p>}
           {rows.length > 1 && (
             <div className="flex items-center justify-between gap-2">
               <button type="button" aria-label={ui.previous} onClick={() => setIndex(Math.max(0, shown - 1))} disabled={shown === 0} className={`${buttonClass} !px-3`}><ChevronLeft className="h-4 w-4" aria-hidden="true" /></button>
@@ -137,7 +137,7 @@ export const BulkLetterMaker: React.FC = () => {
               <button type="button" aria-label={ui.next} onClick={() => setIndex(Math.min(rows.length - 1, shown + 1))} disabled={shown >= rows.length - 1} className={`${buttonClass} !px-3`}><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
             </div>
           )}
-          <div className="flex justify-center rounded-xl bg-slate-200 p-2"><canvas ref={canvas} role="img" aria-label={ui.previewLabel} className="h-auto max-h-[calc(100vh-24rem)] w-auto max-w-full rounded bg-white shadow" /></div>
+          <div className="flex justify-center rounded-xl bg-slate-200 p-2"><canvas ref={canvas} role="img" aria-label={ui.previewLabel} className="h-auto max-h-[calc(100vh-28rem)] w-auto max-w-full rounded bg-white shadow" /></div>
         </div>
     </ResultPanel>
   );
@@ -148,16 +148,16 @@ export const BulkLetterMaker: React.FC = () => {
           <div className="space-y-3">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
           <ChoiceButtons label={ui.starters} value={saved.starter} onChange={(v) => change(fromStarter(v as StarterId))} options={STARTER_IDS.map((id) => ({ value: id, label: ex[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{ex[saved.starter].hint}</p></div>
+          <p className="mt-1 text-xs text-slate-500">{ex[saved.starter].hint}</p></div>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.write} summary={saved.subject.trim() || ui.notAddedYet} openAlways openOnDesktop rememberAs="letters-write">
           <div className="space-y-3">
-        <p className="text-[11px] text-slate-500">{ui.writeHint}</p>
+        <p className="text-xs text-slate-500">{ui.writeHint}</p>
         {field(ui.subject, 'subject', '', 140)}
         <label className="block text-xs font-semibold text-slate-700">{ui.addressee}
           <textarea value={saved.addressee} rows={3} maxLength={400} onChange={(e) => change({ addressee: e.target.value })} className={`${inputClass} py-2`} /></label>
-        <p className="-mt-2 text-[11px] text-slate-500">{ui.addresseeHint}</p>
+        <p className="-mt-2 text-xs text-slate-500">{ui.addresseeHint}</p>
         <label className="block text-xs font-semibold text-slate-700">{ui.body}
           <textarea value={saved.body} rows={10} maxLength={4000} onChange={(e) => change({ body: e.target.value })} className={`${inputClass} py-2`} /></label>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{field(ui.closing, 'closing', '', 40)}{field(ui.signName, 'signName', '', 60)}{field(ui.signRole, 'signRole', '', 60)}</div>
@@ -174,13 +174,13 @@ export const BulkLetterMaker: React.FC = () => {
             {logo && <button type="button" onClick={() => { output.clear(); setLogo(null); }} className={buttonClass}>{ui.logoRemove}</button>}</div></div>
           </div>
         </MakerSection>
-        <MakerSection step={4} title={ui.list} summary={table ? ui.listCount.replace('{n}', String(rows.length)) : ui.notAddedYet} openAlways openOnDesktop rememberAs="letters-list">
+        <MakerSection step={4} title={ui.list} summary={table ? ui.listCount.replace('{n}', String(rows.length)) : ui.notAddedYet} openOnDesktop rememberAs="letters-list">
   <TableInput key={resetKey} name="letters" sampleHeaders={sample.headers} sampleRows={sample.rows} intro={ui.introList} disabled={busy}
         onChange={(value) => { output.clear(); setIndex(0); setTable(value); }} />
         </MakerSection>
         <MakerSection step={5} title={ui.checkTitle} summary={!table ? ui.noList : missing.length > 0 ? ui.missingShort : ui.allMatched} openOnDesktop rememberAs="letters-check">
           <div className="space-y-3">
-        {!table && <p className="text-[11px] text-slate-500">{ui.noList}</p>}
+        {!table && <p className="text-xs text-slate-500">{ui.noList}</p>}
         {fields.length > 0 && (
           <div><p className="text-xs font-bold text-slate-900">{ui.fieldsFound}</p>
             <ul className="mt-1 space-y-1 text-xs">{status.map((f) => (
@@ -192,7 +192,7 @@ export const BulkLetterMaker: React.FC = () => {
         {table && rows.length > MAX_LETTERS && <Note>{ui.tooMany.replace('{max}', String(MAX_LETTERS))}</Note>}
           </div>
         </MakerSection>
-        <MakerSection step={6} title={ui.more} summary={joinSummary(labelOf(ui.papers, saved.paper), labelOf(ui.accents, saved.accent), labelOf(ui.outputs, saved.output))} rememberAs="letters-more">
+        <MakerSection step={6} title={ui.more} summary={joinSummary(labelOf(ui.papers, saved.paper), labelOf(ui.accents, saved.accent), labelOf(ui.outputs, saved.output))} openOnDesktop rememberAs="letters-more">
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.dateMode}</p><ChoiceButtons label={ui.dateMode} value={saved.dateMode} onChange={(v) => change({ dateMode: v as DateMode })} options={names(ui.dates)} /></div>
             {saved.dateMode === 'typed' && field(ui.dateTyped, 'dateTyped', '26 November 2026', 30)}
@@ -202,7 +202,7 @@ export const BulkLetterMaker: React.FC = () => {
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.paper}</p><ChoiceButtons label={ui.paper} value={saved.paper} onChange={(v) => change({ paper: v as PaperId })} options={names(ui.papers)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.accent}</p><ChoiceButtons label={ui.accent} value={saved.accent} onChange={(v) => change({ accent: v as AccentId })} options={names(ui.accents)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p><ChoiceButtons label={ui.size} value={saved.size} onChange={(v) => change({ size: v as TextSizeId })} options={names(ui.sizes)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(v) => change({ output: v as OutputId })} options={names(ui.outputs)} /><p className="mt-1 text-[11px] text-slate-500">{ui.outputHint}</p></div>
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(v) => change({ output: v as OutputId })} options={names(ui.outputs)} /><p className="mt-1 text-xs text-slate-500">{ui.outputHint}</p></div>
           </div>
         </MakerSection>
         <ToolNotes folded items={[ui.notSaved]} />

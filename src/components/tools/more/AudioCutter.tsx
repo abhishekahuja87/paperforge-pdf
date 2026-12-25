@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { ArrowDown, ArrowUp, Check, Pause, Pencil, Play, Plus, Scissors, Trash2, Undo2, ZoomIn, ZoomOut } from 'lucide-react';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
 import { Toggle } from '../../common/PanelKit';
@@ -383,6 +385,23 @@ export const AudioCutter: React.FC = () => {
   }
 
   let step = 0;
+  // Quick start: each starter sets what to do with the part, the fade, the loudness and the quality.
+  const starters = STARTERS.cutter;
+  const cutterMatch: Record<string, boolean> = {
+    trim: mode === 'keep' && fade === '0' && !loud && output === 'full',
+    ringtone: mode === 'keep' && fade === '1' && loud,
+    cut: mode === 'remove' && fade === '0' && !loud && output === 'full',
+    voice: mode === 'keep' && fade === '0' && !loud && output === 'small',
+  };
+  const activeStarter = starters.find((item) => cutterMatch[item.id])?.id ?? '';
+  const pickStarter = (id: string) => {
+    setMode(id === 'cut' ? 'remove' : 'keep');
+    setFade(id === 'ringtone' ? '1' : '0');
+    setLoud(id === 'ringtone');
+    setOutput(id === 'voice' ? 'small' : 'full');
+    if (id === 'ringtone' && formats.includes('m4r')) setFormat('m4r');
+    if (id === 'voice') { const small = formats.find((item) => item === 'opus' || item === 'm4a' || item === 'mp3'); if (small && (format === 'wav' || format === 'flac' || format === 'm4r')) setFormat(small); }
+  };
   const resultKind: PlayKind = usingRegions && mode === 'keep' ? 'parts' : mode === 'remove' ? 'left' : 'selection';
   const playResult = usingRegions && mode === 'keep' ? playParts : mode === 'remove' ? playLeft : playSelection;
   const resultOn = now?.kind === resultKind && now.id === null;
@@ -391,14 +410,17 @@ export const AudioCutter: React.FC = () => {
   return (
     <MediaLayout
       options={<>
-        <MakerSection step={++step} title={clips.length > 1 ? 'Your files' : 'Your file'} summary={`${clips.length} ${clips.length === 1 ? 'file' : 'files'} · ${formatTime(clips.reduce((sum, clip) => sum + clip.seconds, 0))}`} openAlways rememberAs="cutter-files">
+        <MakerSection step={++step} title="Quick start" summary={starterSummary(starters, activeStarter)} openAlways openOnDesktop rememberAs="cutter-start">
+          <StarterChoices starters={starters} active={activeStarter} onPick={pickStarter} />
+        </MakerSection>
+        <MakerSection step={++step} title={clips.length > 1 ? 'Your files' : 'Your file'} summary={`${clips.length} ${clips.length === 1 ? 'file' : 'files'} · ${formatTime(clips.reduce((sum, clip) => sum + clip.seconds, 0))}`} openOnDesktop rememberAs="cutter-files">
           <div className="space-y-2">
             <ol className="space-y-1">
               {clips.map((clip, index) => (
                 <li key={clip.id} className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-xs text-stone-700 ${now?.kind === 'file' && now.id === clip.id ? 'border-stone-900 bg-orange-50' : 'border-stone-200 bg-white'}`}>
                   <span className="min-w-0 flex-1 break-all">{index + 1}. {clip.name} <span className="text-stone-400">({clip.edited ? 'edited, ' : ''}{formatTime(clip.seconds)}{clip.size > 0 ? `, ${formatFileSize(clip.size)}` : ''})</span></span>
                   {clips.length > 1 && joined && <button type="button" onClick={() => playFile(index)} aria-label={now?.kind === 'file' && now.id === clip.id ? `Stop ${clip.name}` : `Play ${clip.name}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100">{now?.kind === 'file' && now.id === clip.id ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}</button>}
-                  {clips.length > 1 && joined && <button type="button" onClick={() => { const [from, to] = fileRange(index); setView({ from, to }); }} aria-label={`Show ${clip.name} on the wave`} className="inline-flex min-h-9 items-center justify-center rounded-lg px-2 text-[11px] font-semibold hover:bg-stone-100">Show</button>}
+                  {clips.length > 1 && joined && <button type="button" onClick={() => { const [from, to] = fileRange(index); setView({ from, to }); }} aria-label={`Show ${clip.name} on the wave`} className="inline-flex min-h-9 items-center justify-center rounded-lg px-2 text-xs font-semibold hover:bg-stone-100">Show</button>}
                   <button type="button" onClick={() => move(index, -1)} disabled={index === 0} aria-label={`Move ${clip.name} up`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowUp className="h-4 w-4" aria-hidden="true" /></button>
                   <button type="button" onClick={() => move(index, 1)} disabled={index === clips.length - 1} aria-label={`Move ${clip.name} down`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowDown className="h-4 w-4" aria-hidden="true" /></button>
                   <button type="button" onClick={() => { saved.clear(); setUndoClips(null); setClips((list) => list.filter((item) => item.id !== clip.id)); }} aria-label={`Remove ${clip.name}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg text-red-700 hover:bg-stone-100"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
@@ -424,7 +446,7 @@ export const AudioCutter: React.FC = () => {
         )}
 
         {joined && (
-          <MakerSection step={++step} title="Choose the part" summary={`${mode === 'keep' ? 'Keep' : 'Cut out'} ${usingRegions ? `${active.length} ${active.length === 1 ? 'part' : 'parts'}` : `${formatTime(start)} to ${formatTime(end)}`}`} openAlways rememberAs="cutter-part">
+          <MakerSection step={++step} title="Choose the part" summary={`${mode === 'keep' ? 'Keep' : 'Cut out'} ${usingRegions ? `${active.length} ${active.length === 1 ? 'part' : 'parts'}` : `${formatTime(start)} to ${formatTime(end)}`}`} openAlways openOnDesktop rememberAs="cutter-part">
             <div className="space-y-3">
               <ChoiceButtons label="What to do" value={mode} onChange={(value) => setMode(value as Mode)} options={[{ value: 'keep', label: 'Keep the part' }, { value: 'remove', label: 'Cut the part out' }]} />
               <div ref={strip} className="relative select-none rounded-lg bg-stone-50" style={{ touchAction: 'pan-y' }}
@@ -440,7 +462,7 @@ export const AudioCutter: React.FC = () => {
                     onPointerUp={(event) => { event.stopPropagation(); dragging.current = null; try { event.currentTarget.releasePointerCapture(event.pointerId); } catch { /* not captured */ } }}
                     onPointerCancel={() => { dragging.current = null; }}
                     onKeyDown={(event) => nudge(which, event)}>
-                    <span aria-hidden="true" className="pointer-events-none flex h-full w-1 items-center bg-orange-700"><span className="-ml-2 h-8 w-5 rounded-md border-2 border-orange-700 bg-white" /></span>
+                    <span aria-hidden="true" className="pointer-events-none flex h-full w-1 items-center bg-orange-700"><span className="-ml-2 h-8 w-5 rounded-lg border-2 border-orange-700 bg-white" /></span>
                   </div>
                 ))}
               </div>
@@ -494,7 +516,7 @@ export const AudioCutter: React.FC = () => {
         )}
 
         {joined && regions.length > 0 && (
-          <MakerSection step={++step} title={mode === 'keep' ? 'Parts to keep' : 'Parts to cut out'} summary={`${active.length} of ${regions.length} ticked`} openAlways rememberAs="cutter-regions">
+          <MakerSection step={++step} title={mode === 'keep' ? 'Parts to keep' : 'Parts to cut out'} summary={`${active.length} of ${regions.length} ticked`} openOnDesktop rememberAs="cutter-regions">
             <div className="space-y-3">
               <p className="text-xs text-slate-600">{mode === 'keep' ? 'Tick the parts you want and put them in the order you want them. The file is made from the ticked parts only.' : 'Everything ticked here is cut out of the recording. Parts that overlap are cut once.'}</p>
               <ol className="space-y-1">
@@ -575,10 +597,10 @@ export const AudioCutter: React.FC = () => {
               {fade !== '0' ? ` ${fade} s fade in and out.` : ''}{loud ? ' Made as loud as possible.' : ''}
             </p>
             <button type="button" onClick={playResult} disabled={keptSeconds < 0.05 && !resultOn} aria-pressed={resultOn}
-              className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border px-4 text-sm font-bold disabled:opacity-40 ${resultOn ? 'border-stone-900 bg-stone-900 text-white' : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'}`}>
+              className={`inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border px-4 text-sm font-bold disabled:opacity-40 ${resultOn ? 'border-stone-900 bg-stone-900 text-white' : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'}`}>
               {resultOn ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}{resultOn ? 'Stop' : 'Play the result'}
             </button>
-            {message && !message.startsWith('Could not') && <p className="text-[11px] text-slate-600" role="status">{message}</p>}
+            {message && !message.startsWith('Could not') && <p className="text-xs text-slate-600" role="status">{message}</p>}
           </div>
           <p className="text-xs text-slate-600">You will get {info.label}, about <span className="font-bold text-slate-900">{formatFileSize(estimate)}</span>.</p>
         </MediaPanel>

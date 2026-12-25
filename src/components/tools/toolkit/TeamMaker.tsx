@@ -47,7 +47,7 @@ export const TeamMaker: React.FC = () => {
             </label>
           </div>
         )}
-        <button type="button" onClick={run} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Shuffle className="h-4 w-4" aria-hidden="true" />{teams.length || order.length ? 'Shuffle again' : mode === 'teams' ? 'Make teams' : 'Shuffle order'}</button>
+        <button type="button" onClick={run} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Shuffle className="h-4 w-4" aria-hidden="true" />{teams.length || order.length ? 'Shuffle again' : mode === 'teams' ? 'Make teams' : 'Shuffle order'}</button>
         {message && <p role="status" className="text-xs text-red-700">{message}</p>}
       </div>
 

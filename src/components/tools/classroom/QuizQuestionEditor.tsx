@@ -38,7 +38,7 @@ export const QuizQuestionEditor: React.FC<Props> = ({ question, index, count, st
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-orange-100 text-xs font-bold text-orange-800">{index + 1}</span>
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-bold text-stone-900">{preview}</span>
-            {!open && correctText && <span className="block truncate text-[11px] text-stone-500">Answer: {LETTERS[question.correct]}) {correctText.text.trim() || '(picture)'}</span>}
+            {!open && correctText && <span className="block truncate text-xs text-stone-500">Answer: {LETTERS[question.correct]}) {correctText.text.trim() || '(picture)'}</span>}
           </span>
           {open ? <ChevronUp className="h-4 w-4 shrink-0 text-stone-500" aria-hidden="true" /> : <ChevronDown className="h-4 w-4 shrink-0 text-stone-500" aria-hidden="true" />}
         </button>

@@ -49,7 +49,7 @@ export const UnitConverter: React.FC = () => {
           <input type="number" inputMode="decimal" step="any" value={value} onChange={(event) => setValue(event.target.value)} className={fieldClass} />
         </label>
         <SelectField label="From" value={from} onChange={setFrom} options={options} />
-        <button type="button" onClick={swap} aria-label="Swap the two units" className="flex h-11 w-11 items-center justify-center justify-self-start rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 sm:justify-self-center">
+        <button type="button" onClick={swap} aria-label="Swap the two units" className="flex h-10 w-10 items-center justify-center justify-self-start rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 sm:justify-self-center">
           <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
         </button>
         <SelectField label="To" value={to} onChange={setTo} options={options} />

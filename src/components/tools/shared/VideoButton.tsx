@@ -16,11 +16,11 @@ export const VideoButton: React.FC<{ video?: string; label: string; onPick: (vid
   };
   return (
     <span className="inline-flex items-center gap-1.5">
-      <button type="button" onClick={() => input.current?.click()} className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-stone-200 bg-white px-2 text-[11px] font-semibold text-stone-700 hover:bg-stone-50">
+      <button type="button" onClick={() => input.current?.click()} className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-stone-200 bg-white px-2 text-xs font-semibold text-stone-700 hover:bg-stone-50">
         <Film className="h-3.5 w-3.5" aria-hidden="true" />{video ? 'Change video' : label}
       </button>
       {video && <button type="button" aria-label="Remove video" onClick={() => { release(); onPick(undefined); }} className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-stone-500 hover:bg-stone-100"><X className="h-4 w-4" aria-hidden="true" /></button>}
-      {video && <span className="text-[10px] font-semibold text-stone-500">Added for this visit only</span>}
+      {video && <span className="text-xs font-semibold text-stone-500">Added for this visit only</span>}
       <input ref={input} type="file" accept="video/*" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(event) => choose(event.target.files?.[0])} />
     </span>
   );
