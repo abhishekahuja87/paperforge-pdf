@@ -146,10 +146,10 @@ const CardsMaker: React.FC<{ mode: CardsMode; startFlat?: boolean }> = ({ mode, 
             </MakerSection>
           ) : (
             <>
-              <MakerSection step={1} title="Choose the occasion" summary={occasionLabel} openAlways openOnDesktop rememberAs="cards-occasion">
+              <MakerSection step={1} title="Quick start: choose the occasion" summary={occasionLabel} openAlways openOnDesktop rememberAs="cards-occasion">
                 <OccasionPicker value={occasion} onPick={pick} />
               </MakerSection>
-              <MakerSection step={2} title="Check the words" summary={greetingValue || 'No greeting'} openAlways openOnDesktop rememberAs="cards-words">
+              <MakerSection step={2} title="Check the words" summary={greetingValue || 'No greeting'} openOnDesktop rememberAs="cards-words">
                 <div className="space-y-3">
                   <label className="block text-xs font-semibold text-slate-700">Greeting (printed in light letters, to trace over with a pen)
                     <input type="text" maxLength={40} value={greetingValue} onChange={(event) => setGreeting(event.target.value)} className={fieldClass} />

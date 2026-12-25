@@ -170,7 +170,7 @@ export const ResumeBuilder: React.FC = () => {
       <PrintPortal id="resume-print">{printable}</PrintPortal>
       <DevLayout
         options={<>
-          <MakerSection step={1} title="Template and look" summary={joinSummary(template.name, style.size, style.paper === 'letter' ? 'US Letter' : 'A4')} openAlways openOnDesktop rememberAs="resume-look">
+          <MakerSection step={1} title="Quick start: template and look" summary={joinSummary(template.name, style.size, style.paper === 'letter' ? 'US Letter' : 'A4')} openAlways openOnDesktop rememberAs="resume-look">
             <div className="space-y-3">
             <div>
               <h3 className="mb-2 text-xs font-semibold text-slate-700">Template</h3>

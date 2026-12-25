@@ -376,7 +376,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
           >
             {/* Pinned: the sheet sits on a light grey desk as tall as the preview area (PINNED_PREVIEW_HEIGHT), so a
                 landscape page is centred in it and the panel keeps the same height instead of ending halfway down. */}
-            <div className="lg:flex lg:min-h-[calc(100vh-17.125rem)] lg:items-center lg:rounded-lg lg:bg-slate-100 print:contents">
+            <div className="lg:flex lg:min-h-[calc(100vh-17.125rem)] lg:items-center print:contents">
             <div id="paper-print" className="mx-auto w-full max-w-xl">
               <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} desktopHeight={PREVIEW_HEIGHT} />
             </div>

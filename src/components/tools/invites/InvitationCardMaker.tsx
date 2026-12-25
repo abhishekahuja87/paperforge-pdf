@@ -139,7 +139,7 @@ export const InvitationCardMaker: React.FC = () => {
       {/* Same layout as the printable makers: numbered sections on the left, the card preview sticky on the right. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <div className={optionsColumn}>
-          <MakerSection step={1} title={`${c.occasion} and ${c.size.toLowerCase()}`} summary={`${occasionLabel} · ${c.sizes[s.size][0]}`} openAlways openOnDesktop rememberAs="invite-occasion">
+          <MakerSection step={1} title={`Quick start: ${c.occasion.toLowerCase()} and ${c.size.toLowerCase()}`} summary={`${occasionLabel} · ${c.sizes[s.size][0]}`} openAlways openOnDesktop rememberAs="invite-occasion">
             <div className="space-y-3">
               <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={c.occasion}>
                 {T.occasions.map((o) => <button key={o.id} type="button" role="radio" aria-checked={s.occasion === o.id} onClick={() => chooseOccasion(o.id)} className={`${pick} ${s.occasion === o.id ? on : off}`}>{o.label}</button>)}

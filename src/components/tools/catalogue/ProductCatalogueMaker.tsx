@@ -182,7 +182,18 @@ export const ProductCatalogueMaker: React.FC = () => {
       {/* Same layout as the printable makers: numbered sections on the left, the page preview sticky on the right. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <div className={optionsColumn}>
-          <MakerSection step={1} title={`${c.products} (${rows.length}/${MAX_PRODUCTS})`} summary={sample ? c.samples : `${rows.length} products`} openAlways openOnDesktop rememberAs="cat-products">
+          <MakerSection step={1} title="Quick start: pick a design" summary={d.name} openAlways openOnDesktop rememberAs="cat-design">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4" role="radiogroup" aria-label={c.design}>
+              {CATALOGUE_DESIGNS.map((x) => (
+                <button key={x.id} type="button" role="radio" aria-checked={design === x.id} onClick={() => setDesign(x.id)} className={`rounded-lg border p-1.5 text-left transition ${design === x.id ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                  <CatalogueThumb spec={{ kind: 'cover' }} business={dBusiness} products={dProducts} options={{ ...dOptions, design: x, pal: palOf(palette || x.pal), headFont: headFont || x.headFont, bodyFont: bodyFont || x.bodyFont }} ready={fonts} />
+                  <span className="mt-1 block text-xs font-bold text-slate-900">{x.name}</span>
+                  <span className="block text-xs text-slate-500">{x.blurb}</span>
+                </button>
+              ))}
+            </div>
+          </MakerSection>
+          <MakerSection step={2} title={`${c.products} (${rows.length}/${MAX_PRODUCTS})`} summary={sample ? c.samples : `${rows.length} products`} openAlways openOnDesktop rememberAs="cat-products">
             <p className="text-xs text-slate-500">{sample ? c.samples : c.productsHint}</p>
             <input ref={photoPicker} type="file" accept="image/*" multiple className="hidden" onChange={(e) => void onPhotos(e)} />
             <input ref={rowPicker} type="file" accept="image/*" className="hidden" onChange={(e) => void onRowPhoto(e)} />
@@ -223,7 +234,7 @@ export const ProductCatalogueMaker: React.FC = () => {
             </ul>
           </MakerSection>
 
-          <MakerSection step={2} title={c.business} summary={[b.name, b.whatsapp].filter((v) => v.trim()).join(' · ')} openOnDesktop rememberAs="cat-business">
+          <MakerSection step={3} title={c.business} summary={[b.name, b.whatsapp].filter((v) => v.trim()).join(' · ')} openOnDesktop rememberAs="cat-business">
             <p className="text-xs text-slate-500">{c.businessHint}</p>
             <div className="mt-2 grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-2">
               <Field label={c.title} value={b.title} max={40} onChange={(v) => setField('title', v)} />
@@ -244,7 +255,7 @@ export const ProductCatalogueMaker: React.FC = () => {
             </div>
           </MakerSection>
 
-          <MakerSection step={3} title={`${c.layout} and ${c.pageSize.toLowerCase()}`} summary={`${c.layouts[layout]} · ${c.sizes[sizeId][0]}`} openOnDesktop rememberAs="cat-layout">
+          <MakerSection step={4} title={`${c.layout} and ${c.pageSize.toLowerCase()}`} summary={`${c.layouts[layout]} · ${c.sizes[sizeId][0]}`} openOnDesktop rememberAs="cat-layout">
             <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
               <div>
                 <p className="mb-1.5 text-xs font-semibold text-slate-700">{c.layout}</p>
@@ -263,17 +274,6 @@ export const ProductCatalogueMaker: React.FC = () => {
             </div>
           </MakerSection>
 
-          <MakerSection step={4} title={c.design} summary={d.name} openOnDesktop rememberAs="cat-design">
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4" role="radiogroup" aria-label={c.design}>
-              {CATALOGUE_DESIGNS.map((x) => (
-                <button key={x.id} type="button" role="radio" aria-checked={design === x.id} onClick={() => setDesign(x.id)} className={`rounded-lg border p-1.5 text-left transition ${design === x.id ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
-                  <CatalogueThumb spec={{ kind: 'cover' }} business={dBusiness} products={dProducts} options={{ ...dOptions, design: x, pal: palOf(palette || x.pal), headFont: headFont || x.headFont, bodyFont: bodyFont || x.bodyFont }} ready={fonts} />
-                  <span className="mt-1 block text-xs font-bold text-slate-900">{x.name}</span>
-                  <span className="block text-xs text-slate-500">{x.blurb}</span>
-                </button>
-              ))}
-            </div>
-          </MakerSection>
 
           <MakerSection step={5} title={c.look} summary={lookSummary} openOnDesktop rememberAs="cat-look">
             <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">

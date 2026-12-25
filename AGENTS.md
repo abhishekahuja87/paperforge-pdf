@@ -73,7 +73,7 @@ Every tool page follows the same design. It was settled through the printables, 
 - **Panel order.** Then always: the preview or result, the main button, `SaveResult`, start over. Nothing jumps when the file is ready.
 - **The preview shows the real result:** the rotated pages, the watermark, the actual sheets or slides. Never show an unchanged page 1 or a decorative picture.
 - **The panel must never be taller than the window,** or it scrolls away and hides its own label. Long previews scroll inside a box (`officePreviewBox`, `PREVIEW_HEIGHT`). Check at 1366x768 and 1440x900 after pressing the main button, so the `SaveResult` banner is showing: the panel ends at least 8px above the bottom of the window.
-- **Panel look.** 16px inside (`p-4`), 12px between its rows (`space-y-3`), a 36px label row with a still green dot (never pulsing), 36px Full screen and page arrows, 40px main button with 8px corners. A page drawing sits on a light grey backdrop (`bg-slate-100`) as tall as the preview area.
+- **Panel look.** 16px inside (`p-4`), 12px between its rows (`space-y-3`), a 36px label row with a still green dot (never pulsing), 36px Full screen and page arrows, 40px main button with 8px corners. A page drawing sits on the white panel itself, centred in a box as tall as the preview area (white like the planner; the grey backdrop was dropped on 25 Dec).
 - **Printables' buttons** are one row: the orange Download (with a page count badge when there are several pages) and Print and Share joined in one outlined button beside it (`MakerActions` with `ShareFileButton className={joinedIconButton}`), then `PrintCreditToggle` and `ClearSavedButton compact slim` below.
 
 **3. Numbered steps: all open on a laptop, only the important ones on a phone.**
@@ -124,7 +124,7 @@ Every tool page uses the same few sizes, so buttons, fields and gaps line up and
 - Never mix heights in one row: a button next to a field is 40px like the field.
 - Orange is for the main button and the chosen option only. Step numbers, icons and other markers are dark grey (`bg-stone-800`) or quiet grey; a chosen option is a dark orange border (`border-orange-700`, the same orange as the main button, sliders and tick boxes) with a light orange fill (`bg-orange-50 text-orange-900`) and no extra ring. Only the main button is solid orange.
 - No decoration that moves or shouts: no pulsing dots, no gradients on controls, no emoji in labels. A still dot or plain text says the same thing.
-- A preview area keeps one height: put the sheet on a light grey backdrop (`bg-slate-100`) as tall as the preview, so a landscape page sits in the middle and the panel does not shrink.
+- A preview area keeps one height: centre the sheet in a box as tall as the preview, on the white panel (no grey backdrop), so a landscape page sits in the middle and the panel does not shrink.
 - Never use `rounded-md`, `rounded-xl` or `rounded-2xl` on a control, or `py-2.5`, `min-h-11` or `min-h-12` to make one button stand out. The main button stands out by colour (orange, bold), not by size.
 - Tiles that hold content, such as the paper-style cards, may be taller than 40px, but use the same corners, border and text sizes.
 - On a phone the same sizes apply; 40px is the smallest tap target inside a tool.

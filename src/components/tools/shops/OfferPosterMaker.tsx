@@ -163,18 +163,7 @@ export const OfferPosterMaker: React.FC = () => {
   return (
     <DevLayout
       options={<>
-        <MakerSection step={1} title="Size" summary={`${POSTER_FORMATS[format].label} · ${FORMAT_HINT[format]}`} openAlways openOnDesktop rememberAs="offer-size">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {FORMAT_ORDER.map((id) => (
-            <button key={id} type="button" onClick={() => setFormat(id)} aria-pressed={format === id}
-              className={`min-h-12 rounded-lg border px-2 py-2 text-left text-xs ${format === id ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>
-              <span className="block font-bold">{POSTER_FORMATS[id].label}</span>
-              <span className="block text-xs opacity-80">{FORMAT_HINT[id]}</span>
-            </button>
-          ))}
-        </div>
-        </MakerSection>
-        <MakerSection step={2} title="Design" summary={theme.name} openOnDesktop rememberAs="offer-design">
+        <MakerSection step={1} title="Quick start: pick a design" summary={theme.name} openAlways openOnDesktop rememberAs="offer-design">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {POSTER_THEMES.map((item) => (
             <button key={item.id} type="button" onClick={() => setThemeId(item.id)} aria-pressed={themeId === item.id} aria-label={`${item.name} design`}
@@ -182,6 +171,17 @@ export const OfferPosterMaker: React.FC = () => {
               <PosterThumb themeId={item.id} format={format} input={thumbInput} ready={fonts} />
               <span className="mt-1 block text-xs font-bold text-slate-900">{item.name}</span>
               <span className="block text-xs text-slate-500">{item.description}</span>
+            </button>
+          ))}
+        </div>
+        </MakerSection>
+        <MakerSection step={2} title="Size" summary={`${POSTER_FORMATS[format].label} · ${FORMAT_HINT[format]}`} openOnDesktop rememberAs="offer-size">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {FORMAT_ORDER.map((id) => (
+            <button key={id} type="button" onClick={() => setFormat(id)} aria-pressed={format === id}
+              className={`min-h-12 rounded-lg border px-2 py-2 text-left text-xs ${format === id ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>
+              <span className="block font-bold">{POSTER_FORMATS[id].label}</span>
+              <span className="block text-xs opacity-80">{FORMAT_HINT[id]}</span>
             </button>
           ))}
         </div>

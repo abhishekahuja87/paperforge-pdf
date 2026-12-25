@@ -116,26 +116,7 @@ export const JobDescriptionBuilder: React.FC = () => {
       <PrintPortal id="jd-print"><div className="mx-auto max-w-[794px] overflow-hidden bg-white">{page}</div></PrintPortal>
       <DevLayout
         options={<>
-          <MakerSection step={1} title="The role" summary={joinSummary(details.title, details.company) || 'Not added yet'} openAlways openOnDesktop rememberAs="jd-role">
-          <div className="grid gap-3 sm:grid-cols-2">
-            {textField.map((field) => (
-              <label key={field.key} className="block text-xs font-semibold text-slate-700">
-                {field.label}
-                <input className={fieldClass} value={details[field.key]} maxLength={field.max} onChange={(event) => setDetail(field.key, event.target.value)} />
-              </label>
-            ))}
-            <label className="block text-xs font-semibold text-slate-700">
-              Job type
-              <select className={fieldClass} value={details.type} onChange={(event) => setDetail('type', event.target.value)}>{JD_TYPES.map((item) => <option key={item}>{item}</option>)}</select>
-            </label>
-            <label className="block text-xs font-semibold text-slate-700">
-              Where you work
-              <select className={fieldClass} value={details.mode} onChange={(event) => setDetail('mode', event.target.value)}>{JD_MODES.map((item) => <option key={item}>{item}</option>)}</select>
-            </label>
-          </div>
-
-          </MakerSection>
-          <MakerSection step={2} title="Style and starter wording" summary={spec.name} openAlways openOnDesktop rememberAs="jd-style">
+          <MakerSection step={1} title="Quick start: style and starter wording" summary={spec.name} openAlways openOnDesktop rememberAs="jd-style">
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {JD_TEMPLATES.map((item) => (
               <li key={item.id}>
@@ -154,6 +135,25 @@ export const JobDescriptionBuilder: React.FC = () => {
             <button type="button" onClick={() => setAccent(spec.accent)} className="text-xs font-semibold text-orange-700 underline">Reset</button>
           </label>
           <p className="mt-2 text-xs text-slate-500">Picking a style loads its wording for the sections you have not edited. Sections you changed keep your text.</p>
+
+          </MakerSection>
+          <MakerSection step={2} title="The role" summary={joinSummary(details.title, details.company) || 'Not added yet'} openAlways openOnDesktop rememberAs="jd-role">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {textField.map((field) => (
+              <label key={field.key} className="block text-xs font-semibold text-slate-700">
+                {field.label}
+                <input className={fieldClass} value={details[field.key]} maxLength={field.max} onChange={(event) => setDetail(field.key, event.target.value)} />
+              </label>
+            ))}
+            <label className="block text-xs font-semibold text-slate-700">
+              Job type
+              <select className={fieldClass} value={details.type} onChange={(event) => setDetail('type', event.target.value)}>{JD_TYPES.map((item) => <option key={item}>{item}</option>)}</select>
+            </label>
+            <label className="block text-xs font-semibold text-slate-700">
+              Where you work
+              <select className={fieldClass} value={details.mode} onChange={(event) => setDetail('mode', event.target.value)}>{JD_MODES.map((item) => <option key={item}>{item}</option>)}</select>
+            </label>
+          </div>
 
           </MakerSection>
           <MakerSection step={3} title="Sections" summary={`${JD_SECTION_ORDER.filter((section) => sections[section.key].trim()).length} sections`} openOnDesktop rememberAs="jd-sections">
