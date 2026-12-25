@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/',
+    tool: 'Money calculators',
+    title: 'Every money calculator starts filled in and keeps the answer in view',
+    summary: 'Income tax, salary, HRA, SIP, FD, PPF, GST, RD, lumpsum, CAGR, EPF, gratuity, inflation and interest calculators now open with ready examples to pick from, keep the result beside the numbers while you type, and have a Start again button.',
+  },
+  {
+    date: '2026-12-25',
     path: '/emi-calculator',
     tool: 'EMI Calculator',
     title: 'Your EMI stays in view while you change the loan',
