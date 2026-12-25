@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, FileText, Palette, Ruler, SlidersHorizontal, Tag } from 'lucide-react';
 
 /**
  * Trial (2026-12-25): shows a maker's numbered sections one at a time on a computer, picked from a row of tabs or a
@@ -9,6 +9,8 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 interface StepInfo { name: string; summary: React.ReactNode }
 interface Steps {
   stepped: boolean;
+  /** Trial "one step open": the sections stay as they are, but opening one closes the others. */
+  single: boolean;
   active: number;
   setActive: (step: number) => void;
   steps: Array<[number, StepInfo]>;
@@ -18,7 +20,7 @@ interface Steps {
 const StepsContext = createContext<Steps | null>(null);
 export const useMakerSteps = (): Steps | null => useContext(StepsContext);
 
-const useWide = (): boolean => {
+export const useWide = (): boolean => {
   const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches);
   useEffect(() => {
     const query = window.matchMedia('(min-width: 1024px)');
@@ -29,7 +31,7 @@ const useWide = (): boolean => {
   return wide;
 };
 
-export const MakerStepsProvider: React.FC<{ on: boolean; children: React.ReactNode }> = ({ on, children }) => {
+export const MakerStepsProvider: React.FC<{ mode: 'off' | 'stepped' | 'single'; children: React.ReactNode }> = ({ mode, children }) => {
   const wide = useWide();
   const [active, setActive] = useState(1);
   const [registry, setRegistry] = useState<Map<number, StepInfo>>(() => new Map());
@@ -41,21 +43,46 @@ export const MakerStepsProvider: React.FC<{ on: boolean; children: React.ReactNo
     });
   }, []);
   const value = useMemo<Steps>(() => ({
-    stepped: on && wide,
+    stepped: mode === 'stepped' && wide,
+    single: mode === 'single' && wide,
     active,
     setActive,
     steps: [...registry.entries()].sort((a, b) => a[0] - b[0]),
     register,
-  }), [on, wide, active, registry, register]);
+  }), [mode, wide, active, registry, register]);
   return <StepsContext.Provider value={value}>{children}</StepsContext.Provider>;
 };
 
 const badge = (on: boolean) => `flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${on ? 'bg-orange-700 text-white' : 'bg-slate-100 text-slate-700'}`;
 
 /** The step picker: a row of tabs above the options, or a list down the left with each step's current choice. */
-export const MakerStepNav: React.FC<{ variant: 'tabs' | 'list'; className?: string }> = ({ variant, className = '' }) => {
+const RAIL_ICONS = [FileText, SlidersHorizontal, Ruler, Palette, Tag];
+/** "Choose the paper" to "Paper", "Pages, size and margins" to "Pages": short enough for the icon bar. */
+const railName = (name: string): string => { const short = name.replace(/^Choose the /i, '').split(/,| and /)[0].trim(); return short.charAt(0).toUpperCase() + short.slice(1); };
+
+export const MakerStepNav: React.FC<{ variant: 'tabs' | 'list' | 'rail'; className?: string }> = ({ variant, className = '' }) => {
   const ctx = useMakerSteps();
   if (!ctx?.stepped) return null;
+  if (variant === 'rail') {
+    return (
+      <nav aria-label="Steps" className={`rounded-xl border border-slate-200 bg-white p-1 ${className}`}>
+        <ul className="space-y-1">
+          {ctx.steps.map(([step, info], index) => {
+            const Icon = RAIL_ICONS[index] ?? FileText;
+            const on = ctx.active === step;
+            return (
+              <li key={step}>
+                <button type="button" aria-current={on ? 'step' : undefined} title={info.name} onClick={() => ctx.setActive(step)} className={`flex w-full flex-col items-center gap-1 rounded-lg px-1 py-2.5 text-center text-[11px] font-semibold leading-3 transition ${on ? 'bg-orange-50 text-orange-900 ring-1 ring-orange-200' : 'text-slate-600 hover:bg-slate-50'}`}>
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                  <span><span className="sr-only">{step}. </span>{railName(info.name)}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    );
+  }
   if (variant === 'tabs') {
     return (
       <nav aria-label="Steps" className={`rounded-xl border border-slate-200 bg-white p-1 ${className}`}>

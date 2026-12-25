@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { AdvancedOptions } from '../../common/AdvancedOptions';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FolderOpen, Save } from 'lucide-react';
 import { SelectField } from '../../common/CalcKit';
 import { ChoiceButtons, CopyButton, fieldClass } from '../../common/FieldKit';
@@ -13,9 +13,9 @@ import { SheetPreview } from './SheetPreview';
 import { Slider, Toggle } from '../../common/PanelKit';
 import { LINE_LABEL, LinePicker, StylePicker, choiceButton } from './StylePicker';
 import { MakerSection } from '../../common/MakerSection';
-import { ONE_SCREEN_HEIGHT, PREVIEW_RAIL_COLUMN, isOneScreen, useToolTrial } from '../../../lib/ui/pageWidth';
-import { MakerStepNav, MakerStepsProvider } from '../../common/MakerSteps';
-import { usePreviewRailTop } from '../../../lib/ui/usePreviewRailTop';
+import { ONE_SCREEN_HEIGHT, useToolTrial } from '../../../lib/ui/pageWidth';
+import { MakerStepNav, MakerStepsProvider, useWide } from '../../common/MakerSteps';
+import { CompactContext, compactLabel, compactRow, compactSelect } from '../../common/compact';
 import { optionsColumn } from '../../common/MakerColumns';
 import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton } from '../../common/MakerPreview';
 import { ToolNotes } from '../../common/ToolNotes';
@@ -32,7 +32,14 @@ import { PrintCreditToggle } from '../../common/PrintCredit';
 import { useSavedLook } from '../../../lib/persist/useSavedLook';
 import { printAs } from '../../../lib/pdf/printName';
 
-const presetButtons = (spacings: { label: string; value: number }[], current: number, onPick: (value: number) => void) => (
+const presetButtons = (compact: boolean, spacings: { label: string; value: number }[], current: number, onPick: (value: number) => void) => compact ? (
+  <label className={compactRow}><span className={compactLabel}>Preset</span>
+    <select value={spacings.find((item) => item.value === current)?.label ?? ''} onChange={(event) => { const item = spacings.find((s) => s.label === event.target.value); if (item) onPick(item.value); }} className={compactSelect}>
+      {!spacings.some((item) => item.value === current) && <option value="">Your own</option>}
+      {spacings.map((item) => <option key={item.label} value={item.label}>{item.label}</option>)}
+    </select>
+  </label>
+) : (
   <div className="flex flex-wrap gap-1.5">
     {spacings.map((item) => (
       <button key={item.label} type="button" aria-pressed={current === item.value} onClick={() => onPick(item.value)} className={choiceButton(current === item.value)}>{item.label}</button>
@@ -73,6 +80,7 @@ const STYLE_PAGES: Partial<Record<PaperStyle, string>> = {
   hex: '/hexagon-graph-paper-generator', calligraphy: '/calligraphy-practice-sheet-generator', crossstitch: '/cross-stitch-pattern-grid-generator',
 };
 const MAIN_PAGE = '/printable-paper-maker';
+const CompactColumns: React.FC<{ children: React.ReactNode }> = ({ children }) => <div className="columns-2 gap-2.5 [&>*]:mb-2.5 [&>*]:break-inside-avoid">{children}</div>;
 
 /** What a page change carries over, so picking another paper keeps the page size, count and orientation already chosen. */
 interface Carry { style: PaperStyle; page: PaperSettings['page']; pages: number; landscape: boolean; binding: boolean; bindingAlternate: boolean }
@@ -81,10 +89,15 @@ interface Carry { style: PaperStyle; page: PaperSettings['page']; pages: number;
 export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialStyle }) => {
   const location = useLocation();
   const trial = useToolTrial();
-  const rail = trial === 'rail';
-  const oneScreen = isOneScreen(trial);
-  const railColumn = useRef<HTMLDivElement>(null);
-  usePreviewRailTop(railColumn, rail);
+  const oneScreen = trial !== 'today';
+  const wide = useWide();
+  const compact = trial === 'print' && wide;
+  const navigate = useNavigate();
+  // Print window: each section is half as wide (two columns of sections), so its rows go one under the other.
+  // Print window: two columns of sections inside the scrolling box (a box of its own, so the columns never spill sideways).
+  const OptionsWrap = compact ? CompactColumns : React.Fragment;
+  const oneCol = compact || (trial === 'icons' && wide);
+  const twoCol = compact ? 'space-y-2' : oneCol ? 'space-y-3' : 'grid items-start gap-x-6 gap-y-3 md:grid-cols-2';
   const arrivedByLink = typeof window !== 'undefined' && decodeShare(window.location.hash) !== null;
   // Page size, colour, font, line weight, binding and header are kept in this browser; a shared link always wins.
   const [settings, setSettings, clearLook] = useSavedLook<PaperSettings, (typeof LOOK_KEYS)[number]>('mdu_saved_paper_look_v1', () => {
@@ -155,18 +168,36 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
     if (fileRef.current) fileRef.current.value = '';
   };
 
+  // Print window trial: the paper is a drop-down, so picking one goes to its page the same way the paper cards do.
+  const pickStyle = (id: PaperStyle) => {
+    const target = STYLE_PAGES[id] ?? MAIN_PAGE;
+    if (target === location.pathname) { setSettings((current) => forStyle(current, id)); showPreviewSoon('paper-print'); return; }
+    const carry: Carry = { style: id, page: settings.page, pages: settings.pages, landscape: settings.landscape, binding: settings.binding, bindingAlternate: settings.bindingAlternate };
+    navigate(target, { state: kindLinkState(carry), replace: true });
+  };
+
   return (
     <section className="mx-auto min-w-0">
       <style>{`@media print { html, body { margin: 0 !important; height: ${sheet.height}mm !important; max-height: ${sheet.height}mm !important; overflow: hidden !important; } body * { visibility: hidden !important; } #paper-print, #paper-print * { visibility: visible !important; } #paper-print { position: fixed; left: 0; top: 0; width: ${sheet.width}mm !important; height: ${sheet.height}mm !important; box-shadow: none !important; border: 0 !important; } #paper-print svg { width: ${sheet.width}mm !important; height: ${sheet.height}mm !important; max-height: none !important; } @page { size: ${sheet.width}mm ${sheet.height}mm; margin: 0; } }`}</style>
 
       {/* Same layout as the planner: options in the wide left column (sections in two columns on a computer), the
           sticky preview on the right. On a phone the preview comes first and only step 1 starts open. */}
-      <MakerStepsProvider on={trial === 'tabs' || trial === 'columns'}>
-      <div className={`grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] ${trial === 'columns' ? 'xl:grid-cols-[15rem_minmax(0,1fr)_minmax(0,26rem)]' : ''} ${oneScreen ? `${ONE_SCREEN_HEIGHT} lg:scroll-mt-[4.5rem]` : ''} print:m-0 print:block print:h-0 print:overflow-hidden`}>
+      <CompactContext.Provider value={compact}>
+      <MakerStepsProvider mode={trial === 'columns' || trial === 'icons' ? 'stepped' : trial === 'single' ? 'single' : 'off'}>
+      <div className={`grid grid-cols-[minmax(0,1fr)] gap-4 ${trial === 'icons' ? 'lg:grid-cols-[5.5rem_minmax(0,24rem)_minmax(0,1fr)]' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]'} ${trial === 'columns' ? 'xl:grid-cols-[15rem_minmax(0,1fr)_minmax(0,26rem)]' : ''} ${oneScreen ? `${ONE_SCREEN_HEIGHT} lg:scroll-mt-[4.5rem]` : ''} print:m-0 print:block print:h-0 print:overflow-hidden`}>
         {trial === 'columns' && <MakerStepNav variant="list" className="hidden self-start xl:block xl:order-0" />}
-        <div className={`${optionsColumn} ${oneScreen ? 'lg:overflow-y-auto lg:overscroll-contain lg:pr-1' : ''}`}>
-          {(trial === 'tabs' || trial === 'columns') && <MakerStepNav variant="tabs" className={`sticky top-0 z-10 ${trial === 'columns' ? 'xl:hidden' : ''}`} />}
+        {trial === 'icons' && <MakerStepNav variant="rail" className="hidden self-start lg:block lg:order-0" />}
+        <div className={`${compact ? 'order-2 min-w-0' : optionsColumn} ${oneScreen ? 'lg:overflow-y-auto lg:overscroll-contain lg:pr-1' : ''}`}>
+          <OptionsWrap>
+          {trial === 'columns' && <MakerStepNav variant="tabs" className="sticky top-0 z-10 xl:hidden" />}
           <MakerSection step={1} title="Choose the paper" summary={styleLabel} openAlways openOnDesktop rememberAs="paper-what">
+            {compact ? (
+              <label className={compactRow}><span className={compactLabel}>Paper</span>
+                <select value={settings.style} onChange={(event) => pickStyle(event.target.value as PaperStyle)} className={compactSelect}>
+                  {STYLES.map((item) => <option key={item.id} value={item.id}>{item.label} ({item.hint})</option>)}
+                </select>
+              </label>
+            ) : (
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {STYLES.map((item) => {
                 const target = STYLE_PAGES[item.id] ?? MAIN_PAGE;
@@ -191,23 +222,24 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
                 );
               })}
             </div>
+            )}
           </MakerSection>
 
           <MakerSection step={2} title={`${styleLabel} settings`} summary={styleSummary} openOnDesktop rememberAs="paper-style">
-            <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
+            <div className={twoCol}>
             {settings.style === 'dot' && (<>
-              {presetButtons([{ label: 'Compact 3.5 mm', value: 3.5 }, { label: 'Standard 5 mm', value: 5 }, { label: 'Wide 7 mm', value: 7 }], settings.dot.spacing, (spacing) => update({ dot: { ...settings.dot, spacing } }))}
+              {presetButtons(compact, [{ label: 'Compact 3.5 mm', value: 3.5 }, { label: 'Standard 5 mm', value: 5 }, { label: 'Wide 7 mm', value: 7 }], settings.dot.spacing, (spacing) => update({ dot: { ...settings.dot, spacing } }))}
               <Slider label="Dot spacing" value={settings.dot.spacing} min={2} max={15} step={0.5} onChange={(spacing) => update({ dot: { ...settings.dot, spacing } })} />
               <ChoiceButtons label="Dot size" value={settings.dot.size} onChange={(size) => update({ dot: { ...settings.dot, size: size as 'fine' | 'medium' | 'bold' } })} options={[{ value: 'fine', label: 'Fine' }, { value: 'medium', label: 'Medium' }, { value: 'bold', label: 'Bold' }]} />
             </>)}
             {settings.style === 'graph' && (<>
-              {presetButtons([{ label: '2.5 mm', value: 2.5 }, { label: '5 mm', value: 5 }, { label: '10 mm', value: 10 }], settings.graph.size, (size) => update({ graph: { ...settings.graph, size } }))}
+              {presetButtons(compact, [{ label: '2.5 mm', value: 2.5 }, { label: '5 mm', value: 5 }, { label: '10 mm', value: 10 }], settings.graph.size, (size) => update({ graph: { ...settings.graph, size } }))}
               <Slider label="Square size" value={settings.graph.size} min={1.5} max={25} step={0.5} onChange={(size) => update({ graph: { ...settings.graph, size } })} />
               <ChoiceButtons label="Darker line every" value={String(settings.graph.major)} onChange={(value) => update({ graph: { ...settings.graph, major: value === '0' ? 0 : value === '10' ? 10 : 5 } })} options={[{ value: '0', label: 'Off' }, { value: '5', label: 'Every 5th' }, { value: '10', label: 'Every 10th' }]} />
               <Toggle label="Draw x and y axes through the middle" checked={settings.graph.axes} onChange={(axes) => update({ graph: { ...settings.graph, axes } })} hint="Handy for plotting graphs" />
             </>)}
             {settings.style === 'lined' && (<>
-              {presetButtons([{ label: 'Narrow 6.35 mm', value: 6.35 }, { label: 'College 7.1 mm', value: 7.1 }, { label: 'Wide 8.7 mm', value: 8.7 }], settings.lined.spacing, (spacing) => update({ lined: { ...settings.lined, spacing } }))}
+              {presetButtons(compact, [{ label: 'Narrow 6.35 mm', value: 6.35 }, { label: 'College 7.1 mm', value: 7.1 }, { label: 'Wide 8.7 mm', value: 8.7 }], settings.lined.spacing, (spacing) => update({ lined: { ...settings.lined, spacing } }))}
               <Slider label="Line spacing" value={settings.lined.spacing} min={4} max={15} step={0.1} onChange={(spacing) => update({ lined: { ...settings.lined, spacing } })} />
               <Toggle label="Margin line on the left" checked={settings.lined.marginLine} onChange={(marginLine) => update({ lined: { ...settings.lined, marginLine } })} />
               {settings.lined.marginLine && <ChoiceButtons label="Margin line colour" value={settings.lined.marginColor} onChange={(marginColor) => update({ lined: { ...settings.lined, marginColor: marginColor as MarginColor } })} options={(Object.keys(MARGIN_COLORS) as MarginColor[]).map((id) => ({ value: id, label: MARGIN_COLORS[id].label }))} />}
@@ -219,7 +251,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
               <ChoiceButtons label="Notes area" value={settings.cornell.body} onChange={(body) => update({ cornell: { ...settings.cornell, body: body as 'lined' | 'dot' | 'plain' } })} options={[{ value: 'lined', label: 'Lined' }, { value: 'dot', label: 'Dot grid' }, { value: 'plain', label: 'Plain' }]} />
             </>)}
             {settings.style === 'isometric' && (<>
-              {presetButtons([{ label: '5 mm', value: 5 }, { label: '8 mm', value: 8 }, { label: '10 mm', value: 10 }], settings.isometric.pitch, (pitch) => update({ isometric: { ...settings.isometric, pitch } }))}
+              {presetButtons(compact, [{ label: '5 mm', value: 5 }, { label: '8 mm', value: 8 }, { label: '10 mm', value: 10 }], settings.isometric.pitch, (pitch) => update({ isometric: { ...settings.isometric, pitch } }))}
               <Slider label="Grid pitch" value={settings.isometric.pitch} min={3} max={20} step={0.5} onChange={(pitch) => update({ isometric: { ...settings.isometric, pitch } })} />
               <ChoiceButtons label="Grid type" value={settings.isometric.mode} onChange={(mode) => update({ isometric: { ...settings.isometric, mode: mode as 'dots' | 'lines' } })} options={[{ value: 'dots', label: 'Dots' }, { value: 'lines', label: 'Lines' }]} />
               <ChoiceButtons label="Direction" value={settings.isometric.axis} onChange={(axis) => update({ isometric: { ...settings.isometric, axis: axis as 'vertical' | 'horizontal' } })} options={[{ value: 'vertical', label: 'Vertical axis (3D drawing)' }, { value: 'horizontal', label: 'Horizontal rows' }]} />
@@ -231,13 +263,13 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
               {settings.music.mode === 'staff' && <Toggle label="Leave space for the clef" checked={settings.music.clefSpace} onChange={(clefSpace) => update({ music: { ...settings.music, clefSpace } })} hint="Marks a clef box at the start of each staff; draw the clef by hand" />}
             </>)}
             {settings.style === 'hex' && (<>
-              {presetButtons([{ label: 'Small 4 mm', value: 4 }, { label: '6 mm', value: 6 }, { label: 'Map 10 mm', value: 10 }], settings.hex.radius, (radius) => update({ hex: { ...settings.hex, radius } }))}
+              {presetButtons(compact, [{ label: 'Small 4 mm', value: 4 }, { label: '6 mm', value: 6 }, { label: 'Map 10 mm', value: 10 }], settings.hex.radius, (radius) => update({ hex: { ...settings.hex, radius } }))}
               <Slider label="Hexagon radius (centre to corner)" value={settings.hex.radius} min={3} max={20} step={0.5} onChange={(radius) => update({ hex: { ...settings.hex, radius } })} />
               <ChoiceButtons label="Orientation" value={settings.hex.orientation} onChange={(orientation) => update({ hex: { ...settings.hex, orientation: orientation as 'pointy' | 'flat' } })} options={[{ value: 'pointy', label: 'Pointy top' }, { value: 'flat', label: 'Flat top' }]} />
               <Toggle label="Dot in the centre of each hexagon" checked={settings.hex.centers} onChange={(centers) => update({ hex: { ...settings.hex, centers } })} hint="Useful for placing tokens or counting steps" />
             </>)}
             {settings.style === 'calligraphy' && (<>
-              {presetButtons([{ label: 'Copperplate 55°', value: 55 }, { label: 'Spencerian 52°', value: 52 }, { label: 'Italic 8°', value: 82 }, { label: 'Vertical', value: 90 }], settings.calligraphy.slant, (slant) => update({ calligraphy: { ...settings.calligraphy, slant } }))}
+              {presetButtons(compact, [{ label: 'Copperplate 55°', value: 55 }, { label: 'Spencerian 52°', value: 52 }, { label: 'Italic 8°', value: 82 }, { label: 'Vertical', value: 90 }], settings.calligraphy.slant, (slant) => update({ calligraphy: { ...settings.calligraphy, slant } }))}
               <Slider label="Slant angle from the baseline" value={settings.calligraphy.slant} min={0} max={90} step={1} unit="°" onChange={(slant) => update({ calligraphy: { ...settings.calligraphy, slant } })} />
               <Slider label="x-height (body of small letters)" value={settings.calligraphy.xHeight} min={2.5} max={10} step={0.5} onChange={(xHeight) => update({ calligraphy: { ...settings.calligraphy, xHeight } })} />
               <Slider label="Ascender height (in x-heights)" value={settings.calligraphy.ascender} min={1} max={4} step={0.25} unit="×" onChange={(ascender) => update({ calligraphy: { ...settings.calligraphy, ascender } })} />
@@ -247,7 +279,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
               {settings.calligraphy.slantLines && <Slider label="Distance between slant lines" value={settings.calligraphy.slantSpacing} min={4} max={30} step={1} onChange={(slantSpacing) => update({ calligraphy: { ...settings.calligraphy, slantSpacing } })} />}
             </>)}
             {settings.style === 'crossstitch' && (<>
-              {presetButtons([{ label: 'Beads 5 mm', value: 5 }, { label: '11 count', value: 11 }, { label: '14 count', value: 14 }, { label: '16 count', value: 16 }, { label: '18 count', value: 18 }], settings.crossstitch.count, (count) => update({ crossstitch: { ...settings.crossstitch, count } }))}
+              {presetButtons(compact, [{ label: 'Beads 5 mm', value: 5 }, { label: '11 count', value: 11 }, { label: '14 count', value: 14 }, { label: '16 count', value: 16 }, { label: '18 count', value: 18 }], settings.crossstitch.count, (count) => update({ crossstitch: { ...settings.crossstitch, count } }))}
               <Slider label="Stitches per inch (Aida count)" value={settings.crossstitch.count} min={5} max={32} step={1} unit="" onChange={(count) => update({ crossstitch: { ...settings.crossstitch, count } })} />
               <p className="text-[11px] text-slate-500">Each square is {Math.round((25.4 / settings.crossstitch.count) * 100) / 100} mm, the size of one stitch on this fabric count.</p>
               <Toggle label="Darker line every 10 squares" checked={settings.crossstitch.major} onChange={(major) => update({ crossstitch: { ...settings.crossstitch, major } })} hint="Makes counting stitches faster" />
@@ -274,12 +306,12 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
           </MakerSection>
 
           <MakerSection step={3} title="Pages, size and margins" summary={pageSummary} openOnDesktop rememberAs="paper-page">
-            <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
+            <div className={twoCol}>
               <div>
                 <Slider label={settings.twoUp && twoUpOk ? 'Sheets in the PDF (2 pages each)' : 'Pages in the PDF'} value={settings.pages} min={1} max={50} step={1} unit="pages" onChange={(pages) => update({ pages })} />
-                <p className="mt-1 text-[11px] text-slate-500">A ready-to-print notebook or binder refill in one file.</p>
+                {!compact && <p className="mt-1 text-[11px] text-slate-500">A ready-to-print notebook or binder refill in one file.</p>}
               </div>
-              <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
+              <div className={compact ? 'space-y-2' : oneCol ? 'grid grid-cols-2 gap-3' : 'grid grid-cols-1 gap-3 min-[380px]:grid-cols-2'}>
                 <SelectField label="Page size" value={settings.page} onChange={(page) => update({ page: page as PaperSettings['page'] })} options={Object.entries(PAGE_SIZES).map(([value, item]) => ({ value, label: item.label }))} />
                 <SelectField label="Orientation" value={settings.landscape ? 'landscape' : 'portrait'} onChange={(value) => update({ landscape: value === 'landscape' })} options={[{ value: 'portrait', label: 'Portrait' }, { value: 'landscape', label: 'Landscape' }]} />
               </div>
@@ -296,9 +328,9 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
                 {tightMargin && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge, so lines near the edge may be cut off. Use 5 mm or more to be safe.</p>}
               </div>
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-slate-700">Binding and punch holes</p>
+                {!compact && <p className="text-xs font-semibold text-slate-700">Binding and punch holes</p>}
                 <ChoiceButtons label="Binding and punch holes" value={settings.holes !== 'none' ? settings.holes : settings.binding ? 'margin' : 'none'} onChange={(choice) => update(choice === 'none' ? { binding: false, bindingAlternate: false, holes: 'none' } : choice === 'margin' ? { binding: true, holes: 'none' } : { binding: true, holes: choice as PaperSettings['holes'] })} options={[{ value: 'none', label: 'None' }, { value: 'margin', label: 'Margin only' }, { value: '2', label: '2 holes' }, { value: '3', label: '3 holes' }, { value: '4', label: '4 holes' }]} />
-                <p className="text-[11px] text-slate-500">{settings.holes !== 'none' ? `Adds a 12 mm binding margin on the ${settings.landscape ? 'top' : 'left'} edge and draws punch-hole marks in it (${settings.holes === '3' ? '108 mm apart, US 3-ring' : '80 mm apart'}). Use the marks as a guide for your punch.` : settings.binding ? `Adds a 12 mm blank margin on the ${settings.landscape ? 'top' : 'left'} edge for a punch or spiral, with no marks.` : 'No extra binding margin.'}</p>
+                {!compact && <p className="text-[11px] text-slate-500">{settings.holes !== 'none' ? `Adds a 12 mm binding margin on the ${settings.landscape ? 'top' : 'left'} edge and draws punch-hole marks in it (${settings.holes === '3' ? '108 mm apart, US 3-ring' : '80 mm apart'}). Use the marks as a guide for your punch.` : settings.binding ? `Adds a 12 mm blank margin on the ${settings.landscape ? 'top' : 'left'} edge for a punch or spiral, with no marks.` : 'No extra binding margin.'}</p>}
                 {settings.binding && <Toggle label="Printing on both sides of the paper?" checked={settings.bindingAlternate} onChange={(bindingAlternate) => update({ bindingAlternate })} hint="Turn on if you print front and back. The margin and marks then move to the other edge on even pages, so they line up when you flip the sheet." />}
               </div>
             </div>
@@ -311,7 +343,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
           </MakerSection>
 
           <MakerSection step={5} title="Header, label and extras" summary={extrasSummary} openOnDesktop rememberAs="paper-extras">
-            <div className="grid items-start gap-x-6 gap-y-3 md:grid-cols-2">
+            <div className={twoCol}>
               <div className="space-y-2">
                 {headerApplies && <Toggle label="Add a header bar" checked={settings.header} onChange={(header) => update({ header })} />}
                 {(settings.header || !headerApplies) && (
@@ -346,9 +378,10 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
             'Printers add their own small unprintable border, so choose Actual size or 100% in the print window and turn off Fit to page.',
             'Copy link and Save settings keep your choices to use again; nothing is sent anywhere.',
           ]} />
+          </OptionsWrap>
         </div>
 
-        <div ref={railColumn} className={`order-1 min-w-0 lg:order-2 ${rail ? PREVIEW_RAIL_COLUMN : ''}`}>
+        <div className="order-1 min-w-0 lg:order-2">
           <MakerPreview
             size={sizeLabel}
             controls={hasBackSide(settings) ? (
@@ -369,12 +402,13 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
             extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={() => { clearLook(); setSettings(forStyle(DEFAULT_SETTINGS, initialStyle ?? DEFAULT_SETTINGS.style)); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
           >
             <div id="paper-print" className="mx-auto w-full max-w-xl">
-              <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} desktopHeight={PREVIEW_HEIGHT} />
+              <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} desktopHeight={trial === 'icons' ? 'calc(100vh - 21.75rem)' : PREVIEW_HEIGHT} />
             </div>
           </MakerPreview>
         </div>
       </div>
       </MakerStepsProvider>
+      </CompactContext.Provider>
     </section>
   );
 };

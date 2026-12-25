@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useState } from 'react';
 import { ChevronDown, Maximize2, Minimize2 } from 'lucide-react';
 import { MakerStepButtons, useMakerSteps } from './MakerSteps';
+import { useCompact } from './compact';
 
 /** True on screens of 1024 px and wider (the two-column layout), read once when the section first appears. */
 const isWide = (): boolean => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 1024px)').matches;
@@ -55,10 +56,13 @@ export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesk
     window.addEventListener('keydown', onKey);
     return () => { document.body.style.overflow = before; window.removeEventListener('keydown', onKey); };
   }, [big]);
-  const shown = open || big;
+  // Trials (see MakerSteps): one step open at a time, one step shown at a time, or the compact print-window rows.
+  const steps = useMakerSteps();
+  const compact = useCompact();
+  const isOpen = steps?.single ? steps.active === step : open;
+  const shown = isOpen || big;
   const name = title.replace(/^\d+[.)]\s+/, '');
   // Trial: one step at a time on a computer (see MakerSteps). The section registers its name and summary for the picker.
-  const steps = useMakerSteps();
   const register = steps?.register;
   const summaryText = typeof summary === 'string' ? summary : '';
   useEffect(() => {
@@ -76,6 +80,15 @@ export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesk
       </section>
     );
   }
+  if (compact) {
+    // Print window: no open and close, a small heading and the rows below it.
+    return (
+      <section aria-label={name} className={`rounded-xl border border-slate-200 bg-white ${className}`}>
+        <h2 className="flex items-center gap-2 px-3 pt-2.5 text-[11px] font-bold uppercase tracking-wide text-slate-500"><span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-700 text-[10px] text-white">{step}</span>{name}</h2>
+        <div className="px-3 pb-2.5 pt-1.5">{children}</div>
+      </section>
+    );
+  }
 
   const heading = (
     <h2 className={fullScreen ? 'min-w-0 flex-1' : undefined}>
@@ -83,7 +96,7 @@ export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesk
         type="button"
         aria-expanded={shown}
         aria-controls={panel}
-        onClick={() => { if (big) setBig(false); else setOpen(!open); }}
+        onClick={() => { if (big) setBig(false); else if (steps?.single) steps.setActive(isOpen ? 0 : step); else setOpen(!open); }}
         className="flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left transition hover:bg-slate-50"
       >
         <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${shown ? 'bg-orange-700 text-white' : 'bg-slate-100 text-slate-700'}`}>{step}</span>
@@ -91,7 +104,7 @@ export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesk
           <span className="block text-sm font-bold text-slate-900">{name}</span>
           {summary && !shown && <span className="block truncate text-[11px] font-normal text-slate-500">{summary}</span>}
         </span>
-        {!big && <ChevronDown className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />}
+        {!big && <ChevronDown className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />}
       </button>
     </h2>
   );
@@ -105,7 +118,7 @@ export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesk
       aria-label={big ? name : undefined}
       className={big
         ? 'fixed inset-0 z-[70] overflow-auto bg-white'
-        : `overflow-hidden rounded-xl border border-slate-200 bg-white ${open ? '' : 'lg:self-start'} ${className}`}
+        : `overflow-hidden rounded-xl border border-slate-200 bg-white ${isOpen ? '' : 'lg:self-start'} ${className}`}
     >
       {fullScreen ? (
         <div className={`flex items-center gap-2 pr-3 ${big ? 'sticky top-0 z-10 border-b border-slate-200 bg-white' : ''}`}>
