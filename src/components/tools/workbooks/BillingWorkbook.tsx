@@ -60,7 +60,7 @@ export const BillingWorkbook: React.FC = () => {
         <div className="space-y-3">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{t.starters}</p>
           <ChoiceButtons label={t.starters} value={saved.starter} onChange={(v) => { const s = ex.billing.starters[v as StarterId]; change({ starter: v as StarterId, product: s.product, unit: s.unit, defaultQty: String(s.qty) }); }} options={STARTERS.map((id) => ({ value: id, label: ex.billing.starters[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{starter.hint}</p></div>
+          <p className="mt-1 text-xs text-slate-500">{starter.hint}</p></div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <TextField label={t.business} value={saved.business} onChange={(v) => change({ business: v })} placeholder={t.businessPlaceholder} max={70} />
           <TextField label={t.product} value={saved.product} onChange={(v) => change({ product: v })} max={40} />
@@ -76,7 +76,7 @@ export const BillingWorkbook: React.FC = () => {
 
       <MakerSection step={2} title={t.usual} summary={[saved.defaultRate.trim() ? `${region.symbol}${saved.defaultRate.trim()}` : '', saved.defaultQty.trim() ? `${saved.defaultQty.trim()} ${saved.unit.trim()}` : ''].filter(Boolean).join(' · ')} openOnDesktop>
         <div className="space-y-3">
-        <p className="text-[11px] text-slate-500">{t.usualHint}</p>
+        <p className="text-xs text-slate-500">{t.usualHint}</p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <TextField label={t.defaultRate} value={saved.defaultRate} onChange={(v) => change({ defaultRate: v.replace(/[^\d.,]/g, '') })} max={10} hint={t.defaultRateHint} />
           <TextField label={t.defaultQty} value={saved.defaultQty} onChange={(v) => change({ defaultQty: v.replace(/[^\d.,]/g, '') })} max={10} hint={t.defaultQtyHint} />

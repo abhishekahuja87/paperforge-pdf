@@ -142,7 +142,7 @@ export const MenuBoard: React.FC = () => {
             <div className="space-y-4">
               <div role="radiogroup" aria-label="Layout" className="grid grid-cols-3 gap-2">
                 {BOARD_LAYOUTS.map((entry) => (
-                  <label key={entry.id} className={`cursor-pointer rounded-xl border p-2.5 transition ${saved.layout === entry.id ? 'border-orange-500 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
+                  <label key={entry.id} className={`cursor-pointer rounded-xl border p-2.5 transition ${saved.layout === entry.id ? 'border-orange-700 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
                     <input type="radio" name="menu-layout" value={entry.id} checked={saved.layout === entry.id} onChange={() => update({ layout: entry.id })} className="sr-only" />
                     <span className="block text-sm font-bold text-stone-900">{entry.label}</span>
                     <span className="mt-0.5 block text-[11px] leading-4 text-stone-600">{entry.blurb}</span>

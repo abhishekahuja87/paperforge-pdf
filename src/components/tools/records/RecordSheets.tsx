@@ -138,7 +138,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
       case 'list':
         return (
           <label key={field.key} className="block text-xs font-semibold text-slate-700">{field.label}
-            {field.hint && <span className="block text-[11px] font-normal text-slate-500">{field.hint}</span>}
+            {field.hint && <span className="block text-xs font-normal text-slate-500">{field.hint}</span>}
             <textarea rows={4} value={String(value ?? '')} placeholder={field.placeholder} maxLength={(field.max ?? 20) * LIST_CHARS_PER_LINE} onChange={(event) => setValue(field.key, event.target.value)} className={fieldClass} />
           </label>
         );
@@ -183,10 +183,10 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
                       // Same address: just switch the sheet here, without reloading the page.
                       if (item.path === location.pathname) { event.preventDefault(); setActiveId(item.id); setIndex(0); showPreviewSoon('rec-print'); }
                     }}
-                    className={`rounded-lg border px-3 py-2 text-left transition ${def.id === item.id ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+                    className={`rounded-lg border px-3 py-2 text-left transition ${def.id === item.id ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
                     <span className="block text-xs font-bold text-slate-900">{item.label}</span>
-                    <span className="block text-[11px] text-slate-500">{item.hint}</span>
+                    <span className="block text-xs text-slate-500">{item.hint}</span>
                   </Link>
                 );
               })}
@@ -217,7 +217,7 @@ export const RecordSheets: React.FC<{ family: Family; initialId: string }> = ({ 
               <div className="space-y-2">
                 <Slider label="Margin" value={paper.margin} min={4} max={30} step={1} onChange={(margin) => setPaperValue({ margin })} />
                 <Toggle label="Binding edge" checked={Boolean(paper.binding)} onChange={(binding) => setPaperValue({ binding })} hint={landscape ? 'Adds 12 mm at the top for spiral or wire binding' : 'Adds 12 mm on the left for punch holes or a file'} />
-                {paper.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
+                {paper.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
               </div>
             </div>
           </MakerSection>

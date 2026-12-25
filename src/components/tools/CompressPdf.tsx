@@ -173,7 +173,7 @@ export const CompressPdf: React.FC = () => {
                     className={`rounded-xl border p-3 text-left text-xs transition ${mode === value ? 'border-indigo-600 bg-indigo-50/60 ring-1 ring-indigo-600' : 'border-slate-200 bg-white hover:border-slate-300'}`}
                   >
                     <span className="block font-semibold text-slate-800">{title}</span>
-                    <span className="block text-[11px] text-slate-500">{hint}</span>
+                    <span className="block text-xs text-slate-500">{hint}</span>
                   </button>
                 ))}
               </div>
@@ -208,13 +208,13 @@ export const CompressPdf: React.FC = () => {
                         key={`${value}${unit}`}
                         type="button"
                         onClick={() => { setTargetValue(value); setTargetUnit(unit); }}
-                        className={`min-h-9 rounded-lg border px-3 text-xs font-semibold ${targetValue === value && targetUnit === unit ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
+                        className={`min-h-9 rounded-lg border px-3 text-xs font-semibold ${targetValue === value && targetUnit === unit ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
                       >
                         {value} {unit}
                       </button>
                     ))}
                   </div>
-                  <p className="text-[11px] leading-relaxed text-slate-500">
+                  <p className="text-xs leading-relaxed text-slate-500">
                     The tool first tries a lossless clean-up. If the file is still too big, it turns each page into a picture and picks the sharpest quality that fits. Pictures cannot be selected or searched as text, so keep the original if you need the text.
                   </p>
                 </div>
@@ -238,7 +238,7 @@ export const CompressPdf: React.FC = () => {
                       <ShieldCheck className="w-4 h-4 text-indigo-600" />
                       Basic Optimization (Lossless)
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1">
+                    <p className="text-xs text-slate-500 mt-1">
                       Compresses object streams and purges dead dictionary pointers without touching metadata.
                     </p>
                   </button>
@@ -256,7 +256,7 @@ export const CompressPdf: React.FC = () => {
                       <Zap className="w-4 h-4 text-amber-600" />
                       Strong Optimization (Recommended)
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1">
+                    <p className="text-xs text-slate-500 mt-1">
                       Purges bulky XMP metadata, creator footprints, embedded thumbnail caches, and compacts cross-reference tables.
                     </p>
                   </button>
@@ -293,15 +293,15 @@ export const CompressPdf: React.FC = () => {
                 </div>
                 <div className="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
                   <div className="p-2 bg-white/70 rounded-lg border border-emerald-100">
-                    <span className="block text-[10px] text-slate-500">Original</span>
+                    <span className="block text-xs text-slate-500">Original</span>
                     <strong className="text-slate-800">{formatBytes(result.originalSize)}</strong>
                   </div>
                   <div className="p-2 bg-white/70 rounded-lg border border-emerald-100">
-                    <span className="block text-[10px] text-slate-500">Optimized</span>
+                    <span className="block text-xs text-slate-500">Optimized</span>
                     <strong className="text-emerald-700">{formatBytes(result.compressedSize)}</strong>
                   </div>
                   <div className="p-2 bg-white/70 rounded-lg border border-emerald-100">
-                    <span className="block text-[10px] text-slate-500">Saved</span>
+                    <span className="block text-xs text-slate-500">Saved</span>
                     <strong className="text-emerald-700">{formatBytes(result.savedBytes)}</strong>
                   </div>
                 </div>

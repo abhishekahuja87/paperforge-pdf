@@ -47,7 +47,7 @@ export const QuizTab: React.FC = () => {
     setResult(null);
   };
 
-  const chip = (active: boolean) => `min-h-11 rounded-full border px-4 py-2 text-sm font-bold ${active ? 'border-orange-600 bg-orange-600 text-white' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`;
+  const chip = (active: boolean) => `min-h-10 rounded-full border px-4 py-2 text-sm font-bold ${active ? 'border-orange-600 bg-orange-600 text-white' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`;
 
   return (
     <div className="space-y-4">

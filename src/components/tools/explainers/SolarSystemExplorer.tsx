@@ -8,7 +8,7 @@ import {
 } from '../../../lib/space/worlds';
 
 const inputClass = 'mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900';
-const unitButton = (on: boolean) => `min-h-9 rounded-lg border px-3 py-1.5 text-xs font-semibold ${on ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
+const unitButton = (on: boolean) => `min-h-9 rounded-lg border px-3 py-1.5 text-xs font-semibold ${on ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
 const formatDate = (date: Date) => date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
 /** All eight planets side by side, drawn to the same scale. Labels alternate in height so small planets do not overlap. */
@@ -117,7 +117,7 @@ export const SolarSystemExplorer: React.FC = () => {
           </p>
         ) : null;
       })()}
-      <p className="mt-2 text-[11px] text-slate-500">"Copy link" below shares this page with the name, birth date, weight and choices filled in. They are in the link itself, so only send it to people you are happy to know them.</p>
+      <p className="mt-2 text-xs text-slate-500">"Copy link" below shares this page with the name, birth date, weight and choices filled in. They are in the link itself, so only send it to people you are happy to know them.</p>
       <div className="mt-3 rounded-xl border border-slate-200 p-3">
         <h3 className="text-sm font-bold text-slate-900">Save a picture to share</h3>
         {cardReady ? (
@@ -125,8 +125,8 @@ export const SolarSystemExplorer: React.FC = () => {
             <canvas ref={cardRef} className="mx-auto mt-2 w-full max-w-xs rounded-xl border border-slate-200" aria-label={`Picture of ${who || 'your'} age on every planet`} />
             <label className="mt-2 flex min-h-9 items-center gap-2 text-xs font-semibold text-slate-700"><input type="checkbox" checked={showWeight} onChange={(event) => setShowWeight(event.target.checked)} />Show weight on the picture too</label>
             <div className="mt-2 flex flex-wrap gap-2">
-              <button type="button" onClick={saveCard} className="min-h-11 rounded-xl bg-orange-600 px-4 py-2 text-sm font-bold text-white hover:bg-orange-700">Download picture</button>
-              {canShare && <button type="button" onClick={shareCard} className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50">Share picture</button>}
+              <button type="button" onClick={saveCard} className="min-h-10 rounded-lg bg-orange-600 px-4 py-2 text-sm font-bold text-white hover:bg-orange-700">Download picture</button>
+              {canShare && <button type="button" onClick={shareCard} className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50">Share picture</button>}
             </div>
           </>
         ) : <p className="mt-1 text-xs text-slate-600">Enter a date of birth above (and a name if you like) to make a picture with your age on every planet.</p>}
@@ -208,7 +208,7 @@ export const SolarSystemExplorer: React.FC = () => {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-center text-[11px] text-slate-500">Figures are rounded from the NASA planetary fact sheets. Moon counts keep growing as astronomers find more. Everything is worked out in your browser.</p>
+      <p className="mt-3 text-center text-xs text-slate-500">Figures are rounded from the NASA planetary fact sheets. Moon counts keep growing as astronomers find more. Everything is worked out in your browser.</p>
     </section>
   );
 };

@@ -32,14 +32,14 @@ const Seat: React.FC<{ team: Team; index: number; narrow: boolean; dense: boolea
     return (
       <article style={{ borderTopColor: teamColour(index), borderTopWidth: 4 }} className={`min-w-0 rounded-lg border bg-white p-1.5 shadow-sm ${leading ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-300'}`}>
         <div className="flex items-baseline justify-between gap-1">
-          <h3 className="min-w-0 truncate text-[13px] font-extrabold leading-tight text-slate-900">{team.name}{team.manager ? <span className="ml-1 text-[10px] font-semibold text-slate-500">{team.manager}</span> : null}</h3>
-          <span className={`shrink-0 rounded px-1 text-[10px] font-extrabold ${slots > 0 ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-800'}`}>{squad.length}/{squad.length + slots}</span>
+          <h3 className="min-w-0 truncate text-[13px] font-extrabold leading-tight text-slate-900">{team.name}{team.manager ? <span className="ml-1 text-xs font-semibold text-slate-500">{team.manager}</span> : null}</h3>
+          <span className={`shrink-0 rounded px-1 text-xs font-extrabold ${slots > 0 ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-800'}`}>{squad.length}/{squad.length + slots}</span>
         </div>
-        <button type="button" onClick={() => act(placeBid(state, team.id))} disabled={!check.ok} className="mt-0.5 flex min-h-8 w-full items-center justify-center rounded-md border-2 border-orange-500 bg-white px-1 text-[11px] font-bold text-orange-700 hover:bg-orange-50 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-500">
+        <button type="button" onClick={() => act(placeBid(state, team.id))} disabled={!check.ok} className="mt-0.5 flex min-h-8 w-full items-center justify-center rounded-lg border-2 border-orange-500 bg-white px-1 text-xs font-bold text-orange-700 hover:bg-orange-50 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-500">
           {check.ok ? fill(t.bidFor, { price: money(check.price) }) : why}
         </button>
-        <p className="mt-0.5 flex justify-between gap-1 text-[10px] font-semibold text-slate-600"><span>{t.purse} <b className="text-orange-800">{money(purseLeft(state, team.id))}</b></span><span>{t.maxBidShort} <b className="text-slate-900">{money(maxBid(state, team.id))}</b></span></p>
-        <ul className="mt-0.5 grid grid-cols-2 gap-x-1.5 text-[10px] leading-tight">
+        <p className="mt-0.5 flex justify-between gap-1 text-xs font-semibold text-slate-600"><span>{t.purse} <b className="text-orange-800">{money(purseLeft(state, team.id))}</b></span><span>{t.maxBidShort} <b className="text-slate-900">{money(maxBid(state, team.id))}</b></span></p>
+        <ul className="mt-0.5 grid grid-cols-2 gap-x-1.5 text-xs leading-tight">
           {names.map((item) => (
             <li key={item.key} className="flex min-w-0 justify-between gap-0.5 border-b border-slate-100 py-px"><span className="flex min-w-0 items-center gap-1"><span className="truncate font-semibold text-slate-900">{item.name}</span><PositionTag positions={state.positions} set={item.set} /></span><span className="shrink-0 font-bold tabular-nums text-emerald-700">{item.price === null ? t.ret : money(item.price)}</span></li>
           ))}
@@ -50,19 +50,19 @@ const Seat: React.FC<{ team: Team; index: number; narrow: boolean; dense: boolea
   return (
     <article style={{ borderTopColor: teamColour(index), borderTopWidth: 4 }} className={`min-w-0 rounded-xl border bg-white p-2 shadow-sm ${leading ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-300'}`}>
       <div className="flex items-baseline justify-between gap-1">
-        <h3 className="min-w-0 truncate text-sm font-extrabold leading-tight text-slate-900">{team.name}{team.manager ? <span className="block truncate text-[11px] font-semibold text-slate-500">{team.manager}</span> : null}</h3>
-        <span className="shrink-0 text-[11px] font-semibold text-slate-600">{fill(t.slots, { done: squad.length, all: squad.length + slots })}</span>
+        <h3 className="min-w-0 truncate text-sm font-extrabold leading-tight text-slate-900">{team.name}{team.manager ? <span className="block truncate text-xs font-semibold text-slate-500">{team.manager}</span> : null}</h3>
+        <span className="shrink-0 text-xs font-semibold text-slate-600">{fill(t.slots, { done: squad.length, all: squad.length + slots })}</span>
       </div>
       <button type="button" onClick={() => act(placeBid(state, team.id))} disabled={!check.ok} className="mt-1 flex min-h-9 w-full items-center justify-center rounded-lg border-2 border-orange-500 bg-white px-2 text-xs font-bold text-orange-700 hover:bg-orange-50 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-500">
         {check.ok ? fill(t.bidFor, { price: money(check.price) }) : why}
       </button>
       <div className="mt-1 grid grid-cols-3 gap-1 text-center">
-        <div className="rounded-md bg-orange-50 py-0.5"><p className="text-[9px] font-semibold leading-tight text-slate-600">{t.purse}</p><p className="text-sm font-extrabold tabular-nums text-orange-800">{money(purseLeft(state, team.id))}</p></div>
-        <div className="rounded-md bg-slate-50 py-0.5"><p className="text-[9px] font-semibold leading-tight text-slate-600">{t.spent}</p><p className="text-sm font-extrabold tabular-nums text-slate-900">{money(spentBy(state, team.id))}</p></div>
-        <div className="rounded-md bg-slate-50 py-0.5"><p className="text-[9px] font-semibold leading-tight text-slate-600">{t.maxBidShort}</p><p className="text-sm font-extrabold tabular-nums text-slate-900">{money(maxBid(state, team.id))}</p></div>
+        <div className="rounded-lg bg-orange-50 py-0.5"><p className="text-[9px] font-semibold leading-tight text-slate-600">{t.purse}</p><p className="text-sm font-extrabold tabular-nums text-orange-800">{money(purseLeft(state, team.id))}</p></div>
+        <div className="rounded-lg bg-slate-50 py-0.5"><p className="text-[9px] font-semibold leading-tight text-slate-600">{t.spent}</p><p className="text-sm font-extrabold tabular-nums text-slate-900">{money(spentBy(state, team.id))}</p></div>
+        <div className="rounded-lg bg-slate-50 py-0.5"><p className="text-[9px] font-semibold leading-tight text-slate-600">{t.maxBidShort}</p><p className="text-sm font-extrabold tabular-nums text-slate-900">{money(maxBid(state, team.id))}</p></div>
       </div>
       {names.length > 0 ? (
-        <ul className={`mt-1 grid gap-x-2 text-[11px] leading-snug ${narrow ? 'grid-cols-1' : 'grid-cols-2'}`}>
+        <ul className={`mt-1 grid gap-x-2 text-xs leading-snug ${narrow ? 'grid-cols-1' : 'grid-cols-2'}`}>
           {names.map((item) => (
             <li key={item.key} className="flex min-w-0 justify-between gap-1 border-b border-slate-100 py-px">
               <span className="flex min-w-0 items-center gap-1"><span className="truncate font-semibold text-slate-900">{item.name}</span><PositionTag positions={state.positions} set={item.set} /></span>
@@ -70,8 +70,8 @@ const Seat: React.FC<{ team: Team; index: number; narrow: boolean; dense: boolea
             </li>
           ))}
         </ul>
-      ) : <p className="mt-1 text-[11px] text-slate-500">{t.noneYet}</p>}
-      <p className="mt-1">{slots > 0 ? <span className="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-900">{fill(t.toFill, { n: slots })}</span> : <span className="inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-extrabold text-emerald-800">{t.squadFull}</span>}</p>
+      ) : <p className="mt-1 text-xs text-slate-500">{t.noneYet}</p>}
+      <p className="mt-1">{slots > 0 ? <span className="inline-block rounded-lg bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-900">{fill(t.toFill, { n: slots })}</span> : <span className="inline-block rounded-lg bg-emerald-100 px-2 py-0.5 text-xs font-extrabold text-emerald-800">{t.squadFull}</span>}</p>
     </article>
   );
 };
@@ -101,11 +101,11 @@ const Block: React.FC<Common> = ({ state, act }) => {
   return (
     <section aria-label={t.block} className={wrap}>
       <div className="rounded-xl bg-slate-900 p-3 text-white xl:flex xl:flex-col xl:justify-between">
-        <p className="truncate text-[11px] font-bold uppercase tracking-wide text-orange-300">{t.block}{player.set ? ` · ${player.set}` : ''}{state.round === 2 ? ` · ${t.round2}` : ''}</p>
+        <p className="truncate text-xs font-bold uppercase tracking-wide text-orange-300">{t.block}{player.set ? ` · ${player.set}` : ''}{state.round === 2 ? ` · ${t.round2}` : ''}</p>
         <p className="truncate text-2xl font-extrabold leading-tight">{player.name}</p>
         <div className="mt-1 flex items-end justify-between gap-2">
           <div>
-            <p className="text-[11px] text-slate-300">{bids ? t.currentBid : fill(t.startsAt, { price: money(state.settings.base) })}</p>
+            <p className="text-xs text-slate-300">{bids ? t.currentBid : fill(t.startsAt, { price: money(state.settings.base) })}</p>
             <p className="text-4xl font-extrabold leading-none tabular-nums text-orange-300" aria-live="polite">{money(bids ? currentBid(state) : state.settings.base)}</p>
           </div>
           <p className="min-w-0 truncate text-right text-sm font-bold">{leader ? fill(t.leading, { team: teamName(leader) }) : t.noBid}</p>
@@ -114,13 +114,13 @@ const Block: React.FC<Common> = ({ state, act }) => {
       <div className="mt-1.5 rounded-xl border border-slate-200 bg-slate-50 p-2 xl:mt-0">
         <p className="mb-1 text-xs font-extrabold text-slate-900">{t.finish}</p>
         <div className="grid grid-cols-2 gap-1.5">
-          <label className="text-[11px] font-semibold text-slate-700">{t.buyer}
+          <label className="text-xs font-semibold text-slate-700">{t.buyer}
             <select value={buyer} onChange={(event) => { setTeam(event.target.value); setError(''); }} className={`${fieldCls} mt-0.5`}>
               <option value="">{t.pick}</option>
               {state.teams.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
             </select>
           </label>
-          <label className="text-[11px] font-semibold text-slate-700">{t.price}
+          <label className="text-xs font-semibold text-slate-700">{t.price}
             <input type="number" inputMode="numeric" min={state.settings.base} step={state.settings.step} value={price !== '' ? price : String(buyerPrice)} onChange={(event) => { setPrice(event.target.value); setError(''); }} className={`${fieldCls} mt-0.5`} />
           </label>
         </div>
@@ -152,7 +152,7 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
     <div className="grid gap-3  xl:grid-cols-[56px_minmax(0,1fr)]">
       {/* Players by position. On a wide screen this is a narrow strip that opens over the table when the pointer is on it (or when tapped). */}
       <div className="relative min-h-0">
-        <button type="button" onClick={() => act(nextLot(state))} disabled={nothingNext || bids} aria-label={t.nextInOrder} title={t.nextInOrder} className={`hidden xl:flex mb-1.5 min-h-12 w-14 flex-col items-center justify-center gap-0.5 rounded-lg bg-orange-600 text-white hover:bg-orange-700 disabled:opacity-40`}><SkipForward className="h-4 w-4" aria-hidden="true" /><span className="text-[10px] font-bold leading-none">{t.next}</span></button>
+        <button type="button" onClick={() => act(nextLot(state))} disabled={nothingNext || bids} aria-label={t.nextInOrder} title={t.nextInOrder} className={`hidden xl:flex mb-1.5 min-h-12 w-14 flex-col items-center justify-center gap-0.5 rounded-lg bg-orange-600 text-white hover:bg-orange-700 disabled:opacity-40`}><SkipForward className="h-4 w-4" aria-hidden="true" /><span className="text-xs font-bold leading-none">{t.next}</span></button>
         <section
           aria-label={t.players}
           onMouseEnter={() => setOpen(true)}
@@ -174,9 +174,9 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
             </div>
             {sets.length > 1 && (
               <div className="mb-1.5 flex flex-wrap items-center gap-1 px-1" title={t.startWithHelp}>
-                <span className="text-[11px] font-semibold text-slate-600">{t.startWith}:</span>
+                <span className="text-xs font-semibold text-slate-600">{t.startWith}:</span>
                 {sets.map((set, index) => (
-                  <button key={set || 'none'} type="button" onClick={() => change(startWithSet(state, set))} disabled={bids || index === 0} aria-pressed={index === 0} className={`min-h-7 rounded-full border px-2 text-[11px] font-bold ${index === 0 ? 'border-orange-500 bg-orange-50 text-orange-800' : 'border-slate-300 bg-white text-slate-700 hover:border-orange-400'} disabled:opacity-60`}>{set || '—'}</button>
+                  <button key={set || 'none'} type="button" onClick={() => change(startWithSet(state, set))} disabled={bids || index === 0} aria-pressed={index === 0} className={`min-h-7 rounded-full border px-2 text-xs font-bold ${index === 0 ? 'border-orange-700 bg-orange-50 text-orange-800' : 'border-slate-300 bg-white text-slate-700 hover:border-orange-400'} disabled:opacity-60`}>{set || '—'}</button>
                 ))}
               </div>
             )}
@@ -186,7 +186,7 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
                 const left = inSet.filter((item) => item.status === 'pending').length;
                 return (
                   <div key={set || 'none'}>
-                    <p className="sticky top-0 z-10 flex items-center justify-between bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-700"><span>{set || '—'}</span><span className="font-semibold normal-case">{fill(t.left, { n: left })}</span></p>
+                    <p className="sticky top-0 z-10 flex items-center justify-between bg-slate-100 px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-slate-700"><span>{set || '—'}</span><span className="font-semibold normal-case">{fill(t.left, { n: left })}</span></p>
                     <ul className="divide-y divide-slate-100">
                       {inSet.map((item) => {
                         const onBlock = item.id === state.current;
@@ -194,12 +194,12 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
                           <li key={item.id} className={`flex items-center gap-1.5 px-1.5 py-1 ${onBlock ? 'bg-orange-50' : ''}`}>
                             <div className="min-w-0 flex-1">
                               <p className={`truncate text-[13px] font-bold leading-tight ${item.status === 'pending' ? 'text-slate-900' : 'text-slate-500'}`}>{item.name}</p>
-                              <p className={`truncate text-[10px] leading-tight ${item.status === 'sold' ? 'font-semibold text-emerald-700' : 'text-slate-500'}`}>{onBlock ? t.inBidding : statusOf(item)}</p>
+                              <p className={`truncate text-xs leading-tight ${item.status === 'sold' ? 'font-semibold text-emerald-700' : 'text-slate-500'}`}>{onBlock ? t.inBidding : statusOf(item)}</p>
                             </div>
                             {item.status === 'pending' ? (
-                              <button type="button" onClick={() => act(bringToBlock(state, item.id))} disabled={onBlock || bids} title={bids ? t.finishFirst : undefined} className="inline-flex min-h-8 items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 text-xs font-bold text-slate-800 hover:border-orange-400 hover:bg-orange-50 disabled:opacity-40"><Gavel className="h-3 w-3" aria-hidden="true" />{t.bid}</button>
+                              <button type="button" onClick={() => act(bringToBlock(state, item.id))} disabled={onBlock || bids} title={bids ? t.finishFirst : undefined} className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-bold text-slate-800 hover:border-orange-400 hover:bg-orange-50 disabled:opacity-40"><Gavel className="h-3 w-3" aria-hidden="true" />{t.bid}</button>
                             ) : (
-                              <button type="button" onClick={() => act(returnToPool(state, item.id))} disabled={bids} className="min-h-8 rounded-md border border-slate-200 px-2 text-[11px] font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">{t.putBack}</button>
+                              <button type="button" onClick={() => act(returnToPool(state, item.id))} disabled={bids} className="min-h-8 rounded-lg border border-slate-200 px-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">{t.putBack}</button>
                             )}
                           </li>
                         );
@@ -212,7 +212,7 @@ export const LiveTab: React.FC<{ state: AuctionState; change: (next: AuctionStat
             {canStartSecondRound(state) && (
               <div className="mt-2 rounded-lg border border-orange-200 bg-orange-50 p-2">
                 <button type="button" onClick={() => act(startSecondRound(state))} className={`${primary} w-full`}>{t.secondRound}</button>
-                <p className="mt-1 text-[11px] text-slate-600">{t.secondRoundHelp}</p>
+                <p className="mt-1 text-xs text-slate-600">{t.secondRoundHelp}</p>
               </div>
             )}
             {isFinished(state) && <p className="mt-2 rounded-lg bg-emerald-50 p-2 text-xs font-bold text-emerald-800">{t.finished}{needed > 0 ? ` ${fill(t.short, { n: needed })}` : ''}</p>}

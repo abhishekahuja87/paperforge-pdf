@@ -145,21 +145,21 @@ export const ImageCompressor: React.FC = () => {
                   <div key={`${result.file.name}-${index}`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-3">
                     <div className="min-w-0">
                       <p className="truncate text-xs font-semibold text-slate-800">{outputName}</p>
-                      <p className="mt-1 text-[10px] text-slate-500">{result.width} × {result.height} · {formatBytes(result.file.size)} → {formatBytes(result.blob.size)}</p>
-                      <p className={`mt-1 text-[10px] font-semibold ${saved > 0 ? 'text-emerald-700' : 'text-amber-700'}`}>{saved > 0 ? `${percent.toFixed(1)}% smaller (${formatBytes(saved)} saved)` : `${formatBytes(Math.abs(saved))} larger; try lower quality or dimensions`}</p>
+                      <p className="mt-1 text-xs text-slate-500">{result.width} × {result.height} · {formatBytes(result.file.size)} → {formatBytes(result.blob.size)}</p>
+                      <p className={`mt-1 text-xs font-semibold ${saved > 0 ? 'text-emerald-700' : 'text-amber-700'}`}>{saved > 0 ? `${percent.toFixed(1)}% smaller (${formatBytes(saved)} saved)` : `${formatBytes(Math.abs(saved))} larger; try lower quality or dimensions`}</p>
                     </div>
                     <button type="button" onClick={() => downloadBlob(result.blob, outputName)} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"><Download className="h-3.5 w-3.5" /><span lang={i18n.language}>{t('download')}</span></button>
                   </div>
                 );
               })}
-              <p className="flex items-center gap-1.5 text-[10px] text-slate-500"><Check className="h-3.5 w-3.5 text-emerald-600" />Compare sizes above; compression results depend on image content and settings.</p>
+              <p className="flex items-center gap-1.5 text-xs text-slate-500"><Check className="h-3.5 w-3.5 text-emerald-600" />Compare sizes above; compression results depend on image content and settings.</p>
             </div>
           )}
         </div>
         )}
       </div>
 
-      <p className="mt-5 border-t border-slate-100 pt-4 text-center text-[10px] text-slate-400">Processing happens in this browser using canvas. Resizing and lossy formats may reduce visual quality; original files are not changed.</p>
+      <p className="mt-5 border-t border-slate-100 pt-4 text-center text-xs text-slate-400">Processing happens in this browser using canvas. Resizing and lossy formats may reduce visual quality; original files are not changed.</p>
     </section>
   );
 };

@@ -147,14 +147,14 @@ export const Teleprompter: React.FC = () => {
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.script} summary={words > 0 ? ui.words.replace('{words}', String(words)).replace('{time}', readTime) : ui.notAddedYet} openOnDesktop rememberAs="teleprompter-2">
           <div className="space-y-3">
             <textarea value={script} onChange={(event) => update({ script: event.target.value })} rows={8} maxLength={20000} disabled={busy} placeholder={ui.scriptPlaceholder} aria-label={ui.script}
               className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
-            <p className="text-[11px] text-slate-500">{ui.scriptHint}</p>
+            <p className="text-xs text-slate-500">{ui.scriptHint}</p>
             {words > 0 ? <p className="text-xs font-semibold text-slate-800">{ui.words.replace('{words}', String(words)).replace('{time}', readTime)}</p> : <p className="text-xs text-slate-600">{ui.scriptEmpty}</p>}
           </div>
         </MakerSection>
@@ -162,8 +162,8 @@ export const Teleprompter: React.FC = () => {
           <div className="space-y-3">
             <div><label className="block text-xs font-semibold text-slate-700">{ui.speed}: {speed}
                 <input type="range" min={10} max={100} step={5} value={speed} onChange={(event) => update({ speed: Number(event.target.value) })} className="mt-1 w-full accent-orange-700" aria-label={ui.speed} /></label>
-              <div className="flex justify-between text-[11px] text-slate-500"><span>{ui.slow}</span><span>{ui.fast}</span></div>
-              <p className="text-[11px] text-slate-500">{ui.speedHint}</p></div>
+              <div className="flex justify-between text-xs text-slate-500"><span>{ui.slow}</span><span>{ui.fast}</span></div>
+              <p className="text-xs text-slate-500">{ui.speedHint}</p></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p>
               <ChoiceButtons label={ui.size} value={size} onChange={(value) => update({ size: value as SizeId })} options={names(ui.sizes)} /></div>
             <div>
@@ -186,7 +186,7 @@ export const Teleprompter: React.FC = () => {
       panel={(
         <MediaPanel title="Camera">
             <h2 className={heading}>{ui.stage}</h2>
-            <p className="text-[11px] text-slate-500">{ui.stageHint}</p>
+            <p className="text-xs text-slate-500">{ui.stageHint}</p>
             <div ref={stage} className="relative mx-auto overflow-hidden rounded-xl bg-slate-900" style={{ aspectRatio: String(aspect), width: `min(100%, ${75 * aspect}vh)` }}>
               <video ref={video} autoPlay muted playsInline onLoadedMetadata={(event) => { const v = event.currentTarget; if (v.videoWidth && v.videoHeight) setAspect(v.videoWidth / v.videoHeight); }}
                 className={`absolute inset-0 h-full w-full object-cover ${stream ? '' : 'hidden'}`} style={{ transform: camera === 'user' ? 'scaleX(-1)' : undefined }} />

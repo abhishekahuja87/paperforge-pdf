@@ -53,7 +53,7 @@ export const SignatureMaker: React.FC = () => {
         </div>
         <Toggle label="White background instead of see-through" checked={white} onChange={setWhite} hint="Some forms do not accept see-through pictures." />
         <div className="flex flex-wrap items-center gap-3">
-          <button type="button" disabled={!sig} onClick={() => void download()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />Download PNG</button>
+          <button type="button" disabled={!sig} onClick={() => void download()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />Download PNG</button>
           <ShareFileButton className={shareFileLargeClass} getFile={async () => { const made = await makeSignature(); return made ? toFile(made.blob, made.name) : null; }} />
           <Link to="/sign-pdf" className="text-sm font-semibold text-orange-800 underline">Put it on a PDF</Link>
         </div>

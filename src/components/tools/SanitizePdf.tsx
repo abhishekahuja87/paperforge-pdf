@@ -148,7 +148,7 @@ export const SanitizePdf: React.FC = () => {
                   />
                   <div>
                     <span className="text-xs font-semibold text-slate-800 block">Document Info Fields</span>
-                    <p className="text-[11px] text-slate-400">Purges Author, Title, Subject, Keywords, Creator tool, and Producer library.</p>
+                    <p className="text-xs text-slate-400">Purges Author, Title, Subject, Keywords, Creator tool, and Producer library.</p>
                   </div>
                 </label>
 
@@ -161,7 +161,7 @@ export const SanitizePdf: React.FC = () => {
                   />
                   <div>
                     <span className="text-xs font-semibold text-slate-800 block">XMP Stream & Revision History</span>
-                    <p className="text-[11px] text-slate-400">Purges raw XML streams containing edit history, revision IDs, and timestamps.</p>
+                    <p className="text-xs text-slate-400">Purges raw XML streams containing edit history, revision IDs, and timestamps.</p>
                   </div>
                 </label>
 
@@ -174,7 +174,7 @@ export const SanitizePdf: React.FC = () => {
                   />
                   <div>
                     <span className="text-xs font-semibold text-slate-800 block">Application Fingerprints (PieceInfo)</span>
-                    <p className="text-[11px] text-slate-400">Removes hidden Illustrator, InDesign, Word, and Acrobat workspace states.</p>
+                    <p className="text-xs text-slate-400">Removes hidden Illustrator, InDesign, Word, and Acrobat workspace states.</p>
                   </div>
                 </label>
 
@@ -187,7 +187,7 @@ export const SanitizePdf: React.FC = () => {
                   />
                   <div>
                     <span className="text-xs font-semibold text-slate-800 block">Embedded Page Thumbnails</span>
-                    <p className="text-[11px] text-slate-400">Deletes embedded thumbnail streams that may retain unredacted previews.</p>
+                    <p className="text-xs text-slate-400">Deletes embedded thumbnail streams that may retain unredacted previews.</p>
                   </div>
                 </label>
 
@@ -200,7 +200,7 @@ export const SanitizePdf: React.FC = () => {
                   />
                   <div>
                     <span className="text-xs font-semibold text-slate-800 block">JavaScript & Auto-Actions</span>
-                    <p className="text-[11px] text-slate-400">Neutralizes document JavaScript, OpenAction hooks, and button scripts.</p>
+                    <p className="text-xs text-slate-400">Neutralizes document JavaScript, OpenAction hooks, and button scripts.</p>
                   </div>
                 </label>
 
@@ -213,7 +213,7 @@ export const SanitizePdf: React.FC = () => {
                   />
                   <div>
                     <span className="text-xs font-semibold text-slate-800 block">Embedded File Attachments</span>
-                    <p className="text-[11px] text-slate-400">Strips invisible files and packages bundled inside the PDF structure.</p>
+                    <p className="text-xs text-slate-400">Strips invisible files and packages bundled inside the PDF structure.</p>
                   </div>
                 </label>
 
@@ -235,8 +235,8 @@ export const SanitizePdf: React.FC = () => {
                 </span>
               </div>
               <div className="pt-1 space-y-1">
-                <span className="text-[11px] font-semibold text-emerald-900 block">Purged Security Artifacts:</span>
-                <ul className="text-[11px] text-emerald-800 list-disc list-inside space-y-0.5">
+                <span className="text-xs font-semibold text-emerald-900 block">Purged Security Artifacts:</span>
+                <ul className="text-xs text-emerald-800 list-disc list-inside space-y-0.5">
                   {result.itemsRemoved.map((item, idx) => (
                     <li key={idx}>{item}</li>
                   ))}

@@ -50,7 +50,7 @@ export const WorksheetTab: React.FC = () => {
           <button type="button" onClick={() => setTimes(makeSheet(level))} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50"><Shuffle className="h-4 w-4" aria-hidden="true" />New worksheet</button>
           <button type="button" onClick={() => printAs('clock-worksheet', { details: `${level}-${kind}` })} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 py-3 text-sm font-bold text-white hover:bg-orange-800"><Printer className="h-4 w-4" aria-hidden="true" />Print or save as PDF</button><PrintCreditToggle />
         </div>
-        <p className="mt-2 text-[11px] text-slate-500">Print the sheet without answers for the child, and with answers for yourself. In the print window choose "Save as PDF" to keep a copy.</p>
+        <p className="mt-2 text-xs text-slate-500">Print the sheet without answers for the child, and with answers for yourself. In the print window choose "Save as PDF" to keep a copy.</p>
       </div>
 
       <div id="kc-print" className="mx-auto max-w-[794px] rounded-xl border border-slate-300 bg-white p-6 shadow-sm">

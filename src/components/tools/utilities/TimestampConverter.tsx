@@ -62,7 +62,7 @@ export const TimestampConverter: React.FC = () => {
               <label className="block min-w-0 text-xs font-semibold text-slate-700">Unix timestamp
                 <span className="mt-1.5 flex gap-2">
                   <input value={stamp} onChange={(event) => setStamp(event.target.value)} inputMode="numeric" className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2.5 font-mono text-sm text-slate-900" />
-                  <button type="button" onClick={() => setStamp(String(Math.floor(Date.now() / 1000)))} className="min-h-11 shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Use now</button>
+                  <button type="button" onClick={() => setStamp(String(Math.floor(Date.now() / 1000)))} className="min-h-10 shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Use now</button>
                 </span>
               </label>
               <ZoneSelect label="Show in time zone" value={showZone} onChange={setShowZone} />
@@ -80,7 +80,7 @@ export const TimestampConverter: React.FC = () => {
             {reverse ? (
               <div className="grid gap-2 sm:grid-cols-2">
                 {[['Seconds', String(Math.floor(reverse.getTime() / 1000))], ['Milliseconds', String(reverse.getTime())]].map(([label, value]) => (
-                  <div key={label} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2"><div><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{label}</p><p className="font-mono text-sm font-bold">{value}</p></div><CopyButton text={value!} label="Copy" /></div>
+                  <div key={label} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2"><div><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p><p className="font-mono text-sm font-bold">{value}</p></div><CopyButton text={value!} label="Copy" /></div>
                 ))}
               </div>
             ) : <p className="text-xs text-red-700" role="alert">Enter a valid date and time.</p>}

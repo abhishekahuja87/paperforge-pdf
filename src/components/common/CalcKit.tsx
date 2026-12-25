@@ -72,7 +72,7 @@ export const InputGrid: React.FC<{ children: React.ReactNode }> = ({ children })
 /** One result box. The data attributes let the "Share as a picture" button read the results without each calculator describing them again. */
 export const Stat: React.FC<{ label: string; value: string; tone?: 'plain' | 'good' | 'strong' }> = ({ label, value, tone = 'plain' }) => (
   <div data-result-stat="" data-label={label} data-value={value} data-tone={tone} className={`rounded-xl border p-3 ${tone === 'strong' ? 'border-orange-200 bg-orange-50' : tone === 'good' ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-white'}`}>
-    <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{label}</p>
+    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
     <p className={`mt-1 text-lg font-black tracking-tight ${tone === 'strong' ? 'text-orange-800' : tone === 'good' ? 'text-emerald-800' : 'text-slate-900'}`}>{value}</p>
   </div>
 );
@@ -98,11 +98,11 @@ export const SimpleTable: React.FC<{ caption: string; head: string[]; rows: stri
 );
 
 export const Note: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900">{children}</p>
+  <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">{children}</p>
 );
 
 export const CalcFooter: React.FC = () => (
-  <p className="mt-5 border-t border-slate-100 pt-4 text-center text-[10px] text-slate-400">
+  <p className="mt-5 border-t border-slate-100 pt-4 text-center text-xs text-slate-400">
     Results are estimates for planning, not financial, tax or legal advice.
   </p>
 );
@@ -115,11 +115,11 @@ export const SplitBar: React.FC<{ title: string; parts: SplitPart[]; format: (va
   if (total <= 0) return null;
   return (
     <figure className="mt-4" aria-label={title}>
-      <figcaption className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{title}</figcaption>
+      <figcaption className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</figcaption>
       <div className="flex h-3 overflow-hidden rounded-full bg-slate-100" role="img" aria-label={parts.map((part) => `${part.label} ${format(part.value)}`).join(', ')}>
         {parts.map((part) => <span key={part.label} className={part.className} style={{ width: `${(Math.max(0, part.value) / total) * 100}%` }} />)}
       </div>
-      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-600">
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
         {parts.map((part) => (
           <li key={part.label} className="flex items-center gap-1.5">
             <span className={`h-2 w-2 rounded-full ${part.className}`} aria-hidden="true" />

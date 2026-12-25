@@ -4,7 +4,7 @@ import { Check, Ellipsis, Flag, Lightbulb, Link2, Share2 } from 'lucide-react';
 import { copyText } from '../../lib/browserTools';
 import { toolbarButton } from '../../lib/ui/controls';
 
-const item = 'flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13px] font-medium text-stone-700 outline-none transition hover:bg-stone-100 hover:text-stone-900 focus-visible:bg-stone-100 focus-visible:text-stone-900';
+const item = 'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium text-stone-700 outline-none transition hover:bg-stone-100 hover:text-stone-900 focus-visible:bg-stone-100 focus-visible:text-stone-900';
 const icon = 'h-4 w-4 shrink-0 text-stone-400';
 
 /**

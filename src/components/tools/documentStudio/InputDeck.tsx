@@ -61,7 +61,7 @@ export const InputDeck: React.FC<InputDeckProps> = ({ addFiles, applyPageRange, 
                     <div className="h-px flex-1 bg-indigo-200" />
                     <div className="min-w-0 text-right">
                       <p className="truncate text-xs font-bold text-slate-700" title={source.fileName}>{source.fileName}</p>
-                      <p className="text-[10px] text-slate-400">{sourceTypeLabel(source.kind)} · {sourcePages.length} page{sourcePages.length === 1 ? '' : 's'}{source.isEncrypted ? ' · password-protected' : ''}</p>
+                      <p className="text-xs text-slate-400">{sourceTypeLabel(source.kind)} · {sourcePages.length} page{sourcePages.length === 1 ? '' : 's'}{source.isEncrypted ? ' · password-protected' : ''}</p>
                     </div>
                   </div>
                   {sourcePages.length > 0 && (
@@ -76,7 +76,7 @@ export const InputDeck: React.FC<InputDeckProps> = ({ addFiles, applyPageRange, 
                         />
                         Select all
                       </label>
-                      <label className="min-w-[150px] flex-1 text-[10px] font-semibold text-slate-600">
+                      <label className="min-w-[150px] flex-1 text-xs font-semibold text-slate-600">
                         Page range
                         <input
                           value={pageRanges[source.id] ?? ''}
@@ -97,7 +97,7 @@ export const InputDeck: React.FC<InputDeckProps> = ({ addFiles, applyPageRange, 
                         />
                       </label>
                       <button type="button" onClick={() => applyPageRange(source.id)} className="h-9 rounded-lg border border-indigo-200 bg-white px-3 text-xs font-semibold text-indigo-700 hover:bg-indigo-50">{ui.applyRange}</button>
-                      {pageRangeErrors[source.id] && <p role="alert" className="w-full text-[10px] text-red-600">{pageRangeErrors[source.id]}</p>}
+                      {pageRangeErrors[source.id] && <p role="alert" className="w-full text-xs text-red-600">{pageRangeErrors[source.id]}</p>}
                     </div>
                   )}
                 </div>
@@ -113,11 +113,11 @@ export const InputDeck: React.FC<InputDeckProps> = ({ addFiles, applyPageRange, 
                             <img src={page.thumbnailUrl} alt={`${page.sourceName} page ${page.originalPageNumber}`} loading="lazy" className="max-h-full max-w-full object-contain shadow-sm" />
                           </div>
                           <div className="flex min-w-0 items-center justify-between gap-2">
-                            <span className="truncate text-[10px] font-semibold text-slate-700">{page.sourceName}</span>
+                            <span className="truncate text-xs font-semibold text-slate-700">{page.sourceName}</span>
                             <span className="shrink-0 rounded bg-white px-1.5 py-0.5 text-[9px] text-slate-500">Page {page.originalPageNumber}</span>
                           </div>
-                          {isSelected && <span className="mt-2 inline-flex items-center gap-1 self-start rounded-full bg-indigo-600 px-2 py-1 text-[10px] font-bold text-white"><Check className="h-3 w-3" />Page {sequenceNumber} in Output</span>}
-                          <button type="button" onClick={() => setSourcePreviewPageId(page.id)} className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[10px] font-semibold text-slate-600 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"><ZoomIn className="h-3.5 w-3.5" />{ui.zoomPreview}</button>
+                          {isSelected && <span className="mt-2 inline-flex items-center gap-1 self-start rounded-full bg-indigo-600 px-2 py-1 text-xs font-bold text-white"><Check className="h-3 w-3" />Page {sequenceNumber} in Output</span>}
+                          <button type="button" onClick={() => setSourcePreviewPageId(page.id)} className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"><ZoomIn className="h-3.5 w-3.5" />{ui.zoomPreview}</button>
                         </article>
                       );
                     })}

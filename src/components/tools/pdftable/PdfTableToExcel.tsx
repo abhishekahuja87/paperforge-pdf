@@ -80,9 +80,9 @@ export const PdfTableToExcel: React.FC = () => {
     <div className="min-w-0">
       {passwordDialog}
       <MediaStartCard>
-        <p className="text-[11px] text-slate-500">{ui.fileHint}</p>
+        <p className="text-xs text-slate-500">{ui.fileHint}</p>
         <FileDropZone accept=".pdf,application/pdf" showSample={false} onFiles={(files) => { void openWithPassword(files[0]).then((opened) => { if (opened) void open(opened.file, opened.password); }); }} />
-        <div className="flex flex-wrap items-center gap-2"><button type="button" onClick={() => void trySample()} className={buttonClass}>{ui.trySample}</button><span className="text-[11px] text-slate-500">{ui.sampleNote}</span></div>
+        <div className="flex flex-wrap items-center gap-2"><button type="button" onClick={() => void trySample()} className={buttonClass}>{ui.trySample}</button><span className="text-xs text-slate-500">{ui.sampleNote}</span></div>
       </MediaStartCard>
     </div>
   );
@@ -94,7 +94,7 @@ export const PdfTableToExcel: React.FC = () => {
           <MakerSection step={1} title={ui.start} openAlways>
             <div className="space-y-3">
             <ChoiceButtons label={ui.starters} value={starter} onChange={(value) => pickStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
-            <p className="text-[11px] text-slate-500">{starter ? starters[starter].hint : ui.startersHint}</p>
+            <p className="text-xs text-slate-500">{starter ? starters[starter].hint : ui.startersHint}</p>
             </div>
           </MakerSection>
           <MakerSection step={2} title={ui.file} openAlways>
@@ -114,7 +114,7 @@ export const PdfTableToExcel: React.FC = () => {
                 <Toggle label={ui.joinWrapped} hint={ui.joinHint} checked={options.joinWrapped} onChange={(value) => change({ joinWrapped: value })} />
                 <Toggle label={ui.skipIntro} hint={ui.skipHint} checked={options.skipIntro} onChange={(value) => change({ skipIntro: value })} />
                 <Toggle label={ui.numbers} hint={ui.numbersHint} checked={options.numbers} onChange={(value) => change({ numbers: value })} />
-                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={output} onChange={(value) => { result.clear(); setOutput(value as OutputId); }} options={[{ value: 'xlsx', label: ui.outputs.xlsx }, { value: 'csv', label: ui.outputs.csv }]} /><p className="mt-1 text-[11px] text-slate-500">{ui.outputHint}</p></div>
+                <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={output} onChange={(value) => { result.clear(); setOutput(value as OutputId); }} options={[{ value: 'xlsx', label: ui.outputs.xlsx }, { value: 'csv', label: ui.outputs.csv }]} /><p className="mt-1 text-xs text-slate-500">{ui.outputHint}</p></div>
               </div>
             </MakerSection>
           )}
@@ -126,13 +126,13 @@ export const PdfTableToExcel: React.FC = () => {
               <>
               <p className="text-xs font-semibold text-slate-800">{ui.summary.replace('{rows}', String(table.rows)).replace('{columns}', String(table.columns)).replace('{pages}', String(table.pages))}</p>
               {!table.foundColumns && <Note>{ui.noTable}</Note>}
-              {!options.merge && table.sheets.length > 1 && <p className="text-[11px] text-slate-500">{ui.sheetsNote.replace('{sheets}', String(table.sheets.length))}</p>}
+              {!options.merge && table.sheets.length > 1 && <p className="text-xs text-slate-500">{ui.sheetsNote.replace('{sheets}', String(table.sheets.length))}</p>}
               <div className="max-h-96 overflow-auto rounded-xl border border-slate-200">{previewTable}</div>
-              <p className="text-[11px] text-slate-500">{ui.previewHint}</p>
+              <p className="text-xs text-slate-500">{ui.previewHint}</p>
               <MainActionButton onClick={() => void save()}><FileText className="h-5 w-5" aria-hidden="true" />{ui.make.replace('{type}', output === 'xlsx' ? 'Excel' : 'CSV')}</MainActionButton>
               {result.result && <SaveResult href={result.result.url} name={result.result.name} label={ui.ready} saveLabel={result.result.key === 'csv' ? ui.saveCsv : ui.saveXlsx} detail={result.result.detail} />}
               {result.result && <StartOverButton onClick={reset}>{ui.another}</StartOverButton>}
-              <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
+              <p className="text-xs text-slate-500">{ui.notSaved}</p>
               </>
             )}
           </MediaPanel>

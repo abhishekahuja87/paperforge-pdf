@@ -12,11 +12,8 @@ import { SheetPreview } from './SheetPreview';
 import { Slider, Toggle } from '../../common/PanelKit';
 import { LINE_LABEL, LinePicker, StylePicker, choiceButton } from './StylePicker';
 import { MakerSection } from '../../common/MakerSection';
-import { PINNED_COLUMN, PINNED_PREVIEW_HEIGHT, usePinnedPreview } from '../../../lib/ui/pageWidth';
-import { usePinnedPreviewTop } from '../../../lib/ui/usePinnedPreviewTop';
-import { useFocusMode } from '../../../lib/focusMode';
 import { optionsColumn } from '../../common/MakerColumns';
-import { MakerActions, MakerPreview, PREVIEW_HEIGHT, iconButton, joinedIconButton } from '../../common/MakerPreview';
+import { MakerActions, MakerPreview, PREVIEW_HEIGHT, joinedIconButton } from '../../common/MakerPreview';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { kindLinkState, showPreviewSoon, useShowPreviewOnArrival } from '../../../lib/ui/makerScroll';
@@ -79,11 +76,6 @@ interface Carry { style: PaperStyle; page: PaperSettings['page']; pages: number;
 /** One paper maker. Every paper style has an address; picking a style goes to its address, and the heading, guide and FAQ on the page match it. */
 export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialStyle }) => {
   const location = useLocation();
-  // Pinned preview layout on a computer (see pageWidth.ts): the preview stays in place from the top of the page to the end.
-  const pinned = usePinnedPreview();
-  const previewColumn = useRef<HTMLDivElement>(null);
-  const { active: focusOn } = useFocusMode();
-  usePinnedPreviewTop(previewColumn, pinned, focusOn);
   const arrivedByLink = typeof window !== 'undefined' && decodeShare(window.location.hash) !== null;
   // Page size, colour, font, line weight, binding and header are kept in this browser; a shared link always wins.
   const [settings, setSettings, clearLook] = useSavedLook<PaperSettings, (typeof LOOK_KEYS)[number]>('mdu_saved_paper_look_v1', () => {
@@ -362,32 +354,31 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
           ]} />
         </div>
 
-        <div ref={previewColumn} className={`order-1 min-w-0 lg:order-2 ${pinned ? PINNED_COLUMN : ''}`}>
+        <div className="order-1 min-w-0 lg:order-2">
           <MakerPreview
             size={sizeLabel}
             controls={hasBackSide(settings) ? (
               <span className="flex gap-1" role="group" aria-label="Preview side">
-                {(['front', 'back'] as const).map((value) => <button key={value} type="button" aria-pressed={side === value} onClick={() => setSide(value)} className={`h-8 rounded-md border px-2 text-xs font-semibold ${side === value ? 'border-orange-400 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{value === 'front' ? 'Front' : 'Back'}</button>)}
+                {(['front', 'back'] as const).map((value) => <button key={value} type="button" aria-pressed={side === value} onClick={() => setSide(value)} className={`h-8 rounded-lg border px-2 text-xs font-semibold ${side === value ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{value === 'front' ? 'Front' : 'Back'}</button>)}
               </span>
             ) : undefined}
             actions={(
               <MakerActions
-                joined={pinned}
                 onDownload={() => void download()}
                 busy={busy}
                 pages={settings.pages}
                 onPrint={() => printAs('paper', { details: `${settings.style}-${settings.page}${settings.pages > 1 ? `-${settings.pages}pages` : ''}` })}
-                share={<ShareFileButton iconOnly className={pinned ? joinedIconButton : iconButton} getFile={async () => { const { blob, name } = await makePdf(); return toFile(blob, name); }} />}
+                share={<ShareFileButton iconOnly className={joinedIconButton} getFile={async () => { const { blob, name } = await makePdf(); return toFile(blob, name); }} />}
               />
             )}
-            extras={<><PrintCreditToggle compact /><ClearSavedButton compact slim={pinned} onClear={() => { clearLook(); setSettings(forStyle(DEFAULT_SETTINGS, initialStyle ?? DEFAULT_SETTINGS.style)); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
+            extras={<><PrintCreditToggle compact /><ClearSavedButton compact slim onClear={() => { clearLook(); setSettings(forStyle(DEFAULT_SETTINGS, initialStyle ?? DEFAULT_SETTINGS.style)); setMessage(''); }} />{message && <p role="status" className="w-full text-xs text-slate-700">{message}</p>}</>}
             fullView={<SheetPreview sheet={sheet} id="paper-full" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} fitHeight="calc(100vh - 4.5rem)" />}
           >
             {/* Pinned: the sheet sits on a light grey desk as tall as the preview area (PINNED_PREVIEW_HEIGHT), so a
                 landscape page is centred in it and the panel keeps the same height instead of ending halfway down. */}
-            <div className={pinned ? 'lg:flex lg:min-h-[calc(100vh-17.125rem)] lg:items-center lg:rounded-lg lg:bg-slate-100 print:contents' : ''}>
+            <div className="lg:flex lg:min-h-[calc(100vh-17.125rem)] lg:items-center lg:rounded-lg lg:bg-slate-100 print:contents">
             <div id="paper-print" className="mx-auto w-full max-w-xl">
-              <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} desktopHeight={pinned ? PINNED_PREVIEW_HEIGHT : PREVIEW_HEIGHT} />
+              <SheetPreview sheet={sheet} id="paper-svg" pageLabel={`Page ${settings.startPage + (side === 'back' ? 1 : 0)}`} desktopHeight={PREVIEW_HEIGHT} />
             </div>
             </div>
           </MakerPreview>

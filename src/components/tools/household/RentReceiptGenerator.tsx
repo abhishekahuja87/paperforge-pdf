@@ -46,7 +46,7 @@ const Field: React.FC<{ label: string; value: string; onChange: (value: string) 
   <label className="block text-xs font-semibold text-slate-700">
     {label}
     <input type={type} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} className={fieldClass} />
-    {hint && <span className="mt-1 block text-[11px] font-normal text-slate-500">{hint}</span>}
+    {hint && <span className="mt-1 block text-xs font-normal text-slate-500">{hint}</span>}
   </label>
 );
 

@@ -39,7 +39,7 @@ const initial = (t: TemplateDef): State => ({
 const Tick: React.FC<{ label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }> = ({ label, hint, checked, onChange }) => (
   <label className="flex items-start gap-2 text-xs font-semibold text-slate-700">
     <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 h-4 w-4 accent-orange-600" />
-    <span>{label}{hint && <span className="block text-[11px] font-normal text-slate-500">{hint}</span>}</span>
+    <span>{label}{hint && <span className="block text-xs font-normal text-slate-500">{hint}</span>}</span>
   </label>
 );
 
@@ -112,7 +112,7 @@ export const TemplateMaker: React.FC<{ template: TemplateDef }> = ({ template })
 
           <MakerSection step={3} title={c.sections} summary={c.sectionsSummary.replace('{n}', String(ticked)).replace('{total}', String(template.sections.length))} openOnDesktop>
             <div className="space-y-3">
-              <p className="text-[11px] text-slate-500">{c.sectionsIntro}</p>
+              <p className="text-xs text-slate-500">{c.sectionsIntro}</p>
               <div className="flex flex-wrap gap-2"><button type="button" onClick={() => setAll(true)} className={buttonClass}>{c.all}</button><button type="button" onClick={() => setAll(false)} className={buttonClass}>{c.none}</button></div>
               <ul className="space-y-2">
                 {template.sections.map((s) => (

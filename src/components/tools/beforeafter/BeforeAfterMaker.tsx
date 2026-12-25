@@ -150,12 +150,12 @@ export const BeforeAfterMaker: React.FC = () => {
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.photos} summary={labelOf(ui.reveals, options.reveal)} openOnDesktop rememberAs="beforeafter-2">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.photosHint}</p>
+            <p className="text-xs text-slate-500">{ui.photosHint}</p>
             <div className="grid grid-cols-2 gap-3">{picker('before', before)}{picker('after', after)}</div>
             <button type="button" onClick={addSample} disabled={making} className={buttonClass}>{ui.sampleButton}</button>
             {photoMessage && <Note>{photoMessage}</Note>}
@@ -181,7 +181,7 @@ export const BeforeAfterMaker: React.FC = () => {
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
                   <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => change({ quality: value === '720' ? 720 : 1080 })} options={names(ui.qualities)} /></div>
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.music}</p>
-                  <p className="mb-2 text-[11px] text-slate-500">{ui.musicHint}</p>
+                  <p className="mb-2 text-xs text-slate-500">{ui.musicHint}</p>
                   <div className="flex flex-wrap gap-2">
                     <label className={`${buttonClass} cursor-pointer`}><Music className="h-4 w-4" aria-hidden="true" />{ui.addMusic}
                       <input type="file" accept="audio/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addMusic(file); }} /></label>

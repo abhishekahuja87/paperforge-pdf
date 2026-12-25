@@ -66,7 +66,7 @@ function formatDate(date: Date): string {
 
 const smallControl = 'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-45';
 const iconControl = 'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800 disabled:opacity-30';
-const tinyField = 'w-full rounded-md border border-slate-200 px-2 py-1.5 text-xs text-slate-800 focus:border-orange-400 focus:outline-none';
+const tinyField = 'w-full rounded-lg border border-slate-200 px-2 py-1.5 text-xs text-slate-800 focus:border-orange-400 focus:outline-none';
 const checkRow = 'flex items-center gap-2 self-end pb-2 text-xs font-semibold text-slate-700';
 const clockPositionPreview: Record<ClockPosition, string> = { 'top-left': 'left-1.5 top-1.5', 'top-right': 'right-1.5 top-1.5', 'bottom-left': 'bottom-6 left-1.5', 'bottom-right': 'bottom-6 right-1.5' };
 const selectClass = 'mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-100';
@@ -396,7 +396,7 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
           )}
 
           {wakeLockMessage && (
-            <div role="status" className="absolute left-1/2 top-3 z-20 max-w-[85%] -translate-x-1/2 rounded-lg bg-black/65 px-3 py-2 text-center text-[11px] text-white shadow backdrop-blur-sm sm:top-5 sm:text-xs">
+            <div role="status" className="absolute left-1/2 top-3 z-20 max-w-[85%] -translate-x-1/2 rounded-lg bg-black/65 px-3 py-2 text-center text-xs text-white shadow backdrop-blur-sm sm:top-5 sm:text-xs">
               {wakeLockMessage}
             </div>
           )}
@@ -469,7 +469,7 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
                 <button type="button" className={`${smallControl} text-rose-700 hover:bg-rose-50`} onClick={clearSlides}><Trash2 className="h-4 w-4" aria-hidden="true" />Clear</button>
               </div>
               {/* What the last action did, as a quiet line in the playlist (the other tools have no coloured banners). */}
-              <p role="status" aria-live="polite" className="mt-1.5 text-[11px] text-stone-500 empty:hidden">{notice}</p>
+              <p role="status" aria-live="polite" className="mt-1.5 text-xs text-stone-500 empty:hidden">{notice}</p>
               {/* One small row per slide: thumbnail, name and remove; Show, preview, order and seconds; then the caption. It fits a phone. */}
               <ol className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-1.5 xl:grid-cols-2">
                 {slides.map((slide, index) => {
@@ -481,18 +481,18 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
                           <img src={slide.imageDataUrl} alt={`Slide ${index + 1}: ${slide.title}`} className="h-full w-full object-contain" />
                           <span className="absolute left-0.5 top-0.5 rounded bg-black/65 px-1 text-[9px] font-semibold leading-tight text-white">{index + 1}</span>
                         </button>
-                        <p className="line-clamp-2 min-w-0 flex-1 break-all text-[11px] font-bold leading-snug text-slate-800" title={`${slide.sourceName} · ${slide.title}`}>{slide.sourceName}<span className="font-normal text-slate-500"> · {slide.sourceKind === 'pdf' || slide.sourceKind === 'docx' ? `page ${slide.pageNumber}` : slide.sourceKind === 'pptx' ? `slide ${slide.pageNumber}` : 'image'}</span></p>
+                        <p className="line-clamp-2 min-w-0 flex-1 break-all text-xs font-bold leading-snug text-slate-800" title={`${slide.sourceName} · ${slide.title}`}>{slide.sourceName}<span className="font-normal text-slate-500"> · {slide.sourceKind === 'pdf' || slide.sourceKind === 'docx' ? `page ${slide.pageNumber}` : slide.sourceKind === 'pptx' ? `slide ${slide.pageNumber}` : 'image'}</span></p>
                         <button type="button" aria-label={`Remove slide ${index + 1}`} className={`${iconControl} hover:bg-rose-50 hover:text-rose-600`} onClick={() => removeSlide(slide.id)}><X className="h-4 w-4" /></button>
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-x-1 gap-y-1">
-                        <label className="mr-1 flex items-center gap-1 text-[11px] font-semibold text-slate-700">
+                        <label className="mr-1 flex items-center gap-1 text-xs font-semibold text-slate-700">
                           <input type="checkbox" checked={slide.included} onChange={(event) => updateSlide(slide.id, { included: event.target.checked })} className="h-4 w-4 accent-orange-700" />
                           Show
                         </label>
                         <button type="button" aria-label={`Preview slide ${index + 1} full screen`} title="Preview full screen" className={iconControl} onClick={() => setZoomed(slide)}><Eye className="h-4 w-4" /></button>
                         <button type="button" aria-label={`Move slide ${index + 1} up`} className={iconControl} disabled={index === 0} onClick={() => moveSlide(index, -1)}><ArrowUp className="h-4 w-4" /></button>
                         <button type="button" aria-label={`Move slide ${index + 1} down`} className={iconControl} disabled={index === slides.length - 1} onClick={() => moveSlide(index, 1)}><ArrowDown className="h-4 w-4" /></button>
-                        <label className="ml-auto flex items-center gap-1 text-[11px] text-slate-500" title={ui.blankUsesTheDefaultSet}>
+                        <label className="ml-auto flex items-center gap-1 text-xs text-slate-500" title={ui.blankUsesTheDefaultSet}>
                           <input aria-label={`Seconds for slide ${index + 1}`} type="number" min={0} max={86400} step={1} value={slide.durationSeconds ?? ''} onChange={(event) => updateSlide(slide.id, { durationSeconds: event.target.value === '' ? null : Math.max(0, Math.min(86400, Number(event.target.value))) })} placeholder={String(defaultDuration)} className={`${tinyField} w-14`} />
                           sec
                         </label>
@@ -560,29 +560,29 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
           <div className="order-1 min-w-0 lg:order-2">
             {zoomed && <SlideModal slide={zoomed} background={background} fitMode={fitMode} onClose={closeZoom} />}
             <MakerPreview
-              controls={previewSlide ? <button type="button" onClick={() => setZoomed(previewSlide)} aria-label="Full screen" title="See this slide full screen" className="inline-flex h-8 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"><Eye className="h-3.5 w-3.5" aria-hidden="true" /><span className="hidden sm:inline">Full screen</span></button> : undefined}
+              controls={previewSlide ? <button type="button" onClick={() => setZoomed(previewSlide)} aria-label="Full screen" title="See this slide full screen" className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"><Eye className="h-3.5 w-3.5" aria-hidden="true" /><span className="hidden sm:inline">Full screen</span></button> : undefined}
               size={previewSlide ? previewSlide.title : 'No slide included'}
               page={{ index: Math.min(previewIndex, Math.max(0, includedSlides.length - 1)), count: includedSlides.length, onChange: setPreviewIndex }}
               actions={(
-                <button type="button" onClick={startShow} disabled={slideCount === 0 || processing} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:cursor-not-allowed disabled:opacity-50">
-                  <Play className="h-5 w-5" aria-hidden="true" />Start show<span className="rounded-full bg-white/20 px-1.5 text-[11px] font-semibold">{slideCount} {slideCount === 1 ? 'slide' : 'slides'}</span>
+                <button type="button" onClick={startShow} disabled={slideCount === 0 || processing} className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:cursor-not-allowed disabled:opacity-50">
+                  <Play className="h-5 w-5" aria-hidden="true" />Start show<span className="rounded-full bg-white/20 px-1.5 text-xs font-semibold">{slideCount} {slideCount === 1 ? 'slide' : 'slides'}</span>
                 </button>
               )}
               extras={wakeLockMessage ? <p role="status" className="text-xs text-amber-700">{wakeLockMessage}</p> : undefined}
             >
               {/* The chosen slide as it will look on the screen: background, fit, caption, clock and slide number. */}
-              <div className="relative mx-auto aspect-video w-full overflow-hidden rounded-md" style={{ backgroundColor: background }}>
+              <div className="relative mx-auto aspect-video w-full overflow-hidden rounded-lg" style={{ backgroundColor: background }}>
                 {previewSlide ? <img src={previewSlide.imageDataUrl} alt={previewSlide.caption || previewSlide.title} className="h-full w-full" style={{ objectFit: fitMode }} /> : <p className="flex h-full items-center justify-center px-4 text-center text-xs text-white/70">Tick Show on at least one slide.</p>}
-                {previewSlide?.caption && <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2 pt-5 text-center text-[11px] font-semibold text-white">{previewSlide.caption}</div>}
+                {previewSlide?.caption && <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2 pt-5 text-center text-xs font-semibold text-white">{previewSlide.caption}</div>}
                 {(showClock || showDate) && (
                   <div className={`pointer-events-none absolute rounded bg-black/55 px-1.5 py-1 text-right text-white ${clockPositionPreview[clockPosition]}`}>
-                    {showClock && <div className="text-[11px] font-semibold tabular-nums">{formatTime(now, use24Hour)}</div>}
+                    {showClock && <div className="text-xs font-semibold tabular-nums">{formatTime(now, use24Hour)}</div>}
                     {showDate && <div className="text-[8px]">{formatDate(now)}</div>}
                   </div>
                 )}
                 {showSlideCounter && previewSlide && <div className="pointer-events-none absolute bottom-1.5 left-1.5 rounded-full bg-black/55 px-1.5 text-[9px] font-semibold text-white">{Math.min(previewIndex, includedSlides.length - 1) + 1} / {includedSlides.length}</div>}
               </div>
-              <p className="text-[11px] text-slate-500">{previewSlide ? `${previewSlide.durationSeconds === 0 ? 'Waits for a tap' : `Shows for ${previewSlide.durationSeconds ?? defaultDuration} seconds`}` : ''}</p>
+              <p className="text-xs text-slate-500">{previewSlide ? `${previewSlide.durationSeconds === 0 ? 'Waits for a tap' : `Shows for ${previewSlide.durationSeconds ?? defaultDuration} seconds`}` : ''}</p>
             </MakerPreview>
           </div>
         </div>

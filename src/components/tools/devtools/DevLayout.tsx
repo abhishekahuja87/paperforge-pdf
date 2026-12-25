@@ -3,6 +3,7 @@ import { Check, Clipboard } from 'lucide-react';
 import { copyText } from '../../../lib/browserTools';
 import { FullScreenButton, LargeView } from '../../common/LargeView';
 import { STICKY_TOP } from '../../common/MakerPreview';
+import { PinnedPanel } from '../../common/PinnedPanel';
 
 /**
  * The layout of the developer and data tools, the same idea as the printable makers and display tools: numbered input
@@ -37,11 +38,11 @@ interface PanelProps {
 export const ResultPanel: React.FC<PanelProps> = ({ title = 'Live result', status, error, children, actions, extras, large, largeTitle }) => {
   const [big, setBig] = useState(false);
   return (
-  <div className="lg:h-full">
-    <div className={`space-y-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky ${STICKY_TOP} lg:z-10`}>
-      <div className="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-600">
+  <PinnedPanel>
+    <div className={`space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm lg:sticky ${STICKY_TOP} lg:z-10 print:static`}>
+      <div className="flex min-h-9 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
         <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-emerald-700">
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600 motion-safe:animate-pulse" />
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600" />
           {title}
         </span>
         <span className="ml-auto flex items-center gap-2">{status && <span role="status" aria-live="polite" className="text-right">{status}</span>}{large && <FullScreenButton onClick={() => setBig(true)} />}</span>
@@ -52,21 +53,21 @@ export const ResultPanel: React.FC<PanelProps> = ({ title = 'Live result', statu
       {extras}
     </div>
     {big && large && <LargeView title={largeTitle ?? title} onClose={() => setBig(false)}>{large}</LargeView>}
-  </div>
+  </PinnedPanel>
   );
 };
 
 /** A read-only block of output text that scrolls inside the panel. */
 export const OutputBox: React.FC<{ value: string; placeholder?: string; label: string; mono?: boolean; tall?: boolean }> = ({ value, placeholder = 'The result will appear here.', label, mono = true, tall = false }) => (
-  <pre aria-label={label} tabIndex={0} className={`overflow-auto whitespace-pre-wrap break-words rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-800 ${mono ? 'font-mono' : 'font-sans text-sm'} ${tall ? 'min-h-48 max-h-[calc(100vh-16rem)]' : 'max-h-[50vh]'}`}>
+  <pre aria-label={label} tabIndex={0} className={`overflow-auto whitespace-pre-wrap break-words rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-800 ${mono ? 'font-mono' : 'font-sans text-sm'} ${tall ? 'min-h-48 max-h-[calc(100vh-17rem)]' : 'max-h-[50vh]'}`}>
     {value || <span className="font-sans text-slate-400">{placeholder}</span>}
   </pre>
 );
 
 /** The main button of the panel (Copy, Generate), full width. */
-export const panelMain = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white shadow-sm hover:bg-orange-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500';
+export const panelMain = 'inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white shadow-sm hover:bg-orange-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500';
 /** A second button beside it (Save, Download). */
-export const panelSecond = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-orange-300 bg-white px-4 text-sm font-bold text-orange-800 hover:bg-orange-50 disabled:opacity-50';
+export const panelSecond = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50';
 
 /** The white card that holds a start screen (choose a file or paste), the same card as the PDF tools. */
 export const StartCard: React.FC<{ children: React.ReactNode }> = ({ children }) => (

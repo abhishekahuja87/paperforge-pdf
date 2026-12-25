@@ -134,7 +134,7 @@ export const GrayscalePdf: React.FC = () => {
         panel={(
           <MediaPanel title="Live preview" large={previewReady ? <CanvasCopy source={preview} label="Page 1 after conversion" /> : undefined} largeTitle="Page 1 as it will look">
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-2">
-              <p className="mb-1 text-[11px] font-semibold text-slate-700">Page 1 as it will look{!previewReady ? ' (loading…)' : ''}</p>
+              <p className="mb-1 text-xs font-semibold text-slate-700">Page 1 as it will look{!previewReady ? ' (loading…)' : ''}</p>
               <canvas ref={preview} role="img" aria-label="Preview of page 1 after conversion" className="mx-auto block max-h-80 w-auto max-w-full rounded border border-slate-200 bg-white" />
             </div>
           {pdf.source && (!saved.result || outdated) && <MainActionButton onClick={() => void run()} busy={busy} busyLabel={progress || 'Working...'}>Convert to {mode === 'gray' ? 'grey' : 'black and white'}</MainActionButton>}

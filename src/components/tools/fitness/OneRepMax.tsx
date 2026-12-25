@@ -52,7 +52,7 @@ export const OneRepMax: React.FC = () => {
             head={['Share of max', 'Weight', 'Usual reps', 'Plates each side']}
             rows={result.rows.map((row) => { const load = loadFor(row.load); return [`${row.percent}%`, `${formatWeight(load.loaded)} ${unit}`, row.reps, plateText(load.perSide, unit)]; })}
           />
-          <p className="text-[11px] text-slate-500">The reps column is a rough guide. It differs between people and between lifts, and it is usually lower for leg and back lifts than for arm lifts.</p>
+          <p className="text-xs text-slate-500">The reps column is a rough guide. It differs between people and between lifts, and it is usually lower for leg and back lifts than for arm lifts.</p>
           <ResultActions summary={summary} />
         </>
       ) : <p role="status" className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-700">Enter the weight and between 1 and 30 reps to see your estimate.</p>}

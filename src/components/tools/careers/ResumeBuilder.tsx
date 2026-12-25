@@ -32,7 +32,7 @@ const Field: React.FC<{ label: string; value: string; onChange: (value: string) 
       {multiline
         ? <textarea id={id} rows={rows} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} className={inputClass} />
         : <input id={id} type={type} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} className={inputClass} />}
-      {hint && <p className="mt-1 text-[11px] text-slate-500">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
     </div>
   );
 };
@@ -147,8 +147,8 @@ export const ResumeBuilder: React.FC = () => {
       extras={(
         <div className="space-y-2.5">
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => printAs('resume', { base: resume.name, details: style.template })} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-orange-800"><Printer className="h-4 w-4" aria-hidden="true" />Print or save as PDF</button>
-            <button type="button" onClick={() => void downloadWord()} disabled={wordBusy} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-orange-300 bg-white px-4 py-2.5 text-sm font-bold text-orange-800 hover:bg-orange-50 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />{wordBusy ? 'Making the file...' : 'Download Word (.docx)'}</button>
+            <button type="button" onClick={() => printAs('resume', { base: resume.name, details: style.template })} className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-orange-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-orange-800"><Printer className="h-4 w-4" aria-hidden="true" />Print or save as PDF</button>
+            <button type="button" onClick={() => void downloadWord()} disabled={wordBusy} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-300 bg-white px-4 py-2.5 text-sm font-bold text-orange-800 hover:bg-orange-50 disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />{wordBusy ? 'Making the file...' : 'Download Word (.docx)'}</button>
           </div>
           <PrintCreditToggle />
           <p className="text-xs text-slate-600" aria-live="polite">Estimated length: <strong>{pages} page{pages === 1 ? '' : 's'}</strong>{pages > 1 ? ' (try Compact text or fewer bullets for one page)' : ''}</p>
@@ -184,7 +184,7 @@ export const ResumeBuilder: React.FC = () => {
                   accent: current.accent === getTemplate(current.template).accent ? next.accent : current.accent,
                 }))}
               />
-              <p className="mt-2 text-[11px] text-slate-500">
+              <p className="mt-2 text-xs text-slate-500">
                 {template.sidebar
                   ? 'Two-column designs look striking, but some online application systems read columns in the wrong order. For job portals, pick a Plain or Colour single-column template.'
                   : 'Single-column templates are the safest for online application systems. All templates keep real, selectable text.'}
@@ -285,7 +285,7 @@ export const ResumeBuilder: React.FC = () => {
           </MakerSection>
           <MakerSection step={7} title="Resume checklist" summary={`${check.score}/100`} openOnDesktop rememberAs="resume-check">
             <div>
-            <p className="mt-1 text-[11px] text-slate-500">A guide to what recruiters and resume parsers commonly look for. It is not a real applicant tracking system, and a high number does not guarantee shortlisting.</p>
+            <p className="mt-1 text-xs text-slate-500">A guide to what recruiters and resume parsers commonly look for. It is not a real applicant tracking system, and a high number does not guarantee shortlisting.</p>
             <ul className="mt-2 space-y-1.5" aria-live="polite">
               {check.findings.map((item, index) => (
                 <li key={index} className={`rounded-lg px-3 py-1.5 text-xs ${item.level === 'fix' ? 'bg-rose-50 text-rose-800' : item.level === 'warn' ? 'bg-amber-50 text-amber-900' : 'bg-emerald-50 text-emerald-800'}`}>

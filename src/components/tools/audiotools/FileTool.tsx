@@ -217,12 +217,12 @@ export const FileTool: React.FC<{ config: FileToolConfig }> = ({ config }) => {
               {hear === 'after'
                 ? (sample ? <SwapPlayer src={sample.url} label="Sample with your settings" /> : <div className="flex h-[54px] items-center justify-center text-xs text-slate-500">Making the sample…</div>)
                 : (before && <SwapPlayer src={before} label="The same part of the original" />)}
-              <p className="text-[11px] text-slate-500">Change a setting and the sample updates while it plays. Switch to Original to compare.</p>
+              <p className="text-xs text-slate-500">Change a setting and the sample updates while it plays. Switch to Original to compare.</p>
             </div>
           ) : (
             <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
               {original && (config.video
-                ? <video controls playsInline src={original} className="max-h-64 w-full rounded-md bg-black" aria-label="Your video" />
+                ? <video controls playsInline src={original} className="max-h-64 w-full rounded-lg bg-black" aria-label="Your video" />
                 : <audio controls src={original} className="w-full" aria-label="Your original audio" />)}
             </div>
           )}

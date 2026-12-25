@@ -91,7 +91,7 @@ export const TimeZoneVisual: React.FC<Props> = ({ instant, dayStart, fromLabel, 
       </ul>
 
       <h3 className="mt-5 text-sm font-semibold text-slate-900">The day, half an hour at a time</h3>
-      <p className="mt-1 text-[11px] text-slate-500">Each strip is the same 24 hours, from midnight to midnight in {fromLabel}. Each thin box is half an hour, with the local hour written at the start of each hour. Drag the orange line, or use the slider below, to choose the time. A small date marks where a new day starts in that zone.</p>
+      <p className="mt-1 text-xs text-slate-500">Each strip is the same 24 hours, from midnight to midnight in {fromLabel}. Each thin box is half an hour, with the local hour written at the start of each hour. Drag the orange line, or use the slider below, to choose the time. A small date marks where a new day starts in that zone.</p>
       <div
         ref={area}
         className="relative mt-3 touch-pan-y select-none"
@@ -133,7 +133,7 @@ export const TimeZoneVisual: React.FC<Props> = ({ instant, dayStart, fromLabel, 
               <div role="img" aria-label={overlap.length ? `${overlap.length / 2} hours when everyone is in working hours` : 'No time when everyone is in working hours'} className="grid overflow-hidden rounded-md bg-slate-100" style={columns}>
                 {strips[0].map((_, at) => <span key={at} className={`h-4 ${overlap.includes(at) ? 'bg-emerald-600' : ''}`} />)}
               </div>
-              <p className="mt-1 text-[11px] text-slate-600">{overlap.length ? `${overlap.length / 2} ${overlap.length === 2 ? 'hour' : 'hours'} this day when everyone is in working hours (green).` : 'No time this day when everyone is in working hours.'}</p>
+              <p className="mt-1 text-xs text-slate-600">{overlap.length ? `${overlap.length / 2} ${overlap.length === 2 ? 'hour' : 'hours'} this day when everyone is in working hours (green).` : 'No time this day when everyone is in working hours.'}</p>
             </div>
           )}
         </div>
@@ -146,7 +146,7 @@ export const TimeZoneVisual: React.FC<Props> = ({ instant, dayStart, fromLabel, 
         Move the line: {time} in {fromLabel}
         <input type="range" min={0} max={1410} step={STEP} value={Math.round(minutes / STEP) * STEP} aria-valuetext={`${time} in ${fromLabel}`} onChange={(event) => onTime(timeOf(Number(event.target.value)))} className="mt-1 w-full accent-orange-700" />
       </label>
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-700">
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-700">
         <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-emerald-500" />Working hours (9 am to 6 pm)</li>
         <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-amber-200" />Awake (7 to 9 am, 6 to 10 pm)</li>
         <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-slate-700" />Night</li>

@@ -120,7 +120,7 @@ export const TournamentFixtures: React.FC<{ preset?: FixturePreset }> = ({ prese
                           <div className="grid grid-cols-2 gap-2" role="group" aria-label={`${tie.a} against ${tie.b}`}>
                             {[tie.a, tie.b].map((team) => (
                               <button key={team} type="button" aria-pressed={tie.winner === team} onClick={() => setSaved({ ...saved, picks: { ...saved.picks, [key(r, i)]: tie.winner === team ? '' : team } })}
-                                className={`min-h-11 rounded-lg border px-2 py-2 text-sm font-semibold ${tie.winner === team ? 'border-green-300 bg-green-50 text-green-900' : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'}`}>{team}{tie.winner === team ? ' ✓' : ''}</button>
+                                className={`min-h-10 rounded-lg border px-2 py-2 text-sm font-semibold ${tie.winner === team ? 'border-green-300 bg-green-50 text-green-900' : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'}`}>{team}{tie.winner === team ? ' ✓' : ''}</button>
                             ))}
                           </div>
                         ) : <p className="px-1 py-2 text-sm text-slate-700">{r === 0 && (tie.a || tie.b) ? `${tie.a || tie.b} has a bye` : tie.a || tie.b ? `${tie.a || tie.b} is waiting for the other match to finish` : 'Waiting for the earlier round'}</p>}
@@ -130,7 +130,7 @@ export const TournamentFixtures: React.FC<{ preset?: FixturePreset }> = ({ prese
                 </div>
               ))}
               {bracket.length > 0 && bracket[bracket.length - 1].ties[0].winner && <p role="status" className="rounded-xl bg-green-50 px-3 py-3 text-center text-base font-black text-green-800">Champion: {bracket[bracket.length - 1].ties[0].winner}</p>}
-              <p className="text-[11px] text-slate-500">Tap the winner of each match. The winners move on to the next round.</p>
+              <p className="text-xs text-slate-500">Tap the winner of each match. The winners move on to the next round.</p>
             </div>
           ) : (
             <>
@@ -157,13 +157,13 @@ export const TournamentFixtures: React.FC<{ preset?: FixturePreset }> = ({ prese
               </div>
               <SimpleTable caption="Points table" head={['Team', 'P', 'W', 'D', 'L', 'For', 'Against', 'Diff', 'Pts']}
                 rows={table.map((row) => [row.team, String(row.played), String(row.won), String(row.drawn), String(row.lost), String(row.for), String(row.against), (row.diff > 0 ? '+' : '') + row.diff, String(row.points)])} />
-              <p className="text-[11px] text-slate-500">Teams level on points are ordered by score difference, then by scores for. Enter a score in both boxes of a match to count it.{teams.length % 2 === 1 ? ' With an odd number of teams, one team rests in each round.' : ''}</p>
+              <p className="text-xs text-slate-500">Teams level on points are ordered by score difference, then by scores for. Enter a score in both boxes of a match to count it.{teams.length % 2 === 1 ? ' With an odd number of teams, one team rests in each round.' : ''}</p>
             </>
           )}
 
           <div className="space-y-3 rounded-xl border border-slate-200 p-3">
             <h3 className="text-sm font-bold text-slate-900">Print the fixture sheet</h3>
-            <p className="text-[11px] text-slate-500">An A4 sheet with every match and score boxes, {saved.format === 'knockout' ? '' : 'a points table to fill in (played, won, drawn, lost, points), '}and a page to write the players of each team. Fill it in by hand during the tournament.</p>
+            <p className="text-xs text-slate-500">An A4 sheet with every match and score boxes, {saved.format === 'knockout' ? '' : 'a points table to fill in (played, won, drawn, lost, points), '}and a page to write the players of each team. Fill it in by hand during the tournament.</p>
             <InputGrid>
               <label className="block text-xs font-semibold text-slate-700">Tournament name<input value={saved.title} maxLength={80} onChange={(e) => setSaved({ ...saved, title: e.target.value })} placeholder="Inter-school Cup" className={smallInput} /></label>
               <label className="block text-xs font-semibold text-slate-700">Venue and dates (optional)<input value={saved.venue} maxLength={120} onChange={(e) => setSaved({ ...saved, venue: e.target.value })} className={smallInput} /></label>
@@ -189,7 +189,7 @@ export const TournamentFixtures: React.FC<{ preset?: FixturePreset }> = ({ prese
               </>
             )}
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => printAs('fixtures', { base: saved.title || 'tournament', details: saved.venue || `${teams.length}-teams` })} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Printer className="h-4 w-4" aria-hidden="true" />Print or save as PDF</button><PrintCreditToggle />
+              <button type="button" onClick={() => printAs('fixtures', { base: saved.title || 'tournament', details: saved.venue || `${teams.length}-teams` })} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Printer className="h-4 w-4" aria-hidden="true" />Print or save as PDF</button><PrintCreditToggle />
               <button type="button" onClick={() => setPreview(!preview)} aria-pressed={preview} className={ghostButton}>{preview ? 'Hide the sheet' : 'Show the sheet here'}</button>
             </div>
           </div>

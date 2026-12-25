@@ -130,7 +130,7 @@ export const ImageConverter: React.FC = () => {
                   <div key={`${result.file.name}-${index}`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-100 bg-emerald-50/50 p-3">
                     <div className="min-w-0">
                       <p className="truncate text-xs font-semibold text-slate-800">{outputName}</p>
-                      <p className="mt-1 text-[10px] text-slate-500">{result.width} × {result.height} · {formatBytes(result.file.size)} → {formatBytes(result.blob.size)} ({difference <= 0 ? `${formatBytes(Math.abs(difference))} smaller` : `${formatBytes(difference)} larger`})</p>
+                      <p className="mt-1 text-xs text-slate-500">{result.width} × {result.height} · {formatBytes(result.file.size)} → {formatBytes(result.blob.size)} ({difference <= 0 ? `${formatBytes(Math.abs(difference))} smaller` : `${formatBytes(difference)} larger`})</p>
                     </div>
                     <button type="button" onClick={() => downloadBlob(result.blob, outputName)} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-indigo-700 shadow-sm hover:bg-indigo-50">
                       <Download className="h-3.5 w-3.5" /><span lang={i18n.language}>{t('download')}</span>
@@ -138,14 +138,14 @@ export const ImageConverter: React.FC = () => {
                   </div>
                 );
               })}
-              <p className="flex items-center gap-1.5 text-[10px] text-emerald-700"><Check className="h-3.5 w-3.5" />Converted images are ready. Download each file to save it to your device.</p>
+              <p className="flex items-center gap-1.5 text-xs text-emerald-700"><Check className="h-3.5 w-3.5" />Converted images are ready. Download each file to save it to your device.</p>
             </div>
           )}
         </div>
         )}
       </div>
 
-      <p className="mt-5 border-t border-slate-100 pt-4 text-center text-[10px] text-slate-400">Images stay on your device. Conversion uses the browser’s built-in image decoder and canvas encoder; metadata is not copied into the converted file.</p>
+      <p className="mt-5 border-t border-slate-100 pt-4 text-center text-xs text-slate-400">Images stay on your device. Conversion uses the browser’s built-in image decoder and canvas encoder; metadata is not copied into the converted file.</p>
     </section>
   );
 };

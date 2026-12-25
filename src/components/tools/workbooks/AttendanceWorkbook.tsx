@@ -64,7 +64,7 @@ export const AttendanceWorkbook: React.FC = () => {
         <div className="space-y-3">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{t.starters}</p>
           <ChoiceButtons label={t.starters} value={saved.starter} onChange={(v) => applyStarter(v as StarterId)} options={STARTERS.map((id) => ({ value: id, label: ex.attendance.starters[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{starter.hint}</p></div>
+          <p className="mt-1 text-xs text-slate-500">{starter.hint}</p></div>
         <TextField label={t.org} value={saved.org} onChange={(v) => change({ org: v })} placeholder={t.orgPlaceholder} max={70} />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <label className="block text-xs font-semibold text-slate-700">{t.firstMonth}
@@ -78,7 +78,7 @@ export const AttendanceWorkbook: React.FC = () => {
 
       <MakerSection step={2} title={t.offTitle} summary={labels.attendance.weekdays.filter((_, i) => region.weekOff[i]).join(', ')} openOnDesktop>
         <div className="space-y-3">
-        <p className="text-[11px] text-slate-500">{t.offHint}</p>
+        <p className="text-xs text-slate-500">{t.offHint}</p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{labels.attendance.weekdays.map((d, i) => <Toggle key={d} label={d} checked={region.weekOff[i] ?? false} onChange={(v) => patchRegion({ weekOff: region.weekOff.map((x, k) => (k === i ? v : x)) })} />)}</div>
         <TextField label={t.holidays} value={saved.holidays} onChange={(v) => change({ holidays: v })} placeholder={ex.attendance.holidayPlaceholder} max={2000} multiline={4} hint={t.holidaysHint} />
         {holidays.bad > 0 && <Note>{t.holidaysBad.replace('{n}', String(holidays.bad))}</Note>}

@@ -104,7 +104,7 @@ export const ComparePdf: React.FC = () => {
                   : <del key={index} className="rounded bg-red-100 text-red-900"><span className="sr-only">Removed: </span>{part.text}</del>)}
               </p>
             )}
-            <p className="text-[11px] text-slate-500">Red with a line through = in the old version only. Green = in the new version only.</p>
+            <p className="text-xs text-slate-500">Red with a line through = in the old version only. Green = in the new version only.</p>
           </>
         )}
       </div>

@@ -1,21 +1,26 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { siteConfig } from '../../config/site';
 import { HeaderToolsMenu } from './HeaderToolsMenu';
 import { useTranslation } from 'react-i18next';
 import { changeAppLanguage, languages } from '../../i18n';
 import { useFocusMode } from '../../lib/focusMode';
-import { usePinnedPreview, useWidePageClass } from '../../lib/ui/pageWidth';
+import { useWidePageClass } from '../../lib/ui/pageWidth';
+import { TOOLS } from '../../config/tools';
+
+const TOOL_IDS = new Set(TOOLS.map((tool) => tool.id));
 
 export const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const { active: focusActive, setFocus } = useFocusMode();
-  // On wide pinned-preview pages the logo and menu line up with the page's left and right edges (25 Dec).
+  const { active: focusActive, setFocus, toolPage } = useFocusMode();
+  const { pathname } = useLocation();
+  // On a tool page the logo and menu line up with the wide page's left and right edges (25 Dec). Known tool addresses
+  // get it from the first paint; any other page showing ToolLayout gets it once the layout says so.
   const widePage = useWidePageClass();
-  const headerWidth = usePinnedPreview() ? widePage : 'max-w-7xl';
+  const headerWidth = toolPage || TOOL_IDS.has(pathname.replace(/^\/+|\/+$/g, '')) ? widePage : 'max-w-7xl';
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

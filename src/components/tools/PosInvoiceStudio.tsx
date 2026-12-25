@@ -430,7 +430,7 @@ export const PosInvoiceStudio: React.FC<PosInvoiceStudioProps> = ({ step, setSte
         <section className="rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700"><Building2 className="h-5 w-5" /></span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700"><Building2 className="h-5 w-5" /></span>
               <div>
                 <p lang={i18n.language} className="text-xs font-bold uppercase tracking-wider text-indigo-700">{t('posPage.step')}</p>
                 <h2 lang={i18n.language} className="mt-1 text-xl font-extrabold text-slate-900">{t(store ? 'posPage.review' : 'posPage.create')}</h2>

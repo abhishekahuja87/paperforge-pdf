@@ -13,13 +13,13 @@ const START = { hex: '#ea580c', background: '#ffffff' };
 
 const Code: React.FC<{ label: string; value: string }> = ({ label, value }) => (
   <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5">
-    <div className="min-w-0"><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{label}</p><p className="truncate font-mono text-sm font-bold text-slate-900">{value}</p></div>
+    <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p><p className="truncate font-mono text-sm font-bold text-slate-900">{value}</p></div>
     <CopyButton text={value} label="Copy" />
   </div>
 );
 
 const Verdict: React.FC<{ label: string; pass: boolean }> = ({ label, pass }) => (
-  <li className={`rounded-md px-2 py-1 text-[11px] font-semibold ${pass ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}>{label}: {pass ? 'Pass' : 'Fail'}</li>
+  <li className={`rounded-lg px-2 py-1 text-xs font-semibold ${pass ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}>{label}: {pass ? 'Pass' : 'Fail'}</li>
 );
 
 const ColorConverterInner: React.FC<{ onStartAgain: () => void }> = ({ onStartAgain }) => {
@@ -59,10 +59,10 @@ const ColorConverterInner: React.FC<{ onStartAgain: () => void }> = ({ onStartAg
             {rgb && hsl && (
               <div className="grid gap-3 sm:grid-cols-2">
                 <fieldset className="rounded-xl border border-slate-200 p-3"><legend className="px-1 text-xs font-bold text-slate-700">RGB</legend>
-                  <div className="grid grid-cols-3 gap-2">{(['r', 'g', 'b'] as const).map((key) => <label key={key} className="block text-[11px] font-semibold uppercase text-slate-600">{key}<input type="number" min={0} max={255} value={rgb[key]} onChange={(event) => setRgbPart(key, event.target.value)} className={num} /></label>)}</div>
+                  <div className="grid grid-cols-3 gap-2">{(['r', 'g', 'b'] as const).map((key) => <label key={key} className="block text-xs font-semibold uppercase text-slate-600">{key}<input type="number" min={0} max={255} value={rgb[key]} onChange={(event) => setRgbPart(key, event.target.value)} className={num} /></label>)}</div>
                 </fieldset>
                 <fieldset className="rounded-xl border border-slate-200 p-3"><legend className="px-1 text-xs font-bold text-slate-700">HSL</legend>
-                  <div className="grid grid-cols-3 gap-2">{(['h', 's', 'l'] as const).map((key) => <label key={key} className="block text-[11px] font-semibold uppercase text-slate-600">{key}<input type="number" min={0} max={key === 'h' ? 360 : 100} value={Math.round(hsl[key])} onChange={(event) => setHslPart(key, event.target.value)} className={num} /></label>)}</div>
+                  <div className="grid grid-cols-3 gap-2">{(['h', 's', 'l'] as const).map((key) => <label key={key} className="block text-xs font-semibold uppercase text-slate-600">{key}<input type="number" min={0} max={key === 'h' ? 360 : 100} value={Math.round(hsl[key])} onChange={(event) => setHslPart(key, event.target.value)} className={num} /></label>)}</div>
                 </fieldset>
               </div>
             )}

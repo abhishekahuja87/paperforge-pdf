@@ -143,7 +143,7 @@ export const RotatePdf: React.FC = () => {
                         <RotateCw className="w-3.5 h-3.5 text-indigo-600" />
                         {item.label}
                       </div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">{item.desc}</div>
+                      <div className="text-xs text-slate-400 mt-0.5">{item.desc}</div>
                     </button>
                   ))}
                 </div>
@@ -188,7 +188,7 @@ export const RotatePdf: React.FC = () => {
                     placeholder={t('rotateControls.placeholder', { count: pageCount })}
                     className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500 bg-white"
                   />
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-slate-500">
                     {t('rotateControls.rangeHint', { count: pageCount })}
                   </p>
                 </div>

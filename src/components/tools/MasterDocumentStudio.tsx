@@ -480,16 +480,16 @@ export const MasterDocumentStudio: React.FC<{ digitize?: boolean; onHasSourcesCh
                       }}
                       className={`group relative min-w-0 rounded-xl border bg-white p-2.5 shadow-sm transition-all duration-200 ${draggedItemId === item.id ? 'scale-[0.98] border-dashed border-slate-300 opacity-45' : dropTargetItemId === item.id ? 'translate-y-[-3px] border-2 border-indigo-500 bg-indigo-50/60 shadow-lg ring-4 ring-indigo-100' : 'border-slate-200 hover:border-indigo-300 hover:shadow-md'}`}
                     >
-                      <span className="absolute left-3 top-3 z-10 rounded-full bg-indigo-600 px-2 py-1 text-[10px] font-bold text-white">Page {index + 1}</span>
+                      <span className="absolute left-3 top-3 z-10 rounded-full bg-indigo-600 px-2 py-1 text-xs font-bold text-white">Page {index + 1}</span>
                       <div className="mb-2 flex h-56 items-center justify-center overflow-hidden rounded-lg bg-slate-100 p-2">
                         <img src={item.page.thumbnailUrl} alt={`${item.page.sourceName}, page ${item.page.originalPageNumber}`} className="max-h-full max-w-full object-contain shadow" />
                       </div>
                       <div className="flex min-w-0 items-center justify-between gap-2">
-                        <span className="truncate text-[10px] font-semibold text-slate-700" title={item.page.sourceName}>{item.page.sourceName}</span>
+                        <span className="truncate text-xs font-semibold text-slate-700" title={item.page.sourceName}>{item.page.sourceName}</span>
                         <span className="shrink-0 text-[9px] text-slate-400">p. {item.page.originalPageNumber}</span>
                       </div>
                       {item.contentsTitle && (
-                        <div className="mt-2 truncate rounded-md bg-amber-50 px-2 py-1 text-[9px] font-medium text-amber-800" title={item.contentsTitle}>
+                        <div className="mt-2 truncate rounded-lg bg-amber-50 px-2 py-1 text-[9px] font-medium text-amber-800" title={item.contentsTitle}>
                           <Pin className="mr-1 inline h-3 w-3 fill-current" />{item.contentsTitle}
                         </div>
                       )}
@@ -497,7 +497,7 @@ export const MasterDocumentStudio: React.FC<{ digitize?: boolean; onHasSourcesCh
                         <span className="inline-flex items-center gap-1 text-[9px] text-slate-400"><Move className="h-3 w-3" />{ui.dragToReorder}</span>
                         <div className="flex items-center gap-1">
                           <button type="button" aria-label={`${item.contentsTitle ? 'Edit' : 'Add'} table of contents entry for page ${index + 1}`} aria-pressed={Boolean(item.contentsTitle)} onClick={() => setContentsEntryItemId(item.id)} className={`rounded-lg p-1.5 ${item.contentsTitle ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' : 'text-slate-500 hover:bg-amber-50 hover:text-amber-700'}`} title={item.contentsTitle ? 'Edit contents entry' : 'Add to table of contents'}><Pin className={`h-4 w-4 ${item.contentsTitle ? 'fill-current' : ''}`} /></button>
-                          <button type="button" onClick={() => setPageEditorItemId(item.id)} className="rounded-lg bg-indigo-50 px-2.5 py-1.5 text-[10px] font-bold text-indigo-700 hover:bg-indigo-100">{ui.zoomEdit}</button>
+                          <button type="button" onClick={() => setPageEditorItemId(item.id)} className="rounded-lg bg-indigo-50 px-2.5 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100">{ui.zoomEdit}</button>
                         </div>
                       </div>
                     </div>

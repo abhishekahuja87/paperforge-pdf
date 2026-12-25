@@ -21,6 +21,13 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-25',
     path: '/',
     tool: 'All tools',
+    title: 'Every tool now has the wider page and a preview that stays in view',
+    summary: 'The wider page and pinned preview from the paper maker now come to every tool with a preview or result: the preview starts beside the title and stays in place while you scroll. Each page also gets a breadcrumb at the top, buttons of one height, larger small text and one calm orange for what you chose.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/',
+    tool: 'All tools',
     title: 'Share and Report moved into a small menu at the top',
     summary: 'Buttons and boxes now share one height and corner size, so tool pages look tidier. How to use steps line their text up under their step numbers, and questions are easier to scan. On the paper maker small text is larger, colours are calmer and landscape sheets no longer shrink the preview. The "Found this useful?" box under each tool is gone. Share this tool and Report a problem now sit in the ⋯ button beside Pin and Focus mode, and Focus mode has its own icon so it no longer looks like Full screen.',
   },

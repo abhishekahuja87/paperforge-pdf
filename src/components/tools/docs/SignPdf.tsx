@@ -135,7 +135,7 @@ export const SignPdf: React.FC = () => {
           </MakerSection>
           <MakerSection step={2} title="Place it" openAlways fullScreen>
             <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">Tap or click on the page where the signature should go.</p>
+            <p className="text-xs text-slate-500">Tap or click on the page where the signature should go.</p>
             <div className="flex flex-wrap items-center gap-3">
               <label className="text-xs font-semibold text-slate-700">Page
                 <select value={page} onChange={(event) => setPage(Number(event.target.value))} className="ml-2 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs">
@@ -149,7 +149,7 @@ export const SignPdf: React.FC = () => {
               <canvas ref={canvas} className="block h-auto w-full" />
               {active && <img src={active.src} alt="" aria-hidden="true" className="pointer-events-none absolute" style={{ width: `${size}%`, left: `${pos.x * 100}%`, top: `${pos.y * 100}%`, transform: 'translate(-50%, -50%)', opacity: 0.95, maxWidth: sigW ? undefined : '100%' }} />}
             </div>
-            {!active && <p className="text-[11px] text-slate-500">Add your signature above first.</p>}
+            {!active && <p className="text-xs text-slate-500">Add your signature above first.</p>}
             </div>
           </MakerSection>
         </>}

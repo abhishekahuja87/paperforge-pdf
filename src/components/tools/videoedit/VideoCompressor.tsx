@@ -139,14 +139,14 @@ export const VideoCompressor: React.FC = () => {
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.pick} summary={file ? file.name : ui.notAddedYet} openOnDesktop rememberAs="videocompress-2">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.pickHint.replace('{max}', String(MAX_FILE_MB))}</p>
+            <p className="text-xs text-slate-500">{ui.pickHint.replace('{max}', String(MAX_FILE_MB))}</p>
             <div className="flex flex-wrap gap-2">
-              <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${recording ? 'pointer-events-none opacity-40' : ''}`}><Video className="h-4 w-4" aria-hidden="true" />{opened ? ui.changeVideo : ui.addVideo}
+              <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${recording ? 'pointer-events-none opacity-40' : ''}`}><Video className="h-4 w-4" aria-hidden="true" />{opened ? ui.changeVideo : ui.addVideo}
                 <input type="file" accept="video/*" className="sr-only" onChange={(event) => { const picked = event.target.files?.[0] ?? null; event.target.value = ''; if (picked) void addFile(picked); }} /></label>
             </div>
             {fileMessage && <Note>{fileMessage}</Note>}
@@ -156,9 +156,9 @@ export const VideoCompressor: React.FC = () => {
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                   <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-slate-800"><Scissors className="h-4 w-4" aria-hidden="true" />{ui.trim}</p>
                   <div className="flex flex-wrap gap-2">
-                    <button type="button" onClick={() => grab('start')} disabled={recording} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.startHere}</button>
-                    <button type="button" onClick={() => grab('end')} disabled={recording} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.endHere}</button>
-                    {trimmed && <button type="button" onClick={() => { setTrimStart(0); setTrimEnd(0); reset(); }} disabled={recording} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.keepAll}</button>}
+                    <button type="button" onClick={() => grab('start')} disabled={recording} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.startHere}</button>
+                    <button type="button" onClick={() => grab('end')} disabled={recording} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.endHere}</button>
+                    {trimmed && <button type="button" onClick={() => { setTrimStart(0); setTrimEnd(0); reset(); }} disabled={recording} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.keepAll}</button>}
                   </div>
                   <div className="mt-2 grid grid-cols-2 gap-3">
                     <label className="block text-xs font-semibold text-slate-700">{ui.trimStart}
@@ -166,7 +166,7 @@ export const VideoCompressor: React.FC = () => {
                     <label className="block text-xs font-semibold text-slate-700">{ui.trimEnd}
                       <input type="number" min={0} max={opened.duration} step={0.5} value={Math.round(endAt * 10) / 10} disabled={recording} onChange={(event) => { const v = Number(event.target.value); if (Number.isFinite(v)) { setTrimEnd(Math.max(0, v)); reset(); } }} className={inputClass} /></label>
                   </div>
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.trimHint.replace('{seconds}', secs(duration))}</p>
+                  <p className="mt-1 text-xs text-slate-500">{ui.trimHint.replace('{seconds}', secs(duration))}</p>
                   {longVideo && <Note>{ui.tooLong.replace('{max}', String(MAX_SECONDS / 60))}</Note>}
                 </div>
                 {soundBusy && <p className="text-xs text-slate-600">{ui.readingSound}</p>}
@@ -180,16 +180,16 @@ export const VideoCompressor: React.FC = () => {
               <div className="mt-3 space-y-4">
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.limit}</p>
                   <ChoiceButtons label={ui.limit} value={String(limitMb)} onChange={(value) => change({ limitMb: Number(value) })} options={names(ui.limits)} />
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.limitHint}</p></div>
+                  <p className="mt-1 text-xs text-slate-500">{ui.limitHint}</p></div>
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.pictureSize}</p>
                   <ChoiceButtons label={ui.pictureSize} value={String(short)} onChange={(value) => change({ short: Number(value) })} options={names(ui.sizes)} />
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.sizeHint}</p></div>
+                  <p className="mt-1 text-xs text-slate-500">{ui.sizeHint}</p></div>
                 {limitMb === 0 && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
                   <ChoiceButtons label={ui.quality} value={quality} onChange={(value) => change({ quality: value as QualityId })} options={names(ui.qualities)} />
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.qualityHint}</p></div>}
+                  <p className="mt-1 text-xs text-slate-500">{ui.qualityHint}</p></div>}
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.smooth}</p>
                   <ChoiceButtons label={ui.smooth} value={String(fps)} onChange={(value) => change({ fps: Number(value) as 30 | 24 | 15 })} options={names(ui.rates)} />
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.smoothHint}</p></div>
+                  <p className="mt-1 text-xs text-slate-500">{ui.smoothHint}</p></div>
                 <Toggle label={ui.keepSound} checked={sound} onChange={(value) => change({ sound: value })} hint={ui.keepSoundHint} />
               </div>
             </div>
@@ -216,7 +216,7 @@ export const VideoCompressor: React.FC = () => {
             {opened && canMake && !smoothOk && <Note>{ui.slowNote}</Note>}
             {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.03 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
             {recording
-              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
+              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
               : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake || soundBusy}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
             {message && <Note>{message}</Note>}
             {result && file && (

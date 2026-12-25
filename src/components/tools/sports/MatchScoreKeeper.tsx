@@ -31,7 +31,7 @@ export const MatchScoreKeeper: React.FC = () => {
       <div className="grid gap-3 sm:grid-cols-3">
         <SelectField label="Sport" value={saved.sport} onChange={(v) => choose(v as ScoreSportId)} options={SCORE_SPORTS.map((entry) => ({ value: entry.id, label: entry.label }))} />
         <SelectField label="Match length" value={String(saved.bestOf)} onChange={(v) => setSaved({ ...saved, bestOf: Number(v), points: [] })} options={sport.bestOfChoices.map((n) => ({ value: String(n), label: n === 1 ? 'Single game' : `Best of ${n}` }))} />
-        <div className="text-xs font-semibold text-slate-700 sm:self-end"><span className="block rounded-lg bg-slate-50 px-3 py-2.5 text-[11px] font-normal text-slate-600">{isTennis ? 'Points go 15, 30, 40 with deuce. Sets are to 6 games with a tie-break at 6-6.' : `Games to ${sport.rules?.to}${sport.rules?.decidingTo ? `, deciding set to ${sport.rules.decidingTo}` : ''}, win by ${sport.rules?.winBy}${sport.rules?.cap ? `, capped at ${sport.rules.cap}` : ''}.`}</span></div>
+        <div className="text-xs font-semibold text-slate-700 sm:self-end"><span className="block rounded-lg bg-slate-50 px-3 py-2.5 text-xs font-normal text-slate-600">{isTennis ? 'Points go 15, 30, 40 with deuce. Sets are to 6 games with a tie-break at 6-6.' : `Games to ${sport.rules?.to}${sport.rules?.decidingTo ? `, deciding set to ${sport.rules.decidingTo}` : ''}, win by ${sport.rules?.winBy}${sport.rules?.cap ? `, capped at ${sport.rules.cap}` : ''}.`}</span></div>
       </div>
 
       <p className="text-center text-sm font-bold uppercase tracking-wide text-slate-500" aria-live="polite">{view.heading}</p>
@@ -39,7 +39,7 @@ export const MatchScoreKeeper: React.FC = () => {
       <div className="grid grid-cols-2 gap-3">
         {([0, 1] as const).map((side) => (
           <div key={side} className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
-            <label className="block text-[11px] font-semibold text-slate-500">
+            <label className="block text-xs font-semibold text-slate-500">
               <span className="sr-only">Name of side {side + 1}</span>
               <input value={saved.names[side]} maxLength={24} onChange={(event) => { const names: [string, string] = [saved.names[0], saved.names[1]]; names[side] = event.target.value; setSaved({ ...saved, names }); }} className={`${smallInput} mt-0 text-center text-sm font-bold`} />
             </label>
@@ -58,7 +58,7 @@ export const MatchScoreKeeper: React.FC = () => {
         <button type="button" onClick={undo} disabled={saved.points.length === 0} className={ghostButton}><Undo2 className="h-4 w-4" aria-hidden="true" />Undo last point</button>
         <ConfirmButton label="New match" confirmLabel="Tap again to start a new match" onConfirm={reset} disabled={saved.points.length === 0} />
       </div>
-      <p className="text-center text-[11px] text-slate-500">The score is kept on this device, so it survives a closed tab. It does not keep track of who is serving.</p>
+      <p className="text-center text-xs text-slate-500">The score is kept on this device, so it survives a closed tab. It does not keep track of who is serving.</p>
     </section>
   );
 };

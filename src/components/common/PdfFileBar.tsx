@@ -27,7 +27,7 @@ export const PdfFileBar: React.FC<PdfFileBarProps> = ({ name, size, pages, onCha
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-800"><FileText className="h-4 w-4" aria-hidden="true" /></span>
         <div className="min-w-0">
           <p className="truncate text-xs font-semibold text-stone-900" title={name}>{name}</p>
-          {facts && <p className="text-[11px] text-stone-500">{facts}</p>}
+          {facts && <p className="text-xs text-stone-500">{facts}</p>}
         </div>
       </div>
       <button type="button" onClick={onChange} className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-stone-600 transition hover:bg-stone-200 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">

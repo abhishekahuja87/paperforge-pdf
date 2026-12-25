@@ -219,20 +219,20 @@ export const WhiteboardRecorder: React.FC = () => {
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: starters[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{activeStarter ? starters[activeStarter].hint : ui.startersHint}</p></div>
             <button type="button" onClick={addSample} disabled={recording} className={buttonClass}>{ui.sample}</button>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.board} openAlways rememberAs="whiteboard-2">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.boardHint}</p>
+            <p className="text-xs text-slate-500">{ui.boardHint}</p>
             <TeachingTools value={teach} onChange={(patch) => { if (patch.mode && tool === 'eraser' && patch.mode !== 'free') setTool('main'); setMessage(''); setTeach((current) => ({ ...current, ...patch })); }} />
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label={ui.pen}>
               {PEN_ROLES.map((role) => (
                 <button key={role} type="button" aria-pressed={tool === role} aria-label={ui.pens[role]} title={ui.pens[role]} onClick={() => setTool(role)}
-                  className={`h-11 w-11 rounded-full border-2 ${tool === role ? 'border-orange-600 ring-2 ring-orange-200' : dark ? 'border-slate-300' : 'border-slate-200'}`} style={{ background: swatch(role) }} />
+                  className={`h-10 w-10 rounded-full border-2 ${tool === role ? 'border-orange-600' : dark ? 'border-slate-300' : 'border-slate-200'}`} style={{ background: swatch(role) }} />
               ))}
-              <button type="button" aria-pressed={tool === 'eraser'} onClick={() => setTool('eraser')} className={`min-h-11 rounded-xl border px-3 text-xs font-bold ${tool === 'eraser' ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{ui.eraser}</button>
+              <button type="button" aria-pressed={tool === 'eraser'} onClick={() => setTool('eraser')} className={`min-h-10 rounded-xl border px-3 text-xs font-bold ${tool === 'eraser' ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{ui.eraser}</button>
             </div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.thickness}</p>
               <ChoiceButtons label={ui.thickness} value={width} onChange={(value) => change({ width: value as WidthId })} options={names(ui.widths)} /></div>
@@ -243,15 +243,15 @@ export const WhiteboardRecorder: React.FC = () => {
               </div>
               {full && (
                 <div role="group" aria-label={ui.fullBar} className="w-full max-w-3xl space-y-2">
-                  {portrait && shape === 'wide' && <p className="text-center text-[11px] text-slate-300">{ui.turnPhone}</p>}
+                  {portrait && shape === 'wide' && <p className="text-center text-xs text-slate-300">{ui.turnPhone}</p>}
                   {pensOpen && (
                     <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label={ui.pen}>
                       {PEN_ROLES.map((role) => (
                         <button key={role} type="button" aria-pressed={tool === role} aria-label={ui.pens[role]} onClick={() => setTool(role)}
-                          className={`h-11 w-11 rounded-full border-2 ${tool === role ? 'border-orange-400 ring-2 ring-orange-300' : 'border-slate-300'}`} style={{ background: swatch(role) }} />
+                          className={`h-10 w-10 rounded-full border-2 ${tool === role ? 'border-orange-400 ring-2 ring-orange-300' : 'border-slate-300'}`} style={{ background: swatch(role) }} />
                       ))}
-                      <button type="button" aria-pressed={tool === 'eraser'} onClick={() => setTool('eraser')} className={`min-h-11 rounded-xl border px-3 text-xs font-bold ${tool === 'eraser' ? 'border-orange-300 bg-orange-100 text-orange-900' : 'border-slate-500 bg-slate-800 text-white'}`}>{ui.eraser}</button>
-                      <button type="button" onClick={undo} disabled={strokes === 0} className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-slate-500 bg-slate-800 px-3 text-xs font-bold text-white disabled:opacity-40"><Undo2 className="h-4 w-4" aria-hidden="true" />{ui.undo}</button>
+                      <button type="button" aria-pressed={tool === 'eraser'} onClick={() => setTool('eraser')} className={`min-h-10 rounded-xl border px-3 text-xs font-bold ${tool === 'eraser' ? 'border-orange-300 bg-orange-100 text-orange-900' : 'border-slate-500 bg-slate-800 text-white'}`}>{ui.eraser}</button>
+                      <button type="button" onClick={undo} disabled={strokes === 0} className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-slate-500 bg-slate-800 px-3 text-xs font-bold text-white disabled:opacity-40"><Undo2 className="h-4 w-4" aria-hidden="true" />{ui.undo}</button>
                     </div>
                   )}
                   {pensOpen && (
@@ -268,11 +268,11 @@ export const WhiteboardRecorder: React.FC = () => {
                   )}
                   {message && <p className="text-center text-xs font-semibold text-orange-200">{message}</p>}
                   <div className="flex items-center justify-center gap-2">
-                    <button type="button" onClick={() => void stop()} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-red-600 px-4 text-sm font-bold text-white"><Square className="h-4 w-4 fill-white" aria-hidden="true" />{ui.stopShort}</button>
-                    <button type="button" onClick={pause} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-500 bg-slate-800 px-3 text-sm font-bold text-white">{paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}{paused ? ui.resume : ui.pause}</button>
+                    <button type="button" onClick={() => void stop()} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-red-600 px-4 text-sm font-bold text-white"><Square className="h-4 w-4 fill-white" aria-hidden="true" />{ui.stopShort}</button>
+                    <button type="button" onClick={pause} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-500 bg-slate-800 px-3 text-sm font-bold text-white">{paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}{paused ? ui.resume : ui.pause}</button>
                     <span className="flex items-center gap-1.5 text-sm font-bold tabular-nums text-white"><span className={`h-2.5 w-2.5 rounded-full bg-red-500 ${paused ? '' : 'animate-pulse'}`} />{clock(seconds)}</span>
-                    <button type="button" onClick={() => setPensOpen((open) => !open)} aria-expanded={pensOpen} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-500 bg-slate-800 px-3 text-sm font-bold text-white"><Pencil className="h-4 w-4" aria-hidden="true" />{pensOpen ? ui.pensClose : ui.pensOpen}</button>
-                    <button type="button" onClick={exitFull} aria-label={ui.exitFull} title={ui.exitFull} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-slate-500 bg-slate-800 text-white"><Minimize2 className="h-4 w-4" aria-hidden="true" /></button>
+                    <button type="button" onClick={() => setPensOpen((open) => !open)} aria-expanded={pensOpen} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-500 bg-slate-800 px-3 text-sm font-bold text-white"><Pencil className="h-4 w-4" aria-hidden="true" />{pensOpen ? ui.pensClose : ui.pensOpen}</button>
+                    <button type="button" onClick={exitFull} aria-label={ui.exitFull} title={ui.exitFull} className="inline-flex min-h-10 min-w-11 items-center justify-center rounded-lg border border-slate-500 bg-slate-800 text-white"><Minimize2 className="h-4 w-4" aria-hidden="true" /></button>
                   </div>
                 </div>
               )}
@@ -290,7 +290,7 @@ export const WhiteboardRecorder: React.FC = () => {
                 <button type="button" onClick={newPage} className={buttonClass}><Plus className="h-4 w-4" aria-hidden="true" />{ui.newPage}</button>
                 <ConfirmButton label={ui.deletePage} confirmLabel={ui.deletePageConfirm} onConfirm={deletePage} disabled={pageCount < 2 && strokes === 0 && !hasPicture} />
               </div>
-              <p className="text-[11px] text-slate-500">{ui.pagesHint}</p>
+              <p className="text-xs text-slate-500">{ui.pagesHint}</p>
             </div>
             <div>
               <div className="mt-3 space-y-3">
@@ -301,16 +301,16 @@ export const WhiteboardRecorder: React.FC = () => {
                     <label className={`${buttonClass} cursor-pointer`}>{ui.addPicture}<input type="file" accept="image/*" className="sr-only" onChange={(event) => { addPicture(event.target.files?.[0]); event.target.value = ''; }} /></label>
                     {hasPicture && <button type="button" onClick={removePicture} className={buttonClass}>{ui.removePicture}</button>}
                   </div>
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.pictureHint}</p></div>
+                  <p className="mt-1 text-xs text-slate-500">{ui.pictureHint}</p></div>
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shape}</p>
                   <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { if (recording || value === shape) return; board.clear(); board.setImage(null); pagesData.current = [{ strokes: board.strokes, image: null }]; setPageCount(1); setPageIndex(0); setHasPicture(false); setStrokes(0); change({ shape: value as ShapeId }); }} options={names(ui.shapes)} />
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.shapeHint}</p></div>
+                  <p className="mt-1 text-xs text-slate-500">{ui.shapeHint}</p></div>
                 <Toggle label={ui.voice} hint={ui.voiceHint} checked={voice} onChange={(value) => { if (!recording) change({ voice: value }); }} />
                 <Toggle label={ui.fullscreen} hint={ui.fullscreenHint} checked={fullscreen} onChange={(value) => { if (!recording) change({ fullscreen: value }); }} />
                 <Toggle label={face.face} hint={face.faceHint} checked={bubble.show} onChange={(value) => { if (!recording) change({ bubble: { ...bubble, show: value } }); }} />
                 {bubble.show && (
                   <div className="space-y-3">
-                    <p className="text-[11px] text-slate-500">{ui.bubbleHint}</p>
+                    <p className="text-xs text-slate-500">{ui.bubbleHint}</p>
                     <div><p className="mb-1 text-xs font-semibold text-slate-700">{face.corner}</p>
                       <ChoiceButtons label={face.corner} value={bubble.corner} onChange={(value) => { if (!recording) change({ bubble: { ...bubble, corner: value as CornerId } }); }} options={names(face.corners)} /></div>
                     <div><p className="mb-1 text-xs font-semibold text-slate-700">{face.bubbleSize}</p>
@@ -329,7 +329,7 @@ export const WhiteboardRecorder: React.FC = () => {
       panel={(
         <MediaPanel title="Recorder">
             <h2 className={heading}>{ui.record}</h2>
-            <p className="text-[11px] text-slate-500">{ui.recordHint}</p>
+            <p className="text-xs text-slate-500">{ui.recordHint}</p>
             {message && <Note>{message}</Note>}
             {recording && <p className="flex items-center gap-2 text-sm font-bold text-slate-900"><span className={`h-2.5 w-2.5 rounded-full bg-red-500 ${paused ? '' : 'animate-pulse'}`} />{paused ? ui.paused : ui.recording} {clock(seconds)}</p>}
             {recording

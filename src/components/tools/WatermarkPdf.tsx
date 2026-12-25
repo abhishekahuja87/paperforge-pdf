@@ -172,7 +172,7 @@ export const WatermarkPdf: React.FC = () => {
                         className={`p-2 rounded-lg border text-left transition cursor-pointer text-xs ${on ? 'border-indigo-600 bg-white ring-1 ring-indigo-600' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'}`}
                       >
                         <span className="font-semibold block text-slate-800">{preset.label}</span>
-                        <span className="text-[10px] text-slate-500">{preset.text}</span>
+                        <span className="text-xs text-slate-500">{preset.text}</span>
                       </button>
                     );
                   })}
@@ -210,7 +210,7 @@ export const WatermarkPdf: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] font-semibold text-slate-700">
+                    <div className="flex justify-between text-xs font-semibold text-slate-700">
                       <span>{ui.fontSize}</span>
                       <span className="text-indigo-600 font-bold">{fontSize}pt</span>
                     </div>
@@ -225,7 +225,7 @@ export const WatermarkPdf: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] font-semibold text-slate-700">
+                    <div className="flex justify-between text-xs font-semibold text-slate-700">
                       <span>{ui.rotation}</span>
                       <span className="text-indigo-600 font-bold">{rotationAngle}°</span>
                     </div>
@@ -241,7 +241,7 @@ export const WatermarkPdf: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] font-semibold text-slate-700">
+                    <div className="flex justify-between text-xs font-semibold text-slate-700">
                       <span>{ui.transparencyOpacity}</span>
                       <span className="text-indigo-600 font-bold">{Math.round(opacity * 100)}%</span>
                     </div>
@@ -258,7 +258,7 @@ export const WatermarkPdf: React.FC = () => {
 
                 <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-slate-200/60">
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="WatermarkPdf-284">{ui.typographyFont}</label>
+                    <label className="block text-xs font-semibold text-slate-700" htmlFor="WatermarkPdf-284">{ui.typographyFont}</label>
                     <select id="WatermarkPdf-284"
                       value={fontChoice}
                       onChange={(e) => setFontChoice(e.target.value as WatermarkFont)}
@@ -271,7 +271,7 @@ export const WatermarkPdf: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="WatermarkPdf-297">{ui.applyTo}</label>
+                    <label className="block text-xs font-semibold text-slate-700" htmlFor="WatermarkPdf-297">{ui.applyTo}</label>
                     <select id="WatermarkPdf-297"
                       value={scope}
                       onChange={(e) => setScope(e.target.value as any)}
@@ -294,7 +294,7 @@ export const WatermarkPdf: React.FC = () => {
                       placeholder={`e.g. 1-2, 4, 6-${pageCount}`}
                       className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500 bg-white"
                     />
-                    <p className="text-[10px] text-slate-400 mt-1">{ui.separatePagesWithCommasOr}</p>
+                    <p className="text-xs text-slate-400 mt-1">{ui.separatePagesWithCommasOr}</p>
                   </div>
                 )}
               </div>

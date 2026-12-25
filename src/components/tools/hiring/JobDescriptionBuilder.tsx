@@ -140,10 +140,10 @@ export const JobDescriptionBuilder: React.FC = () => {
             {JD_TEMPLATES.map((item) => (
               <li key={item.id}>
                 <button type="button" onClick={() => pick(item.id)} aria-pressed={item.id === template}
-                  className={`h-full w-full rounded-lg border-2 p-2 text-left ${item.id === template ? 'border-orange-600 bg-orange-50' : 'border-slate-200 hover:border-slate-300'}`}>
+                  className={`h-full w-full rounded-lg border-2 p-2 text-left ${item.id === template ? 'border-orange-700 bg-orange-50' : 'border-slate-200 hover:border-slate-300'}`}>
                   <span className="mb-1 block h-1.5 w-full rounded" style={{ background: item.accent }} />
                   <span className="block text-xs font-bold text-slate-900">{item.name}</span>
-                  <span className="block text-[11px] leading-tight text-slate-500">{item.blurb}</span>
+                  <span className="block text-xs leading-tight text-slate-500">{item.blurb}</span>
                 </button>
               </li>
             ))}
@@ -153,11 +153,11 @@ export const JobDescriptionBuilder: React.FC = () => {
             <ColorField value={accent} onChange={setAccent} label="Accent colour" className="h-10 w-14" />
             <button type="button" onClick={() => setAccent(spec.accent)} className="text-xs font-semibold text-orange-700 underline">Reset</button>
           </label>
-          <p className="mt-2 text-[11px] text-slate-500">Picking a style loads its wording for the sections you have not edited. Sections you changed keep your text.</p>
+          <p className="mt-2 text-xs text-slate-500">Picking a style loads its wording for the sections you have not edited. Sections you changed keep your text.</p>
 
           </MakerSection>
           <MakerSection step={3} title="Sections" summary={`${JD_SECTION_ORDER.filter((section) => sections[section.key].trim()).length} sections`} openOnDesktop rememberAs="jd-sections">
-          <p className="mt-1 text-[11px] text-slate-500">Write one point per line. <code>{'{title}'}</code> and <code>{'{company}'}</code> are replaced with the role and company above. Empty sections are left out.</p>
+          <p className="mt-1 text-xs text-slate-500">Write one point per line. <code>{'{title}'}</code> and <code>{'{company}'}</code> are replaced with the role and company above. Empty sections are left out.</p>
           <div className="mt-3 space-y-3">
             {JD_SECTION_ORDER.map((section) => (
               <label key={section.key} className="block text-xs font-semibold text-slate-700">

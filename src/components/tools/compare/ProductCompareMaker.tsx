@@ -224,7 +224,7 @@ export const ProductCompareMaker: React.FC = () => {
   };
   const productName = (i: number) => saved.names[i]?.trim() || ui.namePlaceholder.replace('{n}', String(i + 1));
   const sel = `${inputClass} bg-white`;
-  const musicButton = (on: boolean) => `inline-flex min-h-10 items-center rounded-lg border px-3 py-2 text-xs font-semibold transition ${on ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
+  const musicButton = (on: boolean) => `inline-flex min-h-10 items-center rounded-lg border px-3 py-2 text-xs font-semibold transition ${on ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
   void picTick;
 
   return (
@@ -235,7 +235,7 @@ export const ProductCompareMaker: React.FC = () => {
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={preset} onChange={(value) => applyPreset(value as PresetId)} options={PRESET_IDS.map((id) => ({ value: id, label: examples.presets[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.startersHint}</p>
+              <p className="mt-1 text-xs text-slate-500">{ui.startersHint}</p>
               {preset && <p role="status" className="mt-2 rounded-lg bg-green-50 px-3 py-2 text-xs font-semibold text-green-900">{preset === 'blank' ? ui.startersEmpty : ui.startersDone.replace('{n}', String(rows.length))}</p>}</div>
             <button type="button" onClick={tryExample} disabled={making} className={buttonClass}>{ui.tryExample}</button>
           </div>
@@ -263,13 +263,13 @@ export const ProductCompareMaker: React.FC = () => {
                 </div>
               ))}
             </div>
-            <p className="text-[11px] text-slate-500">{ui.cleanHint}</p>
+            <p className="text-xs text-slate-500">{ui.cleanHint}</p>
             {photoMessage && <Note>{photoMessage}</Note>}
           </div>
         </MakerSection>
         <MakerSection step={3} title={ui.rows} summary={`${usedRows}`} openAlways rememberAs="compare-3">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.rowsHint}</p>
+            <p className="text-xs text-slate-500">{ui.rowsHint}</p>
             {rows.map((row, r) => (
               <div key={r} className="space-y-2 rounded-xl border border-slate-200 p-2.5">
                 <div className="flex items-center justify-between gap-2">
@@ -320,7 +320,7 @@ export const ProductCompareMaker: React.FC = () => {
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
               <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => change({ quality: value === '720' ? 720 : 1080 })} options={names(ui.qualities)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.music}</p>
-              <p className="mb-2 text-[11px] text-slate-500">{ui.musicHint}</p>
+              <p className="mb-2 text-xs text-slate-500">{ui.musicHint}</p>
               <div role="group" aria-label={ui.music} className="flex flex-wrap gap-2">
                 <button type="button" aria-pressed={musicKind === 'none'} onClick={() => pickMusic('none')} className={musicButton(musicKind === 'none')}>{ui.musicNone}</button>
                 {SAMPLE_IDS.map((id) => <button key={id} type="button" aria-pressed={musicKind === id} onClick={() => pickMusic(id)} className={musicButton(musicKind === id)}>{ui.sampleNames[id]}</button>)}

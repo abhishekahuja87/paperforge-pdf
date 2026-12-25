@@ -17,7 +17,7 @@ export const EmiExtraPayments: React.FC<Props> = ({ value, onChange, tenureMonth
   return (
     <fieldset className="mt-4 rounded-xl border border-slate-200 p-4">
       <legend className="px-1 text-xs font-bold text-slate-900">Extra payments (optional)</legend>
-      <p className="text-[11px] text-slate-500">Money you pay on top of the EMI goes straight against the loan, so the loan ends sooner and you pay less interest. Months are counted from the first EMI (month 1 to {tenureMonths}).</p>
+      <p className="text-xs text-slate-500">Money you pay on top of the EMI goes straight against the loan, so the loan ends sooner and you pay less interest. Months are counted from the first EMI (month 1 to {tenureMonths}).</p>
 
       <p className="mt-3 text-xs font-semibold text-slate-800">A payment that repeats</p>
       <div className="mt-1 grid gap-3 sm:grid-cols-3">

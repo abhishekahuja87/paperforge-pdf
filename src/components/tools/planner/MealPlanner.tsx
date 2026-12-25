@@ -131,10 +131,10 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
                       // Same address: just switch the kind here, without reloading the page.
                       if (target === location.pathname) { event.preventDefault(); update({ kind: item.id as MealKind, count: 1 }); showPreviewSoon('meal-print'); }
                     }}
-                    className={`rounded-lg border px-3 py-2 text-left transition ${settings.kind === item.id ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+                    className={`rounded-lg border px-3 py-2 text-left transition ${settings.kind === item.id ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
                     <span className="block text-xs font-bold text-slate-900">{item.label}</span>
-                    <span className="block text-[11px] text-slate-500">{item.hint}</span>
+                    <span className="block text-xs text-slate-500">{item.hint}</span>
                   </Link>
                 );
               })}
@@ -195,7 +195,7 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
                 </div>
                 <Slider label="Margin" value={settings.margin} min={4} max={30} step={1} onChange={(margin) => update({ margin })} />
                 <Toggle label="Binding edge" checked={Boolean(settings.binding)} onChange={(binding) => update({ binding })} hint={settings.landscape ? 'Adds 12 mm at the top for spiral or wire binding' : 'Adds 12 mm on the left for punch holes or a file'} />
-                {settings.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
+                {settings.margin < 5 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">Many home printers cannot print closer than about 5 mm to the edge. Use 5 mm or more to be safe.</p>}
               </div>
             </div>
           </MakerSection>
@@ -208,7 +208,7 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
             <MakerSection step={6} title="Type the dishes (optional)" summary={dishSummary} rememberAs="meal-dishes">
               {isParty ? (
                 <>
-                  <p className="text-[11px] text-slate-500">One dish per line. Leave a course empty to print lines to write on.</p>
+                  <p className="text-xs text-slate-500">One dish per line. Leave a course empty to print lines to write on.</p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {settings.courses.map((course) => (
                       <label key={course} className="block text-xs font-semibold text-slate-700">{course}
@@ -220,14 +220,14 @@ export const MealPlanner: React.FC<{ initialKind?: MealKind }> = ({ initialKind 
                 </>
               ) : (
                 <>
-                  <p className="text-[11px] text-slate-500">Leave empty to print blank boxes to write in. The same menu repeats every week.</p>
+                  <p className="text-xs text-slate-500">Leave empty to print blank boxes to write in. The same menu repeats every week.</p>
                   <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                     {weekdays.map((weekday) => (
                       <fieldset key={weekday} className="rounded-lg border border-slate-200 p-2">
                         <legend className="px-1 text-xs font-bold text-slate-800">{weekdayName(weekday, 'en', 'long')}</legend>
                         <div className="grid gap-2">
                           {settings.meals.map((meal) => (
-                            <label key={meal} className="block text-[11px] font-semibold text-slate-600">{meal}
+                            <label key={meal} className="block text-xs font-semibold text-slate-600">{meal}
                               <input type="text" maxLength={MAX_DISH} value={settings.dishes[String(weekday)]?.[meal] ?? ''} onChange={(event) => setDish(weekday, meal, event.target.value)} className={fieldClass} />
                             </label>
                           ))}

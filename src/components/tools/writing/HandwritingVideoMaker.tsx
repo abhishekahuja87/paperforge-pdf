@@ -157,7 +157,7 @@ export const HandwritingVideoMaker: React.FC = () => {
             <label className="block text-xs font-semibold text-slate-700">{ui.text}
               <textarea value={textValue} rows={5} maxLength={MAX_LINES * (MAX_LINE_LENGTH + 1)} placeholder={ui.textPlaceholder} onChange={(event) => { update({ lines: event.target.value.split('\n') }); }} className={`${fieldClass} font-normal`} />
             </label>
-            <p className="text-[11px] text-slate-500">{ui.textHint}</p>
+            <p className="text-xs text-slate-500">{ui.textHint}</p>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.look} summary={joinSummary(labelOf(ui.fonts, options.fontId), labelOf(ui.backgrounds, options.background), labelOf(ui.speeds, options.speed))} openOnDesktop rememberAs="writing-2">
@@ -166,10 +166,10 @@ export const HandwritingVideoMaker: React.FC = () => {
               <ChoiceButtons label={ui.font} value={options.fontId} onChange={(value) => update({ fontId: value as FontId })} options={names(ui.fonts)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.background}</p>
               <ChoiceButtons label={ui.background} value={options.background} onChange={(value) => update({ background: value as BackgroundId, ink: BACKGROUNDS[value as BackgroundId].ink })} options={names(ui.backgrounds)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.backgroundHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.backgroundHint}</p></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.ink}</p>
               <div role="group" aria-label={ui.ink} className="flex flex-wrap gap-2">
-                {INK_COLOURS.map((colour) => <button key={colour} type="button" aria-label={colour} aria-pressed={options.ink === colour} onClick={() => update({ ink: colour })} className={`h-10 w-10 rounded-full border-2 ${options.ink === colour ? 'border-orange-600 ring-2 ring-orange-200' : 'border-slate-300'}`} style={{ background: colour }} />)}
+                {INK_COLOURS.map((colour) => <button key={colour} type="button" aria-label={colour} aria-pressed={options.ink === colour} onClick={() => update({ ink: colour })} className={`h-10 w-10 rounded-full border-2 ${options.ink === colour ? 'border-orange-600' : 'border-slate-300'}`} style={{ background: colour }} />)}
               </div></div>
             <div><div className="space-y-4">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.speed}</p>
@@ -186,7 +186,7 @@ export const HandwritingVideoMaker: React.FC = () => {
             <ChoiceButtons label={ui.shape} value={shape} onChange={(value) => { setSaved({ ...saved, shape: value as Shape }); setResult(null); setPicture(null); }} options={names(ui.shapes)} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
               <ChoiceButtons label={ui.quality} value={String(quality)} onChange={(value) => { setSaved({ ...saved, quality: value === '2160' ? 2160 : value === '1080' ? 1080 : 720 }); setResult(null); setPicture(null); }} options={names(ui.qualities).filter((item) => item.value !== '2160' || fourK || quality === 2160)} />
-              {quality === 2160 && <p className="mt-1 text-[11px] text-slate-500">{ui.fourKHint}</p>}</div>
+              {quality === 2160 && <p className="mt-1 text-xs text-slate-500">{ui.fourKHint}</p>}</div>
           </div>
         </MakerSection>
         <ToolNotes folded items={[ui.credit, ui.tip]} />
@@ -199,11 +199,11 @@ export const HandwritingVideoMaker: React.FC = () => {
             {preparing && <p className="mt-2 text-xs text-slate-600" role="status">{preparing}</p>}
             {!preview && !preparing && <p className="mt-2 text-xs text-slate-600">{ui.empty}</p>}
             <PreviewScrubber playing={playing} onToggle={togglePlay} disabled={recording || !preview} max={duration} value={Math.min(time, duration)} onSeek={(seconds) => { setPlaying(false); setTime(seconds); }} playLabel={ui.play} pauseLabel={ui.pause} label={ui.preview} />
-            {preview && <p className="mt-1 text-[11px] text-slate-500">{ui.lengthNote.replace('{seconds}', duration.toFixed(1))}</p>}
+            {preview && <p className="mt-1 text-xs text-slate-500">{ui.lengthNote.replace('{seconds}', duration.toFixed(1))}</p>}
             {!canMake && preview && <Note>{ui.noRecord}</Note>}
             {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.03 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
             {recording
-              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
+              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
               : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
             {message && <Note>{message}</Note>}
             {result && (
@@ -214,7 +214,7 @@ export const HandwritingVideoMaker: React.FC = () => {
               </div>
             )}
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={savePicture} disabled={recording || !preview} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
+              <button type="button" onClick={savePicture} disabled={recording || !preview} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><ImageIcon className="h-4 w-4" aria-hidden="true" />{ui.makePicture}</button>
               {picture && <div className="w-full"><SaveResult href={picture.url} name={picture.name} label={ui.pictureReady} saveLabel={ui.savePicture} /></div>}
               <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={reset} disabled={recording} />
             </div>

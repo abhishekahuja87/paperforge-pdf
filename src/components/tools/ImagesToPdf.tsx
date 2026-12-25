@@ -171,7 +171,7 @@ export const ImagesToPdf: React.FC = () => {
                       }`}
                     >
                       <div className="text-xs font-semibold">{opt.label}</div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">{opt.desc}</div>
+                      <div className="text-xs text-slate-400 mt-0.5">{opt.desc}</div>
                     </button>
                   ))}
                 </div>
@@ -189,7 +189,7 @@ export const ImagesToPdf: React.FC = () => {
                           key={m.val}
                           type="button"
                           onClick={() => setMarginSize(m.val)}
-                          className={`px-2.5 py-1 text-[11px] rounded font-medium border transition cursor-pointer ${
+                          className={`px-2.5 py-1 text-xs rounded font-medium border transition cursor-pointer ${
                             marginSize === m.val
                               ? 'bg-indigo-600 text-white border-indigo-600'
                               : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
@@ -206,7 +206,7 @@ export const ImagesToPdf: React.FC = () => {
               {/* Image List Preview with Ordering */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-600 px-1">
-                  <span className="font-semibold uppercase tracking-wider text-[11px]">
+                  <span className="font-semibold uppercase tracking-wider text-xs">
                     Pages Order ({images.length} Image{images.length > 1 ? 's' : ''})
                   </span>
                   <button
@@ -235,7 +235,7 @@ export const ImagesToPdf: React.FC = () => {
                         />
                         <div className="truncate">
                           <p className="text-xs font-semibold text-slate-800 truncate">{entry.file.name}</p>
-                          <p className="text-[10px] text-slate-500">
+                          <p className="text-xs text-slate-500">
                             {entry.width} &times; {entry.height} px &bull; {(entry.file.size / 1024).toFixed(1)} KB
                           </p>
                         </div>

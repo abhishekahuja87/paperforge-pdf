@@ -84,7 +84,7 @@ export const LuckyDraw: React.FC = () => {
             <div className="space-y-3">
               <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Where the tickets come from">
                 {([['range', 'Ticket numbers'], ['list', 'A list of names']] as const).map(([id, label]) => (
-                  <label key={id} className={`flex min-h-10 cursor-pointer items-center rounded-full border px-4 text-sm font-semibold ${saved.source === id ? 'border-orange-500 bg-orange-50 text-orange-900' : 'border-stone-200 bg-white text-stone-700'}`}>
+                  <label key={id} className={`flex min-h-10 cursor-pointer items-center rounded-full border px-4 text-sm font-semibold ${saved.source === id ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-stone-200 bg-white text-stone-700'}`}>
                     <input type="radio" name="draw-source" className="sr-only" checked={saved.source === id} onChange={() => set({ source: id })} />{label}
                   </label>
                 ))}

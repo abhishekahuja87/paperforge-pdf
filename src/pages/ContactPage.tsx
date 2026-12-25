@@ -105,7 +105,7 @@ export const ContactPage: React.FC = () => {
                 <legend className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700">{t('contactPage.kindLabel', { defaultValue: 'What is it about?' })}</legend>
                 <div className="flex flex-wrap gap-2" role="radiogroup">
                   {([['problem', t('contactPage.kindProblem', { defaultValue: 'Something is not working' })], ['idea', t('contactPage.kindIdea', { defaultValue: 'I have an idea' })]] as const).map(([id, label]) => (
-                    <label key={id} className={`flex min-h-10 cursor-pointer items-center rounded-full border px-4 text-sm font-semibold ${kind === id ? 'border-orange-500 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>
+                    <label key={id} className={`flex min-h-10 cursor-pointer items-center rounded-full border px-4 text-sm font-semibold ${kind === id ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>
                       <input type="radio" name="kind-choice" className="sr-only" checked={kind === id} onChange={() => setKind(id)} />{label}
                     </label>
                   ))}

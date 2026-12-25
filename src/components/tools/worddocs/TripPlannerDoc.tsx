@@ -94,13 +94,13 @@ export const TripPlannerDoc: React.FC = () => {
   const field = (label: string, value: string, onChange: (v: string) => void, o: { max?: number; type?: string; hint?: string } = {}) => (
     <label className="block text-xs font-semibold text-slate-700">{label}
       <input type={o.type ?? 'text'} value={value} maxLength={o.max ?? 100} onChange={(e) => onChange(e.target.value)} className={inputClass} />
-      {o.hint && <span className="mt-0.5 block text-[11px] font-normal text-slate-500">{o.hint}</span>}
+      {o.hint && <span className="mt-0.5 block text-xs font-normal text-slate-500">{o.hint}</span>}
     </label>
   );
   const area = (label: string, value: string, onChange: (v: string) => void, rows = 3, hint?: string) => (
     <label className="block text-xs font-semibold text-slate-700">{label}
       <textarea value={value} rows={rows} maxLength={1200} onChange={(e) => onChange(e.target.value)} className={`${inputClass} py-2`} />
-      {hint && <span className="mt-0.5 block text-[11px] font-normal text-slate-500">{hint}</span>}
+      {hint && <span className="mt-0.5 block text-xs font-normal text-slate-500">{hint}</span>}
     </label>
   );
 
@@ -113,7 +113,7 @@ export const TripPlannerDoc: React.FC = () => {
               <div>
                 <p className="mb-1 text-xs font-semibold text-slate-700">{u.starter}</p>
                 <ChoiceButtons label={u.starter} value={state.starter} onChange={(v) => choose(v as StarterId)} options={STARTERS.map((id) => ({ value: id, label: T.starters[id].label }))} />
-                <p className="mt-1 text-[11px] text-slate-500">{u.starterHint}</p>
+                <p className="mt-1 text-xs text-slate-500">{u.starterHint}</p>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {field(u.name, state.name, (v) => set('name', v), { max: 60 })}
@@ -131,7 +131,7 @@ export const TripPlannerDoc: React.FC = () => {
             <div className="space-y-3">
               <div role="tablist" aria-label={u.dayPick} className="flex flex-wrap gap-1.5">
                 {state.days.map((d, n) => (
-                  <button key={n} type="button" role="tab" aria-selected={n === dayOpen} onClick={() => setDayOpen(n)} className={`min-h-10 rounded-lg border px-2.5 text-left text-[11px] font-semibold leading-tight ${n === dayOpen ? 'border-orange-500 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
+                  <button key={n} type="button" role="tab" aria-selected={n === dayOpen} onClick={() => setDayOpen(n)} className={`min-h-10 rounded-lg border px-2.5 text-left text-xs font-semibold leading-tight ${n === dayOpen ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
                     {u.dayTab.replace('{n}', String(n + 1))}{dateOf(n) && <span className="block font-normal text-slate-500">{dateOf(n)}</span>}
                     {d.photo && <span className="sr-only"> (photo)</span>}
                   </button>
@@ -142,7 +142,7 @@ export const TripPlannerDoc: React.FC = () => {
                   {field(u.place, day.place, (v) => setDay(dayOpen, { place: v }), { max: 80 })}
                   <div>
                     {field(u.stay, day.stay, (v) => setDay(dayOpen, { stay: v }), { max: 80 })}
-                    {dayOpen > 0 && !day.stay.trim() && state.days[dayOpen - 1]!.stay.trim() && <button type="button" onClick={() => setDay(dayOpen, { stay: state.days[dayOpen - 1]!.stay })} className="mt-1 text-[11px] font-semibold text-orange-700 underline">{u.copyPrev}</button>}
+                    {dayOpen > 0 && !day.stay.trim() && state.days[dayOpen - 1]!.stay.trim() && <button type="button" onClick={() => setDay(dayOpen, { stay: state.days[dayOpen - 1]!.stay })} className="mt-1 text-xs font-semibold text-orange-700 underline">{u.copyPrev}</button>}
                   </div>
                   {field(u.travel, day.travel, (v) => setDay(dayOpen, { travel: v }), { max: 120 })}
                   {field(u.eat, day.eat, (v) => setDay(dayOpen, { eat: v }), { max: 120 })}
@@ -155,7 +155,7 @@ export const TripPlannerDoc: React.FC = () => {
                   <button type="button" onClick={() => fileInput.current?.click()} className={buttonClass}><ImagePlus className="h-4 w-4" aria-hidden="true" />{day.photo ? u.photoChange : u.photoAdd}</button>
                   {day.photo && <button type="button" onClick={removePhoto} className="text-xs font-semibold text-red-700 underline">{u.photoRemove}</button>}
                 </div>
-                <p className="text-[11px] text-slate-500">{u.photoHint}</p>
+                <p className="text-xs text-slate-500">{u.photoHint}</p>
                 {photoError && <Note>{photoError}</Note>}
               </div>
             </div>
@@ -166,7 +166,7 @@ export const TripPlannerDoc: React.FC = () => {
               <div><p className="mb-2 text-xs font-bold text-slate-800">{u.design}</p><DesignPicker layouts={false} value={state.design} onChange={(id) => set('design', id)} /></div>
               <label className="flex items-start gap-2 text-xs font-semibold text-slate-700">
                 <input type="checkbox" checked={state.writeLines} onChange={(e) => set('writeLines', e.target.checked)} className="mt-0.5 h-4 w-4 accent-orange-600" />
-                <span>{u.writeLines}<span className="block text-[11px] font-normal text-slate-500">{u.writeLinesHint}</span></span>
+                <span>{u.writeLines}<span className="block text-xs font-normal text-slate-500">{u.writeLinesHint}</span></span>
               </label>
             </div>
           </MakerSection>

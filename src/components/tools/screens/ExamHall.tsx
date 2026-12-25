@@ -136,16 +136,16 @@ export const ExamHall: React.FC = () => {
               </div>
               <div role="radiogroup" aria-label="When the exam starts" className="grid gap-2 sm:grid-cols-2">
                 {([['press', 'Start when I press the button', 'The clock starts the moment you tap Start the exam.'], ['clock', 'Start at a set time', 'The screen counts down to the start time you choose.']] as const).map(([id, label, blurb]) => (
-                  <label key={id} className={`cursor-pointer rounded-xl border p-3 transition ${saved.startMode === id ? 'border-orange-500 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
+                  <label key={id} className={`cursor-pointer rounded-xl border p-3 transition ${saved.startMode === id ? 'border-orange-700 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
                     <input type="radio" name="exam-start" value={id} checked={saved.startMode === id} onChange={() => update({ startMode: id })} className="sr-only" />
                     <span className="block text-sm font-bold text-stone-900">{label}</span>
-                    <span className="mt-0.5 block text-[11px] leading-4 text-stone-600">{blurb}</span>
+                    <span className="mt-0.5 block text-xs leading-4 text-stone-600">{blurb}</span>
                   </label>
                 ))}
               </div>
               {saved.startMode === 'clock' && (
                 <label className={`${LABEL} max-w-xs`}>Start time today<input type="time" value={saved.startTime} onChange={(event) => update({ startTime: event.target.value })} className={FIELD} />
-                  <button type="button" onClick={() => update({ startTime: nowTime() })} className="mt-1 text-[11px] font-semibold text-orange-800 underline">Use the time now</button>
+                  <button type="button" onClick={() => update({ startTime: nowTime() })} className="mt-1 text-xs font-semibold text-orange-800 underline">Use the time now</button>
                 </label>
               )}
             </div>

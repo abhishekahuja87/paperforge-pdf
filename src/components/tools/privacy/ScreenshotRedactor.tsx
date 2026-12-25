@@ -265,7 +265,7 @@ export const ScreenshotRedactor: React.FC = () => {
           <ShareFileButton className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-orange-300 bg-white px-4 py-2 text-xs font-bold text-orange-800 hover:bg-orange-50" getFile={async () => { const blob = await toBlob(); return blob && source ? toFile(blob, generateFileName('redacted', format, { base: source.name })) : null; }} />
           <button type="button" onClick={() => void copy()} className={small}>Copy image</button>
         </div>
-        <p className="mt-3 text-[11px] text-slate-500">The saved file is drawn fresh from the pixels, so camera, location and device details stored in the original are not carried over. A solid box is the safest choice for passwords, card numbers and codes; pixelation here uses very large blocks, and a light blur is deliberately not offered because it can be partly reversed.</p>
+        <p className="mt-3 text-xs text-slate-500">The saved file is drawn fresh from the pixels, so camera, location and device details stored in the original are not carried over. A solid box is the safest choice for passwords, card numbers and codes; pixelation here uses very large blocks, and a light blur is deliberately not offered because it can be partly reversed.</p>
       </div>
       {message && <Note>{message}</Note>}
     </div>

@@ -17,7 +17,7 @@ interface Saved { lang: string; words: number; nudge: number }
 type StarterId = keyof typeof starters;
 const DEFAULTS: Saved = { lang: 'en-IN', words: 3, nudge: 0 };
 const names = <T extends Record<string, string>>(map: T) => (Object.keys(map) as (keyof T & string)[]).map((value) => ({ value, label: map[value]! }));
-const rowInput = 'mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
+const rowInput = 'mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
 const smallButton = 'min-h-10 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
 
 function load(): Saved {
@@ -91,13 +91,13 @@ export const SpeakCaptions: React.FC = () => {
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value="" onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.startersHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.startersHint}</p></div>
             <label className="block text-xs font-semibold text-slate-700">{ui.language}
               <select value={lang} disabled={listening} onChange={(event) => setSaved({ ...saved, lang: event.target.value })} className={rowInput}>{names(LANGUAGES).map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
-            <p className="text-[11px] text-slate-500">{ui.languageHint}</p>
+            <p className="text-xs text-slate-500">{ui.languageHint}</p>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.wordsPer}</p>
               <ChoiceButtons label={ui.wordsPer} value={String(words)} onChange={(value) => setSaved({ ...saved, words: Number(value) })} options={names(ui.wordsPers)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.wordsHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.wordsHint}</p></div>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.speak} openAlways rememberAs="speakcaptions-2">
@@ -110,24 +110,24 @@ export const SpeakCaptions: React.FC = () => {
             {listening ? (
               <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-3" role="group" aria-label={ui.speak}>
                 <p className="text-sm font-bold text-slate-900" role="status">{ui.listening.replace('{seconds}', secs(now))}</p>
-                <p className="text-[11px] text-slate-600">{ui.listeningHint}</p>
+                <p className="text-xs text-slate-600">{ui.listeningHint}</p>
                 {lastWords.map((item, k) => <p key={`${segments.length - lastWords.length + k}`} className="rounded-lg bg-white p-2 text-sm text-slate-900">{item.text}</p>)}
                 <button type="button" onClick={() => void stop()} className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-base font-bold text-white hover:bg-orange-800"><Square className="h-5 w-5" aria-hidden="true" />{ui.stop}</button>
               </div>
             ) : (
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => void start()} disabled={!supported} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.begin}</button>
-                <button type="button" onClick={trySample} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.trySample}</button>
+                <button type="button" onClick={() => void start()} disabled={!supported} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-40"><Mic className="h-4 w-4" aria-hidden="true" />{ui.begin}</button>
+                <button type="button" onClick={trySample} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.trySample}</button>
               </div>
             )}
-            {!listening && <p className="text-[11px] text-slate-500">{ui.sampleHint}</p>}
+            {!listening && <p className="text-xs text-slate-500">{ui.sampleHint}</p>}
             {problem && <Note>{problem}</Note>}
           </div>
         </MakerSection>
         {segments.length > 0 && !listening && (
         <MakerSection step={3} title={ui.check} openAlways rememberAs="speakcaptions-3">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.checkHint}</p>
+            <p className="text-xs text-slate-500">{ui.checkHint}</p>
             <p className="text-xs text-slate-700">{ui.heardCount.replace('{count}', String(segments.length)).replace('{seconds}', secs(duration))}</p>
             <ul className="space-y-2">
               {segments.map((item, k) => (
@@ -141,9 +141,9 @@ export const SpeakCaptions: React.FC = () => {
             <div>
               <div className="mt-3 space-y-2"><p className="text-xs font-semibold text-slate-700">{ui.nudge}</p>
                 <ChoiceButtons label={ui.nudge} value={String(nudge)} onChange={(value) => setSaved({ ...saved, nudge: Number(value) })} options={names(ui.nudges)} />
-                <p className="text-[11px] text-slate-500">{ui.nudgeHint}</p></div>
+                <p className="text-xs text-slate-500">{ui.nudgeHint}</p></div>
             </div>
-            <p className="text-[11px] text-slate-500">{ui.scripts}</p>
+            <p className="text-xs text-slate-500">{ui.scripts}</p>
           </div>
         </MakerSection>
         )}

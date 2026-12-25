@@ -51,13 +51,14 @@ Every user-visible improvement needs an entry at the top of the list in `src/con
 Every tool page follows the same design. It was settled through the printables, display, PDF, audio and video, developer, sports and kids, students and writing, and Word, Excel and PowerPoint PRs (#356 to #388). Follow it for every new tool and every change. Never invent a new page layout.
 
 **1. Width: the same wide page everywhere.**
-- Every tool uses the wide page (1120px on a laptop), and the How to use guide, questions and article use the same width (`ToolLayout wide wideGuide`).
+- Every tool uses the wide page (`WIDE_PAGE` in `src/lib/ui/pageWidth.ts`: the whole window on a small laptop, then up to 1536px with a 2.5rem gap at each side), and the How to use guide, questions and article use the same width (`ToolLayout wide wideGuide`). On a tool page the site header uses the same width, so the logo and the menu line up with the page edges.
 - Pack tools get it from `isWideKind` in `src/config/packs/types.ts`. Add the kind to one of its lists (`MAKER_KIND`, `OFFICE_KIND`, `MEDIA_KINDS`, `PDF_KINDS`, `SPORTS_KINDS`) or set `wide: true, wideGuide: true` on the pack entry. Utility pages go in the `WIDE` set in `src/pages/UtilityPage.tsx`. Hand-made pages pass `wide wideGuide` themselves; `src/pages/CourtSportPage.tsx` is the example.
 - Do not leave a `mx-auto max-w-xl`, `max-w-3xl` or `max-w-4xl` wrapper inside the tool that keeps it narrow on the wide page.
 - A tool with no output to preview (scorers, lessons, a single card) still gets the wide page and wide guide, and its card spans the full width. No tool in a category may be narrower than the others.
 
 **2. Two columns when there is something to show: options left, output right, sticky.**
-- Whenever the tool has a preview, a result, a file to download or a live number, the options go in the left column. The output, the main button, the green `SaveResult` banner and start over go in a sticky right-hand panel (`lg:sticky` with `STICKY_TOP` from `components/common/MakerPreview.tsx`).
+- Whenever the tool has a preview, a result, a file to download or a live number, the options go in the left column. The output, the main button, the green `SaveResult` banner and start over go in the right-hand panel.
+- **The panel is pinned (25 Dec).** On a computer (1024px and wider) the panel starts at the top of the page, beside the title, and stays in the same place from there to the end of the page, beside the guide and questions too. The title, options, guide and questions use the width to its left. Every shared panel does this by itself through `PinnedPanel` (`components/common/PinnedPanel.tsx`), so a tool that uses the family layout below gets it without any code of its own. Never write `lg:sticky`, a new grid or your own pinning in a tool; a new panel wraps its content in `PinnedPanel`.
 - Use the existing layout for the family; never write a new grid:
 
   | Family | Layout | Panel width |
@@ -71,7 +72,9 @@ Every tool page follows the same design. It was settled through the printables, 
 - **Panel label.** The panel starts with a green label: Live preview, Live result or Your result.
 - **Panel order.** Then always: the preview or result, the main button, `SaveResult`, start over. Nothing jumps when the file is ready.
 - **The preview shows the real result:** the rotated pages, the watermark, the actual sheets or slides. Never show an unchanged page 1 or a decorative picture.
-- **The sticky panel must never be taller than the window,** or it scrolls away and hides its own label. Long previews scroll inside a box (`officePreviewBox`, `PREVIEW_HEIGHT`). Check at 1440x900 after pressing the main button, so the `SaveResult` banner is showing.
+- **The panel must never be taller than the window,** or it scrolls away and hides its own label. Long previews scroll inside a box (`officePreviewBox`, `PREVIEW_HEIGHT`). Check at 1366x768 and 1440x900 after pressing the main button, so the `SaveResult` banner is showing: the panel ends at least 8px above the bottom of the window.
+- **Panel look.** 16px inside (`p-4`), 12px between its rows (`space-y-3`), a 36px label row with a still green dot (never pulsing), 36px Full screen and page arrows, 40px main button with 8px corners. A page drawing sits on a light grey backdrop (`bg-slate-100`) as tall as the preview area.
+- **Printables' buttons** are one row: the orange Download (with a page count badge when there are several pages) and Print and Share joined in one outlined button beside it (`MakerActions` with `ShareFileButton className={joinedIconButton}`), then `PrintCreditToggle` and `ClearSavedButton compact slim` below.
 
 **3. Numbered steps: all open on a laptop, only the important ones on a phone.**
 - Every group of options is a numbered `MakerSection` (`components/common/MakerSection.tsx`), never a loose card with its own heading.
@@ -94,7 +97,12 @@ Every tool page follows the same design. It was settled through the printables, 
 - **Multi-mode tools** (such as the GPA calculator's modes) are written as hooks that return their parts, so the page is drawn once and the cursor stays in the field being typed in.
 - **Check the whole category, not just one page.** When the owner asks to fix one tool for one of these rules, fix every tool in the category the same way, so the pages stay symmetrical in look, options and width.
 
-**6. Sizes, corners and spacing: one scale, no new numbers.**
+**6. The top of every tool page.**
+- A breadcrumb trail on the left: All tools › the topic › the tool (`ToolCrumbs`), and the green "free, in your browser" badge on the right (`PromisePill look="badge"`).
+- The title row: the title, then Pin, Focus mode and the ⋯ More menu (`ToolMoreMenu`: Share this tool, Copy link, Report a problem, Suggest an idea), all 36px `toolbarButton`s. Never add a share or report tile of its own.
+- Then one line of description. The tool starts below it.
+
+**7. Sizes, corners and spacing: one scale, no new numbers.**
 Every tool page uses the same few sizes, so buttons, fields and gaps line up and the page looks calm and professional. The scale lives in `src/lib/ui/controls.ts`; reuse its classes and the shared pieces (`fieldClass`, `ChoiceButtons`, `MakerActions`, `ClearSavedButton`, `MakerSection`, `toolbarButton`) instead of writing your own.
 
 | What | Size | Tailwind |
@@ -120,7 +128,13 @@ Every tool page uses the same few sizes, so buttons, fields and gaps line up and
 - Tiles that hold content, such as the paper-style cards, may be taller than 40px, but use the same corners, border and text sizes.
 - On a phone the same sizes apply; 40px is the smallest tap target inside a tool.
 - Before a PR, measure on the page: every button, select and input in the tool is 40px or 36px tall with 8px corners (TESTING.md, "Sizes, corners and spacing").
-- Status: the whole scale is on Printable Paper Maker (pinned preview, 25 Dec). Fields (`fieldClass`, CalcKit inputs), the title-row buttons and the gap between sections already use it on every page. The 40px preview buttons, 16px panel padding and 36px Full screen button reach the other makers with the pinned layout, one category at a time.
+- Status (25 Dec): the scale, the pinned panel and the page top were settled on Printable Paper Maker and then given to every tool through the shared pieces (`MakerPreview`, `ScreenPanel`, `OfficePanel`, `MediaPanel`, `ResultPanel`, `MakerSection`, `ToolLayout`). Tools that still build their own buttons or panel are listed in TESTING.md ("Tools still on their own layout") and move to the shared pieces one category at a time.
+
+**8. Before a PR that changes any tool page, check these on the page itself:**
+- 1440x900 and 1366x768: the panel starts beside the title, stays in place while scrolling to the end, and ends above the bottom of the window; the header logo and menu line up with the page edges.
+- 375px: no sideways scroll; the panel order follows point 4; closed sections show their summary.
+- No text under 12px, no pulsing dot, no orange except the main button and chosen options (sliders and tick boxes count as chosen).
+- Every button, field and chip is 40px (36px for the small tool buttons) with 8px corners.
 
 ## Tool text is loaded one tool at a time
 

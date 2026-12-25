@@ -50,17 +50,17 @@ export const BillingSection: React.FC<BillingSectionProps> = ({ addInvoiceItem, 
 
         <div className="overflow-x-auto rounded-xl border border-slate-200">
           <table className="w-full min-w-[560px] text-left text-xs">
-            <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500">
+            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
               <tr><th className="px-3 py-2">Item</th><th className="px-3 py-2">Price / unit</th><th className="px-3 py-2">Quantity</th><th className="px-3 py-2 text-right">Amount</th><th className="px-2 py-2"><span className="sr-only">Remove</span></th></tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {invoice.lines.map((line) => (
                 <tr key={line.id}>
-                  <td className="px-3 py-2.5"><p className="font-semibold text-slate-800">{line.name}</p><p className="text-[10px] text-slate-500">{line.sku ? `${line.sku} · ` : ''}{line.unit}</p></td>
+                  <td className="px-3 py-2.5"><p className="font-semibold text-slate-800">{line.name}</p><p className="text-xs text-slate-500">{line.sku ? `${line.sku} · ` : ''}{line.unit}</p></td>
                   <td className="px-3 py-2.5 text-slate-600">{formatMoney(line.unitPrice, store.currency)}</td>
-                  <td className="px-3 py-2.5"><input className="w-24 rounded-md border border-slate-200 px-2 py-1.5 text-xs" type="number" min="0.001" step="any" value={line.quantity || ''} placeholder="0" aria-label={`Quantity of ${line.name}`} onChange={(event) => updateLine(line.id, Math.max(0, Number(event.target.value)))} /></td>
+                  <td className="px-3 py-2.5"><input className="w-24 rounded-lg border border-slate-200 px-2 py-1.5 text-xs" type="number" min="0.001" step="any" value={line.quantity || ''} placeholder="0" aria-label={`Quantity of ${line.name}`} onChange={(event) => updateLine(line.id, Math.max(0, Number(event.target.value)))} /></td>
                   <td className="px-3 py-2.5 text-right font-semibold text-slate-800">{formatMoney(line.quantity * line.unitPrice, store.currency)}</td>
-                  <td className="px-2 py-2.5"><button type="button" className="rounded-md inline-flex min-h-10 min-w-10 items-center justify-center p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-700" aria-label={`Remove ${line.name} from bill`} onClick={() => removeLine(line.id)}><X className="h-3.5 w-3.5" /></button></td>
+                  <td className="px-2 py-2.5"><button type="button" className="rounded-lg inline-flex min-h-10 min-w-10 items-center justify-center p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-700" aria-label={`Remove ${line.name} from bill`} onClick={() => removeLine(line.id)}><X className="h-3.5 w-3.5" /></button></td>
                 </tr>
               ))}
               {!invoice.lines.length && <tr><td colSpan={5} className="px-3 py-8 text-center text-slate-500">Add items from inventory to build this bill.</td></tr>}
@@ -137,13 +137,13 @@ export const BillingSection: React.FC<BillingSectionProps> = ({ addInvoiceItem, 
           </div>
           <div className="overflow-hidden rounded-lg border border-slate-200">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                 <tr><th className="px-3 py-2">Description</th><th className="px-3 py-2 text-right">Qty</th><th className="px-3 py-2 text-right">Rate</th><th className="px-3 py-2 text-right">Amount</th></tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {totals.lines.map(({ line, gross }) => (
                   <tr key={line.id}>
-                    <td className="px-3 py-2.5">{line.name}{line.sku && <span className="ml-1 text-[10px] text-slate-500">({line.sku})</span>}</td>
+                    <td className="px-3 py-2.5">{line.name}{line.sku && <span className="ml-1 text-xs text-slate-500">({line.sku})</span>}</td>
                     <td className="px-3 py-2.5 text-right">{line.quantity} {line.unit}</td>
                     <td className="px-3 py-2.5 text-right">{formatMoney(line.unitPrice, store.currency)}</td>
                     <td className="px-3 py-2.5 text-right font-semibold">{formatMoney(gross, store.currency)}</td>
@@ -161,7 +161,7 @@ export const BillingSection: React.FC<BillingSectionProps> = ({ addInvoiceItem, 
             <div className="flex justify-between gap-4 border-t border-slate-200 pt-2 text-sm font-extrabold"><span>Total</span><span>{formatMoney(totals.total, store.currency)}</span></div>
           </div>
           {invoice.notes && <div className="border-t border-slate-200 pt-3 text-xs"><p className="font-bold">Note</p><p className="mt-1 whitespace-pre-line text-slate-600">{invoice.notes}</p></div>}
-          <p className="border-t border-slate-100 pt-3 text-center text-[10px] text-slate-400">Created locally with MyDailyUtils POS & Bill Studio</p>
+          <p className="border-t border-slate-100 pt-3 text-center text-xs text-slate-400">Created locally with MyDailyUtils POS & Bill Studio</p>
         </div>
         {editingNote && (
           <div lang={i18n.language} className="mt-3 space-y-2 rounded-xl bg-white p-3 print:hidden">

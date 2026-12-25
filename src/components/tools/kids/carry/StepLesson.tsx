@@ -98,10 +98,10 @@ export function StepLesson<F extends LessonFrame>({ sign, examples, initial = 1,
           const on = item.x === pair.x && item.y === pair.y;
           return (
             <button key={`${item.x}${item.y}`} type="button" aria-pressed={on} onClick={() => choose(item)}
-              className={`min-h-11 rounded-full border px-4 py-2 text-base font-bold ${on ? 'border-orange-600 bg-orange-50 text-orange-900 ring-1 ring-orange-600' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}>{item.x} {sign} {item.y}</button>
+              className={`min-h-10 rounded-full border px-4 py-2 text-base font-bold ${on ? 'border-orange-700 bg-orange-50 text-orange-900 ring-1 ring-orange-600' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}>{item.x} {sign} {item.y}</button>
           );
         })}
-        <button type="button" aria-label="A new sum" onClick={() => choose(random())} className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-800 hover:bg-slate-50"><Shuffle className="h-5 w-5" aria-hidden="true" /></button>
+        <button type="button" aria-label="A new sum" onClick={() => choose(random())} className="flex min-h-10 min-w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-800 hover:bg-slate-50"><Shuffle className="h-5 w-5" aria-hidden="true" /></button>
       </div>
 
       <p className="text-center text-4xl font-black tracking-tight text-slate-900 lg:col-start-1 lg:row-start-1 lg:mx-5 lg:mt-5 lg:border-b lg:border-slate-100 lg:pb-4">
@@ -143,7 +143,7 @@ export function StepLesson<F extends LessonFrame>({ sign, examples, initial = 1,
                 <button type="submit" disabled={entries.some((value) => value === '')} className={primary}>Check</button>
               </div>
               {wrong && <p className="text-lg font-black text-red-700">Try again</p>}
-              {tries >= 2 && <button type="button" onClick={showMe} className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2 text-base font-bold text-slate-800 hover:bg-slate-50">Show me</button>}
+              {tries >= 2 && <button type="button" onClick={showMe} className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 py-2 text-base font-bold text-slate-800 hover:bg-slate-50">Show me</button>}
             </form>
           ) : step >= last ? (
             <div className="space-y-3">

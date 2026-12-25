@@ -43,10 +43,10 @@ const EDITOR_CSS = `
 
 const Tool: React.FC<{ label: string; onClick: () => void; active?: boolean; disabled?: boolean; children: React.ReactNode }> = ({ label, onClick, active, disabled, children }) => (
   <button type="button" title={label} aria-label={label} aria-pressed={active === undefined ? undefined : active} disabled={disabled} onMouseDown={(event) => event.preventDefault()} onClick={onClick}
-    className={`inline-flex h-9 min-w-9 items-center justify-center rounded-md px-1.5 text-sm font-semibold hover:bg-slate-100 disabled:opacity-40 ${active ? 'bg-orange-100 text-orange-900' : 'text-slate-700'}`}>{children}</button>
+    className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-1.5 text-sm font-semibold hover:bg-slate-100 disabled:opacity-40 ${active ? 'bg-orange-100 text-orange-900' : 'text-slate-700'}`}>{children}</button>
 );
 const Sep = () => <span className="mx-1 h-6 w-px shrink-0 bg-slate-200" aria-hidden="true" />;
-const selectClass = 'h-9 rounded-md border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-800';
+const selectClass = 'h-9 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-800';
 
 /** Word-style editor in the browser: styles, fonts, colours, lists, links, pictures and tables, drawn on a sheet of paper. */
 export const DocumentEditor: React.FC<Props> = ({ editorRef, style, header, footer, watermark, onChange }) => {
@@ -192,7 +192,7 @@ export const DocumentEditor: React.FC<Props> = ({ editorRef, style, header, foot
           <Tool label="Outdent" onClick={() => exec('outdent')}><Icon name="outdent" /></Tool>
           <Sep />
           <Tool label="Link" active={panel === 'link'} onClick={() => { setLink({ url: '', text: saved.current?.toString() ?? '' }); setPanel(panel === 'link' ? '' : 'link'); }}><Link2 className="h-4 w-4" aria-hidden="true" /></Tool>
-          <label className="inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-md px-1.5 text-slate-700 hover:bg-slate-100" title={ui.insertAPicture}>
+          <label className="inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg px-1.5 text-slate-700 hover:bg-slate-100" title={ui.insertAPicture}>
             <span className="sr-only">{ui.insertAPicture}</span><ImageIcon className="h-4 w-4" aria-hidden="true" />
             <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void insertPicture(file); }} />
           </label>
@@ -206,7 +206,7 @@ export const DocumentEditor: React.FC<Props> = ({ editorRef, style, header, foot
         <div className="flex gap-1 overflow-x-auto border-t border-slate-100 p-1.5 text-xs" aria-label={ui.highlightedBoxes}>
           <span className="shrink-0 self-center px-1 font-semibold text-slate-500">{ui.boxes}</span>
           {([['info', 'Note', 'bg-sky-100 text-sky-900'], ['ok', 'Good', 'bg-emerald-100 text-emerald-900'], ['warn', 'Warning', 'bg-amber-100 text-amber-900'], ['danger', 'Important', 'bg-rose-100 text-rose-900']] as const).map(([kind, label, tone]) => (
-            <button key={kind} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => insert(`<div class="sd-callout sd-${kind}"><p>${(saved.current?.toString() || `${label}: type here`).replace(/</g, '&lt;')}</p></div><p><br></p>`)} className={`shrink-0 rounded-md px-2.5 py-1.5 font-semibold ${tone}`}>{label} box</button>
+            <button key={kind} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => insert(`<div class="sd-callout sd-${kind}"><p>${(saved.current?.toString() || `${label}: type here`).replace(/</g, '&lt;')}</p></div><p><br></p>`)} className={`shrink-0 rounded-lg px-2.5 py-1.5 font-semibold ${tone}`}>{label} box</button>
           ))}
           <span className="ml-auto shrink-0 self-center px-2 text-slate-500">{words} words</span>
         </div>
@@ -217,48 +217,48 @@ export const DocumentEditor: React.FC<Props> = ({ editorRef, style, header, foot
               <label className="ml-1 inline-flex items-center gap-1 font-semibold text-slate-600">Other <ColorField value={otherColor} label="Pick a text colour" className="h-7 w-9" onChange={(hex) => { setOtherColor(hex); exec('foreColor', hex); }} /></label>
             </div>
             <div className="flex flex-wrap items-center gap-1.5"><span className="w-20 font-semibold text-slate-600">{ui.highlight}</span>
-              {MARKS.map((colour) => <button key={colour} type="button" aria-label={`Highlight ${colour}`} onMouseDown={(event) => event.preventDefault()} onClick={() => act(() => { document.execCommand('styleWithCSS', false, 'true'); if (!document.execCommand('hiliteColor', false, colour)) document.execCommand('backColor', false, colour); })} className="h-7 w-7 rounded-md border border-slate-300" style={{ background: colour }} />)}
-              <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => act(() => { document.execCommand('styleWithCSS', false, 'true'); if (!document.execCommand('hiliteColor', false, 'transparent')) document.execCommand('backColor', false, 'transparent'); })} className="rounded-md border border-slate-300 px-2 py-1 font-semibold text-slate-700">{ui.none}</button>
+              {MARKS.map((colour) => <button key={colour} type="button" aria-label={`Highlight ${colour}`} onMouseDown={(event) => event.preventDefault()} onClick={() => act(() => { document.execCommand('styleWithCSS', false, 'true'); if (!document.execCommand('hiliteColor', false, colour)) document.execCommand('backColor', false, colour); })} className="h-7 w-7 rounded-lg border border-slate-300" style={{ background: colour }} />)}
+              <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => act(() => { document.execCommand('styleWithCSS', false, 'true'); if (!document.execCommand('hiliteColor', false, 'transparent')) document.execCommand('backColor', false, 'transparent'); })} className="rounded-lg border border-slate-300 px-2 py-1 font-semibold text-slate-700">{ui.none}</button>
             </div>
           </div>
         )}
         {panel === 'link' && (
           <form onSubmit={submitLink} className="flex flex-wrap items-end gap-2 border-t border-slate-100 p-2.5 text-xs">
-            <label className="min-w-40 flex-1 font-semibold text-slate-700">{ui.webAddressEmailOrPhone}<input type="text" value={link.url} onChange={(event) => setLink({ ...link, url: event.target.value })} placeholder={ui.httpsExampleCom} className="mt-1 w-full rounded-md border border-slate-200 px-2 py-2 text-sm" /></label>
-            {(!saved.current || saved.current.collapsed) && <label className="min-w-32 flex-1 font-semibold text-slate-700">{ui.textToShow}<input type="text" value={link.text} onChange={(event) => setLink({ ...link, text: event.target.value })} className="mt-1 w-full rounded-md border border-slate-200 px-2 py-2 text-sm" /></label>}
-            <button type="submit" className="min-h-9 rounded-md bg-orange-700 px-3 font-bold text-white">{ui.addLink}</button>
-            <button type="button" onClick={() => exec('unlink')} className="min-h-9 rounded-md border border-slate-200 px-3 font-semibold text-slate-700">{ui.removeLink}</button>
+            <label className="min-w-40 flex-1 font-semibold text-slate-700">{ui.webAddressEmailOrPhone}<input type="text" value={link.url} onChange={(event) => setLink({ ...link, url: event.target.value })} placeholder={ui.httpsExampleCom} className="mt-1 w-full rounded-lg border border-slate-200 px-2 py-2 text-sm" /></label>
+            {(!saved.current || saved.current.collapsed) && <label className="min-w-32 flex-1 font-semibold text-slate-700">{ui.textToShow}<input type="text" value={link.text} onChange={(event) => setLink({ ...link, text: event.target.value })} className="mt-1 w-full rounded-lg border border-slate-200 px-2 py-2 text-sm" /></label>}
+            <button type="submit" className="min-h-9 rounded-lg bg-orange-700 px-3 font-bold text-white">{ui.addLink}</button>
+            <button type="button" onClick={() => exec('unlink')} className="min-h-9 rounded-lg border border-slate-200 px-3 font-semibold text-slate-700">{ui.removeLink}</button>
           </form>
         )}
         {panel === 'table' && (
           <div className="flex flex-wrap items-end gap-3 border-t border-slate-100 p-2.5 text-xs">
-            <label className="font-semibold text-slate-700">{ui.rows}<input type="number" min={1} max={30} value={rows} onChange={(event) => setRows(Math.min(30, Math.max(1, Number(event.target.value) || 1)))} className="mt-1 block w-16 rounded-md border border-slate-200 px-2 py-2 text-sm" /></label>
-            <label className="font-semibold text-slate-700">{ui.columns}<input type="number" min={1} max={8} value={cols} onChange={(event) => setCols(Math.min(8, Math.max(1, Number(event.target.value) || 1)))} className="mt-1 block w-16 rounded-md border border-slate-200 px-2 py-2 text-sm" /></label>
+            <label className="font-semibold text-slate-700">{ui.rows}<input type="number" min={1} max={30} value={rows} onChange={(event) => setRows(Math.min(30, Math.max(1, Number(event.target.value) || 1)))} className="mt-1 block w-16 rounded-lg border border-slate-200 px-2 py-2 text-sm" /></label>
+            <label className="font-semibold text-slate-700">{ui.columns}<input type="number" min={1} max={8} value={cols} onChange={(event) => setCols(Math.min(8, Math.max(1, Number(event.target.value) || 1)))} className="mt-1 block w-16 rounded-lg border border-slate-200 px-2 py-2 text-sm" /></label>
             <label className="flex items-center gap-1.5 pb-2 font-semibold text-slate-700"><input type="checkbox" checked={headerRow} onChange={(event) => setHeaderRow(event.target.checked)} className="h-4 w-4 accent-orange-700" />{ui.headerRow}</label>
-            <button type="button" onClick={() => { insert(tableHtml(rows, cols, headerRow)); setPanel(''); }} className="min-h-9 rounded-md bg-orange-700 px-3 font-bold text-white">{ui.insertTable}</button>
+            <button type="button" onClick={() => { insert(tableHtml(rows, cols, headerRow)); setPanel(''); }} className="min-h-9 rounded-lg bg-orange-700 px-3 font-bold text-white">{ui.insertTable}</button>
           </div>
         )}
         {table && look && (
           <div className="flex gap-1 overflow-x-auto border-t border-slate-100 bg-orange-50/60 p-1.5 text-xs" aria-label={ui.tableTools}>
             <span className="shrink-0 self-center px-1 font-semibold text-orange-900">{ui.table}</span>
             {([['Row above', () => tableAct((c) => addRow(c, false))], ['Row below', () => tableAct((c) => addRow(c, true))], ['Column left', () => tableAct((c) => addColumn(c, false))], ['Column right', () => tableAct((c) => addColumn(c, true))], ['Delete row', () => tableAct((c) => deleteRow(c))], ['Delete column', () => tableAct((c) => deleteColumn(c))]] as const).map(([label, run]) => (
-              <button key={label} type="button" onMouseDown={(event) => event.preventDefault()} onClick={run} className="shrink-0 rounded-md border border-slate-200 bg-white px-2 py-1.5 font-semibold text-slate-800">{label}</button>
+              <button key={label} type="button" onMouseDown={(event) => event.preventDefault()} onClick={run} className="shrink-0 rounded-lg border border-slate-200 bg-white px-2 py-1.5 font-semibold text-slate-800">{label}</button>
             ))}
-            <button type="button" onMouseDown={(event) => event.preventDefault()} aria-pressed={look.header} onClick={() => tableAct((_c, t) => toggleHeaderRow(t))} className={`shrink-0 rounded-md border px-2 py-1.5 font-semibold ${look.header ? 'border-orange-300 bg-orange-100 text-orange-900' : 'border-slate-200 bg-white text-slate-800'}`}>{ui.headerRow}</button>
-            <button type="button" onMouseDown={(event) => event.preventDefault()} aria-pressed={look.striped} onClick={() => tableAct((_c, t) => setTableLook(t, tableLook(t).look, !tableLook(t).striped))} className={`shrink-0 rounded-md border px-2 py-1.5 font-semibold ${look.striped ? 'border-orange-300 bg-orange-100 text-orange-900' : 'border-slate-200 bg-white text-slate-800'}`}>{ui.stripes}</button>
+            <button type="button" onMouseDown={(event) => event.preventDefault()} aria-pressed={look.header} onClick={() => tableAct((_c, t) => toggleHeaderRow(t))} className={`shrink-0 rounded-lg border px-2 py-1.5 font-semibold ${look.header ? 'border-orange-300 bg-orange-100 text-orange-900' : 'border-slate-200 bg-white text-slate-800'}`}>{ui.headerRow}</button>
+            <button type="button" onMouseDown={(event) => event.preventDefault()} aria-pressed={look.striped} onClick={() => tableAct((_c, t) => setTableLook(t, tableLook(t).look, !tableLook(t).striped))} className={`shrink-0 rounded-lg border px-2 py-1.5 font-semibold ${look.striped ? 'border-orange-300 bg-orange-100 text-orange-900' : 'border-slate-200 bg-white text-slate-800'}`}>{ui.stripes}</button>
             {(['grid', 'lines', 'plain'] as const).map((choice) => (
-              <button key={choice} type="button" onMouseDown={(event) => event.preventDefault()} aria-pressed={look.look === choice} onClick={() => tableAct((_c, t) => setTableLook(t, choice, tableLook(t).striped))} className={`shrink-0 rounded-md border px-2 py-1.5 font-semibold ${look.look === choice ? 'border-orange-300 bg-orange-100 text-orange-900' : 'border-slate-200 bg-white text-slate-800'}`}>{choice === 'grid' ? 'Grid' : choice === 'lines' ? 'Lines' : 'No borders'}</button>
+              <button key={choice} type="button" onMouseDown={(event) => event.preventDefault()} aria-pressed={look.look === choice} onClick={() => tableAct((_c, t) => setTableLook(t, choice, tableLook(t).striped))} className={`shrink-0 rounded-lg border px-2 py-1.5 font-semibold ${look.look === choice ? 'border-orange-300 bg-orange-100 text-orange-900' : 'border-slate-200 bg-white text-slate-800'}`}>{choice === 'grid' ? 'Grid' : choice === 'lines' ? 'Lines' : 'No borders'}</button>
             ))}
-            <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => tableAct((_c, t) => t.remove())} className="shrink-0 rounded-md border border-rose-200 bg-white px-2 py-1.5 font-semibold text-rose-800">{ui.deleteTable}</button>
+            <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => tableAct((_c, t) => t.remove())} className="shrink-0 rounded-lg border border-rose-200 bg-white px-2 py-1.5 font-semibold text-rose-800">{ui.deleteTable}</button>
           </div>
         )}
         {picked && (
           <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 bg-orange-50/60 p-1.5 text-xs" aria-label={ui.pictureTools}>
             <span className="px-1 font-semibold text-orange-900">{ui.picture}</span>
-            {([['Small', '25%'], ['Medium', '50%'], ['Large', '75%'], ['Full width', '100%']] as const).map(([label, width]) => <button key={label} type="button" onClick={() => setPickedStyle({ width, maxWidth: '100%', height: 'auto' })} className="rounded-md border border-slate-200 bg-white px-2 py-1.5 font-semibold text-slate-800">{label}</button>)}
-            {([['Left', 'block', '0 auto 0 0'], ['Centre', 'block', '0 auto'], ['Right', 'block', '0 0 0 auto']] as const).map(([label, display, margin]) => <button key={label} type="button" onClick={() => setPickedStyle({ display, margin })} className="rounded-md border border-slate-200 bg-white px-2 py-1.5 font-semibold text-slate-800">{label}</button>)}
-            <label className="flex min-w-40 flex-1 items-center gap-1 font-semibold text-slate-700">{ui.describeIt}<input type="text" defaultValue={picked.alt} onChange={(event) => { picked.alt = event.target.value; }} className="w-full rounded-md border border-slate-200 px-2 py-1.5 font-normal" /></label>
-            <button type="button" onClick={() => { picked.remove(); setPicked(null); sync(); }} className="rounded-md border border-rose-200 bg-white px-2 py-1.5 font-semibold text-rose-800">{ui.remove}</button>
+            {([['Small', '25%'], ['Medium', '50%'], ['Large', '75%'], ['Full width', '100%']] as const).map(([label, width]) => <button key={label} type="button" onClick={() => setPickedStyle({ width, maxWidth: '100%', height: 'auto' })} className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 font-semibold text-slate-800">{label}</button>)}
+            {([['Left', 'block', '0 auto 0 0'], ['Centre', 'block', '0 auto'], ['Right', 'block', '0 0 0 auto']] as const).map(([label, display, margin]) => <button key={label} type="button" onClick={() => setPickedStyle({ display, margin })} className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 font-semibold text-slate-800">{label}</button>)}
+            <label className="flex min-w-40 flex-1 items-center gap-1 font-semibold text-slate-700">{ui.describeIt}<input type="text" defaultValue={picked.alt} onChange={(event) => { picked.alt = event.target.value; }} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-normal" /></label>
+            <button type="button" onClick={() => { picked.remove(); setPicked(null); sync(); }} className="rounded-lg border border-rose-200 bg-white px-2 py-1.5 font-semibold text-rose-800">{ui.remove}</button>
           </div>
         )}
         {notice && <p role="alert" className="border-t border-slate-100 px-3 py-2 text-xs text-rose-800">{notice}</p>}

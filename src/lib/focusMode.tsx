@@ -25,6 +25,8 @@ interface FocusModeValue {
   setFocus: (on: boolean) => void;
   /** Called by the tool layout so other pages are never affected. */
   registerToolPage: (on: boolean) => void;
+  /** The current page is a tool page (ToolLayout is showing). */
+  toolPage: boolean;
 }
 
 const FocusModeContext = createContext<FocusModeValue>({
@@ -32,6 +34,7 @@ const FocusModeContext = createContext<FocusModeValue>({
   active: false,
   setFocus: () => undefined,
   registerToolPage: () => undefined,
+  toolPage: false,
 });
 
 /**
@@ -81,8 +84,8 @@ export const FocusModeProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, [active, setFocus]);
 
   const value = useMemo<FocusModeValue>(
-    () => ({ focus, active, setFocus, registerToolPage: setToolPage }),
-    [focus, active, setFocus],
+    () => ({ focus, active, setFocus, registerToolPage: setToolPage, toolPage }),
+    [focus, active, setFocus, toolPage],
   );
   return <FocusModeContext.Provider value={value}>{children}</FocusModeContext.Provider>;
 };

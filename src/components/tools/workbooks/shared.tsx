@@ -19,8 +19,8 @@ import { buildXlsx } from '../../../lib/xlsx/write';
 import { REGIONS, REGION_IDS, guessRegion, type DateOrder, type Region, type RegionId } from '../../../lib/workbooks/region';
 import ui from '../../../locales/packs/workbooks.ui.en.json';
 
-export const inputClass = 'mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
-export const buttonClass = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
+export const inputClass = 'mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200';
+export const buttonClass = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
 
 /** Settings kept in this browser. Lists people paste or upload are never saved. */
 export function usePersisted<T extends object>(key: string, defaults: T): [T, (patch: Partial<T>) => void, () => void] {
@@ -49,14 +49,14 @@ export const TextField: React.FC<{ label: string; value: string; onChange: (v: s
     {multiline
       ? <textarea value={value} rows={multiline} maxLength={max} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={`${inputClass} py-2`} />
       : <input type="text" value={value} maxLength={max} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={inputClass} />}
-    {hint && <span className="mt-0.5 block text-[11px] font-normal text-slate-500">{hint}</span>}
+    {hint && <span className="mt-0.5 block text-xs font-normal text-slate-500">{hint}</span>}
   </label>
 );
 
 export const NumberField: React.FC<{ label: string; value: number; onChange: (v: number) => void; min: number; max: number; hint?: string }> = ({ label, value, onChange, min, max, hint }) => (
   <label className="block text-xs font-semibold text-slate-700">{label}
     <input type="number" inputMode="decimal" value={Number.isFinite(value) ? value : ''} min={min} max={max} onChange={(e) => onChange(Math.min(max, Math.max(min, Number(e.target.value) || min)))} className={inputClass} />
-    {hint && <span className="mt-0.5 block text-[11px] font-normal text-slate-500">{hint}</span>}
+    {hint && <span className="mt-0.5 block text-xs font-normal text-slate-500">{hint}</span>}
   </label>
 );
 
@@ -64,7 +64,7 @@ export const NumberField: React.FC<{ label: string; value: number; onChange: (v:
 export const RegionPanel: React.FC<{ step: number; region: Region; onPreset: (id: RegionId) => void; onPatch: (patch: Partial<Region>) => void; tax?: boolean; code?: boolean; word?: boolean }> = ({ step, region, onPreset, onPatch, tax, code, word }) => (
   <MakerSection step={step} title={ui.regionTitle} summary={[ui.regionNames[region.id], region.symbol.trim(), region.paper === 'a4' ? 'A4' : 'Letter'].filter(Boolean).join(' · ')} openOnDesktop>
     <div className="space-y-3">
-    <p className="text-[11px] text-slate-500">{ui.regionHint}</p>
+    <p className="text-xs text-slate-500">{ui.regionHint}</p>
     <ChoiceButtons label={ui.regionTitle} value={region.id} onChange={(v) => onPreset(v as RegionId)} options={REGION_IDS.map((id) => ({ value: id, label: ui.regionNames[id] }))} />
     <AdvancedOptions showLabel={ui.regionMore} hideLabel={ui.regionMore}>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -90,11 +90,11 @@ export const ContentPanel: React.FC<{ step: number; sample: boolean; onSample: (
     {hasList ? <p className="text-xs text-slate-700">{ui.contentList}</p> : (
       <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.contentLabel}</p>
         <ChoiceButtons label={ui.contentLabel} value={sample ? 'sample' : 'blank'} onChange={(v) => onSample(v === 'sample')} options={[{ value: 'blank', label: ui.blank }, { value: 'sample', label: ui.withSample }]} />
-        <p className="mt-1 text-[11px] text-slate-500">{sample ? ui.sampleHint : ui.blankHint}</p></div>
+        <p className="mt-1 text-xs text-slate-500">{sample ? ui.sampleHint : ui.blankHint}</p></div>
     )}
     <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.guideLanguage}</p>
       <ChoiceButtons label={ui.guideLanguage} value={hinglish ? 'hi' : 'en'} onChange={(v) => onHinglish(v === 'hi')} options={[{ value: 'en', label: ui.english }, { value: 'hi', label: ui.hinglish }]} />
-      <p className="mt-1 text-[11px] text-slate-500">{ui.guideLanguageHint}</p></div>
+      <p className="mt-1 text-xs text-slate-500">{ui.guideLanguageHint}</p></div>
     </div>
   </MakerSection>
 );
@@ -118,7 +118,7 @@ export const FilePanel: React.FC<{ getBook: () => Book; base: string; version: s
   return (
     <>
       <MainActionButton onClick={() => void make()} disabled={disabled || busy} busy={busy} busyLabel={ui.preparing}><Download className="h-5 w-5" aria-hidden="true" />{ui.download}</MainActionButton>
-      {blank && <p className="text-[11px] text-slate-500">{ui.blankDownload}</p>}
+      {blank && <p className="text-xs text-slate-500">{ui.blankDownload}</p>}
       {message && <Note>{message}</Note>}
       {output.result && <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={ui.save} detail={output.result.detail} />}
       <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={onStartAgain} disabled={busy} /></div>
@@ -187,13 +187,13 @@ export const BookPreview: React.FC<{ book: Book; region: Region; note: string; t
   const widths = Array.from({ length: view.cols }, (_, c) => (sheet.hiddenCols.includes(c) ? 0 : Math.round((sheet.widths[c] ?? 8.43) * 7 + 5)));
   return (
     <div className="space-y-2">
-      <p className="text-[11px] text-slate-500">{note}</p>
+      <p className="text-xs text-slate-500">{note}</p>
       <div role="tablist" aria-label={ui.previewTitle} className="flex flex-wrap gap-1.5">
-        {book.sheets.slice(0, 16).map((s, i) => <button key={s.name} type="button" role="tab" aria-selected={i === index} onClick={() => setIndex(i)} className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-semibold ${i === index ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>{s.name}</button>)}
-        {book.sheets.length > 16 && <span className="self-center text-[11px] text-slate-500">+{book.sheets.length - 16}</span>}
+        {book.sheets.slice(0, 16).map((s, i) => <button key={s.name} type="button" role="tab" aria-selected={i === index} onClick={() => setIndex(i)} className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-semibold ${i === index ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>{s.name}</button>)}
+        {book.sheets.length > 16 && <span className="self-center text-xs text-slate-500">+{book.sheets.length - 16}</span>}
       </div>
       <div className={tall ? 'overflow-auto rounded-xl border border-slate-200 bg-white' : `${officePreviewBox} !bg-white !p-0 lg:!max-h-[calc(100vh-34rem)]`} tabIndex={0} aria-label={sheet.name}>
-        <table className="border-collapse text-[11px]" style={{ tableLayout: 'fixed', width: widths.reduce((a, b) => a + b, 0) }}>
+        <table className="border-collapse text-xs" style={{ tableLayout: 'fixed', width: widths.reduce((a, b) => a + b, 0) }}>
           <colgroup>{widths.map((w, c) => <col key={c} style={{ width: w }} />)}</colgroup>
           <tbody>
             {Array.from({ length: view.rows }, (_, r) => (

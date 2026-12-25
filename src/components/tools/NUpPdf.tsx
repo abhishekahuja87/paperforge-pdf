@@ -144,7 +144,7 @@ export const NUpPdf: React.FC = () => {
                       <span>2 Pages Per Sheet (2-Up)</span>
                       {layout === '2-up' && <Check className="w-4 h-4 text-indigo-600" />}
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1">Side-by-side layout, ideal for reading and compact documents.</p>
+                    <p className="text-xs text-slate-500 mt-1">Side-by-side layout, ideal for reading and compact documents.</p>
                   </button>
 
                   <button
@@ -160,7 +160,7 @@ export const NUpPdf: React.FC = () => {
                       <span>4 Pages Per Sheet (4-Up)</span>
                       {layout === '4-up' && <Check className="w-4 h-4 text-indigo-600" />}
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1">2&times;2 grid, ideal for slides, handouts, and maximum paper savings.</p>
+                    <p className="text-xs text-slate-500 mt-1">2&times;2 grid, ideal for slides, handouts, and maximum paper savings.</p>
                   </button>
                 </div>
               </div>
@@ -170,7 +170,7 @@ export const NUpPdf: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="NUpPdf-231">Output Sheet Format</label>
+                    <label className="block text-xs font-semibold text-slate-700" htmlFor="NUpPdf-231">Output Sheet Format</label>
                     <select id="NUpPdf-231"
                       value={paperSize}
                       onChange={(e) => setPaperSize(e.target.value as NUpPaperSize)}
@@ -184,7 +184,7 @@ export const NUpPdf: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] font-semibold text-slate-700">
+                    <div className="flex justify-between text-xs font-semibold text-slate-700">
                       <span>Page Spacing (Gutter)</span>
                       <span className="text-indigo-600 font-bold">{spacing}pt</span>
                     </div>

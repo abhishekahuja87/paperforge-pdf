@@ -65,7 +65,7 @@ export const FreelanceRateCalculator: React.FC = () => {
             ]} />
             <ResultActions summary={summary} />
             <SimpleTable caption="If you could bill more or fewer of your hours" head={['Billable share', 'Hourly rate', 'Billable hours a year']} rows={sensitivity.map(({ share, result: row }) => [`${share}%${share === Number(billable) ? ' (yours)' : ''}`, row ? money(row.hourly, 2) : '-', row ? String(Math.round(row.billableHours)) : '-'])} />
-            <p className="mt-2 text-[11px] text-slate-500">Most freelancers bill fewer hours than they work. Each extra 10% you can bill lowers the rate you need, so raising your billable share is often easier than raising your price.</p>
+            <p className="mt-2 text-xs text-slate-500">Most freelancers bill fewer hours than they work. Each extra 10% you can bill lowers the rate you need, so raising your billable share is often easier than raising your price.</p>
             {currency === 'INR' && result.revenueNeeded > GST_SERVICES_LIMIT && (
               <p role="status" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">You need to bring in about {money(result.revenueNeeded)} a year, which is above the usual {money(GST_SERVICES_LIMIT)} limit for GST registration on services (lower in some states). If you register, you add GST to your invoices on top of these rates. Check the current limit and rate with an accountant.</p>
             )}

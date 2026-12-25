@@ -4,7 +4,7 @@ import { card } from '../../../common/PanelKit';
 import { SUBJECTS, SCENE, describe, sunTime, type SubjectId } from '../../../../lib/kids/shadow';
 import { ShadowScene } from './ShadowScene';
 
-const chip = (active: boolean) => `min-h-11 rounded-full border px-4 py-2 text-sm font-bold ${active ? 'border-orange-600 bg-orange-600 text-white' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`;
+const chip = (active: boolean) => `min-h-10 rounded-full border px-4 py-2 text-sm font-bold ${active ? 'border-orange-600 bg-orange-600 text-white' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`;
 
 /** Move the sun and the subject and watch the shadow. Hide the shadow first to guess it. */
 export const ExploreTab: React.FC = () => {

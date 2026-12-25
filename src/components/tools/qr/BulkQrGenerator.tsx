@@ -72,7 +72,7 @@ export const BulkQrGenerator: React.FC = () => {
       {good.map((item, index) => (
         <figure key={index} className="break-inside-avoid rounded-lg border border-slate-200 bg-white p-1.5 text-center">
           <div className="mx-auto w-full max-w-40" dangerouslySetInnerHTML={{ __html: qrSvg(item.qr, style) }} />
-          <figcaption className="mt-1 break-words text-[10px] font-semibold leading-tight text-slate-900">{item.label || item.content.slice(0, 40)}</figcaption>
+          <figcaption className="mt-1 break-words text-xs font-semibold leading-tight text-slate-900">{item.label || item.content.slice(0, 40)}</figcaption>
         </figure>
       ))}
     </div>
@@ -90,7 +90,7 @@ export const BulkQrGenerator: React.FC = () => {
               <textarea value={text} rows={8} onChange={(event) => setText(event.target.value)} placeholder={SAMPLE} className={`${fieldClass} font-mono text-xs`} />
             </label>
             <div className="mt-1.5 flex flex-wrap items-start justify-between gap-2">
-              <p className="min-w-0 flex-1 text-[11px] text-slate-500">Separate the label and the content with a comma or a tab (paste two columns from a spreadsheet). A line with only a link is fine. Up to {MAX_BULK} codes.</p>
+              <p className="min-w-0 flex-1 text-xs text-slate-500">Separate the label and the content with a comma or a tab (paste two columns from a spreadsheet). A line with only a link is fine. Up to {MAX_BULK} codes.</p>
               <button type="button" onClick={() => setText(SAMPLE)} className="inline-flex min-h-10 items-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50">Fill with an example</button>
             </div>
             {items.length > MAX_BULK && <p role="alert" className="mt-2 text-xs text-rose-800">You pasted {items.length} lines. Only the first {MAX_BULK} are used.</p>}
@@ -130,7 +130,7 @@ export const BulkQrGenerator: React.FC = () => {
             fullView={good.length ? <div className="mx-auto max-w-5xl rounded-lg bg-white p-4">{codes(false)}</div> : undefined}
             extras={<><PrintCreditToggle compact /><ClearSavedButton compact onClear={startAgain} />{message && <p role="status" className="w-full text-xs text-emerald-800">{message}</p>}</>}
           >
-            <div className="bulk-qr-scroll max-h-[calc(100vh-17rem)] overflow-y-auto rounded-md border border-slate-200 bg-white p-2">{codes(true)}</div>
+            <div className="bulk-qr-scroll max-h-[calc(100vh-17rem)] overflow-y-auto rounded-lg border border-slate-200 bg-white p-2">{codes(true)}</div>
           </MakerPreview>
         </div>
       </div>

@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { useFocusMode } from '../../lib/focusMode';
 import { GuideRegistryContext } from '../common/guideRegistry';
 import { hubForTool } from '../../lib/hubForTool';
-import { PINNED_PAGE, usePinnedPreview, useWidePageClass } from '../../lib/ui/pageWidth';
+import { useWidePageClass } from '../../lib/ui/pageWidth';
 
 interface ToolLayoutProps {
   title: string;
@@ -50,7 +50,6 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
   const { pathname } = useLocation();
   const isWorkshop = appearance === 'workshop';
   const widePage = useWidePageClass();
-  const pinned = usePinnedPreview();
   const parent = hubForTool(pathname.replace(/^\/+|\/+$/g, ''));
   const { active: focusOn, setFocus, registerToolPage } = useFocusMode();
   const [guideShowsArticle, setGuideShowsArticle] = useState(false);
@@ -88,7 +87,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
 
   return (
     <div className={isWorkshop ? 'min-h-full bg-[var(--theme-background)] text-stone-900' : ''}>
-      <div className={`mx-auto px-4 ${pinned ? PINNED_PAGE : ''} ${focusOn ? `${full ? 'max-w-[96vw]' : widePage} space-y-2.5 py-3 sm:py-4` : isWorkshop ? `${full ? 'max-w-[96vw]' : widePage} space-y-6 py-8 sm:py-8` : 'max-w-5xl space-y-8 py-8'}`}>
+      <div data-pin-page={isWorkshop && wide && !full ? '' : undefined} className={`relative mx-auto px-4 ${focusOn ? `${full ? 'max-w-[96vw]' : widePage} space-y-2.5 py-3 sm:py-4` : isWorkshop ? `${full ? 'max-w-[96vw]' : widePage} space-y-6 py-8 sm:py-8` : 'max-w-5xl space-y-8 py-8'}`}>
         <PageMetadata
           title={toolPageTitle(title)}
           description={metaDescription(subtitle)}
@@ -99,17 +98,8 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
         ) : isWorkshop ? (
           <header className={`mx-auto w-full space-y-2 ${full ? 'max-w-[96vw]' : wide ? widePage : 'max-w-3xl'}`}>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              {pinned ? (
-                <ToolCrumbs allTools={t('allTools')} parent={parent} title={title} />
-              ) : (
-              <Link to={parent?.path ?? '/'} className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 transition hover:text-orange-800 print:hidden">
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                {parent ? parent.label : t('allTools')}
-              </Link>
-              )}
-              {pinned
-                ? <span className="ml-auto"><PromisePill toolId={pathname.replace(/^\/+|\/+$/g, '')} look="badge" /></span>
-                : <PromisePill toolId={pathname.replace(/^\/+|\/+$/g, '')} />}
+              <ToolCrumbs allTools={t('allTools')} parent={parent} title={title} />
+              <span className="ml-auto"><PromisePill toolId={pathname.replace(/^\/+|\/+$/g, '')} look="badge" /></span>
             </div>
             {/* The title may shrink and wrap long words; when it and the buttons do not fit on one line (long titles on a
                 phone), the buttons move below it instead of pushing past the screen edge. */}

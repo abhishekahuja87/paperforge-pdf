@@ -129,7 +129,7 @@ export const BatesNumberPdf: React.FC = () => {
                   </li>
                 ))}
               </ol>
-              <p className="text-[11px] text-stone-500">The order here is the order of the numbers.</p>
+              <p className="text-xs text-stone-500">The order here is the order of the numbers.</p>
             </div>
           </MakerSection>
           <MakerSection step={2} title="What to stamp" openAlways>
@@ -153,7 +153,7 @@ export const BatesNumberPdf: React.FC = () => {
             {header.trim() && <ChoiceButtons label="Header position" value={headerSpot} onChange={(value) => setHeaderSpot(value as StampSpot)} options={SPOTS} />}
             <label className="block text-xs font-semibold text-slate-700">Footer text (optional)<input value={footer} maxLength={120} onChange={(event) => setFooter(event.target.value)} placeholder="Page {page} of {pages}" className={fieldClass} /></label>
             {footer.trim() && <ChoiceButtons label="Footer position" value={footerSpot} onChange={(value) => setFooterSpot(value as StampSpot)} options={SPOTS} />}
-            <p className="text-[11px] text-slate-500">In header and footer text, {'{page}'}, {'{pages}'}, {'{file}'} and {'{date}'} are replaced for each page.</p>
+            <p className="text-xs text-slate-500">In header and footer text, {'{page}'}, {'{pages}'}, {'{file}'} and {'{date}'} are replaced for each page.</p>
             <div className="grid grid-cols-2 gap-3">
               <label className="text-xs font-semibold text-slate-700">Text size (pt)<input type="number" min={5} max={24} value={size} onChange={(event) => setSize(event.target.value)} className={fieldClass} /></label>
               <div><p className="mb-1.5 text-xs font-semibold text-slate-700">Colour</p><ChoiceButtons label="Colour" value={color} onChange={(value) => setColor(value as keyof typeof COLORS)} options={[{ value: 'black', label: 'Black' }, { value: 'grey', label: 'Grey' }, { value: 'blue', label: 'Blue' }]} /></div>
@@ -206,7 +206,7 @@ export const BatesNumberPdf: React.FC = () => {
         {header.trim() && <ChoiceButtons label="Header position" value={headerSpot} onChange={(value) => setHeaderSpot(value as StampSpot)} options={SPOTS} />}
         <label className="block text-xs font-semibold text-slate-700">Footer text (optional)<input value={footer} maxLength={120} onChange={(event) => setFooter(event.target.value)} placeholder="Page {page} of {pages}" className={fieldClass} /></label>
         {footer.trim() && <ChoiceButtons label="Footer position" value={footerSpot} onChange={(value) => setFooterSpot(value as StampSpot)} options={SPOTS} />}
-        <p className="text-[11px] text-slate-500">In header and footer text, {'{page}'}, {'{pages}'}, {'{file}'} and {'{date}'} are replaced for each page.</p>
+        <p className="text-xs text-slate-500">In header and footer text, {'{page}'}, {'{pages}'}, {'{file}'} and {'{date}'} are replaced for each page.</p>
         <div className="grid grid-cols-2 gap-3">
           <label className="text-xs font-semibold text-slate-700">Text size (pt)<input type="number" min={5} max={24} value={size} onChange={(event) => setSize(event.target.value)} className={fieldClass} /></label>
           <div><p className="mb-1.5 text-xs font-semibold text-slate-700">Colour</p><ChoiceButtons label="Colour" value={color} onChange={(value) => setColor(value as keyof typeof COLORS)} options={[{ value: 'black', label: 'Black' }, { value: 'grey', label: 'Grey' }, { value: 'blue', label: 'Blue' }]} /></div>

@@ -1930,3 +1930,26 @@ Run `pnpm run build` first (the sample is made at the end; `pnpm run dev` does n
 - [ ] Printable Paper Maker cleaner look: Live preview dot is still; open section numbers are dark grey; chosen paper and choices have an orange border and light fill, no ring; hints are 12px. Switch to Habit tracker (landscape): the sheet sits centred on a light grey backdrop and the panel still ends 16px above the window bottom (1440x900 and 1366x768). Phone: no grey backdrop, no sideways scroll.
 - [ ] Any tool: the + icons beside questions and in Related tools are grey and darken on hover; Collapse all is a grey underlined link; Good to know notes and the hints under tick boxes are 12px.
 - [ ] Chosen options (paper card, line spacing, ink, margins, fonts, colour circle) have the same dark orange border as the slider fill, tick boxes and the Download button, with a light orange inside.
+
+## Every tool page: pinned panel and size scale (25 Dec)
+
+- [ ] At 1366x768 and 1440x900 on any tool with a preview or result (a printable, a display tool, a Word/Excel/PowerPoint maker, an audio, video or PDF tool after choosing a file, a developer tool): the panel starts beside the title, stays in place while you scroll through the options, guide and questions, and ends above the bottom of the window.
+- [ ] The header logo lines up with the title, and the menu with the right edge of the panel.
+- [ ] Every tool page starts with the breadcrumb (All tools › topic › tool) and the green badge on the right.
+- [ ] Phones (375px): unchanged one-column page, no sideways scroll.
+- [ ] Buttons and fields in the tool are 40px with 8px corners; Full screen and page arrows 36px; no pulsing dot except a recording light.
+- [ ] Text inside a tool is 12px or larger, except where it is part of a drawing: DeckPreview, TimeZoneVisual strip labels, EmiBalanceChart, MenuBoard, AuctionBoard, PlanStrip, CourtFit, CourtSetOut, the rent receipt preview, the theme swatch letters, the resume template thumbnails, DeckPresenter, JsonTreeNode, SheetPreview, BoardRows and the recording light on Teleprompter.
+
+### Tools still on their own layout (no right-hand result panel yet, 25 Dec sweep)
+
+Swept every tool page in the sitemap at 1366x768 and 375px. 421 tool pages: 271 have the pinned panel. These 150 do not, and move to the family layout one category at a time (trial tool first):
+
+- **File tools that show the panel only after a file is chosen** (expected; check with a file): the PDF tools (merge, split, rotate, compress, images to PDF, delete pages, page numbers, watermark, crop, sanitize, n-up, protect, flatten, unlock, PDF to images, extract text, organize, sign, fill, make fillable, smart split, Bates, resize page size, booklet, grayscale, extract images, redact, compare, inspect, PDF table to Excel, WhatsApp chat to PDF, digitize documents, master document studio, document scanner), the audio tools, background remover, GIF maker, bulk image tools, remove photo location, QR scanner.
+- **Money calculators (narrow single card):** income tax, salary, EMI, HRA, SIP, FD, GST, PPF (`FinanceCalculatorPage`, not wide); simple and compound interest, RD, CAGR, gratuity, inflation, lumpsum, EPF (`UtilityPage`, not in `WIDE`).
+- **Everyday calculators and converters:** age, date difference, percentage, discount, unit converter, number to words, BMI, bill splitter, time zone converter, JSON viewer, JSON to CSV, vCard to CSV.
+- **Photo and image:** image compressor, converter and resizer (narrow pages), passport photo sheet, photo grid splitter, photo collage, photo name and date strip, social image resizer, screenshot redactor, signature maker.
+- **QR and sharing:** QR code, Wi-Fi QR, vCard QR, barcode, WhatsApp link.
+- **Sports and fitness:** the 12 court size pages, the 13 round robin and knockout pages, tournament fixtures, exercise library, workout planner, weekly workout plans, workout log, one rep max, running pace, cricket scorer, quick scoreboard, match score keeper, run rate, player auction board.
+- **Kids lessons** (own lesson layout by design): learn the clock, money shop, shadow explorer, carrying, borrowing, long multiplication, long division, solar system explorer.
+- **Others:** display studio, POS invoice studio, password-protected document maker and lock a file (custom grid; the document maker also scrolls sideways at 1366px, which was already so before this change), secret santa, random name picker, random team generator, MyDailyUtils desk.
+- [ ] Already scrolling sideways before 25 Dec (left for a later fix): time zone converter at 375px (the day strips), player auction board at 375px (the tab row), password-protected document maker at 1366px and 375px.

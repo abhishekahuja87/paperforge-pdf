@@ -107,7 +107,7 @@ export const UploadFileChecker: React.FC = () => {
                 ))}
               </ul>
               {limits.cleanName && cleanFileName(report.info.name) !== report.info.name && (
-                <p className="mt-2 text-[11px] text-slate-600">Tip: rename it to <code className="rounded bg-white px-1">{cleanFileName(report.info.name)}</code> before uploading.</p>
+                <p className="mt-2 text-xs text-slate-600">Tip: rename it to <code className="rounded bg-white px-1">{cleanFileName(report.info.name)}</code> before uploading.</p>
               )}
             </article>
           );

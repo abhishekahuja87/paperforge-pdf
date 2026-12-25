@@ -14,7 +14,7 @@ const RegimeTable: React.FC<{ title: string; result: TaxResult; best: boolean }>
   <div className={`rounded-xl border p-3 ${best ? 'border-emerald-300 bg-emerald-50/60' : 'border-slate-200 bg-white'}`}>
     <h3 className="flex items-center justify-between text-sm font-bold text-slate-900">
       {title}
-      {best && <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold uppercase text-white">Lower tax</span>}
+      {best && <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-bold uppercase text-white">Lower tax</span>}
     </h3>
     <table className="mt-2 w-full text-xs">
       <caption className="sr-only">{title} calculation</caption>

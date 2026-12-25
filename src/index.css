@@ -62,3 +62,16 @@
 .display-slide-zoom {
   animation: display-slide-zoom 4s ease-out both;
 }
+
+/* Pinned panel on tool pages (25 Dec, components/common/PinnedPanel.tsx). On a computer screen the panel is placed over
+   its column from the top of the page to the bottom, and everything outside the tool leaves room for it. */
+@media screen and (min-width: 1024px) {
+  [data-pinned='on'] {
+    position: absolute;
+    height: auto;
+    z-index: 10;
+  }
+  [data-pin-page][data-pin-on='on'] > :not(.tool-workshop-controls) {
+    padding-right: var(--pin-pad, 0px);
+  }
+}

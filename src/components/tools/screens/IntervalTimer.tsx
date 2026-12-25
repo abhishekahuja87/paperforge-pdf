@@ -89,7 +89,7 @@ export const IntervalTimer: React.FC = () => {
                 </div>
               </div>
               <div className="space-y-1">
-                <div className="flex items-center justify-between gap-2"><label htmlFor="interval-names" className="text-xs font-bold text-stone-700">Round names (optional, one per line)</label>{s.names !== '' && <button type="button" onClick={() => set('names', '')} className="text-[11px] font-semibold text-stone-500 underline hover:text-orange-800">Clear</button>}</div>
+                <div className="flex items-center justify-between gap-2"><label htmlFor="interval-names" className="text-xs font-bold text-stone-700">Round names (optional, one per line)</label>{s.names !== '' && <button type="button" onClick={() => set('names', '')} className="text-xs font-semibold text-stone-500 underline hover:text-orange-800">Clear</button>}</div>
                 <textarea id="interval-names" rows={4} value={s.names} onChange={(event) => set('names', event.target.value)} placeholder={'Squats\nPush-ups\nPlank'} className={FIELD} />
               </div>
             </div>

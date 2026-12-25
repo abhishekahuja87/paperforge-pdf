@@ -201,7 +201,7 @@ export const AddPageNumbers: React.FC = () => {
                       }`}
                     >
                       <div className="text-xs font-semibold">{fmt.label}</div>
-                      <div className="text-[10px] text-indigo-600 font-mono mt-0.5">{fmt.preview}</div>
+                      <div className="text-xs text-indigo-600 font-mono mt-0.5">{fmt.preview}</div>
                     </button>
                   ))}
                 </div>
@@ -212,7 +212,7 @@ export const AddPageNumbers: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="AddPageNumbers-239">Typography Font</label>
+                    <label className="block text-xs font-semibold text-slate-700" htmlFor="AddPageNumbers-239">Typography Font</label>
                     <select id="AddPageNumbers-239"
                       value={fontChoice}
                       onChange={(e) => setFontChoice(e.target.value as NumberingFont)}
@@ -225,7 +225,7 @@ export const AddPageNumbers: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="AddPageNumbers-254">
+                    <label className="block text-xs font-semibold text-slate-700" htmlFor="AddPageNumbers-254">
                       Font Size: <span className="text-indigo-600 font-bold">{fontSize}pt</span>
                     </label>
                     <input id="AddPageNumbers-254"
@@ -239,7 +239,7 @@ export const AddPageNumbers: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-semibold text-slate-700" htmlFor="AddPageNumbers-268">
+                    <label className="block text-xs font-semibold text-slate-700" htmlFor="AddPageNumbers-268">
                       Page Margin: <span className="text-indigo-600 font-bold">{margin}pt</span>
                     </label>
                     <input id="AddPageNumbers-268"

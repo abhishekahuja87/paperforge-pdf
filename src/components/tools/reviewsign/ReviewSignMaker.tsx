@@ -172,7 +172,7 @@ export const ReviewSignMaker: React.FC = () => {
         </div>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.standStarters}</p>
           <ChoiceButtons label={ui.standStarters} value={STAND_IDS.includes(activeStarter as StarterId) ? activeStarter : ''} onChange={(v) => applyStarter(v as StarterId)} options={STAND_IDS.map((id) => ({ value: id, label: ex[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? ex[activeStarter as StarterId].hint : `${ui.startersHint} ${ui.reviewStartersHint} ${ui.businessStartersHint} ${ui.standStartersHint}`}</p></div>
+          <p className="mt-1 text-xs text-slate-500">{activeStarter ? ex[activeStarter as StarterId].hint : `${ui.startersHint} ${ui.reviewStartersHint} ${ui.businessStartersHint} ${ui.standStartersHint}`}</p></div>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.details} summary={joinSummary(saved.business.trim(), logo ? ui.logo : '') || ui.notAddedYet} openAlways openOnDesktop rememberAs="reviewsign-details">
@@ -184,8 +184,8 @@ export const ReviewSignMaker: React.FC = () => {
             <label className="block text-xs font-semibold text-slate-700">{ui.quote}
               <textarea rows={5} value={saved.quote} maxLength={MAX_QUOTE} placeholder={ui.quotePlaceholder} onChange={(e) => change({ quote: e.target.value })} className={inputClass} /></label>
             {field(ui.reviewer, 'reviewer', ui.reviewerPlaceholder, 40)}
-            <p className="text-[11px] text-slate-500">{ui.quoteHint.replace('{max}', String(MAX_QUOTE))}</p>
-            {needsQuote && <p className="text-[11px] font-semibold text-red-700">{ui.quoteNeeded}</p>}
+            <p className="text-xs text-slate-500">{ui.quoteHint.replace('{max}', String(MAX_QUOTE))}</p>
+            {needsQuote && <p className="text-xs font-semibold text-red-700">{ui.quoteNeeded}</p>}
           </div>
         )}
         <div className="flex flex-wrap gap-2"><button type="button" onClick={sample} className={buttonClass}>{ui.useSample}</button></div>
@@ -194,14 +194,14 @@ export const ReviewSignMaker: React.FC = () => {
               <div className="flex flex-wrap gap-2">
                 <label className={`${buttonClass} cursor-pointer`}>{ui.logoChoose}<input type="file" accept="image/*" className="sr-only" onChange={(e) => { void pickLogo(e.target.files?.[0]); e.target.value = ''; }} /></label>
                 {logo && <button type="button" onClick={() => { output.clear(); setLogo(null); }} className={buttonClass}>{ui.logoRemove}</button>}</div>
-              <p className="mt-1 text-[11px] text-slate-500">{ui.logoHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.logoHint}</p></div>
             </div>
           </div>
         </MakerSection>
         <MakerSection step={3} title={ui.what} summary={joinSummary(labelOf(ui.layouts, saved.layout), codeSummary)} openOnDesktop rememberAs="reviewsign-codes">
           <div className="space-y-4">
-        <p className="text-[11px] text-slate-500">{ui.whatHint}</p>
-        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.layout}</p><ChoiceButtons label={ui.layout} value={saved.layout} onChange={(v) => change({ layout: v as LayoutId })} options={names(ui.layouts)} /><p className="mt-1 text-[11px] text-slate-500">{ui.layoutHint}</p></div>
+        <p className="text-xs text-slate-500">{ui.whatHint}</p>
+        <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.layout}</p><ChoiceButtons label={ui.layout} value={saved.layout} onChange={(v) => change({ layout: v as LayoutId })} options={names(ui.layouts)} /><p className="mt-1 text-xs text-slate-500">{ui.layoutHint}</p></div>
         {saved.items.map((item, index) => {
           const r = resolved[index]!, p = info(item.platform);
           return (
@@ -211,8 +211,8 @@ export const ReviewSignMaker: React.FC = () => {
                 <select value={item.platform} onChange={(e) => pickPlatform(index, e.target.value as PlatformId)} className={inputClass}>{PLATFORM_IDS.map((id) => <option key={id} value={id}>{info(id).label}</option>)}</select></label>
               <label className="block text-xs font-semibold text-slate-700">{ui.link}
                 <input type="text" value={item.link} maxLength={300} placeholder={p.placeholder} onChange={(e) => setItem(index, { link: e.target.value })} className={inputClass} /></label>
-              <p className="text-[11px] text-slate-500">{p.hint}</p>
-              {!r.empty && <p className={`text-[11px] font-semibold ${r.url ? 'text-green-800' : 'text-red-700'}`}>{r.url ? ui.linkOk : ui.linkBad}</p>}
+              <p className="text-xs text-slate-500">{p.hint}</p>
+              {!r.empty && <p className={`text-xs font-semibold ${r.url ? 'text-green-800' : 'text-red-700'}`}>{r.url ? ui.linkOk : ui.linkBad}</p>}
               {many && <label className="block text-xs font-semibold text-slate-700">{ui.caption}
                 <input type="text" value={item.caption} maxLength={40} onChange={(e) => setItem(index, { caption: e.target.value })} className={inputClass} /></label>}
               {saved.layout !== 'classic' && (
@@ -220,15 +220,15 @@ export const ReviewSignMaker: React.FC = () => {
                   <div className="flex flex-wrap gap-2">
                     <label className={`${buttonClass} cursor-pointer`}>{ui.iconChoose}<input type="file" accept="image/*" className="sr-only" onChange={(e) => { void pickIcon(index, e.target.files?.[0]); e.target.value = ''; }} /></label>
                     {icons[index] && <button type="button" onClick={() => { output.clear(); setIcons((list) => list.map((icon, i) => (i === index ? null : icon))); }} className={buttonClass}>{ui.iconRemove}</button>}</div>
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.iconHint}</p></div>
+                  <p className="mt-1 text-xs text-slate-500">{ui.iconHint}</p></div>
               )}
               {many && <button type="button" onClick={() => removeItem(index)} className={buttonClass}>{ui.removeQr}</button>}
             </div>
           );
         })}
-        {upiBlocked && <p className="text-[11px] font-semibold text-red-700">{ui.upiNeedsName}</p>}
-        {usingSample && <p className="text-[11px] font-semibold text-slate-700">{ui.linkSample}</p>}
-        {anyFilled && !allGood && many && <p className="text-[11px] font-semibold text-slate-700">{ui.linkSampleMany}</p>}
+        {upiBlocked && <p className="text-xs font-semibold text-red-700">{ui.upiNeedsName}</p>}
+        {usingSample && <p className="text-xs font-semibold text-slate-700">{ui.linkSample}</p>}
+        {anyFilled && !allGood && many && <p className="text-xs font-semibold text-slate-700">{ui.linkSampleMany}</p>}
         {saved.items.length < MAX_QR && <button type="button" onClick={addItem} className={buttonClass}>{ui.addQr}</button>}
           </div>
         </MakerSection>
@@ -238,7 +238,7 @@ export const ReviewSignMaker: React.FC = () => {
             <Toggle label={ui.showRating} checked={saved.showRating} onChange={(v: boolean) => change({ showRating: v })} hint={ui.ratingHint} />
             {saved.showRating && saved.layout === 'review' && <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{field(ui.ratingWord, 'ratingWord', '', 12)}{field(ui.ratingTitle, 'ratingTitle', '', 30)}</div>}
             {saved.showRating && <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{field(ui.rating, 'rating', ui.ratingPlaceholder, 4)}{field(ui.count, 'count', ui.countPlaceholder, 9)}{field(ui.reviewsWord, 'reviewsWord', '', 16)}</div>}
-            {saved.showRating && <p className="-mt-2 text-[11px] text-slate-500">{ui.ratingHintFollow}</p>}
+            {saved.showRating && <p className="-mt-2 text-xs text-slate-500">{ui.ratingHintFollow}</p>}
             <Toggle label={ui.caps} checked={saved.caps} onChange={(v: boolean) => change({ caps: v })} />
           </div>
         </MakerSection>
@@ -249,7 +249,7 @@ export const ReviewSignMaker: React.FC = () => {
             <Toggle label={ui.stars} checked={saved.stars} onChange={(v: boolean) => change({ stars: v })} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.theme}</p><ChoiceButtons label={ui.theme} value={saved.theme} onChange={(v) => change({ theme: v as ThemeId })} options={names(ui.themes)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.border}</p><ChoiceButtons label={ui.border} value={saved.border} onChange={(v) => change({ border: v as BorderId })} options={names(ui.borders)} /></div>
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p><ChoiceButtons label={ui.size} value={saved.size} onChange={(v) => change({ size: v as SizeId })} options={names(ui.sizes)} /><p className="mt-1 text-[11px] text-slate-500">{ui.sizeHint}</p></div>
+            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p><ChoiceButtons label={ui.size} value={saved.size} onChange={(v) => change({ size: v as SizeId })} options={names(ui.sizes)} /><p className="mt-1 text-xs text-slate-500">{ui.sizeHint}</p></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.output}</p><ChoiceButtons label={ui.output} value={saved.output} onChange={(v) => change({ output: v as OutputId })} options={names(ui.outputs)} /></div>
           </div>
         </MakerSection>

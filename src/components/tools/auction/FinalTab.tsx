@@ -47,16 +47,16 @@ const AddPlayer: React.FC<{ team: Team } & Common> = ({ team, state, change }) =
     <details className="mt-1.5 border-t border-dashed border-slate-300 pt-1 print:hidden">
     <summary className="cursor-pointer text-xs font-semibold text-orange-800 underline underline-offset-2">{t.addOpen}</summary>
     <form className="mt-1.5 flex flex-wrap items-end gap-1.5" onSubmit={(event) => { event.preventDefault(); add(); }}>
-      <label className="min-w-0 flex-1 basis-36 text-[11px] font-semibold text-slate-600">{t.addFrom}
+      <label className="min-w-0 flex-1 basis-36 text-xs font-semibold text-slate-600">{t.addFrom}
         <select value={pick} onChange={(event) => { setPick(event.target.value); if (event.target.value) setName(''); }} className={`${control} mt-0.5 w-full`}>
           <option value="">—</option>
           {waiting.map((player) => <option key={player.id} value={player.id}>{player.name}{player.set ? ` (${player.set})` : ''}</option>)}
         </select>
       </label>
-      <label className="min-w-0 flex-1 basis-28 text-[11px] font-semibold text-slate-600">{t.addNew}
+      <label className="min-w-0 flex-1 basis-28 text-xs font-semibold text-slate-600">{t.addNew}
         <input value={name} maxLength={80} onChange={(event) => { setName(event.target.value); if (event.target.value) setPick(''); }} className={`${control} mt-0.5 w-full`} />
       </label>
-      <label className="w-20 text-[11px] font-semibold text-slate-600">{t.addPrice}
+      <label className="w-20 text-xs font-semibold text-slate-600">{t.addPrice}
         <input type="number" inputMode="numeric" min={0} value={price} onChange={(event) => setPrice(event.target.value)} className={`${control} mt-0.5 w-full`} />
       </label>
       <button type="submit" disabled={!ready} className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-orange-600 px-3 text-sm font-bold text-white hover:bg-orange-700 disabled:opacity-40"><Plus className="h-4 w-4" aria-hidden="true" />{t.addGo}</button>
@@ -99,7 +99,7 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 rounded-2xl border border-slate-200 bg-white px-2.5 py-1.5 print:hidden">
-        <button type="button" onClick={() => { void download(); }} disabled={busy} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-orange-700 px-3 text-xs font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-3.5 w-3.5" aria-hidden="true" />{busy ? t.building : t.pdf}{pageCount > 1 && <span className="rounded-full bg-white/20 px-1.5 text-[10px]">{pageCount}</span>}</button>
+        <button type="button" onClick={() => { void download(); }} disabled={busy} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-orange-700 px-3 text-xs font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-3.5 w-3.5" aria-hidden="true" />{busy ? t.building : t.pdf}{pageCount > 1 && <span className="rounded-full bg-white/20 px-1.5 text-xs">{pageCount}</span>}</button>
         <button type="button" onClick={() => { void saveImage(); }} disabled={busy} className={tool}><ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />{t.image}</button>
         <button type="button" onClick={() => printAs('auction-final-teams', { base: state.title })} title={t.print} aria-label={t.print} className={iconBtn}><Printer className="h-4 w-4" aria-hidden="true" /></button>
         <button type="button" onClick={() => setAll(true)} title={t.viewAll} aria-label={t.viewAll} className={iconBtn}><Maximize2 className="h-4 w-4" aria-hidden="true" /></button>
@@ -137,8 +137,8 @@ export const FinalTab: React.FC<Common> = ({ state, change }) => {
                 </div>
                 {team.manager && <p className="-mt-0.5 text-sm font-semibold text-slate-500">{team.manager}</p>}
                 <div className="my-2 grid grid-cols-2 gap-2 text-center">
-                  <div className="rounded-lg bg-slate-50 py-1"><p className="text-[11px] font-semibold text-slate-600">{t.spent}</p><p className="text-xl font-extrabold tabular-nums">{money(spentBy(state, team.id))}</p></div>
-                  <div className={`rounded-lg py-1 ${left < 0 ? 'bg-red-50' : 'bg-orange-50'}`}><p className="text-[11px] font-semibold text-slate-600">{left < 0 ? t.over : t.purse}</p><p className={`text-xl font-extrabold tabular-nums ${left < 0 ? 'text-red-700' : 'text-orange-800'}`}>{money(left)}</p></div>
+                  <div className="rounded-lg bg-slate-50 py-1"><p className="text-xs font-semibold text-slate-600">{t.spent}</p><p className="text-xl font-extrabold tabular-nums">{money(spentBy(state, team.id))}</p></div>
+                  <div className={`rounded-lg py-1 ${left < 0 ? 'bg-red-50' : 'bg-orange-50'}`}><p className="text-xs font-semibold text-slate-600">{left < 0 ? t.over : t.purse}</p><p className={`text-xl font-extrabold tabular-nums ${left < 0 ? 'text-red-700' : 'text-orange-800'}`}>{money(left)}</p></div>
                 </div>
                 {total === 0 && <p className="py-2 text-sm text-slate-500">{t.noPlayers}</p>}
                 <ul className="divide-y divide-slate-200">

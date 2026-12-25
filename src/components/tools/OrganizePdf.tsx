@@ -245,13 +245,13 @@ export const OrganizePdf: React.FC = () => {
                       <button type="button" onClick={() => runOnNumbers('front')} className={toolButton}>Move to the start</button>
                       <button type="button" onClick={() => runOnNumbers('end')} className={toolButton}>Move to the end</button>
                     </div>
-                    <div className="flex flex-wrap gap-2 text-[11px]">
+                    <div className="flex flex-wrap gap-2 text-xs">
                       <button type="button" onClick={() => setRangeText(Array.from({ length: Math.ceil(pages.length / 2) }, (_, i) => i * 2 + 1).join(', '))} className="rounded-lg border border-slate-300 bg-white px-2 py-1 font-semibold text-slate-700">Fill in odd pages</button>
                       <button type="button" onClick={() => setRangeText(Array.from({ length: Math.floor(pages.length / 2) }, (_, i) => i * 2 + 2).join(', '))} className="rounded-lg border border-slate-300 bg-white px-2 py-1 font-semibold text-slate-700">Fill in even pages</button>
                     </div>
-                    <p className="text-[11px] text-slate-500">Page numbers are the numbers shown on the pages now, so after a change use the new numbers. Every change can be undone.</p>
+                    <p className="text-xs text-slate-500">Page numbers are the numbers shown on the pages now, so after a change use the new numbers. Every change can be undone.</p>
                   </div>
-                  <p className="w-full text-[11px] text-slate-500">Drag the grip at the top of a page to move it, or type a number in its box to move it straight there. The plus page button adds a blank page after that page, and the copy button repeats a page.</p>
+                  <p className="w-full text-xs text-slate-500">Drag the grip at the top of a page to move it, or type a number in its box to move it straight there. The plus page button adds a blank page after that page, and the copy button repeats a page.</p>
                 </div>
               )}
 
@@ -272,14 +272,14 @@ export const OrganizePdf: React.FC = () => {
                         onPointerMove={dragOver}
                         onPointerUp={endDrag}
                         onPointerCancel={() => setDrag(null)}
-                        className="flex min-h-10 w-full cursor-grab touch-none select-none items-center justify-center gap-1 rounded-lg bg-slate-100 text-[11px] font-semibold text-slate-500 active:cursor-grabbing"
+                        className="flex min-h-10 w-full cursor-grab touch-none select-none items-center justify-center gap-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-500 active:cursor-grabbing"
                       >
                         <GripVertical className="h-4 w-4 rotate-90" aria-hidden="true" /> Drag
                       </button>
                       {/* Thumbnail Image */}
                       <div className="relative aspect-[3/4] bg-white rounded-lg overflow-hidden border border-slate-100 flex items-center justify-center">
                         {p.originalPageIndex < 0 ? (
-                          <span className="text-[11px] font-semibold text-slate-400">Blank page</span>
+                          <span className="text-xs font-semibold text-slate-400">Blank page</span>
                         ) : (
                           <img
                             src={p.thumbnailUrl}
@@ -288,7 +288,7 @@ export const OrganizePdf: React.FC = () => {
                             className="max-h-full max-w-full object-contain transition-transform duration-200"
                           />
                         )}
-                        <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-slate-900/70 text-white rounded text-[10px] font-semibold">
+                        <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-slate-900/70 text-white rounded text-xs font-semibold">
                           {idx + 1}
                         </span>
                         {(p.source ?? 0) > 0 && <span className="absolute right-1.5 top-1.5 max-w-[70%] truncate rounded bg-indigo-600 px-1.5 py-0.5 text-[9px] font-semibold text-white">{extras[(p.source ?? 1) - 1]?.name ?? 'Another PDF'}</span>}
@@ -297,7 +297,7 @@ export const OrganizePdf: React.FC = () => {
                       {/* Ordering & Rotation Toolbar */}
                       <div className="flex flex-wrap items-center justify-between gap-1 border-t border-slate-100 pt-1 text-slate-600">
                         <button type="button" aria-label={`Move page ${idx + 1} left`} title="Move left" disabled={idx === 0} onClick={() => movePage(idx, 'left')} className={iconButton}><MoveLeft className="h-4 w-4" aria-hidden="true" /></button>
-                        <label className="flex items-center gap-1 text-[11px] text-slate-500">
+                        <label className="flex items-center gap-1 text-xs text-slate-500">
                           <span className="sr-only">Move page {idx + 1} to position</span>
                           <input
                             type="number"

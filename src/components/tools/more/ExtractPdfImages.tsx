@@ -100,8 +100,8 @@ export const ExtractPdfImages: React.FC = () => {
                   {previews.map((item) => <li key={item.id} className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50"><img src={item.url} alt={`Picture ${item.id}`} className="h-24 w-full object-contain" /></li>)}
                 </ul>
               )}
-              {found.images.length > previews.length && <p className="text-[11px] text-slate-500">Showing the first {previews.length}. All of them are in the ZIP.</p>}
-              {found.skipped > 0 && <p className="text-[11px] text-slate-500">{found.skipped} {found.skipped === 1 ? 'picture' : 'pictures'} could not be read (masks or unusual colours) and {found.skipped === 1 ? 'is' : 'are'} left out.</p>}
+              {found.images.length > previews.length && <p className="text-xs text-slate-500">Showing the first {previews.length}. All of them are in the ZIP.</p>}
+              {found.skipped > 0 && <p className="text-xs text-slate-500">{found.skipped} {found.skipped === 1 ? 'picture' : 'pictures'} could not be read (masks or unusual colours) and {found.skipped === 1 ? 'is' : 'are'} left out.</p>}
             </div>
           )}
           {found && found.images.length > 0 && !saved.result && <MainActionButton onClick={() => void save()} busy={busy} busyLabel="Making the ZIP...">Save all pictures as ZIP</MainActionButton>}

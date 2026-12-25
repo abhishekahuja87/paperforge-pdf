@@ -66,7 +66,7 @@ export const WhatsappLinkMaker: React.FC = () => {
           {svg && (
             <div className="flex flex-wrap items-center gap-4">
               <img src={svg} alt="QR code that opens the WhatsApp chat" className="h-40 w-40 rounded-lg border border-slate-200 bg-white" />
-              <button type="button" onClick={() => void download()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download QR (PNG)</button>
+              <button type="button" onClick={() => void download()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><Download className="h-4 w-4" aria-hidden="true" />Download QR (PNG)</button>
               <ShareFileButton className={shareFileLargeClass} getFile={async () => { const blob = await makeQr(); return blob ? toFile(blob, generateFileName('whatsapp-qr', 'png')) : null; }} />
             </div>
           )}

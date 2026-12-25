@@ -65,13 +65,13 @@ export const GanttWorkbook: React.FC = () => {
         <div className="space-y-3">
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{t.starters}</p>
           <ChoiceButtons label={t.starters} value={saved.starter} onChange={(v) => change({ starter: v as StarterId, project: ex.gantt.starters[v as StarterId].project })} options={STARTERS.map((id) => ({ value: id, label: ex.gantt.starters[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{starter.hint}</p></div>
+          <p className="mt-1 text-xs text-slate-500">{starter.hint}</p></div>
         <TextField label={t.project} value={saved.project} onChange={(v) => change({ project: v })} placeholder={starter.project} max={70} />
         <AdvancedOptions showLabel={ui.moreOptions} hideLabel={ui.moreOptions}>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{t.unit}</p>
               <ChoiceButtons label={t.unit} value={saved.unit} onChange={(v) => change({ unit: v as Saved['unit'] })} options={[{ value: 'auto', label: t.unitAuto }, { value: 'days', label: t.unitDays }, { value: 'weeks', label: t.unitWeeks }]} />
-              <p className="mt-1 text-[11px] text-slate-500">{t.unitHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{t.unitHint}</p></div>
             <NumberField label={t.spare} value={saved.spare} onChange={(v) => change({ spare: v })} min={0} max={100} hint={t.spareHint} />
           </div>
         </AdvancedOptions>

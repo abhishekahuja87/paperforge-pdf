@@ -70,20 +70,20 @@ export const QrScanner: React.FC = () => {
       <div className={`${card} space-y-3`}>
         <h2 className={heading}>1. Scan the QR code</h2>
         <div className="flex flex-wrap gap-2">
-          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
             <ImageUp className="h-4 w-4" aria-hidden="true" />Choose a photo or screenshot
             <input type="file" accept="image/*" className="sr-only" onChange={(event) => { void fromPhoto(event.target.files?.[0]); event.target.value = ''; }} />
           </label>
           <CameraButton onPhoto={(file) => void fromPhoto(file)} disabled={busy} />
           {!live ? (
-            <button type="button" onClick={() => void startLive()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-orange-300 bg-orange-50 px-4 py-2 text-sm font-bold text-orange-900"><Camera className="h-4 w-4" aria-hidden="true" />Scan with live camera</button>
+            <button type="button" onClick={() => void startLive()} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-700 bg-orange-50 px-4 py-2 text-sm font-bold text-orange-900"><Camera className="h-4 w-4" aria-hidden="true" />Scan with live camera</button>
           ) : (
-            <button type="button" onClick={stopLive} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800"><Square className="h-4 w-4" aria-hidden="true" />Stop camera</button>
+            <button type="button" onClick={stopLive} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800"><Square className="h-4 w-4" aria-hidden="true" />Stop camera</button>
           )}
         </div>
         <video ref={video} playsInline muted className={`${live ? 'block' : 'hidden'} aspect-square w-full max-w-sm rounded-xl bg-black object-cover`} />
         {busy && <p className="text-xs text-slate-600">Reading the picture…</p>}
-        <p className="text-[11px] text-slate-500">Live scanning needs a secure (https) page and your permission.</p>
+        <p className="text-xs text-slate-500">Live scanning needs a secure (https) page and your permission.</p>
       </div>
 
       {found.length > 0 && (

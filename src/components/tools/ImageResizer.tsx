@@ -142,12 +142,12 @@ export const ImageResizer: React.FC<ImageResizerProps> = ({ defaultMaxKb = 100, 
               <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">Tap the size your form asks for</h3>
               <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Photo size presets">
                 {PHOTO_PRESETS.map((preset) => (
-                  <button key={preset.id} type="button" aria-pressed={activePreset === preset.id} disabled={isProcessing} onClick={() => applyPreset(preset)} className={`min-h-11 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition disabled:opacity-50 ${activePreset === preset.id ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
+                  <button key={preset.id} type="button" aria-pressed={activePreset === preset.id} disabled={isProcessing} onClick={() => applyPreset(preset)} className={`min-h-10 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition disabled:opacity-50 ${activePreset === preset.id ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
                     {preset.label}, up to {preset.maxKb} KB
                   </button>
                 ))}
               </div>
-              <p className="mt-1.5 text-[11px] text-slate-500">These are commonly requested sizes. Forms differ and change, so always follow the size and KB limit written on yours; you can edit every value below.</p>
+              <p className="mt-1.5 text-xs text-slate-500">These are commonly requested sizes. Forms differ and change, so always follow the size and KB limit written on yours; you can edit every value below.</p>
             </div>
             <div className="flex items-center justify-between gap-3">
               <p className="text-sm font-semibold text-slate-700">{files.length} image{files.length === 1 ? '' : 's'} selected</p>
@@ -226,7 +226,7 @@ export const ImageResizer: React.FC<ImageResizerProps> = ({ defaultMaxKb = 100, 
                 </>
               )}
             </div>
-            <p className="text-[11px] leading-relaxed text-slate-500">
+            <p className="text-xs leading-relaxed text-slate-500">
               {useExact
                 ? 'With an exact size, only the quality is lowered to reach the file-size limit. If the limit cannot be reached at that size, you will be told.'
                 : 'Without an exact size, quality is lowered first and the picture is scaled down in small steps only if that is not enough. Proportions are kept.'}
@@ -255,12 +255,12 @@ export const ImageResizer: React.FC<ImageResizerProps> = ({ defaultMaxKb = 100, 
                         </button>
                         <div className="min-w-0">
                           <p className="truncate text-xs font-semibold text-slate-800">{outputName}</p>
-                          <p className="mt-1 text-[10px] text-slate-500">{result.width} × {result.height} px · {formatBytes(result.file.size)} → {formatBytes(result.blob.size)} · quality {Math.round(result.quality * 100)}%</p>
-                          <p className={`mt-1 text-[10px] font-semibold ${result.reachedTarget ? 'text-emerald-700' : 'text-amber-700'}`}>
+                          <p className="mt-1 text-xs text-slate-500">{result.width} × {result.height} px · {formatBytes(result.file.size)} → {formatBytes(result.blob.size)} · quality {Math.round(result.quality * 100)}%</p>
+                          <p className={`mt-1 text-xs font-semibold ${result.reachedTarget ? 'text-emerald-700' : 'text-amber-700'}`}>
                             {result.reachedTarget ? (minBytes ? `Between ${minKb} and ${maxKb} KB` : `Under ${maxKb} KB`) : `Could not reach ${maxKb} KB. Raise the limit${useExact ? ' or use a smaller width and height' : ''}.`}
                           </p>
-                          {result.padded && <p className="mt-1 text-[10px] text-slate-500">Blank data was added inside the file to reach {minKb} KB; the picture is unchanged.</p>}
-                          <ul className="mt-1 flex flex-wrap gap-x-3 text-[10px] text-slate-600" aria-label="Checks against your settings">
+                          {result.padded && <p className="mt-1 text-xs text-slate-500">Blank data was added inside the file to reach {minKb} KB; the picture is unchanged.</p>}
+                          <ul className="mt-1 flex flex-wrap gap-x-3 text-xs text-slate-600" aria-label="Checks against your settings">
                             <li>{result.reachedTarget ? '✓' : '✗'} Size {formatBytes(result.blob.size)} of {maxKb} KB</li>
                             {minBytes > 0 && <li>{result.blob.size >= minBytes ? '✓' : '✗'} At least {minKb} KB</li>}
                             {useExact && <li>{result.width === pixelsW && result.height === pixelsH ? '✓' : '✗'} Exactly {pixelsW} × {pixelsH} px</li>}
@@ -275,7 +275,7 @@ export const ImageResizer: React.FC<ImageResizerProps> = ({ defaultMaxKb = 100, 
                       {enlarged === index && (
                         <div className="w-full rounded-lg border border-slate-200 bg-slate-50 p-2">
                           <img src={result.previewUrl} alt={`Full-size preview of ${outputName}`} className="mx-auto max-h-96 max-w-full object-contain" />
-                          <p className="mt-1 text-center text-[10px] text-slate-500">Shown at {result.width} × {result.height} px. Check that the face or signature is clear before you upload.</p>
+                          <p className="mt-1 text-center text-xs text-slate-500">Shown at {result.width} × {result.height} px. Check that the face or signature is clear before you upload.</p>
                         </div>
                       )}
                     </div>
@@ -286,7 +286,7 @@ export const ImageResizer: React.FC<ImageResizerProps> = ({ defaultMaxKb = 100, 
           </div>
         )}
       </div>
-      <p className="mt-5 border-t border-slate-100 pt-4 text-center text-[10px] text-slate-400">Processing happens in this browser using canvas. Output is JPG, transparent areas become white, and original files are not changed.</p>
+      <p className="mt-5 border-t border-slate-100 pt-4 text-center text-xs text-slate-400">Processing happens in this browser using canvas. Output is JPG, transparent areas become white, and original files are not changed.</p>
     </section>
   );
 };

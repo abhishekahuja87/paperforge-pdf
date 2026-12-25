@@ -103,7 +103,7 @@ const Generator: React.FC<GeneratorProps> = ({ fileBase, make, preview, keyOf, s
         >
           <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
             {heard ? <SwapPlayer src={heard.url} label="Preview" loop /> : <div className="flex h-[54px] items-center justify-center text-xs text-slate-500">Making the preview…</div>}
-            <p className="text-[11px] text-slate-500">{label}</p>
+            <p className="text-xs text-slate-500">{label}</p>
           </div>
           <p className="text-xs text-slate-600">The file will last {formatTime(seconds).replace(/\.\d$/, '')} and be about <span className="font-bold text-slate-900">{formatFileSize(estimateOutput(output, seconds))}</span>.</p>
         </MediaPanel>

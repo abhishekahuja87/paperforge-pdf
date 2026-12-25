@@ -20,8 +20,8 @@ export const ClearSavedButton: React.FC<{ onClear: () => void; label?: string; c
       type="button"
       onClick={() => { if (sure) { setSure(false); onClear(); } else setSure(true); }}
       className={compact
-        ? `ml-auto inline-flex ${slim ? 'min-h-10 rounded-lg px-3 text-xs' : 'min-h-11 rounded-xl px-4 text-sm'} items-center gap-1.5 border font-semibold ${sure ? 'border-orange-500 bg-orange-50 text-orange-900' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`
-        : `inline-flex min-h-11 items-center gap-2 rounded-xl border-2 px-3 py-2 text-xs font-bold ${sure ? 'border-orange-600 bg-orange-50 text-orange-900' : 'border-orange-400 bg-white text-orange-800 hover:bg-orange-50'}`}
+        ? `ml-auto inline-flex ${slim ? 'min-h-10 rounded-lg px-3 text-xs' : 'min-h-10 rounded-lg px-4 text-sm'} items-center gap-1.5 border font-semibold ${sure ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`
+        : `inline-flex min-h-10 items-center gap-2 rounded-xl border-2 px-3 py-2 text-xs font-bold ${sure ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-orange-400 bg-white text-orange-800 hover:bg-orange-50'}`}
     >
       <Trash2 className="h-4 w-4" aria-hidden="true" />
       {sure ? (compact ? 'Tap again' : 'Tap again to clear') : label ?? (compact ? 'Start again' : 'Clear saved')}

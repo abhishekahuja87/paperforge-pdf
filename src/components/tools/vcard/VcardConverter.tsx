@@ -75,7 +75,7 @@ export const VcardConverter: React.FC = () => {
     <section className="mx-auto min-w-0 space-y-4">
       <div className={card}>
         <h2 className={heading}>1. Choose your vCard files</h2>
-        <p className="mt-1 text-[11px] text-slate-500">One or several .vcf files, from a phone, Google, iCloud or Outlook. Large files are read in pieces, so a file of hundreds of megabytes will not freeze the page. Nothing is uploaded.</p>
+        <p className="mt-1 text-xs text-slate-500">One or several .vcf files, from a phone, Google, iCloud or Outlook. Large files are read in pieces, so a file of hundreds of megabytes will not freeze the page. Nothing is uploaded.</p>
         <div className="mt-3">
           <FileDropZone accept=".vcf,.vcard,text/vcard,text/x-vcard" multiple onFiles={(picked) => void addFiles(picked)} disabled={busy} />
         </div>
@@ -98,10 +98,10 @@ export const VcardConverter: React.FC = () => {
           <h2 className={heading}>2. Contacts found</h2>
           <dl className="mt-3 grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
             {[['Contacts', contacts.length], ['With a phone', withPhone], ['With an email', withEmail], ['Duplicates removed', table.duplicates]].map(([label, value]) => (
-              <div key={String(label)} className="rounded-lg bg-slate-50 px-2 py-3"><dd className="text-lg font-bold text-slate-900">{Number(value).toLocaleString()}</dd><dt className="text-[11px] text-slate-500">{label}</dt></div>
+              <div key={String(label)} className="rounded-lg bg-slate-50 px-2 py-3"><dd className="text-lg font-bold text-slate-900">{Number(value).toLocaleString()}</dd><dt className="text-xs text-slate-500">{label}</dt></div>
             ))}
           </dl>
-          {skipped > 0 && <p className="mt-2 text-[11px] text-slate-500">{skipped.toLocaleString()} empty cards (no name, company, phone or email) were left out.</p>}
+          {skipped > 0 && <p className="mt-2 text-xs text-slate-500">{skipped.toLocaleString()} empty cards (no name, company, phone or email) were left out.</p>}
         </div>
 
         <div className={card}>
@@ -120,18 +120,18 @@ export const VcardConverter: React.FC = () => {
 
         <div className={card}>
           <h2 className={heading}>4. Preview and download</h2>
-          <p className="mt-1 text-[11px] text-slate-500">{table.rows.length.toLocaleString()} rows and {table.headers.length} columns. First {Math.min(PREVIEW_ROWS, table.rows.length)} rows shown.</p>
+          <p className="mt-1 text-xs text-slate-500">{table.rows.length.toLocaleString()} rows and {table.headers.length} columns. First {Math.min(PREVIEW_ROWS, table.rows.length)} rows shown.</p>
           <div className="mt-3 max-h-80 overflow-auto rounded-lg border border-slate-200">
-            <table className="min-w-full text-left text-[11px]">
+            <table className="min-w-full text-left text-xs">
               <thead className="sticky top-0 bg-slate-100"><tr>{table.headers.map((h) => <th key={h} className="whitespace-nowrap px-2 py-1.5 font-bold text-slate-700">{h}</th>)}</tr></thead>
               <tbody>{table.rows.slice(0, PREVIEW_ROWS).map((row, r) => <tr key={r} className="border-t border-slate-100">{row.map((value, c) => <td key={c} className="max-w-48 truncate whitespace-nowrap px-2 py-1 text-slate-800" title={value}>{value}</td>)}</tr>)}</tbody>
             </table>
           </div>
-          {table.rows.length > SHEET_ROWS && <p className="mt-2 text-[11px] text-amber-800">Excel holds about one million rows per sheet, so the .xlsx file will be split across several sheets. CSV is a single file.</p>}
+          {table.rows.length > SHEET_ROWS && <p className="mt-2 text-xs text-amber-800">Excel holds about one million rows per sheet, so the .xlsx file will be split across several sheets. CSV is a single file.</p>}
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" disabled={busy || table.headers.length === 0} onClick={() => void exportAs('xlsx')} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Working...' : 'Download Excel (.xlsx)'}</button>
-            <button type="button" disabled={busy || table.headers.length === 0} onClick={() => void exportAs('csv')} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-60"><Download className="h-4 w-4" aria-hidden="true" />Download CSV</button>
-            <button type="button" disabled={busy} onClick={clear} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><Trash2 className="h-4 w-4" aria-hidden="true" />Start over</button>
+            <button type="button" disabled={busy || table.headers.length === 0} onClick={() => void exportAs('xlsx')} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-4 w-4" aria-hidden="true" />{busy ? 'Working...' : 'Download Excel (.xlsx)'}</button>
+            <button type="button" disabled={busy || table.headers.length === 0} onClick={() => void exportAs('csv')} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-60"><Download className="h-4 w-4" aria-hidden="true" />Download CSV</button>
+            <button type="button" disabled={busy} onClick={clear} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><Trash2 className="h-4 w-4" aria-hidden="true" />Start over</button>
           </div>
         </div>
       </>)}

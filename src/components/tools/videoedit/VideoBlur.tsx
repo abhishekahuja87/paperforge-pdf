@@ -198,18 +198,18 @@ export const VideoBlur: React.FC = () => {
         <MakerSection step={1} title={ui.start} openAlways rememberAs="videoblur-1">
           <div className="space-y-3">
             <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-            <p className="text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p>
+            <p className="text-xs text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.pick} summary={file ? file.name : ui.notAddedYet} openOnDesktop rememberAs="videoblur-2">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.pickHint.replace('{max}', String(MAX_FILE_MB))}</p>
+            <p className="text-xs text-slate-500">{ui.pickHint.replace('{max}', String(MAX_FILE_MB))}</p>
             <div className="flex flex-wrap items-center gap-2">
-              <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${recording || sampling ? 'pointer-events-none opacity-40' : ''}`}><Video className="h-4 w-4" aria-hidden="true" />{opened ? ui.changeVideo : ui.addVideo}
+              <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${recording || sampling ? 'pointer-events-none opacity-40' : ''}`}><Video className="h-4 w-4" aria-hidden="true" />{opened ? ui.changeVideo : ui.addVideo}
                 <input type="file" accept="video/*" className="sr-only" onChange={(event) => { const picked = event.target.files?.[0] ?? null; event.target.value = ''; if (picked) void addFile(picked); }} /></label>
               <button type="button" onClick={() => void trySample()} disabled={recording || sampling} className={buttonClass}>{sampling ? ui.makingSample : ui.trySample}</button>
             </div>
-            <p className="text-[11px] text-slate-500">{ui.sampleNote}</p>
+            <p className="text-xs text-slate-500">{ui.sampleNote}</p>
             {fileMessage && <Note>{fileMessage}</Note>}
             {opened && file && <p className="text-xs text-slate-800">{ui.info.replace('{name}', file.name).replace('{size}', formatBytes(file.size)).replace('{w}', String(opened.width)).replace('{h}', String(opened.height)).replace('{seconds}', secs(opened.duration))}</p>}
             {opened && opened.duration > MAX_SECONDS && <Note>{ui.tooLong.replace('{max}', String(MAX_SECONDS / 60))}</Note>}
@@ -218,7 +218,7 @@ export const VideoBlur: React.FC = () => {
         {opened && (
         <MakerSection step={3} title={ui.boxesTitle} openAlways rememberAs="videoblur-3">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.boxesHint}</p>
+            <p className="text-xs text-slate-500">{ui.boxesHint}</p>
             <div ref={stage} style={{ position: 'relative' }} className="mx-auto w-full max-w-md">
               <video ref={player} src={opened.url} controls playsInline preload="metadata" className="block h-auto w-full rounded-lg bg-black" aria-label={ui.previewLabel} />
               <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
@@ -230,7 +230,7 @@ export const VideoBlur: React.FC = () => {
               <button type="button" onClick={addBox} disabled={boxes.length >= MAX_BOXES || recording} className={buttonClass}><Plus className="h-4 w-4" aria-hidden="true" />{ui.addBox}</button>
               <button type="button" onClick={showEffect} disabled={boxes.length === 0 || recording} className={buttonClass}><EyeOff className="h-4 w-4" aria-hidden="true" />{ui.check}</button>
             </div>
-            <p className="text-[11px] text-slate-500">{boxes.length >= MAX_BOXES ? ui.maxBoxes.replace('{max}', String(MAX_BOXES)) : boxes.length === 0 ? ui.noBoxes : ui.checkHint}</p>
+            <p className="text-xs text-slate-500">{boxes.length >= MAX_BOXES ? ui.maxBoxes.replace('{max}', String(MAX_BOXES)) : boxes.length === 0 ? ui.noBoxes : ui.checkHint}</p>
             {boxes.length > 0 && (
               <div className="space-y-2">
                 <ChoiceButtons label={ui.box.replace('{n}', '')} value={String(selected ?? '')} onChange={(value) => setSelected(Number(value))} options={boxes.map((b, n) => ({ value: String(b.id), label: ui.box.replace('{n}', String(n + 1)) }))} />
@@ -260,7 +260,7 @@ export const VideoBlur: React.FC = () => {
               <div className="mt-3 space-y-3">
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.style}</p><ChoiceButtons label={ui.style} value={saved.style} onChange={(value) => change({ style: value as StyleId })} options={names(ui.styles)} /></div>
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shape}</p><ChoiceButtons label={ui.shape} value={saved.shape} onChange={(value) => change({ shape: value as ShapeId })} options={names(ui.shapes)} /></div>
-                {saved.style !== 'black' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.strength}</p><ChoiceButtons label={ui.strength} value={saved.strength} onChange={(value) => change({ strength: value as StrengthId })} options={names(ui.strengths)} /><p className="mt-1 text-[11px] text-slate-500">{ui.strengthHint}</p></div>}
+                {saved.style !== 'black' && <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.strength}</p><ChoiceButtons label={ui.strength} value={saved.strength} onChange={(value) => change({ strength: value as StrengthId })} options={names(ui.strengths)} /><p className="mt-1 text-xs text-slate-500">{ui.strengthHint}</p></div>}
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.size}</p><ChoiceButtons label={ui.size} value={String(saved.short)} onChange={(value) => change({ short: Number(value) })} options={names(ui.sizes)} /></div>
                 <Toggle label={ui.keepSound} hint={ui.keepSoundHint} checked={saved.sound} onChange={(value) => change({ sound: value })} />
               </div>
@@ -282,7 +282,7 @@ export const VideoBlur: React.FC = () => {
             {opened && canMake && !smoothOk && <Note>{ui.slowNote}</Note>}
             {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.03 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
             {recording
-              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
+              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
               : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake || soundBusy}><EyeOff className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
             {message && <Note>{message}</Note>}
             {result && (

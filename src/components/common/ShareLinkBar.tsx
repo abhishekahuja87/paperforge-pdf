@@ -88,7 +88,7 @@ export const ShareLinkBar: React.FC = () => {
         {context && <ConfirmButton label="Start again" confirmLabel="Tap again to clear" onConfirm={context.reset} />}
       </div>
       {state === 'manual' && (
-        <label className="block w-full text-[11px] font-semibold text-slate-600">
+        <label className="block w-full text-xs font-semibold text-slate-600">
           Copy this link
           <input readOnly value={manualUrl} onFocus={(event) => event.currentTarget.select()} className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-normal" />
         </label>

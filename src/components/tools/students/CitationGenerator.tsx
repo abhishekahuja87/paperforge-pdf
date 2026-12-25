@@ -16,7 +16,7 @@ const Field: React.FC<{ label: string; value: string; onChange: (value: string) 
   <label className="block text-xs font-semibold text-slate-700">
     {label}
     <input type={type} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} className={fieldClass} />
-    {hint && <span className="mt-1 block text-[11px] font-normal text-slate-500">{hint}</span>}
+    {hint && <span className="mt-1 block text-xs font-normal text-slate-500">{hint}</span>}
   </label>
 );
 
@@ -70,7 +70,7 @@ export const CitationGenerator: React.FC = () => {
         <label className="block text-xs font-semibold text-slate-700 sm:col-span-2">
           Authors (one per line)
           <textarea value={input.authors} onChange={(event) => set('authors')(event.target.value)} rows={3} placeholder={'Jane Doe\nPatel, Raj'} className={fieldClass} />
-          <span className="mt-1 block text-[11px] font-normal text-slate-500">Write "First Last" or "Last, First". Leave empty if there is no author.</span>
+          <span className="mt-1 block text-xs font-normal text-slate-500">Write "First Last" or "Last, First". Leave empty if there is no author.</span>
         </label>
         <div className="sm:col-span-2"><Field label="Title" value={input.title} onChange={set('title')} placeholder={isJournal ? 'Title of the article' : isBook ? 'Title of the book' : 'Title of the page'} /></div>
         {!isBook && <Field label={isJournal ? 'Journal name' : 'Website name'} value={input.container} onChange={set('container')} />}

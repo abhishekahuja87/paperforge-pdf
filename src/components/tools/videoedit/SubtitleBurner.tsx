@@ -157,14 +157,14 @@ export const SubtitleBurner: React.FC = () => {
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
               <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-              <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
           </div>
         </MakerSection>
         <MakerSection step={2} title={ui.pick} summary={file ? file.name : ui.notAddedYet} openOnDesktop rememberAs="subtitleburn-2">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.pickHint.replace('{max}', String(MAX_FILE_MB))}</p>
+            <p className="text-xs text-slate-500">{ui.pickHint.replace('{max}', String(MAX_FILE_MB))}</p>
             <div className="flex flex-wrap gap-2">
-              <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${recording ? 'pointer-events-none opacity-40' : ''}`}><Video className="h-4 w-4" aria-hidden="true" />{opened ? ui.changeVideo : ui.addVideo}
+              <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${recording ? 'pointer-events-none opacity-40' : ''}`}><Video className="h-4 w-4" aria-hidden="true" />{opened ? ui.changeVideo : ui.addVideo}
                 <input type="file" accept="video/*" className="sr-only" onChange={(event) => { const picked = event.target.files?.[0] ?? null; event.target.value = ''; if (picked) void addFile(picked); }} /></label>
             </div>
             {fileMessage && <Note>{fileMessage}</Note>}
@@ -179,11 +179,11 @@ export const SubtitleBurner: React.FC = () => {
         </MakerSection>
         <MakerSection step={3} title={ui.words} summary={srt.trim() ? ui.found.replace('{count}', String(cues.length)) : ui.notAddedYet} openOnDesktop rememberAs="subtitleburn-3">
           <div className="space-y-3">
-            <p className="text-[11px] text-slate-500">{ui.wordsHint}</p>
+            <p className="text-xs text-slate-500">{ui.wordsHint}</p>
             <div className="flex flex-wrap gap-2">
-              <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${recording ? 'pointer-events-none opacity-40' : ''}`}><FileText className="h-4 w-4" aria-hidden="true" />{ui.addSubtitles}
+              <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${recording ? 'pointer-events-none opacity-40' : ''}`}><FileText className="h-4 w-4" aria-hidden="true" />{ui.addSubtitles}
                 <input type="file" accept=".srt,.vtt,text/vtt,text/plain,application/x-subrip" className="sr-only" onChange={(event) => { const picked = event.target.files?.[0] ?? null; event.target.value = ''; if (picked) void addSubtitles(picked); }} /></label>
-              <button type="button" onClick={useSample} disabled={!opened || recording} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.useSample}</button>
+              <button type="button" onClick={useSample} disabled={!opened || recording} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40">{ui.useSample}</button>
             </div>
             <label className="block text-xs font-semibold text-slate-700">{ui.textLabel}
               <textarea value={srt} rows={6} spellCheck={false} placeholder={ui.textPlaceholder} disabled={recording} onChange={(event) => { reset(); setTextMessage(''); setSrt(event.target.value.slice(0, MAX_TEXT)); }} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-xs leading-5 text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
@@ -201,20 +201,20 @@ export const SubtitleBurner: React.FC = () => {
                   <ChoiceButtons label={ui.look} value={options.look} onChange={(value) => change({ look: value as BurnLookId })} options={names(ui.looks)} /></div>
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.position}</p>
                   <ChoiceButtons label={ui.position} value={options.position} onChange={(value) => change({ position: value as BurnPositionId })} options={names(ui.positions)} />
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.positionHint}</p></div>
+                  <p className="mt-1 text-xs text-slate-500">{ui.positionHint}</p></div>
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.textSize}</p>
                   <ChoiceButtons label={ui.textSize} value={options.size} onChange={(value) => change({ size: value as BurnSizeId })} options={names(ui.sizes)} /></div>
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.font}</p>
                   <ChoiceButtons label={ui.font} value={options.font} onChange={(value) => change({ font: value as FontId })} options={names(ui.fonts)} /></div>
                 <label className="block text-xs font-semibold text-slate-700">{ui.shift}
                   <input type="number" step={0.1} min={-30} max={30} value={shift} disabled={recording} onChange={(event) => { const v = Number(event.target.value); if (Number.isFinite(v)) { setShift(Math.max(-30, Math.min(30, v))); reset(); } }} className={inputClass} /></label>
-                <p className="-mt-2 text-[11px] text-slate-500">{ui.shiftHint}</p>
+                <p className="-mt-2 text-xs text-slate-500">{ui.shiftHint}</p>
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.pictureSize}</p>
                   <ChoiceButtons label={ui.pictureSize} value={String(short)} onChange={(value) => { reset(); setSaved((current) => ({ ...current, short: Number(value) })); }} options={names(ui.pictureSizes)} />
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.pictureSizeHint}</p></div>
+                  <p className="mt-1 text-xs text-slate-500">{ui.pictureSizeHint}</p></div>
                 <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.quality}</p>
                   <ChoiceButtons label={ui.quality} value={quality} onChange={(value) => { reset(); setSaved((current) => ({ ...current, quality: value as QualityId })); }} options={names(ui.qualities)} />
-                  <p className="mt-1 text-[11px] text-slate-500">{ui.qualityHint}</p></div>
+                  <p className="mt-1 text-xs text-slate-500">{ui.qualityHint}</p></div>
               </div>
             </div>
             {opened && plan && <p className="rounded-xl border border-slate-200 bg-white p-3 text-xs font-semibold text-slate-800">{ui.estimate.replace('{size}', mb(plan.bytes)).replace('{w}', String(size.width)).replace('{h}', String(size.height)).replace('{seconds}', secs(duration))}</p>}
@@ -237,7 +237,7 @@ export const SubtitleBurner: React.FC = () => {
             {opened && canMake && !smoothOk && <Note>{ui.slowNote}</Note>}
             {recording && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round(progress * 100)}%` }} /></div><p className="text-xs text-slate-700">{wasSmooth ? ui.keepOpenSmooth.replace('{done}', String(Math.round(progress * 100))).replace('{left}', progress > 0.03 ? String(Math.max(1, Math.round(((performance.now() - started) / 1000) * (1 - progress) / progress))) : '…') : ui.keepOpen}</p></>}
             {recording
-              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
+              ? <button type="button" onClick={() => abort.current?.abort()} className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.cancel}</button>
               : <MainActionButton onClick={() => void makeVideo()} disabled={!canMake || soundBusy}><Video className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
             {message && <Note>{message}</Note>}
             {result && (

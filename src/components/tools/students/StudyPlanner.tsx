@@ -61,7 +61,7 @@ export const StudyPlanner: React.FC = () => {
             <p className="text-xs font-semibold text-slate-700">Days you can study</p>
             <div className="mt-1.5 flex flex-wrap gap-2">
               {DAYS.map((label, day) => (
-                <button key={label} type="button" aria-pressed={weekdays.includes(day)} onClick={() => toggle(day)} className={`min-h-10 rounded-lg border px-3 py-2 text-xs font-semibold ${weekdays.includes(day) ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{label}</button>
+                <button key={label} type="button" aria-pressed={weekdays.includes(day)} onClick={() => toggle(day)} className={`min-h-10 rounded-lg border px-3 py-2 text-xs font-semibold ${weekdays.includes(day) ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700'}`}>{label}</button>
               ))}
             </div>
           </div>

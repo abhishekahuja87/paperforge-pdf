@@ -398,7 +398,7 @@ export const AudioCutter: React.FC = () => {
                 <li key={clip.id} className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-xs text-stone-700 ${now?.kind === 'file' && now.id === clip.id ? 'border-stone-900 bg-orange-50' : 'border-stone-200 bg-white'}`}>
                   <span className="min-w-0 flex-1 break-all">{index + 1}. {clip.name} <span className="text-stone-400">({clip.edited ? 'edited, ' : ''}{formatTime(clip.seconds)}{clip.size > 0 ? `, ${formatFileSize(clip.size)}` : ''})</span></span>
                   {clips.length > 1 && joined && <button type="button" onClick={() => playFile(index)} aria-label={now?.kind === 'file' && now.id === clip.id ? `Stop ${clip.name}` : `Play ${clip.name}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100">{now?.kind === 'file' && now.id === clip.id ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}</button>}
-                  {clips.length > 1 && joined && <button type="button" onClick={() => { const [from, to] = fileRange(index); setView({ from, to }); }} aria-label={`Show ${clip.name} on the wave`} className="inline-flex min-h-9 items-center justify-center rounded-lg px-2 text-[11px] font-semibold hover:bg-stone-100">Show</button>}
+                  {clips.length > 1 && joined && <button type="button" onClick={() => { const [from, to] = fileRange(index); setView({ from, to }); }} aria-label={`Show ${clip.name} on the wave`} className="inline-flex min-h-9 items-center justify-center rounded-lg px-2 text-xs font-semibold hover:bg-stone-100">Show</button>}
                   <button type="button" onClick={() => move(index, -1)} disabled={index === 0} aria-label={`Move ${clip.name} up`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowUp className="h-4 w-4" aria-hidden="true" /></button>
                   <button type="button" onClick={() => move(index, 1)} disabled={index === clips.length - 1} aria-label={`Move ${clip.name} down`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg hover:bg-stone-100 disabled:opacity-30"><ArrowDown className="h-4 w-4" aria-hidden="true" /></button>
                   <button type="button" onClick={() => { saved.clear(); setUndoClips(null); setClips((list) => list.filter((item) => item.id !== clip.id)); }} aria-label={`Remove ${clip.name}`} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg text-red-700 hover:bg-stone-100"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
@@ -440,7 +440,7 @@ export const AudioCutter: React.FC = () => {
                     onPointerUp={(event) => { event.stopPropagation(); dragging.current = null; try { event.currentTarget.releasePointerCapture(event.pointerId); } catch { /* not captured */ } }}
                     onPointerCancel={() => { dragging.current = null; }}
                     onKeyDown={(event) => nudge(which, event)}>
-                    <span aria-hidden="true" className="pointer-events-none flex h-full w-1 items-center bg-orange-700"><span className="-ml-2 h-8 w-5 rounded-md border-2 border-orange-700 bg-white" /></span>
+                    <span aria-hidden="true" className="pointer-events-none flex h-full w-1 items-center bg-orange-700"><span className="-ml-2 h-8 w-5 rounded-lg border-2 border-orange-700 bg-white" /></span>
                   </div>
                 ))}
               </div>
@@ -575,10 +575,10 @@ export const AudioCutter: React.FC = () => {
               {fade !== '0' ? ` ${fade} s fade in and out.` : ''}{loud ? ' Made as loud as possible.' : ''}
             </p>
             <button type="button" onClick={playResult} disabled={keptSeconds < 0.05 && !resultOn} aria-pressed={resultOn}
-              className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border px-4 text-sm font-bold disabled:opacity-40 ${resultOn ? 'border-stone-900 bg-stone-900 text-white' : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'}`}>
+              className={`inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border px-4 text-sm font-bold disabled:opacity-40 ${resultOn ? 'border-stone-900 bg-stone-900 text-white' : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'}`}>
               {resultOn ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}{resultOn ? 'Stop' : 'Play the result'}
             </button>
-            {message && !message.startsWith('Could not') && <p className="text-[11px] text-slate-600" role="status">{message}</p>}
+            {message && !message.startsWith('Could not') && <p className="text-xs text-slate-600" role="status">{message}</p>}
           </div>
           <p className="text-xs text-slate-600">You will get {info.label}, about <span className="font-bold text-slate-900">{formatFileSize(estimate)}</span>.</p>
         </MediaPanel>

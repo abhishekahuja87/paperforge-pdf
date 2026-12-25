@@ -100,7 +100,7 @@ export const ResizePdfPageSize: React.FC = () => {
               <Note>Some pages will shrink to about {Math.round(smallest * 100)}% of their size, so small print may be hard to read. A larger paper size, a smaller margin or Fill keeps text bigger.</Note>
             )}
             {sizes.length > 0 && fit === 'fit' && smallest >= 0.85 && largest > 1.15 && (
-              <p className="text-[11px] text-slate-500">Some pages will be enlarged to about {Math.round(largest * 100)}% of their size. Scanned pages may look softer when enlarged.</p>
+              <p className="text-xs text-slate-500">Some pages will be enlarged to about {Math.round(largest * 100)}% of their size. Scanned pages may look softer when enlarged.</p>
             )}
             </div>
           </MakerSection>

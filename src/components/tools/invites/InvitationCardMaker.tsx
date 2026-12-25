@@ -28,7 +28,7 @@ type Occasion = (typeof T.occasions)[number];
 type Shape = 'circle' | 'arch' | 'round';
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const pick = 'min-h-10 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition';
-const on = 'border-orange-400 bg-orange-50 text-orange-900 ring-1 ring-orange-200', off = 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50';
+const on = 'border-orange-700 bg-orange-50 text-orange-900 ring-1 ring-orange-200', off = 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50';
 
 interface State {
   occasion: string; design: string; size: SizeId; heading: string; line: string; names: string; tagline: string; message: string; date: string; time: string; venue: string; address: string; footer: string;
@@ -144,11 +144,11 @@ export const InvitationCardMaker: React.FC = () => {
               <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={c.occasion}>
                 {T.occasions.map((o) => <button key={o.id} type="button" role="radio" aria-checked={s.occasion === o.id} onClick={() => chooseOccasion(o.id)} className={`${pick} ${s.occasion === o.id ? on : off}`}>{o.label}</button>)}
               </div>
-              <p className="text-[11px] text-slate-500">{c.sampleNote}</p>
+              <p className="text-xs text-slate-500">{c.sampleNote}</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-label={c.size}>
                 {(Object.keys(SIZES) as SizeId[]).map((id) => (
                   <button key={id} type="button" role="radio" aria-checked={s.size === id} onClick={() => set('size', id)} className={`${pick} text-left ${s.size === id ? on : off}`}>
-                    <span className="block">{c.sizes[id][0]}</span><span className="block text-[11px] font-normal opacity-80">{c.sizes[id][1]}</span>
+                    <span className="block">{c.sizes[id][0]}</span><span className="block text-xs font-normal opacity-80">{c.sizes[id][1]}</span>
                   </button>
                 ))}
               </div>
@@ -156,20 +156,20 @@ export const InvitationCardMaker: React.FC = () => {
           </MakerSection>
 
           <MakerSection step={2} title={c.design} summary={design.name} openOnDesktop rememberAs="invite-design">
-            <p className="text-[11px] text-slate-500">{c.designHint}</p>
+            <p className="text-xs text-slate-500">{c.designHint}</p>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4" role="radiogroup" aria-label={c.design}>
               {ordered.map((d) => (
-                <button key={d.id} type="button" role="radio" aria-checked={s.design === d.id} onClick={() => set('design', d.id)} className={`rounded-lg border p-1.5 text-left transition ${s.design === d.id ? 'border-orange-400 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                <button key={d.id} type="button" role="radio" aria-checked={s.design === d.id} onClick={() => set('design', d.id)} className={`rounded-lg border p-1.5 text-left transition ${s.design === d.id ? 'border-orange-700 bg-orange-50 ring-1 ring-orange-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
                   <InviteThumb design={d} size={size} content={deferred} pal={pal} photo={thumbPhoto} ready={fonts} />
-                  <span className="mt-1 block text-xs font-bold text-slate-900">{d.name}{good.has(d.id) && <span className="ml-1 rounded bg-green-100 px-1 py-0.5 text-[10px] font-bold text-green-800">{c.suggested}</span>}</span>
-                  <span className="block text-[11px] text-slate-500">{d.blurb}</span>
+                  <span className="mt-1 block text-xs font-bold text-slate-900">{d.name}{good.has(d.id) && <span className="ml-1 rounded bg-green-100 px-1 py-0.5 text-xs font-bold text-green-800">{c.suggested}</span>}</span>
+                  <span className="block text-xs text-slate-500">{d.blurb}</span>
                 </button>
               ))}
             </div>
           </MakerSection>
 
           <MakerSection step={3} title={c.details} summary={[s.names, dateText].filter(Boolean).join(' · ')} openOnDesktop rememberAs="invite-words">
-            <p className="text-[11px] text-slate-500">{c.detailsHint}</p>
+            <p className="text-xs text-slate-500">{c.detailsHint}</p>
             <div className="mt-2 grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-2">
               <Field label={c.heading} value={s.heading} max={40} onChange={(v) => set('heading', v)} />
               <Field label={c.line} value={s.line} max={70} onChange={(v) => set('line', v)} />
@@ -191,7 +191,7 @@ export const InvitationCardMaker: React.FC = () => {
                 <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={c.palette}>
                   <button type="button" role="radio" aria-checked={s.palette === ''} onClick={() => set('palette', '')} className={`${pick} ${s.palette === '' ? on : off}`}>{c.paletteDefault}</button>
                   {PALETTES.map((p) => (
-                    <button key={p.id} type="button" role="radio" aria-checked={s.palette === p.id} aria-label={p.id.replace('-', ' ')} onClick={() => set('palette', p.id)} className={`flex h-10 w-14 overflow-hidden rounded-lg border-2 ${s.palette === p.id ? 'border-orange-600 ring-2 ring-orange-200' : 'border-slate-200'}`}>
+                    <button key={p.id} type="button" role="radio" aria-checked={s.palette === p.id} aria-label={p.id.replace('-', ' ')} onClick={() => set('palette', p.id)} className={`flex h-10 w-14 overflow-hidden rounded-lg border-2 ${s.palette === p.id ? 'border-orange-600' : 'border-slate-200'}`}>
                       <span className="w-1/2" style={{ background: `#${p.bg}` }} /><span className="w-1/4" style={{ background: `#${p.accent}` }} /><span className="w-1/4" style={{ background: `#${p.accent2}` }} />
                     </button>
                   ))}
@@ -205,7 +205,7 @@ export const InvitationCardMaker: React.FC = () => {
               </label>
               <div>
                 <Slider label={c.textSize} value={s.scale} min={0.7} max={1.4} step={0.05} unit="x" onChange={(v) => set('scale', v)} />
-                <p className="mt-1 text-[11px] text-slate-500">{c.textSizeHint}</p>
+                <p className="mt-1 text-xs text-slate-500">{c.textSizeHint}</p>
               </div>
               <div className="space-y-2">
                 <Toggle label={c.decorations} checked={s.decorations} onChange={(v) => set('decorations', v)} />
@@ -216,7 +216,7 @@ export const InvitationCardMaker: React.FC = () => {
           </MakerSection>
 
           <MakerSection step={5} title={c.photo} summary={photo ? c.changePhoto : c.addPhoto} openOnDesktop rememberAs="invite-photo">
-            <p className="text-[11px] text-slate-500">{c.photoHint}</p>
+            <p className="text-xs text-slate-500">{c.photoHint}</p>
             <input ref={picker} type="file" accept="image/*" className="hidden" onChange={(e) => void onPicked(e)} />
             <div className="mt-2 flex flex-wrap gap-2">
               <button type="button" onClick={() => picker.current?.click()} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50"><ImagePlus className="h-4 w-4" aria-hidden="true" />{photo ? c.changePhoto : c.addPhoto}</button>
@@ -247,7 +247,7 @@ export const InvitationCardMaker: React.FC = () => {
             size={c.sizes[s.size][0]}
             actions={(
               <div className="space-y-2">
-                <button type="button" disabled={busy !== ''} onClick={() => void make('png')} className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-orange-700 px-3 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="min-w-0 text-center leading-tight">{busy === 'png' ? c.working : c.download}</span></button>
+                <button type="button" disabled={busy !== ''} onClick={() => void make('png')} className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-orange-700 px-3 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60"><Download className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="min-w-0 text-center leading-tight">{busy === 'png' ? c.working : c.download}</span></button>
                 <div className="grid grid-cols-2 gap-2 min-[380px]:flex min-[380px]:flex-nowrap">
                   <button type="button" disabled={busy !== ''} onClick={() => void make('jpg')} className={actionButton}><Download className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="truncate">{busy === 'jpg' ? c.working : 'JPG'}</span></button>
                   <button type="button" disabled={busy !== ''} onClick={() => void make('pdf')} className={actionButton}><FileText className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="truncate">{busy === 'pdf' ? c.working : 'PDF'}</span></button>

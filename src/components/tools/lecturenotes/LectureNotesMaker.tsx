@@ -137,7 +137,7 @@ export const LectureNotesMaker: React.FC = () => {
           <div className="space-y-3">
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.modeLabel}</p>
               <ChoiceButtons label={ui.modeLabel} value={mode} onChange={(value) => setMode(value as NotesMode)} options={names(ui.modes)} />
-              <p className="mt-1 text-[11px] text-slate-500">{mode === 'slides' ? ui.modeSlides : ui.modeBoard}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{mode === 'slides' ? ui.modeSlides : ui.modeBoard}</p></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.sensitivityLabel}</p>
               <ChoiceButtons label={ui.sensitivityLabel} value={sensitivity} onChange={(value) => setSensitivity(value as Sensitivity)} options={names(ui.sensitivities)} /></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.everyLabel}</p>
@@ -146,11 +146,11 @@ export const LectureNotesMaker: React.FC = () => {
               <ChoiceButtons label={ui.cropLabel} value={cropKey} onChange={(value) => setCrop(CROPS[value as keyof typeof CROPS])} options={names(ui.crops)} />
               <div className="mt-2 grid grid-cols-2 gap-2">
                 {(['left', 'right', 'top', 'bottom'] as const).map((side) => (
-                  <label key={side} className="block text-[11px] font-semibold text-slate-700">{ui.cropSide[side]}: {Math.round(crop[side] * 100)}%
+                  <label key={side} className="block text-xs font-semibold text-slate-700">{ui.cropSide[side]}: {Math.round(crop[side] * 100)}%
                     <input type="range" min={0} max={60} value={Math.round(crop[side] * 100)} onChange={(event) => changeCrop({ [side]: Number(event.target.value) / 100 })} className="w-full accent-orange-700" /></label>
                 ))}
               </div>
-              <p className="mt-1 text-[11px] text-slate-500">{ui.cropHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.cropHint}</p></div>
           </div>
         </MakerSection>
         <MakerSection step={3} title={ui.pdfStep} summary={ui.layouts[layout]} openOnDesktop rememberAs="lecture-3">
@@ -187,13 +187,13 @@ export const LectureNotesMaker: React.FC = () => {
           {frames.length > 0 && (
             <div className="mt-3 space-y-2">
               <p className="text-xs font-bold text-slate-900">{ui.pictures.replace('{n}', String(frames.length))}</p>
-              <p className="text-[11px] text-slate-500">{ui.picturesHint}</p>
+              <p className="text-xs text-slate-500">{ui.picturesHint}</p>
               <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {frames.map((frame, index) => (
                   <li key={frame.id} className="rounded-lg border border-slate-200 p-1.5">
                     <img src={frame.url} alt={ui.pictureAt.replace('{time}', clock(frame.seconds))} loading="lazy" className="w-full rounded" />
                     <div className="mt-1 flex items-center justify-between gap-1">
-                      <span className="text-[11px] font-semibold text-slate-700">{clock(frame.seconds)}</span>
+                      <span className="text-xs font-semibold text-slate-700">{clock(frame.seconds)}</span>
                       <span className="flex gap-1">
                         <button type="button" onClick={() => move(index, -1)} disabled={index === 0 || scanning} aria-label={ui.left} title={ui.left} className="rounded border border-slate-200 p-1.5 disabled:opacity-30"><ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /></button>
                         <button type="button" onClick={() => move(index, 1)} disabled={index === frames.length - 1 || scanning} aria-label={ui.right} title={ui.right} className="rounded border border-slate-200 p-1.5 disabled:opacity-30"><ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></button>

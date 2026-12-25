@@ -9,7 +9,7 @@ import {
 } from '../../../lib/fitness/exercises';
 
 const CHIP = 'min-h-9 rounded-full border px-3 py-1.5 text-xs font-semibold transition';
-const chipClass = (on: boolean) => `${CHIP} ${on ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
+const chipClass = (on: boolean) => `${CHIP} ${on ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
 
 /**
  * Two photos per exercise (start and end position) fade into each other in a loop, so each card shows the movement.
@@ -31,7 +31,7 @@ const Card: React.FC<{ item: Exercise }> = ({ item }) => {
       <div className="space-y-2 p-3">
         <h3 className="text-sm font-bold leading-snug text-slate-900">{item.name}</h3>
         <p className="text-xs text-slate-600"><span className="font-semibold text-slate-700">Works:</span> {[...item.muscles, ...item.secondary.map((muscle) => `${muscle} (helps)`)].join(', ')}</p>
-        <p className="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+        <p className="flex flex-wrap gap-1.5 text-xs font-semibold">
           <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-700">{equipment}</span>
           <span className="rounded-full bg-orange-50 px-2 py-0.5 capitalize text-orange-800">{item.level}</span>
         </p>
@@ -75,12 +75,12 @@ export const ExerciseLibrary: React.FC = () => {
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div role="group" aria-label="Equipment" className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-[11px] font-bold uppercase tracking-wide text-slate-500">Equipment</span>
+          <span className="mr-1 text-xs font-bold uppercase tracking-wide text-slate-500">Equipment</span>
           <button type="button" aria-pressed={equipment === 'all'} onClick={() => setEquipment('all')} className={chipClass(equipment === 'all')}>Any</button>
           {EQUIPMENT.map((entry) => <button key={entry.id} type="button" aria-pressed={equipment === entry.id} onClick={() => setEquipment(entry.id)} className={chipClass(equipment === entry.id)}>{entry.label}</button>)}
         </div>
         <div role="group" aria-label="Level" className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-[11px] font-bold uppercase tracking-wide text-slate-500">Level</span>
+          <span className="mr-1 text-xs font-bold uppercase tracking-wide text-slate-500">Level</span>
           <button type="button" aria-pressed={level === 'all'} onClick={() => setLevel('all')} className={chipClass(level === 'all')}>Any</button>
           {LEVELS.map((entry) => <button key={entry.id} type="button" aria-pressed={level === entry.id} onClick={() => setLevel(entry.id)} className={chipClass(level === entry.id)}>{entry.label}</button>)}
         </div>
@@ -107,7 +107,7 @@ export const ExerciseLibrary: React.FC = () => {
         );
       })}
 
-      <p className="mt-6 text-center text-[11px] text-slate-500">
+      <p className="mt-6 text-center text-xs text-slate-500">
         General information, not medical advice. Start light, keep good form and stop if something hurts. Photos and instructions come from the public-domain free-exercise-db project. The yoga pictures are our own line drawings. Move slowly into any pose and never force it.
       </p>
     </section>

@@ -113,18 +113,18 @@ export const BackgroundRemover: React.FC = () => {
         <h2 className={heading}>{ui.start}</h2>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
           <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={(Object.keys(starters) as StarterId[]).map((id) => ({ value: id, label: starters[id].label }))} />
-          <p className="mt-1 text-[11px] text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
+          <p className="mt-1 text-xs text-slate-500">{activeStarter ? starters[activeStarter as StarterId].hint : ui.startersHint}</p></div>
         <Note>{ui.honest}</Note>
       </section>
 
       <section className={`${card} space-y-3`}>
         <h2 className={heading}>{ui.pick}</h2>
-        <p className="text-[11px] text-slate-500">{ui.pickHint}</p>
+        <p className="text-xs text-slate-500">{ui.pickHint}</p>
         <div className="flex flex-wrap gap-2">
-          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800"><ImageIcon className="h-4 w-4" aria-hidden="true" />{picture ? ui.changePicture : ui.addPicture}
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800"><ImageIcon className="h-4 w-4" aria-hidden="true" />{picture ? ui.changePicture : ui.addPicture}
             <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addFile(file); }} /></label>
           <CameraButton onPhoto={(file) => void addFile(file)} />
-          <button type="button" onClick={useSample} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.useSample}</button>
+          <button type="button" onClick={useSample} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.useSample}</button>
         </div>
         {message && <Note>{message}</Note>}
         {picture && (
@@ -133,11 +133,11 @@ export const BackgroundRemover: React.FC = () => {
               <canvas ref={canvas} onPointerDown={pickColour} className="block h-auto w-full cursor-crosshair touch-manipulation" role="img" aria-label={ui.previewLabel} />
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <button type="button" onClick={() => setShowOriginal((value) => !value)} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{showOriginal ? ui.showCut : ui.showOriginal}</button>
+              <button type="button" onClick={() => setShowOriginal((value) => !value)} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{showOriginal ? ui.showCut : ui.showOriginal}</button>
               {background && <span className="inline-flex items-center gap-2 text-xs text-slate-800"><span className="inline-block h-5 w-5 rounded border border-slate-300" style={{ backgroundColor: rgbHex(background) }} aria-hidden="true" />{picked ? ui.colourPicked : ui.colourAuto}</span>}
-              {picked && <button type="button" onClick={() => { reset(); setPicked(null); }} className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.useAuto}</button>}
+              {picked && <button type="button" onClick={() => { reset(); setPicked(null); }} className="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50">{ui.useAuto}</button>}
             </div>
-            <p className="text-[11px] text-slate-500">{ui.tapHint}</p>
+            <p className="text-xs text-slate-500">{ui.tapHint}</p>
           </>
         )}
       </section>
@@ -146,22 +146,22 @@ export const BackgroundRemover: React.FC = () => {
         <h2 className={heading}>{ui.finish}</h2>
         <label className="block text-xs font-semibold text-slate-700"><span className="flex justify-between"><span>{ui.tolerance}</span><span className="font-bold text-slate-900">{tolerance}</span></span>
           <input type="range" min={2} max={80} step={1} value={tolerance} onChange={(event) => change({ tolerance: Number(event.target.value) })} className="mt-1 w-full accent-orange-700" /></label>
-        <p className="-mt-2 text-[11px] text-slate-500">{ui.toleranceHint}</p>
+        <p className="-mt-2 text-xs text-slate-500">{ui.toleranceHint}</p>
         <AdvancedOptions showLabel={ui.more} hideLabel={ui.more}>
           <div className="mt-3 space-y-4">
             <Toggle label={ui.edgesOnly} checked={edgesOnly} onChange={(value) => change({ edgesOnly: value })} hint={ui.edgesOnlyHint} />
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.shrink}</p>
               <ChoiceButtons label={ui.shrink} value={String(shrink)} onChange={(value) => change({ shrink: Number(value) })} options={names(ui.amounts)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.shrinkHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.shrinkHint}</p></div>
             <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.smooth}</p>
               <ChoiceButtons label={ui.smooth} value={String(smooth)} onChange={(value) => change({ smooth: Number(value) })} options={names(ui.amounts)} />
-              <p className="mt-1 text-[11px] text-slate-500">{ui.smoothHint}</p></div>
+              <p className="mt-1 text-xs text-slate-500">{ui.smoothHint}</p></div>
           </div>
         </AdvancedOptions>
         <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.fill}</p>
           <ChoiceButtons label={ui.fill} value={fill} onChange={(value) => change({ fill: value as Fill })} options={names(ui.fills)} />
           {fill === 'colour' && <label className="mt-2 flex items-center gap-2 text-xs font-semibold text-slate-700">{ui.pickColour}<input type="color" value={colour} onChange={(event) => change({ colour: event.target.value })} className="h-11 w-16 rounded border border-slate-300" /></label>}
-          <p className="mt-1 text-[11px] text-slate-500">{fill === 'clear' ? ui.fillClearHint : ui.fillColourHint}</p></div>
+          <p className="mt-1 text-xs text-slate-500">{fill === 'clear' ? ui.fillClearHint : ui.fillColourHint}</p></div>
       </section>
 
       <section className={`${card} space-y-3`}>
@@ -169,11 +169,11 @@ export const BackgroundRemover: React.FC = () => {
         {result && (
           <div className="space-y-2 rounded-xl border border-green-200 bg-green-50 p-3">
             <SaveResult href={result.url} name={result.name} label={ui.ready} saveLabel={ui.save} detail={formatBytes(result.size)} />
-            <p className="text-[11px] text-slate-600">{fill === 'clear' ? ui.pngNote : ui.jpgNote}</p>
+            <p className="text-xs text-slate-600">{fill === 'clear' ? ui.pngNote : ui.jpgNote}</p>
           </div>
         )}
         <div className="flex flex-wrap gap-2"><ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} /></div>
-        <p className="text-[11px] text-slate-500">{ui.notSaved}</p>
+        <p className="text-xs text-slate-500">{ui.notSaved}</p>
       </section>
     </div>
   );
