@@ -152,13 +152,14 @@ export const actionButton = 'inline-flex min-h-11 min-w-0 flex-1 items-center ju
  * Between 380 and 640 px, where it shares the row, it says just "Download" without the page count, so the word is never cut.
  */
 /** Look of Print and Share inside the joined button of `MakerActions joined`; give it to the ShareFileButton too. */
-export const joinedIconButton = 'inline-flex w-11 shrink-0 items-center justify-center bg-white text-slate-800 hover:bg-slate-50 disabled:opacity-60';
+export const joinedIconButton = 'inline-flex w-10 shrink-0 items-center justify-center bg-white text-slate-800 hover:bg-slate-50 disabled:opacity-60';
 
 export const MakerActions: React.FC<{ onDownload: () => void; busy?: boolean; pages?: number; onPrint?: () => void; share?: React.ReactNode; mainLabel?: string; mainIcon?: React.ComponentType<{ className?: string }>; disabled?: boolean; countLabel?: string; joined?: boolean }> = ({ onDownload, busy = false, pages = 1, onPrint, share, mainLabel, mainIcon: MainIcon = Download, disabled = false, countLabel = 'pages', joined = false }) => joined ? (
   // joined (pinned preview pages, 25 Dec): one row on every screen. Download is the big main button; Print and Share
   // form one outlined button split by a line, a few pixels to its right. Give the ShareFileButton `joinedIconButton`.
-  // 44px tall like Start again and the fields in the options (was 48px, which looked oversized beside them).
-  <div className="flex min-h-11 items-stretch gap-1.5">
+  // 40px tall like the choice and Save settings buttons in the options (trial 25 Dec; was 48px, then 44px).
+  // Pair it with <ClearSavedButton compact slim /> so Start again matches.
+  <div className="flex min-h-10 items-stretch gap-1.5">
     <button type="button" onClick={onDownload} disabled={busy || disabled} className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white shadow-sm hover:bg-orange-800 disabled:opacity-60">
       <MainIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
       {/* With several pages the word Download goes (the icon says it), so the page count always fits: "PDF (18 pages)", or just "18" on a narrow phone. */}
