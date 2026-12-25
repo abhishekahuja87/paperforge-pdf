@@ -198,7 +198,7 @@ export const PaperMaker: React.FC<{ initialStyle?: PaperStyle }> = ({ initialSty
                       if (target === location.pathname) { setSettings((current) => forStyle(current, item.id)); showPreviewSoon('paper-print'); }
                       navigate(target, { state: kindLinkState(carry) });
                     }}
-                    className={`rounded-lg border px-3 py-2 text-left transition ${on ? 'border-orange-400 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+                    className={`rounded-lg border px-3 py-2 text-left transition ${on ? 'border-orange-700 bg-orange-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
                   >
                     <span className="block text-xs font-bold text-slate-900">{item.label}</span>
                     <span className="block text-xs text-slate-500">{item.hint}</span>

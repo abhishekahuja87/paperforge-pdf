@@ -113,7 +113,7 @@ Every tool page uses the same few sizes, so buttons, fields and gaps line up and
 | From a label to its control | 6px | `mb-1.5` / `mt-1.5` |
 
 - Never mix heights in one row: a button next to a field is 40px like the field.
-- Orange is for the main button and the chosen option only. Step numbers, icons and other markers are dark grey (`bg-stone-800`) or quiet grey; a chosen option is an orange border and a light orange fill, with no extra ring.
+- Orange is for the main button and the chosen option only. Step numbers, icons and other markers are dark grey (`bg-stone-800`) or quiet grey; a chosen option is a dark orange border (`border-orange-700`, the same orange as the main button, sliders and tick boxes) with a light orange fill (`bg-orange-50 text-orange-900`) and no extra ring. Only the main button is solid orange.
 - No decoration that moves or shouts: no pulsing dots, no gradients on controls, no emoji in labels. A still dot or plain text says the same thing.
 - A preview area keeps one height: put the sheet on a light grey backdrop (`bg-slate-100`) as tall as the preview, so a landscape page sits in the middle and the panel does not shrink.
 - Never use `rounded-md`, `rounded-xl` or `rounded-2xl` on a control, or `py-2.5`, `min-h-11` or `min-h-12` to make one button stand out. The main button stands out by colour (orange, bold), not by size.

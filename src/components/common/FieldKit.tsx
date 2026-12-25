@@ -49,7 +49,7 @@ export const ChoiceButtons: React.FC<{ label: string; value: string; onChange: (
         type="button"
         aria-pressed={value === option.value}
         onClick={() => onChange(option.value)}
-        className={`min-h-10 rounded-lg border px-3 py-2 text-xs font-semibold transition ${value === option.value ? 'border-orange-300 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
+        className={`min-h-10 rounded-lg border px-3 py-2 text-xs font-semibold transition ${value === option.value ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
       >
         {option.label}
       </button>

@@ -6,7 +6,7 @@ import type { Weight } from '../../../lib/paper/types';
 
 /** Look of a simple choice button (font, line thickness): the same in every printable maker. */
 export const choiceButton = (active: boolean): string =>
-  `min-h-10 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${active ? 'border-orange-400 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
+  `min-h-10 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${active ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
 
 /** Plain names for the line thickness choices, used on the buttons and in section summaries. */
 export const LINE_LABEL: Record<Weight, string> = { hairline: 'Thin', normal: 'Normal', bold: 'Thick' };
@@ -62,7 +62,7 @@ export const StylePicker: React.FC<{ value: StyleChoice; onChange: (patch: { the
               aria-label={theme.label}
               title={theme.label}
               onClick={() => onChange({ theme: id })}
-              className={`flex h-9 w-9 items-center justify-center rounded-full border-2 transition ${current === id ? 'border-orange-600 ring-2 ring-orange-200' : 'border-slate-200 hover:border-slate-400'}`}
+              className={`flex h-9 w-9 items-center justify-center rounded-full border-2 transition ${current === id ? 'border-orange-700' : 'border-slate-200 hover:border-slate-400'}`}
             >
               <span className="flex h-5 w-5 overflow-hidden rounded-full" aria-hidden="true"><span className="h-full w-1/2" style={{ background: theme.ink }} /><span className="h-full w-1/2" style={{ background: theme.accent }} /></span>
             </button>
