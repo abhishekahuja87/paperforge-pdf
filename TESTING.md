@@ -1963,12 +1963,22 @@ Width check (25 Dec): all 399 tool pages measured at 1440x900 after making wide 
 - [ ] Buttons and fields in the tool are 40px with 8px corners; Full screen and page arrows 36px; no pulsing dot except a recording light.
 - [ ] Text inside a tool is 12px or larger, except where it is part of a drawing: DeckPreview, TimeZoneVisual strip labels, EmiBalanceChart, MenuBoard, AuctionBoard, PlanStrip, CourtFit, CourtSetOut, the rent receipt preview, the theme swatch letters, the resume template thumbnails, DeckPresenter, JsonTreeNode, SheetPreview, BoardRows and the recording light on Teleprompter.
 
+### Everyday calculators (25 Dec)
+
+Age, date difference, percentage, discount, unit converter, number to words, BMI, bill splitter (and EMI for Start again):
+- [ ] Each opens with one starter chosen in Quick start; every starter lights only itself, and typing a different number clears the lit starter.
+- [ ] 1440x900: the Live result panel starts beside the title and ends above the window (tallest seen: age 624px, BMI 504px).
+- [ ] Start again (panel, two taps) brings back the first starter and the starting numbers, forgets the numbers kept in this browser (`mdu.calc.v1:<path>`, kept tools `percent`, `discount`, `emi`; the bill splitter's group `mdu-group-settle`), and there is only one Start again on the page (the share bar hides its own when the panel has one).
+- [ ] Date difference: the two jobs (days between, add or subtract) keep their own fields when switching. Percentage: one question at a time, each keeps its numbers.
+- [ ] Bill splitter: "Trip: who paid what" opens group mode with expenses as step 2, people step 3, balances step 4; the panel shows who pays whom, Download picture, Share, Copy picture, Copy as text, Print.
+- [ ] 375px: no sideways scroll.
+
 ### Tools still on their own layout (no right-hand result panel yet, 25 Dec sweep)
 
 Swept every tool page in the sitemap at 1366x768 and 375px. 421 tool pages: 271 have the pinned panel. These 150 do not, and move to the family layout one category at a time (trial tool first):
 
 - **File tools that show the panel only after a file is chosen** (expected; check with a file): the PDF tools (merge, split, rotate, compress, images to PDF, delete pages, page numbers, watermark, crop, sanitize, n-up, protect, flatten, unlock, PDF to images, extract text, organize, sign, fill, make fillable, smart split, Bates, resize page size, booklet, grayscale, extract images, redact, compare, inspect, PDF table to Excel, WhatsApp chat to PDF, digitize documents, master document studio, document scanner), the audio tools, background remover, GIF maker, bulk image tools, remove photo location, QR scanner.
-- **Everyday calculators and converters:** age, date difference, percentage, discount, unit converter, number to words, BMI, bill splitter, time zone converter, JSON viewer, JSON to CSV, vCard to CSV.
+- **Converters still to move:** time zone converter, JSON viewer, JSON to CSV, vCard to CSV. (Age, date difference, percentage, discount, unit converter, number to words, BMI and bill splitter moved to the calculator layout on 25 Dec.)
 - **Photo and image:** image compressor, converter and resizer (narrow pages), passport photo sheet, photo grid splitter, photo collage, photo name and date strip, social image resizer, screenshot redactor, signature maker.
 - **QR and sharing:** QR code, Wi-Fi QR, vCard QR, barcode, WhatsApp link.
 - **Sports and fitness:** the 12 court size pages, the 13 round robin and knockout pages, tournament fixtures, exercise library, workout planner, weekly workout plans, workout log, one rep max, running pace, cricket scorer, quick scoreboard, match score keeper, run rate, player auction board.

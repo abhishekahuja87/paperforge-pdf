@@ -19,6 +19,27 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-25',
+    path: '/bill-splitter',
+    tool: 'Bill Splitter',
+    title: 'Quick start, and who pays whom stays in view',
+    summary: 'Start from Dinner for 4, a bill with service charge, rounded shares or a trip where different people paid, and see each share or the list of payments beside the bill as you type. Start again clears the group in one place.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/percentage-calculator',
+    tool: 'Percentage Calculator',
+    title: 'Pick the question, see the answer and the working beside it',
+    summary: 'Quick start offers the five percentage questions; each keeps its own numbers, so you can switch between them without retyping.',
+  },
+  {
+    date: '2026-12-25',
+    path: '/',
+    tool: 'Everyday calculators',
+    title: 'Quick starts and a live result panel on the everyday calculators',
+    summary: 'Date difference, discount, unit converter, number to words and BMI open on a ready example, show the result beside your numbers, and have one Start again that also forgets what was kept in this browser.',
+  },
+  {
+    date: '2026-12-25',
     path: '/age-calculator',
     tool: 'Age Calculator',
     title: 'Quick start for forms and exams, and your age stays in view',

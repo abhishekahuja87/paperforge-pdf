@@ -3,19 +3,12 @@ import { InputGrid, ResultActions, Stat, StatGrid } from '../../common/CalcKit';
 import { MakerSection } from '../../common/MakerSection';
 import { ToolNotes } from '../../common/ToolNotes';
 import { DevLayout, ResultPanel } from '../devtools/DevLayout';
-import { QuickStartStep, StartAgainRow, useValueStarters, withStartAgain, type ValueStarter } from '../finance/CalcShell';
+import { QuickStartStep, StartAgainRow, useValueStarters, withStartAgain, fillDateTokens } from '../finance/CalcShell';
 import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { DateField } from '../../common/FieldKit';
 import { NumberField, SelectField } from '../../common/CalcKit';
 import { checkEligibility, type UpperLimitRule } from '../../../lib/utilities/ageEligibility';
 import { WEEKDAYS, diffYmd, formatDate, nextBirthday, parseDateInput, todayInput, totalDays, zodiacSign } from '../../../lib/utilities/dates';
-
-/** The Quick start dates, filled in for this year: {today}, {jan1} and {mar31}. */
-const fillDates = (starters: ValueStarter[]): ValueStarter[] => {
-  const year = new Date().getFullYear();
-  const dates: Record<string, string> = { '{today}': todayInput(), '{jan1}': `${year}-01-01`, '{mar31}': `${year}-03-31` };
-  return starters.map((item) => ({ ...item, values: Object.fromEntries(Object.entries(item.values).map(([key, value]) => [key, dates[value] ?? value])) }));
-};
 
 const AgeCalculatorInner: React.FC<{ onStartAgain: () => void }> = ({ onStartAgain }) => {
   const [birth, setBirth] = useState('1995-08-15');
@@ -25,7 +18,7 @@ const AgeCalculatorInner: React.FC<{ onStartAgain: () => void }> = ({ onStartAga
   const [relax, setRelax] = useState('0');
   const [rule, setRule] = useState<UpperLimitRule>('upTo');
   const year = new Date().getFullYear();
-  const starters = useMemo(() => fillDates(STARTERS.age), []);
+  const starters = useMemo(() => fillDateTokens(STARTERS.age, todayInput()), []);
   const quick = useValueStarters(starters, { asOf, minAge, maxAge, relax, rule }, { asOf: setAsOf, minAge: setMinAge, maxAge: setMaxAge, relax: setRelax, rule: (value: string) => setRule(value === 'below' ? 'below' : 'upTo') });
   const changed = !quick.untouched || birth !== '1995-08-15';
   const limitSummary = minAge === '' && maxAge === '' ? 'No limit added' : `${minAge !== '' ? `at least ${minAge}` : ''}${minAge !== '' && maxAge !== '' ? ', ' : ''}${maxAge !== '' ? `at most ${maxAge}${Number(relax) > 0 ? ` + ${relax}` : ''}` : ''} years`;

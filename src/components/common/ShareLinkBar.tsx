@@ -17,12 +17,14 @@ export const ShareLinkBar: React.FC = () => {
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   const context = useShareContext();
   const [hasResult, setHasResult] = useState(false);
+  // A calculator with Start again in its own result panel does not need a second one here.
+  const [ownStartAgain, setOwnStartAgain] = useState(false);
   // The picture buttons appear once the calculator shows result boxes.
   useEffect(() => {
     const node = context?.root.current;
     if (!node) return undefined;
     let frame = 0;
-    const check = (): void => { frame = 0; setHasResult(node.querySelector('[data-result-stat]') !== null); };
+    const check = (): void => { frame = 0; setHasResult(node.querySelector('[data-result-stat]') !== null); setOwnStartAgain(node.querySelector('[data-own-start-again]') !== null); };
     const observer = new MutationObserver(() => { if (!frame) frame = window.requestAnimationFrame(check); });
     observer.observe(node, { childList: true, subtree: true });
     check();
@@ -85,7 +87,7 @@ export const ShareLinkBar: React.FC = () => {
             <ShareFileButton label="Share picture" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-orange-300 bg-white px-3 py-2 text-xs font-bold text-orange-800 hover:bg-orange-50" getFile={async () => { const made = await makePicture(); return made ? toFile(made.blob, made.name) : null; }} />
           </>
         )}
-        {context && <ConfirmButton label="Start again" confirmLabel="Tap again to clear" onConfirm={context.reset} />}
+        {context && !ownStartAgain && <ConfirmButton label="Start again" confirmLabel="Tap again to clear" onConfirm={context.reset} />}
       </div>
       {state === 'manual' && (
         <label className="block w-full text-xs font-semibold text-slate-600">

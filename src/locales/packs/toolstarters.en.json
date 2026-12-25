@@ -1245,5 +1245,341 @@
         "rule": "upTo"
       }
     }
+  ],
+  "datediff": [
+    {
+      "id": "until",
+      "label": "Days until 31 December",
+      "hint": "Days, weeks and working days from today to the end of the year.",
+      "values": {
+        "mode": "difference",
+        "start": "{today}",
+        "end": "{dec31}",
+        "inclusive": "no"
+      }
+    },
+    {
+      "id": "leave",
+      "label": "Leave days, both dates counted",
+      "hint": "Counts the first and the last day, as leave and hotel stays usually do. Type your own dates.",
+      "values": {
+        "mode": "difference",
+        "inclusive": "yes"
+      }
+    },
+    {
+      "id": "notice",
+      "label": "Notice period, 90 days",
+      "hint": "The date 90 days from today, for a notice period or a return window.",
+      "values": {
+        "mode": "add",
+        "addStart": "{today}",
+        "direction": "add",
+        "years": "0",
+        "months": "0",
+        "days": "90"
+      }
+    },
+    {
+      "id": "months",
+      "label": "3 months from today",
+      "hint": "The same day three months ahead, for a due date or a renewal.",
+      "values": {
+        "mode": "add",
+        "addStart": "{today}",
+        "direction": "add",
+        "years": "0",
+        "months": "3",
+        "days": "0"
+      }
+    },
+    {
+      "id": "back",
+      "label": "30 days ago",
+      "hint": "The date 30 days before today.",
+      "values": {
+        "mode": "add",
+        "addStart": "{today}",
+        "direction": "sub",
+        "years": "0",
+        "months": "0",
+        "days": "30"
+      }
+    }
+  ],
+  "percent": [
+    {
+      "id": "of",
+      "label": "X% of Y",
+      "hint": "What is 15% of 2,400? For tips, tax and commission.",
+      "values": {
+        "mode": "of"
+      }
+    },
+    {
+      "id": "what",
+      "label": "X is what % of Y",
+      "hint": "45 is what percent of 180? For marks and shares.",
+      "values": {
+        "mode": "what"
+      }
+    },
+    {
+      "id": "change",
+      "label": "Change from X to Y",
+      "hint": "From 80 to 100 is a 25% rise. For prices, salaries and scores.",
+      "values": {
+        "mode": "change"
+      }
+    },
+    {
+      "id": "updown",
+      "label": "Add or take off X%",
+      "hint": "500 plus or minus 20%. For a raise, a markup or a cut.",
+      "values": {
+        "mode": "updown"
+      }
+    },
+    {
+      "id": "whole",
+      "label": "Find the whole",
+      "hint": "60 is 25% of what number? Works back from a part.",
+      "values": {
+        "mode": "whole"
+      }
+    }
+  ],
+  "discount": [
+    {
+      "id": "sale",
+      "label": "Sale, 30% off",
+      "hint": "A 2,499 item at 30% off.",
+      "values": {
+        "mode": "price",
+        "price": "2499",
+        "discount": "30",
+        "extra": "0",
+        "gst": "0"
+      }
+    },
+    {
+      "id": "coupon",
+      "label": "30% off plus a 10% coupon",
+      "hint": "A second discount on the reduced price; together it is 37% off, not 40%.",
+      "values": {
+        "mode": "price",
+        "price": "2499",
+        "discount": "30",
+        "extra": "10",
+        "gst": "0"
+      }
+    },
+    {
+      "id": "gst",
+      "label": "20% off, then 18% GST",
+      "hint": "For prices shown before GST: the discount first, GST on what is left.",
+      "values": {
+        "mode": "price",
+        "price": "10000",
+        "discount": "20",
+        "extra": "0",
+        "gst": "18"
+      }
+    },
+    {
+      "id": "original",
+      "label": "Find the original price",
+      "hint": "A sale price of 1,749 after 30% off: what was the price before?",
+      "values": {
+        "mode": "original",
+        "sale": "1749",
+        "discount": "30"
+      }
+    }
+  ],
+  "bmi": [
+    {
+      "id": "indian",
+      "label": "Indian scale, light exercise",
+      "hint": "The Asian and Indian cut-offs (overweight from 23), with light exercise 1 to 3 days a week for calories.",
+      "values": {
+        "scale": "asian",
+        "activity": "light"
+      }
+    },
+    {
+      "id": "desk",
+      "label": "Indian scale, desk job",
+      "hint": "The Indian cut-offs, with little or no exercise for calories.",
+      "values": {
+        "scale": "asian",
+        "activity": "sedentary"
+      }
+    },
+    {
+      "id": "active",
+      "label": "Indian scale, very active",
+      "hint": "The Indian cut-offs, with hard exercise 6 to 7 days a week for calories.",
+      "values": {
+        "scale": "asian",
+        "activity": "active"
+      }
+    },
+    {
+      "id": "who",
+      "label": "WHO scale",
+      "hint": "The WHO standard (overweight from 25), with light exercise for calories.",
+      "values": {
+        "scale": "who",
+        "activity": "light"
+      }
+    }
+  ],
+  "units": [
+    {
+      "id": "height",
+      "label": "Height: feet to cm",
+      "hint": "5.5 feet in centimetres, metres and inches.",
+      "values": {
+        "category": "length",
+        "from": "ft",
+        "to": "cm",
+        "value": "5.5"
+      }
+    },
+    {
+      "id": "weight",
+      "label": "Weight: kg to pounds",
+      "hint": "70 kg in pounds, grams and more.",
+      "values": {
+        "category": "weight",
+        "from": "kg",
+        "to": "lb",
+        "value": "70"
+      }
+    },
+    {
+      "id": "temp",
+      "label": "Temperature: °C to °F",
+      "hint": "37 °C (body temperature) in Fahrenheit and Kelvin.",
+      "values": {
+        "category": "temperature",
+        "from": "c",
+        "to": "f",
+        "value": "37"
+      }
+    },
+    {
+      "id": "land",
+      "label": "Land: sq ft to sq m",
+      "hint": "A 1,200 sq ft flat in square metres, square yards and acres.",
+      "values": {
+        "category": "area",
+        "from": "sqft",
+        "to": "sqm",
+        "value": "1200"
+      }
+    },
+    {
+      "id": "data",
+      "label": "Data: GB to MB",
+      "hint": "1 GB in megabytes, kilobytes and bytes.",
+      "values": {
+        "category": "data",
+        "from": "gb",
+        "to": "mb",
+        "value": "1"
+      }
+    }
+  ],
+  "words": [
+    {
+      "id": "rupees",
+      "label": "Rupees, Title Case",
+      "hint": "Rupees and paise in words, with lakh and crore.",
+      "values": {
+        "kind": "rupees",
+        "style": "normal",
+        "system": "indian"
+      }
+    },
+    {
+      "id": "cheque",
+      "label": "For a cheque",
+      "hint": "UPPERCASE with asterisks before and after, to make changes harder.",
+      "values": {
+        "kind": "rupees",
+        "style": "cheque",
+        "system": "indian"
+      }
+    },
+    {
+      "id": "plain",
+      "label": "Plain number, lakh and crore",
+      "hint": "A whole number in words the Indian way.",
+      "values": {
+        "kind": "plain",
+        "style": "normal",
+        "system": "indian",
+        "amount": "1234567"
+      }
+    },
+    {
+      "id": "intl",
+      "label": "Plain number, millions",
+      "hint": "A whole number in words with million and billion.",
+      "values": {
+        "kind": "plain",
+        "style": "normal",
+        "system": "international",
+        "amount": "1234567"
+      }
+    }
+  ],
+  "bill": [
+    {
+      "id": "dinner",
+      "label": "Dinner for 4, 10% tip",
+      "hint": "A 2,450 bill with a 10% tip, shared by four.",
+      "values": {
+        "mode": "equal",
+        "total": "2450",
+        "tip": "10",
+        "people": "4",
+        "round": "0"
+      }
+    },
+    {
+      "id": "service",
+      "label": "Service charge on the bill",
+      "hint": "A 3,200 bill that already has service charge, shared by five.",
+      "values": {
+        "mode": "equal",
+        "total": "3200",
+        "tip": "0",
+        "people": "5",
+        "round": "0"
+      }
+    },
+    {
+      "id": "round",
+      "label": "Round shares to 10",
+      "hint": "The dinner bill, with each share rounded up to the next 10 so nobody needs change.",
+      "values": {
+        "mode": "equal",
+        "total": "2450",
+        "tip": "10",
+        "people": "4",
+        "round": "10"
+      }
+    },
+    {
+      "id": "group",
+      "label": "Trip: who paid what",
+      "hint": "Several people paid for different things. Add each expense and see who pays whom.",
+      "values": {
+        "mode": "group"
+      }
+    }
   ]
 }
