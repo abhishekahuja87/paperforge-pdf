@@ -15,6 +15,7 @@ import examples from '../../../locales/packs/whatsappchat.examples.en.json';
 import { buildCover, buildFileList, buildSheets, fingerprint, type RecordInput } from '../../../lib/whatsapp/record';
 import { toXlsx } from '../../../lib/pdftable/write';
 import { saveBlob } from '../../../lib/images/canvas';
+import { ArrowSteps } from '../../common/ArrowSteps';
 import { StarterChoices } from '../../common/StarterChoices';
 import { SamplePages } from './SamplePages';
 import { filterChat, parseChat, summarise, type DateOrder } from '../../../lib/whatsapp/parse';
@@ -178,7 +179,8 @@ export const WhatsAppChatPdf: React.FC = () => {
       </div>
       <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
         <p className="font-semibold text-slate-800">{ui.helpTitle}</p>
-        <p className="mt-2">{ui.helpAndroid}</p><p className="mt-1">{ui.helpIphone}</p><p className="mt-1">{ui.helpZip}</p>
+        <div className="mt-3"><ArrowSteps rows={ui.exportSteps} /></div>
+        <p className="mt-3 text-slate-600">{ui.exportAfter}</p>
       </div>
       {message && !busy && <Note>{message}</Note>}
       <SamplePages />
@@ -200,6 +202,7 @@ export const WhatsAppChatPdf: React.FC = () => {
               {source && <button type="button" onClick={() => { setSource(null); resetChat(); }} disabled={busy} className={buttonClass}>{ui.remove}</button>}
             </div>
             {message && !busy && <Note>{message}</Note>}
+            {source?.name === ui.sampleName && <ArrowSteps rows={ui.exportSteps} />}
             {chat && source && <p className="text-xs text-slate-800">{ui.loaded.replace('{name}', source.name).replace('{count}', String(chat.messages.length)).replace('{people}', peopleLine).replace('{range}', range)}</p>}
             {chat && chat.unread > 0 && <Note>{ui.unread.replace('{n}', String(chat.unread))}</Note>}
             {chat?.ambiguous && (
@@ -266,7 +269,7 @@ export const WhatsAppChatPdf: React.FC = () => {
               </div>
           </div>
         </MakerSection>
-        <ToolNotes folded items={[ui.notSaved, ui.selectable, ui.helpAndroid, ui.helpIphone, ui.helpZip]} />
+        <ToolNotes folded items={[ui.notSaved, ui.selectable]} />
       </>}
       panel={(
         <MediaPanel large={built ? <CanvasCopy source={canvas} label={ui.preview} /> : undefined} largeTitle={ui.pageOf.replace('{n}', String(shown + 1)).replace('{total}', tooLong ? `${MAX_PAGES}+` : String(pages))}>

@@ -2,14 +2,11 @@
   "start": "Quick start: pick a starter",
   "startersHint": "Your own settings. Pick a starter to fill in every choice again.",
   "add": "Add your chat",
-  "addHint": "Use WhatsApp's Export chat to make a text file or a zip, then pick it here. It is read on your device and is never uploaded.",
+  "addHint": "Your chat stays on your device.",
   "addFile": "Choose chat file",
   "useSample": "Try a sample chat",
   "remove": "Remove chat",
-  "helpTitle": "How do I export a chat?",
-  "helpAndroid": "Android: open the chat, tap the three dots, then More, then Export chat. Choose Without media for a small text file, or Include media if you want photos in the PDF. Share it to Files, Drive or email, then pick it here.",
-  "helpIphone": "iPhone: open the chat, tap the name at the top, then Export Chat. Choose Without Media or Attach Media, and save it to Files. Pick the saved file here.",
-  "helpZip": "If you get a zip file, pick the zip itself. The tool finds the chat inside it and shows the photos too.",
+  "helpTitle": "Get the file from WhatsApp",
   "readFailed": "This file could not be read as a WhatsApp chat. Pick the text file (or the zip) made by WhatsApp's Export chat.",
   "noMessages": "No messages were found in this file. Check that it is the text file made by Export chat, and try the date order choice if dates look wrong.",
   "zipNoChat": "This zip has no chat text file inside it.",
@@ -87,7 +84,7 @@
   "savePdf": "Save PDF",
   "startAgain": "Start again",
   "startAgainConfirm": "Tap again to start over",
-  "notSaved": "Your chat is never saved or uploaded. Only your look and message choices are remembered on this device.",
+  "notSaved": "Your chat is not saved. Only your choices are remembered.",
   "sampleName": "WhatsApp Chat with Family trip (sample).txt",
   "defaultTitle": "WhatsApp chat",
   "titleWith": "Chat with {name}",
@@ -127,10 +124,32 @@
   "excelFailed": "The Excel file could not be made. Try a shorter date range.",
   "unread": "Messages left out because their date does not exist: {n}. Check the date order.",
   "looksAhead": "What you will get",
-  "selectable": "You can search, select and copy the text in the PDF, in any language.",
+  "selectable": "You can search and copy the text in the PDF.",
   "shots": [
     "Legal or office record: the cover page",
     "Legal or office record: numbered messages",
     "Memory book: chat bubbles"
-  ]
+  ],
+  "exportSteps": [
+    {
+      "label": "Android",
+      "steps": [
+        "Open the chat",
+        "⋮ menu",
+        "More",
+        "Export chat",
+        "Include media"
+      ]
+    },
+    {
+      "label": "iPhone",
+      "steps": [
+        "Open the chat",
+        "Tap the name",
+        "Export chat",
+        "Attach media"
+      ]
+    }
+  ],
+  "exportAfter": "Save the file, then choose it here. No photos needed? Pick Without media."
 }

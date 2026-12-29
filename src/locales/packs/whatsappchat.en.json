@@ -3,19 +3,19 @@
   "whatsapp-chat-to-pdf": [
    [
     "Export the chat from WhatsApp",
-    "Open the chat in WhatsApp and use Export chat. Choose Without media for a small text file, or Include media if you want the photos in the PDF. Save it to your phone."
+    "Android: chat → ⋮ → More → Export chat. iPhone: chat → name → Export chat. Include media for photos."
    ],
    [
     "Pick a starter and add the file",
-    "Choose Memory book for a keepsake or Legal or office record for a numbered record, then choose your file. You can also tap Try a sample chat to see how it looks first."
+    "Memory book for a keepsake, Legal or office record for numbered messages. Then choose your file."
    ],
    [
     "Choose what to include",
-    "Set a date range, leave out people, or keep only messages with a word. Check the preview pages, and change the look, text size or paper under More options."
+    "Pick the dates and people, or keep only messages with a word. The preview updates as you go."
    ],
    [
     "Make the PDF and save it",
-    "Tap Make the PDF and wait until it is done, then save the file. Save as Excel gives you the same messages as a table. To share safely, turn on Hide phone numbers first."
+    "Tap Make the PDF, then Save. Save as Excel gives the same messages as a table."
    ]
   ]
  },
