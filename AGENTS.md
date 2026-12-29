@@ -52,7 +52,7 @@ WhatsApp Chat to PDF (`/whatsapp-chat-to-pdf`, `components/tools/whatsapp/`) is 
 
 **B. The start screen of a file tool, top to bottom, nothing else**
 1. `FileDropZone` (the box itself says "Stays on your device"), the sample link, one `UploadNote` line.
-2. `StartGuide` (`components/common/StartGuide.tsx`): on the left how to get the file, with arrows, only when it comes out of another app; on the right "What you will get": **the video first**, then up to three pictures of real results.
+2. `StartGuide` (`components/common/StartGuide.tsx`): on the left how to get the file, with arrows, only when it comes out of another app; on the right one card with two headings: **"Watch the video" first**, then "What you will get" with up to three pictures of real results. A tool without a video shows only the pictures.
 3. **No row of tick marks or promises** (free, no upload, any language). The green badge at the top, the box and the subtitle already say it, and the article explains it. Never write a tool's own copy of these cards.
 
 **C. The tool**
@@ -226,7 +226,7 @@ Guide steps, questions and articles are not one big file. `src/locales/contentIn
 - Never name only English and Hindi when a tool handles any language: write "any language" and give a few examples from around the world. Test some scripts first, including a right-to-left one.
 - Lead with uses (lawyer, landlord, shop, teacher) and with what the tool does that others do not. State a fact about other sites only when it was checked, with the month.
 - Written help is short: about 6 sections and 8 questions, each answer at most three short sentences, no fact written twice. A long page is not a better page.
-- A how-to video is the first picture in the "What you will get" row (`StartGuide`, `HowToVideo`). It plays from our YouTube channel (`src/config/toolVideos.ts`): the wide video on a computer, the Short on a phone, and nothing is asked from YouTube before someone presses play. Never put video files in the project; `check-hub-coverage.mjs` fails on them. The video shows the real website being used (pointer, clicks, typing, a real file in and a real result out), never still pictures; it reaches the result first, then the features, and ends on www.mydailyutils.in. Voices: Kokoro `am_michael` or `af_heart`, alternated. Use only sound we may publish.
+- A how-to video comes first, under its own heading "Watch the video", in the same card as the "What you will get" pictures (`StartGuide`, `HowToVideo`). It plays from our YouTube channel (`src/config/toolVideos.ts`): the wide video on a computer, the Short on a phone, and nothing is asked from YouTube before someone presses play. Never put video files in the project; `check-hub-coverage.mjs` fails on them. The video shows the real website being used (pointer, clicks, typing, a real file in and a real result out), never still pictures; it reaches the result first, then the features, and ends on www.mydailyutils.in. Voices: Kokoro `am_michael` or `af_heart`, alternated. Use only sound we may publish.
 
 ## Pages that say something of their own
 

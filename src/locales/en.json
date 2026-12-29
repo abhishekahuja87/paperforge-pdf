@@ -806,6 +806,7 @@
   "privacy": "Privacy",
   "privacyPill": "Your data stays in your browser",
   "startGuide": {
+    "watch": "Watch the video",
     "result": "What you will get",
     "video": "How it works",
     "play": "Play the video: {{title}}"
