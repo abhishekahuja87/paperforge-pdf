@@ -48,6 +48,16 @@ function withHead(template, page, site, pageTitleOf) {
   }
   html = replaceOnce(html, /<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${escapeHtml(canonical)}" />`, 'canonical link');
   html = replaceOnce(html, /<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${escapeHtml(canonical)}" />`, 'og:url');
+  // A page with a how-to video is shared with the picture of that video.
+  const video = page.jsonLd?.find((item) => item['@type'] === 'VideoObject');
+  if (video) {
+    const picture = escapeHtml(video.thumbnailUrl[0]);
+    html = replaceOnce(html, /<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${picture}" />`, 'og:image');
+    html = replaceOnce(html, /<meta property="og:image:width" content="[^"]*"\s*\/>/, '<meta property="og:image:width" content="1280" />', 'og:image:width');
+    html = replaceOnce(html, /<meta property="og:image:height" content="[^"]*"\s*\/>/, '<meta property="og:image:height" content="720" />', 'og:image:height');
+    html = replaceOnce(html, /<meta property="og:image:alt" content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${escapeHtml(video.name)}" />`, 'og:image:alt');
+    html = replaceOnce(html, /<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${picture}" />`, 'twitter:image');
+  }
   if (page.jsonLd?.length) {
     // Escape "<" so page text can never close the script element.
     const json = JSON.stringify(page.jsonLd).replaceAll('<', '\\u003c');

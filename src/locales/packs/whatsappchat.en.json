@@ -22,7 +22,7 @@
  "pageGuides": {
   "whatsappChatGuide": {
    "title": "WhatsApp Chat to PDF: No Upload, Any Language, with Photos",
-   "subtitle": "Turn an exported WhatsApp chat into a PDF without uploading it. Any language, with photos and emoji: a keepsake, a printout, or a numbered record for a lawyer or office. Free.",
+   "subtitle": "Turn a WhatsApp chat into a PDF with photos and emoji, in any language. Free, nothing is uploaded. For a lawyer, landlord, office or family keepsake.",
    "faq": [
     [
      "How do I convert a WhatsApp chat to PDF for free?",
@@ -336,7 +336,8 @@
     {
      "heading": "Your chat stays with you",
      "paragraphs": [
-      "Everything happens on your device. Other people wrote parts of the chat too, so share the PDF only with those who need it."
+      "Everything happens on your device. Other people wrote parts of the chat too, so share the PDF only with those who need it.",
+      "WhatsApp is a trademark of its owner. This tool is independent and is not made or approved by WhatsApp."
      ]
     }
    ]

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Play } from 'lucide-react';
+import { ExternalLink, Play } from 'lucide-react';
+import { TOOL_VIDEOS } from '../../config/toolVideos';
 import { LargeView } from './LargeView';
 
 interface HowToVideoProps {
@@ -16,6 +17,7 @@ interface HowToVideoProps {
  * A computer gets the wide video and a phone the tall one. Nothing is downloaded until it is opened, only the small picture.
  */
 export const HowToVideo: React.FC<HowToVideoProps> = ({ name, caption, length, title }) => {
+  const video = Object.values(TOOL_VIDEOS).find((item) => item.name === name);
   const [shape, setShape] = useState<'wide' | 'tall' | null>(null);
   return (
     <figure>
@@ -29,8 +31,14 @@ export const HowToVideo: React.FC<HowToVideoProps> = ({ name, caption, length, t
       </button>
       <figcaption className="mt-1.5 text-xs text-slate-600">{caption}</figcaption>
       {shape && (
-        <LargeView title={title} onClose={() => setShape(null)} wide>
-          <video src={`/videos/${name}-${shape}.mp4`} controls autoPlay playsInline className={`mx-auto max-h-[calc(100dvh-5rem)] max-w-full rounded-lg bg-black ${shape === 'wide' ? 'w-full' : 'w-auto'}`} />
+        <LargeView title={video?.title ?? title} onClose={() => setShape(null)} wide actions={video?.youtubeId ? (
+          <a href={`https://www.youtube.com/watch?v=${video.youtubeId}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-500 px-3 text-xs font-semibold text-white hover:bg-slate-700">
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />YouTube
+          </a>
+        ) : undefined}>
+          <video src={`/videos/${name}-${shape}.mp4`} controls autoPlay playsInline className={`mx-auto max-h-[calc(100dvh-5rem)] max-w-full rounded-lg bg-black ${shape === 'wide' ? 'w-full' : 'w-auto'}`}>
+            <track kind="captions" src={`/videos/${name}-${shape}.vtt`} srcLang="en" label="English" />
+          </video>
         </LargeView>
       )}
     </figure>
