@@ -296,7 +296,7 @@ export const ChartVideoMaker: React.FC = () => {
           </div>
         </MakerSection>
 
-        <MakerSection step={5} title={ui.voice} summary={voice ? voice.name : 'None'} openOnDesktop={Boolean(voice)} rememberAs="chart-video-voice">
+        <MakerSection step={5} title={ui.voice} summary={voice ? voice.name : 'None'} openOnDesktop rememberAs="chart-video-voice">
           <div className="space-y-3">
             <p className="text-xs text-slate-500">{ui.voiceHint}</p>
             {tapping ? (

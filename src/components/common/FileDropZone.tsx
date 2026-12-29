@@ -15,6 +15,8 @@ interface FileDropZoneProps {
   showSample?: boolean;
   /** A tool's own sample for files that are not PDFs (for example a JSON file): shown as the same link under the box. */
   onSample?: () => void;
+  /** What the box says it takes, when the short list worked out from `accept` is not clear enough (for example "Text file (.txt) or zip (.zip)"). */
+  formatsLabel?: string;
   /** The words of that link, for example "No file handy? Try a sample JSON". */
   sampleLabel?: string;
 }
@@ -55,9 +57,10 @@ export const FileDropZone: React.FC<FileDropZoneProps> = ({
   showSample = true,
   onSample,
   sampleLabel,
+  formatsLabel,
 }) => {
   const { t, i18n } = useTranslation();
-  const formats = describeAccept(accept);
+  const formats = formatsLabel ?? describeAccept(accept);
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [showNotice, setShowNotice] = useState(false);

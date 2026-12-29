@@ -9,7 +9,7 @@ interface Props {
   title: string;
   /** One short line shown beside the title, so the current choice is visible while the section is closed. */
   summary?: React.ReactNode;
-  /** Open at first on a wide screen. Sections start closed on a phone or tablet, so the preview and the save buttons come first. */
+  /** Every section starts open on a wide screen (the default since 29 Dec, owner's rule; do not turn it off). On a phone or tablet sections start closed, so the preview and the save buttons come first. */
   openOnDesktop?: boolean;
   /** Open at first on every screen, for the one or two choices nearly everyone makes (what to make). */
   openAlways?: boolean;
@@ -37,7 +37,7 @@ const remembered = new Map<string, boolean>();
  * shows a summary of the current choice while closed, and keeps its fields mounted, so values never reset.
  * Shared by the printable makers: change the look here, not in each tool.
  */
-export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesktop = false, openAlways = false, rememberAs, className = '', fullScreen = false, children }) => {
+export const MakerSection: React.FC<Props> = ({ step, title, summary, openOnDesktop = true, openAlways = false, rememberAs, className = '', fullScreen = false, children }) => {
   // Open step numbers are dark grey so orange is left for the main button and the chosen option (25 Dec).
   const [open, setOpenState] = useState(() => (rememberAs !== undefined ? remembered.get(rememberAs) : undefined) ?? (openAlways || (openOnDesktop && isWide())));
   const setOpen = (value: boolean) => {

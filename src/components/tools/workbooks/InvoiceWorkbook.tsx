@@ -106,8 +106,8 @@ export const InvoiceWorkbook: React.FC = () => {
 
       <RegionPanel step={4} region={region} onPreset={setPreset} onPatch={patchRegion} tax />
 
-      <TableInput step={5} title={t.itemsList} openOnDesktop={false} key={`i${resetKey}`} name="items" sampleHeaders={ex.invoice.itemHeaders} sampleRows={ex.invoice.itemRows} fields={ITEM_FIELDS} intro={t.itemsIntro} onChange={setItemsTable} />
-      <TableInput step={6} title={t.customersList} openOnDesktop={false} key={`c${resetKey}`} name="customers" sampleHeaders={ex.invoice.customerHeaders} sampleRows={ex.invoice.customerRows} fields={CUSTOMER_FIELDS} intro={t.customersIntro} onChange={setCustomersTable} />
+      <TableInput step={5} title={t.itemsList} key={`i${resetKey}`} name="items" sampleHeaders={ex.invoice.itemHeaders} sampleRows={ex.invoice.itemRows} fields={ITEM_FIELDS} intro={t.itemsIntro} onChange={setItemsTable} />
+      <TableInput step={6} title={t.customersList} key={`c${resetKey}`} name="customers" sampleHeaders={ex.invoice.customerHeaders} sampleRows={ex.invoice.customerRows} fields={CUSTOMER_FIELDS} intro={t.customersIntro} onChange={setCustomersTable} />
       {(items.length > MAX_LIST || customers.length > MAX_LIST) && <Note>{t.tooMany.replace('{n}', String(MAX_LIST))}</Note>}
 
       <ContentPanel step={7} sample={saved.sample} onSample={(v) => change({ sample: v })} hinglish={saved.hinglish} onHinglish={(v) => change({ hinglish: v })} hasList={hasList} />

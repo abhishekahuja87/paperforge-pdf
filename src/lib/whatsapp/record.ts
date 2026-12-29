@@ -22,6 +22,12 @@ export async function fingerprint(file: Blob): Promise<string | null> {
 export interface RecordInput {
   chat: Chat; messages: ChatMessage[]; filter: Filter; hideNumbers: boolean; numbers: boolean;
   file: { name: string; size: number; hash: string | null };
+  /** Replaces names, when they are hidden. */
+  hideNames?: ((text: string) => string) | null;
+  /** Which month or year this PDF holds, when each has its own. */
+  part?: string;
+  /** Words marked in yellow. */
+  marked?: string;
 }
 
 const span = (messages: ChatMessage[]) => {
@@ -32,14 +38,18 @@ const span = (messages: ChatMessage[]) => {
 };
 
 /** What the choices left out, in plain words. */
-function leftOut({ chat, filter }: RecordInput, show: (text: string) => string): string {
+function leftOut({ chat, filter, part }: RecordInput, show: (text: string) => string): string {
   const has = (kind: ChatMessage['kind']) => chat.messages.some((message) => message.kind === kind);
   const list = [
+    part && fill(words.partOut, { part }),
+    filter.only === 'links' && words.linksOnly,
+    filter.only === 'media' && words.mediaOnly,
     filter.from && fill(words.before, { date: formatDay(filter.from, false) }),
     filter.to && fill(words.after, { date: formatDay(filter.to, false) }),
     filter.hidden.length > 0 && fill(words.peopleOut, { names: filter.hidden.map(show).join(', ') }),
     filter.search.trim() && fill(words.searchOut, { word: filter.search.trim() }),
     !filter.system && has('system') && words.systemOut,
+    !filter.calls && has('call') && words.callsOut,
     !filter.media && has('media') && words.mediaOut,
     !filter.deleted && has('deleted') && words.deletedOut,
   ].filter((item): item is string => !!item);
@@ -47,12 +57,12 @@ function leftOut({ chat, filter }: RecordInput, show: (text: string) => string):
 }
 
 export function buildCover(input: RecordInput): Cover {
-  const { chat, messages, file, hideNumbers } = input;
-  const show = (text: string) => (hideNumbers ? maskNumbers(text) : text);
+  const { chat, messages, file, hideNumbers, hideNames } = input;
+  const named = (text: string) => (hideNames ? hideNames(text) : text), show = (text: string) => (hideNumbers ? maskNumbers(named(text)) : named(text));
   const people = new Map<string, number>();
   for (const message of messages) if (message.sender) people.set(message.sender, (people.get(message.sender) ?? 0) + 1);
   const rows: [string, string][] = [
-    [words.file, show(file.name)],
+    [words.file, hideNames ? words.nameHidden : show(file.name)],
     [words.size, fill(words.bytes, { n: file.size.toLocaleString('en-IN') })],
     [words.hash, file.hash ?? words.noHash],
     [words.inFile, `${fill(words.count, { n: chat.messages.length + chat.unread })}. ${span(chat.messages)}`],
@@ -64,6 +74,8 @@ export function buildCover(input: RecordInput): Cover {
   ];
   if (chat.unread > 0) rows.splice(5, 0, [words.unread, fill(words.unreadText, { n: chat.unread })]);
   if (hideNumbers) rows.push([words.phones, words.phonesHidden]);
+  if (hideNames) rows.push([words.names, words.namesHidden]);
+  if (input.marked) rows.push([words.marked, input.marked]);
   return { heading: words.heading, rows, notes: [words.noteTimes, ...(input.numbers ? [words.noteNumbers] : []), words.noteProof] };
 }
 

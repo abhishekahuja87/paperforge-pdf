@@ -17,10 +17,13 @@ export interface Look { style: StyleId; size: SizeId; paper: PaperId; times: boo
   cover: boolean;
   /** A list of every photo and file at the end. */
   attachments: boolean;
+  /** Photos on their own pages at the end, with a note in the chat, instead of inside the chat. */
+  photosAtEnd: boolean;
 }
 export interface Photo { source: CanvasImageSource; width: number; height: number }
 
 export interface Labels {
+  photoAtEnd: string; photosHeading: string; photoCaption: string;
   media: string; mediaWithName: string; deleted: string; page: string;
   summaryTitle: string; messages: string; days: string; busiest: string; people: string; range: string; edited: string; continued: string;
 }
@@ -40,7 +43,9 @@ type Op =
   | { t: 'plain'; y: number; h: number; number: string; time: string; name: string; color: string; nameW: number; lines: string[]; italic: boolean; first: boolean };
 
 export interface Page { ops: Op[]; summary: boolean; heading: boolean }
-export interface Built { tooLong: boolean; pages: Page[]; width: number; height: number; title: string; look: Look; labels: Labels; summary: Summary; rangeText: string }
+export interface Built { tooLong: boolean; pages: Page[]; width: number; height: number; title: string; look: Look; labels: Labels; summary: Summary; rangeText: string;
+  /** Words to mark in yellow, in lower case. */
+  marks: string[] }
 
 export const PAGE_WIDTH = 1000;
 export const RATIO: Record<PaperId, number> = { a4: 297 / 210, letter: 11 / 8.5 };
@@ -104,6 +109,8 @@ export interface BuildInput {
   photos: Map<string, Photo>;
   cover: Cover | null;
   files: FileList | null;
+  /** Words to mark in yellow, in lower case. */
+  marks?: string[];
   /** Stop laying out once this many pages are needed, so a huge chat does not freeze the page. */
   stopAt: number;
 }
@@ -136,6 +143,7 @@ export function buildPages(input: BuildInput): Built {
   const nameH = Math.round(B * 1.2), timeH = Math.round(B * 1.1);
   const numberW = numberWidth(look, B), timeW = timeWidth(look, B);
   let previous: ChatMessage | null = null;
+  const album: { photo: Photo; caption: string }[] = [], albumPlace = new Map<string, number>();
 
   let tooLong = false;
   for (const message of messages) {
@@ -150,7 +158,7 @@ export function buildPages(input: BuildInput): Built {
     const sameRun = previous && previous.day === message.day && previous.sender === message.sender && previous.kind !== 'system';
     const gap = sameRun ? Math.round(B * 0.35) : Math.round(B * 0.8);
 
-    if (message.kind === 'system') {
+    if (message.kind === 'system' || message.sender === null) {
       ctx.font = font(B * 0.82, 400, true);
       const lines = wrap(ctx, body(message.text), width - MARGIN * 2 - 80);
       const h = lines.length * Math.round(B * 1.2) + Math.round(B * 0.8);
@@ -165,9 +173,15 @@ export function buildPages(input: BuildInput): Built {
     const showName = look.style === 'plain' || (group && !mine);
     let text = message.kind === 'deleted' ? labels.deleted : message.kind === 'media' ? '' : body(message.text);
     const italic = message.kind === 'deleted';
-    const photo = message.kind === 'media' && message.file ? photos.get(message.file) ?? null : null;
+    const picture = message.kind === 'media' && message.file ? photos.get(message.file) ?? null : null;
+    const photo = look.photosAtEnd ? null : picture;
     if (message.kind === 'media') {
-      const note = photo ? '' : message.file ? labels.mediaWithName.replace('{name}', message.file) : labels.media;
+      let place = picture && look.photosAtEnd ? albumPlace.get(message.file!) : undefined;
+      if (picture && look.photosAtEnd && place === undefined) {
+        place = album.length + 1; albumPlace.set(message.file!, place);
+        album.push({ photo: picture, caption: labels.photoCaption.replace('{n}', String(place)).replace('{name}', name).replace('{when}', `${formatDay(message.day, false)}, ${formatTime(message.minutes)}`) });
+      }
+      const note = photo ? '' : place !== undefined ? labels.photoAtEnd.replace('{n}', String(place)) : message.file ? labels.mediaWithName.replace('{name}', message.file) : labels.media;
       text = [note, body(message.text)].filter(Boolean).join('\n');
     }
     const clock = look.times ? formatTime(message.minutes, look.seconds ? message.seconds : null) : '';
@@ -243,8 +257,9 @@ export function buildPages(input: BuildInput): Built {
   }
   // A last page with nothing on it (a message ended exactly at the bottom) is dropped.
   if (pages.length > 1 && pages[pages.length - 1]!.ops.length === 0 && !pages[pages.length - 1]!.summary) pages.pop();
+  if (album.length > 0 && !tooLong) addAlbum(ctx, pages, album, labels, width, bottom);
   if (input.files && !tooLong) addFileList(ctx, pages, input.files, labels.continued, width, bottom);
-  return { tooLong, pages, width, height, title: input.title, look, labels, summary: input.summary, rangeText };
+  return { tooLong, pages, width, height, title: input.title, look, labels, summary: input.summary, rangeText, marks: input.marks ?? [] };
 }
 
 const numberWidth = (look: Look, B: number) => (look.numbers ? Math.round(B * 3.4) : 0);
@@ -274,6 +289,25 @@ function addCover(ctx: CanvasRenderingContext2D, pages: Page[], cover: Cover, ti
     ctx.font = font(17);
     for (const text of wrap(ctx, note, width - MARGIN * 2)) { room(26); page.ops.push({ t: 'text', x: MARGIN, y, text, size: 17, weight: 400, color: SOFT }); y += 25; }
     y += 10;
+  }
+}
+
+/** The photos on their own pages, two in a row, each with its number, sender and time. */
+function addAlbum(ctx: CanvasRenderingContext2D, pages: Page[], album: { photo: Photo; caption: string }[], labels: Labels, width: number, bottom: number): void {
+  const gap = 28, cell = (width - MARGIN * 2 - gap) / 2, tallest = 440;
+  let page: Page, y = 0;
+  const start = (first: boolean) => {
+    page = { ops: [], summary: false, heading: false }; pages.push(page); y = TOP + 34;
+    page.ops.push({ t: 'text', x: MARGIN, y, text: first ? labels.photosHeading : `${labels.photosHeading} (${labels.continued})`, size: 28, weight: 700, color: INK }); y += 28;
+  };
+  start(true);
+  for (let n = 0; n < album.length; n += 2) {
+    const row = album.slice(n, n + 2).map(({ photo, caption }) => { const scale = Math.min(cell / photo.width, tallest / photo.height); return { photo, caption, w: photo.width * scale, h: photo.height * scale }; });
+    const h = Math.max(...row.map((item) => item.h));
+    if (y + h + 50 > bottom) start(false);
+    ctx.font = font(16);
+    row.forEach((item, m) => { const x = MARGIN + m * (cell + gap); page!.ops.push({ t: 'photo', x, y, w: item.w, h: item.h, photo: item.photo }, { t: 'text', x, y: y + h + 24, text: fit(ctx, item.caption, cell), size: 16, weight: 400, color: SOFT }); });
+    y += h + 54;
   }
 }
 
@@ -309,7 +343,7 @@ export function paintPage(ctx: CanvasRenderingContext2D, built: Built, index: nu
   const B = BASE[look.size], page = built.pages[index]!;
   const bubbles = look.style === 'bubbles';
   const lineH = Math.round(B * 1.38);
-  const sheet = page.ops.length > 0 && page.ops.every((op) => op.t === 'text' || op.t === 'rule');
+  const sheet = page.ops.length > 0 && page.ops.every((op) => op.t === 'text' || op.t === 'rule' || op.t === 'photo') && page.ops.some((op) => op.t === 'text');
   ctx.fillStyle = bubbles && !sheet ? '#efeae2' : '#ffffff'; ctx.fillRect(0, 0, built.width, built.height);
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
   const ink = '#111827', soft = '#6b7280';
@@ -349,7 +383,7 @@ export function paintPage(ctx: CanvasRenderingContext2D, built: Built, index: nu
       if (op.name) { ctx.font = font(B * 0.85, 700); ctx.fillStyle = op.color; ctx.fillText(op.name, x + padX, cursor + nameH * 0.78); cursor += nameH; }
       if (op.photo) { ctx.save(); round(ctx, x + padX, cursor, op.photoW, op.photoH, 8); ctx.clip(); ctx.drawImage(op.photo.source, x + padX, cursor, op.photoW, op.photoH); ctx.restore(); cursor += op.photoH + Math.round(B * 0.3); }
       ctx.font = font(B, 400, op.italic); ctx.fillStyle = op.italic ? soft : ink;
-      op.lines.forEach((line, n) => ctx.fillText(line, x + padX, cursor + lineH * (n + 0.74)));
+      op.lines.forEach((line, n) => write(ctx, built.marks, line, x + padX, cursor + lineH * (n + 0.74), B));
       if (op.time) { ctx.font = font(B * 0.7); ctx.fillStyle = soft; ctx.textAlign = 'right'; ctx.fillText(op.time, x + op.w - padX, op.y + op.h - padY - timeH * 0.18); ctx.textAlign = 'left'; }
     } else {
       const numberW = numberWidth(look, B), left = MARGIN + numberW + timeWidth(look, B);
@@ -358,7 +392,7 @@ export function paintPage(ctx: CanvasRenderingContext2D, built: Built, index: nu
       if (op.time) { ctx.fillText(op.time, MARGIN + numberW, op.y + lineH * 0.72); }
       if (op.name) { ctx.font = font(B * 0.95, 700); ctx.fillStyle = ink; ctx.fillText(`${op.name}: `, left, op.y + lineH * 0.74); }
       ctx.font = font(B * 0.95, 400, op.italic); ctx.fillStyle = op.italic ? soft : ink;
-      op.lines.forEach((line, n) => ctx.fillText(line, left + (n === 0 && op.name ? op.nameW : 0), op.y + lineH * (n + 0.74)));
+      op.lines.forEach((line, n) => write(ctx, built.marks, line, left + (n === 0 && op.name ? op.nameW : 0), op.y + lineH * (n + 0.74), B * 0.95));
     }
   }
   if (look.pageNumbers) {
@@ -366,6 +400,20 @@ export function paintPage(ctx: CanvasRenderingContext2D, built: Built, index: nu
     ctx.fillText(fit(ctx, built.title, built.width * 0.55), MARGIN, built.height - 30);
     ctx.textAlign = 'right'; ctx.fillText(labels.page.replace('{n}', String(index + 1)).replace('{total}', String(built.pages.length)), built.width - MARGIN, built.height - 30); ctx.textAlign = 'left';
   }
+}
+
+/** Writes one line, with the marked words on yellow. */
+function write(ctx: CanvasRenderingContext2D, marks: string[], line: string, x: number, y: number, size: number): void {
+  if (marks.length > 0) {
+    const lower = line.toLowerCase(), ink = ctx.fillStyle;
+    ctx.fillStyle = '#ffff66';
+    for (const word of marks) for (let at = lower.indexOf(word); at >= 0; at = lower.indexOf(word, at + word.length)) {
+      const from = ctx.measureText(line.slice(0, at)).width;
+      ctx.fillRect(x + from - 1, y - size * 0.86, ctx.measureText(line.slice(0, at + word.length)).width - from + 2, size * 1.14);
+    }
+    ctx.fillStyle = ink;
+  }
+  ctx.fillText(line, x, y);
 }
 
 /** Shortens text with "…" so it is no wider than `width`. */

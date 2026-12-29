@@ -1,8 +1,8 @@
 {
- "toolCatalog": {
-  "whatsapp-chat-to-pdf": [
-   "WhatsApp Chat to PDF: Searchable, with Photos, Hindi and Emoji",
-   "Turn a WhatsApp chat export into a searchable PDF: chat bubbles, or a numbered record with a cover page, exact times and an Excel copy. Free, and nothing is uploaded."
-  ]
- }
+  "toolCatalog": {
+    "whatsapp-chat-to-pdf": [
+      "WhatsApp Chat to PDF: Photos, Hindi, Emoji and Legal Record",
+      "Convert a WhatsApp chat export (.txt or .zip) to PDF with photos, emoji and Hindi, or a numbered legal record. Filter by date, word or person. Free, no upload."
+    ]
+  }
 }

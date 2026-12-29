@@ -1,9 +1,7 @@
 {
   "start": "Quick start: pick a look",
-  "addHint": "Your chat stays on your device.",
-  "addFile": "Choose chat file",
-  "useSample": "Try a sample chat",
-  "helpTitle": "Get the file from WhatsApp",
+  "useSample": "No chat handy? Try a sample chat",
+  "helpTitle": "How to get the file from WhatsApp",
   "exportSteps": [
     {
       "label": "Android",
@@ -12,20 +10,32 @@
         "⋮ menu",
         "More",
         "Export chat",
-        "Include media"
+        "Include media",
+        "Save to Files or Drive"
       ]
     },
     {
       "label": "iPhone",
       "steps": [
         "Open the chat",
-        "Tap the name",
+        "Tap the name on top",
         "Export chat",
-        "Attach media"
+        "Attach media",
+        "Save to Files"
+      ]
+    },
+    {
+      "label": "Computer",
+      "steps": [
+        "WhatsApp Web",
+        "Open the chat",
+        "⋮ menu",
+        "Export chat",
+        "All messages or dates",
+        "Export"
       ]
     }
   ],
-  "exportAfter": "Save the file, then choose it here. No photos needed? Pick Without media.",
   "readFailed": "This file could not be read as a WhatsApp chat. Pick the text file (or the zip) made by WhatsApp's Export chat.",
   "noMessages": "No messages were found in this file. Check that it is the text file made by Export chat, and try the date order choice if dates look wrong.",
   "zipNoChat": "This zip has no chat text file inside it.",
@@ -40,12 +50,10 @@
   "from": "From date",
   "to": "To date",
   "people": "People to include",
-  "search": "Only messages that contain",
-  "searchPlaceholder": "A word or a name",
   "noMatch": "No messages match these choices. Change the dates, people or search.",
   "pageOf": "Page {n} of {total}",
   "loadingPhotos": "Loading photos…",
-  "photosMore": "{n} more photos are not shown. Choose a shorter date range to show them.",
+  "photosMore": "{n} more photos do not fit in one PDF. Save one PDF for each month to get them.",
   "tooLong": "This would be more than {max} pages. Choose a shorter date range, or turn off some message types, to make it smaller.",
   "part": "This chat is long, so it is saved in parts",
   "partName": "Part {n}: pages {from} to {to}",
@@ -67,7 +75,7 @@
   "make": "Make the PDF",
   "making": "Making page {done} of {total}…",
   "keepOpen": "Keep this page open until it is done. A long chat can take a minute.",
-  "failed": "The PDF could not be made. Try a shorter date range or the Smaller file quality.",
+  "failed": "The PDF could not be made. Try a shorter date range, or Smaller file under Page and file.",
   "ready": "Your PDF is ready",
   "savePdf": "Save PDF",
   "notSaved": "Your chat is not saved. Only your choices are remembered.",
@@ -93,23 +101,94 @@
     "people": "Messages per person",
     "range": "{from} to {to}",
     "edited": "edited",
-    "continued": "continued"
+    "continued": "continued",
+    "photoAtEnd": "Photo {n}, on the photo pages at the end",
+    "photosHeading": "Photos",
+    "photoCaption": "Photo {n}. {name}, {when}"
   },
-  "include": "What to include",
-  "includeHint": "{count} messages from {people}. Leave these empty to keep them all.",
   "me": "Which one is you?",
   "meNone": "Nobody",
   "preview": "Pages of the PDF. Scroll to see them all.",
-  "photos": "Show photos",
-  "photosHint": "Needs the zip made with Include media. Up to {max} photos.",
   "hideNumbers": "Hide phone numbers",
   "hideNumbersHint": "Shows only the last three digits.",
-  "summary": "Add a summary page",
-  "summaryHint": "Who wrote how much, and the busiest day.",
+  "summary": "Summary page",
   "another": "Convert another chat",
   "shots": [
     "Original app look",
     "Legal or office record: cover page",
     "Legal or office record: numbered messages"
-  ]
+  ],
+  "formats": "Text file (.txt) or zip (.zip) from WhatsApp",
+  "uploadNote": "Pick the zip if you want photos in the PDF, or the text file for words only. You see every page before you save.",
+  "helpNotes": [
+    "No photos needed? Pick Without media: the file is smaller.",
+    "WhatsApp Web gives words only, without photos.",
+    "No Export chat? Restricted chat or Advanced chat privacy is on for that chat."
+  ],
+  "which": "Which messages",
+  "whichHint": "{count} messages from {people}. Leave the dates and words empty to keep them all.",
+  "words": "Words to find",
+  "wordsPlaceholder": "rent, deposit, 52,000",
+  "wordsHint": "Put a comma between words.",
+  "wordModes": {
+    "only": "Keep only these messages",
+    "mark": "Keep all, mark them yellow"
+  },
+  "wordMode": "Messages with these words",
+  "found": "{n} messages have these words.",
+  "only": "Kind of messages",
+  "onlys": {
+    "all": "All messages",
+    "links": "Only with links",
+    "media": "Only photos and files"
+  },
+  "show": "What to show",
+  "style": "Style",
+  "styles": {
+    "bubbles": "Chat bubbles",
+    "plain": "Plain lines"
+  },
+  "files": "Photos and files",
+  "fileModes": {
+    "inline": "Photos in the chat",
+    "end": "Photos at the end",
+    "names": "File names only",
+    "none": "Leave out"
+  },
+  "filesHint": "Photos need the zip. Up to {max} in one PDF.",
+  "groupMessage": "On each message",
+  "groupAlso": "Also show",
+  "groupPages": "Extra pages",
+  "groupPrivate": "Before you share",
+  "times": "Time",
+  "seconds": "Seconds (iPhone exports)",
+  "numbers": "Message number",
+  "deleted": "Deleted messages",
+  "calls": "Calls",
+  "system": "WhatsApp's own notes",
+  "pageNumbers": "Page numbers",
+  "cover": "Cover page",
+  "attachments": "List of files",
+  "hideNames": "Hide names",
+  "hideHint": "Names become Person 1, Person 2. Read the pages before you share: a short name or nickname inside a message stays.",
+  "pageFile": "Page and file",
+  "split": "Save as",
+  "splits": {
+    "one": "One PDF",
+    "month": "One PDF for each month",
+    "year": "One PDF for each year"
+  },
+  "quality": "File size",
+  "qualities": {
+    "standard": "Sharp",
+    "small": "Smaller file"
+  },
+  "group": "Which PDF to look at",
+  "groupName": "{name}: {count} messages",
+  "makeMany": "Make {n} PDFs",
+  "makingMany": "Making PDF {file} of {files}, page {done} of {total}…",
+  "readyMany": "Your {n} PDFs are ready in one zip",
+  "saveZip": "Save ZIP",
+  "person": "Person {n}",
+  "summaryOwn": "Your own settings"
 }

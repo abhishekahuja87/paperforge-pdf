@@ -19,10 +19,17 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-29',
+    path: '/',
+    tool: 'All tools',
+    title: 'Every option is open on a computer',
+    summary: 'On a laptop or desktop, all the steps of a tool now start open, More options too, so you see every choice without clicking. A choice you make also no longer changes back to one from an earlier visit.',
+  },
+  {
+    date: '2026-12-29',
     path: '/whatsapp-chat-to-pdf',
     tool: 'WhatsApp Chat to PDF',
-    title: 'Simpler to use, searchable, and a record for offices',
-    summary: 'Three looks to pick from: like the app, less paper, or a numbered record with a cover page for a lawyer or office. Scroll a bigger preview, search and copy the text in the PDF, save the chat as Excel, and save very long chats in parts.',
+    title: 'Three looks, word search, monthly PDFs and hidden names',
+    summary: 'Pick the app look, a paper saver, or a numbered record with a cover page for a lawyer or office. Find several words at once or mark them yellow, put photos in the chat or at the end, hide names and numbers, save one PDF for each month, or save to Excel. The preview is bigger and scrolls.',
   },
   {
     date: '2026-12-25',
