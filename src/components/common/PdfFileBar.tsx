@@ -30,7 +30,7 @@ export const PdfFileBar: React.FC<PdfFileBarProps> = ({ name, size, pages, onCha
           {facts && <p className="text-xs text-stone-500">{facts}</p>}
         </div>
       </div>
-      <button type="button" onClick={onChange} className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-stone-600 transition hover:bg-stone-200 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+      <button type="button" onClick={onChange} className="min-h-9 shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-stone-600 transition hover:bg-stone-200 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
         {t('fileBar.change')}
       </button>
     </div>

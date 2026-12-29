@@ -110,7 +110,6 @@
   "meNone": "Nobody",
   "preview": "Pages of the PDF. Scroll to see them all.",
   "hideNumbers": "Hide phone numbers",
-  "hideNumbersHint": "Shows only the last three digits.",
   "summary": "Summary page",
   "another": "Convert another chat",
   "shots": [
@@ -189,6 +188,5 @@
   "makingMany": "Making PDF {file} of {files}, page {done} of {total}…",
   "readyMany": "Your {n} PDFs are ready in one zip",
   "saveZip": "Save ZIP",
-  "person": "Person {n}",
-  "summaryOwn": "Your own settings"
+  "person": "Person {n}"
 }
