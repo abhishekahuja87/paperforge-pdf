@@ -29,6 +29,7 @@ const LOCAL = {
   'src/components/tools/PdfToImages.tsx': 'Reads the picture the tool just made on your device (a data address) into a file.',
   'src/lib/paper/outlineFont.ts': 'Loads a typeface file that is part of this site.',
   'src/lib/globe/morePlaces.ts': 'Loads the place lists that are part of this site.',
+  'src/lib/images/samplePhoto.ts': 'Reads a sample photo that is bundled with the site, for the Try a sample photo button.',
   'src/lib/poster/images.ts': 'Reads the sample product photos that are bundled with the site.',
 };
 

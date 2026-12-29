@@ -12,9 +12,14 @@ import { generateFileName } from '../../../lib/pdf/naming';
 import { useResultFile } from '../../../lib/useResultFile';
 import ui from '../../../locales/packs/whatsappchat.ui.en.json';
 import examples from '../../../locales/packs/whatsappchat.examples.en.json';
+import { buildCover, buildFileList, buildSheets, fingerprint, type RecordInput } from '../../../lib/whatsapp/record';
+import { toXlsx } from '../../../lib/pdftable/write';
+import { saveBlob } from '../../../lib/images/canvas';
+import { StarterChoices } from '../../common/StarterChoices';
+import { SamplePages } from './SamplePages';
 import { filterChat, parseChat, summarise, type DateOrder } from '../../../lib/whatsapp/parse';
 import { buildPages, formatDay, paintPage, RATIO, type Labels, type Look, type Photo, type PaperId, type SizeId, type StyleId } from '../../../lib/whatsapp/layout';
-import { loadPhotos, makePdf, MAX_PHOTOS, type SharpnessId } from '../../../lib/whatsapp/make';
+import { loadPhotos, makePdf, MAX_PHOTOS, PART_PAGES, type SharpnessId } from '../../../lib/whatsapp/make';
 import { looksLikeZip, openZip, type ZipArchive } from '../../../lib/whatsapp/zip';
 import { MakerSection } from '../../common/MakerSection';
 import { MediaLayout, MediaPanel, MediaStartCard } from '../media/MediaLayout';
@@ -22,15 +27,15 @@ import { CanvasCopy } from '../../common/LargeView';
 import { inputClass } from '../../common/styles';
 
 const STORAGE_KEY = 'mdu_whatsapp_pdf_v1';
-const MAX_PAGES = 600;
+const MAX_PAGES = 6000;
 const PREVIEW_PIXELS = 640;
 
 interface Saved extends Look { sharpness: SharpnessId; photos: boolean; system: boolean; media: boolean; deleted: boolean }
-type StarterId = 'memory' | 'record' | 'clean' | 'ink';
-const STARTER_IDS: StarterId[] = ['memory', 'record', 'clean', 'ink'];
-const STARTER_FIELDS = ['style', 'size', 'times', 'summary', 'photos', 'system', 'media', 'deleted'] as const;
+type StarterId = 'memory' | 'legal' | 'record' | 'clean' | 'ink';
+const STARTER_IDS: StarterId[] = ['memory', 'legal', 'record', 'clean', 'ink'];
+const STARTER_FIELDS = ['style', 'size', 'times', 'summary', 'photos', 'system', 'media', 'deleted', 'numbers', 'seconds', 'cover', 'attachments'] as const;
 
-const DEFAULTS: Saved = { style: 'bubbles', size: 'medium', paper: 'a4', times: true, pageNumbers: true, hideNumbers: false, summary: true, sharpness: 'standard', photos: true, system: false, media: true, deleted: false };
+const DEFAULTS: Saved = { style: 'bubbles', size: 'medium', paper: 'a4', times: true, pageNumbers: true, hideNumbers: false, summary: true, numbers: false, seconds: false, cover: false, attachments: false, sharpness: 'standard', photos: true, system: false, media: true, deleted: false };
 const names = <T extends Record<string, string>>(map: T) => (Object.keys(map) as (keyof T & string)[]).map((value) => ({ value, label: map[value]! }));
 const buttonClass = 'min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40';
 
@@ -42,7 +47,10 @@ function load(): Saved {
   return DEFAULTS;
 }
 
-interface Source { name: string; text: string; zip: ZipArchive | null }
+interface Source { name: string; text: string; zip: ZipArchive | null; size: number; hash: string | null }
+
+const STARTERS = STARTER_IDS.map((id) => ({ id, label: examples[id].label, hint: examples[id].hint }));
+const IMAGE = /\.(jpe?g|png|webp|gif)$/i;
 
 /** Reads a chat from a text file or from a zip that holds one. */
 async function readSource(file: File): Promise<Source> {
@@ -52,9 +60,9 @@ async function readSource(file: File): Promise<Source> {
     const best = texts.find((name) => /chat/i.test(name)) ?? texts[0];
     const blob = best ? await zip.read(best) : null;
     if (!blob) throw new Error('zip');
-    return { name: file.name, text: await blob.text(), zip };
+    return { name: file.name, text: await blob.text(), zip, size: file.size, hash: await fingerprint(file) };
   }
-  return { name: file.name, text: await file.text(), zip: null };
+  return { name: file.name, text: await file.text(), zip: null, size: file.size, hash: await fingerprint(file) };
 }
 
 const labels: Labels = ui.labels;
@@ -74,6 +82,7 @@ export const WhatsAppChatPdf: React.FC = () => {
   const [loadingPhotos, setLoadingPhotos] = useState(false);
   const [pageNumber, setPageNumber] = useState(0);
   const [message, setMessage] = useState('');
+  const [part, setPart] = useState(0);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(0);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -85,8 +94,9 @@ export const WhatsAppChatPdf: React.FC = () => {
   useEffect(() => () => { cancelled.current = true; }, []);
 
   const chat = useMemo(() => (source ? parseChat(source.text, orderChoice ?? undefined) : null), [source, orderChoice]);
-  const filtered = useMemo(() => (chat ? filterChat(chat, { from, to, hidden, search: deferredSearch, system: saved.system, media: saved.media, deleted: saved.deleted }) : []), [chat, from, to, hidden, deferredSearch, saved.system, saved.media, saved.deleted]);
-  const wantPhotos = !!source?.zip && saved.photos && saved.style === 'bubbles' && saved.media;
+  const filter = useMemo(() => ({ from, to, hidden, search: deferredSearch, system: saved.system, media: saved.media, deleted: saved.deleted }), [from, to, hidden, deferredSearch, saved.system, saved.media, saved.deleted]);
+  const filtered = useMemo(() => (chat ? filterChat(chat, filter) : []), [chat, filter]);
+  const wantPhotos = !!source?.zip && saved.photos && saved.media;
 
   useEffect(() => {
     if (!wantPhotos || !source?.zip) return undefined;
@@ -103,9 +113,14 @@ export const WhatsAppChatPdf: React.FC = () => {
   const nameMatch = source ? /WhatsApp Chat (?:with|-) (.+?)(?:\.(?:txt|zip))?$/i.exec(source.name) : null;
   const autoTitle = nameMatch ? ui.titleWith.replace('{name}', nameMatch[1]!.trim()) : ui.defaultTitle;
   const title = titleText.trim() || autoTitle;
-  const look: Look = useMemo(() => ({ style: saved.style, size: saved.size, paper: saved.paper, times: saved.times, pageNumbers: saved.pageNumbers, hideNumbers: saved.hideNumbers, summary: saved.summary }), [saved.style, saved.size, saved.paper, saved.times, saved.pageNumbers, saved.hideNumbers, saved.summary]);
-  const built = useMemo(() => (chat && filtered.length > 0 ? buildPages({ messages: filtered, summary: summarise(filtered), title, senders, me, look, labels, photos: wantPhotos ? photos : new Map(), stopAt: MAX_PAGES }) : null), [chat, filtered, title, senders, me, look, photos, wantPhotos]);
+  const look: Look = useMemo(() => ({ style: saved.style, size: saved.size, paper: saved.paper, times: saved.times, pageNumbers: saved.pageNumbers, hideNumbers: saved.hideNumbers, summary: saved.summary, numbers: saved.numbers, seconds: saved.seconds, cover: saved.cover, attachments: saved.attachments }), [saved.style, saved.size, saved.paper, saved.times, saved.pageNumbers, saved.hideNumbers, saved.summary, saved.numbers, saved.seconds, saved.cover, saved.attachments]);
+  const record: RecordInput | null = useMemo(() => (chat && source && filtered.length > 0 ? { chat, messages: filtered, filter, hideNumbers: saved.hideNumbers, numbers: saved.numbers, file: source } : null), [chat, source, filtered, filter, saved.hideNumbers, saved.numbers]);
+  const shownPhotos = useMemo(() => (wantPhotos ? photos : new Map<string, Photo>()), [wantPhotos, photos]);
+  const built = useMemo(() => (record ? buildPages({ messages: filtered, summary: summarise(filtered), title, senders, me, look, labels, photos: shownPhotos, cover: look.cover ? buildCover(record) : null, files: look.attachments ? buildFileList(filtered, source?.zip ?? null, shownPhotos, saved.hideNumbers) : null, stopAt: MAX_PAGES }) : null), [record, filtered, title, senders, me, look, shownPhotos, source, saved.hideNumbers]);
   const pages = built?.pages.length ?? 0;
+  const parts = Math.ceil(pages / PART_PAGES), partShown = Math.min(part, Math.max(0, parts - 1));
+  const partFrom = partShown * PART_PAGES, partTo = Math.min(pages, partFrom + PART_PAGES);
+  const photoCount = useMemo(() => (wantPhotos ? new Set(filtered.filter((item) => item.file && IMAGE.test(item.file)).map((item) => item.file)).size : 0), [wantPhotos, filtered]);
   const shown = Math.min(pageNumber, Math.max(0, pages - 1));
 
   useEffect(() => {
@@ -118,7 +133,7 @@ export const WhatsAppChatPdf: React.FC = () => {
 
   const stale = () => { output.clear(); setMessage(''); };
   const change = (patch: Partial<Saved>) => { stale(); setSaved((current) => ({ ...current, ...patch })); };
-  const resetChat = () => { setPhotos(new Map()); setPageNumber(0); setHidden([]); setFrom(''); setTo(''); setSearch(''); setMeChoice(undefined); setTitleText(''); setOrderChoice(null); stale(); };
+  const resetChat = () => { setPhotos(new Map()); setPageNumber(0); setPart(0); setHidden([]); setFrom(''); setTo(''); setSearch(''); setMeChoice(undefined); setTitleText(''); setOrderChoice(null); stale(); };
 
   const takeSource = (next: Source) => {
     const parsed = parseChat(next.text);
@@ -127,21 +142,27 @@ export const WhatsAppChatPdf: React.FC = () => {
     setSource(next);
   };
   const addFile = async (file: File) => { setMessage(''); try { takeSource(await readSource(file)); } catch (error) { setMessage((error as Error).message === 'zip' ? ui.zipNoChat : ui.readFailed); } };
-  const addSample = () => { setMessage(''); takeSource({ name: ui.sampleName, text: examples.sample.join('\n'), zip: null }); };
-  const applyStarter = (id: StarterId) => { const s = examples[id]; stale(); setSaved((current) => ({ ...current, style: s.style as StyleId, size: s.size as SizeId, times: s.times, summary: s.summary, photos: s.photos, system: s.system, media: s.media, deleted: s.deleted })); };
+  const addSample = async () => { setMessage(''); const text = examples.sample.join('\n'), blob = new Blob([text]); takeSource({ name: ui.sampleName, text, zip: null, size: blob.size, hash: await fingerprint(blob) }); };
+  const applyStarter = (id: StarterId) => { const s = examples[id]; stale(); setSaved((current) => ({ ...current, style: s.style as StyleId, size: s.size as SizeId, times: s.times, summary: s.summary, photos: s.photos, system: s.system, media: s.media, deleted: s.deleted, numbers: s.numbers, seconds: s.seconds, cover: s.cover, attachments: s.attachments })); };
   const activeStarter = STARTER_IDS.find((id) => STARTER_FIELDS.every((field) => examples[id][field] === saved[field])) ?? '';
 
   const range = chat && chat.messages.length > 0 ? `${formatDay(chat.messages[0]!.day, false)} to ${formatDay(chat.messages[chat.messages.length - 1]!.day, false)}` : '';
   const tooLong = !!built?.tooLong;
-  const key = JSON.stringify([filtered.length, filtered[0]?.day, look, title, me, saved.sharpness, wantPhotos ? photos.size : 0]);
+  const key = JSON.stringify([filtered.length, filtered[0]?.day, look, title, me, saved.sharpness, shownPhotos.size, filter, partShown]);
 
   const makeFile = async () => {
     if (!built || tooLong) return;
     cancelled.current = false; setBusy(true); setDone(0); setMessage(''); output.clear();
     try {
-      const blob = await makePdf(built, saved.sharpness, title, setDone, () => cancelled.current);
-      if (blob) output.set(blob, generateFileName('whatsapp-chat', 'pdf'), { key, detail: `${built.pages.length} pages, ${formatBytes(blob.size)}` });
+      const blob = await makePdf(built, partFrom, partTo, saved.sharpness, title, setDone, () => cancelled.current);
+      if (blob) output.set(blob, generateFileName(parts > 1 ? `whatsapp-chat-part-${partShown + 1}` : 'whatsapp-chat', 'pdf'), { key, detail: `${partTo - partFrom} pages, ${formatBytes(blob.size)}` });
     } catch { setMessage(ui.failed); } finally { setBusy(false); }
+  };
+
+  const saveExcel = async () => {
+    if (!record) return;
+    setMessage('');
+    try { saveBlob(await toXlsx(buildSheets(record)), generateFileName('whatsapp-chat', 'xlsx')); } catch { setMessage(ui.excelFailed); }
   };
 
   const startAgain = () => { cancelled.current = true; setSource(null); resetChat(); setMessage(''); setSaved(DEFAULTS); };
@@ -153,24 +174,21 @@ export const WhatsAppChatPdf: React.FC = () => {
       <div className="flex flex-wrap gap-2">
         <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy ? 'pointer-events-none opacity-40' : ''}`}><FileText className="h-4 w-4" aria-hidden="true" />{ui.addFile}
           <input type="file" accept=".txt,.zip,text/plain,application/zip" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addFile(file); }} /></label>
-        <button type="button" onClick={addSample} disabled={busy} className={buttonClass}>{ui.useSample}</button>
+        <button type="button" onClick={() => void addSample()} disabled={busy} className={buttonClass}>{ui.useSample}</button>
       </div>
       <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
         <p className="font-semibold text-slate-800">{ui.helpTitle}</p>
         <p className="mt-2">{ui.helpAndroid}</p><p className="mt-1">{ui.helpIphone}</p><p className="mt-1">{ui.helpZip}</p>
       </div>
       {message && !busy && <Note>{message}</Note>}
+      <SamplePages />
     </MediaStartCard>
   );
   return (
     <MediaLayout
       options={<>
         <MakerSection step={1} title={ui.start} summary={activeStarter ? examples[activeStarter].label : ui.summaryOwn} openAlways openOnDesktop rememberAs="wa-1">
-          <div className="space-y-3">
-            <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.starters}</p>
-              <ChoiceButtons label={ui.starters} value={activeStarter} onChange={(value) => applyStarter(value as StarterId)} options={STARTER_IDS.map((id) => ({ value: id, label: examples[id].label }))} />
-              <p className="mt-1 text-xs text-slate-500">{activeStarter ? examples[activeStarter].hint : ui.startersHint}</p></div>
-          </div>
+          <StarterChoices starters={STARTERS} active={activeStarter} onPick={(id) => applyStarter(id as StarterId)} ownHint={ui.startersHint} />
         </MakerSection>
         <MakerSection step={2} title={ui.add} summary={source ? source.name : ui.notAddedYet} openAlways openOnDesktop rememberAs="wa-2">
           <div className="space-y-3">
@@ -178,11 +196,12 @@ export const WhatsAppChatPdf: React.FC = () => {
             <div className="flex flex-wrap gap-2">
               <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-bold text-white hover:bg-orange-800 ${busy ? 'pointer-events-none opacity-40' : ''}`}><FileText className="h-4 w-4" aria-hidden="true" />{ui.addFile}
                 <input type="file" accept=".txt,.zip,text/plain,application/zip" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; if (file) void addFile(file); }} /></label>
-              <button type="button" onClick={addSample} disabled={busy} className={buttonClass}>{ui.useSample}</button>
+              <button type="button" onClick={() => void addSample()} disabled={busy} className={buttonClass}>{ui.useSample}</button>
               {source && <button type="button" onClick={() => { setSource(null); resetChat(); }} disabled={busy} className={buttonClass}>{ui.remove}</button>}
             </div>
             {message && !busy && <Note>{message}</Note>}
             {chat && source && <p className="text-xs text-slate-800">{ui.loaded.replace('{name}', source.name).replace('{count}', String(chat.messages.length)).replace('{people}', peopleLine).replace('{range}', range)}</p>}
+            {chat && chat.unread > 0 && <Note>{ui.unread.replace('{n}', String(chat.unread))}</Note>}
             {chat?.ambiguous && (
               <div><p className="mb-1 text-xs font-semibold text-slate-700">{ui.dateOrder}</p>
                 <ChoiceButtons label={ui.dateOrder} value={orderChoice ?? chat.order} onChange={(value) => { stale(); setOrderChoice(value as DateOrder); }} options={names(ui.dateOrders)} />
@@ -217,7 +236,15 @@ export const WhatsAppChatPdf: React.FC = () => {
           </div>
         </MakerSection>
         )}
-        <MakerSection step={3 + (chat ? 1 : 0)} title={ui.more} summary={titleText.trim() || ui.summaryNoTitle} openOnDesktop rememberAs="wa-4">
+        <MakerSection step={3 + (chat ? 1 : 0)} title={ui.record} summary={[saved.cover && ui.cover, saved.numbers && ui.numbers, saved.attachments && ui.attachments].filter(Boolean).join(' · ') || ui.notAddedYet} openOnDesktop rememberAs="wa-record">
+          <div className="space-y-3">
+            <Toggle label={ui.cover} hint={ui.coverHint} checked={saved.cover} onChange={(value) => change({ cover: value })} />
+            <Toggle label={ui.numbers} hint={ui.numbersHint} checked={saved.numbers} onChange={(value) => change({ numbers: value })} />
+            <Toggle label={ui.seconds} hint={ui.secondsHint} checked={saved.seconds} onChange={(value) => change({ seconds: value })} />
+            <Toggle label={ui.attachments} checked={saved.attachments} onChange={(value) => change({ attachments: value })} />
+          </div>
+        </MakerSection>
+        <MakerSection step={4 + (chat ? 1 : 0)} title={ui.more} summary={titleText.trim() || ui.summaryNoTitle} openOnDesktop rememberAs="wa-4">
           <div className="space-y-3">
               <div className="mt-3 space-y-3">
                 <label className="block text-xs font-semibold text-slate-700">{ui.titleLabel}
@@ -239,7 +266,7 @@ export const WhatsAppChatPdf: React.FC = () => {
               </div>
           </div>
         </MakerSection>
-        <ToolNotes folded items={[ui.helpAndroid, ui.helpIphone, ui.helpZip]} />
+        <ToolNotes folded items={[ui.notSaved, ui.selectable, ui.helpAndroid, ui.helpIphone, ui.helpZip]} />
       </>}
       panel={(
         <MediaPanel large={built ? <CanvasCopy source={canvas} label={ui.preview} /> : undefined} largeTitle={ui.pageOf.replace('{n}', String(shown + 1)).replace('{total}', tooLong ? `${MAX_PAGES}+` : String(pages))}>
@@ -251,28 +278,34 @@ export const WhatsAppChatPdf: React.FC = () => {
                 <p className="text-xs font-semibold text-slate-700">{ui.pageOf.replace('{n}', String(shown + 1)).replace('{total}', tooLong ? `${MAX_PAGES}+` : String(pages))}</p>
                 <button type="button" aria-label={ui.next} onClick={() => setPageNumber(Math.min(pages - 1, shown + 1))} disabled={shown >= pages - 1} className={`${buttonClass} !px-3`}><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
               </div>
-              <div className="mt-2 flex justify-center rounded-xl bg-slate-200 p-2">
-                <canvas ref={canvas} role="img" aria-label={ui.preview} className="h-auto max-h-[46vh] w-auto max-w-full rounded bg-white shadow" style={{ aspectRatio: `1 / ${RATIO[look.paper]}` }} />
+              <div className="mt-2 flex justify-center">
+                <canvas ref={canvas} role="img" aria-label={ui.preview} className={`h-auto ${parts > 1 ? 'max-h-[30vh]' : 'max-h-[38vh]'} w-auto max-w-full rounded border border-slate-200 bg-white`} style={{ aspectRatio: `1 / ${RATIO[look.paper]}` }} />
               </div>
               {!tooLong && <p className="mt-2 text-xs text-slate-700">{ui.pagesAbout.replace('{pages}', String(pages)).replace('{count}', String(filtered.length))}</p>}
               {loadingPhotos && <p className="text-xs text-slate-600">{ui.loadingPhotos}</p>}
               {wantPhotos && !loadingPhotos && photos.size > 0 && <p className="text-xs text-slate-600">{ui.photosShown.replace('{n}', String(photos.size))}</p>}
+              {photoCount > MAX_PHOTOS && !loadingPhotos && <p className="text-xs text-slate-600">{ui.photosMore.replace('{n}', String(photoCount - shownPhotos.size))}</p>}
+              {parts > 1 && !tooLong && (
+                <label className="mt-2 block text-xs font-semibold text-slate-700">{ui.part}
+                  <select value={partShown} disabled={busy} onChange={(event) => { stale(); const next = Number(event.target.value); setPart(next); setPageNumber(next * PART_PAGES); }} className={inputClass}>
+                    {Array.from({ length: parts }, (_, n) => <option key={n} value={n}>{ui.partName.replace('{n}', String(n + 1)).replace('{from}', String(n * PART_PAGES + 1)).replace('{to}', String(Math.min(pages, (n + 1) * PART_PAGES)))}</option>)}
+                  </select></label>
+              )}
               {tooLong && <Note>{ui.tooLong.replace('{max}', String(MAX_PAGES))}</Note>}
             </div>
-            {busy && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round((done / Math.max(1, pages)) * 100)}%` }} /></div><p className="text-xs text-slate-700">{ui.making.replace('{done}', String(done)).replace('{total}', String(pages))} {ui.keepOpen}</p></>}
+            {busy && <><div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-orange-700" style={{ width: `${Math.round((done / Math.max(1, partTo - partFrom)) * 100)}%` }} /></div><p className="text-xs text-slate-700">{ui.making.replace('{done}', String(done)).replace('{total}', String(partTo - partFrom))} {ui.keepOpen}</p></>}
             {busy
               ? <button type="button" onClick={() => { cancelled.current = true; }} className={`${buttonClass} w-full`}>{ui.cancel}</button>
               : <MainActionButton onClick={() => void makeFile()} disabled={!built || tooLong}><FileText className="h-5 w-5" aria-hidden="true" />{ui.make}</MainActionButton>}
             {output.result && (
               <div className="space-y-2">
                 <SaveResult href={output.result.url} name={output.result.name} label={ui.ready} saveLabel={ui.savePdf} detail={output.result.detail} outdated={output.isOutdated(key)} />
-                <p className="text-xs text-slate-500">{ui.notSelectable}</p>
               </div>
             )}
             <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => void saveExcel()} disabled={!record || busy} className={buttonClass}>{ui.excel}</button>
               <ConfirmButton label={ui.startAgain} confirmLabel={ui.startAgainConfirm} onConfirm={startAgain} disabled={busy} />
             </div>
-            <p className="text-xs text-slate-500">{ui.notSaved}</p>
         </MediaPanel>
       )}
     />

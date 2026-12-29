@@ -9,8 +9,14 @@ export type DateOrder = 'dmy' | 'mdy';
 export interface ChatMessage {
   /** Local date as YYYY-MM-DD. */
   day: string;
+  /** Place in the exported file, counted from 1. It never changes, whatever is left out later. */
+  number: number;
   /** Minutes after midnight. */
   minutes: number;
+  /** Seconds, when the export has them (iPhone exports do, Android exports do not). */
+  seconds: number | null;
+  /** True when WhatsApp marked the message as edited. */
+  edited: boolean;
   /** Null for system notes such as "Messages are end-to-end encrypted". */
   sender: string | null;
   text: string;
@@ -27,13 +33,17 @@ export interface Chat {
   order: DateOrder;
   /** True when the dates could be read either way and nothing in the file settled it. */
   ambiguous: boolean;
+  /** Messages left out because their date cannot exist. */
+  unread: number;
 }
 
-interface Raw { a: number; b: number; c: number; hour: number; minute: number; mark: string; rest: string; lines: string[] }
+interface Raw { a: number; b: number; c: number; hour: number; minute: number; second: number | null; mark: string; rest: string; lines: string[] }
 
-const HEADER = /^[‎‏﻿]*\[?(\d{1,4})[/.-](\d{1,2})[/.-](\d{1,4}),?[\s ]+(\d{1,2})[:.](\d{2})(?:[:.]\d{2})?[\s ]*([ap]\.?\s?m\.?)?(?:\][\s ]*|[\s ]-[\s ]+)(.*)$/i;
+const HEADER = /^[‎‏﻿]*\[?(\d{1,4})[/.-](\d{1,2})[/.-](\d{1,4}),?[\s ]+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?[\s ]*([ap]\.?\s?m\.?)?(?:\][\s ]*|[\s ]-[\s ]+)(.*)$/i;
 const MEDIA_LINE = /^(?:<media omitted>|<attached:\s*(.+?)>|(.+?)\s*\(file attached\)|(?:image|video|audio|sticker|gif|document|contact card|photo)\s+omitted|null)$/i;
 const DELETED = /^(?:this message was deleted|you deleted this message|<this message was deleted>)\.?$/i;
+/** iPhone exports write this note as if the other person had sent it. */
+const ENCRYPTION_NOTE = /^messages (?:and calls |to this chat and calls |you send to this chat )?are (?:now )?(?:end-to-end encrypted|secured with end-to-end encryption)/i;
 const EDITED = /\s*<this message was edited>\s*$/i;
 const clean = (text: string) => text.replace(/[‎‏‪-‮]/g, '');
 
@@ -45,7 +55,7 @@ export function parseChat(text: string, order?: DateOrder): Chat {
   for (const line of text.replace(/^﻿/, '').split(/\r?\n/)) {
     const match = HEADER.exec(line);
     if (match) {
-      raws.push({ a: Number(match[1]), b: Number(match[2]), c: Number(match[3]), hour: Number(match[4]), minute: Number(match[5]), mark: (match[6] ?? '').toLowerCase().replace(/[.\s]/g, ''), rest: match[7] ?? '', lines: [] });
+      raws.push({ a: Number(match[1]), b: Number(match[2]), c: Number(match[3]), hour: Number(match[4]), minute: Number(match[5]), second: match[6] === undefined ? null : Number(match[6]), mark: (match[7] ?? '').toLowerCase().replace(/[.\s]/g, ''), rest: match[8] ?? '', lines: [] });
     } else if (raws.length > 0) raws[raws.length - 1]!.lines.push(line);
   }
   // Settle the date order: a first number above 12 can only be a day, a second number above 12 can only be a day too.
@@ -56,19 +66,24 @@ export function parseChat(text: string, order?: DateOrder): Chat {
 
   const messages: ChatMessage[] = [];
   const senders: string[] = [];
+  let number = 0, unread = 0;
   for (const raw of raws) {
+    number += 1;
     let year: number, month: number, day: number;
     if (yearFirst) { year = raw.a; month = raw.b; day = raw.c; }
     else { year = raw.c; if (used === 'dmy') { day = raw.a; month = raw.b; } else { month = raw.a; day = raw.b; } }
     if (year < 100) year += 2000;
-    if (month < 1 || month > 12 || day < 1 || day > 31) continue;
+    if (month < 1 || month > 12 || day < 1 || day > 31) { unread += 1; continue; }
     let hour = raw.hour;
     if (raw.mark.startsWith('p') && hour < 12) hour += 12;
     if (raw.mark.startsWith('a') && hour === 12) hour = 0;
     const body = clean([raw.rest, ...raw.lines].join('\n')).replace(/\n+$/, '');
     const split = /^([^:\n"]{1,60}?):[\s ]([\s\S]*)$/.exec(body);
-    const sender = split ? split[1]!.trim() : null;
-    let content = (split ? split[2]! : body).replace(EDITED, '');
+    const note = !!split && ENCRYPTION_NOTE.test(split[2]!);
+    const sender = split && !note ? split[1]!.trim() : null;
+    const written = split ? split[2]! : body;
+    const edited = EDITED.test(written);
+    let content = written.replace(EDITED, '');
     let kind: MessageKind = sender === null ? 'system' : 'text';
     let file: string | undefined;
     if (sender !== null) {
@@ -78,9 +93,9 @@ export function parseChat(text: string, order?: DateOrder): Chat {
       else if (DELETED.test(content.trim())) kind = 'deleted';
       if (!senders.includes(sender)) senders.push(sender);
     }
-    messages.push({ day: `${year}-${pad(month)}-${pad(day)}`, minutes: hour * 60 + raw.minute, sender, text: content, kind, file });
+    messages.push({ day: `${year}-${pad(month)}-${pad(day)}`, number, minutes: hour * 60 + raw.minute, seconds: raw.second, edited, sender, text: content, kind, file });
   }
-  return { messages, senders, order: used, ambiguous };
+  return { messages, senders, order: used, ambiguous, unread };
 }
 
 export interface Filter {

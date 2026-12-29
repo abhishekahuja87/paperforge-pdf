@@ -9,7 +9,27 @@
     "photos": true,
     "system": false,
     "media": true,
-    "deleted": false
+    "deleted": false,
+    "numbers": false,
+    "seconds": false,
+    "cover": false,
+    "attachments": false
+  },
+  "legal": {
+    "label": "Legal or office record",
+    "hint": "A cover page with the file's fingerprint, a number and exact time on every message, edited and deleted messages marked, and a list of photos and files.",
+    "style": "plain",
+    "size": "medium",
+    "times": true,
+    "summary": false,
+    "photos": true,
+    "system": true,
+    "media": true,
+    "deleted": true,
+    "numbers": true,
+    "seconds": true,
+    "cover": true,
+    "attachments": true
   },
   "record": {
     "label": "Plain record",
@@ -21,7 +41,11 @@
     "photos": false,
     "system": true,
     "media": true,
-    "deleted": true
+    "deleted": true,
+    "numbers": false,
+    "seconds": false,
+    "cover": false,
+    "attachments": false
   },
   "clean": {
     "label": "Just the words",
@@ -33,7 +57,11 @@
     "photos": false,
     "system": false,
     "media": false,
-    "deleted": false
+    "deleted": false,
+    "numbers": false,
+    "seconds": false,
+    "cover": false,
+    "attachments": false
   },
   "ink": {
     "label": "Save ink and paper",
@@ -45,7 +73,11 @@
     "photos": false,
     "system": false,
     "media": false,
-    "deleted": false
+    "deleted": false,
+    "numbers": false,
+    "seconds": false,
+    "cover": false,
+    "attachments": false
   },
   "sample": [
     "12/10/2026, 9:15 am - Messages and calls are end-to-end encrypted. No one outside of this chat, not even WhatsApp, can read or listen to them.",
@@ -57,8 +89,8 @@
     "Let me check the train tickets and the hotel prices too.",
     "12/10/2026, 9:41 am - Aman: Works for me 👍",
     "12/10/2026, 10:05 am - Papa: ठीक है, मैं छुट्टी ले लूँगा।",
-    "13/10/2026, 8:30 pm - Riya: <Media omitted>",
-    "13/10/2026, 8:31 pm - Riya: Found this hotel near the beach. Rooms are ₹4,200 a night.",
+    "13/10/2026, 8:30 pm - Riya: IMG-20261013-WA0004.jpg (file attached)",
+    "13/10/2026, 8:31 pm - Riya: Found this hotel near the beach. Rooms are ₹4,200 a night. <This message was edited>",
     "13/10/2026, 8:35 pm - Aman: Looks great! Call me on +91 98765 43210 if you want to book today.",
     "13/10/2026, 8:36 pm - Papa: This message was deleted",
     "13/10/2026, 8:50 pm - Papa: कितने लोग जा रहे हैं? पूरा परिवार? 🏖️",

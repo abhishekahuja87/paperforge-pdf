@@ -59,7 +59,7 @@ export const SEARCH_TERMS: Record<string, string[]> = {
   'voice-noise-remover': ['remove background noise', 'noise remover', 'noise reduction', 'clean audio', 'voice cleaner', 'make audio louder', 'remove silence', 'denoise'],
   'background-remover': ['remove background', 'background remover', 'transparent png', 'make transparent', 'remove white background', 'signature transparent', 'cut out', 'green screen'],
   'screen-recorder-with-face': ['screen recorder', 'record screen', 'screen recording', 'webcam bubble', 'loom', 'record my screen', 'tutorial video', 'screencast'],
-  'whatsapp-chat-to-pdf': ['whatsapp', 'whatsapp chat', 'chat to pdf', 'print whatsapp', 'export chat', 'whatsapp pdf', 'chat backup'],
+  'whatsapp-chat-to-pdf': ['whatsapp', 'whatsapp chat', 'chat to pdf', 'print whatsapp', 'export chat', 'whatsapp pdf', 'chat backup', 'whatsapp to excel', 'chat record for lawyer'],
   'teleprompter-with-video-recording': ['teleprompter', 'prompter', 'script scroller', 'read script', 'autocue', 'video script'],
   'whiteboard-lesson-recorder': ['whiteboard', 'blackboard', 'draw and record', 'lesson recorder', 'teaching video', 'chalkboard'],
   'then-and-now-video-maker': ['then and now video', 'said then says now', 'before and after with date', 'video comparison by date', 'compare two videos side by side', 'split screen video', 'statement comparison video', 'timeline comparison video', 'two clips side by side', 'price change video'],
