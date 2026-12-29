@@ -6,7 +6,6 @@ import { buildPages, paintPage, RATIO, type Built, type SizeId, type StyleId } f
 import { buildCover, fingerprint } from '../../../lib/whatsapp/record';
 import { loadPhotos } from '../../../lib/whatsapp/make';
 import { sampleZip } from '../../../lib/whatsapp/sample';
-import { HowToVideo } from '../../common/HowToVideo';
 import type { Photo } from '../../../lib/whatsapp/layout';
 
 const PIXELS = 520;
@@ -24,15 +23,15 @@ function build(id: 'legal' | 'original', hash: string | null, photos: Map<string
 
 /** Real pages made from the sample chat, so people see the result before they add a file. */
 export const SamplePages: React.FC = () => {
-  const box = useRef<HTMLDivElement>(null);
+  const box = useRef<(HTMLCanvasElement | null)[]>([]);
   useEffect(() => {
     let live = true;
     const messages = parseChat(examples.sample.join('\n')).messages;
     void Promise.all([fingerprint(new Blob([examples.sample.join('\n')])), loadPhotos(sampleZip(), messages, new Map())]).then(([hash, photos]) => {
     if (!live) return;
     const legal = build('legal', hash, photos), original = build('original', hash, photos);
-    box.current?.querySelectorAll('canvas').forEach((canvas, n) => {
-      const built = n === 0 ? original : legal, ctx = canvas.getContext('2d'); if (!ctx) return;
+    box.current.forEach((canvas, n) => {
+      const built = n === 0 ? original : legal, ctx = canvas?.getContext('2d'); if (!ctx) return;
       ctx.setTransform(PIXELS / built.width, 0, 0, PIXELS / built.width, 0, 0);
       paintPage(ctx, built, n === 2 ? 1 : 0);
     });
@@ -40,17 +39,13 @@ export const SamplePages: React.FC = () => {
     return () => { live = false; };
   }, []);
   return (
-    <div>
-      <h2 className="text-sm font-bold text-stone-900">{ui.looksAhead}</h2>
-      <div ref={box} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {ui.shots.map((label) => (
+    <>
+        {ui.shots.map((label, n) => (
           <figure key={label}>
-            <canvas role="img" aria-label={label} width={PIXELS} height={Math.round(PIXELS * RATIO.a4)} className="h-auto w-full rounded-lg border border-slate-200 bg-white" />
+            <canvas ref={(canvas) => { box.current[n] = canvas; }} role="img" aria-label={label} width={PIXELS} height={Math.round(PIXELS * RATIO.a4)} className="h-auto w-full rounded-lg border border-slate-200 bg-white" />
             <figcaption className="mt-1.5 text-xs text-slate-600">{label}</figcaption>
           </figure>
         ))}
-        <HowToVideo name="whatsapp-chat-to-pdf" caption={ui.video} title={ui.videoOpen} length={ui.videoLength} />
-      </div>
-    </div>
+    </>
   );
 };

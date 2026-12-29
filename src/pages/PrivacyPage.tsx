@@ -7,7 +7,7 @@ export const PrivacyPage: React.FC = () => {
   return (
     <InfoPageLayout
         title="Privacy Policy"
-        subtitle="Last updated: November 28, 2026"
+        subtitle="Last updated: December 29, 2026"
         description="Read how MyDailyUtils handles browser-based file processing, local preferences, contact form submissions, advertising, and third-party resources."
       >
 
@@ -55,6 +55,9 @@ export const PrivacyPage: React.FC = () => {
 
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-slate-900">4. Advertising and third-party resources</h2>
+        <p>
+          Some tool pages offer a how-to video from our YouTube channel. Nothing is requested from YouTube until you press play. The video then plays from youtube-nocookie.com, YouTube’s privacy-enhanced player, and YouTube receives technical information such as your IP address and browser under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-indigo-600 underline">Google’s Privacy Policy</a>. Your files are never part of this.
+        </p>
         <p>
           The site displays Google AdSense advertisements. Google and other advertising technology providers enabled for the site may use cookies or similar technologies to serve and measure ads, including ads based on your prior visits to this site or other websites. Requests to these providers can include technical information such as your IP address, browser, and device details. Depending on your settings and applicable consent choices, information may also be used for ad personalization and fraud prevention.
         </p>

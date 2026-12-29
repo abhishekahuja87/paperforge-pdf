@@ -29,7 +29,7 @@ Every user-visible improvement needs an entry at the top of the list in `src/con
 - A tool id in `WORKSPACES` (`src/config/homeSections.ts`) must also have featured copy (`isFeaturedId`, `en.json` `featured`) and a colour entry in `homePageVariants.ts`; without them the home page throws and does not open. `check-hub-coverage.mjs` does not catch this, so after touching `homeSections.ts` run the home page (or call `getWorkspaceTools()` and `getCollections()`) before opening the PR.
 - A tool's small print (what is saved in this browser, how to print, what the tool leaves out such as holidays or tax rules) goes in one `ToolNotes` box ("Good to know", `components/common/ToolNotes.tsx`) at the end of the tool, never as loose grey lines or several Note boxes between the options. Warnings about what the person just chose (a margin too small, a limit crossed) stay next to that field.
 - In a result area the order is always: main button, then the green `SaveResult` banner, then start over. Never put `SaveResult` above the main button, even when the button hides after saving: it comes back as "Re-… with new settings" when a setting changes.
-- **One upload section for every file tool (29 Dec).** The start screen always looks like Merge PDF, from top to bottom: the shared `FileDropZone` (orange dashed box, "Choose a file or drop it here"), the sample as its underlined link (`onSample`, `sampleLabel`), then one `UploadNote` line. Say which files it takes in the box (`formatsLabel` when the automatic list is not clear, for example "Text file (.txt) or zip (.zip) from WhatsApp"). Help on getting the file, with `ArrowSteps`, and pictures of the result go in cards below that. Never write your own Choose file button, sample button or upload box.
+- **One upload section for every file tool (29 Dec).** The start screen always looks like Merge PDF, from top to bottom: the shared `FileDropZone` (orange dashed box, "Choose a file or drop it here"), the sample as its underlined link (`onSample`, `sampleLabel`), then one `UploadNote` line. Say which files it takes in the box (`formatsLabel` when the automatic list is not clear, for example "Text file (.txt) or zip (.zip) from WhatsApp"). Help on getting the file and the video with pictures of the result go below that in the shared `StartGuide`. Never write your own Choose file button, sample button or upload box.
 - **Fields must not remember anything from a private file.** `ChoiceButtons`, `DateField` and the other shared fields save their value in this browser and in share links (`shareState.tsx`). Wrap a tool in `PrivateFields` when it saves its own choices or when a choice comes from the person's file (the people in a chat, the columns of a sheet).
 - A tool's start screen (before a file is chosen) sits inside the big surface card (`calcCard` in `CalcKit.tsx`, `MediaStartCard`, or the same `rounded-[1.75rem] … bg-[var(--theme-surface)]` classes), never a bare `FileDropZone` on the page background. When you fix one tool for either rule, check the rest of its category too.
 - Never write `new Blob([bytes as BlobPart], ...)` by hand. Use `pdfBlob(bytes)` or `bytesToBlob(bytes, type)` from `src/lib/pdf/toBlob.ts`.
@@ -39,6 +39,46 @@ Every user-visible improvement needs an entry at the top of the list in `src/con
 - Anything that lists tool groups for people to browse (home sections, the "Explore tools" menu, new pages) must use `getListedTopics()` from `src/config/topics.ts`, never its own grouping code. Only the footer and the pre-rendered link lists use `getTopics()`, which also includes variant pages so search engines can reach them.
 - A tool that gives a file to the person builds it in one function (`makePdf`, `build`) used by both Save and Share, saves with `saveBlob` (never its own copy of the create-a-link code) and shows `ShareFileButton` next to the Save button. Tools that show the shared `SaveResult` banner get Share automatically.
 - New print buttons use `printAs()` from `src/lib/pdf/printName.ts`, never a bare `window.print()`. Put `<PrintCreditToggle />` next to every print or download button (the "Made with" tick box). PDFs built with `buildPdfFromSheets`/`buildPaperPdf` add the line themselves; do not pass a credit. A Word file adds `pdfCredit()` as a last small paragraph. `scripts/check-print-credit.mjs` (run by `check-hub-coverage.mjs`) fails when a tool prints or downloads without the toggle; tools meant to stay clean go in its `NO_CREDIT` list with a reason.
+
+## The finished tool: what every tool gets from now on (29 Dec)
+
+WhatsApp Chat to PDF (`/whatsapp-chat-to-pdf`, `components/tools/whatsapp/`) is the model. Every new tool, and every old tool we improve, goes through this list in this order. The details of each point are in the sections below; this is the list to tick off.
+
+**A. Before building**
+1. Open several real rival pages. Note what they charge for, limit or upload, with the link and the month. No guessing.
+2. Name the people who need the tool for real work (lawyer, landlord, shop, teacher) and what each of them must get out of it.
+3. Decide the extra: what ours does that the others do not.
+
+**B. The start screen of a file tool, top to bottom, nothing else**
+1. `FileDropZone` (the box itself says "Stays on your device"), the sample link, one `UploadNote` line.
+2. `StartGuide` (`components/common/StartGuide.tsx`): on the left how to get the file, with arrows, only when it comes out of another app; on the right "What you will get": **the video first**, then up to three pictures of real results.
+3. **No row of tick marks or promises** (free, no upload, any language). The green badge at the top, the box and the subtitle already say it, and the article explains it. Never write a tool's own copy of these cards.
+
+**C. The tool**
+1. The Quick start leads; every other option is an extra on top of it, and no choice is offered twice.
+2. Related options are grouped, not cut. All sections open on a computer, only the first on a phone, each closed one with a summary.
+3. Fill in what the file already says (title, names, dates) as text people can change.
+4. The preview is the real result and scrolls through all pages. Main button, then `SaveResult`, then start over.
+5. What the output leaves out or replaces (a photo shown by name only) must stand out in the output, not look like normal content.
+6. Test any language, one right-to-left one included, a very long file, an empty one and a wrong one.
+
+**D. The words on the page (this is what Google reads)**
+1. Title: the words people search for, then what is different, about 60 characters. Subtitle: 155 characters or fewer, because it is also the Google description and a longer one is cut off with "…".
+2. Four short How to use steps.
+3. Article sections in this order, tables where things are compared: what to pick for your job, how it is different, the results compared with our own measured numbers, what it cannot do, the special use (law, tax, school) with its caution, when something does not work, privacy.
+4. About 8 questions people really ask, each answered in three short sentences at most.
+5. Every number and limit in the text is checked against the code. A trademark line when another company's name is used.
+6. All of it is visible on the page. Never put text only in the HTML for search engines: Google calls that hidden text and treats it as spam.
+
+**E. The video** (see "Say what makes us different")
+1. One wide and one phone-size video of the real website being used, about a minute, with voice and captions. Put the words drawn on the picture near the top, because YouTube shows its captions at the bottom.
+2. The YouTube text and pictures are made with the kit in `research/youtube/` (not in git). No angle brackets in YouTube text.
+3. The owner uploads both as Unlisted and sends the links. Add one entry in `src/config/toolVideos.ts` and the two pictures in `public/videos`; the page, the Google details and the shared-link picture follow from it.
+
+**F. Before the push**
+1. What's new, README, TESTING.md, search phrases, topic page row, sitemap.
+2. The full `pnpm run build`, `check-hub-coverage`, `check-page-text`, then the page itself at 1440x900, 1366x768 and 375px, and once with the internet off.
+3. The owner tests on localhost with a real file and says "push". After the merge: check the live page, set the videos to Public, ask Google to index the address.
 
 ## Before you open a PR for a tool page (the checklist that keeps being missed)
 
@@ -180,11 +220,11 @@ Guide steps, questions and articles are not one big file. `src/locales/contentIn
 
 ## Say what makes us different (29 Dec)
 
-- Say it on every tool page where it is true, in the title or subtitle, on the start card and in one question: nothing is uploaded, it works on the person's device, free, no sign-up. Say "works with the internet off" only after testing it on the built site.
+- Say it on every tool page where it is true, in the title or subtitle, in the "How it is different" section and in one question (the badge and the upload box already say it on the start screen, so no row of tick marks there): nothing is uploaded, it works on the person's device, free, no sign-up. Say "works with the internet off" only after testing it on the built site.
 - Never name only English and Hindi when a tool handles any language: write "any language" and give a few examples from around the world. Test some scripts first, including a right-to-left one.
 - Lead with uses (lawyer, landlord, shop, teacher) and with what the tool does that others do not. State a fact about other sites only when it was checked, with the month.
 - Written help is short: about 6 sections and 8 questions, each answer at most three short sentences, no fact written twice. A long page is not a better page.
-- A how-to video is one more picture in the "What you will get" row: `HowToVideo` (`components/common/HowToVideo.tsx`), files in `public/videos` (`<tool>.jpg`, `<tool>-wide.mp4`, `<tool>-tall.mp4`, about 10 MB each at most; the file loads only when someone presses play). It shows the real website being used (pointer, clicks, typing, a real file in and a real result out), never still pictures; it reaches the result first, then the features, and ends on www.mydailyutils.in. Voices: Kokoro `am_michael` or `af_heart`, alternated. Use only sound we may publish.
+- A how-to video is the first picture in the "What you will get" row (`StartGuide`, `HowToVideo`). It plays from our YouTube channel (`src/config/toolVideos.ts`): the wide video on a computer, the Short on a phone, and nothing is asked from YouTube before someone presses play. Never put video files in the project; `check-hub-coverage.mjs` fails on them. The video shows the real website being used (pointer, clicks, typing, a real file in and a real result out), never still pictures; it reaches the result first, then the features, and ends on www.mydailyutils.in. Voices: Kokoro `am_michael` or `af_heart`, alternated. Use only sound we may publish.
 
 ## Pages that say something of their own
 

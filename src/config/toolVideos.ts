@@ -1,9 +1,11 @@
 /**
- * How-to videos shown on tool pages. The files are in public/videos: <name>-wide.mp4, <name>-tall.mp4, <name>.jpg (the small
- * picture on the page), <name>-thumb.jpg (1280 x 720, for search engines and shared links), <name>-wide.vtt and <name>-tall.vtt (captions).
+ * How-to videos of the tools. They are on our YouTube channel and play inside our page, so no video file is kept in this project.
+ * One entry here is all a tool needs: the start screen shows the video first in "What you will get" (StartGuide), search engines
+ * get its details (structuredData.ts) and shared links get its picture (scripts/prerender-shell.mjs).
+ * Two pictures go in public/videos: <name>.jpg (page shape, 420 x 594) and <name>-thumb.jpg (1280 x 720).
  */
 export interface ToolVideo {
-  /** File name in /videos, without the ending. */
+  /** File name of the two pictures, without the ending. */
   name: string;
   title: string;
   description: string;
@@ -11,10 +13,10 @@ export interface ToolVideo {
   seconds: number;
   /** When it was first published, with the time zone. */
   uploaded: string;
-  /** The part of the YouTube address after watch?v= . Set it once the video is on our channel: the page then shows Watch on YouTube. */
-  youtubeId?: string;
-  /** The same for the phone-size video (a Short). A phone gets this link. */
-  youtubeShortId?: string;
+  /** The part of the YouTube address after youtu.be/ . The wide video plays on a computer. */
+  youtubeId: string;
+  /** The phone-size video (a Short). It plays on a phone. */
+  youtubeShortId: string;
 }
 
 export const TOOL_VIDEOS: Record<string, ToolVideo> = {

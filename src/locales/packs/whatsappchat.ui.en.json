@@ -88,7 +88,6 @@
   "summaryWhole": "Whole chat",
   "summaryRange": "{from} to {to}",
   "summaryHidden": "{n} hidden",
-  "looksAhead": "What you will get",
   "labels": {
     "media": "Photo or file, not in the export",
     "mediaWithName": "{kind}: {name}",
@@ -211,26 +210,5 @@
     "last": "After the chat"
   },
   "ownFoot": "Written by the person who made this PDF. Not part of the chat.",
-  "summaryOwn": "Your own page",
-  "video": "How it works",
-  "videoOpen": "Play the video: how to turn a WhatsApp chat into a PDF",
-  "videoLength": "0:57",
-  "points": [
-    [
-      "Nothing is uploaded",
-      "The PDF is made on your device. It works even with the internet off."
-    ],
-    [
-      "Any language",
-      "Hindi, Tamil, Arabic, Spanish, Chinese and more, with emoji."
-    ],
-    [
-      "Made for real use",
-      "Lawyer, landlord, office, shop, complaint or a family keepsake."
-    ],
-    [
-      "Free",
-      "No sign-up and no watermark on the pages."
-    ]
-  ]
+  "summaryOwn": "Your own page"
 }

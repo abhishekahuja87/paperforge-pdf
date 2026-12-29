@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
  *  5. a branch that changes pages, components or styles also adds a What's new entry (compared with origin/main; skipped without git)
  * Exit code is 1 when check 1, 3 or 4 fails. Checks 2 and 5 are advice only; 5 is printed last so it is not missed.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -58,6 +58,19 @@ if (credit.status !== 0) failed = true;
 const sectionRun = spawnSync(process.execPath, [fileURLToPath(new URL('./check-section-pattern.mjs', import.meta.url))], { encoding: 'utf8' });
 say(sectionRun.stdout.trim());
 if (sectionRun.status !== 0) failed = true;
+
+// A tool video needs both YouTube ids and its two pictures; the video files themselves stay out of the project.
+{
+  const videos = read('src/config/toolVideos.ts');
+  for (const [, path, body] of videos.matchAll(/^ {2}'(\/[^']+)': \{([\s\S]*?)^ {2}\},/gm)) {
+    const field = (key) => body.match(new RegExp(`${key}: '([^']+)'`))?.[1];
+    if (![field('youtubeId'), field('youtubeShortId')].every((id) => /^[\w-]{11}$/.test(id ?? ''))) { say(`FAIL: the video of ${path} needs youtubeId and youtubeShortId (11 characters each).`); failed = true; }
+    for (const ending of ['.jpg', '-thumb.jpg']) if (!existsSync(new URL(`../public/videos/${field('name')}${ending}`, import.meta.url))) { say(`FAIL: public/videos/${field('name')}${ending} is missing.`); failed = true; }
+  }
+  const folder = new URL('../public/videos/', import.meta.url);
+  const files = existsSync(folder) ? readdirSync(folder).filter((file) => !file.endsWith('.jpg')) : [];
+  if (files.length) { say(`FAIL: public/videos holds only pictures; videos play from YouTube. Move out: ${files.join(', ')}`); failed = true; }
+}
 
 // What's new dates must never be in the future (the page would show tomorrow's date). Today is taken in India time.
 {

@@ -1,5 +1,4 @@
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { Check } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { Toggle } from '../../common/PanelKit';
@@ -17,7 +16,7 @@ import examples from '../../../locales/packs/whatsappchat.examples.en.json';
 import { buildCover, buildFileList, buildSheets, fingerprint, type RecordInput } from '../../../lib/whatsapp/record';
 import { toXlsx } from '../../../lib/pdftable/write';
 import { saveBlob } from '../../../lib/images/canvas';
-import { ArrowSteps } from '../../common/ArrowSteps';
+import { StartGuide } from '../../common/StartGuide';
 import { StarterChoices, starterSummary } from '../../common/StarterChoices';
 import { SamplePages } from './SamplePages';
 import { ScrollPages } from './ScrollPages';
@@ -248,17 +247,7 @@ const WhatsAppChat: React.FC = () => {
       <FileDropZone accept=".txt,.zip,text/plain,application/zip" formatsLabel={ui.formats} showSample={false} disabled={busy} onFiles={(files) => { if (files[0]) void addFile(files[0]); }} onSample={() => void addSample()} sampleLabel={ui.useSample} />
       {message && !busy && <Note>{message}</Note>}
       <UploadNote>{ui.uploadNote}</UploadNote>
-      <ul className="grid gap-x-6 gap-y-2 rounded-xl border border-stone-200 bg-white p-4 sm:grid-cols-2 xl:grid-cols-4">
-        {ui.points.map(([title, text]) => <li key={title} className="flex items-start gap-2 text-xs text-stone-600"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" /><span><strong className="block text-stone-900">{title}</strong>{text}</span></li>)}
-      </ul>
-      <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-stone-200 bg-white p-4">
-          <h2 className="text-sm font-bold text-stone-900">{ui.helpTitle}</h2>
-          <div className="mt-3"><ArrowSteps rows={ui.exportSteps} /></div>
-          <ul className="mt-3 list-disc space-y-1 border-t border-stone-100 pl-4 pt-3 text-xs text-stone-600">{ui.helpNotes.map((note) => <li key={note}>{note}</li>)}</ul>
-        </section>
-        <section className="rounded-xl border border-stone-200 bg-white p-4"><SamplePages /></section>
-      </div>
+      <StartGuide steps={{ title: ui.helpTitle, rows: ui.exportSteps, notes: ui.helpNotes }}><SamplePages /></StartGuide>
     </MediaStartCard>
   );
   return (
