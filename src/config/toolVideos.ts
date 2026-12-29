@@ -13,6 +13,8 @@ export interface ToolVideo {
   uploaded: string;
   /** The part of the YouTube address after watch?v= . Set it once the video is on our channel: the page then shows Watch on YouTube. */
   youtubeId?: string;
+  /** The same for the phone-size video (a Short). A phone gets this link. */
+  youtubeShortId?: string;
 }
 
 export const TOOL_VIDEOS: Record<string, ToolVideo> = {
@@ -22,5 +24,7 @@ export const TOOL_VIDEOS: Record<string, ToolVideo> = {
     description: 'Export a WhatsApp chat, drop the file into the page and save a PDF with photos. Find words, hide names, add your own page or make a numbered record. Free, and nothing is uploaded.',
     seconds: 57,
     uploaded: '2026-12-29T12:00:00+05:30',
+    youtubeId: 'Oin-m8G483c',
+    youtubeShortId: 'cElU96TX1Ag',
   },
 };

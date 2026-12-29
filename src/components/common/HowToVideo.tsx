@@ -19,6 +19,7 @@ interface HowToVideoProps {
 export const HowToVideo: React.FC<HowToVideoProps> = ({ name, caption, length, title }) => {
   const video = Object.values(TOOL_VIDEOS).find((item) => item.name === name);
   const [shape, setShape] = useState<'wide' | 'tall' | null>(null);
+  const youtube = shape === 'tall' ? video?.youtubeShortId ?? video?.youtubeId : video?.youtubeId;
   return (
     <figure>
       <button type="button" aria-label={title} onClick={() => setShape(window.matchMedia('(min-width: 768px)').matches ? 'wide' : 'tall')}
@@ -31,8 +32,8 @@ export const HowToVideo: React.FC<HowToVideoProps> = ({ name, caption, length, t
       </button>
       <figcaption className="mt-1.5 text-xs text-slate-600">{caption}</figcaption>
       {shape && (
-        <LargeView title={video?.title ?? title} onClose={() => setShape(null)} wide actions={video?.youtubeId ? (
-          <a href={`https://www.youtube.com/watch?v=${video.youtubeId}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-500 px-3 text-xs font-semibold text-white hover:bg-slate-700">
+        <LargeView title={video?.title ?? title} onClose={() => setShape(null)} wide actions={youtube ? (
+          <a href={`https://www.youtube.com/watch?v=${youtube}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-500 px-3 text-xs font-semibold text-white hover:bg-slate-700">
             <ExternalLink className="h-4 w-4" aria-hidden="true" />YouTube
           </a>
         ) : undefined}>
