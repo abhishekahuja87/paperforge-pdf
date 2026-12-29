@@ -32,7 +32,18 @@ function replaceOnce(html, pattern, replacement, label) {
   return html.replace(pattern, () => replacement);
 }
 
-function withHead(template, page, site, pageTitleOf) {
+/** The list of pages Google may show (src/config/googlePages.ts) must name real pages, and a topic page is open only when one of its tools is. */
+function checkGooglePages(pages, { OPEN_SITE_PAGES, OPEN_TOOLS, OPEN_TOPICS }) {
+  const byPath = new Map(pages.map((page) => [page.path, page]));
+  const tools = Object.keys(OPEN_TOOLS);
+  const problems = [...tools, ...OPEN_TOPICS, ...OPEN_SITE_PAGES].filter((path) => !byPath.has(path)).map((path) => `${path} is not a page`);
+  const needed = new Set(tools.map((path) => byPath.get(path)?.parent?.path).filter(Boolean));
+  for (const path of needed) if (!OPEN_TOPICS.includes(path)) problems.push(`add the topic page ${path} to OPEN_TOPICS, one of its tools is open`);
+  for (const path of OPEN_TOPICS) if (!needed.has(path)) problems.push(`take ${path} out of OPEN_TOPICS, none of its tools is open`);
+  if (problems.length > 0) throw new Error(`src/config/googlePages.ts: ${problems.join('; ')}`);
+}
+
+function withHead(template, page, site, pageTitleOf, open) {
   const pageTitle = page.kind === 'home' ? null : pageTitleOf(page.title, site.shortName);
   const canonical = new URL(page.path, site.url).toString();
   const description = escapeHtml(page.description);
@@ -46,7 +57,9 @@ function withHead(template, page, site, pageTitleOf) {
     html = replaceOnce(html, /<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${title}" />`, 'twitter:title');
     html = replaceOnce(html, /<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${description}" />`, 'twitter:description');
   }
-  html = replaceOnce(html, /<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${escapeHtml(canonical)}" />`, 'canonical link');
+  // A page kept out of Google says noindex and advertises no canonical address, the same as PageMetadata does in the app.
+  html = replaceOnce(html, /<link rel="canonical" href="[^"]*"\s*\/>/, open ? `<link rel="canonical" href="${escapeHtml(canonical)}" />` : '', 'canonical link');
+  html = replaceOnce(html, /<meta name="robots" content="[^"]*"\s*\/>/, `<meta name="robots" content="${open ? 'index, follow' : 'noindex, follow'}" />`, 'meta robots');
   html = replaceOnce(html, /<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${escapeHtml(canonical)}" />`, 'og:url');
   // A page with a how-to video is shared with the picture of that video.
   const video = page.jsonLd?.find((item) => item['@type'] === 'VideoObject');
@@ -155,13 +168,15 @@ async function main() {
     throw new Error(`dist/index.html does not contain ${ROOT_PLACEHOLDER}; was it already processed?`);
   }
 
-  const { getShellPages, getShellGroups, SHELL_SITE, SHELL_TEXT, REDIRECTS, pageTitle: pageTitleOf } = await loadShellData();
+  const data = await loadShellData();
+  const { getShellPages, getShellGroups, SHELL_SITE, SHELL_TEXT, REDIRECTS, isOpenToGoogle, pageTitle: pageTitleOf } = data;
   const pages = getShellPages();
+  checkGooglePages(pages, data);
   const groups = getShellGroups();
 
   let written = 0;
   for (const page of pages) {
-    const html = withHead(template, page, SHELL_SITE, pageTitleOf)
+    const html = withHead(template, page, SHELL_SITE, pageTitleOf, isOpenToGoogle(page.path))
       .replace(ROOT_PLACEHOLDER, () => `<div id="root">${shellBody(page, groups, SHELL_TEXT, SHELL_SITE)}</div>`);
     const target = page.path === '/'
       ? join(distDir, 'index.html')
@@ -188,11 +203,13 @@ async function main() {
     await writeFile(join(distDir, `${name}.html`), html, 'utf8');
   }
   // The sitemap is built from the same page list, so it can never drift from the real pages.
+  // Pages kept out of Google (src/config/googlePages.ts) are left out.
   // <lastmod> is written only where the updates log records a real change; pages without one say nothing rather than guess.
-  const entries = pages.map((page) => `  <url><loc>${escapeHtml(new URL(page.path, SHELL_SITE.url).toString())}</loc>${page.lastmod ? `<lastmod>${page.lastmod}</lastmod>` : ''}</url>`);
+  const openPages = pages.filter((page) => isOpenToGoogle(page.path));
+  const entries = openPages.map((page) => `  <url><loc>${escapeHtml(new URL(page.path, SHELL_SITE.url).toString())}</loc>${page.lastmod ? `<lastmod>${page.lastmod}</lastmod>` : ''}</url>`);
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`;
   await writeFile(join(distDir, 'sitemap.xml'), sitemap, 'utf8');
-  console.log(`prerender-shell: wrote ${written} static pages and sitemap.xml (${entries.length} URLs, ${pages.filter((page) => page.lastmod).length} with lastmod) to ${distDir}`);
+  console.log(`prerender-shell: wrote ${written} static pages and sitemap.xml (${entries.length} URLs, ${openPages.filter((page) => page.lastmod).length} with lastmod; ${pages.length - openPages.length} pages kept out of Google) to ${distDir}`);
 }
 
 main().catch((error) => {

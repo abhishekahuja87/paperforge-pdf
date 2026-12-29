@@ -82,6 +82,7 @@ export interface ShellGroup {
 }
 
 export { REDIRECTS } from '../config/redirects';
+export { OPEN_SITE_PAGES, OPEN_TOOLS, OPEN_TOPICS, isOpenToGoogle } from '../config/googlePages';
 export { pageTitle } from '../lib/seo/pageTitle';
 
 /** For scripts/check-content-split.mjs: differences between the one-tool-at-a-time loader and the combined text. Empty means they agree. */

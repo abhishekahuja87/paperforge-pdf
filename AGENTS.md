@@ -41,6 +41,14 @@ Every user-visible improvement needs an entry at the top of the list in `src/con
 - A tool that gives a file to the person builds it in one function (`makePdf`, `build`) used by both Save and Share, saves with `saveBlob` (never its own copy of the create-a-link code) and shows `ShareFileButton` next to the Save button. Tools that show the shared `SaveResult` banner get Share automatically.
 - New print buttons use `printAs()` from `src/lib/pdf/printName.ts`, never a bare `window.print()`. Put `<PrintCreditToggle />` next to every print or download button (the "Made with" tick box). PDFs built with `buildPdfFromSheets`/`buildPaperPdf` add the line themselves; do not pass a credit. A Word file adds `pdfCredit()` as a last small paragraph. `scripts/check-print-credit.mjs` (run by `check-hub-coverage.mjs`) fails when a tool prints or downloads without the toggle; tools meant to stay clean go in its `NO_CREDIT` list with a reason.
 
+## Which pages Google may show (29 Dec)
+
+- `src/config/googlePages.ts` is the one list of pages open to Google. **Every page that is not in it is hidden from Google**: it works for visitors and stays linked, but carries `noindex` and is left out of the sitemap. A new tool therefore starts hidden.
+- Open a tool only on what the rivals offer, looked at for real: **paid** (they charge, need an account, add a mark or stop at a small limit), **rare** (no online tool found that does the same job), **better** (ours is a clear step ahead and one line says how) or **next** (being improved now). A few views in Search Console are never a reason, and Google, AI or the phone answering it is a reason to stay out.
+- When a tool is finished: add its line with the reason and the month, open its topic page if it is the first, then after the deploy ask Google to index the address.
+- Look through the hidden pages again when a tool is finished and with every new Search Console export; note it in `research/PLAN.md`. Take a page out of the list when a rival gives the same for free and ours has no step ahead.
+- Never block a hidden page in `robots.txt`; Google must read the page to see the tag. The build stops when the list names a page that does not exist or a topic page does not match its tools.
+
 ## The finished tool: what every tool gets from now on (29 Dec)
 
 WhatsApp Chat to PDF (`/whatsapp-chat-to-pdf`, `components/tools/whatsapp/`) is the model. Every new tool, and every old tool we improve, goes through this list in this order. The details of each point are in the sections below; this is the list to tick off.
@@ -77,7 +85,7 @@ WhatsApp Chat to PDF (`/whatsapp-chat-to-pdf`, `components/tools/whatsapp/`) is 
 3. The owner uploads both as Unlisted and sends the links. Add one entry in `src/config/toolVideos.ts` and the two pictures in `public/videos`; the page, the Google details and the shared-link picture follow from it.
 
 **F. Before the push**
-1. What's new, README, TESTING.md, search phrases, topic page row, sitemap.
+1. What's new, README, TESTING.md, search phrases, topic page row, and its line in `src/config/googlePages.ts` (this opens it to Google and puts it in the sitemap).
 2. The full `pnpm run build`, `check-hub-coverage`, `check-page-text`, then the page itself at 1440x900, 1366x768 and 375px, and once with the internet off.
 3. After the build, `node scripts/check-page-opens.mjs <tool>` (names without a slash, about 25 seconds, needs Chrome). It opens the page on a second visit, with full storage, with broken storage and offline, and fails when a page shows an error or the home page instead of itself. For a tool that saves something, also try it with storage full: the tool must still work, and only the saving may fail, with a plain message.
 4. The owner tests on localhost with a real file and says "push". After the merge: check the live page, set the videos to Public, ask Google to index the address.
