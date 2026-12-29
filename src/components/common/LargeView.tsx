@@ -4,7 +4,7 @@ import { Maximize2, X } from 'lucide-react';
 
 /** The small "Full screen" button beside a panel's green label, the same as the printables. */
 export const FullScreenButton: React.FC<{ onClick: () => void; title?: string }> = ({ onClick, title = 'See it on its own, as large as your screen allows' }) => (
-  <button type="button" onClick={onClick} aria-label="Full screen" title={title} className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+  <button type="button" onClick={onClick} aria-label="Full screen" title={title} className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">
     <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" /><span className="hidden sm:inline">Full screen</span>
   </button>
 );
@@ -15,7 +15,7 @@ export const FullScreenButton: React.FC<{ onClick: () => void; title?: string }>
  * Close bar is never hidden; the content scrolls inside. Esc and Close shut it and focus goes back to the button.
  * Like the printables' full view, it asks the browser for real full screen where it can (not on iPhone).
  */
-export const LargeView: React.FC<{ title: string; onClose: () => void; children: React.ReactNode; actions?: React.ReactNode }> = ({ title, onClose, children, actions }) => {
+export const LargeView: React.FC<{ title: string; onClose: () => void; children: React.ReactNode; actions?: React.ReactNode; /** Use the whole window, for a video. */ wide?: boolean }> = ({ title, onClose, children, actions, wide = false }) => {
   const box = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const done = useRef(onClose);
@@ -52,7 +52,7 @@ export const LargeView: React.FC<{ title: string; onClose: () => void; children:
         </span>
       </div>
       <div className="min-h-0 flex-1 overflow-auto px-3 pb-6" style={{ touchAction: 'pan-x pan-y pinch-zoom' }}>
-        <div className="mx-auto w-full max-w-5xl">{children}</div>
+        <div className={`mx-auto w-full ${wide ? '' : 'max-w-5xl'}`}>{children}</div>
       </div>
     </div>,
     document.body,

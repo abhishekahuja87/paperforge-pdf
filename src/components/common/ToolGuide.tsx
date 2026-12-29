@@ -6,7 +6,7 @@ import { useToolContent } from '../../locales/contentLoader';
 import { AccordionList } from './AccordionList';
 import { FoldToggle } from './FoldToggle';
 import { GuideRegistryContext } from './guideRegistry';
-import { useArticleSections } from './ToolArticle';
+import { SectionTable, useArticleSections } from './ToolArticle';
 import { LinkedText } from './LinkedText';
 import { linkPieces } from '../../lib/toolLinks';
 import { useWidePageClass } from '../../lib/ui/pageWidth';
@@ -66,7 +66,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
         key: `article-${section.heading}`,
         title: section.heading,
         level: 2 as const,
-        children: <>{section.paragraphs.map((paragraph) => <p key={paragraph}><LinkedText pieces={linkPieces(paragraph, { auto: true, seen, exclude: pathname })} /></p>)}</>,
+        children: <>{section.paragraphs.map((paragraph) => <p key={paragraph}><LinkedText pieces={linkPieces(paragraph, { auto: true, seen, exclude: pathname })} /></p>)}<SectionTable table={section.table} /></>,
       })),
       ...faqs.map((faq) => ({
         key: `faq-${faq.question}`,

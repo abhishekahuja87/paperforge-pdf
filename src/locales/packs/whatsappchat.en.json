@@ -2,59 +2,63 @@
  "guideSteps": {
   "whatsapp-chat-to-pdf": [
    [
-    "Export the chat from WhatsApp",
-    "Open the chat in WhatsApp and use Export chat. Choose Without media for a small text file, or Include media if you want the photos in the PDF. Save it to your phone."
+    "Export the chat",
+    "Android: ⋮ → More → Export chat. iPhone: tap the name on top → Export chat."
    ],
    [
-    "Pick a starter and add the file",
-    "Choose Memory book, Plain record, Just the words or Save ink and paper, then choose your file. You can also tap Try a sample chat to see how it looks first."
+    "Choose the file",
+    "The .zip has photos and words. The .txt has words only."
    ],
    [
-    "Choose what to include",
-    "Set a date range, leave out people, or keep only messages with a word. Check the preview pages, and change the look, text size or paper under More options."
+    "Pick a look",
+    "App look, fewer pages, or a legal record. Add dates, words or your own page on top."
    ],
    [
-    "Make the PDF and save it",
-    "Tap Make the PDF and wait until it is done. Then save the file. To share it safely, turn on Hide phone numbers before you make it."
+    "Check and save",
+    "Scroll the pages, tap Make the PDF, then Save PDF."
    ]
   ]
  },
  "pageGuides": {
   "whatsappChatGuide": {
-   "title": "WhatsApp Chat to PDF: Save a Chat with Hindi, Emoji and Photos",
-   "subtitle": "Turn an exported WhatsApp chat into a PDF with dates, people and photos. Hindi and emoji come out right. Free, and your chat stays on your device.",
+   "title": "WhatsApp Chat to PDF: No Upload, Any Language, with Photos",
+   "subtitle": "Turn a WhatsApp chat into a PDF with photos and emoji, in any language. Free, nothing is uploaded. For a lawyer, landlord, office or family keepsake.",
    "faq": [
     [
-     "How do I save a WhatsApp chat as a PDF?",
-     "Use Export chat inside WhatsApp to get a text file or a zip, then pick it in this tool and tap Make the PDF. WhatsApp itself does not make a PDF, so this tool turns the export into one. You can try it first with the sample chat."
+     "How do I convert a WhatsApp chat to PDF for free?",
+     "Export the chat in WhatsApp, choose the zip or text file here and tap Make the PDF. There is no sign-up and no watermark."
     ],
     [
-     "Is WhatsApp Chat to PDF free, and does it add a watermark?",
-     "It is free, with no sign-up and no watermark. A very long chat is limited to 600 pages at a time, so choose a date range for bigger chats and make more than one PDF."
+     "Which languages work?",
+     "Any language your phone or computer can show: Hindi, Tamil, Bengali, Urdu, Arabic, Spanish, Portuguese, Chinese and others, also mixed in one chat. The words can be searched and copied in the PDF."
     ],
     [
-     "Do Hindi, other languages and emoji work?",
-     "Yes. Each page is drawn by your own browser with your device's fonts, so Hindi, other scripts and emoji look as they do on your screen. Because the pages are saved as pictures, the text in the PDF cannot be selected or searched."
+     "Can I export a chat from WhatsApp Web on a computer?",
+     "Yes: open the chat, then ⋮ and Export chat. You get the words only. For photos, export from your phone with media."
     ],
     [
-     "Can I include photos?",
-     "Yes, if you export with Include media and pick the zip file itself. Up to 200 photos from the chosen messages are shown in the Chat bubbles look. A text-only export has no photos, so a short note is shown in their place."
+     "How do I print a WhatsApp chat on fewer pages?",
+     "Pick Save paper and ink. In our test 1,000 short messages took 25 pages, and 65 in the app look. Dates or words make it shorter still."
     ],
     [
-     "The dates look wrong. What should I do?",
-     "Exports write dates in the order of your phone's settings. The tool checks the dates to work out day first or month first. When the file could be read either way, a choice appears so you can switch and check the page. Day first is used until you change it."
+     "Can I find messages about one thing, such as rent?",
+     "Yes. Type rent, deposit in Words to find. Keep only those messages, or keep the whole chat and mark the words yellow."
     ],
     [
-     "Can I print only part of a chat?",
-     "Yes. Set a From date and To date, hide people you do not want, or keep only the messages that contain a word. The preview and the page count update straight away, and you can also drop system notes, deleted messages and photo notes."
+     "Can I add my own note, letter or first page?",
+     "Yes. Under Title and extra pages turn on Add my own page. Write a heading and text, add a picture, and place it before or after the chat."
     ],
     [
-     "Can I hide phone numbers before I share the PDF?",
-     "Yes. Turn on Hide phone numbers under More options. Phone numbers in names and in messages are replaced by dots and the last three digits. Check the preview before you share, because other private details in the messages are not changed."
+     "How do I hide names and phone numbers?",
+     "Turn on Hide names and Hide phone numbers. Names become Person 1, Person 2. Read the pages before you share: a nickname inside a message stays."
     ],
     [
-     "Is my chat uploaded anywhere?",
-     "No. The file is read and the pages are drawn on your own device, so nothing is sent to {{siteName}} or anyone else. Your chat is not saved either. Only your look and message choices are remembered in this browser."
+     "How long a chat can I convert?",
+     "Up to 6,000 pages, saved in parts of 500. One PDF shows up to 200 photos, so for more choose One PDF for each month."
+    ],
+    [
+     "Is my chat uploaded or saved anywhere?",
+     "No. It is read on your device and never sent to {{siteName}} or anyone else. To check, open this page, turn off the internet and make the PDF: it still works."
     ]
    ]
   }
@@ -63,24 +67,277 @@
   "whatsapp-chat-to-pdf": {
    "sections": [
     {
-     "heading": "What WhatsApp Chat to PDF does",
-     "paragraphs": [
-      "WhatsApp lets you export a chat as a text file, but not as something you can easily read, print or keep. This tool turns that export into a clean PDF, either as chat bubbles that look like the app or as a plain transcript with dates and times.",
-      "You choose which days, people and messages to keep, add a summary page, and see every page in a preview before you make the file. Hindi, other scripts and emoji come out right."
-     ]
+     "heading": "What to pick for your job",
+     "paragraphs": [],
+     "table": {
+      "columns": [
+       "You are",
+       "You need",
+       "Pick this"
+      ],
+      "rows": [
+       [
+        "Lawyer, or a person in a case",
+        "To point at exact messages",
+        "Legal or office record, the dates of the dispute, and your own page as a covering note"
+       ],
+       [
+        "Tenant or landlord",
+        "Rent, deposit and repair messages",
+        "Words to find: rent, deposit, repair. Mark them yellow"
+       ],
+       [
+        "Freelancer or contractor",
+        "What was agreed, and when",
+        "Legal or office record. Words to find: price, approved, the amount"
+       ],
+       [
+        "Shop or small business",
+        "Orders of a customer",
+        "Dates of one month, then Save as Excel"
+       ],
+       [
+        "Housing society or school group",
+        "Notices and decisions of a year",
+        "One PDF for each month, without calls"
+       ],
+       [
+        "Customer with a complaint",
+        "To attach the chat to an email",
+        "Save paper and ink, Smaller file"
+       ],
+       [
+        "Family, couple or friends",
+        "A keepsake to read or print",
+        "Original app look, Photos in the chat, Summary page"
+       ],
+       [
+        "Teacher, student or researcher",
+        "To quote a chat without names",
+        "Hide names and Hide phone numbers"
+       ]
+      ]
+     }
     },
     {
-     "heading": "Getting a good result",
+     "heading": "How it is different",
      "paragraphs": [
-      "Export the chat with Include media if you want photos, and pick the zip itself. For a printed record, use the Plain record starter, which shows every message with its time. For a keepsake, use Memory book, which adds a summary page and shows photos in bubbles.",
-      "If a chat is long, set a date range and make one PDF for each year or trip. Turn on Hide phone numbers when the PDF will be shared with someone else, and look through the preview first, because the tool cannot tell which other details in a message are private."
-     ]
+      "Some converters we looked at in December 2026 upload the chat to a server, charge a fee, or stop at 100 messages."
+     ],
+     "table": {
+      "columns": [
+       "Here",
+       "Why it matters"
+      ],
+      "rows": [
+       [
+        "Nothing is uploaded",
+        "A private chat stays private. It works with the internet off"
+       ],
+       [
+        "Free, no sign-up, no message limit",
+        "Convert the whole chat, not a sample. The only limit is 6,000 pages"
+       ],
+       [
+        "Any language",
+        "Names, messages and emoji look as they do on your screen"
+       ],
+       [
+        "Every page shown before you save",
+        "No surprises after a long wait"
+       ],
+       [
+        "Message numbers, cover page and file fingerprint",
+        "A lawyer or office can point at one message"
+       ],
+       [
+        "Your own page",
+        "The covering note goes in the same PDF"
+       ]
+      ]
+     }
     },
     {
-     "heading": "Private, and what to expect",
+     "heading": "The three looks",
      "paragraphs": [
-      "Your chat is read and drawn on your own device. It is never uploaded or stored, and only your look choices are remembered in this browser.",
-      "The PDF pages are pictures, so the text cannot be selected or searched. The PDF is a printout of the exported text and photos, and it carries no proof that the messages are genuine. Keep the original export if you may need it."
+      "Our own test: the same 1,000 short messages, no photos."
+     ],
+     "table": {
+      "columns": [
+       "Look",
+       "Best for",
+       "Pages",
+       "File size",
+       "What is on it"
+      ],
+      "rows": [
+       [
+        "Original app look",
+        "Reading and keeping",
+        "65",
+        "5.1 MB",
+        "Chat bubbles, time, photos"
+       ],
+       [
+        "Save paper and ink",
+        "Printing and email",
+        "25",
+        "1.2 MB",
+        "Small black text, time, file names"
+       ],
+       [
+        "Legal or office record",
+        "Lawyer, office, complaint",
+        "29, and the cover",
+        "1.7 MB",
+        "Numbered messages, exact time, cover page, list of files"
+       ]
+      ]
+     }
+    },
+    {
+     "heading": "What WhatsApp puts in the export",
+     "paragraphs": [
+      "No tool can add what WhatsApp leaves out."
+     ],
+     "table": {
+      "columns": [
+       "In the chat",
+       "In the export?",
+       "In the PDF"
+      ],
+      "rows": [
+       [
+        "Messages, date and time",
+        "Yes",
+        "Shown"
+       ],
+       [
+        "Photos",
+        "Yes, in the zip with media",
+        "Shown, up to 200 in one PDF"
+       ],
+       [
+        "Voice notes, videos, documents",
+        "Yes, in the zip with media",
+        "A marked box with the file name"
+       ],
+       [
+        "Seconds",
+        "Yes on iPhone, not on Android",
+        "Shown when you turn on Seconds"
+       ],
+       [
+        "Edited message",
+        "Yes, the last text only",
+        "Marked as edited"
+       ],
+       [
+        "Deleted message",
+        "No, only a note",
+        "\"This message was deleted\""
+       ],
+       [
+        "View once and disappearing messages",
+        "No",
+        "Not there"
+       ],
+       [
+        "Photos from WhatsApp Web",
+        "No",
+        "A marked box in their place"
+       ]
+      ]
+     }
+    },
+    {
+     "heading": "Using it for a lawyer, office or court",
+     "paragraphs": [
+      "Example: was the price 45,000 or 52,000? Pick Legal or office record, set the dates and mark the word 52,000. In your letter write \"message #214, 12 October 2026, 9:16 pm\" and the reader finds it at once.",
+      "In India a printed chat given in court normally needs a certificate under section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023, which asks for the hash value. The cover page shows the SHA-256 of your file. The tool does not make the certificate. General information, not legal advice: ask your lawyer."
+     ],
+     "table": {
+      "columns": [
+       "Do",
+       "Why"
+      ],
+      "rows": [
+       [
+        "Keep the exported file unchanged",
+        "Its fingerprint matches the cover only while no byte has changed"
+       ],
+       [
+        "Keep the phone and the chat",
+        "They are the original. The PDF is a copy"
+       ],
+       [
+        "Keep both sides of the talk",
+        "A reader trusts a full exchange more than chosen lines"
+       ],
+       [
+        "Leave deleted messages and calls on",
+        "The record then shows what the export shows"
+       ],
+       [
+        "Do not hide names in this PDF",
+        "The reader must know who wrote what"
+       ]
+      ]
+     }
+    },
+    {
+     "heading": "When something does not work",
+     "paragraphs": [],
+     "table": {
+      "columns": [
+       "Problem",
+       "Usual reason",
+       "What to do"
+      ],
+      "rows": [
+       [
+        "Export chat is missing",
+        "Restricted chat or Advanced chat privacy is on",
+        "Look in the chat info. A blocked chat cannot be exported"
+       ],
+       [
+        "No messages were found",
+        "It is another text file, or a phone backup",
+        "Choose the file made by Export chat"
+       ],
+       [
+        "Photos are missing",
+        "You chose the .txt, exported without media, or have more than 200",
+        "Export with media and choose the .zip. For many photos use One PDF for each month"
+       ],
+       [
+        "Old messages are missing",
+        "WhatsApp puts only the latest part of a very long chat in one export",
+        "Compare the first date in the PDF with your phone"
+       ],
+       [
+        "Day and month are swapped",
+        "The dates can be read both ways",
+        "Answer the question above the options"
+       ],
+       [
+        "My messages are on the left",
+        "The tool picked the other person as you",
+        "Tap your name under Which one is you?"
+       ],
+       [
+        "The PDF is too big to send",
+        "Bubbles and photos take space",
+        "Smaller file, or Save paper and ink"
+       ]
+      ]
+     }
+    },
+    {
+     "heading": "Your chat stays with you",
+     "paragraphs": [
+      "Everything happens on your device. Other people wrote parts of the chat too, so share the PDF only with those who need it.",
+      "WhatsApp is a trademark of its owner. This tool is independent and is not made or approved by WhatsApp."
      ]
     }
    ]

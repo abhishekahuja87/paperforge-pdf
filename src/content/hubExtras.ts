@@ -16,7 +16,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
       { task: "Print a PDF as a folded booklet", tool: "pdf-booklet-maker", name: "PDF Booklet Maker", note: "Two pages to a sheet in the right order." },
       { task: "Print a colour PDF without colour ink", tool: "grayscale-pdf", name: "Grayscale PDF", note: "Greys or pure black and white." },
       { task: "Save the photos inside a PDF", tool: "extract-images-from-pdf", name: "Extract Images from PDF", note: "Original quality, as one ZIP." },
-      { task: "Turn a WhatsApp chat into a PDF", tool: "whatsapp-chat-to-pdf", name: "WhatsApp Chat to PDF", note: "Chat bubbles or a plain record, with dates, people and photos. Hindi and emoji come out right. Nothing is uploaded." },
+      { task: "Turn a WhatsApp chat into a PDF", tool: "whatsapp-chat-to-pdf", name: "WhatsApp Chat to PDF", note: "Nothing is uploaded. Any language, with photos and emoji, or a numbered record for a lawyer or office. Add your own page, find words, hide names." },
       { task: "Cut a scanned batch into separate documents", tool: "smart-split-pdf", name: "Smart Split PDF", note: "Split every N pages, at blank pages, at bookmarks or by file size, as one ZIP." },
       { task: "Make a PDF small enough to email or upload", tool: "compress-pdf", name: "Compress PDF", note: "Shrinks the file and shows the new size before you download." },
       { task: "Fix a sideways or upside-down page", tool: "rotate-pdf", name: "Rotate PDF", note: "Turn single pages or the whole file." },

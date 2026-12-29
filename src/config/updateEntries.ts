@@ -18,6 +18,27 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2026-12-29',
+    path: '/app-demo-video-maker',
+    tool: 'Video makers',
+    title: 'Saved videos keep their true colours',
+    summary: 'On some computers a saved video came out too bright, with light colours washed out to white. The video makers now check for this and save the colours exactly as you see them in the preview.',
+  },
+  {
+    date: '2026-12-29',
+    path: '/',
+    tool: 'All tools',
+    title: 'Every option is open on a computer',
+    summary: 'On a laptop or desktop, all the steps of a tool now start open, More options too, so you see every choice without clicking. A choice you make also no longer changes back to one from an earlier visit.',
+  },
+  {
+    date: '2026-12-29',
+    path: '/whatsapp-chat-to-pdf',
+    tool: 'WhatsApp Chat to PDF',
+    title: 'Any language, your own page, word search and hidden names',
+    summary: 'Pick the app look, a paper saver, or a numbered record with a cover page for a lawyer or office. Add your own page, such as a note for your lawyer. Find several words at once or mark them yellow, see at a glance where a photo or file was, hide names and numbers, or save one PDF for each month. Works in any language, and nothing is uploaded.',
+  },
+  {
     date: '2026-12-25',
     path: '/',
     tool: 'All tools',

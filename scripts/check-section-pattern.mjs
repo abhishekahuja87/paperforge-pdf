@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url';
  *
  * For every component that uses <MakerSection> and is new or changed (git diff against main), or lives in STRICT below:
  *  1. At most 2 sections have openAlways (a phone shows only the one or two most important steps open).
- *  2. Every section after the first has openOnDesktop (a desktop shows every section open), unless its title says
- *     "optional", "more" or "extra" (an optional extra stays closed everywhere).
+ *  2. No section turns openOnDesktop off. A desktop shows every section open, "More options" and optional extras
+ *     included (owner's rule, 29 Dec). It is the default in MakerSection. This point is checked in every tool, changed or not.
  *  3. Every section has a summary (the line shown while it is closed).
  *  4. The file offers a Quick start: the text "Quick start", "Pick a starter" or "starters" appears, so the page opens filled in.
  * Older tools are not forced to change until they are touched.
@@ -75,6 +75,8 @@ for (const file of files) {
   const rel = file.slice(root.length).split(sep).join('/');
   if (NOT_A_TOOL.has(rel)) continue;
   const text = readFileSync(file, 'utf8');
+  // Checked everywhere: nothing may start closed on a desktop (a prop passed on, as in TableInput, is fine).
+  if (/openOnDesktop=\{(?!openOnDesktop\}|true\})/.test(text) && !rel.endsWith('common/ToolNotes.tsx')) fail(rel, 'a section turns openOnDesktop off. On a desktop every section starts open, optional ones too.');
   if (!text.includes('<MakerSection')) continue;
   if (!STRICT.some((s) => rel.startsWith(s)) && !changed.has(`src/${rel}`)) continue;
   const tags = openingTags(text);
@@ -84,8 +86,6 @@ for (const file of files) {
     const title = (/title="([^"]*)"/.exec(tag) ?? [])[1] ?? '';
     const step = (/step=\{(\d+)\}/.exec(tag) ?? [])[1] ?? String(index + 1);
     if (!/\bsummary=/.test(tag)) fail(rel, `step ${step} "${title}" has no summary line. Build it from the current choices.`);
-    const exempt = /optional|more|extra/i.test(title);
-    if (index > 0 && !exempt && !/\bopenOnDesktop\b/.test(tag) && !/\bopenAlways\b/.test(tag)) fail(rel, `step ${step} "${title}" has no openOnDesktop. On a desktop every section is open. If it is an optional extra, put "optional" in its title.`);
   });
   if (!(rel in NO_STARTER) && !/Quick start|Pick a starter|starters/.test(text)) fail(rel, 'no Quick start. Every tool opens filled in with a ready-made starter as step 1, so people only change things (see VideoCompressor, PaperMaker, WorkoutPlanner).');
 }

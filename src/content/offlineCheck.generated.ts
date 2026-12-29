@@ -2,8 +2,8 @@
  * Written by scripts/check-offline.mjs. Do not edit by hand: run `node scripts/check-offline.mjs`.
  */
 export const OFFLINE_CHECK = {
-  "checkedOn": "2026-12-25",
-  "filesScanned": 1045,
+  "checkedOn": "2026-12-29",
+  "filesScanned": 1062,
   "localOnly": [
     {
       "file": "public/sw.js",
@@ -28,6 +28,10 @@ export const OFFLINE_CHECK = {
     {
       "file": "src/lib/globe/morePlaces.ts",
       "what": "Loads the place lists that are part of this site."
+    },
+    {
+      "file": "src/lib/images/samplePhoto.ts",
+      "what": "Reads a sample photo that is bundled with the site, for the Try a sample photo button."
     },
     {
       "file": "src/lib/poster/images.ts",

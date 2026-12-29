@@ -22,7 +22,7 @@ export const HUBS: Hub[] = [
     sections: [
       { heading: 'What you can do with PDFs here', paragraphs: [
         'Put files together or take them apart with Merge PDF, Split PDF, Organize PDF and Delete PDF Pages. Make a file small enough to send with Compress PDF. Complete a form with Fill PDF and Sign PDF, and hide private details with Redact PDF.',
-        'Turn photos and scans into a PDF you can search, extract the text from a PDF, or compare two versions to see what changed. WhatsApp Chat to PDF turns an exported chat into a PDF, as chat bubbles or a plain record. PDF Table to Excel turns the table in a bank statement, marksheet or invoice PDF into an Excel or CSV file.',
+        'Turn photos and scans into a PDF you can search, extract the text from a PDF, or compare two versions to see what changed. WhatsApp Chat to PDF turns an exported chat into a searchable PDF, as chat bubbles or a numbered record with a cover page. PDF Table to Excel turns the table in a bank statement, marksheet or invoice PDF into an Excel or CSV file.',
         'Document Scanner cleans up photos of paper pages into one tidy PDF. Resize PDF Page Size fits, fills or stretches every page to a paper size, PDF Booklet Maker puts two pages on a sheet in the right order, and Grayscale PDF turns a colour file to greys or black and white. Extract Images from PDF saves the original pictures as one ZIP, Make PDF Fillable adds text boxes, tick boxes and drop-downs to a plain PDF, and PDF Bates Numbering adds running numbers and file names to one or many files.',
       ] },
       { heading: 'How to choose', paragraphs: [

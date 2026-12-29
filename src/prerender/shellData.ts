@@ -202,7 +202,10 @@ function articleFor(tool: Pick<ToolItem, 'path'>): ShellSection[] {
   const sections = arr(rec(rec(rec(en).toolArticles)[tool.path.slice(1)]).sections);
   return sections.flatMap((item) => {
     const heading = str(rec(item).heading);
-    const paragraphs = arr(rec(item).paragraphs).map(str).filter(Boolean);
+    const table = rec(rec(item).table), columns = arr(table.columns).map(str);
+    // A table is written out as one line for each row, so the same words are in the page search engines read.
+    const rows = arr(table.rows).map((row) => arr(row).map(str)).map(([first, ...rest]) => `${first}. ${rest.map((cell, n) => `${columns[n + 1]}: ${cell}`).join('. ')}`);
+    const paragraphs = [...arr(rec(item).paragraphs).map(str).filter(Boolean), ...rows];
     return heading && paragraphs.length > 0 ? [{ heading, paragraphs }] : [];
   });
 }

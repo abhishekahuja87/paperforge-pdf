@@ -90,6 +90,15 @@ export const ShareProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 };
 
+/**
+ * Keeps the fields inside out of links and out of this browser's memory. For tools that save their own choices, and for
+ * any field whose choices come from a private file (such as the people in a chat).
+ */
+export const PrivateFields: React.FC<{ children: React.ReactNode }> = ({ children }) => <ShareContext.Provider value={null}>{children}</ShareContext.Provider>;
+
+/** Removes what an older version remembered for this page. */
+export const forgetRemembered = (path: string): void => { try { window.localStorage.removeItem(`${SAVED_PREFIX}${path}`); } catch { /* storage blocked */ } };
+
 /** For the share bar: the calculator element, the labelled inputs, and the remember and start-again actions. */
 export function useShareContext(): ShareContextValue | null {
   return useContext(ShareContext);
@@ -119,10 +128,13 @@ export function useShared(label: string, value: string, onChange: (next: string)
     const wanted = context.initial.get(key);
     if (wanted === null || wanted === value) {
       applied.current = true;
+      context.initial.delete(key);
       return;
     }
     if (accepts(wanted)) {
       applied.current = true;
+      // Used once. A field that leaves the page and comes back (a new file, another mode) must keep what the person chose since.
+      context.initial.delete(key);
       latest.current(wanted);
     }
   });
