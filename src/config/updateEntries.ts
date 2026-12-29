@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-29',
+    path: '/',
+    tool: 'All tools',
+    title: 'Pages open even when the browser storage is full',
+    summary: 'The site keeps a copy of its pages so tools open without internet. If your browser has no room for that copy, or its storage is damaged, pages now still open as normal.',
+  },
+  {
+    date: '2026-12-29',
     path: '/app-demo-video-maker',
     tool: 'Video makers',
     title: 'Saved videos keep their true colours',

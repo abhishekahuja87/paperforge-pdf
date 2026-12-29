@@ -16,7 +16,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    for (const key of await caches.keys()) if (key.startsWith('mdu-') && key !== CACHE) await caches.delete(key);
+    try { for (const key of await caches.keys()) if (key.startsWith('mdu-') && key !== CACHE) await caches.delete(key); } catch { /* storage not available */ }
     await self.clients.claim();
   })());
 });
@@ -28,23 +28,37 @@ async function trim(cache) {
 
 const cacheable = (response) => response.ok && response.type === 'basic' && !response.redirected && !(response.headers.get('content-type') || '').includes('text/html');
 
-async function pageRequest(request) {
-  const cache = await caches.open(CACHE);
+/** Saving and reading copies is an extra: a full or broken browser storage must never stop a page or file from opening. */
+async function save(request, copy) {
   try {
-    const response = await fetch(request);
-    if (response.ok && response.type === 'basic' && !response.redirected) { await cache.put(request, response.clone()); trim(cache); }
-    return response;
-  } catch {
-    return (await cache.match(request)) || (await cache.match('/')) || Response.error();
-  }
+    const cache = await caches.open(CACHE);
+    await cache.put(request, copy);
+    await trim(cache);
+  } catch { /* no copy this time */ }
 }
 
-async function fileRequest(request) {
-  const cache = await caches.open(CACHE);
-  const saved = await cache.match(request);
+async function findSaved(request) {
+  try { return await (await caches.open(CACHE)).match(request); } catch { return undefined; }
+}
+
+async function pageRequest(event) {
+  const { request } = event;
+  let response;
+  try {
+    response = await fetch(request);
+  } catch {
+    return (await findSaved(request)) || (await findSaved('/')) || Response.error();
+  }
+  if (response.ok && response.type === 'basic' && !response.redirected) event.waitUntil(save(request, response.clone()));
+  return response;
+}
+
+async function fileRequest(event) {
+  const { request } = event;
+  const saved = await findSaved(request);
   if (saved) return saved;
   const response = await fetch(request);
-  if (cacheable(response)) { await cache.put(request, response.clone()); trim(cache); }
+  if (cacheable(response)) event.waitUntil(save(request, response.clone()));
   return response;
 }
 
@@ -53,6 +67,6 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || request.headers.has('range')) return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || SKIP.test(url.pathname)) return;
-  if (request.mode === 'navigate') event.respondWith(pageRequest(request));
-  else if (STATIC.test(url.pathname)) event.respondWith(fileRequest(request));
+  if (request.mode === 'navigate') event.respondWith(pageRequest(event));
+  else if (STATIC.test(url.pathname)) event.respondWith(fileRequest(event));
 });
