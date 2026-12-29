@@ -21,8 +21,8 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-29',
     path: '/whatsapp-chat-to-pdf',
     tool: 'WhatsApp Chat to PDF',
-    title: 'A numbered record, searchable text and an Excel copy',
-    summary: 'A new starter makes a record for a lawyer or an office: a cover page with the file\'s fingerprint, a number and exact time on every message, and a list of photos and files. You can now search and copy the text in the PDF, save the chat as Excel, and save very long chats in parts.',
+    title: 'Simpler to use, searchable, and a record for offices',
+    summary: 'Three looks to pick from: like the app, less paper, or a numbered record with a cover page for a lawyer or office. Scroll a bigger preview, search and copy the text in the PDF, save the chat as Excel, and save very long chats in parts.',
   },
   {
     date: '2026-12-25',

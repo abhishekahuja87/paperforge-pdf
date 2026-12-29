@@ -6,12 +6,12 @@
     "Android: chat → ⋮ → More → Export chat. iPhone: chat → name → Export chat. Include media for photos."
    ],
    [
-    "Pick a starter and add the file",
-    "Memory book for a keepsake, Legal or office record for numbered messages. Then choose your file."
+    "Choose the file and a look",
+    "Original app look for a copy like WhatsApp, Save paper and ink for small plain text, or Legal or office record."
    ],
    [
     "Choose what to include",
-    "Pick the dates and people, or keep only messages with a word. The preview updates as you go."
+    "Pick dates, people or a word if you want only part of the chat. Scroll the preview to see every page."
    ],
    [
     "Make the PDF and save it",
@@ -50,7 +50,7 @@
     ],
     [
      "Can I include photos?",
-     "Yes, if you export with Include media and pick the zip file itself. Up to 200 photos from the chosen messages are shown in one PDF, in the chat bubbles and in the plain record. If there are more, the page tells you how many were left out, and a shorter date range brings them in."
+     "Yes, if you export with Include media and pick the zip file itself. Up to 200 photos from the chosen messages are shown in one PDF, in every look. If there are more, the page tells you how many were left out, and a shorter date range brings them in."
     ],
     [
      "The dates look wrong. What should I do?",
@@ -58,7 +58,7 @@
     ],
     [
      "Can I print only part of a chat?",
-     "Yes. Set a From date and To date, hide people you do not want, or keep only the messages that contain a word. The preview and the page count update straight away, and you can also drop system notes, deleted messages and photo notes."
+     "Yes. Set a From date and To date, keep only the messages that contain a word, and in a group untick people you do not want. The preview and the page count update straight away."
     ],
     [
      "Can I hide phone numbers before I share the PDF?",
@@ -106,8 +106,8 @@
     {
      "heading": "Getting a good result",
      "paragraphs": [
-      "Export the chat with Include media if you want photos, and pick the zip itself. For a printed record, use the Plain record starter, which shows every message with its time. For a keepsake, use Memory book, which adds a summary page and shows photos in bubbles.",
-      "If a chat is long, set a date range and make one PDF for each year or trip. Turn on Hide phone numbers when the PDF will be shared with someone else, and look through the preview first, because the tool cannot tell which other details in a message are private."
+      "Export the chat with Include media if you want photos, and pick the zip itself. Original app look shows chat bubbles with times and photos. Save paper and ink turns the same messages into small black text, which takes far fewer pages.",
+      "If a chat is long, set a date range and make one PDF for each year or trip. Turn on Hide phone numbers under More options when you will share the PDF, and look through the preview first, because the tool cannot tell which other details in a message are private."
      ]
     },
     {

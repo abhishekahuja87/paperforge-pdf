@@ -77,8 +77,10 @@ function paletteBytes(): Uint8Array {
 async function flatPicture(canvas: HTMLCanvasElement): Promise<FlatPicture | null> {
   if (typeof CompressionStream === 'undefined') return null;
   const { width, height } = canvas, { data } = canvas.getContext('2d')!.getImageData(0, 0, width, height);
-  const codes = new Uint8Array(width * height); let colour = false;
+  // Most of a page is white paper, so those dots are filled in first and skipped below.
+  const dots = new Uint32Array(data.buffer), codes = new Uint8Array(width * height).fill(GREYS - 1); let colour = false;
   for (let n = 0, at = 0; n < codes.length; n += 1, at += 4) {
+    if (dots[n] === 0xffffffff) continue;
     const r = data[at]!, g = data[at + 1]!, b = data[at + 2]!;
     if (Math.max(r, g, b) - Math.min(r, g, b) > 40) { codes[n] = GREYS + Math.round(r / 51) * CUBE * CUBE + Math.round(g / 51) * CUBE + Math.round(b / 51); colour = true; }
     else codes[n] = Math.round((r * 0.3 + g * 0.59 + b * 0.11) / 17);
@@ -86,7 +88,7 @@ async function flatPicture(canvas: HTMLCanvasElement): Promise<FlatPicture | nul
   let raw = codes;
   if (!colour) {
     const row = Math.ceil(width / 2); raw = new Uint8Array(row * height);
-    for (let y = 0; y < height; y += 1) for (let x = 0; x < width; x += 1) raw[y * row + (x >> 1)]! |= codes[y * width + x]! << (x % 2 === 0 ? 4 : 0);
+    for (let y = 0; y < height; y += 1) for (let x = 0, at = y * width; x < width; x += 2) raw[y * row + (x >> 1)] = (codes[at + x]! << 4) | (x + 1 < width ? codes[at + x + 1]! : 0);
   }
   const squeezed = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
   return { data: squeezed, bits: colour ? 8 : 4, palette: colour ? paletteBytes() : null };
