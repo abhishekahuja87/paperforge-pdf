@@ -45,12 +45,13 @@ async function check(mode) {
   const base = `http://localhost:${server.address().port}/`;
   const profile = mkdtempSync(join(tmpdir(), 'mdu-'));
   const chrome = spawn(chromePath, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+  process.on('exit', () => chrome.kill());
   const gone = new Promise((resolve) => chrome.on('exit', resolve));
   const problems = [];
   try {
     const portFile = join(profile, 'DevToolsActivePort');
     let port = '';
-    for (let tries = 0; tries < 60 && !port; tries += 1) {
+    for (let tries = 0; tries < 100 && !port; tries += 1) {
       await wait(250);
       try { port = readFileSync(portFile, 'utf8').split('\n')[0]; } catch { /* Chrome is still writing it */ }
     }
@@ -61,6 +62,7 @@ async function check(mode) {
     const waiting = new Map();
     let id = 0;
     socket.onmessage = ({ data }) => { const message = JSON.parse(data); waiting.get(message.id)?.(message.result ?? message); };
+    socket.onclose = () => { for (const answer of waiting.values()) answer({}); };
     const send = (method, params = {}) => new Promise((resolve) => { id += 1; waiting.set(id, resolve); socket.send(JSON.stringify({ id, method, params })); });
     const run = async (expression) => (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.value;
     /** Opens a page, waits until it is drawn and returns what is wrong with it, if anything. */
@@ -68,10 +70,10 @@ async function check(mode) {
       const { errorText } = await send('Page.navigate', { url: base + name });
       if (errorText) return errorText;
       let seen = {};
-      for (let tries = 0; tries < 40; tries += 1) {
+      for (let tries = 0; tries < 80; tries += 1) {
         await wait(250);
         seen = await run("({ title: document.title, heading: document.querySelector('h1')?.textContent ?? '', worker: !!navigator.serviceWorker.controller })") ?? {};
-        if (seen.heading && (seen.worker || !needsWorker)) break;
+        if (seen.heading && seen.title && (seen.worker || !needsWorker)) break;
       }
       await wait(1500);
       seen.heading = await run("document.querySelector('h1')?.textContent ?? ''");
@@ -87,7 +89,8 @@ async function check(mode) {
       server.closeAllConnections();
     }
     for (const name of [...pages, pages[0]]) { const problem = await visit(name, true); if (problem) problems.push(`${name}: ${problem}`); }
-    await send('Browser.close');
+    void send('Browser.close'); // Chrome may be gone before it answers
+    await Promise.race([gone, wait(3000)]);
   } finally {
     server.close();
     chrome.kill();
@@ -99,7 +102,10 @@ async function check(mode) {
 
 let failed = false;
 const modes = ['normal', 'full', 'broken', 'offline'];
-const results = await Promise.all(modes.map((mode) => check(mode).catch((error) => [`the check itself stopped: ${error.message}`])));
+const results = [];
+const limited = (mode) => Promise.race([check(mode), wait(50000).then(() => { throw new Error('no answer for 50 seconds'); })]).catch((error) => [`the check itself stopped: ${error.message}`]);
+// Two at a time: four Chromes at once slow a busy computer down so much that good pages look broken.
+for (let n = 0; n < modes.length; n += 2) results.push(...await Promise.all(modes.slice(n, n + 2).map(limited)));
 modes.forEach((mode, n) => {
   if (results[n].length) failed = true;
   console.log(results[n].length ? `FAIL ${mode}: ${results[n].join('; ')}` : `ok   ${mode}: ${pages.join(', ')}`);

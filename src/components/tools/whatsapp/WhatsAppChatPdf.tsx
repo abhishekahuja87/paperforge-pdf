@@ -3,7 +3,6 @@ import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { Toggle } from '../../common/PanelKit';
 import { FileDropZone } from '../../common/FileDropZone';
-import { UploadNote } from '../../common/UploadNote';
 import { PdfFileBar } from '../../common/PdfFileBar';
 import { MainActionButton } from '../../common/MainActionButton';
 import { SaveResult } from '../../common/SaveResult';
@@ -246,7 +245,6 @@ const WhatsAppChat: React.FC = () => {
     <MediaStartCard>
       <FileDropZone accept=".txt,.zip,text/plain,application/zip" formatsLabel={ui.formats} showSample={false} disabled={busy} onFiles={(files) => { if (files[0]) void addFile(files[0]); }} onSample={() => void addSample()} sampleLabel={ui.useSample} />
       {message && !busy && <Note>{message}</Note>}
-      <UploadNote>{ui.uploadNote}</UploadNote>
       <StartGuide steps={{ title: ui.helpTitle, rows: ui.exportSteps, notes: ui.helpNotes }}><SamplePages /></StartGuide>
     </MediaStartCard>
   );

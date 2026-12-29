@@ -123,10 +123,9 @@
     "Legal or office record: numbered messages"
   ],
   "formats": "Text file (.txt) or zip (.zip) from WhatsApp",
-  "uploadNote": "Pick the zip if you want photos in the PDF, or the text file for words only. You see every page before you save.",
   "helpNotes": [
-    "No photos needed? Pick Without media: the file is smaller.",
-    "WhatsApp Web gives words only, without photos.",
+    "Want photos in the PDF? Choose the zip file here. The text file has words only.",
+    "No photos needed? Pick Without media: the file is smaller. WhatsApp Web always gives words only.",
     "No Export chat? Restricted chat or Advanced chat privacy is on for that chat."
   ],
   "which": "Which messages",

@@ -22,7 +22,7 @@ export const ENTRIES: SiteUpdate[] = [
     path: '/whatsapp-chat-to-pdf',
     tool: 'WhatsApp Chat to PDF',
     title: 'The how-to video has its own place',
-    summary: 'Watch the video now has its own heading beside the example pages, and on a phone it is a large picture, so you can find it and play it at once.',
+    summary: 'The video now has its own box beside the example pages, and on a phone it is a large picture, so you can find it and play it at once.',
   },
   {
     date: '2026-12-29',
