@@ -32,6 +32,7 @@ Every user-visible improvement needs an entry at the top of the list in `src/con
 - **One upload section for every file tool (29 Dec).** The start screen always looks like Merge PDF, from top to bottom: the shared `FileDropZone` (orange dashed box, "Choose a file or drop it here"), the sample as its underlined link (`onSample`, `sampleLabel`), then one `UploadNote` line. Say which files it takes in the box (`formatsLabel` when the automatic list is not clear, for example "Text file (.txt) or zip (.zip) from WhatsApp"). Help on getting the file and the video with pictures of the result go below that in the shared `StartGuide`. Never write your own Choose file button, sample button or upload box.
 - **Fields must not remember anything from a private file.** `ChoiceButtons`, `DateField` and the other shared fields save their value in this browser and in share links (`shareState.tsx`). Wrap a tool in `PrivateFields` when it saves its own choices or when a choice comes from the person's file (the people in a chat, the columns of a sheet).
 - A tool's start screen (before a file is chosen) sits inside the big surface card (`calcCard` in `CalcKit.tsx`, `MediaStartCard`, or the same `rounded-[1.75rem] … bg-[var(--theme-surface)]` classes), never a bare `FileDropZone` on the page background. When you fix one tool for either rule, check the rest of its category too.
+- **Saving in the browser is always an extra (29 Dec).** Storage can be full, broken or blocked. Never let a failed save (service worker cache, `localStorage`, IndexedDB) stop a page from opening or a tool from working: in `public/sw.js` answer first and save afterwards, and catch the error. `scripts/check-page-opens.mjs` tests this; run it for every tool and after any change to `public/sw.js`.
 - Never write `new Blob([bytes as BlobPart], ...)` by hand. Use `pdfBlob(bytes)` or `bytesToBlob(bytes, type)` from `src/lib/pdf/toBlob.ts`.
 - `usePersisted` reloads when its key changes, so a key must contain everything that makes the saved data different (for example the team count).
 - Every page that reuses one tool component for several routes must pass `key={page.path}`.
@@ -78,7 +79,8 @@ WhatsApp Chat to PDF (`/whatsapp-chat-to-pdf`, `components/tools/whatsapp/`) is 
 **F. Before the push**
 1. What's new, README, TESTING.md, search phrases, topic page row, sitemap.
 2. The full `pnpm run build`, `check-hub-coverage`, `check-page-text`, then the page itself at 1440x900, 1366x768 and 375px, and once with the internet off.
-3. The owner tests on localhost with a real file and says "push". After the merge: check the live page, set the videos to Public, ask Google to index the address.
+3. After the build, `node scripts/check-page-opens.mjs <tool>` (names without a slash, about 15 seconds, needs Chrome). It opens the page on a second visit, with full storage, with broken storage and offline, and fails when a page shows an error or the home page instead of itself. For a tool that saves something, also try it with storage full: the tool must still work, and only the saving may fail, with a plain message.
+4. The owner tests on localhost with a real file and says "push". After the merge: check the live page, set the videos to Public, ask Google to index the address.
 
 ## Before you open a PR for a tool page (the checklist that keeps being missed)
 
