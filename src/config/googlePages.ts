@@ -6,6 +6,7 @@
  *   - paid: rivals charge, need an account, add a mark or stop at a small limit, and ours does not; or
  *   - rare: we found no online tool that does the same job; or
  *   - better: ours is clearly a step or more better, and we can say in one line how; or
+ *   - shown: Google already shows it on the first page to many people (100 views or more), and the owner agreed; or
  *   - next: it is one of the next tools on the improvement list (research/PLAN.md).
  * A few views in Search Console are never a reason. Google, AI or the phone answering it is a reason to stay out.
  *
@@ -15,7 +16,7 @@
  * Never block a hidden page in robots.txt: Google must be able to read the page to see the tag.
  * `scripts/prerender-shell.mjs` writes the tags and the sitemap from this list and stops the build when it is wrong.
  */
-export type OpenReason = 'paid' | 'rare' | 'better' | 'next';
+export type OpenReason = 'paid' | 'rare' | 'better' | 'shown' | 'next';
 
 export const OPEN_TOOLS: Record<string, OpenReason> = {
   // The improvement list
@@ -24,6 +25,9 @@ export const OPEN_TOOLS: Record<string, OpenReason> = {
   '/make-pdf-fillable': 'next', // Dec 2026: two strong free rivals, needs its extra
   '/whatsapp-status-video-splitter': 'next', // Dec 2026: few web tools set length and size for every part
   '/pdf-booklet-maker': 'next', // Dec 2026: four free rivals, needs its extra
+
+  // Already on Google's first page (owner agreed, Dec 2026)
+  '/revision-planner-printable': 'shown', // 215 views at position 8 in three months
 
   // Paid, marked or limited elsewhere (Dec 2026)
   '/player-auction-board': 'paid', // PlayBid from ₹300, CricSmart from ₹999
