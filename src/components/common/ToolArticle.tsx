@@ -1,4 +1,5 @@
 import React, { useContext } from 'react';
+import { Check, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { siteConfig } from '../../config/site';
 import { useToolContent } from '../../locales/contentLoader';
@@ -22,16 +23,23 @@ function isSection(value: unknown): value is ArticleSection {
   return typeof heading === 'string' && Array.isArray(paragraphs) && paragraphs.every((item) => typeof item === 'string');
 }
 
+/** A cell that starts with Yes or No gets a tick or a cross, so the answer is seen before it is read. */
+const Cell: React.FC<{ text: string }> = ({ text }) => {
+  const answer = /^(Yes|No)(?=$|[,. ])/.exec(text)?.[1];
+  if (!answer) return <>{text}</>;
+  return <span className="inline-flex items-start gap-1.5">{answer === 'Yes' ? <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" /> : <X className="mt-1 h-3.5 w-3.5 shrink-0 text-red-700" aria-hidden="true" />}<span>{text}</span></span>;
+};
+
 /** The table of a section. On a phone each row becomes a small block, with the column name before each value. */
 export const SectionTable: React.FC<{ table?: ArticleTable }> = ({ table }) => (!table || !Array.isArray(table.rows) ? null : (
-  <table className="w-full text-left text-xs leading-5">
-    <thead className="hidden sm:table-header-group"><tr>{table.columns.map((name) => <th key={name} scope="col" className="border-b border-stone-300 py-1.5 pr-3 font-bold text-stone-900">{name}</th>)}</tr></thead>
+  <table className="w-full text-left text-[13px] leading-5">
+    <thead className="hidden sm:table-header-group"><tr>{table.columns.map((name) => <th key={name} scope="col" className="bg-stone-100 px-2.5 py-2 text-xs font-bold text-stone-900 first:rounded-l-lg last:rounded-r-lg">{name}</th>)}</tr></thead>
     <tbody>
       {table.rows.map((row) => (
         <tr key={row[0]} className="block border-b border-stone-200 py-2 last:border-0 sm:table-row sm:py-0">
           {row.map((cell, n) => (n === 0
-            ? <th key={n} scope="row" className="block font-semibold text-stone-900 sm:table-cell sm:py-1.5 sm:pr-3 sm:align-top">{cell}</th>
-            : <td key={n} className="block sm:table-cell sm:py-1.5 sm:pr-3 sm:align-top"><span className="font-semibold text-stone-700 sm:hidden">{table.columns[n]}: </span>{cell}</td>))}
+            ? <th key={n} scope="row" className="block font-semibold text-stone-900 sm:table-cell sm:px-2.5 sm:py-2 sm:align-top">{cell}</th>
+            : <td key={n} className="block sm:table-cell sm:px-2.5 sm:py-2 sm:align-top"><span className="font-semibold text-stone-700 sm:hidden">{table.columns[n]}: </span><Cell text={cell} /></td>))}
         </tr>
       ))}
     </tbody>

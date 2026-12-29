@@ -22,9 +22,16 @@ export interface Look { style: StyleId; size: SizeId; paper: PaperId; times: boo
 }
 export interface Photo { source: CanvasImageSource; width: number; height: number }
 
+/** What a photo or file note stands for. */
+export type NoteKind = 'photo' | 'video' | 'voice' | 'document';
+const kindOf = (file: string): NoteKind => (/\.(jpe?g|png|webp|gif|heic)$/i.test(file) ? 'photo' : /\.(mp4|3gp|mov|mkv|avi)$/i.test(file) ? 'video' : /\.(opus|ogg|mp3|m4a|aac|amr|wav)$/i.test(file) ? 'voice' : 'document');
+
+/** A page the person writes themselves, before or after the chat. */
+export interface OwnPage { heading: string; text: string; photo: Photo | null; atEnd: boolean; /** A small line that says the page is not from the chat, for records. */ footnote?: string }
+
 export interface Labels {
   photoAtEnd: string; photosHeading: string; photoCaption: string;
-  media: string; mediaWithName: string; deleted: string; page: string;
+  media: string; mediaWithName: string; noteKinds: Record<NoteKind, string>; deleted: string; page: string;
   summaryTitle: string; messages: string; days: string; busiest: string; people: string; range: string; edited: string; continued: string;
 }
 
@@ -39,10 +46,10 @@ type Op =
   | { t: 'photo'; x: number; y: number; w: number; h: number; photo: Photo }
   | { t: 'date'; y: number; h: number; text: string }
   | { t: 'system'; y: number; h: number; lines: string[] }
-  | { t: 'bubble'; y: number; h: number; right: boolean; w: number; name: string; color: string; lines: string[]; time: string; photo: Photo | null; photoW: number; photoH: number; italic: boolean; last: boolean; mine: boolean }
-  | { t: 'plain'; y: number; h: number; number: string; time: string; name: string; color: string; nameW: number; lines: string[]; italic: boolean; first: boolean };
+  | { t: 'bubble'; y: number; h: number; right: boolean; w: number; name: string; color: string; lines: string[]; time: string; photo: Photo | null; photoW: number; photoH: number; italic: boolean; last: boolean; mine: boolean; notes: number; noteKind: NoteKind }
+  | { t: 'plain'; y: number; h: number; number: string; time: string; name: string; color: string; nameW: number; lines: string[]; italic: boolean; first: boolean; notes: number; noteW: number; noteKind: NoteKind };
 
-export interface Page { ops: Op[]; summary: boolean; heading: boolean }
+export interface Page { ops: Op[]; summary: boolean; heading: boolean; /** Always white, whatever the look. */ white?: boolean }
 export interface Built { tooLong: boolean; pages: Page[]; width: number; height: number; title: string; look: Look; labels: Labels; summary: Summary; rangeText: string;
   /** Words to mark in yellow, in lower case. */
   marks: string[] }
@@ -109,6 +116,7 @@ export interface BuildInput {
   photos: Map<string, Photo>;
   cover: Cover | null;
   files: FileList | null;
+  own?: OwnPage | null;
   /** Words to mark in yellow, in lower case. */
   marks?: string[];
   /** Stop laying out once this many pages are needed, so a huge chat does not freeze the page. */
@@ -133,10 +141,12 @@ export function buildPages(input: BuildInput): Built {
   let page: Page = { ops: [], summary: false, heading: false };
   let y = TOP;
   const fresh = () => { page = { ops: [], summary: false, heading: false }; pages.push(page); y = TOP; };
+  if (input.own && !input.own.atEnd) addOwn(ctx, pages, input.own, width, bottom);
   if (input.cover) addCover(ctx, pages, input.cover, input.title, width, bottom);
   if (look.summary) pages.push({ ops: [], summary: true, heading: false });
-  if (pages.length > 0) fresh();
-  else { pages.push(page); page.heading = true; y = TOP + 110; }
+  fresh();
+  // The cover and the summary already carry the title.
+  if (!input.cover && !look.summary) { page.heading = true; y = TOP + 110; }
 
   const maxBubble = Math.round((width - MARGIN * 2) * 0.74);
   const padX = Math.round(B * 0.75), padY = Math.round(B * 0.5);
@@ -171,7 +181,8 @@ export function buildPages(input: BuildInput): Built {
     const mine = look.style === 'bubbles' && input.me !== null && message.sender === input.me;
     const color = colorOf(message.sender ?? '');
     const showName = look.style === 'plain' || (group && !mine);
-    let text = message.kind === 'deleted' ? labels.deleted : message.kind === 'media' ? '' : body(message.text);
+    let text = message.kind === 'deleted' ? labels.deleted : body(message.text), note = '';
+    const noteKind: NoteKind = message.file ? kindOf(message.file) : 'document';
     const italic = message.kind === 'deleted';
     const picture = message.kind === 'media' && message.file ? photos.get(message.file) ?? null : null;
     const photo = look.photosAtEnd ? null : picture;
@@ -181,8 +192,7 @@ export function buildPages(input: BuildInput): Built {
         place = album.length + 1; albumPlace.set(message.file!, place);
         album.push({ photo: picture, caption: labels.photoCaption.replace('{n}', String(place)).replace('{name}', name).replace('{when}', `${formatDay(message.day, false)}, ${formatTime(message.minutes)}`) });
       }
-      const note = photo ? '' : place !== undefined ? labels.photoAtEnd.replace('{n}', String(place)) : message.file ? labels.mediaWithName.replace('{name}', message.file) : labels.media;
-      text = [note, body(message.text)].filter(Boolean).join('\n');
+      note = photo ? '' : place !== undefined ? labels.photoAtEnd.replace('{n}', String(place)) : message.file ? labels.mediaWithName.replace('{kind}', labels.noteKinds[noteKind]).replace('{name}', body(message.file)) : labels.media;
     }
     const clock = look.times ? formatTime(message.minutes, look.seconds ? message.seconds : null) : '';
     const number = look.numbers ? `#${message.number}` : '';
@@ -190,11 +200,16 @@ export function buildPages(input: BuildInput): Built {
     if (message.edited && plain) text = `${text} (${labels.edited})`;
     const time = plain ? clock : [number, message.edited ? labels.edited : '', clock].filter(Boolean).join('  ·  ');
 
+    // The note for a photo or file that is not on the page gets its own box with a small picture, so nobody reads it as a message.
+    const icon = noteIcon(B), noteSize = look.style === 'plain' ? B * 0.95 : B;
     if (look.style === 'bubbles') {
-      ctx.font = font(B);
       const inner = maxBubble - padX * 2;
-      const lines = text === '' ? [] : wrap(ctx, text, inner);
-      const widest = lines.reduce((max, line) => Math.max(max, ctx.measureText(line).width), 0);
+      ctx.font = font(noteSize, 700);
+      const noteLines = note ? wrap(ctx, note, inner - icon - B * 0.6) : [];
+      const noteWidest = noteLines.reduce((max, line) => Math.max(max, ctx.measureText(line).width + icon + B * 0.6), 0);
+      ctx.font = font(B);
+      const written = text === '' ? [] : wrap(ctx, text, inner), lines = [...noteLines, ...written];
+      const widest = written.reduce((max, line) => Math.max(max, ctx.measureText(line).width), noteWidest);
       ctx.font = font(B * 0.85, 700);
       const nameWidth = showName ? ctx.measureText(name).width : 0;
       ctx.font = font(B * 0.7);
@@ -203,13 +218,13 @@ export function buildPages(input: BuildInput): Built {
       if (photo) { photoW = Math.min(inner, 420); photoH = Math.round(photoW * photo.height / photo.width); if (photoH > 520) { photoH = 520; photoW = Math.round(photoH * photo.width / photo.height); } }
       const contentW = Math.max(widest, nameWidth, timeWidth + 8, photoW);
       const w = Math.min(maxBubble, Math.ceil(contentW) + padX * 2);
-      let remaining = lines.slice(); let first = true;
+      let remaining = lines.slice(); let first = true, notes = noteLines.length;
       for (;;) {
         const top = (first && showName ? nameH : 0) + (first && photo ? photoH + Math.round(B * 0.3) : 0);
         const need = padY * 2 + top + remaining.length * lineH + (time ? timeH : 0);
         const g = first ? gap : 0;
         if (y + g + need <= bottom) {
-          page.ops.push({ t: 'bubble', y: y + g, h: need, right: mine, w, name: first && showName ? name : '', color, lines: remaining, time, photo: first ? photo : null, photoW, photoH, italic, last: true, mine });
+          page.ops.push({ t: 'bubble', y: y + g, h: need, right: mine, w, name: first && showName ? name : '', color, lines: remaining, time, photo: first ? photo : null, photoW, photoH, italic, last: true, mine, notes, noteKind });
           y += g + need; break;
         }
         const avail = bottom - y - g - padY * 2 - top;
@@ -219,7 +234,8 @@ export function buildPages(input: BuildInput): Built {
         const take = Math.max(1, Math.min(fit, remaining.length));
         const chunk = remaining.splice(0, take);
         const h = padY * 2 + top + chunk.length * lineH;
-        page.ops.push({ t: 'bubble', y: y + g, h, right: mine, w: maxBubble, name: first && showName ? name : '', color, lines: chunk, time: '', photo: first ? photo : null, photoW, photoH, italic, last: false, mine });
+        page.ops.push({ t: 'bubble', y: y + g, h, right: mine, w: maxBubble, name: first && showName ? name : '', color, lines: chunk, time: '', photo: first ? photo : null, photoW, photoH, italic, last: false, mine, notes: Math.min(notes, chunk.length), noteKind });
+        notes = Math.max(0, notes - chunk.length);
         fresh(); first = false;
       }
     } else {
@@ -229,19 +245,23 @@ export function buildPages(input: BuildInput): Built {
       const roomW = width - MARGIN - textLeft;
       while (shown.length > 1 && ctx.measureText(`${shown}: `).width > roomW * 0.5) shown = `${shown.slice(0, -2)}…`;
       const nameW = Math.ceil(ctx.measureText(`${shown}: `).width);
+      ctx.font = font(noteSize, 700);
+      const noteLines = note ? wrap(ctx, note, roomW - nameW - icon - B * 0.6) : [];
+      const noteW = noteLines.reduce((max, line) => Math.max(max, ctx.measureText(line).width + icon + B * 0.6), 0);
       ctx.font = font(B * 0.95, 400, italic);
       const caption = photo && message.file ? [message.file, text].filter(Boolean).join('\n') : text;
-      const lines = wrap(ctx, caption === '' ? ' ' : caption, roomW, nameW);
-      const remaining = lines.slice(); let first = true;
+      const lines = note ? [...noteLines, ...(caption === '' ? [] : wrap(ctx, caption, roomW))] : wrap(ctx, caption === '' ? ' ' : caption, roomW, nameW);
+      const remaining = lines.slice(); let first = true, notes = noteLines.length;
       const plainGap = sameRun ? Math.round(B * 0.2) : Math.round(B * 0.55);
       for (;;) {
         const need = remaining.length * lineH;
         const g = first ? plainGap : 0;
-        if (y + g + need <= bottom) { page.ops.push({ t: 'plain', y: y + g, h: need, number, time, name: first ? shown : '', color, nameW, lines: remaining, italic, first }); y += g + need; break; }
+        if (y + g + need <= bottom) { page.ops.push({ t: 'plain', y: y + g, h: need, number, time, name: first ? shown : '', color, nameW, lines: remaining, italic, first, notes, noteW, noteKind }); y += g + need; break; }
         const fit = Math.floor((bottom - y - g) / lineH);
         if (fit < 2 && y > TOP + 4) { fresh(); continue; }
         const chunk = remaining.splice(0, Math.max(1, Math.min(fit, remaining.length)));
-        page.ops.push({ t: 'plain', y: y + g, h: chunk.length * lineH, number, time, name: first ? shown : '', color, nameW, lines: chunk, italic, first });
+        page.ops.push({ t: 'plain', y: y + g, h: chunk.length * lineH, number, time, name: first ? shown : '', color, nameW, lines: chunk, italic, first, notes: Math.min(notes, chunk.length), noteW, noteKind });
+        notes = Math.max(0, notes - chunk.length);
         fresh(); first = false;
       }
       if (photo) {
@@ -259,12 +279,45 @@ export function buildPages(input: BuildInput): Built {
   if (pages.length > 1 && pages[pages.length - 1]!.ops.length === 0 && !pages[pages.length - 1]!.summary) pages.pop();
   if (album.length > 0 && !tooLong) addAlbum(ctx, pages, album, labels, width, bottom);
   if (input.files && !tooLong) addFileList(ctx, pages, input.files, labels.continued, width, bottom);
+  if (input.own?.atEnd && !tooLong) addOwn(ctx, pages, input.own, width, bottom);
   return { tooLong, pages, width, height, title: input.title, look, labels, summary: input.summary, rangeText, marks: input.marks ?? [] };
 }
 
 const numberWidth = (look: Look, B: number) => (look.numbers ? Math.round(B * 3.4) : 0);
 const timeWidth = (look: Look, B: number) => (look.times ? Math.round(B * (look.seconds ? 5.4 : 4.9)) : 0);
+const noteIcon = (B: number) => Math.round(B * 1.7);
 const INK = '#111827', SOFT = '#4b5563';
+
+/** The person's own page: a heading, their text and one picture. Long text runs on to more pages. */
+function addOwn(ctx: CanvasRenderingContext2D, pages: Page[], own: OwnPage, width: number, bottom: number): void {
+  let page: Page, y = 0;
+  const start = () => { page = { ops: [], summary: false, heading: false, white: true }; pages.push(page); y = TOP + 40; if (own.footnote) page.ops.push({ t: 'text', x: MARGIN, y: bottom + 22, text: fit(ctx, own.footnote, width - MARGIN * 2), size: 14, weight: 400, color: SOFT }); };
+  ctx.font = font(14); start();
+  const lines = (text: string, size: number, weight: number, step: number) => {
+    ctx.font = font(size, weight);
+    for (const line of wrap(ctx, text, width - MARGIN * 2)) { if (y > bottom - 10) { ctx.font = font(14); start(); ctx.font = font(size, weight); } if (line) page!.ops.push({ t: 'text', x: MARGIN, y, text: line, size, weight, color: INK }); y += step; }
+  };
+  if (own.heading.trim()) { lines(own.heading.trim(), 34, 700, 46); y += 12; }
+  if (own.text.trim()) lines(own.text.replace(/\s+$/, ''), 20, 400, 30);
+  if (own.photo) {
+    const scale = Math.min((width - MARGIN * 2) / own.photo.width, 620 / own.photo.height, 1.5), w = own.photo.width * scale, h = own.photo.height * scale;
+    if (y + h > bottom) { ctx.font = font(14); start(); }
+    page!.ops.push({ t: 'photo', x: MARGIN, y, w, h, photo: own.photo }); y += h;
+  }
+}
+
+/** The box behind a photo or file note, with a small drawing of what it is. */
+function paintNote(ctx: CanvasRenderingContext2D, kind: NoteKind, x: number, y: number, w: number, h: number, B: number): void {
+  ctx.fillStyle = '#e8edf3'; round(ctx, x, y, w, h, 6); ctx.fill();
+  ctx.lineWidth = 1.5; ctx.strokeStyle = '#64748b'; ctx.stroke();
+  const s = B * 0.95, left = x + B * 0.35, top = y + (Math.min(h, B * 1.38) - s) / 2;
+  ctx.fillStyle = '#334155'; ctx.strokeStyle = '#334155'; ctx.lineWidth = Math.max(1.3, B * 0.09);
+  ctx.beginPath();
+  if (kind === 'photo') { ctx.rect(left, top + s * 0.1, s, s * 0.8); ctx.moveTo(left, top + s * 0.8); ctx.lineTo(left + s * 0.35, top + s * 0.45); ctx.lineTo(left + s * 0.6, top + s * 0.7); ctx.lineTo(left + s * 0.75, top + s * 0.55); ctx.lineTo(left + s, top + s * 0.8); ctx.stroke(); }
+  else if (kind === 'video') { ctx.moveTo(left + s * 0.15, top); ctx.lineTo(left + s, top + s / 2); ctx.lineTo(left + s * 0.15, top + s); ctx.closePath(); ctx.fill(); }
+  else if (kind === 'voice') { [0.35, 0.9, 0.55, 1, 0.4].forEach((tall, n) => { ctx.moveTo(left + s * (0.1 + n * 0.2), top + s * (0.5 - tall / 2)); ctx.lineTo(left + s * (0.1 + n * 0.2), top + s * (0.5 + tall / 2)); }); ctx.stroke(); }
+  else { ctx.moveTo(left + s * 0.15, top); ctx.lineTo(left + s * 0.6, top); ctx.lineTo(left + s * 0.85, top + s * 0.28); ctx.lineTo(left + s * 0.85, top + s); ctx.lineTo(left + s * 0.15, top + s); ctx.closePath(); ctx.moveTo(left + s * 0.32, top + s * 0.55); ctx.lineTo(left + s * 0.68, top + s * 0.55); ctx.moveTo(left + s * 0.32, top + s * 0.76); ctx.lineTo(left + s * 0.68, top + s * 0.76); ctx.stroke(); }
+}
 
 /** The cover page: what file this is, its fingerprint, and what was kept or left out. */
 function addCover(ctx: CanvasRenderingContext2D, pages: Page[], cover: Cover, title: string, width: number, bottom: number): void {
@@ -343,7 +396,7 @@ export function paintPage(ctx: CanvasRenderingContext2D, built: Built, index: nu
   const B = BASE[look.size], page = built.pages[index]!;
   const bubbles = look.style === 'bubbles';
   const lineH = Math.round(B * 1.38);
-  const sheet = page.ops.length > 0 && page.ops.every((op) => op.t === 'text' || op.t === 'rule' || op.t === 'photo') && page.ops.some((op) => op.t === 'text');
+  const sheet = page.white || page.ops.length > 0 && page.ops.every((op) => op.t === 'text' || op.t === 'rule' || op.t === 'photo') && page.ops.some((op) => op.t === 'text');
   ctx.fillStyle = bubbles && !sheet ? '#efeae2' : '#ffffff'; ctx.fillRect(0, 0, built.width, built.height);
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
   const ink = '#111827', soft = '#6b7280';
@@ -383,7 +436,8 @@ export function paintPage(ctx: CanvasRenderingContext2D, built: Built, index: nu
       if (op.name) { ctx.font = font(B * 0.85, 700); ctx.fillStyle = op.color; ctx.fillText(op.name, x + padX, cursor + nameH * 0.78); cursor += nameH; }
       if (op.photo) { ctx.save(); round(ctx, x + padX, cursor, op.photoW, op.photoH, 8); ctx.clip(); ctx.drawImage(op.photo.source, x + padX, cursor, op.photoW, op.photoH); ctx.restore(); cursor += op.photoH + Math.round(B * 0.3); }
       ctx.font = font(B, 400, op.italic); ctx.fillStyle = op.italic ? soft : ink;
-      op.lines.forEach((line, n) => write(ctx, built.marks, line, x + padX, cursor + lineH * (n + 0.74), B));
+      if (op.notes > 0) paintNote(ctx, op.noteKind, x + padX, cursor, op.w - padX * 2, lineH * op.notes, B);
+      op.lines.forEach((line, n) => { const note = n < op.notes; ctx.font = font(B, note ? 700 : 400, op.italic); ctx.fillStyle = op.italic ? soft : ink; write(ctx, built.marks, line, x + padX + (note ? noteIcon(B) : 0), cursor + lineH * (n + 0.74), B, note ? undefined : x + op.w - padX); });
       if (op.time) { ctx.font = font(B * 0.7); ctx.fillStyle = soft; ctx.textAlign = 'right'; ctx.fillText(op.time, x + op.w - padX, op.y + op.h - padY - timeH * 0.18); ctx.textAlign = 'left'; }
     } else {
       const numberW = numberWidth(look, B), left = MARGIN + numberW + timeWidth(look, B);
@@ -392,7 +446,8 @@ export function paintPage(ctx: CanvasRenderingContext2D, built: Built, index: nu
       if (op.time) { ctx.fillText(op.time, MARGIN + numberW, op.y + lineH * 0.72); }
       if (op.name) { ctx.font = font(B * 0.95, 700); ctx.fillStyle = ink; ctx.fillText(`${op.name}: `, left, op.y + lineH * 0.74); }
       ctx.font = font(B * 0.95, 400, op.italic); ctx.fillStyle = op.italic ? soft : ink;
-      op.lines.forEach((line, n) => write(ctx, built.marks, line, left + (n === 0 && op.name ? op.nameW : 0), op.y + lineH * (n + 0.74), B * 0.95));
+      if (op.notes > 0) paintNote(ctx, op.noteKind, left + op.nameW, op.y + 1, op.noteW, lineH * op.notes - 2, B);
+      op.lines.forEach((line, n) => { const note = n < op.notes; ctx.font = font(B * 0.95, note ? 700 : 400, op.italic); ctx.fillStyle = op.italic ? soft : ink; write(ctx, built.marks, line, left + (note ? op.nameW + noteIcon(B) : n === 0 && op.name ? op.nameW : 0), op.y + lineH * (n + 0.74), B * 0.95); });
     }
   }
   if (look.pageNumbers) {
@@ -402,18 +457,24 @@ export function paintPage(ctx: CanvasRenderingContext2D, built: Built, index: nu
   }
 }
 
-/** Writes one line, with the marked words on yellow. */
-function write(ctx: CanvasRenderingContext2D, marks: string[], line: string, x: number, y: number, size: number): void {
+/** True for a line in Arabic, Urdu, Hebrew and other scripts written from right to left. */
+const RIGHT_TO_LEFT = /^[^\p{L}]*[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}]/u;
+
+/** Writes one line, with the marked words on yellow. A line written from right to left starts at the `right` edge when there is one. */
+function write(ctx: CanvasRenderingContext2D, marks: string[], line: string, x: number, y: number, size: number, right?: number): void {
+  const rtl = RIGHT_TO_LEFT.test(line), end = right ?? x + (rtl ? ctx.measureText(line).width : 0);
   if (marks.length > 0) {
     const lower = line.toLowerCase(), ink = ctx.fillStyle;
     ctx.fillStyle = '#ffff66';
     for (const word of marks) for (let at = lower.indexOf(word); at >= 0; at = lower.indexOf(word, at + word.length)) {
       const from = ctx.measureText(line.slice(0, at)).width;
-      ctx.fillRect(x + from - 1, y - size * 0.86, ctx.measureText(line.slice(0, at + word.length)).width - from + 2, size * 1.14);
+      const to = ctx.measureText(line.slice(0, at + word.length)).width;
+      ctx.fillRect((rtl ? end - to : x + from) - 1, y - size * 0.86, to - from + 2, size * 1.14);
     }
     ctx.fillStyle = ink;
   }
-  ctx.fillText(line, x, y);
+  if (!rtl) { ctx.fillText(line, x, y); return; }
+  ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillText(line, end, y); ctx.direction = 'ltr'; ctx.textAlign = 'left';
 }
 
 /** Shortens text with "…" so it is no wider than `width`. */

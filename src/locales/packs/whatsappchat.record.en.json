@@ -70,5 +70,7 @@
   "names": "Names",
   "namesHidden": "Replaced by Person 1, Person 2 and so on",
   "nameHidden": "Not shown, because names are hidden",
-  "marked": "Words marked in yellow"
+  "marked": "Words marked in yellow",
+  "ownPage": "Added page",
+  "ownPageText": "One page was written by the person who made this PDF. It is not part of the chat."
 }

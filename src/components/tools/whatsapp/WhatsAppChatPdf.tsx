@@ -1,4 +1,5 @@
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { Check } from 'lucide-react';
 import { Note } from '../../common/CalcKit';
 import { ChoiceButtons } from '../../common/FieldKit';
 import { Toggle } from '../../common/PanelKit';
@@ -21,8 +22,8 @@ import { StarterChoices, starterSummary } from '../../common/StarterChoices';
 import { SamplePages } from './SamplePages';
 import { ScrollPages } from './ScrollPages';
 import { sampleZip } from '../../../lib/whatsapp/sample';
-import { filterChat, groupChat, nameHider, parseChat, splitWords, summarise, type ChatMessage, type DateOrder, type OnlyId } from '../../../lib/whatsapp/parse';
-import { buildPages, type Built, type Labels, type Look, type Photo, type PaperId, type SizeId, type StyleId } from '../../../lib/whatsapp/layout';
+import { filterChat, groupChat, groupName, maskNumbers, nameHider, parseChat, splitWords, summarise, type ChatMessage, type DateOrder, type OnlyId } from '../../../lib/whatsapp/parse';
+import { buildPages, type Built, type Labels, type Look, type OwnPage, type Photo, type PaperId, type SizeId, type StyleId } from '../../../lib/whatsapp/layout';
 import { loadPhotos, makePdf, MAX_PHOTOS, PART_PAGES, type SharpnessId } from '../../../lib/whatsapp/make';
 import { looksLikeZip, openZip, type ZipArchive } from '../../../lib/whatsapp/zip';
 import { forgetRemembered, PrivateFields } from '../../../lib/shareState';
@@ -31,7 +32,7 @@ import { joinSummary, labelOf } from '../../../lib/ui/summary';
 import { MediaLayout, MediaPanel, MediaStartCard, mediaSecond } from '../media/MediaLayout';
 import { inputClass } from '../../common/styles';
 
-const STORAGE_KEY = 'mdu_whatsapp_pdf_v3';
+const STORAGE_KEY = 'mdu_whatsapp_pdf_v4';
 const MAX_PAGES = 6000;
 
 type StarterId = 'original' | 'ink' | 'legal';
@@ -39,14 +40,14 @@ type FilesId = 'inline' | 'end' | 'names' | 'none';
 type SplitId = 'one' | 'month' | 'year';
 const STARTER_IDS: StarterId[] = ['original', 'ink', 'legal'];
 
-/** Everything a starter fills in. A starter shows as chosen only while all of these still match it. */
+/** Everything a look fills in. The look decides the style and stays chosen; the person can change the rest on top of it. */
 interface Fields { style: StyleId; size: SizeId; files: FilesId; times: boolean; seconds: boolean; numbers: boolean; pageNumbers: boolean; deleted: boolean; calls: boolean; system: boolean; cover: boolean; summary: boolean; attachments: boolean }
-interface Saved extends Fields { paper: PaperId; hideNumbers: boolean; hideNames: boolean; split: SplitId; sharpness: SharpnessId }
+interface Saved extends Fields { starter: StarterId; paper: PaperId; hideNumbers: boolean; hideNames: boolean; split: SplitId; sharpness: SharpnessId }
 const fieldsOf = (id: StarterId): Fields => {
   const { style, size, files, times, seconds, numbers, pageNumbers, deleted, calls, system, cover, summary, attachments } = examples[id];
   return { style: style as StyleId, size: size as SizeId, files: files as FilesId, times, seconds, numbers, pageNumbers, deleted, calls, system, cover, summary, attachments };
 };
-const DEFAULTS: Saved = { ...fieldsOf('original'), paper: 'a4', hideNumbers: false, hideNames: false, split: 'one', sharpness: 'standard' };
+const DEFAULTS: Saved = { ...fieldsOf('original'), starter: 'original', paper: 'a4', hideNumbers: false, hideNames: false, split: 'one', sharpness: 'standard' };
 const FIELD_NAMES = Object.keys(fieldsOf('original')) as (keyof Fields)[];
 const names = <T extends Record<string, string>>(map: T) => (Object.keys(map) as (keyof T & string)[]).map((value) => ({ value, label: map[value]! }));
 const subTitle = 'mb-1.5 text-xs font-semibold text-slate-700';
@@ -54,9 +55,20 @@ const subTitle = 'mb-1.5 text-xs font-semibold text-slate-700';
 function load(): Saved {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Partial<Saved> | null;
-    if (raw && typeof raw.files === 'string') return { ...DEFAULTS, ...raw };
+    if (raw && STARTER_IDS.includes(raw.starter!)) return { ...DEFAULTS, ...raw, style: fieldsOf(raw.starter!).style };
   } catch { /* nothing saved or storage blocked */ }
   return DEFAULTS;
+}
+
+interface Own { on: boolean; heading: string; text: string; photo: Photo | null; atEnd: boolean }
+const NO_PAGE: Own = { on: false, heading: '', text: '', photo: null, atEnd: false };
+
+/** A picture for the person's own page, small enough to keep memory low. */
+async function readPicture(file: File): Promise<Photo> {
+  const bitmap = await createImageBitmap(file), scale = Math.min(1, 1400 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(bitmap.width * scale)); canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height); bitmap.close();
+  return { source: canvas, width: canvas.width, height: canvas.height };
 }
 
 interface Source { name: string; text: string; zip: ZipArchive | null; size: number; hash: string | null }
@@ -91,7 +103,10 @@ const WhatsAppChat: React.FC = () => {
   const [meChoice, setMeChoice] = useState<string | undefined>(undefined);
   const [wordMode, setWordMode] = useState<'only' | 'mark'>('only');
   const [only, setOnly] = useState<OnlyId>('all');
-  const [titleText, setTitleText] = useState('');
+  /** Null while the title is the one found in the chat. */
+  const [titleText, setTitleText] = useState<string | null>(null);
+  const [own, setOwn] = useState<Own>(NO_PAGE);
+  const [ownNote, setOwnNote] = useState('');
   const [photos, setPhotos] = useState<Map<string, Photo>>(new Map());
   const [loadingPhotos, setLoadingPhotos] = useState(false);
   const [page, setPage] = useState(0);
@@ -101,13 +116,16 @@ const WhatsAppChat: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState({ file: 0, page: 0, total: 1 });
   const cancelled = useRef(false);
+  const picture = useRef<HTMLInputElement>(null);
   const output = useResultFile();
-  const deferredSearch = useDeferredValue(search);
+  const deferredSearch = useDeferredValue(search), deferredTitle = useDeferredValue(titleText), deferredOwn = useDeferredValue(own);
 
   useEffect(() => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch { /* storage blocked */ } }, [saved]);
   useEffect(() => () => { cancelled.current = true; }, []);
+  // Everything the PDF and Excel need is fetched once the page is open, so the tool keeps working with the internet off.
+  useEffect(() => { const timer = setTimeout(() => { void Promise.all([import('pdf-lib'), import('jszip'), import('../../../lib/whatsapp/textLayer')]).catch(() => undefined); }, 1500); return () => clearTimeout(timer); }, []);
   // Older versions kept their choices, and in one case a name from the chat, under these names.
-  useEffect(() => { forgetRemembered('/whatsapp-chat-to-pdf'); try { ['mdu_whatsapp_pdf_v1', 'mdu_whatsapp_pdf_v2'].forEach((name) => localStorage.removeItem(name)); } catch { /* storage blocked */ } }, []);
+  useEffect(() => { forgetRemembered('/whatsapp-chat-to-pdf'); try { ['mdu_whatsapp_pdf_v1', 'mdu_whatsapp_pdf_v2', 'mdu_whatsapp_pdf_v3'].forEach((name) => localStorage.removeItem(name)); } catch { /* storage blocked */ } }, []);
 
   const chat = useMemo(() => (source ? parseChat(source.text, orderChoice ?? undefined) : null), [source, orderChoice]);
   const marks = useMemo(() => (wordMode === 'mark' ? splitWords(deferredSearch) : []), [wordMode, deferredSearch]);
@@ -131,38 +149,41 @@ const WhatsAppChat: React.FC = () => {
   }, [wantPhotos, source, current]);
 
   const senders = useMemo(() => chat?.senders ?? [], [chat]);
-  const nameMatch = source ? /WhatsApp Chat (?:with|-) (.+?)(?:\.(?:txt|zip))?$/i.exec(source.name) : null;
+  const nameMatch = source ? /WhatsApp Chat (?:with|-) (.+?)(?: ?\(\d+\))?(?:\.(?:txt|zip))?$/i.exec(source.name) : null;
   // In a chat of two, the file is named after the other person, so the remaining one is the person who exported it.
   const other = nameMatch?.[1]?.trim();
   const guess = senders.length === 2 && other && senders.includes(other) ? senders.find((name) => name !== other)! : senders[0] ?? null;
   const me = meChoice === undefined ? guess : meChoice || null;
   const hideNames = useMemo(() => (saved.hideNames ? nameHider(senders, ui.person) : null), [saved.hideNames, senders]);
-  const autoTitle = nameMatch && !hideNames ? ui.titleWith.replace('{name}', nameMatch[1]!.trim()) : ui.defaultTitle;
-  const title = titleText.trim() || autoTitle;
+  // The name comes from the file, then from the group's own notes, then from the two people in the chat.
+  const chatName = useMemo(() => other ?? (chat && groupName(chat)) ?? (senders.length === 2 ? senders.join(', ') : null), [other, chat, senders]);
+  const autoTitle = chatName && !hideNames ? ui.titleWith.replace('{name}', saved.hideNumbers ? maskNumbers(chatName) : chatName) : ui.defaultTitle;
+  const title = deferredTitle?.trim() || autoTitle;
+  const ownPage: OwnPage | null = useMemo(() => (deferredOwn.on && (deferredOwn.heading.trim() || deferredOwn.text.trim() || deferredOwn.photo) ? { ...deferredOwn, footnote: saved.cover ? ui.ownFoot : undefined } : null), [deferredOwn, saved.cover]);
   const look: Look = useMemo(() => ({ style: saved.style, size: saved.size, paper: saved.paper, times: saved.times, seconds: saved.seconds, numbers: saved.numbers, pageNumbers: saved.pageNumbers, hideNumbers: saved.hideNumbers, summary: saved.summary, cover: saved.cover, attachments: saved.attachments, photosAtEnd: saved.files === 'end' }), [saved]);
   const groupLabel = (id: string) => (id.length === 7 ? new Date(Number(id.slice(0, 4)), Number(id.slice(5)) - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : id);
 
   /** The messages with names replaced, when that is on. */
   const plainNames = (messages: ChatMessage[]): ChatMessage[] => (hideNames ? messages.map((item) => ({ ...item, sender: item.sender && hideNames(item.sender), text: hideNames(item.text) })) : messages);
-  const recordOf = (messages: ChatMessage[], id: string): RecordInput => ({ chat: chat!, messages: plainNames(messages), filter, hideNumbers: saved.hideNumbers, numbers: saved.numbers, file: source!, hideNames, part: many && id ? groupLabel(id) : undefined, marked: marks.join(', ') });
+  const recordOf = (messages: ChatMessage[], id: string): RecordInput => ({ chat: chat!, messages: plainNames(messages), filter, hideNumbers: saved.hideNumbers, numbers: saved.numbers, file: source!, hideNames, part: many && id ? groupLabel(id) : undefined, marked: marks.join(', '), ownPage: !!ownPage });
   const pagesOf = (messages: ChatMessage[], id: string, pictures: Map<string, Photo>): Built => {
     const record = recordOf(messages, id);
     return buildPages({
-      messages: record.messages, summary: summarise(record.messages), title: many && id ? `${title}, ${groupLabel(id)}` : title, senders: hideNames ? senders.map(hideNames) : senders, me: me && hideNames ? hideNames(me) : me, look, labels, photos: pictures, marks, stopAt: MAX_PAGES,
+      messages: record.messages, summary: summarise(record.messages), title: many && id ? `${title}, ${groupLabel(id)}` : title, senders: hideNames ? senders.map(hideNames) : senders, me: me && hideNames ? hideNames(me) : me, look, labels, photos: pictures, marks, own: ownPage, stopAt: MAX_PAGES,
       cover: look.cover ? buildCover(record) : null, files: look.attachments ? buildFileList(record.messages, source!.zip, pictures, saved.hideNumbers) : null,
     });
   };
   const shownPhotos = useMemo(() => (wantPhotos ? photos : new Map<string, Photo>()), [wantPhotos, photos]);
   // Everything pagesOf reads is in the list below, so the pages are laid out again only when one of them changes.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const built = useMemo(() => (chat && source && current.length > 0 ? pagesOf(current, groups[groupShown]!.id, shownPhotos) : null), [chat, source, current, groups, groupShown, title, senders, me, look, marks, hideNames, shownPhotos]);
+  const built = useMemo(() => (chat && source && current.length > 0 ? pagesOf(current, groups[groupShown]!.id, shownPhotos) : null), [chat, source, current, groups, groupShown, title, senders, me, look, marks, hideNames, shownPhotos, ownPage]);
   const pages = built?.pages.length ?? 0;
   const parts = many ? 1 : Math.ceil(pages / PART_PAGES), partShown = many ? 0 : Math.min(part, Math.max(0, parts - 1));
   const partFrom = partShown * PART_PAGES, partTo = Math.min(pages, partFrom + PART_PAGES);
   const photoCount = useMemo(() => (wantPhotos ? new Set(current.filter((item) => item.file && IMAGE.test(item.file)).map((item) => item.file)).size : 0), [wantPhotos, current]);
   const stale = () => { output.clear(); setMessage(''); };
   const change = (patch: Partial<Saved>) => { stale(); setSaved((current) => ({ ...current, ...patch })); };
-  const resetChat = () => { setPhotos(new Map()); setPart(0); setHidden([]); setFrom(''); setTo(''); setSearch(''); setOnly('all'); setWordMode('only'); setMeChoice(undefined); setTitleText(''); setOrderChoice(null); stale(); };
+  const resetChat = () => { setPhotos(new Map()); setPart(0); setHidden([]); setFrom(''); setTo(''); setSearch(''); setOnly('all'); setWordMode('only'); setMeChoice(undefined); setTitleText(null); setOwn(NO_PAGE); setOwnNote(''); setOrderChoice(null); stale(); };
 
   const takeSource = (next: Source) => {
     const parsed = parseChat(next.text);
@@ -172,12 +193,15 @@ const WhatsAppChat: React.FC = () => {
   };
   const addFile = async (file: File) => { setMessage(''); try { takeSource(await readSource(file)); } catch (error) { setMessage((error as Error).message === 'zip' ? ui.zipNoChat : ui.readFailed); } };
   const addSample = async () => { setMessage(''); const text = examples.sample.join('\n'), blob = new Blob([text]); takeSource({ name: ui.sampleName, text, zip: sampleZip(), size: blob.size, hash: await fingerprint(blob) }); };
-  const applyStarter = (id: StarterId) => { setJump({ page: 0 }); change(fieldsOf(id)); };
-  const activeStarter = STARTER_IDS.find((id) => { const fields = fieldsOf(id); return FIELD_NAMES.every((name) => fields[name] === saved[name]); }) ?? '';
+  const applyStarter = (id: StarterId) => { setJump({ page: 0 }); change({ starter: id, ...fieldsOf(id) }); };
+  const base = fieldsOf(saved.starter), changed = FIELD_NAMES.filter((name) => base[name] !== saved[name]).length;
+  const starters = STARTERS.map((item) => (changed === 0 ? item : { ...item, hint: `${item.hint} ${changed === 1 ? ui.changedOne : ui.changedMany.replace('{n}', String(changed))}` }));
+  const changeOwn = (patch: Partial<Own>) => { stale(); setOwn((current) => ({ ...current, ...patch })); };
+  const addPicture = async (file: File) => { setOwnNote(''); try { changeOwn({ photo: await readPicture(file) }); } catch { setOwnNote(ui.ownPictureFailed); } };
   const toggle = (name: keyof Saved & keyof typeof ui) => <Toggle key={name} label={ui[name] as string} checked={saved[name] as boolean} onChange={(on) => change({ [name]: on })} />;
 
   const tooLong = !!built?.tooLong;
-  const key = JSON.stringify([filtered.length, filtered[0]?.day, look, title, me, shownPhotos.size, filter, marks, saved, partShown]);
+  const key = JSON.stringify([filtered.length, filtered[0]?.day, look, title, me, shownPhotos.size, filter, marks, saved, partShown, ownPage && [ownPage.heading, ownPage.text, ownPage.atEnd, ownPage.photo?.width, ownPage.photo?.height]]);
 
   const makeFile = async () => {
     if (!built || tooLong) return;
@@ -224,6 +248,9 @@ const WhatsAppChat: React.FC = () => {
       <FileDropZone accept=".txt,.zip,text/plain,application/zip" formatsLabel={ui.formats} showSample={false} disabled={busy} onFiles={(files) => { if (files[0]) void addFile(files[0]); }} onSample={() => void addSample()} sampleLabel={ui.useSample} />
       {message && !busy && <Note>{message}</Note>}
       <UploadNote>{ui.uploadNote}</UploadNote>
+      <ul className="grid gap-x-6 gap-y-2 rounded-xl border border-stone-200 bg-white p-4 sm:grid-cols-2 xl:grid-cols-4">
+        {ui.points.map(([title, text]) => <li key={title} className="flex items-start gap-2 text-xs text-stone-600"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" /><span><strong className="block text-stone-900">{title}</strong>{text}</span></li>)}
+      </ul>
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="rounded-xl border border-stone-200 bg-white p-4">
           <h2 className="text-sm font-bold text-stone-900">{ui.helpTitle}</h2>
@@ -247,8 +274,8 @@ const WhatsAppChat: React.FC = () => {
             <p className="mt-1.5 text-xs text-slate-600">{ui.dateOrderHint}</p>
           </div>
         )}
-        <MakerSection step={1} title={ui.start} summary={starterSummary(STARTERS, activeStarter)} openAlways openOnDesktop rememberAs="wa-1">
-          <StarterChoices starters={STARTERS} active={activeStarter} onPick={(id) => applyStarter(id as StarterId)} />
+        <MakerSection step={1} title={ui.start} summary={joinSummary(starterSummary(STARTERS, saved.starter), changed > 0 && ui.summaryChanged.replace('{n}', String(changed)))} openAlways openOnDesktop rememberAs="wa-1">
+          <StarterChoices starters={starters} active={saved.starter} onPick={(id) => applyStarter(id as StarterId)} />
         </MakerSection>
         <MakerSection step={2} title={ui.which} summary={joinSummary(from || to ? ui.summaryRange.replace('{from}', from || '…').replace('{to}', to || '…') : ui.summaryWhole, only !== 'all' && labelOf(ui.onlys, only), search.trim(), hidden.length > 0 && ui.summaryHidden.replace('{n}', String(hidden.length)))} openOnDesktop rememberAs="wa-2">
           <div className="space-y-3">
@@ -281,28 +308,49 @@ const WhatsAppChat: React.FC = () => {
             )}
           </div>
         </MakerSection>
-        <MakerSection step={3} title={ui.show} summary={joinSummary(labelOf(ui.styles, saved.style), labelOf(ui.fileModes, saved.files), saved.times && ui.times, saved.numbers && ui.numbers, saved.cover && ui.cover, saved.hideNumbers && ui.hideNumbers, saved.hideNames && ui.hideNames)} openOnDesktop rememberAs="wa-3">
+        <MakerSection step={3} title={ui.show} summary={joinSummary(labelOf(ui.fileModes, saved.files), saved.times && ui.times, saved.numbers && ui.numbers, saved.hideNumbers && ui.hideNumbers, saved.hideNames && ui.hideNames)} openOnDesktop rememberAs="wa-3">
           <div className="space-y-3">
-            <div className="flex flex-wrap gap-x-6 gap-y-3">
-              <div><p className={subTitle}>{ui.style}</p>
-                <ChoiceButtons label={ui.style} value={saved.style} onChange={(value) => change({ style: value as StyleId })} options={names(ui.styles)} /></div>
+            <p className="text-xs text-slate-500">{ui.showHint.replace('{look}', examples[saved.starter].label)}</p>
               <div><p className={subTitle}>{ui.files}</p>
                 <ChoiceButtons label={ui.files} value={saved.files} onChange={(value) => change({ files: value as FilesId })} options={names(ui.fileModes)} />
                 {!source.zip && <p className="mt-1.5 text-xs text-slate-500">{ui.filesHint.replace('{max}', String(MAX_PHOTOS))}</p>}</div>
-            </div>
-            <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-3">
               <div><p className={subTitle}>{ui.groupMessage}</p><div className="space-y-2">{toggle('times')}{toggle('seconds')}{toggle('numbers')}</div></div>
               <div><p className={subTitle}>{ui.groupAlso}</p><div className="space-y-2">{toggle('deleted')}{toggle('calls')}{toggle('system')}</div></div>
-              <div><p className={subTitle}>{ui.groupPages}</p><div className="space-y-2">{toggle('cover')}{toggle('summary')}{toggle('attachments')}{toggle('pageNumbers')}</div></div>
               <div><p className={subTitle}>{ui.groupPrivate}</p><div className="space-y-2">{toggle('hideNumbers')}{toggle('hideNames')}</div></div>
             </div>
             {(saved.hideNumbers || saved.hideNames) && <p className="text-xs text-slate-500">{ui.hideHint}</p>}
           </div>
         </MakerSection>
-        <MakerSection step={4} title={ui.pageFile} summary={joinSummary(labelOf(ui.splits, saved.split), labelOf(ui.sizes, saved.size), labelOf(ui.papers, saved.paper), labelOf(ui.qualities, saved.sharpness))} openOnDesktop rememberAs="wa-4">
+        <MakerSection step={4} title={ui.titlePages} summary={joinSummary(title, saved.cover && ui.cover, saved.summary && ui.summary, saved.attachments && ui.attachments, own.on && ui.summaryOwn)} openOnDesktop rememberAs="wa-5">
           <div className="space-y-3">
             <label className="block text-xs font-semibold text-slate-700">{ui.titleLabel}
-              <input type="text" value={titleText} maxLength={80} placeholder={autoTitle || ui.titlePlaceholder} onChange={(event) => { stale(); setTitleText(event.target.value); }} className={inputClass} /></label>
+              <input type="text" value={titleText ?? autoTitle} maxLength={80} placeholder={ui.titlePlaceholder} onChange={(event) => { stale(); setTitleText(event.target.value); }} onBlur={() => { if (titleText !== null && titleText.trim() === '') setTitleText(null); }} className={inputClass} /></label>
+            {titleText === null && chatName && !hideNames && <p className="text-xs text-slate-500">{ui.titleHint}</p>}
+            <div><p className={subTitle}>{ui.groupPages}</p>
+              <div className="flex flex-wrap gap-x-6 gap-y-2">{toggle('cover')}{toggle('summary')}{toggle('attachments')}<Toggle label={ui.own} checked={own.on} onChange={(on) => { setJump({ page: 0 }); changeOwn({ on }); }} /></div></div>
+            {own.on && (
+              <div className="space-y-3 rounded-lg border border-slate-200 p-3">
+                <label className="block text-xs font-semibold text-slate-700">{ui.ownHeading}
+                  <input type="text" value={own.heading} maxLength={120} placeholder={ui.ownHeadingPlaceholder} onChange={(event) => changeOwn({ heading: event.target.value })} className={inputClass} /></label>
+                <label className="block text-xs font-semibold text-slate-700">{ui.ownText}
+                  <textarea value={own.text} rows={5} maxLength={8000} placeholder={ui.ownTextPlaceholder} onChange={(event) => changeOwn({ text: event.target.value })} className={`${inputClass} py-2`} /></label>
+                <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+                  <div><p className={subTitle}>{ui.ownPlace}</p>
+                    <ChoiceButtons label={ui.ownPlace} value={own.atEnd ? 'last' : 'first'} onChange={(value) => changeOwn({ atEnd: value === 'last' })} options={names(ui.ownPlaces)} /></div>
+                  <div className="flex flex-wrap gap-2">
+                    <input ref={picture} type="file" accept="image/*" className="hidden" aria-label={ui.ownPicture} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void addPicture(file); }} />
+                    <button type="button" onClick={() => picture.current?.click()} className={mediaSecond}>{own.photo ? ui.ownPictureChange : ui.ownPicture}</button>
+                    {own.photo && <button type="button" onClick={() => changeOwn({ photo: null })} className={mediaSecond}>{ui.ownPictureRemove}</button>}
+                  </div>
+                </div>
+                {ownNote && <Note>{ownNote}</Note>}
+              </div>
+            )}
+          </div>
+        </MakerSection>
+        <MakerSection step={5} title={ui.pageFile} summary={joinSummary(labelOf(ui.splits, saved.split), labelOf(ui.sizes, saved.size), labelOf(ui.papers, saved.paper), labelOf(ui.qualities, saved.sharpness))} openOnDesktop rememberAs="wa-4">
+          <div className="space-y-3">
             <div className="flex flex-wrap gap-x-6 gap-y-3">
               <div><p className={subTitle}>{ui.split}</p>
                 <ChoiceButtons label={ui.split} value={saved.split} onChange={(value) => { setPart(0); setJump({ page: 0 }); change({ split: value as SplitId }); }} options={names(ui.splits)} /></div>
@@ -313,6 +361,7 @@ const WhatsAppChat: React.FC = () => {
               <div><p className={subTitle}>{ui.quality}</p>
                 <ChoiceButtons label={ui.quality} value={saved.sharpness} onChange={(value) => change({ sharpness: value as SharpnessId })} options={names(ui.qualities)} /></div>
             </div>
+            {toggle('pageNumbers')}
           </div>
         </MakerSection>
         <ToolNotes folded items={[ui.notSaved, ui.selectable]} />

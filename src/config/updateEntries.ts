@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-29',
+    path: '/app-demo-video-maker',
+    tool: 'Video makers',
+    title: 'Saved videos keep their true colours',
+    summary: 'On some computers a saved video came out too bright, with light colours washed out to white. The video makers now check for this and save the colours exactly as you see them in the preview.',
+  },
+  {
+    date: '2026-12-29',
     path: '/',
     tool: 'All tools',
     title: 'Every option is open on a computer',
@@ -28,8 +35,8 @@ export const ENTRIES: SiteUpdate[] = [
     date: '2026-12-29',
     path: '/whatsapp-chat-to-pdf',
     tool: 'WhatsApp Chat to PDF',
-    title: 'Three looks, word search, monthly PDFs and hidden names',
-    summary: 'Pick the app look, a paper saver, or a numbered record with a cover page for a lawyer or office. Find several words at once or mark them yellow, put photos in the chat or at the end, hide names and numbers, save one PDF for each month, or save to Excel. The preview is bigger and scrolls.',
+    title: 'Any language, your own page, word search and hidden names',
+    summary: 'Pick the app look, a paper saver, or a numbered record with a cover page for a lawyer or office. Add your own page, such as a note for your lawyer. Find several words at once or mark them yellow, see at a glance where a photo or file was, hide names and numbers, or save one PDF for each month. Works in any language, and nothing is uploaded.',
   },
   {
     date: '2026-12-25',

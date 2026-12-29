@@ -153,6 +153,8 @@ Every tool page uses the same few sizes, so buttons, fields and gaps line up and
 - **Header and page edges:** on every tool page the site header uses the page width, so the logo and the menu line up with the breadcrumb and the panel.
 
 - **Preview backdrop is white.** A page drawing sits on the white panel, centred in a box as tall as the preview. No grey (`bg-slate-100`) backdrop behind sheets. Video stages may stay dark.
+- **The Quick start leads (29 Dec).** What the person picks there is the main choice. Never offer the same choice again further down under another name (a look that means chat bubbles, then a "Style: chat bubbles" row). When the starters are looks, the picked look stays chosen while the person changes other options, which are extras on top; say how many were changed and that tapping the look again undoes them (see `WhatsAppChatPdf`).
+- **Fill in what the file already says (29 Dec).** A title or name found in the person's file goes into the field as real text they can change or delete, not as a grey placeholder.
 - **One Quick start, no second preset row.** When a tool gets a Quick start, fold any older "Quick presets" or "Ready decks" row into it and delete the old row. Two rows of ready-made choices in one tool is a mistake.
 - **Shared parts own their own Quick start.** When many tools share one part (the audio file tools share `FileTool` and `OutputQuickStart`), give the shared part the Quick start so every tool that uses it gets the same step. Starters for small tools live in `locales/packs/toolstarters.en.json`, one key per tool.
 - **Quick start is built the same way everywhere.** Use `StarterChoices` and `starterSummary` (`components/common/StarterChoices.tsx`). Starter labels, hints and values go in a text pack (`locales/packs/*.examples.en.json`, or `pdfstarters.en.json` for PDF tools), never inline. A starter sets every main choice; `activeStarter` is worked out from the current settings, so it shows as chosen only while they match, and the tool's default settings must match one starter so the page opens with one chosen. The label above the buttons is "Pick a starter".
@@ -175,6 +177,14 @@ Every tool page uses the same few sizes, so buttons, fields and gaps line up and
 ## Tool text is loaded one tool at a time
 
 Guide steps, questions and articles are not one big file. `src/locales/contentIndex.generated.ts` says which text files hold each tool's text, and a tool page loads only those. Never edit that file by hand and never import `locales/content.ts` or `locales/english.ts` from app code. After you add or change a text pack, run `node scripts/build-content-index.mjs` (`pnpm run dev` and `pnpm run build` do it for you). The build runs `scripts/check-content-split.mjs`, which fails when the loader and `content.ts` disagree. Read the text with `useToolContent` or `usePageGuideContent`, which always call React `use()`; do not add an early return that skips it.
+
+## Say what makes us different (29 Dec)
+
+- Say it on every tool page where it is true, in the title or subtitle, on the start card and in one question: nothing is uploaded, it works on the person's device, free, no sign-up. Say "works with the internet off" only after testing it on the built site.
+- Never name only English and Hindi when a tool handles any language: write "any language" and give a few examples from around the world. Test some scripts first, including a right-to-left one.
+- Lead with uses (lawyer, landlord, shop, teacher) and with what the tool does that others do not. State a fact about other sites only when it was checked, with the month.
+- Written help is short: about 6 sections and 8 questions, each answer at most three short sentences, no fact written twice. A long page is not a better page.
+- A how-to video is one more picture in the "What you will get" row: `HowToVideo` (`components/common/HowToVideo.tsx`), files in `public/videos` (`<tool>.jpg`, `<tool>-wide.mp4`, `<tool>-tall.mp4`, about 10 MB each at most; the file loads only when someone presses play). It shows the real website being used (pointer, clicks, typing, a real file in and a real result out), never still pictures; it reaches the result first, then the features, and ends on www.mydailyutils.in. Voices: Kokoro `am_michael` or `af_heart`, alternated. Use only sound we may publish.
 
 ## Pages that say something of their own
 

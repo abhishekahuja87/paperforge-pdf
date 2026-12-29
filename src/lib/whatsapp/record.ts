@@ -28,6 +28,8 @@ export interface RecordInput {
   part?: string;
   /** Words marked in yellow. */
   marked?: string;
+  /** True when the person added a page of their own. */
+  ownPage?: boolean;
 }
 
 const span = (messages: ChatMessage[]) => {
@@ -76,6 +78,7 @@ export function buildCover(input: RecordInput): Cover {
   if (hideNumbers) rows.push([words.phones, words.phonesHidden]);
   if (hideNames) rows.push([words.names, words.namesHidden]);
   if (input.marked) rows.push([words.marked, input.marked]);
+  if (input.ownPage) rows.push([words.ownPage, words.ownPageText]);
   return { heading: words.heading, rows, notes: [words.noteTimes, ...(input.numbers ? [words.noteNumbers] : []), words.noteProof] };
 }
 

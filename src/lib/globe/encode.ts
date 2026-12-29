@@ -15,6 +15,28 @@ export async function canEncodeOffline(width: number, height: number, fps: numbe
   return none;
 }
 
+const chosen = new Map<string, HardwareAcceleration>();
+
+/**
+ * Some graphics cards write colours in the full 0 to 255 range but do not say so in the video, so every player shows it too bright.
+ * One test frame tells: when that happens and the browser has its own (software) encoder, that one is used, because its colours are right.
+ */
+async function pickEncoder(config: VideoEncoderConfig): Promise<HardwareAcceleration> {
+  const key = `${config.codec} ${config.width}x${config.height}`, known = chosen.get(key); if (known) return known;
+  let answer: HardwareAcceleration = 'no-preference';
+  try {
+    let full = false;
+    const probe = new VideoEncoder({ output: (_, meta) => { if (meta?.decoderConfig?.colorSpace?.fullRange) full = true; }, error: () => undefined });
+    probe.configure(config);
+    const canvas = document.createElement('canvas'); canvas.width = config.width; canvas.height = config.height; canvas.getContext('2d')!.fillRect(0, 0, 1, 1);
+    const frame = new VideoFrame(canvas, { timestamp: 0 }); probe.encode(frame, { keyFrame: true }); frame.close();
+    await probe.flush(); probe.close();
+    if (full && (await VideoEncoder.isConfigSupported({ ...config, hardwareAcceleration: 'prefer-software' })).supported) answer = 'prefer-software';
+  } catch { /* the test did not work: carry on as the browser prefers */ }
+  chosen.set(key, answer);
+  return answer;
+}
+
 export interface EncodeJob {
   canvas: HTMLCanvasElement;
   codec: string;
@@ -52,7 +74,8 @@ export async function encodeOffline(job: EncodeJob): Promise<{ blob: Blob; frame
     },
     error: (error) => { failure = error instanceof Error ? error : new Error('Encoding failed.'); },
   });
-  encoder.configure({ codec: job.codec, width: canvas.width, height: canvas.height, bitrate: job.bitrate ?? videoBitrate(canvas.width, canvas.height, fps), framerate: fps, avc: { format: 'avc' }, latencyMode: 'quality', hardwareAcceleration: 'no-preference' });
+  const config: VideoEncoderConfig = { codec: job.codec, width: canvas.width, height: canvas.height, bitrate: job.bitrate ?? videoBitrate(canvas.width, canvas.height, fps), framerate: fps, avc: { format: 'avc' }, latencyMode: 'quality', hardwareAcceleration: 'no-preference' };
+  encoder.configure({ ...config, hardwareAcceleration: await pickEncoder(config) });
   try {
     for (let index = 0; index < total; index++) {
       if (job.signal.aborted) return null;

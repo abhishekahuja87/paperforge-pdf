@@ -6,6 +6,7 @@ import { buildPages, paintPage, RATIO, type Built, type SizeId, type StyleId } f
 import { buildCover, fingerprint } from '../../../lib/whatsapp/record';
 import { loadPhotos } from '../../../lib/whatsapp/make';
 import { sampleZip } from '../../../lib/whatsapp/sample';
+import { HowToVideo } from '../../common/HowToVideo';
 import type { Photo } from '../../../lib/whatsapp/layout';
 
 const PIXELS = 520;
@@ -41,13 +42,14 @@ export const SamplePages: React.FC = () => {
   return (
     <div>
       <h2 className="text-sm font-bold text-stone-900">{ui.looksAhead}</h2>
-      <div ref={box} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {ui.shots.map((label, n) => (
-          <figure key={label} className={n === 2 ? 'hidden sm:block' : ''}>
+      <div ref={box} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {ui.shots.map((label) => (
+          <figure key={label}>
             <canvas role="img" aria-label={label} width={PIXELS} height={Math.round(PIXELS * RATIO.a4)} className="h-auto w-full rounded-lg border border-slate-200 bg-white" />
             <figcaption className="mt-1.5 text-xs text-slate-600">{label}</figcaption>
           </figure>
         ))}
+        <HowToVideo name="whatsapp-chat-to-pdf" caption={ui.video} title={ui.videoOpen} length={ui.videoLength} />
       </div>
     </div>
   );

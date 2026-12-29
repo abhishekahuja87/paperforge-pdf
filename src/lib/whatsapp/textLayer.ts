@@ -85,6 +85,18 @@ export function addHiddenFont(doc: PDFDocument): HiddenFont {
   return { ref, extra, finish: () => context.assign(unicode, context.flateStream(toUnicode(extra))) };
 }
 
+const RTL = '\\p{Script=Arabic}\\p{Script=Hebrew}\\p{Script=Syriac}\\p{Script=Thaana}';
+const HAS_RTL = new RegExp(`[${RTL}]`, 'u'), STARTS_RTL = new RegExp(`^[^\\p{L}]*[${RTL}]`, 'u');
+/** Words written from right to left (with the spaces between them), words and numbers written from left to right, or one other character. */
+const RUNS = new RegExp(`[${RTL}](?:[${RTL}\\p{M}\\s]*[${RTL}\\p{M}])?|(?![${RTL}])[\\p{L}\\p{N}](?:[^${RTL}]*(?![${RTL}])[\\p{L}\\p{N}])?|[\\s\\S]`, 'gu');
+
+/** The characters in the order they stand on the page, from the left. PDF readers turn right-to-left words round again, so the text must be stored this way to be found and copied. */
+function asSeen(text: string): string {
+  if (!HAS_RTL.test(text)) return text;
+  const runs = (text.match(RUNS) ?? []).map((run) => (HAS_RTL.test(run) ? Array.from(run).reverse().join('') : run));
+  return (STARTS_RTL.test(text) ? runs.reverse() : runs).join('');
+}
+
 /** Puts the drawn lines on the page as text nobody sees. `scale` turns page units into points. */
 export function addHiddenText(doc: PDFDocument, page: PDFPage, font: HiddenFont, lines: DrawnText[], scale: number): void {
   const height = page.getHeight(), round = (n: number) => Number(n.toFixed(2));
@@ -92,7 +104,7 @@ export function addHiddenText(doc: PDFDocument, page: PDFPage, font: HiddenFont,
   for (const { text, x, y, width, size } of lines) {
     if (text.trim() === '' || width <= 0) continue;
     let hex = '', codes = 0;
-    for (const character of text) {
+    for (const character of asSeen(text)) {
       let code = character.codePointAt(0)!;
       if (code >= FIRST_EXTRA) {
         const known = font.extra.get(character) ?? FIRST_EXTRA + font.extra.size;

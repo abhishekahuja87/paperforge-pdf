@@ -57,7 +57,7 @@
   "tooLong": "This would be more than {max} pages. Choose a shorter date range, or turn off some message types, to make it smaller.",
   "part": "This chat is long, so it is saved in parts",
   "partName": "Part {n}: pages {from} to {to}",
-  "titleLabel": "Title on the first page",
+  "titleLabel": "Title",
   "titlePlaceholder": "For example Chat with Riya",
   "textSize": "Text size",
   "sizes": {
@@ -78,7 +78,7 @@
   "failed": "The PDF could not be made. Try a shorter date range, or Smaller file under Page and file.",
   "ready": "Your PDF is ready",
   "savePdf": "Save PDF",
-  "notSaved": "Your chat is not saved. Only your choices are remembered.",
+  "notSaved": "Your chat and your own page are not saved. Only your choices are remembered.",
   "selectable": "You can search and copy the text in the PDF.",
   "unread": "Messages left out because their date does not exist: {n}. Check the date order.",
   "sampleName": "WhatsApp Chat with Family trip (sample).txt",
@@ -90,8 +90,8 @@
   "summaryHidden": "{n} hidden",
   "looksAhead": "What you will get",
   "labels": {
-    "media": "Photo or file (not in the text export)",
-    "mediaWithName": "Photo or file: {name}",
+    "media": "Photo or file, not in the export",
+    "mediaWithName": "{kind}: {name}",
     "deleted": "This message was deleted",
     "page": "Page {n} of {total}",
     "summaryTitle": "Chat summary",
@@ -102,9 +102,15 @@
     "range": "{from} to {to}",
     "edited": "edited",
     "continued": "continued",
-    "photoAtEnd": "Photo {n}, on the photo pages at the end",
+    "photoAtEnd": "Photo {n}: see the photo pages at the end",
     "photosHeading": "Photos",
-    "photoCaption": "Photo {n}. {name}, {when}"
+    "photoCaption": "Photo {n}. {name}, {when}",
+    "noteKinds": {
+      "photo": "PHOTO",
+      "video": "VIDEO",
+      "voice": "VOICE",
+      "document": "FILE"
+    }
   },
   "me": "Which one is you?",
   "meNone": "Nobody",
@@ -142,11 +148,6 @@
     "media": "Only photos and files"
   },
   "show": "What to show",
-  "style": "Style",
-  "styles": {
-    "bubbles": "Chat bubbles",
-    "plain": "Plain lines"
-  },
   "files": "Photos and files",
   "fileModes": {
     "inline": "Photos in the chat",
@@ -170,7 +171,7 @@
   "attachments": "List of files",
   "hideNames": "Hide names",
   "hideHint": "Names become Person 1, Person 2. Read the pages before you share: a short name or nickname inside a message stays.",
-  "pageFile": "Page and file",
+  "pageFile": "Paper and saving",
   "split": "Save as",
   "splits": {
     "one": "One PDF",
@@ -188,5 +189,48 @@
   "makingMany": "Making PDF {file} of {files}, page {done} of {total}…",
   "readyMany": "Your {n} PDFs are ready in one zip",
   "saveZip": "Save ZIP",
-  "person": "Person {n}"
+  "person": "Person {n}",
+  "showHint": "{look} filled these in. Change any you like: the look stays.",
+  "changedOne": "1 change on top. Tap the look again to undo it.",
+  "changedMany": "{n} changes on top. Tap the look again to undo them.",
+  "summaryChanged": "{n} changed",
+  "titlePages": "Title and extra pages",
+  "titleHint": "Taken from the chat. Type over it to change it.",
+  "own": "Add my own page",
+  "ownHeading": "Heading of your page",
+  "ownHeadingPlaceholder": "For example: Note for my lawyer",
+  "ownText": "Your text",
+  "ownTextPlaceholder": "Why you are sending this chat, what to look at, your name and phone number…",
+  "ownPicture": "Add a picture",
+  "ownPictureChange": "Change the picture",
+  "ownPictureRemove": "Remove the picture",
+  "ownPictureFailed": "That picture could not be read. Try a JPG or PNG.",
+  "ownPlace": "Where it goes",
+  "ownPlaces": {
+    "first": "Before the chat",
+    "last": "After the chat"
+  },
+  "ownFoot": "Written by the person who made this PDF. Not part of the chat.",
+  "summaryOwn": "Your own page",
+  "video": "How it works",
+  "videoOpen": "Play the video: how to turn a WhatsApp chat into a PDF",
+  "videoLength": "0:57",
+  "points": [
+    [
+      "Nothing is uploaded",
+      "The PDF is made on your device. It works even with the internet off."
+    ],
+    [
+      "Any language",
+      "Hindi, Tamil, Arabic, Spanish, Chinese and more, with emoji."
+    ],
+    [
+      "Made for real use",
+      "Lawyer, landlord, office, shop, complaint or a family keepsake."
+    ],
+    [
+      "Free",
+      "No sign-up and no watermark on the pages."
+    ]
+  ]
 }

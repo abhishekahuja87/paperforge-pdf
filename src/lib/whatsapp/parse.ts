@@ -39,10 +39,14 @@ export interface Chat {
 
 interface Raw { a: number; b: number; c: number; hour: number; minute: number; second: number | null; mark: string; rest: string; lines: string[] }
 
-const HEADER = /^[‎‏﻿]*\[?(\d{1,4})[/.-](\d{1,2})[/.-](\d{1,4}),?[\s ]+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?[\s ]*([ap]\.?\s?m\.?)?(?:\][\s ]*|[\s ]-[\s ]+)(.*)$/i;
+const HEADER = /^[‎‏﻿]*\[?(\d{1,4})[/.-](\d{1,2})[/.-](\d{1,4}),?[\s ]+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?[\s ]*([ap]\.?\s?m\.?|[صم]|पूर्वाह्न|अपराह्न)?(?:\][\s ]*|[\s ]-[\s ]+)(.*)$/i;
 const MEDIA_LINE = /^(?:<media omitted>|<attached:\s*(.+?)>|(.+?)\s*\(file attached\)|(?:image|video|audio|sticker|gif|document|contact card|photo)\s+omitted|null)$/i;
 /** A call entry, such as "Missed voice call" or "Video call, 12 min". */
 const CALL = /^(?:missed |silenced )?(?:group )?(?:voice|video) call(?:$|[.,·]| at )/i;
+/** The same notes from a phone that is set to another language: a file name with a note in brackets after it, or "<some word: file name>". */
+const MEDIA_ANY = /^(?:<[^<>:]{2,40}:\s*([^<>]+\.(?:jpe?g|png|webp|gif|heic|mp4|3gp|mov|mkv|avi|opus|ogg|mp3|m4a|aac|amr|wav|pdf|docx?|xlsx?|pptx?|txt|csv|zip|apk|vcf))>|([^<>]+?\.(?:jpe?g|png|webp|gif|heic|mp4|3gp|mov|mkv|avi|opus|ogg|mp3|m4a|aac|amr|wav|pdf|docx?|xlsx?|pptx?|txt|csv|zip|apk|vcf))\s*\([^()]{3,40}\))$/i;
+/** "Media omitted" in Spanish, Portuguese, French, German, Italian, Dutch and Indonesian. */
+const OMITTED = /^<(?:multimedia omitido|archivo omitido|m[ií]dia oculta|ficheiro n[aã]o revelado|m[eé]dias omis|medien ausgeschlossen|media omessi|media weggelaten|media tidak disertakan)>$/i;
 const DELETED = /^(?:this message was deleted|you deleted this message|<this message was deleted>)\.?$/i;
 /** iPhone exports write this note as if the other person had sent it. */
 const ENCRYPTION_NOTE = /^messages (?:and calls |to this chat and calls |you send to this chat )?are (?:now )?(?:end-to-end encrypted|secured with end-to-end encryption)/i;
@@ -77,8 +81,8 @@ export function parseChat(text: string, order?: DateOrder): Chat {
     if (year < 100) year += 2000;
     if (month < 1 || month > 12 || day < 1 || day > 31) { unread += 1; continue; }
     let hour = raw.hour;
-    if (raw.mark.startsWith('p') && hour < 12) hour += 12;
-    if (raw.mark.startsWith('a') && hour === 12) hour = 0;
+    if (/^(?:p|م|अप)/.test(raw.mark) && hour < 12) hour += 12;
+    if (/^(?:a|ص|पू)/.test(raw.mark) && hour === 12) hour = 0;
     const body = clean([raw.rest, ...raw.lines].join('\n')).replace(/\n+$/, '');
     const split = /^([^:\n"]{1,60}?):[\s ]([\s\S]*)$/.exec(body);
     const note = !!split && ENCRYPTION_NOTE.test(split[2]!);
@@ -90,7 +94,7 @@ export function parseChat(text: string, order?: DateOrder): Chat {
     let file: string | undefined;
     if (sender !== null) {
       const first = content.split('\n')[0]!.trim();
-      const media = MEDIA_LINE.exec(first);
+      const media = MEDIA_LINE.exec(first) ?? MEDIA_ANY.exec(first) ?? OMITTED.exec(first);
       if (media) { kind = 'media'; file = (media[1] ?? media[2])?.trim(); content = content.split('\n').slice(1).join('\n'); }
       else if (kind === 'text' && DELETED.test(content.trim())) kind = 'deleted';
       if (!senders.includes(sender)) senders.push(sender);
@@ -98,6 +102,17 @@ export function parseChat(text: string, order?: DateOrder): Chat {
     messages.push({ day: `${year}-${pad(month)}-${pad(day)}`, number, minutes: hour * 60 + raw.minute, seconds: raw.second, edited, sender, text: content, kind, file });
   }
   return { messages, senders, order: used, ambiguous, unread };
+}
+
+/** The name of a group, from the notes WhatsApp writes when a group is made or renamed. The last one wins. Null when the chat has none. */
+export function groupName(chat: Chat): string | null {
+  let name: string | null = null;
+  for (const message of chat.messages) {
+    if (message.kind !== 'system') continue;
+    const found = /(?:created (?:the )?group|changed the (?:subject|group name)(?: from ["“].*["”])? to) ["“](.+?)["”]/i.exec(message.text);
+    if (found) name = found[1]!.trim();
+  }
+  return name;
 }
 
 export type OnlyId = 'all' | 'links' | 'media';
