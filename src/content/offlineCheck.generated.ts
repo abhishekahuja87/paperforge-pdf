@@ -3,7 +3,7 @@
  */
 export const OFFLINE_CHECK = {
   "checkedOn": "2026-12-29",
-  "filesScanned": 1062,
+  "filesScanned": 1063,
   "localOnly": [
     {
       "file": "public/sw.js",

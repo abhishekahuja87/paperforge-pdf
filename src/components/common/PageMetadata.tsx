@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { siteConfig } from '../../config/site';
+import { isOpenToGoogle } from '../../config/googlePages';
 import { pageTitle } from '../../lib/seo/pageTitle';
 
 interface PageMetadataProps {
   title: string;
   description: string;
-  /** Ask search engines not to index this page (used by the 404 page). */
+  /** Ask search engines not to index this page (used by the 404 page). Pages missing from config/googlePages.ts get it by themselves. */
   noindex?: boolean;
   /** schema.org data for this page, written as one JSON-LD script (see src/lib/structuredData.ts). */
   jsonLd?: unknown;
@@ -23,8 +24,9 @@ function setMetaContent(selector: string, content: string): void {
   element.content = content;
 }
 
-export const PageMetadata: React.FC<PageMetadataProps> = ({ title, description, noindex = false, jsonLd }) => {
+export const PageMetadata: React.FC<PageMetadataProps> = ({ title, description, noindex: askedNoindex = false, jsonLd }) => {
   const { pathname } = useLocation();
+  const noindex = askedNoindex || !isOpenToGoogle(pathname);
 
   useEffect(() => {
     const fullTitle = pageTitle(title, siteConfig.shortName);
@@ -68,11 +70,8 @@ export const PageMetadata: React.FC<PageMetadataProps> = ({ title, description, 
   }, [jsonLdText]);
 
   useEffect(() => {
-    if (!noindex) return undefined;
-    const robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
-    const previous = robots?.content ?? 'index, follow';
-    setMetaContent('meta[name="robots"]', 'noindex, follow');
-    return () => setMetaContent('meta[name="robots"]', previous);
+    // Always written, because the static page a visit starts on may carry the other value.
+    setMetaContent('meta[name="robots"]', noindex ? 'noindex, follow' : 'index, follow');
   }, [noindex]);
 
   return null;
