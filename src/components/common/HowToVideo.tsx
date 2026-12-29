@@ -5,7 +5,7 @@ import type { ToolVideo } from '../../config/toolVideos';
 import { LargeView } from './LargeView';
 
 /**
- * A short how-to video as one more picture in a row of page pictures: same shape, border and caption, with a play button.
+ * A short how-to video as a picture with a play button: the page shape beside the page pictures, the wide shape across a phone.
  * It plays from our YouTube channel in the whole window: the wide video on a computer, the Short on a phone.
  * Nothing is asked from YouTube until someone presses play; before that there is only our own small picture.
  */
@@ -17,7 +17,10 @@ export const HowToVideo: React.FC<{ video: ToolVideo }> = ({ video }) => {
     <figure>
       <button type="button" aria-label={t('startGuide.play', { title: video.title })} onClick={() => setShape(window.matchMedia('(min-width: 768px)').matches ? 'wide' : 'tall')}
         className="group relative block w-full overflow-hidden rounded-lg border border-slate-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">
-        <img src={`/videos/${video.name}.jpg`} alt="" width={420} height={594} loading="lazy" decoding="async" className="aspect-[210/297] h-auto w-full object-cover" />
+        <picture>
+          <source media="(max-width: 639px)" srcSet={`/videos/${video.name}-thumb.jpg`} />
+          <img src={`/videos/${video.name}.jpg`} alt="" width={420} height={594} loading="lazy" decoding="async" className="aspect-video h-auto w-full object-cover sm:aspect-[210/297]" />
+        </picture>
         <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-stone-900/15 transition group-hover:bg-stone-900/30">
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-orange-700 text-white shadow-lg"><Play className="ml-0.5 h-5 w-5 fill-current" /></span>
         </span>

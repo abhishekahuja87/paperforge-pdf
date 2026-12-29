@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-29',
+    path: '/whatsapp-chat-to-pdf',
+    tool: 'WhatsApp Chat to PDF',
+    title: 'The how-to video has its own place',
+    summary: 'The video now has its own box beside the example pages, and on a phone it is a large picture, so you can find it and play it at once.',
+  },
+  {
+    date: '2026-12-29',
     path: '/',
     tool: 'All tools',
     title: 'Pages open even when the browser storage is full',
