@@ -16,6 +16,7 @@ import { buildCover, buildFileList, buildSheets, fingerprint, type RecordInput }
 import { toXlsx } from '../../../lib/pdftable/write';
 import { saveBlob } from '../../../lib/images/canvas';
 import { StartGuide } from '../../common/StartGuide';
+import { VideoTile } from '../../common/HowToVideo';
 import { StarterChoices, starterSummary } from '../../common/StarterChoices';
 import { SamplePages } from './SamplePages';
 import { ScrollPages } from './ScrollPages';
@@ -241,13 +242,14 @@ const WhatsAppChat: React.FC = () => {
   const pageLine = ui.pageOf.replace('{n}', String(Math.min(page, Math.max(0, pages - 1)) + 1)).replace('{total}', tooLong ? `${MAX_PAGES}+` : String(pages));
 
   const peopleLine = senders.length === 1 ? ui.peopleOne : ui.peopleCount.replace('{n}', String(senders.length));
-  if (!chat || !source) return (
+  if (!chat || !source) return (<div className="space-y-4">
+    <VideoTile />
     <MediaStartCard>
       <FileDropZone accept=".txt,.zip,text/plain,application/zip" formatsLabel={ui.formats} showSample={false} disabled={busy} onFiles={(files) => { if (files[0]) void addFile(files[0]); }} onSample={() => void addSample()} sampleLabel={ui.useSample} />
       {message && !busy && <Note>{message}</Note>}
       <StartGuide steps={{ title: ui.helpTitle, rows: ui.exportSteps, notes: ui.helpNotes }}><SamplePages /></StartGuide>
     </MediaStartCard>
-  );
+  </div>);
   return (
     <MediaLayout
       options={<>

@@ -19,6 +19,13 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-30',
+    path: '/whatsapp-chat-to-pdf',
+    tool: 'WhatsApp Chat to PDF',
+    title: 'New videos: a quick look and a full guide',
+    summary: 'At the top of the page: the three steps in 30 seconds, or the full guide with the export steps for Android and iPhone, hiding names, finding words and the formal record.',
+  },
+  {
+    date: '2026-12-30',
     path: '/',
     tool: 'All tools',
     title: 'Focus mode fits the window',
@@ -36,7 +43,7 @@ export const ENTRIES: SiteUpdate[] = [
     path: '/omr-scanner-and-grader',
     tool: 'OMR Sheet Scanner and Maker',
     title: 'Scanned PDFs, student names, ranks and the hardest questions',
-    summary: 'Add one PDF from an office scanner, paste the class list to see names, ranks and who was absent, find the questions most students missed, and tap the right answer for any unclear mark. A photo that cannot be lined up now gets no marks instead of wrong ones. The top of the tool asks what you want to do, print or mark, and shows which part is open. A 26-second quick look and a full video guide stand right below.',
+    summary: 'Add one PDF from an office scanner, paste the class list to see names, ranks and who was absent, find the questions most students missed, and tap the right answer for any unclear mark. A photo that cannot be lined up now gets no marks instead of wrong ones. The top of the tool asks what you want to do, print or mark, and shows which part is open. A 26-second quick look and a full video guide stand at the top.',
   },
   {
     date: '2026-12-29',

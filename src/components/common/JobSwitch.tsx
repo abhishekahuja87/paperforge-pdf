@@ -6,7 +6,7 @@ export interface Job<Id extends string> { id: Id; icon: LucideIcon; label: strin
 /**
  * The switch at the very top of a tool that does two jobs. It asks the question in words and says on each card
  * whether that part is open, so nobody misses that there is a second part. Do not save the choice in the browser:
- * the tool always opens on the first job. The how-to videos stand in their own tile below it (VideoTile).
+ * the tool always opens on the first job. The how-to videos stand in their own tile above it (VideoTile).
  */
 export function JobSwitch<Id extends string>({ question, jobs, value, onChange, openNow, openThis }: { question: string; jobs: readonly Job<Id>[]; value: Id; onChange: (id: Id) => void; openNow: string; openThis: string }) {
   return (

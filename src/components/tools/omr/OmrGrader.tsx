@@ -324,14 +324,14 @@ const OmrTool: React.FC = () => {
 
   return (
     <div className="space-y-2.5">
-    <div ref={top} className="scroll-mt-20"><JobSwitch question={ui.jobLabel} jobs={JOBS} value={job} onChange={setJob} openNow={ui.jobOpen} openThis={ui.jobOther} /></div>
     {(job === 'print' || files.length === 0) && <VideoTile />}
+    <div ref={top} className="scroll-mt-20"><JobSwitch question={ui.jobLabel} jobs={JOBS} value={job} onChange={setJob} openNow={ui.jobOpen} openThis={ui.jobOther} /></div>
     {job === 'mark' && files.length === 0 ? (
       <MediaStartCard>
         <FileDropZone accept="image/*,application/pdf" formatsLabel={ui.formats} multiple showSample={false} onFiles={addFiles} onSample={() => void trySample()} sampleLabel={ui.sample} />
         <CameraButton onPhoto={(file) => addFiles([file])} />
         {message && <Note>{message}</Note>}
-        <StartGuide showVideo={false} steps={{ title: ui.helpTitle, rows: ui.photoSteps, notes: ui.helpNotes }}><SampleResults /></StartGuide>
+        <StartGuide steps={{ title: ui.helpTitle, rows: ui.photoSteps, notes: ui.helpNotes }}><SampleResults /></StartGuide>
       </MediaStartCard>
     ) : (
     <MediaLayout
