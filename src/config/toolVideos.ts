@@ -17,6 +17,10 @@ export interface ToolVideo {
   youtubeId: string;
   /** The phone-size video (a Short). It plays on a phone. */
   youtubeShortId: string;
+  /** The 25-second film (a Short), if there is one. It stands beside the how-to video as "Quick look" and needs its own picture, <name>-quick.jpg (420 x 594). */
+  quick?: { title: string; seconds: number; youtubeId: string; /** As `card`, with the picture <name>-quick-card.jpg. */ card?: string };
+  /** For a tool with two jobs (JobSwitch): the short line on the video card. It needs its own simple picture, <name>-card.jpg (640 x 400), drawn large enough to read at 160px wide. */
+  card?: string;
 }
 
 export const TOOL_VIDEOS: Record<string, ToolVideo> = {
@@ -28,5 +32,16 @@ export const TOOL_VIDEOS: Record<string, ToolVideo> = {
     uploaded: '2026-12-29T12:00:00+05:30',
     youtubeId: 'Oin-m8G483c',
     youtubeShortId: 'cElU96TX1Ag',
+  },
+  '/omr-scanner-and-grader': {
+    name: 'omr-scanner-and-grader',
+    title: 'How to print and mark OMR answer sheets',
+    description: 'Print your own OMR sheets, add photos or one scanned PDF of the filled ones, type the answer key and save names, marks and ranks in Excel. Free, and nothing is uploaded.',
+    seconds: 87,
+    uploaded: '2026-12-30T12:00:00+05:30',
+    youtubeId: 'zJkTHBzwZpU',
+    youtubeShortId: 'Aq9BNwboDIw',
+    quick: { title: 'Mark OMR sheets with your phone', seconds: 26, youtubeId: 'hntscO2WieU', card: 'Take photos of the sheets, get the marks.' },
+    card: 'Print the sheets, add photos, save the marks in Excel.',
   },
 };

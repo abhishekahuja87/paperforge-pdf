@@ -75,12 +75,12 @@ export const SaveResult: React.FC<SaveResultProps> = ({ href, name, label = 'You
         {detail && !editing && <span className={`block text-xs ${outdated ? 'text-amber-800' : 'text-emerald-800'}`}>{detail}</span>}
       </span>
       {outdated ? (
-        <span aria-disabled="true" className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-stone-200 px-3 py-2 text-xs font-bold text-stone-500">
+        <span aria-disabled="true" className="inline-flex shrink-0 items-center min-h-10 gap-1.5 rounded-lg bg-stone-200 px-3 text-xs font-bold text-stone-500">
           <Download className="h-3.5 w-3.5" aria-hidden="true" />Outdated
         </span>
       ) : (
         <span className="flex shrink-0 flex-wrap items-center gap-2">
-          <a href={href} download={shown} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-orange-700 px-3 py-2 text-xs font-bold text-white transition hover:bg-orange-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2">
+          <a href={href} download={shown} className="inline-flex shrink-0 items-center min-h-10 gap-1.5 rounded-lg bg-orange-700 px-4 text-xs font-bold text-white transition hover:bg-orange-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2">
             <Download className="h-3.5 w-3.5" aria-hidden="true" />{saveLabel}
           </a>
           <ShareFileButton title={shown} getFile={async () => toFile(await (await fetch(href)).blob(), shown)} />
@@ -92,7 +92,7 @@ export const SaveResult: React.FC<SaveResultProps> = ({ href, name, label = 'You
 
 /** The grey button that comes after a finished file: start again with another file. */
 export const StartOverButton: React.FC<{ onClick: () => void; children: React.ReactNode }> = ({ onClick, children }) => (
-  <button type="button" onClick={onClick} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-stone-100 px-5 py-3 text-sm font-bold text-stone-700 transition hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-100">
+  <button type="button" onClick={onClick} className="inline-flex w-full items-center justify-center min-h-10 gap-2 rounded-lg bg-stone-100 px-4 text-xs font-semibold text-stone-700 transition hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-100">
     {children}
   </button>
 );

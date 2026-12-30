@@ -21,7 +21,7 @@ export type OpenReason = 'paid' | 'rare' | 'better' | 'shown' | 'next';
 export const OPEN_TOOLS: Record<string, OpenReason> = {
   // The improvement list
   '/whatsapp-chat-to-pdf': 'better', // Dec 2026: rivals charge from $7; finished
-  '/omr-scanner-and-grader': 'next', // Dec 2026: rivals limit scans or charge
+  '/omr-scanner-and-grader': 'next', // Dec 2026: rivals cap sheets, charge or need an account; the free phone app has no free web scanning
   '/make-pdf-fillable': 'next', // Dec 2026: two strong free rivals, needs its extra
   '/whatsapp-status-video-splitter': 'next', // Dec 2026: few web tools set length and size for every part
   '/pdf-booklet-maker': 'next', // Dec 2026: four free rivals, needs its extra

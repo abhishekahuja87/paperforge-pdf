@@ -11,8 +11,8 @@ const PINNED_TOP = 72;
  * everything outside the tool (title, guide, questions, related tools) a right padding as wide as the panel, through
  * the `--pin-pad` rule in index.css. The grid column stays in place and keeps the options to its left.
  *
- * In focus mode the page ends with the tool, so the column runs to the very bottom and the page gets just enough space
- * under the options for their last line to meet the bottom of the panel when scrolled to the end.
+ * In focus mode the page ends 8px below the longer of the two columns, so there is no empty strip at the bottom and no
+ * scroll bar when everything already fits (29 Dec).
  *
  * It does nothing below 1024px, outside a tool page, when something between the panel and the page is positioned (the
  * panel then stays sticky in its column, as before), or when the page already has a pinned panel.
@@ -74,7 +74,9 @@ export function usePinnedPanel(ref: RefObject<HTMLElement | null>, focus: boolea
       page.style.setProperty('--pin-pad', `${Math.round(box.right - column.left)}px`);
       sides(column.left - 16);
       if (focus && panel) {
-        const below = Math.max(12, Math.round(window.innerHeight - PINNED_TOP - panel.offsetHeight));
+        // Measured without the space added here before, so the same window always gives the same answer.
+        const optionsEnd = box.bottom + window.scrollY - (parseFloat(getComputedStyle(page).paddingBottom) || 0);
+        const below = Math.max(8, Math.ceil(PINNED_TOP + panel.offsetHeight + 8 - optionsEnd));
         node.style.bottom = '0px';
         if (page.style.paddingBottom !== `${below}px`) page.style.paddingBottom = `${below}px`;
       } else {

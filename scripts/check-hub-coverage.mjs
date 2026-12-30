@@ -59,13 +59,20 @@ const sectionRun = spawnSync(process.execPath, [fileURLToPath(new URL('./check-s
 say(sectionRun.stdout.trim());
 if (sectionRun.status !== 0) failed = true;
 
+// Same start screen, panel, words and sizes as the model tool (WhatsApp Chat to PDF).
+const sameRun = spawnSync(process.execPath, [fileURLToPath(new URL('./check-tool-consistency.mjs', import.meta.url))], { encoding: 'utf8' });
+say(sameRun.stdout.trim());
+if (sameRun.status !== 0) failed = true;
+
 // A tool video needs both YouTube ids and its two pictures; the video files themselves stay out of the project.
 {
   const videos = read('src/config/toolVideos.ts');
   for (const [, path, body] of videos.matchAll(/^ {2}'(\/[^']+)': \{([\s\S]*?)^ {2}\},/gm)) {
     const field = (key) => body.match(new RegExp(`${key}: '([^']+)'`))?.[1];
     if (![field('youtubeId'), field('youtubeShortId')].every((id) => /^[\w-]{11}$/.test(id ?? ''))) { say(`FAIL: the video of ${path} needs youtubeId and youtubeShortId (11 characters each).`); failed = true; }
-    for (const ending of ['.jpg', '-thumb.jpg']) if (!existsSync(new URL(`../public/videos/${field('name')}${ending}`, import.meta.url))) { say(`FAIL: public/videos/${field('name')}${ending} is missing.`); failed = true; }
+    const quick = body.match(/quick: \{[^}]*\}/)?.[0];
+    if (quick && !/youtubeId: '[\w-]{11}'/.test(quick)) { say(`FAIL: the quick film of ${path} needs a youtubeId (11 characters).`); failed = true; }
+    for (const ending of ['.jpg', '-thumb.jpg', ...(quick ? ['-quick.jpg'] : []), ...(/^ {4}card: /m.test(body) ? ['-card.jpg', ...(quick ? ['-quick-card.jpg'] : [])] : [])]) if (!existsSync(new URL(`../public/videos/${field('name')}${ending}`, import.meta.url))) { say(`FAIL: public/videos/${field('name')}${ending} is missing.`); failed = true; }
   }
   const folder = new URL('../public/videos/', import.meta.url);
   const files = existsSync(folder) ? readdirSync(folder).filter((file) => !file.endsWith('.jpg')) : [];

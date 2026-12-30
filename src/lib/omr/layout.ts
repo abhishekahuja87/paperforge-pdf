@@ -8,9 +8,11 @@ export const MARKERS = [
   { x: 198, y: 285, size: SMALL_MARKER }, { x: 12, y: 285, size: SMALL_MARKER },
 ];
 export const BUBBLE_R = 2.4, ROWS_PER_COLUMN = 25, ANSWERS_TOP = 130, ROW_PITCH = 6, OPTION_PITCH = 7, COLUMN_PITCH = 46;
-export const MAX_QUESTIONS = 100, LETTERS = 'ABCDE';
+export const MAX_QUESTIONS = 100, MAX_DIGITS = 8;
+/** What each circle stands for: T and F for a true or false sheet, otherwise A, B, C ... */
+export const lettersFor = (options: number): string => (options === 2 ? 'TF' : 'ABCDE'.slice(0, options));
 
-export interface SheetShape { questions: number; options: 4 | 5; digits: number }
+export interface SheetShape { questions: number; options: 2 | 4 | 5; digits: number }
 export interface Bubble { x: number; y: number }
 export interface SheetLayout extends SheetShape {
   /** answers[q][o] is the bubble for option o of question q. */
@@ -24,11 +26,11 @@ export interface SheetLayout extends SheetShape {
   rollBoxes: { x: number; y: number }[];
 }
 
-const ROLL_TOP = 60, ROLL_PITCH = 5.6, ROLL_COLUMN_PITCH = 8;
+export const ROLL_TOP = 60, ROLL_PITCH = 5.6, ROLL_COLUMN_PITCH = 8;
 
 /** The positions for a sheet with this many questions, options and roll number digits. */
 export function sheetLayout(shape: SheetShape): SheetLayout {
-  const questions = Math.max(1, Math.min(MAX_QUESTIONS, Math.round(shape.questions))), options = shape.options, digits = Math.max(2, Math.min(5, Math.round(shape.digits)));
+  const questions = Math.max(1, Math.min(MAX_QUESTIONS, Math.round(shape.questions))), options = shape.options, digits = Math.max(2, Math.min(MAX_DIGITS, Math.round(shape.digits)));
   const columns = Math.ceil(questions / ROWS_PER_COLUMN), left = 105 - columns * COLUMN_PITCH / 2 + 2;
   const answers: Bubble[][] = [], labels: SheetLayout['labels'] = [], columnHeads: Bubble[][] = [];
   for (let q = 0; q < questions; q += 1) {

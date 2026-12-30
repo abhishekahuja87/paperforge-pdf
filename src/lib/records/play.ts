@@ -592,61 +592,6 @@ const bingoSheet: SheetDef = {
   },
 };
 
-/* ---------- OMR answer sheet ---------- */
-
-const omrSheet: SheetDef = {
-  id: 'omr-answer-sheet-printable', label: 'OMR answer sheet', hint: 'Bubbles for tests and quizzes', path: '/omr-answer-sheet-printable', landscape: false,
-  fields: [
-    { type: 'text', key: 'title', label: 'Test name', placeholder: 'Unit Test 2: Science', max: 50 },
-    { type: 'number', key: 'questions', label: 'Questions', min: 10, max: 100, step: 5, unit: 'questions' },
-    { type: 'select', key: 'options', label: 'Choices for each question', options: [{ value: '4', label: 'A to D' }, { value: '5', label: 'A to E' }, { value: '2', label: 'True or False' }] },
-    { type: 'select', key: 'roll', label: 'Roll number bubbles', options: [{ value: '0', label: 'None' }, { value: '4', label: '4 digits' }, { value: '6', label: '6 digits' }, { value: '8', label: '8 digits' }] },
-    { type: 'number', key: 'pages', label: 'Copies', min: 1, max: 10, step: 1, unit: 'pages' },
-  ],
-  defaults: { title: '', questions: 50, options: '4', roll: '6', pages: 1 },
-  build: (v, common) => {
-    const q = clamp(num(v, 'questions', 50), 10, 100);
-    const opts = clamp(Number(sel(v, 'options', '4')), 2, 5);
-    const rollDigits = clamp(Number(sel(v, 'roll', '6')), 0, 8);
-    const labels = opts === 2 ? ['T', 'F'] : ['A', 'B', 'C', 'D', 'E'].slice(0, opts);
-    return makePages(common, clamp(num(v, 'pages', 1), 1, 10), (c) => {
-      let top = c.y + titleBar(c, str(v, 'title') || 'Answer sheet');
-      blank(c, c.x, top + 1, c.w * 0.5, 'Name:'); blank(c, c.x + c.w * 0.54, top + 1, c.w * 0.22, 'Class:'); blank(c, c.x + c.w * 0.79, top + 1, c.w * 0.21, 'Date:');
-      top += 12;
-      text(c, c.x, top + 4, 7.5, 'Fill each bubble fully with a dark pen or pencil. One answer for each question.', false, 'start', GREY);
-      top += 8;
-      if (rollDigits > 0) {
-        const bx = c.x; const spacing = 7; const by = top + 8;
-        text(c, bx, top + 2, 8.5, 'Roll number', true, 'start', INK);
-        for (let d = 0; d < rollDigits; d += 1) {
-          const cx = bx + 4 + d * spacing * 1.15;
-          line(c, cx - 3, by - 3, cx + 3, by - 3, c.weight); line(c, cx - 3, by - 3, cx - 3, by + 0.5, c.weight); line(c, cx + 3, by - 3, cx + 3, by + 0.5, c.weight); line(c, cx - 3, by + 0.5, cx + 3, by + 0.5, c.weight);
-          for (let n = 0; n < 10; n += 1) {
-            c.items.push({ t: 'ring', x: cx, y: by + 5 + n * 5.4, r: 2, w: c.weight, c: c.color });
-            text(c, cx, by + 5 + n * 5.4 + 1, 5.5, String(n), false, 'middle', GREY);
-          }
-        }
-        top += 70;
-      }
-      const perCol = 25;
-      const colsN = Math.ceil(q / perCol);
-      const cw = c.w / colsN;
-      const gap = opts === 5 ? 7.2 : 8;
-      const rh = Math.min(7.4, (c.y + c.h - top - 4) / Math.min(perCol, q));
-      for (let i = 0; i < q; i += 1) {
-        const col = Math.floor(i / perCol); const row = i % perCol;
-        const x = c.x + col * cw; const y = top + row * rh + 4;
-        text(c, x + 6, y + 1, 7.5, String(i + 1), true, 'end', INK);
-        labels.forEach((lab, k) => {
-          const cx = x + 12 + k * gap;
-          c.items.push({ t: 'ring', x: cx, y, r: 2.4, w: c.weight, c: c.color });
-          text(c, cx, y + 1, 5.5, lab, false, 'middle', GREY);
-        });
-      }
-    });
-  },
-};
-
 /* ---------- Rangoli and kolam dot grids ---------- */
 
 function rangoliDots(pattern: string, n: number): [number, number][] {
@@ -739,6 +684,6 @@ export const PLAY_FAMILY: Family = {
   headingLabel: 'Name or title',
   headingPlaceholder: 'Aarav, Class 3  or  Diwali party',
   note: 'These sheets are made in your browser from the choices you type. Puzzles are made fresh from the puzzle number, so you can print the same one again.',
-  sheets: [mathSheet, tablesSheet, wordSearchSheet, mazeSheet, sudokuSheet, tracingSheet, nameTracingSheet, prewritingSheet, bingoSheet, omrSheet, rangoliSheet, recipeSheet],
+  sheets: [mathSheet, tablesSheet, wordSearchSheet, mazeSheet, sudokuSheet, tracingSheet, nameTracingSheet, prewritingSheet, bingoSheet, rangoliSheet, recipeSheet],
 };
 

@@ -81,7 +81,6 @@ export const MkHandwritingTracingSheetPage = page('play', 'handwriting-tracing-s
 export const MkNameTracingWorksheetPage = page('play', 'name-tracing-worksheet-printable');
 export const MkPrewritingPracticeSheetPage = page('play', 'pre-writing-practice-sheet-printable');
 export const MkBingoCardGeneratorPage = page('play', 'bingo-card-generator-printable');
-export const MkOmrAnswerSheetPage = page('play', 'omr-answer-sheet-printable');
 export const MkRangoliDotGridPage = page('play', 'rangoli-dot-grid-printable');
 export const MkRecipeCardPage = page('play', 'recipe-card-printable');
 export const MkNameTagStickerSheetPage = page('label', 'name-tag-sticker-sheet-printable');

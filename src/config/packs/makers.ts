@@ -40,10 +40,6 @@ export const MAKERS_TOOLS: PackTool[] = [
     keywords: ['bingo card generator', 'custom bingo cards printable', 'bingo maker free', 'classroom bingo cards', 'party bingo printable', 'baby shower bingo', 'vocabulary bingo cards', 'bingo card maker for kids', '5x5 bingo card printable', 'word bingo generator'],
   }, makers.toolCatalog),
   definePackTool({
-    id: 'omr-answer-sheet-printable', kind: 'mkOmrAnswerSheet', guideKey: 'omrAnswerSheetGuide', category: 'everyday', icon: 'grid', tier: 'more',
-    keywords: ['omr sheet printable', 'omr answer sheet pdf', 'bubble answer sheet printable', 'mcq answer sheet', 'exam answer sheet template', 'omr sheet 100 questions', 'omr sheet for practice', 'test answer sheet printable', 'mock test omr sheet', 'optical mark sheet'],
-  }, makers.toolCatalog),
-  definePackTool({
     id: 'rangoli-dot-grid-printable', kind: 'mkRangoliDotGrid', guideKey: 'rangoliDotGridGuide', category: 'everyday', icon: 'grid', tier: 'more',
     keywords: ['rangoli dot grid printable', 'rangoli dots practice sheet', 'kolam dots printable', 'rangoli design practice', 'diamond dot pattern', 'rangoli dot patterns', 'rangoli sheet for kids', 'pulli kolam dots', 'festival rangoli practice', 'dot grid for rangoli'],
   }, makers.toolCatalog),
