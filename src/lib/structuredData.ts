@@ -4,6 +4,7 @@
  */
 import { siteConfig } from '../config/site';
 import { TOOL_VIDEOS } from '../config/toolVideos';
+import { TOOL_CHECKS } from '../config/toolSources';
 
 export type JsonLd = Record<string, unknown>;
 
@@ -31,6 +32,7 @@ function buildVideoJsonLd(path: string): JsonLd[] {
 /** WebApplication plus breadcrumb data for one tool page. When the tool belongs to a section page, the breadcrumb is Home > section > tool. */
 export function buildToolJsonLd(page: { name: string; description: string; path: string }, parent?: { name: string; path: string } | null): JsonLd[] {
   const url = new URL(page.path, siteConfig.url).toString();
+  const cited = (TOOL_CHECKS[page.path.replace(/(.)\/+$/, '$1')]?.sources ?? []).filter((source) => source.url);
   return [
     {
       '@context': 'https://schema.org',
@@ -43,7 +45,9 @@ export function buildToolJsonLd(page: { name: string; description: string; path:
       browserRequirements: 'Requires JavaScript',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+      author: publisher,
       publisher,
+      ...(cited.length > 0 ? { citation: cited.map((source) => ({ '@type': 'CreativeWork', name: source.name, url: source.url })) } : {}),
     },
     {
       '@context': 'https://schema.org',

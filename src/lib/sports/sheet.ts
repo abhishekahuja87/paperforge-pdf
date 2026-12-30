@@ -73,7 +73,7 @@ export function buildNotesPage(variant: Variant, margin: Margin, text: SheetText
   out += t(MX, cy, 3.6, ui.sources, 'font-weight="700" fill="#065f46"');
   cy += pitch + 1;
   const sources = Array.from(new Set([...variant.sources, ...variant.margins.map((m) => m.source)])).map((id) => SOURCES[id]);
-  sources.forEach((source) => { out += t(MX, cy, 2.9, `${source.name} - ${source.url}`.slice(0, 150), 'fill="#334155"'); cy += pitch; });
+  sources.forEach((source) => { out += t(MX, cy, 2.9, `${source.name}${source.url ? ` - ${source.url}` : ''}`.slice(0, 150), 'fill="#334155"'); cy += pitch; });
   out += t(MX, cy, 2.9, `${ui.checked} ${CHECKED_ON}. ${ui.madeBy}`, 'fill="#475569"');
   cy += pitch + 3;
   block(wrap(ui.disclaimer, 140), 2.7, 'fill="#64748b"');

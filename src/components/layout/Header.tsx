@@ -14,6 +14,8 @@ const TOOL_IDS = new Set(TOOLS.map((tool) => tool.id));
 export const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  // The tool list is built the first time someone opens the menu, never before: 390 closed links on every page made each page mostly the same text.
+  const [menuUsed, setMenuUsed] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const { active: focusActive, setFocus, toolPage } = useFocusMode();
   const { pathname } = useLocation();
@@ -79,7 +81,7 @@ export const Header: React.FC = () => {
 
           <div className="sm:relative" ref={dropdownRef}>
             <button
-              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              onClick={() => { setMenuUsed(true); setIsDropdownOpen(!isDropdownOpen); }}
               aria-expanded={isDropdownOpen}
               aria-controls="explore-tools-menu"
               className="flex items-center space-x-1 hover:text-orange-700 transition py-2 text-sm font-medium"
@@ -88,11 +90,9 @@ export const Header: React.FC = () => {
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
             </button>
 
-            {(
-              <div id="explore-tools-menu" hidden={!isDropdownOpen} className="absolute inset-x-4 top-full z-50 max-h-[75vh] overflow-y-auto overscroll-contain rounded-xl border border-stone-200 bg-[var(--theme-surface)] p-2 shadow-xl sm:inset-x-auto sm:right-0 sm:mt-2 sm:max-h-[calc(100vh-5rem)] sm:w-72">
-                <HeaderToolsMenu onNavigate={() => setIsDropdownOpen(false)} />
-              </div>
-            )}
+            <div id="explore-tools-menu" hidden={!isDropdownOpen} className="absolute inset-x-4 top-full z-50 max-h-[75vh] overflow-y-auto overscroll-contain rounded-xl border border-stone-200 bg-[var(--theme-surface)] p-2 shadow-xl sm:inset-x-auto sm:right-0 sm:mt-2 sm:max-h-[calc(100vh-5rem)] sm:w-72">
+              {menuUsed && <HeaderToolsMenu onNavigate={() => setIsDropdownOpen(false)} />}
+            </div>
           </div>
           {languages.length > 1 && (
             <label>

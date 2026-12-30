@@ -84,6 +84,19 @@ if (sameRun.status !== 0) failed = true;
   if (files.length) { say(`FAIL: public/videos holds only pictures; videos play from YouTube. Move out: ${files.join(', ')}`); failed = true; }
 }
 
+// Every page open to Google says when it was checked and names its sources (toolSources.ts); court pages get theirs from courtSources.ts.
+{
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+  const checks = read('src/config/toolSources.ts'), courts = read('src/config/courtPages.ts');
+  const open = [...read('src/config/googlePages.ts').split('OPEN_TOPICS')[0].matchAll(/^ {2}'(\/[^']+)': '/gm)].map((match) => match[1]);
+  const missing = open.filter((path) => !checks.includes(`'${path}':`) && !courts.includes(`'${path}'`));
+  if (missing.length) { say(`FAIL: add the checked date and the sources in src/config/toolSources.ts for: ${missing.join(', ')}`); failed = true; }
+  const dates = [...`${checks}${read('src/lib/sports/courtSources.ts')}`.matchAll(/(?:DAY|CHECKED_DATE|checked:) ?=? ?'(\d{4}-\d{2}-\d{2})'/g)].map((match) => match[1]);
+  if (dates.some((day) => day > today)) { say('FAIL: a checked date in toolSources.ts or courtSources.ts is after today.'); failed = true; }
+  const old = dates.filter((day) => new Date(today) - new Date(day) > 120 * 86400000);
+  if (old.length) say(`NOTE: sources last checked on ${[...new Set(old)].join(', ')} are more than four months old. Run node scripts/check-sources.mjs.`);
+}
+
 // What's new dates must never be in the future (the page would show tomorrow's date). Today is taken in India time.
 {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());

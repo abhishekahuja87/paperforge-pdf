@@ -145,7 +145,7 @@ const CourtGuide: React.FC<{ fixedSport?: string }> = ({ fixedSport }) => {
             <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-slate-700">{copy.notes.map((line) => <li key={line}>{line}</li>)}</ul>
             <p className="mt-3 text-xs font-semibold text-slate-700">{ui.sources}</p>
             <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs">
-              {sourceIds.map((id) => <li key={id}><a href={SOURCES[id].url} target="_blank" rel="noopener noreferrer" className="text-emerald-800 underline">{SOURCES[id].name}</a></li>)}
+              {sourceIds.map((id) => <li key={id} className="text-slate-700">{!SOURCES[id].url ? SOURCES[id].name : <a href={SOURCES[id].url} target="_blank" rel="noopener noreferrer" className="text-emerald-800 underline">{SOURCES[id].name}</a>}</li>)}
             </ul>
             <p className="mt-1.5 text-xs text-slate-500">{ui.checked} {CHECKED_ON}.</p>
           </MakerSection>

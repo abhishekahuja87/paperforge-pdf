@@ -9,6 +9,9 @@ import { ART_TONE, TopicArt } from '../components/common/TopicArt';
 import { HomeToolCard } from '../components/home/HomeVariantTools';
 import { COLLECTIONS } from '../config/homeSections';
 import { TOOLS, type ToolItem } from '../config/tools';
+import { getTopics } from '../config/topics';
+import { hubForTool } from '../lib/hubForTool';
+import { getToolCopy } from '../lib/localizedTool';
 import type { Hub } from '../content/hubs';
 import { HUB_EXTRAS } from '../content/hubExtras';
 import { HUB_FAQS } from '../content/hubFaqs';
@@ -30,7 +33,9 @@ const textLink = 'font-semibold text-orange-800 underline underline-offset-2 hov
 
 /** One topic: a band in the brand colour with the topic's drawing, every tool straight away, then the task table, ideas, text, guides and questions. */
 export const HubPage: React.FC<{ hub: Hub }> = ({ hub }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // Pages kept off the home page (one paper size, one sheet, one use of a bigger tool). The footer no longer lists every tool, so this is where people find them.
+  const morePages = useMemo(() => (getTopics().find((topic) => topic.id === 'other')?.tools ?? []).filter((tool) => hubForTool(tool.id)?.path === hub.path), [hub]);
   const tools = useMemo(() => hubTools(hub), [hub]);
   const extras = HUB_EXTRAS[hub.path];
   const [intro, ...rest] = hub.sections;
@@ -60,6 +65,17 @@ export const HubPage: React.FC<{ hub: Hub }> = ({ hub }) => {
           <section id="all-tools" className="-mt-18 scroll-mt-20">
             <h2 className="mb-3 text-lg font-bold tracking-tight text-white">{tools.length === 1 ? '1 tool' : `All ${tools.length} tools`}</h2>
             <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">{tools.map((tool) => <HomeToolCard key={tool.id} tool={tool} compact isNew={newIds.has(tool.id)} />)}</div>
+            {morePages.length > 0 && (
+              <details open={morePages.length <= 8} className="group mt-3 rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-stone-800 [&::-webkit-details-marker]:hidden">
+                  {morePages.length === 1 ? '1 more page' : `${morePages.length} more pages`} for one special use
+                  <ChevronDown className="h-4 w-4 shrink-0 text-stone-500 transition group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <ul className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-4">
+                  {morePages.map((tool) => <li key={tool.id}><Link to={tool.path} className="text-stone-700 hover:text-orange-800 hover:underline">{getToolCopy(tool, i18n.language).title.split(':')[0]}</Link></li>)}
+                </ul>
+              </details>
+            )}
           </section>
         )}
 

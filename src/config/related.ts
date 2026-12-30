@@ -27,6 +27,7 @@ const PICKS: Record<string, string[]> = {
   'qr-code-scanner': ['qr-code-generator', 'wifi-qr-code-generator', 'whatsapp-link-generator', 'barcode-generator'],
   'whatsapp-link-generator': ['qr-code-generator', 'qr-code-scanner', 'visiting-card-maker', 'vcard-qr-code-generator'],
   'barcode-generator': ['qr-code-generator', 'qr-code-scanner', 'price-tag-maker', 'storage-box-and-file-label-printable'],
+  'lock-a-file-with-password': ['password-protected-document-maker', 'protect-pdf', 'sanitize-pdf', 'redact-pdf'],
   'unlock-pdf': ['protect-pdf', 'compress-pdf', 'merge-pdf', 'sanitize-pdf'],
   'protect-pdf': ['unlock-pdf', 'sanitize-pdf', 'redact-pdf', 'compress-pdf'],
 };
