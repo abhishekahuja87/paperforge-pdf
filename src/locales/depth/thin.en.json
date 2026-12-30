@@ -528,22 +528,6 @@
         }
       ]
     },
-    "omr-answer-sheet-printable": {
-      "sections": [
-        {
-          "heading": "A bubble sheet for practice tests",
-          "paragraphs": [
-            "The sheet has up to 100 questions, with A to D, A to E or true or false choices and optional roll number bubbles. Students fill in a bubble for each answer, which keeps the answers neat and easy to mark."
-          ]
-        },
-        {
-          "heading": "Marking with a key",
-          "paragraphs": [
-            "Use it for a mock test or a practice paper, and mark with a printed key beside the sheet. It is an OMR-style layout for hand marking, and it is not guaranteed to work with every scanner, so test a sheet before relying on one. Print on plain paper and ask students to fill the bubble fully with a dark pen or pencil."
-          ]
-        }
-      ]
-    },
     "parking-slot-allotment-register-printable": {
       "sections": [
         {

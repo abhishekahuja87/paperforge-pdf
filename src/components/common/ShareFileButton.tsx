@@ -17,7 +17,7 @@ interface ShareFileButtonProps {
 }
 
 /** The look of every Share button, matching the Save button next to it. */
-export const shareFileButtonClass = 'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-orange-300 bg-white px-3 py-2 text-xs font-bold text-orange-800 transition hover:bg-orange-50 disabled:cursor-wait disabled:opacity-60';
+export const shareFileButtonClass = 'inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-orange-300 bg-white px-3 text-xs font-bold text-orange-800 transition hover:bg-orange-50 disabled:cursor-wait disabled:opacity-60';
 
 /** The larger Share button used beside the big Download buttons of the makers. */
 export const shareFileLargeClass = 'inline-flex min-h-10 items-center gap-2 rounded-lg border border-orange-300 bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:bg-orange-50 disabled:cursor-wait disabled:opacity-60';

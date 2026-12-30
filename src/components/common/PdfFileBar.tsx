@@ -12,10 +12,12 @@ interface PdfFileBarProps {
   pages?: number | null;
   /** Called when the person wants a different file. */
   onChange: () => void;
+  /** More buttons before Change, such as Add more. */
+  actions?: React.ReactNode;
 }
 
 /** The same "file you chose" bar at the top of every PDF tool: name, pages and size, and a Change button. */
-export const PdfFileBar: React.FC<PdfFileBarProps> = ({ name, size, pages, onChange }) => {
+export const PdfFileBar: React.FC<PdfFileBarProps> = ({ name, size, pages, onChange, actions }) => {
   const { t, i18n } = useTranslation();
   const facts = [
     pages ? t('fileBar.pages', { count: pages }) : '',
@@ -30,9 +32,10 @@ export const PdfFileBar: React.FC<PdfFileBarProps> = ({ name, size, pages, onCha
           {facts && <p className="text-xs text-stone-500">{facts}</p>}
         </div>
       </div>
+      <span className="flex shrink-0 flex-wrap items-center justify-end gap-2">{actions}
       <button type="button" onClick={onChange} className="min-h-9 shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-stone-600 transition hover:bg-stone-200 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
         {t('fileBar.change')}
-      </button>
+      </button></span>
     </div>
   );
 };

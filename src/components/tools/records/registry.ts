@@ -82,7 +82,6 @@ export const RECORDS_COMPONENTS: Record<string, LazyExoticComponent<ComponentTyp
   mkNameTracingWorksheet: screen('MkNameTracingWorksheetPage'),
   mkPrewritingPracticeSheet: screen('MkPrewritingPracticeSheetPage'),
   mkBingoCardGenerator: screen('MkBingoCardGeneratorPage'),
-  mkOmrAnswerSheet: screen('MkOmrAnswerSheetPage'),
   mkRangoliDotGrid: screen('MkRangoliDotGridPage'),
   mkRecipeCard: screen('MkRecipeCardPage'),
   mkCertificateOfAchievement: certificate('AchievementCertificatePage'),

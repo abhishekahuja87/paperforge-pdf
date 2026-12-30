@@ -122,24 +122,6 @@
         "Type your words or things, choose the card size and the number of cards, and print. Call out the items from your list."
       ]
     ],
-    "omr-answer-sheet-printable": [
-      [
-        "Add a heading",
-        "Optionally type a name, such as \"Aarav, Class 3\", to print on the page."
-      ],
-      [
-        "Choose your options",
-        "Type the test name, choose the number of questions, the choices for each question, roll number digits and the number of copies."
-      ],
-      [
-        "Pick paper and ink",
-        "Choose the paper size, margins and ink tone. The preview shows the page as it will print."
-      ],
-      [
-        "Print and use",
-        "Choose the number of questions and the choices, print enough copies for the test, and ask students to fill in the bubbles fully."
-      ]
-    ],
     "rangoli-dot-grid-printable": [
       [
         "Choose your options",
@@ -1107,40 +1089,6 @@
         [
           "Is there a free space?",
           "Yes, for 3 by 3 and 5 by 5 cards you can put a free space in the middle."
-        ],
-        [
-          "Is my information uploaded or stored?",
-          "No. The sheet is drawn and the PDF is built in your browser, and nothing you type is sent to {{siteName}} or saved on this device. The page still loads advertising and other resources from the network."
-        ]
-      ]
-    },
-    "omrAnswerSheetGuide": {
-      "title": "OMR Answer Sheet Printable: Bubble Sheet for Tests and Practice",
-      "subtitle": "Print an OMR-style answer sheet: up to 100 questions with A to D or A to E bubbles, true or false and roll number bubbles. Free and made in your browser.",
-      "faq": [
-        [
-          "What does the omr answer sheet include?",
-          "It is a bubble answer sheet with a numbered list of questions and a circle for each choice. Roll number bubbles can be added at the top."
-        ],
-        [
-          "What can I choose before printing?",
-          "Type the test name, choose the number of questions, the choices for each question, roll number digits and the number of copies."
-        ],
-        [
-          "Can a scanner read it?",
-          "The sheet is made for practice and manual marking. Machine scanning needs special forms, so use it for mock tests and quizzes."
-        ],
-        [
-          "How many questions can it have?",
-          "From 10 to 100, in steps of 5, in columns of 25."
-        ],
-        [
-          "Can I add a roll number?",
-          "Yes. Choose four, six or eight digits and students fill one bubble in each column."
-        ],
-        [
-          "Does it work for true or false?",
-          "Yes. Choose true or false and each question gets two bubbles."
         ],
         [
           "Is my information uploaded or stored?",
@@ -2733,29 +2681,6 @@
           "heading": "Using it well",
           "paragraphs": [
             "Print the cards, keep your list of items and tick them off as you call. Use buttons or pieces of paper as markers."
-          ]
-        }
-      ]
-    },
-    "omr-answer-sheet-printable": {
-      "sections": [
-        {
-          "heading": "What the omr answer sheet is",
-          "paragraphs": [
-            "It is a bubble answer sheet with a numbered list of questions and a circle for each choice. Roll number bubbles can be added at the top.",
-            "It is drawn in your browser, and nothing you type is uploaded."
-          ]
-        },
-        {
-          "heading": "Why it helps",
-          "paragraphs": [
-            "Practising with a bubble sheet helps students get used to marking answers fast and neatly, which matters in competitive exams."
-          ]
-        },
-        {
-          "heading": "Using it well",
-          "paragraphs": [
-            "Print one for each student, collect them after the test, and check them against your answer key."
           ]
         }
       ]

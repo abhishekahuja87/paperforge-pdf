@@ -807,6 +807,9 @@
   "privacyPill": "Your data stays in your browser",
   "startGuide": {
     "watch": "Watch the video",
+    "newHere": "New here? Watch how it works",
+    "quick": "Quick look",
+    "full": "Full guide",
     "result": "What you will get",
     "video": "How it works",
     "play": "Play the video: {{title}}"

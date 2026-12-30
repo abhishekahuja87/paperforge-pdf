@@ -261,7 +261,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
   },
   "/student-and-writing-tools": {
     tasks: [
-      { task: "Mark multiple-choice answer sheets with your phone", tool: "omr-scanner-and-grader", name: "OMR Scanner and Grader", note: "Print the sheet, photograph the filled ones, get roll numbers and marks as Excel or CSV." },
+      { task: "Mark multiple-choice answer sheets with your phone", tool: "omr-scanner-and-grader", name: "OMR Sheet Scanner and Maker", note: "Print the sheet, add photos or one scanned PDF, get names, marks and ranks as Excel or CSV." },
       { task: "Make report cards and a rank list from marks", tool: "report-card-and-rank-list-maker", name: "Report Card and Rank List Maker", note: "Paste the marks, set your own grade bands and save one PDF or a zip with a card for each student." },
       { task: "Work out GPA, CGPA or percentage", tool: "gpa-cgpa-calculator", name: "GPA and CGPA Calculator", note: "Also the grade you need next." },
       { task: "See what you need on the final exam", tool: "final-grade-calculator", name: "Final Grade Calculator", note: "Current grade and target." },
@@ -272,7 +272,7 @@ export const HUB_EXTRAS: Record<string, HubExtras> = {
       { task: "Change text case", tool: "case-converter", name: "Case Converter", note: "UPPER, lower, Title and more." },
       { task: "Print a class attendance register", tool: "class-attendance-register-printable", name: "Class Attendance Register Printable", note: "Monthly sheet for teachers." },
       { task: "Print an exam timetable", tool: "exam-timetable-planner-printable", name: "Exam Timetable Planner Printable", note: "With a syllabus tracker." },
-      { task: "Print an OMR answer sheet", tool: "omr-answer-sheet-printable", name: "OMR Answer Sheet Printable", note: "Up to 100 questions." },
+      { task: "Print an OMR answer sheet", tool: "omr-scanner-and-grader", name: "OMR Sheet Scanner and Maker", note: "Up to 100 questions, A to D, A to E or True or False. The same sheet can be marked by photo later." },
       { task: "Make a test paper", tool: "question-paper-template-printable", name: "Question Paper Template Printable", note: "Sections, marks and answer lines." },
       { task: "Make flashcards", tool: "printable-flashcard-maker", name: "Printable Flashcard Maker", note: "Double-sided." },
     ],
