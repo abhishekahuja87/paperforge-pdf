@@ -19,6 +19,27 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2026-12-30',
+    path: '/',
+    tool: 'All tools',
+    title: 'See who made each page and where its facts come from',
+    summary: 'At the end of the page you find who made the tool, the day it was last checked and links to the rule books and help pages behind its facts. The list at the bottom of every page is shorter too: one link for each topic.',
+  },
+  {
+    date: '2026-12-30',
+    path: '/sports-court-size-guide',
+    tool: 'Sports Court and Ground Size Guide',
+    title: 'Court sizes checked against the 2026 rules',
+    summary: 'The sources were opened again on 30 December 2026: the 2026 rule books for tennis and basketball, Olympics.com for kabaddi and kho kho, and new links where the old ones had stopped working.',
+  },
+  {
+    date: '2026-12-30',
+    path: '/whatsapp-status-video-splitter',
+    tool: 'WhatsApp Status Video Splitter',
+    title: 'WhatsApp now takes 90 seconds, and the page says so',
+    summary: 'The help text now gives the limits from WhatsApp’s own help page: up to 90 seconds for a status. Type 90 for fewer, longer parts.',
+  },
+  {
+    date: '2026-12-30',
     path: '/whatsapp-chat-to-pdf',
     tool: 'WhatsApp Chat to PDF',
     title: 'New videos: a quick look and a full guide',

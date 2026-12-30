@@ -103,7 +103,9 @@ async function check(mode) {
 let failed = false;
 const modes = ['normal', 'full', 'broken', 'offline'];
 const results = [];
-const limited = (mode) => Promise.race([check(mode), wait(50000).then(() => { throw new Error('no answer for 50 seconds'); })]).catch((error) => [`the check itself stopped: ${error.message}`]);
+// Two pages take under 50 seconds; every page more gets 10 seconds of its own.
+const seconds = Math.max(50, 30 + pages.length * 10);
+const limited = (mode) => Promise.race([check(mode), wait(seconds * 1000).then(() => { throw new Error(`no answer for ${seconds} seconds`); })]).catch((error) => [`the check itself stopped: ${error.message}`]);
 // Two at a time: four Chromes at once slow a busy computer down so much that good pages look broken.
 for (let n = 0; n < modes.length; n += 2) results.push(...await Promise.all(modes.slice(n, n + 2).map(limited)));
 modes.forEach((mode, n) => {

@@ -100,9 +100,8 @@ export const HeaderToolsMenu: React.FC<HeaderToolsMenuProps> = ({ onNavigate }) 
                   <span>{t(topicNameKey(categoryKey))} <span className="font-normal normal-case tracking-normal text-stone-400">({tools.length})</span></span>
                   <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
-                {/* Always rendered and only hidden with CSS, so every tool link is in the page for search engines. */}
-                {(
-                  <ul className={`border-t border-stone-100 p-1 ${open ? '' : 'hidden'}`}>
+                {open && (
+                  <ul className="border-t border-stone-100 p-1">
                     {tools.map(({ tool, copy }) => (
                       <li key={tool.id}>
                         <Link to={tool.path} onClick={() => choose(tool.id)} className={linkClass}>

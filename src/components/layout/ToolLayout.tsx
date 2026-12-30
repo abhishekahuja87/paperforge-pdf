@@ -9,6 +9,7 @@ import { toolbarButton } from '../../lib/ui/controls';
 import { Link, useLocation } from 'react-router-dom';
 import { ToolArticle } from '../common/ToolArticle';
 import { RelatedTools } from '../common/RelatedTools';
+import { PageCredits } from '../common/PageCredits';
 import { PinToolButton } from '../common/PinToolButton';
 import { ADS_CONFIG } from '../../config/ads';
 import { PromisePill } from '../common/PromisePill';
@@ -146,6 +147,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
                   {seoContent}
                 </div>
               )}
+              <PageCredits path={`/${pathname.replace(/^\/+|\/+$/g, '')}`} />
               <RelatedTools id={pathname.replace(/^\/+|\/+$/g, '')} />
             </div>
           </GuideRegistryContext.Provider>

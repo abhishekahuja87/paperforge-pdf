@@ -2,10 +2,10 @@ import { arcTo, circle, line, lineTo, move, rect } from './shapes';
 
 /**
  * Court and ground sizes. Numbers are in metres and come from the governing bodies' rules or the sources listed in
- * SOURCES; the wording for each id is in src/locales/packs/sports.courts.en.json. Change a number here only after
- * checking it against the source again, and update CHECKED_ON.
+ * courtSources.ts; the wording for each id is in src/locales/packs/sports.courts.en.json. Change a number here only after
+ * checking it against the source again, and update CHECKED_ON here and CHECKED_DATE there.
  */
-export const CHECKED_ON = '10 November 2026';
+export const CHECKED_ON = '30 December 2026';
 
 export interface Fact { id: string; m: number }
 /** What a distance on the drawing is measured from: the nearest end line, the net or centre line, or the nearest side line. */
@@ -50,27 +50,7 @@ export type Detail =
   | { kind: 'square'; x: number; y: number; w: number; h: number }
   | { kind: 'tag'; x: number; y: number; to: [number, number]; label: string; side?: boolean };
 export interface Sport { id: string; variants: Variant[] }
-export interface Source { name: string; url: string }
-
-export const SOURCES: Record<string, Source> = {
-  bwfLaws: { name: 'BWF Laws of Badminton (June 2016 revision)', url: 'https://system.bwfbadminton.com/documents/folder_1_81/Regulations/Laws/Part%20II%20Section%201A%20-%20Laws%20of%20Badminton%20-%20June%202016%20Revised.pdf' },
-  bwfFacilities: { name: 'BWF Specifications for International Standard Facilities (14 October 2019, v1.1)', url: 'https://www.badmintonpanam.org/wp-content/uploads/2023/01/3.3.4-Specs-for-Int_l-Standard-Facilities-14-October-2019-V1.1.pdf' },
-  itf: { name: 'ITF Rules of Tennis, 2025 (Rule 1 and the annex on space around the court)', url: 'https://www.itftennis.com/media/7222/2025-rules-of-tennis-french.pdf' },
-  pickleball: { name: 'Pickleball court dimensions and setup guide (pickleball.com, USA Pickleball minimum and tournament sizes)', url: 'https://pickleball.com/docs/en/article/pickleball-court-dimensions-and-setup-complete-guide' },
-  fiba: { name: 'FIBA Official Basketball Rules, Article 2 (2012 text)', url: 'https://websites.mygameday.app/get_file.cgi?id=3326931' },
-  waBasketball: { name: 'Western Australia Sports Dimensions Guide: Basketball (reviewed July 2025)', url: 'https://cits.wa.gov.au/sport-and-recreation/sports-dimensions-guide/basketball' },
-  waVolleyball: { name: 'Western Australia Sports Dimensions Guide: Volleyball (from the Volleyball Australia rules 2013-2016)', url: 'https://dlgsc.wa.gov.au/sport-and-recreation/sports-dimensions-guide/volleyball' },
-  ifab: { name: 'IFAB Laws of the Game 2025/26, Law 1 The Field of Play (published by The FA)', url: 'https://www.thefa.com/-/media/files/thefaportal/governance-docs/laws-of-the-game/2025-26/law-1---the-field-of-play.ashx' },
-  cricketField: { name: 'Cricket field and pitch (Wikipedia), citing ICC playing conditions for boundaries', url: 'https://en.wikipedia.org/wiki/Cricket_field' },
-  cricketPitch: { name: 'Cricket pitch (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Cricket_pitch' },
-  fih: { name: 'Field hockey pitch (Wikipedia), summarising the FIH Rules of Hockey', url: 'https://en.wikipedia.org/wiki/Field_hockey_pitch' },
-  ikf: { name: 'International Kabaddi Federation (IKF) Rules v2.1.0', url: 'https://www.kabaddiikf.com/images/new-IKF_Rules.pdf' },
-  khoKho: { name: 'Kho Kho: The Game (khokho.net)', url: 'https://khokho.net/the-game' },
-  ttLaws: { name: 'Laws of Table Tennis 2026-27 (Table Tennis England)', url: 'https://www.tabletennisengland.co.uk/content/uploads/2026/07/Laws-of-Table-Tennis-2026-27.pdf' },
-  ittfSpace: { name: 'ITTF regulations for the playing space, Statutes chapter 3 (2026, HKTTA)', url: 'https://www.hktta.org.hk/referee/application/2026_Statutes_Chapter3.pdf' },
-  waSquash: { name: 'Western Australia Sports Dimensions Guide: Squash (reviewed February 2026, from the WSF Specifications for Squash Courts 2013)', url: 'https://cdn.dlgsc.wa.gov.au/sport-and-recreation/sports-dimensions-guide/squash' },
-  squashTin: { name: 'Squash court (singles) measurements, dimensions.com', url: 'https://www.dimensions.com/element/squash-court-singles' },
-};
+export { SOURCES, type Source } from './courtSources';
 
 const FT = 0.3048;
 const half = (value: number) => value / 2;
@@ -93,7 +73,7 @@ function badminton(): Variant {
     parts: [{ id: 'netHeights', kind: 'note', at: 'net', values: [1.55, 1.524] }, { id: 'singlesWidth', kind: 'note', at: 'footer', values: [5.18] }, { id: 'lineWidth', kind: 'note', at: 'footer', values: [0.04] }],
     margins: [{ id: 'bwf', ends: 2, sides: 1.5, source: 'bwfFacilities' }],
     clearHeight: 9,
-    sources: ['bwfLaws', 'bwfFacilities'],
+    sources: ['bwfLaws', 'waBadminton', 'bwfFacilities'],
   };
 }
 
@@ -301,7 +281,7 @@ function kabaddi(id: string, L: number, W: number, baulk: number): Variant {
     marks: [{ id: 'bonusLine', m: mid - baulk - 1, from: 'end', ref: 'net' }, { id: 'baulkLine', m: mid - baulk, from: 'end', ref: 'net' }, { id: 'midline', m: mid, from: 'end', ref: 'end' }, { id: 'lobby', m: 1, from: 'side', ref: 'side' }],
     margins: [{ id: 'none', ends: 0, sides: 0, source: 'ikf' }],
     minOverall: [18, 17],
-    sources: ['ikf'],
+    sources: ['olympicsKabaddi', 'wikiKabaddi', 'ikf'],
   };
 }
 
@@ -334,7 +314,7 @@ function khoKho(): Variant {
     facts: [{ id: 'length', m: L }, { id: 'width', m: W }, { id: 'freeZone', m: free }, { id: 'poleDistance', m: L - 2 * free }, { id: 'centralLane', m: centre }, { id: 'crossLane', m: laneW }, { id: 'crossGap', m: gap }, { id: 'poleToCross', m: first }, { id: 'poleHeight', m: 1.2 }],
     marks: [{ id: 'postLine', m: free, from: 'end', ref: 'end' }, { id: 'firstCross', m: free + first + laneW / 2, from: 'end', ref: 'end' }],
     parts: [{ id: 'centralLane', kind: 'note', at: 'footer', values: [0.3] }, { id: 'crossLane', kind: 'note', at: 'footer', values: [0.35] }, { id: 'poleHeight', kind: 'note', at: 'footer', values: [1.2] }],
-    margins: [{ id: 'none', ends: 0, sides: 0, source: 'khoKho' }], sources: ['khoKho'],
+    margins: [{ id: 'none', ends: 0, sides: 0, source: 'olympicsKhoKho' }], sources: ['olympicsKhoKho', 'wikiKhoKho'],
   };
 }
 

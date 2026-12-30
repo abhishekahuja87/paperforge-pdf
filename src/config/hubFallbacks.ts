@@ -8,6 +8,7 @@ import { FIXTURE_PAGES } from './fixturePages';
 import { GLOBE_PAGES } from './globePages';
 import { VARIANT_PAGES } from './homeSections';
 
+export const SHARING_HUB = '/qr-and-sharing-tools';
 export const SPORTS_HUB = '/sports-and-fitness-tools';
 export const MEDIA_HUB = '/audio-and-video-tools';
 export const PRINTABLES_HUB = '/printables-and-templates';
@@ -18,6 +19,7 @@ const VARIANT_IDS = new Set(VARIANT_PAGES);
 
 /** The section page for a tool that is in no collection, or null when no rule fits. */
 export function fallbackHubPath(toolId: string): string | null {
+  if (toolId === 'lock-a-file-with-password') return SHARING_HUB;
   if (SPORTS_PATHS.has(toolId)) return SPORTS_HUB;
   if (GLOBE_PATHS.has(toolId)) return MEDIA_HUB;
   if (VARIANT_IDS.has(toolId) || /-(printable|template)s?$/.test(toolId)) return PRINTABLES_HUB;

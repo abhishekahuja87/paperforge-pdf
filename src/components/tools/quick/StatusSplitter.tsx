@@ -152,7 +152,7 @@ const StatusSplitter: React.FC = () => {
             <label className="block text-xs font-semibold text-slate-700">Or type your own number of seconds
               <input type="number" inputMode="numeric" min={3} max={600} step={1} value={clipText} onChange={(event) => setClipText(event.target.value)} className={inputClass} />
             </label>
-            <p className="text-xs text-slate-500">(Starting value: {STATUS_DEFAULTS.clipSeconds} seconds, which is the usual length of a WhatsApp status clip. Apps change their limits from time to time, so check the app and change this number if it is different.)</p>
+            <p className="text-xs text-slate-500">(Starting value: {STATUS_DEFAULTS.clipSeconds} seconds. WhatsApp allows a status of up to 90 seconds (its help page, December 2026), so type 90 for fewer parts.)</p>
             <Toggle label="Make the parts equal" checked={equal} onChange={setEqual} hint="A 70 second video becomes three parts of 23 seconds instead of 30, 30 and 10." />
             {tooMany && <Note>That would make more than {MAX_CLIPS} parts. Choose longer parts.</Note>}
           </div>
@@ -162,7 +162,7 @@ const StatusSplitter: React.FC = () => {
             <label className="block text-xs font-semibold text-slate-700">Largest size for each part (MB)
               <input type="number" inputMode="decimal" min={1} max={500} step={1} value={limitText} onChange={(event) => setLimitText(event.target.value)} className={inputClass} />
             </label>
-            <p className="text-xs text-slate-500">(Starting value: {STATUS_DEFAULTS.limitMb} MB, a little under the 16 MB that WhatsApp allows for a video you send. This can change too, so type the number you need.)</p>
+            <p className="text-xs text-slate-500">(Starting value: {STATUS_DEFAULTS.limitMb} MB, which sends fast. WhatsApp allows 64 MB on a slow connection (its help page, December 2026), so type more for a sharper picture.)</p>
             <div className="space-y-1"><p className="text-xs font-semibold text-slate-700">Picture size</p>
               <ChoiceButtons label="Picture size" value={String(short)} onChange={(value) => setShort(Number(value))} options={SIZES} /></div>
             <Toggle label="Keep the sound" checked={keepSound} onChange={setKeepSound} />

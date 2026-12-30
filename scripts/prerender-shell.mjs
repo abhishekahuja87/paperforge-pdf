@@ -128,6 +128,13 @@ function shellBody(page, groups, text, site) {
       .join('')}</section>`);
   }
 
+  if (page.credits) {
+    const { title, line, sources, howWeCheck, report } = page.credits;
+    parts.push(`<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(line)}</p>${sources.length === 0 ? '' : `<ul>${sources
+      .map((source) => `<li>${escapeHtml(source.use)}: ${source.url ? `<a href="${escapeHtml(source.url)}" rel="noopener">${escapeHtml(source.name)}</a>` : escapeHtml(source.name)}</li>`)
+      .join('')}</ul>`}<p><a href="/editorial-policy">${escapeHtml(howWeCheck)}</a> &middot; <a href="/contact">${escapeHtml(report)}</a></p></section>`);
+  }
+
   parts.push(`</main>`);
   parts.push(`<nav aria-label="More tools">`);
   parts.push(`<h2>More tools</h2>`);

@@ -1017,6 +1017,13 @@
     "pages_other": "{{count}} pages",
     "change": "Change"
   },
+  "credits": {
+    "title": "Who made this page and where the facts come from",
+    "madeBy": "Made and tested by {{site}}, {{place}}.",
+    "checked": "Last checked on",
+    "howWeCheck": "How we check our tools",
+    "report": "Tell us about a mistake"
+  },
   "shareFile": {
     "button": "Share",
     "failed": "Sharing did not open. Use Save instead."

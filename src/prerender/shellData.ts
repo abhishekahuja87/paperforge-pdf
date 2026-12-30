@@ -19,6 +19,9 @@ import { FREE_NO_LIMITS } from '../content/freeNoLimits';
 import { OFFLINE_VERSION, offlineSections } from '../content/offlineVersion';
 import { HUB_EXTRAS } from '../content/hubExtras';
 import { HUBS } from '../content/hubs';
+import { TOOL_CHECKS, longDate } from '../config/toolSources';
+import { SPORTS } from '../lib/sports/courtData';
+import { SPORT_SOURCES } from '../lib/sports/courtSources';
 import { HUB_FAQS } from '../content/hubFaqs';
 import { hubGuides } from '../content/hubGuides';
 import { plainText } from '../lib/toolLinks';
@@ -64,6 +67,8 @@ export interface ShellPage {
   parent?: { path: string; label: string; count: number };
   /** schema.org data written into the page head as JSON-LD. */
   jsonLd: JsonLd[];
+  /** Who made the page, the day it was checked and its sources: the same words as components/common/PageCredits.tsx. */
+  credits?: { title: string; line: string; sources: { name: string; url?: string; use: string }[]; howWeCheck: string; report: string };
   /** ISO date of the last real change, from the updates log (src/config/updateEntries.ts). Left out when no change is recorded, so the sitemap never states a made-up date. */
   lastmod?: string;
 }
@@ -307,7 +312,7 @@ const hubPathOfPage = (path: string) => hubForTool(path.replace(/^\//, ''))?.pat
 /**
  * Link groups for the static pages. Each page lists only the tools of its own topic (titles only), every
  * topic page and the company pages, so the shared list does not outweigh the page's own text. Every tool
- * is still linked from its topic page, the sitemap and the app's footer.
+ * is still linked from its topic page, and the open ones from the sitemap.
  */
 export function getShellGroups(): ShellGroup[] {
   const topicName = (id: string) => (id === 'workspaces' ? en.workspaces : (en.homeCollections as Record<string, { name: string }>)[id]?.name ?? id);
@@ -350,7 +355,17 @@ export function getShellGroups(): ShellGroup[] {
 }
 
 export function getShellPages(): ShellPage[] {
-  return withLastmod(buildShellPages());
+  for (const sport of SPORTS) for (const variant of sport.variants) for (const id of [...variant.sources, ...variant.margins.map((margin) => margin.source)]) {
+    if (!SPORT_SOURCES[sport.id]?.includes(id)) throw new Error(`courtSources.ts: SPORT_SOURCES.${sport.id} misses ${id}`);
+  }
+  return withLastmod(buildShellPages()).map((page) => (page.kind === 'tool' ? { ...page, credits: creditsFor(page.path) } : page));
+}
+
+function creditsFor(path: string): ShellPage['credits'] {
+  const check = TOOL_CHECKS[path];
+  const { title, madeBy, checked, howWeCheck, report } = en.credits;
+  const made = madeBy.replace('{{site}}', siteConfig.name).replace('{{place}}', siteConfig.location);
+  return { title, line: check ? `${made} ${checked} ${longDate(check.checked)}.` : made, sources: check?.sources ?? [], howWeCheck, report };
 }
 
 /** Adds the date of the newest logged update to each page that has one. The home page takes the newest update on the site. */

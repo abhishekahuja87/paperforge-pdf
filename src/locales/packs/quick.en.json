@@ -25,7 +25,7 @@
       ],
       [
         "Choose the length of each part",
-        "Pick 15, 20, 30, 45 or 60 seconds, or type your own number. The starting value is 30 seconds, but apps change their limits, so change it if you need to."
+        "Pick 15, 20, 30, 45 or 60 seconds, or type your own number. The starting value is 30 seconds. WhatsApp now takes up to 90 seconds, so type 90 for fewer parts."
       ],
       [
         "Set the size of each part",
@@ -110,11 +110,11 @@
       "faq": [
         [
           "What length does each part start at?",
-          "30 seconds, which is the usual length of a WhatsApp status clip at the time of writing. WhatsApp and other apps change their limits from time to time, so the number is yours to change: pick another length or type your own."
+          "30 seconds, which fits old and new versions of the app. WhatsApp's help page (read in December 2026) now allows a status video of up to 90 seconds, so type 90 if you want fewer, longer parts."
         ],
         [
           "What size limit does it start at?",
-          "15 MB for each part, a little under the 16 MB that WhatsApp has allowed for a video you send. This can change too, so type the size you need. The tool picks a quality that fits each part under the limit."
+          "15 MB for each part, which sends fast on mobile data and passes the old 16 MB limit. WhatsApp's help page (read in December 2026) gives 64 MB on a slow connection and 100 MB on a fast one, so you can type a larger number for a sharper picture. The tool picks a quality that fits each part under the limit."
         ],
         [
           "What does Make the parts equal mean?",
@@ -233,7 +233,7 @@
           "heading": "A long video, cut into parts that post",
           "paragraphs": [
             "Chat apps let you post a video as a status only up to a certain length, and they refuse files over a certain size. A video of a function, a trip or a lesson is usually longer and larger than both. This page cuts the video into parts, and makes each part small enough, so you can post them one after the other.",
-            "The starting values are 30 seconds and 15 MB for each part. Those are the usual figures for WhatsApp at the time of writing, but apps change their limits, so each one is a number you can change. Type another length, or another size, if the app or the version you use has different rules."
+            "The starting values are 30 seconds and 15 MB for each part, which work on old and new phones. WhatsApp's help page (read in December 2026) now allows 90 seconds for a status, and 64 MB to 100 MB for a video you send. Type those numbers for fewer parts or a sharper picture."
           ]
         },
         {
