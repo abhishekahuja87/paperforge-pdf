@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { StarterChoices, starterSummary } from '../../common/StarterChoices';
 import STARTERS from '../../../locales/packs/toolstarters.en.json';
-import { Maximize } from 'lucide-react';
+import { Copy, Maximize } from 'lucide-react';
+import { copyText } from '../../../lib/browserTools';
 import { MakerSection } from '../../common/MakerSection';
 import { ToolNotes } from '../../common/ToolNotes';
 import { ScreenLayout, ScreenPanel, ShowButton } from './ScreenLayout';
@@ -22,10 +23,10 @@ import { MEDIUM_SIZES, SIZE_FACTOR, readSize, type SizeId } from '../../../lib/s
 import { CHECK, FIELD, LABEL, OUTLINE } from './ui';
 
 type Source = 'range' | 'list';
-interface Saved { source: Source; from: number; to: number; prefix: string; digits: number; list: string; prizes: string; title: string; sound: boolean; theme: Theme; logo: string; textSize: SizeId }
-const DEFAULTS: Saved = { source: 'range', from: 1, to: 100, prefix: '', digits: 3, list: '', prizes: '', title: 'Lucky draw', sound: true, theme: 'dark', logo: '', textSize: 'm' };
+interface Saved { source: Source; from: number; to: number; prefix: string; digits: number; list: string; prizes: string; each: number; title: string; sound: boolean; theme: Theme; logo: string; textSize: SizeId }
+const DEFAULTS: Saved = { source: 'range', from: 1, to: 100, prefix: '', digits: 3, list: '', prizes: '', each: 1, title: 'Lucky draw', sound: true, theme: 'dark', logo: '', textSize: 'm' };
 const readBase = (value: unknown): Omit<Saved, 'textSize'> | null => (isRecord(value) ? {
-  source: oneOf(value.source, ['range', 'list'] as const, 'range'), from: num(value.from, 1), to: num(value.to, 100), prefix: str(value.prefix), digits: num(value.digits, 3), list: str(value.list), prizes: str(value.prizes),
+  source: oneOf(value.source, ['range', 'list'] as const, 'range'), from: num(value.from, 1), to: num(value.to, 100), prefix: str(value.prefix), digits: num(value.digits, 3), list: str(value.list), prizes: str(value.prizes), each: Math.max(1, Math.min(10, num(value.each, 1))),
   title: str(value.title, 'Lucky draw'), sound: bool(value.sound, true), theme: readTheme(value.theme), logo: str(value.logo),
 } : null);
 const read = (value: unknown): Saved | null => { const base = readBase(value); return base ? { ...base, textSize: readSize(isRecord(value) ? value.textSize : undefined) } : null; };
@@ -37,7 +38,8 @@ export const LuckyDraw: React.FC = () => {
   const [saved, setSaved] = usePersisted<Saved>('mdu-draw-v1', DEFAULTS, read);
   const [pool, setPool] = useState<string[] | null>(null);
   const [results, setResults] = useState<Result[]>([]);
-  const [shown, setShown] = useState('');
+  const [shown, setShown] = useState<string[]>([]);
+  const [copied, setCopied] = useState(false);
   const [rolling, setRolling] = useState(false);
   const [full, setFull] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -46,30 +48,33 @@ export const LuckyDraw: React.FC = () => {
   const tickets = saved.source === 'range' ? rangeTickets({ from: saved.from, to: saved.to, prefix: saved.prefix, digits: saved.digits }) : parseList(saved.list);
   const prizes = parsePrizes(saved.prizes);
   const live = pool ?? tickets;
-  const nextPrize = prizes[results.length] ?? '';
+  const size = Math.min(saved.each, Math.max(1, live.length));
+  const nextPrize = [...new Set(prizes.slice(results.length, results.length + size))].slice(0, 3).join(' · ');
   const done = live.length === 0;
   const style = THEME_STYLES[saved.theme];
   const close = useCallback(() => setFull(false), []);
-  const restart = () => { window.clearInterval(timer.current); setPool(null); setResults([]); setShown(''); setRolling(false); };
+  const restart = () => { window.clearInterval(timer.current); setPool(null); setResults([]); setShown([]); setRolling(false); };
 
   const draw = useCallback(() => {
     if (rolling || live.length === 0) return;
-    const picked = drawOne(live);
-    if (!picked) return;
+    let rest: string[] = live;
+    const winners: string[] = [];
+    for (let index = 0; index < size; index += 1) { const picked = drawOne(rest); if (!picked) break; winners.push(picked.winner); rest = picked.rest; }
+    if (!winners.length) return;
     setRolling(true);
     let ticks = 0;
     const total = reduced() ? 2 : 24;
     timer.current = window.setInterval(() => {
       ticks += 1;
-      if (ticks < total) { setShown(live[randomInt(live.length)]!); if (saved.sound && ticks % 3 === 0) beep(600, 40); return; }
+      if (ticks < total) { setShown(winners.map(() => live[randomInt(live.length)]!)); if (saved.sound && ticks % 3 === 0) beep(600, 40); return; }
       window.clearInterval(timer.current);
-      setShown(picked.winner);
-      setPool(picked.rest);
-      setResults((list) => [...list, { ticket: picked.winner, prize: prizes[list.length] ?? '' }]);
+      setShown(winners);
+      setPool(rest);
+      setResults((list) => [...list, ...winners.map((ticket, index) => ({ ticket, prize: prizes[list.length + index] ?? '' }))]);
       setRolling(false);
       if (saved.sound) { beep(880, 180); window.setTimeout(() => beep(1175, 360), 200); }
     }, 70);
-  }, [rolling, live, saved.sound, prizes]);
+  }, [rolling, live, size, saved.sound, prizes]);
 
   const onKey = useCallback((event: KeyboardEvent) => {
     if (event.key === ' ' || event.key === 'Enter' || event.key === 'ArrowRight') { event.preventDefault(); draw(); }
@@ -79,8 +84,13 @@ export const LuckyDraw: React.FC = () => {
   const set = (changes: Partial<Saved>) => { setSaved({ ...saved, ...changes }); restart(); };
 
   const starters = STARTERS.luckydraw;
-  const activeStarter = starters.find((s) => s.source === saved.source && (s.source === 'list' || (s.from === saved.from && s.to === saved.to && s.prefix === saved.prefix && s.digits === saved.digits)))?.id ?? '';
-  const pickStarter = (id: string) => { const s = starters.find((item) => item.id === id); if (s) set({ source: s.source as Source, from: s.from, to: s.to, prefix: s.prefix, digits: s.digits }); };
+  const activeStarter = starters.find((s) => s.source === saved.source && (s.source === 'list' || (s.from === saved.from && s.to === saved.to && s.prefix === saved.prefix && s.digits === saved.digits)) && s.each === saved.each)?.id ?? '';
+  const pickStarter = (id: string) => { const s = starters.find((item) => item.id === id); if (!s) return;
+    // A list of prizes the person typed stays; only an empty one or a ready one is replaced.
+    const ready = saved.prizes.trim() === '' || starters.some((item) => item.prizes === saved.prizes);
+    set({ source: s.source as Source, from: s.from, to: s.to, prefix: s.prefix, digits: s.digits, each: s.each, ...(ready ? { prizes: s.prizes, title: s.title } : {}) });
+  };
+  const copyWinners = async () => { try { await copyText(results.map((result, index) => `${index + 1}. ${result.ticket}${result.prize ? `: ${result.prize}` : ''}`).join('\n')); setCopied(true); window.setTimeout(() => setCopied(false), 2000); } catch { /* the winners stand on the page */ } };
   return (
     <>
       <ScreenLayout
@@ -120,6 +130,9 @@ export const LuckyDraw: React.FC = () => {
                 <textarea rows={3} value={saved.prizes} onChange={(event) => setSaved({ ...saved, prizes: event.target.value })} placeholder={'Third prize: Water bottle\nSecond prize: Headphones\nFirst prize: Smart watch'} className={FIELD} />
               </label>
               <label className={LABEL}>Heading<input type="text" value={saved.title} onChange={(event) => setSaved({ ...saved, title: event.target.value })} className={FIELD} /></label>
+              <label className={LABEL}>Winners in one draw
+                <select value={saved.each} onChange={(event) => setSaved({ ...saved, each: Number(event.target.value) })} className={FIELD}>{[1, 2, 3, 4, 5, 6, 8, 10].map((count) => <option key={count} value={count}>{count === 1 ? 'One at a time' : `${count} together`}</option>)}</select>
+              </label>
             </div>
           </MakerSection>
           <MakerSection step={4} title="Screen options" summary={`${themeLabel(saved.theme)}${saved.sound ? ' · ticking sound' : ''}`} openOnDesktop rememberAs="draw-screen">
@@ -141,18 +154,19 @@ export const LuckyDraw: React.FC = () => {
             preview={(
               <div className={`flex h-full flex-col items-center justify-center gap-[1.5cqw] px-[4cqw] text-center ${style.surface}`}>
                 <p className={`font-bold uppercase tracking-widest ${style.accent}`} style={{ fontSize: '4cqw' }}>{nextPrize || saved.title.trim() || 'Lucky draw'}</p>
-                <p className="max-w-full break-words font-black leading-none tabular-nums" style={{ fontSize: '18cqw' }} aria-live="polite">{shown || '?'}</p>
+                <p className="flex max-w-full flex-wrap justify-center gap-x-[4cqw] gap-y-[1cqw] break-words font-black leading-none tabular-nums" style={{ fontSize: shown.length > 4 ? '7cqw' : shown.length > 1 ? '10cqw' : '18cqw' }} aria-live="polite">{shown.length ? shown.map((ticket, index) => <span key={index}>{ticket}</span>) : '?'}</p>
                 <p className={style.muted} style={{ fontSize: '3cqw' }}>{live.length} {live.length === 1 ? 'ticket' : 'tickets'} left{results.length ? `, ${results.length} drawn` : ''}</p>
               </div>
             )}
             summary={results.length > 0 ? (
-              <ol className="space-y-0.5 text-sm text-stone-800">{results.map((result, index) => <li key={index}><span className="font-black">{index + 1}.</span> {result.ticket}{result.prize && <span className="text-stone-600"> — {result.prize}</span>}</li>)}</ol>
+              <ol className="max-h-40 space-y-0.5 overflow-y-auto text-sm text-stone-800">{results.map((result, index) => <li key={index}><span className="font-black">{index + 1}.</span> {result.ticket}{result.prize && <span className="text-stone-600"> — {result.prize}</span>}</li>)}</ol>
             ) : undefined}
-            action={<ShowButton onClick={draw} disabled={rolling || done} label={done && results.length > 0 ? 'All drawn' : rolling ? 'Drawing…' : `Draw ${results.length ? 'the next winner' : 'a winner'}`} />}
+            action={<ShowButton onClick={draw} disabled={rolling || done} label={done && results.length > 0 ? 'All drawn' : rolling ? 'Drawing…' : `Draw ${results.length ? `the next ${size > 1 ? `${size} winners` : 'winner'}` : size > 1 ? `${size} winners` : 'a winner'}`} />}
             extras={(
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => setFull(true)} disabled={tickets.length === 0} className={`${OUTLINE} flex-1`}><Maximize className="h-4 w-4" aria-hidden="true" />Show on the big screen</button>
-                <ConfirmButton label="Start again" onConfirm={restart} disabled={results.length === 0 && !shown} />
+                {results.length > 0 && <button type="button" onClick={() => void copyWinners()} className={OUTLINE}><Copy className="h-4 w-4" aria-hidden="true" />{copied ? 'Copied' : 'Copy winners'}</button>}
+                <ConfirmButton label="Start again" onConfirm={restart} disabled={results.length === 0 && !shown.length} />
               </div>
             )}
           />
@@ -162,7 +176,7 @@ export const LuckyDraw: React.FC = () => {
         <ScreenShell surface={style.surface} label="Lucky draw" onClose={close} bar={bar} onKey={onKey} logo={saved.logo || undefined} scale={SIZE_FACTOR[saved.textSize]}>
           <div className="m-auto flex w-full max-w-6xl flex-col items-center gap-4 px-6 text-center">
             <p className={`text-[clamp(1.4rem,4vw,3.4rem)] font-bold uppercase tracking-widest ${style.accent}`}>{nextPrize || saved.title.trim() || 'Lucky draw'}</p>
-            <p className="max-w-full break-words text-[clamp(4rem,20vw,16rem)] font-black leading-none tabular-nums" aria-live="polite">{shown || '?'}</p>
+            <p className={`flex max-w-full flex-wrap justify-center gap-x-[4vw] gap-y-[1vh] break-words font-black leading-none tabular-nums ${shown.length > 4 ? 'text-[clamp(2.4rem,7vw,6rem)]' : shown.length > 1 ? 'text-[clamp(3rem,11vw,9rem)]' : 'text-[clamp(4rem,20vw,16rem)]'}`} aria-live="polite">{shown.length ? shown.map((ticket, index) => <span key={index}>{ticket}</span>) : '?'}</p>
             {results.length > 0 && <p className={`max-w-4xl text-[clamp(1rem,2.2vw,1.8rem)] ${style.muted}`}>Winners so far: {results.map((result) => result.ticket).join('   ')}</p>}
           </div>
         </ScreenShell>

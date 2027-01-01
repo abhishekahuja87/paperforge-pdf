@@ -18,24 +18,6 @@
         "Choose one or two exercises per area, warm up first and finish with a stretch. Start light and stop if anything hurts."
       ]
     ],
-    "workout-planner": [
-      [
-        "Pick a ready plan",
-        "Quick start opens on Mix day. Tap Push day, Pull day, Leg day, Full body, Home, Cardio and core, Morning yoga or Evening wind-down to fill in a warm-up, main part and cool-down."
-      ],
-      [
-        "Change the exercises",
-        "Add exercises from the list to the warm-up, main part or cool-down, move them up or down, change the note on each one or remove them. Add your own exercise if it is not in the list. Build me a workout fills a plan for the minutes and equipment you have."
-      ],
-      [
-        "Choose what the screen shows",
-        "Set the date, workout name, gym name, seconds per exercise and rest. Switch pictures, muscles, steps, countdown and next exercise on or off. The panel shows each slide as you change it."
-      ],
-      [
-        "Start a view",
-        "Tap Start slideshow for one big exercise at a time, or All on one screen to see warm-up, main and cool-down together. Copy as text sends the plan to a chat."
-      ]
-    ],
     "weekly-workout-plans": [
       [
         "Pick a plan",
@@ -51,7 +33,7 @@
       ],
       [
         "Show it or copy it",
-        "Tap Show this day on a screen to open it in the Workout Planner with timers and pictures, or copy the day or the whole week as text."
+        "Tap Show this day on a screen to open it in the Big Screen Timer with timers and pictures, or copy the day or the whole week as text."
       ]
     ],
     "one-rep-max-and-plate-calculator": [
@@ -144,40 +126,6 @@
         ]
       ]
     },
-    "fitnessWorkoutPlanner": {
-      "title": "Workout Planner and Gym Display",
-      "subtitle": "Plan today’s warm-up, main workout and cool-down, add your own exercises, and show them as a slideshow or all on one screen with pictures and timers. Free.",
-      "faq": [
-        [
-          "Can I use an exercise that is not in the list?",
-          "Yes. Every part (warm-up, main workout and cool-down) has an Add your own form. Type a name and a note, such as a reason or a count, and it joins the plan. It shows on the slideshow as text, because there is no picture for it."
-        ],
-        [
-          "When does a picture show on the slideshow?",
-          "Only for exercises picked from the list, which has two pictures for each. Your own entries show the name and note without a picture. You can also switch pictures off for every slide."
-        ],
-        [
-          "What are the quick starts?",
-          "Ready plans such as Mix day, Push day, Pull day, Leg day, Full body, Home, Cardio and core, Morning yoga and Evening wind-down. Tap one to fill all three parts, then change anything. Build me a workout is different: you choose the time, the equipment, the focus and the level, and it picks the moves. Undo brings back what you had before."
-        ],
-        [
-          "Can I show it on a gym TV or a phone?",
-          "Yes. Open the page on the screen you want, build or load the plan and choose Start slideshow for one exercise at a time, or All on one screen for the whole plan at once. Both go fullscreen where the browser allows it and try to keep the screen awake. Press Escape or Close to leave."
-        ],
-        [
-          "What does the one-screen view show?",
-          "The three parts side by side, each exercise with a small picture (library exercises only), your note and a time button. Tap the time to count down, tap the circle to tick an exercise off, and use the session clock for the whole workout. There are no long descriptions, so it all fits on one screen."
-        ],
-        [
-          "Is this medical advice? Is the plan right for me?",
-          "No. This is general information and not medical advice. If you are injured, pregnant, recovering, have a heart, joint or blood-pressure condition, or have not exercised for a long time, talk to a doctor or a qualified trainer first. Start light and stop if something hurts."
-        ],
-        [
-          "Is my plan uploaded or stored?",
-          "No. The plan stays in your browser, saved on this device only, and nothing you type is sent to {{siteName}}. The page still loads the exercise pictures, advertising and other resources from the network."
-        ]
-      ]
-    },
     "fitnessWeeklyPlans": {
       "title": "Weekly Workout Plans: Fixed 3, 4 and 5 Day Gym, Home and Yoga Routines",
       "subtitle": "Fixed weekly plans for the gym, home or yoga. Pick 3, 4 or 5 days and every main muscle is covered, with a picture for every move. Free, no sign-up.",
@@ -200,7 +148,7 @@
         ],
         [
           "Can I show a day on a gym or class screen?",
-          "Yes. Open a day and choose Show this day on a screen. The Workout Planner opens with that day filled in, and you can start the slideshow with pictures and timers or show the whole day on one screen. It replaces the plan saved in the planner, so copy it first if you want to keep the old one."
+          "Yes. Open a day and choose Show this day on a screen. The Big Screen Timer opens with that day filled in, and you can start the slideshow with pictures and timers or show the whole day on one screen. It replaces the plan saved in the planner, so copy it first if you want to keep the old one."
         ],
         [
           "Are these plans medical advice?",
@@ -208,7 +156,7 @@
         ],
         [
           "Is my choice uploaded or stored?",
-          "No. Everything runs in your browser and nothing you choose is sent to {{siteName}}. Opening a day in the Workout Planner saves it on this device only. The page still loads the exercise pictures, advertising and other resources from the network."
+          "No. Everything runs in your browser and nothing you choose is sent to {{siteName}}. Opening a day in the Big Screen Timer saves it on this device only. The page still loads the exercise pictures, advertising and other resources from the network."
         ]
       ]
     },
@@ -348,31 +296,6 @@
         }
       ]
     },
-    "workout-planner": {
-      "sections": [
-        {
-          "heading": "One plan for the whole session",
-          "paragraphs": [
-            "A good session has three parts: a warm-up that raises your heart rate and loosens the joints, a main workout with cardio or muscle exercises, and a cool-down with slower stretches. The planner keeps these as three separate lists so nothing is forgotten.",
-            "Pick a quick start for a day type such as push, pull, legs or a mix, then adjust it. You can reorder exercises, rename the plan and add a short note to each exercise, for example a count or a reason for a swap."
-          ]
-        },
-        {
-          "heading": "Your own exercises are welcome",
-          "paragraphs": [
-            "The list holds more than 300 exercises, stretches and yoga poses with two pictures each, but every gym has machines and moves that are not in it. Each part has an Add your own form for a name and a note.",
-            "Your entries sit in the plan next to the others. They show on the slideshow without a picture, so the screen stays honest about what it has."
-          ]
-        },
-        {
-          "heading": "Showing it on a screen",
-          "paragraphs": [
-            "The slideshow shows one exercise at a time with the date, the plan name and, if you want, the muscles, the steps and a countdown. The one-screen view shows the whole plan at once with small pictures, a timer on each exercise and a session clock, which suits a gym wall TV. Both work on a phone on a stand too.",
-            "This page gives general information and not medical advice. Keep a light start, good form and a rest day between hard sessions for the same muscles, and stop if something hurts."
-          ]
-        }
-      ]
-    },
     "weekly-workout-plans": {
       "sections": [
         {
@@ -393,7 +316,7 @@
           "heading": "Using the plans well",
           "paragraphs": [
             "Start with the plan that has fewer days than you think you can manage. A plan you finish is better than a bigger plan you drop. Begin with weights you can lift with good form, stop a rep or two before you are exhausted and add a little each week. On rest days a walk or gentle stretching is enough.",
-            "Choose Show this day on a screen to open any day in the Workout Planner, where you can run it as a slideshow with timers on a phone, a gym TV or a class screen. These are general routines and not medical advice, so check with a doctor first if you have an injury or a health condition."
+            "Choose Show this day on a screen to open any day in the Big Screen Timer, where you can run it as a slideshow with timers on a phone, a gym TV or a class screen. These are general routines and not medical advice, so check with a doctor first if you have an injury or a health condition."
           ]
         }
       ]

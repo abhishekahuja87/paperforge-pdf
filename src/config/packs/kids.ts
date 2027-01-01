@@ -8,10 +8,6 @@ export const KIDS_TOOLS: PackTool[] = [
     keywords: ['money shop for kids', 'learn indian rupees', 'rupee notes and coins game', 'counting money for kids', 'giving change game', 'pretend shop game', 'money game class 1 2 3', 'play money rupees', 'shopkeeper game for kids', 'learn to count money online'],
   }, kids.toolCatalog),
   definePackTool({
-    id: 'tambola-ticket-generator', kind: 'tambola', guideKey: 'kidsTambola', wide: true, wideGuide: true, category: 'everyday', icon: 'grid', tier: 'popular',
-    keywords: ['tambola ticket generator', 'housie tickets printable', 'tambola number caller', 'housie number generator', 'tambola tickets pdf', 'print tambola tickets', 'tambola game online', 'housie game for kitty party', 'tambola for family party', 'random number caller 1 to 90'],
-  }, kids.toolCatalog),
-  definePackTool({
     id: 'shadow-explorer-for-kids', wide: true, wideGuide: true, kind: 'shadow', guideKey: 'kidsShadow', category: 'everyday', icon: 'sun', tier: 'popular',
     keywords: ['shadow game for kids', 'how shadows are made', 'sun and shadow for kids', 'why shadow changes during the day', 'shadow length and sun position', 'move the sun shadow activity', 'science for kids shadows', 'shadow quiz for kids', 'sun position shadow simulator', 'class 3 shadows'],
   }, kids.toolCatalog),

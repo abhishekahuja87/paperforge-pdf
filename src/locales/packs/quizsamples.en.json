@@ -1,0 +1,44 @@
+[
+  { "id": "maths", "label": "Maths", "hint": "Five short questions with explanations, for Classes 5 to 7.", "title": "Sample quiz", "subject": "Maths", "questions": [
+    { "text": "What is 7 × 8?", "options": ["54", "56", "58", "64"], "correct": 1, "explanation": "7 × 8 = 56. Seven eights make fifty-six." },
+    { "text": "Which of these is a prime number?", "options": ["9", "15", "17", "21"], "correct": 2, "explanation": "17 can only be divided exactly by 1 and by itself. The others also divide by 3." },
+    { "text": "True or false: a triangle has three sides.", "options": ["True", "False"], "correct": 0, "explanation": "Tri means three. A triangle has three sides and three corners." },
+    { "text": "What is half of 250?", "options": ["100", "120", "125", "150"], "correct": 2, "explanation": "125 + 125 = 250." },
+    { "text": "How many degrees are there in a right angle?", "options": ["45", "90", "180", "360"], "correct": 1, "explanation": "A right angle is the corner of a square: 90 degrees." }
+  ] },
+  { "id": "science", "label": "Science", "hint": "Plants, animals and everyday science.", "title": "Science quiz", "subject": "Science", "questions": [
+    { "text": "Which gas do green plants take from the air to make their food?", "options": ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], "correct": 1, "explanation": "Plants use carbon dioxide, water and sunlight to make food. This is called photosynthesis." },
+    { "text": "Which part of a plant takes in water from the soil?", "options": ["Leaf", "Flower", "Root", "Seed"], "correct": 2, "explanation": "The roots take in water and hold the plant in the ground." },
+    { "text": "How many legs does an insect have?", "options": ["4", "6", "8", "10"], "correct": 1, "explanation": "Insects have six legs. Spiders have eight, so a spider is not an insect." },
+    { "text": "At what temperature does water boil at sea level?", "options": ["50 °C", "90 °C", "100 °C", "120 °C"], "correct": 2, "explanation": "At sea level water boils at 100 °C. High on a mountain it boils at a lower temperature." },
+    { "text": "True or false: sound can travel through empty space.", "options": ["True", "False"], "correct": 1, "explanation": "Sound needs something to travel through, such as air, water or a solid." }
+  ] },
+  { "id": "english", "label": "English", "hint": "Nouns, plurals, opposites and a tricky pair.", "title": "English quiz", "subject": "English", "questions": [
+    { "text": "Which word is a noun?", "options": ["Run", "Happy", "Table", "Quickly"], "correct": 2, "explanation": "A noun is the name of a person, a place or a thing. A table is a thing." },
+    { "text": "What is the plural of child?", "options": ["Childs", "Children", "Childes", "Childrens"], "correct": 1, "explanation": "Child is irregular: one child, two children." },
+    { "text": "What is the opposite of ancient?", "options": ["Old", "Modern", "Large", "Quiet"], "correct": 1, "explanation": "Ancient means very old. Modern means of the present time." },
+    { "text": "She ___ to school every day.", "options": ["go", "goes", "going", "gone"], "correct": 1, "explanation": "With he, she or it the verb takes -es: she goes." },
+    { "text": "True or false: their and there mean the same.", "options": ["True", "False"], "correct": 1, "explanation": "Their means belonging to them. There points to a place." }
+  ] },
+  { "id": "gk", "label": "General knowledge", "hint": "Oceans, countries and planets, for a mixed group.", "title": "General knowledge quiz", "subject": "", "questions": [
+    { "text": "Which is the largest ocean?", "options": ["Atlantic", "Indian", "Pacific", "Arctic"], "correct": 2, "explanation": "The Pacific Ocean is the largest and the deepest." },
+    { "text": "What is the capital of Australia?", "options": ["Sydney", "Melbourne", "Perth", "Canberra"], "correct": 3, "explanation": "Canberra is the capital. Sydney is the largest city." },
+    { "text": "Which planet is closest to the Sun?", "options": ["Venus", "Mercury", "Earth", "Mars"], "correct": 1, "explanation": "The order from the Sun is Mercury, Venus, Earth, Mars." },
+    { "text": "In which continent is the Sahara desert?", "options": ["Asia", "Africa", "Australia", "South America"], "correct": 1, "explanation": "The Sahara covers much of the north of Africa." },
+    { "text": "True or false: a leap year has 366 days.", "options": ["True", "False"], "correct": 0, "explanation": "The extra day is 29 February." }
+  ] },
+  { "id": "computer", "label": "Computer basics", "hint": "Keys, parts and safe passwords.", "title": "Computer quiz", "subject": "Computers", "questions": [
+    { "text": "Which key deletes the letter before the cursor?", "options": ["Shift", "Backspace", "Enter", "Tab"], "correct": 1, "explanation": "Backspace deletes to the left. Delete removes the letter to the right." },
+    { "text": "What does CPU stand for?", "options": ["Central processing unit", "Computer power unit", "Central printing unit", "Copy and paste unit"], "correct": 0, "explanation": "The CPU carries out the instructions of a program." },
+    { "text": "Which of these is a web browser?", "options": ["Excel", "Paint", "Chrome", "Word"], "correct": 2, "explanation": "A browser opens websites. Chrome, Edge, Firefox and Safari are browsers." },
+    { "text": "Which password is the hardest to guess?", "options": ["123456", "password", "Your name", "A long mix of words and numbers"], "correct": 3, "explanation": "Long passwords that are not about you are much harder to guess. Use a different one for each account." },
+    { "text": "True or false: you need the internet to copy a file to a pen drive.", "options": ["True", "False"], "correct": 1, "explanation": "The pen drive is plugged into the computer, so no internet is needed." }
+  ] },
+  { "id": "party", "label": "Party or family", "hint": "Easy questions for all ages.", "title": "Family quiz", "subject": "", "questions": [
+    { "text": "Which colour do you get when you mix blue and yellow paint?", "options": ["Green", "Purple", "Orange", "Brown"], "correct": 0, "explanation": "Blue and yellow paint make green." },
+    { "text": "How many strings does a standard guitar have?", "options": ["4", "5", "6", "8"], "correct": 2, "explanation": "A standard guitar has six strings. A bass guitar often has four." },
+    { "text": "Which chess piece moves in the shape of an L?", "options": ["Rook", "Bishop", "Knight", "Queen"], "correct": 2, "explanation": "The knight moves two squares one way and one square to the side." },
+    { "text": "How many players of a cricket team are on the field when it bowls?", "options": ["9", "10", "11", "12"], "correct": 2, "explanation": "Eleven, with the bowler and the wicket keeper." },
+    { "text": "True or false: honey is made by bees.", "options": ["True", "False"], "correct": 0, "explanation": "Bees make honey from the nectar of flowers." }
+  ] }
+]

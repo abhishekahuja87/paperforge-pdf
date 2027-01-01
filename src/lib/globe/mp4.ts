@@ -8,6 +8,8 @@ const ascii = (text: string) => new Uint8Array([...text].map((char) => char.char
 const join = (...parts: Uint8Array[]) => { const out = new Uint8Array(parts.reduce((sum, part) => sum + part.length, 0)); let at = 0; for (const part of parts) { out.set(part, at); at += part.length; } return out; };
 const box = (type: string, ...parts: Uint8Array[]) => { const body = join(...parts); return join(u32(body.length + 8), ascii(type), body); };
 const full = (type: string, version: number, flags: number, ...parts: Uint8Array[]) => box(type, new Uint8Array([version, (flags >> 16) & 255, (flags >> 8) & 255, flags & 255]), ...parts);
+/** Many numbers in one go; long videos have far too many to pass as separate parts. */
+const u32List = (values: number[]) => { const out = new Uint8Array(values.length * 4), view = new DataView(out.buffer); values.forEach((value, index) => view.setUint32(index * 4, value)); return out; };
 const zeros = (count: number) => new Uint8Array(count);
 const MATRIX = join(u32(0x10000), zeros(12), u32(0x10000), zeros(12), u32(0x40000000));
 
@@ -17,7 +19,7 @@ export interface Mp4Audio { samples: Uint8Array[]; description: Uint8Array; samp
 const descriptor = (tag: number, ...parts: Uint8Array[]) => { const body = join(...parts); return join(new Uint8Array([tag, body.length]), body); };
 
 /** Builds the whole file. `description` is the AVC decoder configuration record (avcC contents) from the encoder. A sound track is added when `audio` is given. */
-export function writeMp4(samples: Mp4Sample[], description: Uint8Array, width: number, height: number, fps: number, audio?: Mp4Audio): Uint8Array {
+export function writeMp4(samples: Mp4Sample[], description: Uint8Array, width: number, height: number, fps: number, audio?: Mp4Audio, /** Put this many pictures in one block of the file. TV sets read a long file with small blocks more easily. */ block = samples.length): Uint8Array {
   const scale = fps * 1000;
   const delta = 1000;
   const duration = samples.length * delta;
@@ -26,12 +28,14 @@ export function writeMp4(samples: Mp4Sample[], description: Uint8Array, width: n
   const stsd = full('stsd', 0, 0, u32(1), box('avc1', zeros(6), u16(1), zeros(16), u16(width), u16(height), u32(0x480000), u32(0x480000), u32(0), u16(1), zeros(32), u16(0x18), u16(0xffff), box('avcC', description)));
   const stts = full('stts', 0, 0, u32(1), u32(samples.length), u32(delta));
   const keys = samples.map((sample, index) => (sample.key ? index + 1 : 0)).filter(Boolean);
-  const stss = full('stss', 0, 0, u32(keys.length), ...keys.map(u32));
-  const stsc = full('stsc', 0, 0, u32(1), u32(1), u32(samples.length), u32(1));
-  const stsz = full('stsz', 0, 0, u32(0), u32(samples.length), ...samples.map((sample) => u32(sample.data.length)));
+  const stss = full('stss', 0, 0, u32(keys.length), u32List(keys));
+  const blocks = Math.max(1, Math.floor(samples.length / block)), rest = samples.length > block ? samples.length % block : 0;
+  const stsc = rest ? full('stsc', 0, 0, u32(2), u32List([1, block, 1, blocks + 1, rest, 1])) : full('stsc', 0, 0, u32(1), u32List([1, Math.min(block, samples.length), 1]));
+  const starts: number[] = []; let reached = 0; samples.forEach((sample, index) => { if (index % block === 0) starts.push(reached); reached += sample.data.length; });
+  const stsz = full('stsz', 0, 0, u32(0), u32(samples.length), u32List(samples.map((sample) => sample.data.length)));
   // stco holds where the data starts; it is filled in once the size of everything before it is known.
   const build = (offset: number, audioOffset = 0) => {
-    const stco = full('stco', 0, 0, u32(1), u32(offset));
+    const stco = full('stco', 0, 0, u32(starts.length), u32List(starts.map((start) => start + offset)));
     const stbl = box('stbl', stsd, stts, stss, stsc, stsz, stco);
     const minf = box('minf', full('vmhd', 0, 1, zeros(8)), box('dinf', full('dref', 0, 0, u32(1), full('url ', 0, 1))), stbl);
     const mdia = box('mdia', full('mdhd', 0, 0, u32(0), u32(0), u32(scale), u32(duration), u16(0x55c4), u16(0)), full('hdlr', 0, 0, u32(0), ascii('vide'), zeros(12), ascii('Video\0')), minf);

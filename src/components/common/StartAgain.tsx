@@ -8,14 +8,14 @@ const RestartContext = createContext<() => void>(() => undefined);
  * `ToolLayout` wraps every tool in this boundary; `restart` draws the tool again from scratch.
  *
  * It waits a moment first: saved values are written to the browser just after each change, so drawing the tool again in
- * the same moment would read the old values back. A shared-settings link in the address (#...) is dropped too, or it
- * would fill the tool in again.
+ * the same moment would read the old values back. A shared-settings link in the address (#paper=...) is dropped too, or it
+ * would fill the tool in again; the option of a display tool (#token) stays.
  */
 export const StartAgainBoundary: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [round, setRound] = useState(0);
   const restart = useCallback(() => {
     window.setTimeout(() => {
-      if (window.location.hash) window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
+      if (window.location.hash.includes('=')) window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
       setRound((n) => n + 1);
     }, 50);
   }, []);

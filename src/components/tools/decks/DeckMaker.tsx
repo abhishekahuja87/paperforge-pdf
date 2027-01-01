@@ -134,7 +134,7 @@ export const DeckMaker: React.FC<{ spec: DeckSpec }> = ({ spec }) => {
           <>
             <MainActionButton onClick={() => void make()} disabled={busy || !hasSlides} busy={busy} busyLabel={c.preparing}><Download className="h-5 w-5" aria-hidden="true" />{c.download}</MainActionButton>
             <button type="button" onClick={() => setPresenting(true)} disabled={!hasSlides || built.deck.slides.length === 0} className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-900 hover:bg-slate-50 disabled:opacity-50"><Presentation className="h-5 w-5" aria-hidden="true" />{c.present}</button>
-            <p className="text-center text-xs text-slate-600">{c.presentOwn} <Link to="/display-studio" className="font-semibold text-orange-800 underline">{c.presentOwnLink}</Link></p>
+            <p className="text-center text-xs text-slate-600">{c.presentOwn} <Link to="/tv-display-maker#slides" className="font-semibold text-orange-800 underline">{c.presentOwnLink}</Link></p>
             {message && <Note>{message}</Note>}
             {output.result && <SaveResult href={output.result.url} name={output.result.name} label={c.ready} saveLabel={c.save} detail={output.result.detail} />}
             <div className="flex flex-wrap gap-2"><ConfirmButton label={c.startAgain} confirmLabel={c.startAgainConfirm} onConfirm={() => { justReset.current = true; setNotice(true); choose(starterId); window.scrollTo({ top: 0, behavior: 'smooth' }); }} disabled={busy} /></div>

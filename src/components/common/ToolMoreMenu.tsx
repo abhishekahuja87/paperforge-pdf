@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Check, Ellipsis, Flag, Lightbulb, Link2, Share2 } from 'lucide-react';
+import { displayToolOf } from '../../config/displayTools';
 import { copyText } from '../../lib/browserTools';
 import { toolbarButton } from '../../lib/ui/controls';
 
@@ -22,7 +23,11 @@ export const ToolMoreMenu: React.FC<{ title: string }> = ({ title }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-  const url = () => `${window.location.origin}${window.location.pathname}`;
+  const url = () => {
+    // A display tool opens on the option after the # (config/displayTools.ts), so the link keeps it.
+    const { origin, pathname: path, hash } = window.location;
+    return `${origin}${path}${displayToolOf(path) ? hash : ''}`;
+  };
 
   useEffect(() => {
     if (!open) return undefined;

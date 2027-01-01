@@ -18,24 +18,6 @@
         }
       ]
     },
-    "tambola-ticket-generator": {
-      "sections": [
-        {
-          "heading": "How a game of tambola runs",
-          "paragraphs": [
-            "Tambola, also called housie, is played with numbers from 1 to 90. Each player holds a ticket with a grid of numbers. A caller draws numbers one at a time and reads them out, and players mark any number that appears on their ticket.",
-            "Prizes are agreed before the game starts. Common ones are the first row completed, the first player to complete every row, a set of corner numbers, and a full house, which means every number on the ticket. Decide the list of prizes together and write it where everyone can see it."
-          ]
-        },
-        {
-          "heading": "Printing tickets for a party",
-          "paragraphs": [
-            "Print one ticket per player, plus a few spares. Tickets are easier to mark on plain paper with a pen, a crayon or small coins. For a large kitty party or school event, print a few more than the number of guests so late arrivals can join.",
-            "Keep a separate list of the numbers called so far. If two players claim the same prize at the same time, the caller can check the claim against that list before the prize is given."
-          ]
-        }
-      ]
-    },
     "addition-with-carrying-for-kids": {
       "sections": [
         {

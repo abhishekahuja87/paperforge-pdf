@@ -2,11 +2,22 @@
 
 export const WHEEL_COLOURS = ['#ea580c', '#15803d', '#1d4ed8', '#be123c', '#a16207', '#7e22ce', '#0f766e', '#c2410c'];
 
+/** Colour sets of the wheel. Every colour is dark enough for white words. */
+export type PaletteId = 'bright' | 'ocean' | 'berry' | 'festive' | 'two';
+export const PALETTES: Array<{ id: PaletteId; label: string; colours: string[] }> = [
+  { id: 'bright', label: 'Bright', colours: WHEEL_COLOURS },
+  { id: 'festive', label: 'Festival', colours: ['#b91c1c', '#a16207', '#15803d', '#be185d', '#c2410c', '#7e22ce', '#0f766e', '#b45309'] },
+  { id: 'ocean', label: 'Blue and green', colours: ['#1e3a8a', '#0f766e', '#1d4ed8', '#155e75', '#3730a3', '#166534', '#0369a1', '#115e59'] },
+  { id: 'berry', label: 'Pink and purple', colours: ['#9d174d', '#7e22ce', '#be123c', '#6b21a8', '#a21caf', '#881337', '#5b21b6', '#9f1239'] },
+  { id: 'two', label: 'Two colours', colours: ['#c2410c', '#292524'] },
+];
+export const coloursOf = (id: PaletteId): string[] => PALETTES.find((entry) => entry.id === id)?.colours ?? WHEEL_COLOURS;
+
 /** The colour of slice `index`. The last slice of an odd count never repeats the first colour next to it. */
-export function sliceColour(index: number, count: number): string {
-  const size = WHEEL_COLOURS.length;
-  if (count > 1 && count % size === 1 && index === count - 1) return WHEEL_COLOURS[2]!;
-  return WHEEL_COLOURS[index % size]!;
+export function sliceColour(index: number, count: number, colours: string[] = WHEEL_COLOURS): string {
+  const size = colours.length;
+  if (count > 1 && count % size === 1 && index === count - 1) return colours[2] ?? '#57534e';
+  return colours[index % size]!;
 }
 
 const rad = (degrees: number) => (degrees * Math.PI) / 180;

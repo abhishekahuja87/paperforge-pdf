@@ -337,7 +337,10 @@
       "from": 1,
       "to": 100,
       "prefix": "",
-      "digits": 3
+      "digits": 3,
+      "each": 1,
+      "prizes": "",
+      "title": "Lucky draw"
     },
     {
       "id": "lettered",
@@ -347,7 +350,10 @@
       "from": 1,
       "to": 500,
       "prefix": "A",
-      "digits": 3
+      "digits": 3,
+      "each": 1,
+      "prizes": "",
+      "title": "Lucky draw"
     },
     {
       "id": "thousand",
@@ -357,7 +363,10 @@
       "from": 1,
       "to": 1000,
       "prefix": "",
-      "digits": 4
+      "digits": 4,
+      "each": 1,
+      "prizes": "",
+      "title": "Lucky draw"
     },
     {
       "id": "names",
@@ -367,7 +376,49 @@
       "from": 1,
       "to": 100,
       "prefix": "",
-      "digits": 3
+      "digits": 3,
+      "each": 1,
+      "prizes": "",
+      "title": "Lucky draw"
+    },
+    {
+      "id": "three",
+      "label": "Three prizes",
+      "hint": "Tickets 001 to 200; the third prize is drawn first and the first prize last.",
+      "source": "range",
+      "from": 1,
+      "to": 200,
+      "prefix": "",
+      "digits": 3,
+      "each": 1,
+      "prizes": "Third prize\nSecond prize\nFirst prize",
+      "title": "Lucky draw"
+    },
+    {
+      "id": "consolation",
+      "label": "Five winners together",
+      "hint": "Tickets 001 to 300; five small prizes in one draw, then the big ones.",
+      "source": "range",
+      "from": 1,
+      "to": 300,
+      "prefix": "",
+      "digits": 3,
+      "each": 5,
+      "prizes": "",
+      "title": "Five winners"
+    },
+    {
+      "id": "flats",
+      "label": "Flats in a society",
+      "hint": "Numbers 101 to 199 with a B in front. Type your tower and your flat numbers.",
+      "source": "range",
+      "from": 101,
+      "to": 199,
+      "prefix": "B-",
+      "digits": 3,
+      "each": 1,
+      "prizes": "",
+      "title": "Society lucky draw"
     }
   ],
   "filecheck": [
@@ -1182,6 +1233,55 @@
       "hint": "Cannot decide on dinner? Spin for it.",
       "text": "Pizza\nBiryani\nDosa\nNoodles\nThali\nSandwich",
       "remove": false
+    },
+    {
+      "id": "truth",
+      "label": "Truth or dare",
+      "hint": "Truth, dare and a few surprises for a party.",
+      "text": "Truth\nDare\nTruth\nDare\nYou choose\nEveryone dances",
+      "remove": false
+    },
+    {
+      "id": "ice",
+      "label": "Ice breaker",
+      "hint": "A topic to talk about for a new class or team.",
+      "text": "A food I love\nMy best holiday\nA hidden talent\nA film I can watch again\nMy first job\nA book for everyone\nIf I had a free day\nMy favourite song",
+      "remove": true
+    },
+    {
+      "id": "rewards",
+      "label": "Class rewards",
+      "hint": "Small rewards a teacher can give without buying anything.",
+      "text": "Choose your seat\nNo homework tonight\nFirst in the line\nFive extra minutes of play\nPick the story\nHelp the teacher",
+      "remove": false
+    },
+    {
+      "id": "chores",
+      "label": "Jobs at home",
+      "hint": "Share the housework; each job comes off once it is taken.",
+      "text": "Wash the dishes\nSweep the floor\nFold the clothes\nWater the plants\nTake out the rubbish\nLay the table",
+      "remove": true
+    },
+    {
+      "id": "moves",
+      "label": "Exercise wheel",
+      "hint": "A surprise move for a PT lesson or a gym class.",
+      "text": "10 squats\n20 star jumps\n30 second plank\n10 lunges\nRun on the spot\n10 push-ups\n5 burpees\nRest",
+      "remove": false
+    },
+    {
+      "id": "offers",
+      "label": "Shop offers",
+      "hint": "Spin after a purchase. Two lines with the same offer give it twice the chance.",
+      "text": "5% off\n10% off\nFree gift\n5% off\nTry again\nFree delivery\n10% off\nTry again",
+      "remove": false
+    },
+    {
+      "id": "letters",
+      "label": "Letters A to Z",
+      "hint": "For word games: name, place, animal, thing. A letter comes off once used.",
+      "text": "A\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nK\nL\nM\nN\nO\nP\nQ\nR\nS\nT\nU\nV\nW\nX\nY\nZ",
+      "remove": true
     }
   ],
   "age": [
@@ -2573,15 +2673,19 @@
       "label": "No over limit",
       "hint": "Score ball by ball until you stop; the run rate and partnership update as you go.",
       "values": {
-        "overs": "0"
+        "overs": "0",
+        "players": "11",
+        "lastMan": "no"
       }
     },
     {
       "id": "gully",
       "label": "Gully, 5 overs",
-      "hint": "A short street match: the innings ends after 5 overs or 10 wickets.",
+      "hint": "A short street match: 5 overs, or until the team is out.",
       "values": {
-        "overs": "5"
+        "overs": "5",
+        "players": "11",
+        "lastMan": "no"
       }
     },
     {
@@ -2589,7 +2693,19 @@
       "label": "Box cricket, 6 overs",
       "hint": "Six overs an innings, as in most box cricket.",
       "values": {
-        "overs": "6"
+        "overs": "6",
+        "players": "11",
+        "lastMan": "no"
+      }
+    },
+    {
+      "id": "six",
+      "label": "Six a side, 5 overs",
+      "hint": "Six players in a team; the last batter may bat alone, so it takes six wickets.",
+      "values": {
+        "overs": "5",
+        "players": "6",
+        "lastMan": "yes"
       }
     },
     {
@@ -2597,7 +2713,9 @@
       "label": "T10",
       "hint": "Ten overs an innings, with the projected score.",
       "values": {
-        "overs": "10"
+        "overs": "10",
+        "players": "11",
+        "lastMan": "no"
       }
     },
     {
@@ -2605,7 +2723,19 @@
       "label": "T20",
       "hint": "Twenty overs an innings.",
       "values": {
-        "overs": "20"
+        "overs": "20",
+        "players": "11",
+        "lastMan": "no"
+      }
+    },
+    {
+      "id": "club",
+      "label": "Club match, 30 overs",
+      "hint": "Thirty overs an innings, eleven a side.",
+      "values": {
+        "overs": "30",
+        "players": "11",
+        "lastMan": "no"
       }
     },
     {
@@ -2613,7 +2743,9 @@
       "label": "One day, 50 overs",
       "hint": "Fifty overs an innings.",
       "values": {
-        "overs": "50"
+        "overs": "50",
+        "players": "11",
+        "lastMan": "no"
       }
     }
   ],
@@ -2646,6 +2778,26 @@
         "names": "Asha\nRahul\nMeera\nKabir\nNeha\nVikram",
         "count": "1",
         "skip": "no"
+      }
+    },
+    {
+      "id": "monitors",
+      "label": "Two class monitors",
+      "hint": "Picks two names at once; the same two do not come up again until everyone has had a turn.",
+      "values": {
+        "names": "Aarav\nAnaya\nArjun\nDiya\nIshaan\nKavya\nMeera\nRohan\nSaanvi\nVivaan",
+        "count": "2",
+        "skip": "yes"
+      }
+    },
+    {
+      "id": "giveaway",
+      "label": "Giveaway, 5 winners",
+      "hint": "Paste the names of everyone who took part and pick five at once.",
+      "values": {
+        "names": "Aarav\nAnaya\nArjun\nDiya\nIshaan\nKavya\nMeera\nRohan\nSaanvi\nVivaan",
+        "count": "5",
+        "skip": "yes"
       }
     }
   ],
@@ -2681,6 +2833,28 @@
         "mode": "teams",
         "by": "size",
         "amount": "2"
+      }
+    },
+    {
+      "id": "threes",
+      "label": "Groups of three",
+      "hint": "Twelve names in groups of three for a project.",
+      "values": {
+        "names": "Aarav\nAnaya\nArjun\nDiya\nIshaan\nKavya\nMeera\nRohan\nSaanvi\nVivaan\nZara\nYash",
+        "mode": "teams",
+        "by": "size",
+        "amount": "3"
+      }
+    },
+    {
+      "id": "four",
+      "label": "Four teams",
+      "hint": "Twelve names in four teams for a quiz or a sports day.",
+      "values": {
+        "names": "Aarav\nAnaya\nArjun\nDiya\nIshaan\nKavya\nMeera\nRohan\nSaanvi\nVivaan\nZara\nYash",
+        "mode": "teams",
+        "by": "teams",
+        "amount": "4"
       }
     },
     {
@@ -2728,6 +2902,173 @@
         "event": "",
         "budget": ""
       }
+    }
+  ],
+  "scoreboard": [
+    {
+      "id": "houses",
+      "label": "Four houses",
+      "hint": "Red, Blue, Green and Yellow, one point a tap.",
+      "title": "Scoreboard",
+      "teams": [
+        "Red",
+        "Blue",
+        "Green",
+        "Yellow"
+      ],
+      "step": 1,
+      "goal": 0,
+      "sort": false
+    },
+    {
+      "id": "two",
+      "label": "Two teams",
+      "hint": "Team A and Team B, one point a tap.",
+      "title": "Scoreboard",
+      "teams": [
+        "Team A",
+        "Team B"
+      ],
+      "step": 1,
+      "goal": 0,
+      "sort": false
+    },
+    {
+      "id": "quiz",
+      "label": "Quiz, 10 a question",
+      "hint": "Four teams, 10 points for each right answer.",
+      "title": "Quiz night",
+      "teams": [
+        "Team 1",
+        "Team 2",
+        "Team 3",
+        "Team 4"
+      ],
+      "step": 10,
+      "goal": 0,
+      "sort": false
+    },
+    {
+      "id": "groups",
+      "label": "Six class groups",
+      "hint": "Six groups, 5 points a tap, for a week of class points.",
+      "title": "Class points",
+      "teams": [
+        "Group 1",
+        "Group 2",
+        "Group 3",
+        "Group 4",
+        "Group 5",
+        "Group 6"
+      ],
+      "step": 5,
+      "goal": 0,
+      "sort": false
+    },
+    {
+      "id": "first",
+      "label": "First to 11",
+      "hint": "Two players; the board says who wins when one of them reaches 11.",
+      "title": "First to 11",
+      "teams": [
+        "Player 1",
+        "Player 2"
+      ],
+      "step": 1,
+      "goal": 11,
+      "sort": false
+    },
+    {
+      "id": "night",
+      "label": "Family game night",
+      "hint": "Four players, one point a tap, first to 50.",
+      "title": "Game night",
+      "teams": [
+        "Mum",
+        "Dad",
+        "Asha",
+        "Rahul"
+      ],
+      "step": 1,
+      "goal": 50,
+      "sort": false
+    },
+    {
+      "id": "sports",
+      "label": "Sports day, 8 classes",
+      "hint": "Eight classes, 5 points a tap, the highest first.",
+      "title": "Sports day",
+      "teams": [
+        "Class 5A",
+        "Class 5B",
+        "Class 6A",
+        "Class 6B",
+        "Class 7A",
+        "Class 7B",
+        "Class 8A",
+        "Class 8B"
+      ],
+      "step": 5,
+      "goal": 0,
+      "sort": true
+    },
+    {
+      "id": "tables",
+      "label": "Office contest",
+      "hint": "Three teams, 1 point for each sale or task.",
+      "title": "Team contest",
+      "teams": [
+        "North",
+        "South",
+        "West"
+      ],
+      "step": 1,
+      "goal": 0,
+      "sort": false
+    }
+  ],
+  "seating": [
+    {
+      "id": "rows",
+      "label": "Rows of 4",
+      "hint": "Four seats in each row, close together.",
+      "columns": 4,
+      "aisle": 0
+    },
+    {
+      "id": "pairs",
+      "label": "Pairs of desks",
+      "hint": "Three desks for two in each row, with a space to walk between them.",
+      "columns": 6,
+      "aisle": 2
+    },
+    {
+      "id": "blocks",
+      "label": "Two blocks",
+      "hint": "Two blocks of four seats with one path in the middle.",
+      "columns": 8,
+      "aisle": 4
+    },
+    {
+      "id": "three",
+      "label": "Three columns of 3",
+      "hint": "Nine seats in a row in three blocks, for a large class.",
+      "columns": 9,
+      "aisle": 3
+    },
+    {
+      "id": "single",
+      "label": "Single desks",
+      "hint": "Five single desks in a row with space around each, as in a test.",
+      "columns": 5,
+      "aisle": 1
+    },
+    {
+      "id": "hall",
+      "label": "Hall or training room",
+      "hint": "Ten seats in a row with a path in the middle.",
+      "columns": 10,
+      "aisle": 5
     }
   ]
 }

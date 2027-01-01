@@ -32,9 +32,19 @@ export const SCORE_SPORTS: Array<{ id: ScoreSportId; label: string; defaultBestO
   { id: 'tennis', label: 'Tennis', defaultBestOf: 3, bestOfChoices: [1, 3, 5] },
 ];
 
+/** Points in a game that clubs also play, the official one first. */
+export const GAME_POINTS: Partial<Record<ScoreSportId, number[]>> = { badminton: [21, 15, 11], tableTennis: [11, 21], volleyball: [25, 21, 15], squash: [11, 15, 9], pickleball: [11, 15, 21] };
+
+/** The rules with another number of points in a game. The change of ends moves to the middle; the badminton limit to 6 points (4 in a game to 11) above it. */
+export function rulesFor(id: ScoreSportId, to?: number): RallyRules | undefined {
+  const rules = sportInfo(id).rules;
+  if (!rules || !to || to === rules.to) return rules;
+  return { ...rules, to, ...(rules.cap !== undefined ? { cap: to + (to >= 15 ? 6 : 4) } : {}), ...(rules.decidingTo !== undefined ? { decidingTo: Math.min(rules.decidingTo, to) } : {}), ...(rules.deciderSwitchAt !== undefined && rules.decidingTo === undefined ? { deciderSwitchAt: Math.ceil(to / 2) } : {}) };
+}
+
 export const sportInfo = (id: ScoreSportId) => SCORE_SPORTS.find((sport) => sport.id === id) ?? SCORE_SPORTS[0];
 
-export interface MatchSetup { sport: ScoreSportId; bestOf: number; points: Side[] }
+export interface MatchSetup { sport: ScoreSportId; bestOf: number; points: Side[]; /** Points in a game, when it is not the usual number. */ to?: number }
 
 export interface MatchView {
   /** Finished games or sets as [first, second] scores. */
@@ -144,6 +154,6 @@ function tennisView(setup: MatchSetup): MatchView {
 
 /** Everything about the match worked out from the list of points. */
 export function matchView(setup: MatchSetup): MatchView {
-  const sport = sportInfo(setup.sport);
-  return sport.rules ? rallyView(setup, sport.rules) : tennisView(setup);
+  const rules = rulesFor(setup.sport, setup.to);
+  return rules ? rallyView(setup, rules) : tennisView(setup);
 }

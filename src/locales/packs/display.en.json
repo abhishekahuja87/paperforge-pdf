@@ -1,0 +1,2386 @@
+{
+  "guideSteps": {
+    "tv-display-maker": [
+      [
+        "Pick what to show",
+        "Tap a card at the top: menu, token numbers, notices, office numbers, timings or your own slides."
+      ],
+      [
+        "Start from a ready board",
+        "Tap your kind of place in the Quick start. It fills in the words, the colours and the layout."
+      ],
+      [
+        "Make it yours",
+        "Change the words, prices or numbers. Add your logo and photos, or pick another design."
+      ],
+      [
+        "Put it on the TV",
+        "Tap Show on screen. Menu, notice and office boards can also be saved as a video or picture for a pen drive."
+      ]
+    ],
+    "big-screen-timer": [
+      [
+        "Pick what to time",
+        "Tap a card at the top: work and rest rounds, steps with pictures, a full workout or an exam."
+      ],
+      [
+        "Start from a ready one",
+        "Tap Tabata, Gentle yoga, Push day, a three-hour exam or another ready choice."
+      ],
+      [
+        "Change the times",
+        "Set the seconds, the rounds, the names and the rules you want on the screen."
+      ],
+      [
+        "Start it on the screen",
+        "Join a laptop to the TV or projector and tap the start button. It fills the screen."
+      ]
+    ],
+    "class-and-event-games": [
+      [
+        "Pick what to do",
+        "Tap a card at the top: wheel, lucky draw, names, teams, quiz, spelling bee, tambola or seating plan."
+      ],
+      [
+        "Add your list",
+        "Type or paste the names, prizes, questions or words, or start from a ready example."
+      ],
+      [
+        "Set the rules",
+        "Choose if a name may come twice, how many teams you want, or how long a question stays."
+      ],
+      [
+        "Show it to everybody",
+        "Put it on the projector or TV, or use it on the phone in your hand."
+      ]
+    ],
+    "online-scoreboard": [
+      [
+        "Pick what to score",
+        "Tap a card at the top: cricket, badminton and tennis, football and basketball, teams or a player auction."
+      ],
+      [
+        "Choose the game",
+        "Pick the sport, the overs or the match length. You can start without typing any names."
+      ],
+      [
+        "Tap as you play",
+        "One tap for each run, point or goal. Undo takes back a wrong tap."
+      ],
+      [
+        "Show it to the crowd",
+        "Fill a TV, a projector or a tablet with the score."
+      ]
+    ]
+  },
+  "pageGuides": {
+    "displayTv": {
+      "title": "TV Display Maker: Menu, Token, Notice and Office Boards",
+      "subtitle": "Free TV screens for a shop, clinic, school or office: menu, token numbers with voice, notices, company numbers, timings or your own slides. No sign-up.",
+      "faq": [
+        [
+          "How do I show my menu on a TV with a USB pen drive?",
+          "Make your menu here, choose the time and tap Video MP4 below the preview. Copy the downloaded video to the pen drive and plug it into the TV. Open it with the TV’s media player and switch on repeat.",
+          "menu"
+        ],
+        [
+          "Do I need a smart TV?",
+          "No. A TV with a USB port that plays MP4 videos or JPG pictures is enough. For the live screen, join a laptop to the TV with an HDMI cable, or open this page in the TV’s browser.",
+          "menu"
+        ],
+        [
+          "Can breakfast change to lunch by itself?",
+          "Yes, on the live screen. Switch on Show sections at their own hours in step 4 and type the times. A video on a pen drive cannot know the time, so it holds every section.",
+          "menu"
+        ],
+        [
+          "Can I use my language and currency?",
+          "Yes. Type item names in any language, such as Hindi, Tamil, Arabic or Spanish, and any currency sign up to five letters.",
+          "menu"
+        ],
+        [
+          "How do I show a sale or offer on my shop TV?",
+          "Open One or two items in the Quick start and tap Sale poster or Two items. Type the old price and the new one. The saving in percent is worked out for you.",
+          "menu"
+        ],
+        [
+          "Can I make a price list for a salon, gym or repair shop?",
+          "Yes. Open Services and fees and pick your trade. Long lists go over two columns or several screens, and every screen can have its own time.",
+          "menu"
+        ],
+        [
+          "How do I make a token display for my clinic for free?",
+          "Pick Clinic or Hospital OPD here, type the doctor’s name and join your laptop to a TV with an HDMI cable. Press Show on screen and call each number. There is no machine to buy and no account.",
+          "token"
+        ],
+        [
+          "Can it speak the token number?",
+          "Yes. After the bell it says, for example, \"Token number A 12, please come to Dr. Mehta\". There are 16 languages, two can follow each other, and the words can be changed.",
+          "token"
+        ],
+        [
+          "Why do I hear no voice in my language?",
+          "The voice comes from your phone or computer, and not every device has every language. The page tells you when one is missing. Add it in the language settings of the device, or try Chrome or Edge.",
+          "token"
+        ],
+        [
+          "Can I use it for several counters or doctors?",
+          "Yes, up to 8 on one screen. Each can have its own numbers with a letter (A 12, B 07), or all can share one queue, so the next number goes to whoever is free.",
+          "token"
+        ],
+        [
+          "Can I press the button at my desk while the TV shows the number?",
+          "Yes. Join the TV as a second screen, press TV window and drag that window to the TV. You keep the buttons on your own screen.",
+          "token"
+        ],
+        [
+          "Where do people get their numbers?",
+          "Print them here. Step 6 makes a PDF with 12, 24 or 40 numbered slips on an A4 page, with your place name and letter. Up to 400 slips at a time.",
+          "token"
+        ],
+        [
+          "How do I make a digital notice board for my school?",
+          "Pick School here and change the four notices: thought for the day, exams, a birthday and the parents meeting. Join a laptop to the TV and tap Show on screen, or save a video to a pen drive.",
+          "notice"
+        ],
+        [
+          "How do I show a newspaper article about us on a screen?",
+          "Tap In the newspaper under News and moments. Then tap the picture and choose a photo or scan of the article. The whole cutting is shown, with your heading beside it.",
+          "notice"
+        ],
+        [
+          "Can I make a countdown for an opening, exam or wedding?",
+          "Yes. Pick a notice under Coming soon and choose the day. The live screen counts the days by itself. A pen drive file shows the date.",
+          "notice"
+        ],
+        [
+          "Can I show only one photo or poster on the TV?",
+          "Yes. Tap One picture only and choose your photo. Nothing is cut off. Add more pictures and they play one after the other.",
+          "notice"
+        ],
+        [
+          "Can a notice disappear by itself?",
+          "Yes. Set Last day on the notice and it leaves the live screen after that day. Show from works the same way for a notice that starts later.",
+          "notice"
+        ],
+        [
+          "How do I show our company achievements on a TV?",
+          "Pick your kind of office, type your numbers and tap Show on screen. Join a laptop to the TV with an HDMI cable, or make a video and play it from a pen drive.",
+          "office"
+        ],
+        [
+          "Can I show the logos of our clients?",
+          "Yes. Open Clients and team and pick Clients, names only. Tap the picture of a row and choose the logo. Ask each client first.",
+          "office"
+        ],
+        [
+          "Does it update from Excel or our CRM?",
+          "No. You type the numbers here and change them when they change. If the screen must follow your software by itself, a service such as Databox or Rise Vision does that, with an account.",
+          "office"
+        ],
+        [
+          "What can a real estate office show?",
+          "Homes sold, homes sold by area, bookings against the target and what buyers said. There are also ready boards for homes for sale or rent and for homes just sold.",
+          "office"
+        ],
+        [
+          "What can a law firm show in its waiting room?",
+          "Practice areas, office hours and what to bring. In India advocates may not advertise, so leave out cases won and happy clients. Use the board Law office, information only.",
+          "office"
+        ],
+        [
+          "Can the board show what is on now?",
+          "Yes. Open Timings today and type the times. The activity that is on turns green, the next one is marked and earlier ones fade. It uses the clock of your device.",
+          "timings"
+        ],
+        [
+          "Can I use the timings board for a school, gym or meeting room?",
+          "Yes. There are ready boards for a school day, gym classes, coaching batches, a wedding, a meeting room and a shuttle. Change the times, add the room as a note, and hide what is over if the list is long.",
+          "timings"
+        ],
+        [
+          "Can I present my own PowerPoint without PowerPoint?",
+          "Yes. Open My own slides and add the .pptx file. Move through it with the arrow keys, a clicker or a timer. For an exact copy, save the deck as PDF and add the PDF.",
+          "slides"
+        ],
+        [
+          "How do I play photos or a PDF on a TV in a loop?",
+          "Open My own slides, add the files and put them in order. Set the seconds for each slide and let the timer move them. Join the laptop to the TV and press Start show.",
+          "slides"
+        ],
+        [
+          "Is it really free?",
+          "Yes. There is no account, no trial, no limit on screens and no mark on the picture or the video."
+        ],
+        [
+          "The video does not play on my TV. What can I do?",
+          "Tap Image JPG below the preview and start the slideshow of the TV. Also check that the pen drive is formatted as FAT32, which many TVs can read."
+        ],
+        [
+          "Is anything I type uploaded?",
+          "No. Your words, photos and numbers stay in this browser and nothing is sent to {{siteName}}. The page itself still loads advertising and other files from the internet."
+        ]
+      ]
+    },
+    "displayTimer": {
+      "title": "Big Screen Timer: Workout Rounds, Routines and Exam Clock",
+      "subtitle": "Free full-screen timers: Tabata and boxing rounds, yoga steps with pictures, a full gym workout, or an exam clock with your rules. No sign-up.",
+      "faq": [
+        [
+          "What is the difference between Tabata, HIIT and a circuit?",
+          "They split time into work and rest in different ways. Tabata here is 20 seconds of work and 10 of rest, 8 times; HIIT uses longer rounds, such as 40 and 20. A circuit goes through a list of stations and then repeats it.",
+          "rounds"
+        ],
+        [
+          "Can I name each round?",
+          "Yes. Type one name on each line, for example the exercise or the speaker. The screen shows each name in turn and what comes next, and starts the list again at the end.",
+          "rounds"
+        ],
+        [
+          "Can I time a debate, a meeting or a study session?",
+          "Yes. There are ready timers for study, long focus, speeches in a debate, a meeting with five topics, interviews and a movement break for kids. Change the seconds, the rounds and the names.",
+          "rounds"
+        ],
+        [
+          "Does it work on a gym TV, a projector or a phone?",
+          "Yes. Open the page on the device that is joined to the screen and tap Start timer. It fills the screen and the numbers can be read from across the room; turn the volume up for the beeps.",
+          "rounds"
+        ],
+        [
+          "What is the steps display good for?",
+          "Any list of steps with a time on each: a stretch or yoga class, class stations, a school assembly, a bedtime routine, a party, a recipe or a lab experiment. Pick a ready list, or type your own steps.",
+          "routine"
+        ],
+        [
+          "Can I add my own pictures to steps?",
+          "Yes. Each step can have your own photo, for example of a pose, a product or a step in a recipe. It is made smaller in your browser and is not uploaded.",
+          "routine"
+        ],
+        [
+          "Can I lead a yoga class with it?",
+          "Yes. Start from Gentle yoga or Evening yoga, or build your own class from 21 poses drawn in four pictures each. Set how long each pose is held; the screen keeps the time while the teacher leads.",
+          "routine"
+        ],
+        [
+          "Can I paste a list of steps?",
+          "Yes. Choose Paste many at once and put one step per line in the form name, cue, seconds. The cue and seconds are optional.",
+          "routine"
+        ],
+        [
+          "Can I use an exercise that is not in the list?",
+          "Yes. Warm-up, main workout and cool-down each have an Add your own form for a name and a note. It shows in the plan as words, without a picture.",
+          "workout"
+        ],
+        [
+          "How do I get a workout plan quickly?",
+          "Push, Pull, Leg day, Full body, Home and Morning yoga are some of the ready plans; one tap fills all three parts. Build me a workout is different: you choose the time, the equipment and the level, and it picks the moves. Undo brings back your old plan.",
+          "workout"
+        ],
+        [
+          "What does the one-screen view show?",
+          "The three parts side by side, each exercise with a small picture, your note and a timer. Tap the circle when one is done. A clock counts the whole session.",
+          "workout"
+        ],
+        [
+          "How do I use it in an exam hall?",
+          "Join the computer to the projector or TV, choose the length and tap Start the exam screen. Students see the time now, the time left, when the exam ends and your rules. You can add the logo of the school.",
+          "exam"
+        ],
+        [
+          "What happens near the end?",
+          "For the last minutes you choose, for example 15, the screen turns amber. When time is up it turns red and says \"Pens down\". A beep can mark the start, the warning and the end.",
+          "exam"
+        ],
+        [
+          "Can I show the instructions to students?",
+          "Yes. Type one rule on each line, such as no mobile phones or write your roll number first. They stay under the clock for the whole exam.",
+          "exam"
+        ],
+        [
+          "Can I start it at a fixed time such as 10:00 AM?",
+          "Yes. Choose Start at a set time. The screen counts down to it and then starts by itself, by the clock of the device, so compare that with the clock in the hall first.",
+          "exam"
+        ],
+        [
+          "Can it show reading time and extra time?",
+          "Yes. Type the minutes for reading the paper before writing starts, and the extra minutes some students get. The screen shows the second end time and, after the others stop, counts down for those who write longer.",
+          "exam"
+        ],
+        [
+          "Is the timer free, and does it work without the internet?",
+          "Yes, all four timers are free without an account. Once the page has loaded they also run without the internet."
+        ],
+        [
+          "Is this medical advice?",
+          "No. If you are injured, pregnant, recovering or have a health condition, talk to a doctor or a qualified trainer first. Start light and stop if something hurts."
+        ],
+        [
+          "Is anything I type uploaded?",
+          "No. Your words, photos and numbers stay in this browser and nothing is sent to {{siteName}}. The page itself still loads advertising and other files from the internet."
+        ]
+      ]
+    },
+    "displayGames": {
+      "title": "Class and Event Games: Spinner Wheel, Lucky Draw, Quiz",
+      "subtitle": "Free games and draws for a class, party or event: wheel, lucky draw, name picker, teams, quiz, spelling bee, tambola and seating plan. No sign-up.",
+      "faq": [
+        [
+          "Is the spinner fair?",
+          "Yes. The winner is chosen first with the secure random numbers of your browser, and the wheel is then turned to stop there. Every line has the same chance, so a choice typed on two lines wins twice as often.",
+          "wheel"
+        ],
+        [
+          "How many choices can I add?",
+          "Up to 40, so every slice can still be read. Long names are cut short on the wheel, but the winner is shown in full.",
+          "wheel"
+        ],
+        [
+          "Can I stop the same name coming up twice?",
+          "Yes. Switch on Take a choice off the wheel after it wins. Put removed names back brings them all back.",
+          "wheel"
+        ],
+        [
+          "What can I use a spinner wheel for?",
+          "Class names, prizes, truth or dare, jobs at home, an exercise, class rewards, shop offers, letters A to Z or what to eat; all of these are ready. You can also set how long it spins, from 3 to 12 seconds, and the colours.",
+          "wheel"
+        ],
+        [
+          "Can the same ticket win twice?",
+          "No. A ticket that has been drawn is taken out of the pool, so it cannot win again until you press Start again.",
+          "draw"
+        ],
+        [
+          "How many tickets can I use?",
+          "Up to 5,000 numbered tickets from a range, or up to 500 names from a list. Tickets can have letters before them and zeros in front, such as A007.",
+          "draw"
+        ],
+        [
+          "Can I give a prize to each draw?",
+          "Yes. Type the prizes, one on each line, in the order they are drawn. The prize shows above the number while it rolls.",
+          "draw"
+        ],
+        [
+          "Can I draw several winners at once?",
+          "Yes. Set Winners in one draw, from 1 to 10 together. No ticket can win twice, and Copy winners gives you the whole list with the prizes.",
+          "draw"
+        ],
+        [
+          "Can I pick more than one name?",
+          "Yes. Set how many to pick, up to 20, and they are chosen together from the names that are left.",
+          "names"
+        ],
+        [
+          "How long can the list be?",
+          "Up to 500 names, one per line or separated by commas.",
+          "names"
+        ],
+        [
+          "Can I keep some people together, or apart?",
+          "Yes. Write the names on one line under Keep together. Under Keep apart, write people who must not meet, or your best players, so that each team gets one. The rest is random, and the page tells you when no fair split fits.",
+          "teams"
+        ],
+        [
+          "Can I show the teams on a projector?",
+          "Yes. Tap Big screen. You can give the teams names such as Red and Blue, and mix them again from the same screen.",
+          "teams"
+        ],
+        [
+          "What is the shuffled order for?",
+          "It gives a random numbered list, useful for presentation turns, seating, queue order or who goes first.",
+          "teams"
+        ],
+        [
+          "Can I paste questions from a Word file or a message?",
+          "Yes. Number each question, start the options with A) B) C) D) and add a line such as Answer: B. Tap Paste questions from a document, then check the answers.",
+          "quiz"
+        ],
+        [
+          "Can I shuffle the questions or keep a copy?",
+          "Yes, both the questions and the options can be shuffled when you start. You can copy the question paper and the answer key as text, or save the quiz as a file for another computer.",
+          "quiz"
+        ],
+        [
+          "Can I add pictures to the quiz?",
+          "Yes, to a question, to any option, or to both. Pictures are made smaller in your browser, so the quiz stays small.",
+          "quiz"
+        ],
+        [
+          "Are there ready quizzes?",
+          "Yes, six short ones: maths, science, English, general knowledge, computer basics and a family quiz. Each has five questions with explanations. Change them, or add your own below.",
+          "quiz"
+        ],
+        [
+          "How does the spelling bee work?",
+          "In Spell it, the screen shows a clue and students write the word; a click then shows it letter by letter. In Read it, the word comes first and the click shows its meaning.",
+          "spelling"
+        ],
+        [
+          "Can I use my own spelling words?",
+          "Yes. Type each word with a clue, or paste a list with one on each line. There are also eight ready lists, from first words for small children to hard words for older classes.",
+          "spelling"
+        ],
+        [
+          "How are the tambola tickets made?",
+          "Each sheet is a book of 6 tickets that together use every number from 1 to 90 once. A ticket has 3 rows and 9 columns with 15 numbers, 5 in each row. Every column has at least one number, as on printed tickets.",
+          "tambola"
+        ],
+        [
+          "How many tambola tickets should I print?",
+          "One for each player and a few spare. One sheet has 6 tickets, so 2 or 3 sheets are enough for a family party.",
+          "tambola"
+        ],
+        [
+          "Can it call the tambola numbers by itself?",
+          "Tap Call next number for a random number from 1 to 90; none comes twice. It can also call by itself every 5 to 20 seconds, with a voice, until somebody claims a prize.",
+          "tambola"
+        ],
+        [
+          "Can I use only the number caller with my own tickets?",
+          "Yes. It works like a bag of 90 numbers, also with tickets you bought. The board shows every number called so far, and Undo takes back the last one.",
+          "tambola"
+        ],
+        [
+          "Can I choose who sits where?",
+          "Yes. Tap one seat and then another to change the two students. You can also keep your own order, sort A to Z or mix everyone.",
+          "seats"
+        ],
+        [
+          "Can I print the seating plan?",
+          "Yes. Print the plan makes one A4 page as a PDF. Switch on Teacher’s view to get the front of the class at the bottom, as you see it from your desk.",
+          "seats"
+        ],
+        [
+          "Can I make pairs of desks with space between them?",
+          "Yes. Pick Pairs of desks, Two blocks, Single desks or another layout. You can set up to 12 seats in a row and where the walking space comes.",
+          "seats"
+        ],
+        [
+          "Is it free for schools and events?",
+          "Yes. All eight are free, without an account and without a limit on how often you use them."
+        ],
+        [
+          "Is anything I type uploaded?",
+          "No. Your words, photos and numbers stay in this browser and nothing is sent to {{siteName}}. The page itself still loads advertising and other files from the internet."
+        ]
+      ]
+    },
+    "displayScores": {
+      "title": "Online Scoreboard: Cricket, Badminton, Football and Teams",
+      "subtitle": "Free scoreboards that know the rules: cricket ball by ball, badminton, tennis, football, basketball, kabaddi, team points and player auctions. No sign-up.",
+      "faq": [
+        [
+          "Can I start scoring cricket without any setup?",
+          "No. Open the page and tap the result of each ball. Overs, team names and a target are there when you want them, under Overs, teams and target.",
+          "cricket"
+        ],
+        [
+          "How are wides and no-balls counted?",
+          "Each adds 1 run and does not count as a ball, so the over goes on until six fair balls are bowled. Tap Wide or No-ball first, then 0 or the extra runs. After a no-ball the screen shows a free hit.",
+          "cricket"
+        ],
+        [
+          "Can I score a chase?",
+          "Yes. Tap End innings and start the chase, or type a target. The screen shows the runs needed, the balls left and the run rate you need.",
+          "cricket"
+        ],
+        [
+          "Does it work for box cricket or six a side?",
+          "Yes. Choose the players in a team, from 2 to 11, and if the last batter may bat alone. The innings then ends at the right number of wickets.",
+          "cricket"
+        ],
+        [
+          "Which racket and net sports can it score?",
+          "Badminton, tennis, volleyball, table tennis, squash and pickleball with rally scoring. Each has its own points, its lead of two and its number of games or sets.",
+          "rally"
+        ],
+        [
+          "Can I play badminton to 15 or 11 points?",
+          "Yes. Choose Points in a game: 21, 15 or 11 for badminton, and other lengths for table tennis, volleyball, squash and pickleball. The page shows the lead needed and where the game stops.",
+          "rally"
+        ],
+        [
+          "How does tennis scoring work here?",
+          "Points go 15, 30, 40, with deuce and advantage. A set is 6 games with a lead of two, and a tie-break to 7 points at 6-6. Play one set or best of 3 or 5.",
+          "rally"
+        ],
+        [
+          "Does it tell me when to change ends?",
+          "Yes, for example at 11 in the last game of badminton, at 5 in the last game of table tennis, after each volleyball set and after odd games in tennis. Your umpire has the last word.",
+          "rally"
+        ],
+        [
+          "What if I tap the wrong side?",
+          "Press Undo. It takes back one point at a time, back to the start of the match.",
+          "rally"
+        ],
+        [
+          "Which buttons does each game have?",
+          "Basketball has +1, +2 and +3. Football, hockey, handball, futsal and netball have +1 for a goal. Kabaddi has +1 for a point and +2 for an All Out or a super tackle.",
+          "goals"
+        ],
+        [
+          "Does it keep time?",
+          "Yes. The clock counts up, or counts down from the minutes you set and rings at zero. You start and pause it by hand, so follow the official timekeeper in a real match.",
+          "goals"
+        ],
+        [
+          "How do I add team points quickly?",
+          "On the big screen tap the card of a team, or press its number on the keyboard (1 to 9). The minus button takes points off.",
+          "teams"
+        ],
+        [
+          "What happens when two teams have the same score?",
+          "They share the place. If one team is ahead and two have 20 points, both are second.",
+          "teams"
+        ],
+        [
+          "Can I change how many points each tap adds?",
+          "Yes, from 1 to 1000: 1 for a game, 10 for a quiz question. You can also set the score that wins, and the board marks the team that gets there first.",
+          "teams"
+        ],
+        [
+          "Which sports can I run an auction for?",
+          "Any sport in which teams buy their players: cricket, volleyball, kabaddi, football, badminton and more. Choose the sport to fill in the positions, or type your own.",
+          "auction"
+        ],
+        [
+          "What is the highest bid a team is allowed?",
+          "The points left, minus the base price for each other empty place. With 6,000 points, a base price of 200 and 7 places to fill, the first bid can go up to 4,800.",
+          "auction"
+        ],
+        [
+          "What happens to unsold players?",
+          "A player with no bid is marked Unsold. When the main round ends, you can start a second round where teams that still need players can pick from them.",
+          "auction"
+        ],
+        [
+          "Can I get the auction result in Excel?",
+          "Yes. On the Final teams page, Excel: squads and Excel: all players save files for Excel or Google Sheets.",
+          "auction"
+        ],
+        [
+          "Is the scoreboard free?",
+          "Yes, all five are free without an account, the player auction too."
+        ],
+        [
+          "Will I lose the score if I close the page?",
+          "No. The score is saved on your device, so it is there when you come back. New match, New game or Start again clears it."
+        ],
+        [
+          "Is anything I type uploaded?",
+          "No. Your words, photos and numbers stay in this browser and nothing is sent to {{siteName}}. The page itself still loads advertising and other files from the internet."
+        ]
+      ]
+    }
+  },
+  "toolArticles": {
+    "tv-display-maker": {
+      "sections": [
+        {
+          "heading": "Which screen do you need?",
+          "paragraphs": [
+            "All six stand on this page. Switch with the cards at the top; each one keeps what you typed."
+          ],
+          "table": {
+            "columns": [
+              "Your place",
+              "Open",
+              "What people see"
+            ],
+            "rows": [
+              [
+                "Cafe, shop, salon, gym",
+                "Menu and prices",
+                "Items, prices, photos and offers. 112 ready boards"
+              ],
+              [
+                "Clinic, bank, food counter",
+                "Token numbers",
+                "The number now called, with a bell and a voice"
+              ],
+              [
+                "School, society, event, home",
+                "Notices and news",
+                "News, birthdays, days to go, one picture. 118 ready notices"
+              ],
+              [
+                "Real estate, builder, sales team, hospital office",
+                "Office numbers",
+                "Clients served, targets, charts and logos. 34 ready boards"
+              ],
+              [
+                "Temple, hall, school, gym, meeting room",
+                "Timings today",
+                "The day’s times, with what is on now in green. 10 ready boards"
+              ],
+              [
+                "You already have a PowerPoint, PDF or photos",
+                "My own slides",
+                "Your own pages, full screen, one after the other"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Menu board: what to pick for your shop",
+          "paragraphs": [
+            "Open your kind of business in the Quick start and tap a ready board. It comes with a style, a look and example items that suit the trade. Change the words and prices; the style and the colours can be changed later without losing your items."
+          ],
+          "table": {
+            "columns": [
+              "Your shop",
+              "Start with",
+              "Good to use"
+            ],
+            "rows": [
+              [
+                "Tea stall or canteen",
+                "Tea stall, or School or office canteen",
+                "Chalkboard, two columns, so eight items fit on one screen"
+              ],
+              [
+                "Restaurant or dhaba",
+                "Restaurant, Thali and tiffin, or Dhaba",
+                "Photos in paint splashes, or Light and dark, with sizes, for a pizza price table"
+              ],
+              [
+                "Juice, ice cream or bakery",
+                "Juice and shakes, Ice cream parlour, or Bakery and cakes",
+                "Side panel and ribbon, picture cards or colour blocks, with every section on one screen"
+              ],
+              [
+                "Long menu, seen from close",
+                "Restaurant, 80 dishes, Grocery rate list, or Lab tests and scans",
+                "The Compact style: about 90 items on one screen, for a counter or a waiting room"
+              ],
+              [
+                "Breakfast place",
+                "Breakfast and lunch by the clock",
+                "Sections at their own hours on the live screen"
+              ],
+              [
+                "Salon, gym or repair shop",
+                "Salon and beauty, Gym plans, or Phone repair and shop",
+                "A clean list, the old price crossed out"
+              ],
+              [
+                "Vegetable or grocery shop",
+                "Fruit and vegetable shop, or Shop offers",
+                "Paste today’s price list every morning"
+              ],
+              [
+                "Large store or showroom",
+                "One big offer, Round pictures, price stars, or Tear-off coupons",
+                "One to four very large items. The saving in percent is worked out from the old price"
+              ],
+              [
+                "Only two items to show",
+                "Two items, split screen, or Sale poster, under One or two items",
+                "With an old price the saving shows in a star. Leave the old price empty and it is a plain pair, with no sale"
+              ],
+              [
+                "Hotel, travel or taxi",
+                "Hotel rooms, Tours and holidays, or Taxi and bus fares",
+                "Rates on one screen, easy to change for a season"
+              ],
+              [
+                "Clinic, classes or service centre",
+                "Doctor and clinic fees, Tuition and classes, or Online forms and documents",
+                "Fees with timings as a small note"
+              ],
+              [
+                "Food truck or market stall",
+                "Street food, or One big offer",
+                "Three or four items in very large words, readable from the road"
+              ],
+              [
+                "Cinema, club or bar counter",
+                "Juice and shakes, or a dark look such as Neon sign",
+                "Few words on a dark board, easy on the eyes in a dim room"
+              ],
+              [
+                "School or office canteen",
+                "School or office canteen",
+                "Today’s dishes with the veg and non-veg marks"
+              ]
+            ]
+          },
+          "part": "menu"
+        },
+        {
+          "heading": "Menu board: your own photos",
+          "paragraphs": [
+            "Every photo opens on the full screen with the exact shape of its place. Beside it you see the whole board, so nothing is a surprise on the TV."
+          ],
+          "table": {
+            "columns": [
+              "You want to",
+              "Do this"
+            ],
+            "rows": [
+              [
+                "Show the dish larger",
+                "Drag the photo, and pinch or use the Zoom slider"
+              ],
+              [
+                "Show everything in the photo",
+                "Whole photo"
+              ],
+              [
+                "No empty edges",
+                "Fill"
+              ],
+              [
+                "A photo that lies on its side",
+                "Turn, or Mirror"
+              ],
+              [
+                "Only the food, without the table",
+                "Cut out the background. It works best on a plain background"
+              ],
+              [
+                "Change it later",
+                "Tap the picture, then Crop and adjust"
+              ]
+            ]
+          },
+          "part": "menu"
+        },
+        {
+          "heading": "Menu board: when the list is longer than one screen",
+          "paragraphs": [
+            "Step 5 shows what stands on each screen. Tap one to look at it, give it its own seconds and its own way of coming in, or leave it out for today. These are the four ways to share out a long list."
+          ],
+          "table": {
+            "columns": [
+              "Choose",
+              "What happens",
+              "Good for"
+            ],
+            "rows": [
+              [
+                "Automatic",
+                "The list goes on to a new screen before the words get small",
+                "Most shops"
+              ],
+              [
+                "Each section on its own",
+                "Starters, then mains, then drinks",
+                "Restaurants with a clear order"
+              ],
+              [
+                "Fewest screens",
+                "As many items as fit, in smaller words",
+                "A counter where people stand close"
+              ],
+              [
+                "I choose",
+                "Tap New screen above any item, or type --- on a line of its own",
+                "Keeping offers or a family of dishes together"
+              ]
+            ]
+          },
+          "part": "menu"
+        },
+        {
+          "heading": "Menu board: easy to read from the queue",
+          "paragraphs": [
+            "Keep the words short and put six to eight items on one screen. Leave a screen up for 10 seconds or more, so people can finish reading. Put the items you want to sell first, and mark only one or two as Bestseller.",
+            "The green dot in a square means vegetarian, and the brown triangle means non-vegetarian, as on food packets in India."
+          ],
+          "part": "menu"
+        },
+        {
+          "heading": "Token display: what to pick for your place",
+          "paragraphs": [
+            "Each ready screen fills in the counters, the design and the minutes for one person. Change anything after that."
+          ],
+          "table": {
+            "columns": [
+              "Place",
+              "Pick",
+              "Numbers"
+            ],
+            "rows": [
+              [
+                "Clinic with one doctor",
+                "Clinic, one doctor",
+                "One queue, one very large number"
+              ],
+              [
+                "Hospital OPD",
+                "Hospital OPD",
+                "A letter for each doctor: A 12, B 07, C 21"
+              ],
+              [
+                "Bank or government office",
+                "Bank or office",
+                "One queue for four counters"
+              ],
+              [
+                "Blood test centre and pharmacy",
+                "Blood test and pharmacy",
+                "Test, reports and medicine side by side"
+              ],
+              [
+                "Restaurant pick-up",
+                "Food pick-up",
+                "The order that is ready"
+              ],
+              [
+                "Temple, school or health camp",
+                "Temple or prasad, School or admission, Health camp",
+                "One queue, or a letter for each desk"
+              ],
+              [
+                "Salon, service centre or mobile repair",
+                "Bank or office, one counter",
+                "One queue. Use the name of the chair or desk as the counter"
+              ],
+              [
+                "College admission, library or passport desk",
+                "School or admission",
+                "A letter for each desk, and slips with your name printed on them"
+              ],
+              [
+                "Polling help desk, camp or relief centre",
+                "Health camp",
+                "Slips for the whole day, printed the evening before"
+              ]
+            ]
+          },
+          "part": "token"
+        },
+        {
+          "heading": "Token display: the buttons during the day",
+          "paragraphs": [],
+          "table": {
+            "columns": [
+              "Button",
+              "What it does",
+              "Key on the full screen"
+            ],
+            "rows": [
+              [
+                "Call next",
+                "Next number, bell and voice",
+                "Right arrow or Space"
+              ],
+              [
+                "Call again",
+                "Rings and speaks the same number",
+                "R"
+              ],
+              [
+                "Not here",
+                "Puts the number on the missed list",
+                "Use the button"
+              ],
+              [
+                "Go back",
+                "Undoes the last call",
+                "Left arrow"
+              ],
+              [
+                "Call next for one counter",
+                "Only that counter moves on",
+                "1 to 8"
+              ]
+            ]
+          },
+          "part": "token"
+        },
+        {
+          "heading": "Token display: how long will people wait?",
+          "paragraphs": [
+            "Type the minutes for one person and the last token you gave out. The page then shows how many people are waiting and about how long it takes. Example: 6 people waiting, 10 minutes each and one doctor make about 60 minutes. It is only an estimate."
+          ],
+          "part": "token"
+        },
+        {
+          "heading": "Notice board: what do you want to tell people?",
+          "paragraphs": [
+            "A screen on the wall can do more than show a notice. Find your case, tap the ready one and change the words."
+          ],
+          "table": {
+            "columns": [
+              "You want to say",
+              "Tap",
+              "Who uses it"
+            ],
+            "rows": [
+              [
+                "We were in the newspaper or on TV",
+                "In the newspaper, under News and moments",
+                "School, company, builder, doctor, artist"
+              ],
+              [
+                "Today’s news or headlines",
+                "News of the day",
+                "School assembly, office, village office, club"
+              ],
+              [
+                "Something big is coming",
+                "Something big is coming, or any notice under Coming soon",
+                "Shop opening, product launch, exam, wedding, festival, trip"
+              ],
+              [
+                "Just one picture, nothing else",
+                "One picture only",
+                "Poster, family photo, art, certificate, map"
+              ],
+              [
+                "One word people read from across the street",
+                "One huge word",
+                "Open, closed, sold out, back in 10 minutes, parking full"
+              ],
+              [
+                "What happens today",
+                "Today’s programme, Meeting agenda, Visitors today",
+                "Event, conference, office reception, sports day"
+              ],
+              [
+                "Who does what and when",
+                "Who is on duty, Class timetable, Bus timings, Jobs at home",
+                "Hospital, school, factory, family"
+              ],
+              [
+                "Honour a person",
+                "Star of the month, School topper, Player of the match, Retirement",
+                "Shop, school, club, office"
+              ],
+              [
+                "Welcome or remember someone",
+                "Wedding welcome, New baby, In loving memory",
+                "Family, hall, place of prayer"
+              ],
+              [
+                "A few words to think about",
+                "Quote, word, verse, tip or fact of the day",
+                "School, office, temple, church, mosque, gym"
+              ],
+              [
+                "Show our clients and company numbers",
+                "Office numbers, in the cards at the top",
+                "Real estate, builder, software, travel, charity"
+              ]
+            ]
+          },
+          "part": "notice"
+        },
+        {
+          "heading": "Notice board: countdown, newspaper cutting and one picture",
+          "paragraphs": [],
+          "table": {
+            "columns": [
+              "Layout",
+              "Good to know"
+            ],
+            "rows": [
+              [
+                "Countdown to a day",
+                "On the live screen the number changes every day, and the notice goes away after the day. A file for a pen drive shows the date instead, because a file cannot count"
+              ],
+              [
+                "Newspaper cutting",
+                "Take a straight photo or a scan. The whole cutting is shown, taped to the board. A cutting belongs to the newspaper, so ask the paper before you use it in an advertisement"
+              ],
+              [
+                "Only a picture",
+                "Nothing is cut off. The sides are filled with a soft copy of the picture. Add more pictures for a slide show"
+              ],
+              [
+                "List or timetable",
+                "One on each line. Put a dash after the time: 9:00 am - Prayer"
+              ],
+              [
+                "Headlines",
+                "The heading is the main news. Every line of the message is one more headline"
+              ]
+            ]
+          },
+          "part": "notice"
+        },
+        {
+          "heading": "Notice board: words people can read while walking",
+          "paragraphs": [
+            "Put the main fact in the heading: \"No water on Sunday, 10 am to 2 pm\" is better than \"Important notice\". Use the message for one more detail, such as what to do. Keep the heading under ten words.",
+            "Use the loud designs, Safety stripes and the red one, only for warnings. When every notice is red, nobody sees the important one."
+          ],
+          "part": "notice"
+        },
+        {
+          "heading": "Office screen: which board suits you?",
+          "paragraphs": [
+            "There are 34 ready boards in four groups: dashboards, numbers and targets, clients and team, and reception. These are good first picks."
+          ],
+          "table": {
+            "columns": [
+              "Office",
+              "Start with",
+              "What people see"
+            ],
+            "rows": [
+              [
+                "Real estate agency",
+                "Real estate agency, Homes for sale or rent, Just sold",
+                "Homes sold, bookings this month, flats with prices"
+              ],
+              [
+                "Builder",
+                "Builder, work in progress",
+                "How far each tower is, and when it is ready"
+              ],
+              [
+                "Sales or support team",
+                "Sales team, this month",
+                "Orders by person, targets and the week"
+              ],
+              [
+                "Software or service company",
+                "Software or service company, Industries we serve",
+                "Projects, countries, kinds of clients"
+              ],
+              [
+                "Hospital or clinic",
+                "Hospital or clinic",
+                "Patients treated, doctors today, health camps"
+              ],
+              [
+                "School or coaching",
+                "School or coaching results",
+                "Pass rate, average marks, toppers"
+              ],
+              [
+                "Factory",
+                "Factory floor",
+                "Days without an accident, units made today"
+              ],
+              [
+                "Charity or trust",
+                "Charity or trust",
+                "Meals served, goals of the year, how to help"
+              ],
+              [
+                "Insurance, tax or travel agency",
+                "Insurance or tax agent, Travel agency",
+                "Years, customers, next departures"
+              ],
+              [
+                "Law office",
+                "Law office, information only",
+                "Practice areas, office hours, what to bring"
+              ]
+            ]
+          },
+          "part": "office"
+        },
+        {
+          "heading": "Office screen: you type numbers, the screen draws them",
+          "paragraphs": [
+            "There is nothing to design. Each section looks at what you typed and becomes the picture that suits it."
+          ],
+          "table": {
+            "columns": [
+              "You type",
+              "The screen shows"
+            ],
+            "rows": [
+              [
+                "Numbers such as 500+ or 98% in the first section",
+                "Large tiles that count up on the live screen"
+              ],
+              [
+                "Jan 640, Feb 710, Mar 690",
+                "Columns next to each other"
+              ],
+              [
+                "A number and a goal, 820 of 1,000",
+                "A bar that shows how far you are"
+              ],
+              [
+                "Names with a number, such as areas or sellers",
+                "Bars, drawn to the same scale"
+              ],
+              [
+                "Names with a logo",
+                "A wall of clients"
+              ],
+              [
+                "A name and a long note",
+                "What a client said, in quotation marks"
+              ]
+            ]
+          },
+          "part": "office"
+        },
+        {
+          "heading": "Office screen: what to show in which room",
+          "paragraphs": [
+            "People look up for a few seconds. Show four to six numbers, not twenty."
+          ],
+          "table": {
+            "columns": [
+              "Where the TV hangs",
+              "Show",
+              "Leave out"
+            ],
+            "rows": [
+              [
+                "Reception, for visitors",
+                "Clients served, years of work, client logos, what clients say",
+                "Sales targets and names of the team"
+              ],
+              [
+                "Team room",
+                "Orders, targets, the week, stars of the month",
+                "Salaries and anything private"
+              ],
+              [
+                "Shop floor or factory",
+                "Days without an accident, units today, safety rules",
+                "Long sentences"
+              ],
+              [
+                "Waiting room",
+                "Opening hours, what to bring, how it works",
+                "Names of patients or cases"
+              ],
+              [
+                "Shop window of an agency",
+                "Homes for sale or rent, just sold",
+                "Addresses the owner has not agreed to show"
+              ]
+            ]
+          },
+          "part": "office"
+        },
+        {
+          "heading": "Office screen: numbers people believe",
+          "paragraphs": [],
+          "table": {
+            "columns": [
+              "Instead of",
+              "Write"
+            ],
+            "rows": [
+              [
+                "Many happy clients",
+                "1,250 families since 2010"
+              ],
+              [
+                "Best service",
+                "98% of parcels on time in 2026"
+              ],
+              [
+                "Leading builder",
+                "18 projects, 4 open now"
+              ],
+              [
+                "We are trusted",
+                "The logos of five clients who said yes"
+              ]
+            ]
+          },
+          "part": "office"
+        },
+        {
+          "heading": "Law offices: read this first",
+          "paragraphs": [
+            "In India, Rule 36 of the Bar Council of India rules does not let an advocate advertise or ask for work, directly or indirectly. So do not put up cases won, happy clients or praise. The ready law office board has only practice areas, office hours and what to bring. If you are not sure, ask your State Bar Council. Other countries have their own rules."
+          ],
+          "part": "office"
+        },
+        {
+          "heading": "Timings board: what is on now",
+          "paragraphs": [
+            "People want one answer: what is happening now and what is next. The board follows the clock of the device, turns the current row green and marks the next one. Type the rows in any order; it sorts them. Ten ready boards fill in the rows for you."
+          ],
+          "table": {
+            "columns": [
+              "Place",
+              "Start with",
+              "Good to use"
+            ],
+            "rows": [
+              [
+                "Temple, mosque, church, gurdwara",
+                "Temple or prayer hall",
+                "A line at the bottom, such as \"Please keep your phone on silent\""
+              ],
+              [
+                "Clinic or office",
+                "Clinic or office hours",
+                "The word Closed as the note of the lunch break"
+              ],
+              [
+                "Community hall or society",
+                "Community hall or society",
+                "The floor or the room as the note"
+              ],
+              [
+                "School or coaching centre",
+                "School day, or Coaching batches",
+                "Periods, breaks and room numbers"
+              ],
+              [
+                "Gym, yoga or dance studio",
+                "Gym or studio classes",
+                "Hide what is over, so the next class stands at the top"
+              ],
+              [
+                "Conference, wedding, sports day",
+                "Event programme, or Wedding or function",
+                "The hall for each part"
+              ],
+              [
+                "Office meeting room",
+                "Meeting room or office",
+                "The team that has the room"
+              ],
+              [
+                "Hotel, school bus, shuttle",
+                "Bus or shuttle",
+                "The gate as the note"
+              ]
+            ]
+          },
+          "part": "timings"
+        },
+        {
+          "heading": "My own slides: PowerPoint, PDF, Word and photos",
+          "paragraphs": [
+            "Add your files and each page becomes a slide. Put them in order, leave some out, add a caption and set the seconds for each one. It also shows a PowerPoint on a computer that has no PowerPoint."
+          ],
+          "table": {
+            "columns": [
+              "Good to know",
+              "Details"
+            ],
+            "rows": [
+              [
+                "File size",
+                "Up to 100 MB for each file"
+              ],
+              [
+                "Animations, video and sound",
+                "They do not play. Slides are drawn as pictures"
+              ],
+              [
+                "Charts and SmartArt",
+                "They show as a grey box. Save the deck as PDF and add the PDF instead"
+              ],
+              [
+                "Old .ppt files",
+                "Open them in PowerPoint and save as .pptx first"
+              ],
+              [
+                "How the page fits",
+                "Contain shows all of it, Cover fills the screen, Stretch can distort it"
+              ]
+            ]
+          },
+          "part": "slides"
+        },
+        {
+          "heading": "Live screen, pen drive or a copy?",
+          "paragraphs": [],
+          "table": {
+            "columns": [
+              "Way",
+              "What you need",
+              "Works for"
+            ],
+            "rows": [
+              [
+                "Show on screen",
+                "A laptop with an HDMI cable, or the browser of the TV",
+                "All six. Needed for tokens, the clock and things that change"
+              ],
+              [
+                "Video on a pen drive",
+                "A TV with USB that plays MP4",
+                "Menu, notices and office numbers"
+              ],
+              [
+                "Pictures on a pen drive",
+                "A TV with USB that shows JPG",
+                "Menu, notices and office numbers, also on an old TV"
+              ],
+              [
+                "Saved copy (.zip)",
+                "A second computer with this page open",
+                "Make it at home, show it from the shop laptop. A TV cannot open the ZIP"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "About the video file for the TV",
+          "paragraphs": [
+            "The video is Full HD (1920 x 1080), MP4 with H.264, the kind LG lists for its TVs. It has no sound. Some TVs show their control bar for a moment whenever a video starts again, so the file is 15 minutes long unless you choose another length.",
+            "The end joins the beginning, so the board does not blink when it repeats. In our test (January 2027) a 15 minute video of a menu with one screen took about four seconds to make and came to 67 MB."
+          ]
+        },
+        {
+          "heading": "How it is different",
+          "paragraphs": [
+            "Services such as Yodeck offer one screen free, with an account and an app or player on the TV (checked January 2027). Databox and Rise Vision need an account too. They are the better choice when you must change many TVs from one place, or when the screen must follow your sales software.",
+            "This page is for one place that wants a good screen today. There is no account and nothing to install, and your prices, names and numbers never leave your device. A token machine with a voice is a device you buy; here a laptop and a TV do the job."
+          ]
+        },
+        {
+          "heading": "What it cannot do",
+          "paragraphs": [
+            "It cannot change a TV in another building. It takes no orders, sends no messages and is not joined to Excel or a CRM. You type the numbers and the headlines yourself.",
+            "A file on a pen drive does not change by itself. After a new price, make the file again. A sleeping laptop stops the live screen, so keep the charger in."
+          ]
+        },
+        {
+          "heading": "When something does not work",
+          "paragraphs": [],
+          "table": {
+            "columns": [
+              "Problem",
+              "Do this"
+            ],
+            "rows": [
+              [
+                "The TV does not show the pen drive",
+                "Format the drive as FAT32 and plug it straight into the TV, not into a hub"
+              ],
+              [
+                "The TV plays the video only once",
+                "Switch on repeat in the media player, or choose 30 minutes beside Video MP4"
+              ],
+              [
+                "The video does not start at all",
+                "Tap Image JPG and use the slideshow of the TV"
+              ],
+              [
+                "A notice is missing",
+                "Look at its dates in step 2. The page tells you when a notice is over or has not started"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "big-screen-timer": {
+      "sections": [
+        {
+          "heading": "Which timer do you need?",
+          "paragraphs": [
+            "All four stand on this page. Switch with the cards at the top; each one keeps what you typed."
+          ],
+          "table": {
+            "columns": [
+              "You want to",
+              "Open",
+              "Who uses it"
+            ],
+            "rows": [
+              [
+                "Repeat work and rest many times",
+                "Work and rest rounds",
+                "Gym, boxing club, PT lesson, students"
+              ],
+              [
+                "Follow a list of steps, each with its own time",
+                "Steps with pictures",
+                "Yoga teacher, office break, class stations, cook, lab"
+              ],
+              [
+                "Do a warm-up, main part and cool-down",
+                "Full workout",
+                "Gym wall TV, trainer, people at home"
+              ],
+              [
+                "Show one clock to a whole room",
+                "Exam clock",
+                "School, coaching centre, interview room"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Rounds: the ready timers",
+          "paragraphs": [
+            "Twelve timers are ready. Every number and name can be changed, and the page shows the total time before you start."
+          ],
+          "table": {
+            "columns": [
+              "Ready timer",
+              "Work",
+              "Rest",
+              "Rounds"
+            ],
+            "rows": [
+              [
+                "Tabata",
+                "20 seconds",
+                "10 seconds",
+                "8, in all 4 minutes"
+              ],
+              [
+                "HIIT",
+                "40 seconds",
+                "20 seconds",
+                "10"
+              ],
+              [
+                "Circuit",
+                "45 seconds",
+                "15 seconds",
+                "6 stations, 2 times"
+              ],
+              [
+                "EMOM",
+                "Every minute",
+                "None",
+                "10"
+              ],
+              [
+                "Boxing",
+                "3 minutes",
+                "1 minute",
+                "5"
+              ],
+              [
+                "Warm-up",
+                "30 seconds",
+                "5 seconds",
+                "8"
+              ],
+              [
+                "Kids’ movement break",
+                "20 seconds",
+                "10 seconds",
+                "6"
+              ],
+              [
+                "Study",
+                "25 minutes",
+                "5 minutes",
+                "4"
+              ],
+              [
+                "Long focus",
+                "50 minutes",
+                "10 minutes",
+                "3"
+              ],
+              [
+                "Debate or speeches",
+                "3 minutes",
+                "30 seconds",
+                "6 speakers"
+              ],
+              [
+                "Meeting, 5 topics",
+                "10 minutes",
+                "None",
+                "5"
+              ],
+              [
+                "Interviews or speed meeting",
+                "5 minutes",
+                "1 minute",
+                "8"
+              ]
+            ]
+          },
+          "part": "rounds"
+        },
+        {
+          "heading": "What the colours mean",
+          "paragraphs": [],
+          "table": {
+            "columns": [
+              "Colour",
+              "Rounds",
+              "Exam clock"
+            ],
+            "rows": [
+              [
+                "Green",
+                "Work",
+                "—"
+              ],
+              [
+                "Blue",
+                "Rest",
+                "—"
+              ],
+              [
+                "Amber",
+                "—",
+                "The last minutes, as many as you choose"
+              ],
+              [
+                "Red",
+                "The last three seconds of work",
+                "Time is up, pens down"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Steps: any routine, one step at a time",
+          "paragraphs": [
+            "A routine is easier to follow when the screen shows the step, how long is left and what comes next. Start from a ready one, or type the steps, add a cue, set the seconds and add a picture where it helps."
+          ],
+          "part": "routine",
+          "table": {
+            "columns": [
+              "Who",
+              "Ready routine",
+              "What is in it"
+            ],
+            "rows": [
+              [
+                "Office or school",
+                "Desk break",
+                "Five chair stretches with pictures, about 3 minutes"
+              ],
+              [
+                "Home",
+                "Morning stretch, Cool-down stretch",
+                "Stretches with pictures, 4 to 5 minutes"
+              ],
+              [
+                "Yoga teacher",
+                "Gentle yoga, Evening yoga",
+                "Nine and six poses with pictures, about 7 minutes each"
+              ],
+              [
+                "Parents",
+                "Kids’ morning routine, Kids’ bedtime",
+                "From teeth to school bag, and from toys to lights out"
+              ],
+              [
+                "Teacher",
+                "Classroom stations, School assembly",
+                "Four stations of 5 minutes; prayer, news, prizes, notices"
+              ],
+              [
+                "Party host",
+                "Children’s party",
+                "Games, cake, food and gifts in an hour and a half"
+              ],
+              [
+                "Cook, lab or workshop",
+                "Type your own",
+                "One step on each line, with your own photos"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Steps: 339 exercises and poses with pictures",
+          "paragraphs": [
+            "Stretches, exercises and yoga poses can be added from a list of 339 entries, each with two pictures that fade into each other so people can see the movement. The list has 113 stretches, including neck, shoulder, back, hip, hamstring and calf stretches, chair stretches for a desk break and floor stretches for a cool-down, and 21 yoga poses.",
+            "The exercise and stretch pictures come from the free-exercise-db project and are in the public domain. The yoga pictures are our own line drawings. For anything not in the list, such as a kitchen step or a lab setup, add a picture of your own or show the step without one."
+          ],
+          "part": "routine"
+        },
+        {
+          "heading": "Workout: one plan for the whole session",
+          "paragraphs": [
+            "A good session has three parts: a warm-up that raises your heart rate and loosens the joints, a main workout with cardio or muscle exercises, and a cool-down with slower stretches. The planner keeps these as three separate lists so nothing is forgotten.",
+            "Pick a quick start for a day type such as push, pull, legs or a mix, then adjust it. You can reorder exercises, rename the plan and add a short note to each exercise, for example a count or a reason for a swap."
+          ],
+          "part": "workout"
+        },
+        {
+          "heading": "Workout: your own exercises are welcome",
+          "paragraphs": [
+            "The list holds more than 300 exercises, stretches and yoga poses with two pictures each, but every gym has machines and moves that are not in it. Each part has an Add your own form for a name and a note.",
+            "Your entries sit in the plan next to the others. They show on the slideshow without a picture, so the screen stays honest about what it has."
+          ],
+          "part": "workout"
+        },
+        {
+          "heading": "Workout: two ways to show it",
+          "paragraphs": [],
+          "table": {
+            "columns": [
+              "View",
+              "What people see",
+              "Good for"
+            ],
+            "rows": [
+              [
+                "Slideshow",
+                "One exercise at a time with two pictures, the steps and a countdown",
+                "A class that moves together"
+              ],
+              [
+                "All on one screen",
+                "The three parts side by side, a timer on each exercise and a session clock",
+                "A gym wall TV, where everyone is at another exercise"
+              ]
+            ]
+          },
+          "part": "workout"
+        },
+        {
+          "heading": "Exam clock: one clock for the whole room",
+          "paragraphs": [
+            "In an exam hall everyone needs to see the same time. This display fills a projector or TV with the current time, the time left in very large digits and the time the exam ends, so invigilators do not have to announce the time again and again.",
+            "You can add the rules for the day, such as writing the roll number first or keeping phones away, so they stay in view for the whole exam."
+          ],
+          "part": "exam"
+        },
+        {
+          "heading": "Exam clock: which length to pick",
+          "paragraphs": [
+            "Pick a length, type the name of the exam and the subject, and add your rules, one on each line. With a set start, such as 10:00, the screen counts down to it first. It turns amber for the last minutes and red when time is up."
+          ],
+          "part": "exam",
+          "table": {
+            "columns": [
+              "Ready length",
+              "Writing time",
+              "Warning"
+            ],
+            "rows": [
+              [
+                "Three hours and reading time",
+                "180 minutes, after 15 minutes to read",
+                "Last 15 minutes"
+              ],
+              [
+                "Three-hour exam",
+                "180 minutes",
+                "Last 15 minutes"
+              ],
+              [
+                "Two-hour exam",
+                "120 minutes",
+                "Last 15 minutes"
+              ],
+              [
+                "90-minute paper",
+                "90 minutes",
+                "Last 10 minutes"
+              ],
+              [
+                "Class test",
+                "60 minutes",
+                "Last 10 minutes"
+              ],
+              [
+                "Short test",
+                "40 minutes",
+                "Last 5 minutes"
+              ],
+              [
+                "Quick quiz",
+                "20 minutes",
+                "Last 5 minutes"
+              ],
+              [
+                "Interview or speaking test",
+                "15 minutes",
+                "Last 2 minutes"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Exam clock: extra time, beeps and checks before the day",
+          "paragraphs": [
+            "Some students are allowed to write longer. Type their extra minutes and the screen shows two end times. When the others put their pens down, it counts down for the students who go on.",
+            "The day before, check the clock of the device against the clock in the hall, switch on the beep if you want it, and look at the screen from the last row."
+          ],
+          "part": "exam"
+        },
+        {
+          "heading": "How it is different",
+          "paragraphs": [
+            "For one simple countdown, the clock on your phone is enough, and plain timers are free on many sites. This page is for a group that looks at one screen: very large numbers, colours that can be read from the back, names of the rounds, pictures of the moves and your own exam rules.",
+            "There is no account. Your lists stay on your device, and all four timers work after the page has loaded, also without the internet."
+          ]
+        },
+        {
+          "heading": "What it cannot do",
+          "paragraphs": [
+            "It follows the clock of your device, so check that clock before an exam. Beeps need the volume on. A computer that goes to sleep stops the screen; the page asks it to stay awake, but not every device allows that.",
+            "The exercises are general information and not medical advice. Warm up, pick times that suit your level, and stop if something hurts."
+          ]
+        }
+      ]
+    },
+    "class-and-event-games": {
+      "sections": [
+        {
+          "heading": "Which one do you need?",
+          "paragraphs": [
+            "All eight stand on this page. Switch with the cards at the top; each one works on its own."
+          ],
+          "table": {
+            "columns": [
+              "You want to",
+              "Open",
+              "Who uses it"
+            ],
+            "rows": [
+              [
+                "Pick one name or prize with some excitement",
+                "Spin a wheel",
+                "Teacher, party host, shop"
+              ],
+              [
+                "Draw winners for prizes from tickets or names",
+                "Lucky draw",
+                "Society, school fair, office party"
+              ],
+              [
+                "Pick several names at once, quickly",
+                "Pick names",
+                "Teacher, giveaway"
+              ],
+              [
+                "Split people into fair groups",
+                "Make teams",
+                "PT teacher, trainer, quiz master"
+              ],
+              [
+                "Ask questions on the big screen",
+                "Class quiz",
+                "Teacher, tuition, coaching centre"
+              ],
+              [
+                "Practise spellings or new words",
+                "Spelling bee",
+                "Primary and middle school, language class"
+              ],
+              [
+                "Play housie with the family or a kitty party",
+                "Tambola",
+                "Family, society, club"
+              ],
+              [
+                "Decide who sits where",
+                "Seating plan",
+                "Class teacher, substitute teacher"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Wheel, lucky draw or name picker?",
+          "paragraphs": [
+            "All three use the secure random numbers of your browser, so every name has the same chance. They differ in the show."
+          ],
+          "table": {
+            "columns": [
+              "",
+              "Wheel",
+              "Lucky draw",
+              "Pick names"
+            ],
+            "rows": [
+              [
+                "How many",
+                "Up to 40 choices",
+                "5,000 tickets or 500 names",
+                "500 names"
+              ],
+              [
+                "At one time",
+                "One",
+                "1 to 10",
+                "Up to 20"
+              ],
+              [
+                "Prizes",
+                "As choices on the wheel",
+                "A list, one for each draw",
+                "No"
+              ],
+              [
+                "No repeats",
+                "Yes, if you switch it on",
+                "Always",
+                "Yes, unless you switch it off"
+              ],
+              [
+                "Best for",
+                "A class or a party",
+                "A stage with an audience",
+                "A quick, fair choice"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Wheel: fair by design",
+          "paragraphs": [
+            "A spinner is only fair if the result is not decided by how hard someone pressed a button. Here the winner is picked with secure random numbers before the wheel moves, and the wheel is turned to match.",
+            "That means each slice has the same chance whatever its size on screen, and there is no way to steer the result."
+          ],
+          "part": "wheel"
+        },
+        {
+          "heading": "Wheel: thirteen ready wheels",
+          "paragraphs": [
+            "Each ready wheel can be changed line by line. Set how long it spins, from 3 seconds in a class to 12 on a stage, and pick one of five colour sets."
+          ],
+          "part": "wheel",
+          "table": {
+            "columns": [
+              "Where",
+              "Ready wheel",
+              "Tip"
+            ],
+            "rows": [
+              [
+                "Class",
+                "Class names, Take turns, Class rewards",
+                "Take turns removes each winner, so everybody gets a turn"
+              ],
+              [
+                "New group",
+                "Ice breaker",
+                "Each topic comes off once it is used"
+              ],
+              [
+                "PT lesson or gym",
+                "Exercise wheel",
+                "Everyone does the move the wheel picks"
+              ],
+              [
+                "Party",
+                "Truth or dare, What to eat",
+                "Type the dares you like"
+              ],
+              [
+                "Home",
+                "Jobs at home",
+                "Nobody can say it was unfair"
+              ],
+              [
+                "Shop or stall",
+                "Shop offers, Prize wheel",
+                "Write an offer on two lines to give it twice the chance"
+              ],
+              [
+                "Word games",
+                "Letters A to Z, Numbers 1 to 10",
+                "A letter does not come twice"
+              ],
+              [
+                "Any decision",
+                "Yes or no",
+                "Spin, then notice if you are happy with the answer"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Lucky draw: tickets, names and prizes",
+          "paragraphs": [
+            "Use ticket numbers if you gave out numbered tickets, with letters in front if there are different colours or towers. Use a list of names if everyone who came is in the draw.",
+            "Type the prizes in order; the draw shows the prize it is for. Draw the small prizes five or ten at a time and the big ones one by one at the end. Copy winners puts the whole list in your message."
+          ],
+          "part": "draw"
+        },
+        {
+          "heading": "Lucky draw: tips for the day",
+          "paragraphs": [
+            "Test the screen and the sound before guests arrive. Keep the ticket stubs in a bag so a winner can be checked. If a winner is not present, press Draw again to pick another ticket.",
+            "The tickets and winners stay in your browser and are not sent anywhere, so you can run the draw without a connection once the page has loaded."
+          ],
+          "part": "draw"
+        },
+        {
+          "heading": "Teams: how the split works",
+          "paragraphs": [
+            "The names are mixed and dealt out, so no team has more than one person extra. Choose the number of teams or the people in each team, or get only a mixed order for talks or queues.",
+            "Two rules can be added. Keep together is for a parent and child, or people who share a car. Keep apart is for two who chat too much, or for your best players, so that every team gets one."
+          ],
+          "table": {
+            "columns": [
+              "Names",
+              "You choose",
+              "You get"
+            ],
+            "rows": [
+              [
+                "7",
+                "3 teams",
+                "3, 2 and 2"
+              ],
+              [
+                "24",
+                "4 people in a team",
+                "6 teams of 4"
+              ],
+              [
+                "30",
+                "4 teams",
+                "8, 8, 7 and 7"
+              ]
+            ]
+          },
+          "part": "teams"
+        },
+        {
+          "heading": "Quiz: three ways to play",
+          "paragraphs": [
+            "Each question has two to six options, one right answer, and if you like a picture and an explanation."
+          ],
+          "table": {
+            "columns": [
+              "Way",
+              "Who moves on",
+              "When the answer shows"
+            ],
+            "rows": [
+              [
+                "Learn",
+                "You click",
+                "At your click"
+              ],
+              [
+                "Mock exam",
+                "The timer",
+                "After each question, with the explanation"
+              ],
+              [
+                "Real exam",
+                "The timer",
+                "Only at the end, as an answer key"
+              ]
+            ]
+          },
+          "part": "quiz"
+        },
+        {
+          "heading": "Quiz: tips for using it in class",
+          "paragraphs": [
+            "Use pictures for diagrams, maps and shapes, and keep the text short so it can be read from the back of the room. Shuffle the options when a quiz is repeated with another class, and set more seconds for questions that need working out.",
+            "Save the quiz file when you finish. You can open it on another computer, and you can copy the question paper and the answer key as text for printing from a document."
+          ],
+          "part": "quiz"
+        },
+        {
+          "heading": "Spelling bee: the whole class can see it",
+          "paragraphs": [
+            "A spelling bee is more fun when everyone can see the clue and the answer. This display shows a clue in large text, waits for the class to try, then reveals the word with its letters spread out so students can check their own spelling.",
+            "The other way round also works: show the word and reveal its meaning, which suits vocabulary lessons."
+          ],
+          "part": "spelling"
+        },
+        {
+          "heading": "Spelling bee: word lists",
+          "paragraphs": [
+            "Eight lists are ready: first words, animals, school words, my body, space, tricky spellings, office English and hard words for champions. Each word has a clue. Add your own one by one or paste a list from a worksheet.",
+            "Your last list stays on the device, so you can run it again with another class in another order."
+          ],
+          "part": "spelling"
+        },
+        {
+          "heading": "Tambola: how it is played",
+          "paragraphs": [
+            "Tambola, also called housie, is a number game for any number of players. Each player gets a ticket. A caller draws numbers from 1 to 90 one at a time, and players cross off the numbers they have. The first to complete a prize pattern shouts and claims it.",
+            "The usual prizes are Early Five, Top Line, Middle Line, Bottom Line and Full House. You can agree extra prizes before you start, such as the four corners."
+          ],
+          "part": "tambola"
+        },
+        {
+          "heading": "Tambola: why a proper ticket set matters",
+          "paragraphs": [
+            "Tickets made by picking random numbers can contain a lot of duplicates between players, and some can be much luckier than others. A printed book of 6 tickets uses every number from 1 to 90 exactly once, so every number called is on exactly one ticket in the book. That makes the game fair and gives a clear winner."
+          ],
+          "part": "tambola"
+        },
+        {
+          "heading": "Tambola: running the game and settling claims",
+          "paragraphs": [
+            "Agree the prizes first and print a ticket for each player. Let the page call a number every 5, 8, 12 or 20 seconds, with the voice on, and tap Stop for a claim when somebody shouts. The board shows every number called so far, so anyone can check."
+          ],
+          "part": "tambola"
+        },
+        {
+          "heading": "Seating plan: mix, sort or keep your order",
+          "paragraphs": [
+            "Mix everybody, sort A to Z to help a substitute teacher, or keep your own order for students who must sit in front. Then tap two seats to swap them."
+          ],
+          "part": "seats",
+          "table": {
+            "columns": [
+              "Layout",
+              "Seats in a row",
+              "Good for"
+            ],
+            "rows": [
+              [
+                "Rows of 4",
+                "4",
+                "A small class"
+              ],
+              [
+                "Pairs of desks",
+                "6, in pairs",
+                "Work with a partner"
+              ],
+              [
+                "Two blocks",
+                "8, one path",
+                "A wide room"
+              ],
+              [
+                "Three columns of 3",
+                "9, two paths",
+                "A large class"
+              ],
+              [
+                "Single desks",
+                "5, space around each",
+                "A test"
+              ],
+              [
+                "Hall or training room",
+                "10, one path",
+                "A talk or a training day"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "How it is different",
+          "paragraphs": [
+            "Wheel of Names is free and fits up to 1,000 names on its wheel, with ads on the page (checked January 2027). If you only need a very large wheel, use it. Our wheel stops at 40 so that every slice can be read; for longer lists use the lucky draw or the name picker.",
+            "Here the wheel, the draw with prizes, teams, a quiz, spellings, tambola and the seating plan stand together, without an account. Names of children stay on your device."
+          ]
+        },
+        {
+          "heading": "What it cannot do",
+          "paragraphs": [
+            "It does not collect entries or answers from other phones, and it cannot prove a draw to people who did not see it. Show the screen while you draw.",
+            "Rules for raffles and prize draws differ from place to place, above all when people pay to enter. Check your local rules first."
+          ]
+        }
+      ]
+    },
+    "online-scoreboard": {
+      "sections": [
+        {
+          "heading": "Which scoreboard for your game?",
+          "paragraphs": [
+            "All five stand on this page. Switch with the cards at the top; each one keeps its own score on your device."
+          ],
+          "table": {
+            "columns": [
+              "Game",
+              "Open",
+              "What it does for you"
+            ],
+            "rows": [
+              [
+                "Cricket, also in the street",
+                "Cricket",
+                "Overs, run rate, extras, partnership, chase"
+              ],
+              [
+                "Badminton, tennis, table tennis, volleyball, squash, pickleball",
+                "Badminton, tennis",
+                "Knows when a game, set and match is won"
+              ],
+              [
+                "Football, hockey, basketball, kabaddi, handball",
+                "Football, basketball",
+                "Big buttons, periods, a clock; fouls in basketball"
+              ],
+              [
+                "Quiz, house points, sports day, game night",
+                "Teams and houses",
+                "Up to 12 teams, with places and equal scores"
+              ],
+              [
+                "Club or society league that buys its players",
+                "Player auction",
+                "Points, highest bid allowed, squads, unsold players"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Cricket: what it works out for you",
+          "paragraphs": [
+            "From the balls you tap, the scorer works out the total, the wickets, the overs, the run rate, the extras, the fours and sixes and the partnership. Over by over lists the balls and runs of every over. With a limit on the overs it also shows the score you are on course for.",
+            "In a chase it shows the runs needed, the balls left and the run rate you need, and tells you when the target is reached."
+          ],
+          "part": "cricket",
+          "table": {
+            "columns": [
+              "Match",
+              "Ready choice",
+              "Innings ends after"
+            ],
+            "rows": [
+              [
+                "In the street",
+                "Gully, 5 overs",
+                "5 overs or 10 wickets"
+              ],
+              [
+                "Small teams",
+                "Six a side, 5 overs",
+                "5 overs or 6 wickets, as the last batter plays alone"
+              ],
+              [
+                "Box cricket",
+                "Box cricket, 6 overs",
+                "6 overs or 10 wickets; set your number of players"
+              ],
+              [
+                "Club",
+                "T10, T20 or Club match, 30 overs",
+                "The overs or 10 wickets"
+              ],
+              [
+                "One day",
+                "One day, 50 overs",
+                "50 overs or 10 wickets"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Cricket: how each ball counts",
+          "paragraphs": [
+            "Choose the kind of ball first, then the runs. A no-ball that went for four is No-ball, then 4."
+          ],
+          "table": {
+            "columns": [
+              "You tap",
+              "Runs added",
+              "Counts as a ball"
+            ],
+            "rows": [
+              [
+                "1, 2, 3, 4, 6",
+                "The runs, to the total",
+                "Yes"
+              ],
+              [
+                "Wide",
+                "1 and any extra runs",
+                "No"
+              ],
+              [
+                "No-ball",
+                "1 and any runs. The screen shows a free hit",
+                "No"
+              ],
+              [
+                "Bye or leg bye",
+                "The runs, as extras",
+                "Yes"
+              ]
+            ]
+          },
+          "part": "cricket"
+        },
+        {
+          "heading": "Cricket: a sample over with a no-ball",
+          "paragraphs": [
+            "Open the page and you are on the first ball. Tap 1, 4, then No-ball followed by 4, then 0, 2 and Wicket. The scorer shows the total, wickets, overs written the cricket way, run rate, fours and sixes and the partnership since the last wicket. The no-ball did not count as a ball, so the over counter does not move when it is entered."
+          ],
+          "part": "cricket"
+        },
+        {
+          "heading": "Badminton, tennis and more: the rules inside",
+          "paragraphs": [
+            "The usual length is chosen for you. Clubs and schools often play shorter games, so you can change the points. Always use the official rules for the result of a competition.",
+            "In all of them a lead of two is needed to win."
+          ],
+          "table": {
+            "columns": [
+              "Sport",
+              "A game or set",
+              "Other lengths you can pick"
+            ],
+            "rows": [
+              [
+                "Badminton",
+                "21 points, at most 30",
+                "15 (at most 21) or 11 (at most 15)"
+              ],
+              [
+                "Table tennis",
+                "11 points",
+                "21"
+              ],
+              [
+                "Squash",
+                "11 points",
+                "15 or 9"
+              ],
+              [
+                "Pickleball, rally scoring",
+                "11 points",
+                "15 or 21"
+              ],
+              [
+                "Volleyball",
+                "25 points, 15 in the last set",
+                "21 or 15"
+              ],
+              [
+                "Tennis",
+                "6 games, a tie-break at 6-6",
+                "One set, best of 3 or 5"
+              ]
+            ]
+          },
+          "part": "rally"
+        },
+        {
+          "heading": "Badminton, tennis and more: using it on a court",
+          "paragraphs": [
+            "Set the names first so everyone knows who is who. Prop the phone where both sides can read the large score, and press the button as soon as a rally ends. The hint line tells you about ends changes and deuce. The rules for table tennis, squash, pickleball, volleyball and tennis are built in too, so choose the sport and the match length before the first rally."
+          ],
+          "part": "rally"
+        },
+        {
+          "heading": "Football, basketball, kabaddi: the buttons",
+          "paragraphs": [],
+          "table": {
+            "columns": [
+              "Game",
+              "Buttons"
+            ],
+            "rows": [
+              [
+                "Basketball",
+                "+1 free throw, +2 shot, +3 from outside the arc, and fouls"
+              ],
+              [
+                "Football, hockey, handball, netball",
+                "+1 goal"
+              ],
+              [
+                "Futsal or box football",
+                "+1 goal, and team fouls"
+              ],
+              [
+                "Kabaddi",
+                "+1 point, +2 for an All Out or a super tackle"
+              ],
+              [
+                "Any other game",
+                "+1, +2, +3 and +5"
+              ]
+            ]
+          },
+          "part": "goals"
+        },
+        {
+          "heading": "Football, basketball, kabaddi: clock, periods and undo",
+          "paragraphs": [
+            "The clock can count up, or count down from the minutes you set for one period. A countdown stops at zero, rings and turns red; choosing the next period sets it back to the full time. You still pause it by hand when play stops, so it does not replace the official timekeeper.",
+            "Undo takes back the last score, so you can tap fast and fix a slip afterwards."
+          ],
+          "part": "goals"
+        },
+        {
+          "heading": "Teams: fast to use, hard to break",
+          "paragraphs": [
+            "You are usually running the game and keeping score at the same time, so the controls are simple: tap a team to add points, or press its number key. A small minus button fixes mistakes.",
+            "The scores are saved on the device, so a refresh, a sleeping laptop or a closed tab does not lose the game."
+          ],
+          "part": "teams"
+        },
+        {
+          "heading": "Teams: ideas for using it",
+          "paragraphs": [
+            "Choose how many points one tap adds and, if you like, the score that wins. Switch on the highest score first and the leading team moves to the top."
+          ],
+          "table": {
+            "columns": [
+              "Event",
+              "Ready choice",
+              "Points for each tap"
+            ],
+            "rows": [
+              [
+                "Quiz",
+                "Quiz, 10 a question",
+                "10"
+              ],
+              [
+                "House points in a school",
+                "Four houses, or Six class groups",
+                "1 or 5, kept through the term"
+              ],
+              [
+                "Sports day",
+                "Sports day, 8 classes",
+                "5, the highest first"
+              ],
+              [
+                "A short game for two",
+                "First to 11",
+                "1, and the winner is marked"
+              ],
+              [
+                "Family evening",
+                "Family game night",
+                "1, first to 50"
+              ],
+              [
+                "Sales or support team",
+                "Office contest",
+                "1 for each sale or task"
+              ]
+            ]
+          },
+          "part": "teams"
+        },
+        {
+          "heading": "Player auction: made for clubs and societies",
+          "paragraphs": [
+            "This is for a club, society or friends' league that picks its teams by auction, not for a professional sale. You set the points each team gets, a base price and a squad size, and the board keeps every team honest.",
+            "On a laptop or a projector you see the player list by position on the left, the player on the block in the middle and every team's points left on the right."
+          ],
+          "part": "auction"
+        },
+        {
+          "heading": "Player auction: the highest bid allowed",
+          "paragraphs": [
+            "A team must keep the base price for every empty place it still has to fill. The tool works this out for each team and switches off the bid button once a bid would go over it.",
+            "The same figure is shown on each team's card as the highest bid allowed."
+          ],
+          "part": "auction"
+        },
+        {
+          "heading": "Player auction: positions, order and unsold players",
+          "paragraphs": [
+            "Group players into sets such as setters, attackers and defenders. The sets come up in the order you choose, and players inside a set are shuffled.",
+            "Players nobody bids for go to an unsold list and can be offered again in a second round to teams that are still short."
+          ],
+          "part": "auction"
+        },
+        {
+          "heading": "How it is different",
+          "paragraphs": [
+            "ScoreCounter is free without an account too, and has boards with a timer and fouls (checked January 2027). Player auction apps often charge: PlayBid starts at ₹300 and CricSmart at ₹999 (checked December 2026).",
+            "This page knows the rules of each sport, so it tells you when a game is won, when to change ends and what a chase still needs. All the scores stay on your device, also when the page is closed."
+          ]
+        },
+        {
+          "heading": "What it cannot do",
+          "paragraphs": [
+            "It is one scoreboard on one device. People cannot follow the score on their own phones, and two people cannot score together.",
+            "It keeps no names of batters and bowlers, and the clock does not follow the official time. On an iPhone the big screen button is missing; turn the phone sideways or cast the page."
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -45,6 +45,16 @@ const SETS: Array<Preset & { steps: Array<ReturnType<typeof step>> }> = [
     step('Wake up and stretch', 'Big stretch, then out of bed.', 120), step('Brush teeth', 'Top, bottom and front.', 120), step('Wash face', 'Splash and dry.', 60), step('Get dressed', 'Uniform, socks and shoes.', 300), step('Breakfast', 'Sit and eat well.', 600), step('Pack the bag', 'Books, bottle and lunch.', 180)] },
   { id: 'stations', label: 'Classroom stations', blurb: 'Four stations with a rotation timer.', steps: [
     step('Station 1', 'Reading corner', 300), step('Station 2', 'Maths puzzles', 300), step('Station 3', 'Writing task', 300), step('Station 4', 'Group discussion', 300)] },
+  { id: 'yoga', label: 'Gentle yoga', blurb: 'Nine poses with pictures, about 7 minutes.', steps: [
+    step('Mountain Pose (Tadasana)', 'Stand tall, breathe slowly.', 30), step('Standing Forward Fold (Uttanasana)', 'Knees soft, head hangs.', 40), step('Downward-Facing Dog (Adho Mukha Svanasana)', 'Push the hips up and back.', 45), step('Low Lunge (Anjaneyasana)', 'Change legs halfway.', 60), step('Cobra Pose (Bhujangasana)', 'Lift the chest, elbows close.', 30), step("Child's Pose (Balasana)", 'Rest the forehead.', 45), step('Tree Pose (Vrksasana)', 'Change legs halfway.', 60), step('Seated Forward Bend (Paschimottanasana)', 'Fold only as far as it is easy.', 45), step('Corpse Pose (Savasana)', 'Lie still and relax.', 90)] },
+  { id: 'unwind', label: 'Evening yoga', blurb: 'Six slow floor poses with pictures, about 7 minutes.', steps: [
+    step('Easy Pose (Sukhasana)', 'Sit and slow your breath.', 60), step("Child's Pose (Balasana)", 'Arms long or by your side.', 60), step('Sphinx Pose (Salamba Bhujangasana)', 'Rest on the forearms.', 45), step('Bridge Pose (Setu Bandhasana)', 'Lift slowly, lower slowly.', 45), step('Happy Baby Pose (Ananda Balasana)', 'Rock gently from side to side.', 60), step('Corpse Pose (Savasana)', 'Let everything go.', 150)] },
+  { id: 'bedtime', label: 'Kids’ bedtime', blurb: 'From tidying up to lights out, 30 minutes.', steps: [
+    step('Tidy up the toys', 'Everything back in its place.', 300), step('Bath or wash', 'Face, hands and feet.', 480), step('Night clothes on', 'Put the day clothes away.', 180), step('Brush teeth', 'Top, bottom and front.', 120), step('Story time', 'Pick one book.', 600), step('Lights out', 'Good night.', 120)] },
+  { id: 'assembly', label: 'School assembly', blurb: 'The order of a morning assembly, 13 minutes.', steps: [
+    step('Prayer', 'Stand straight, eyes closed.', 180), step('Thought for the day', 'Read by a student.', 60), step('News', 'Three headlines.', 120), step('Birthdays and prizes', 'Clap for each name.', 180), step('Notices', 'From the class teachers.', 180), step('National anthem', 'Stand at attention.', 60)] },
+  { id: 'party', label: 'Children’s party', blurb: 'Games, cake and gifts in order, 1 hour 30 minutes.', steps: [
+    step('Welcome', 'Shoes off, name stickers on.', 600), step('Musical chairs', 'Everyone joins in.', 900), step('Treasure hunt', 'Work in pairs.', 1200), step('Cake', 'Sing first, then cut.', 900), step('Food', 'Sit down to eat.', 1200), step('Return gifts', 'One for each child.', 600)] },
 ];
 
 /** A routine shows pictures of each step, so pictures start large and the words and timer small. */

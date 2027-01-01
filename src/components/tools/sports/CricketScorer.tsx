@@ -11,10 +11,10 @@ import { usePersisted } from '../../../lib/screens/usePersisted';
 import { ballLabel, chaseView, inningsView, overHistory, projected, type Ball, type BallKind } from '../../../lib/sports/cricketScoring';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { FullscreenButton } from '../shared/FullscreenButton';
-import { chipClass } from '../shared/toolStyles';
+import { chipClass, smallInput } from '../shared/toolStyles';
 
-interface Saved { balls: Ball[]; oversLimit: number; target: number; first: { runs: number; wickets: number; overs: string } | null }
-const DEFAULT: Saved = { balls: [], oversLimit: 0, target: 0, first: null };
+interface Saved { balls: Ball[]; oversLimit: number; target: number; /** Players in a team, 2 to 11. */ players: number; /** The one who stays may bat alone, so every wicket counts. */ lastMan: boolean; names: [string, string]; first: { runs: number; wickets: number; overs: string } | null }
+const DEFAULT: Saved = { balls: [], oversLimit: 0, target: 0, players: 11, lastMan: false, names: ['', ''], first: null };
 
 const KINDS = ['ok', 'wd', 'nb', 'bye', 'lb'] as const;
 const read = (value: unknown): Saved | null => {
@@ -22,7 +22,7 @@ const read = (value: unknown): Saved | null => {
   if (!v || !Array.isArray(v.balls)) return null;
   const balls = v.balls.filter((b): b is Ball => !!b && (KINDS as readonly string[]).includes(b.kind) && typeof b.runs === 'number' && typeof b.wicket === 'boolean').slice(0, 3000);
   const first = v.first && typeof v.first.runs === 'number' ? { runs: v.first.runs, wickets: Number(v.first.wickets) || 0, overs: String(v.first.overs ?? '') } : null;
-  return { balls, oversLimit: Math.max(0, Math.min(90, Number(v.oversLimit) || 0)), target: Math.max(0, Number(v.target) || 0), first };
+  return { balls, oversLimit: Math.max(0, Math.min(90, Number(v.oversLimit) || 0)), target: Math.max(0, Number(v.target) || 0), players: Math.max(2, Math.min(11, Math.round(Number(v.players)) || 11)), lastMan: v.lastMan === true, names: [String(v.names?.[0] ?? '').slice(0, 24), String(v.names?.[1] ?? '').slice(0, 24)], first };
 };
 
 const MODIFIERS: Array<{ id: BallKind; label: string; hint: string }> = [
@@ -41,7 +41,9 @@ export const CricketScorer: React.FC = () => {
   const [saved, setSaved] = usePersisted<Saved>('mdu-cricket-scorer-v1', DEFAULT, read);
   const [modifier, setModifier] = useState<BallKind>('ok');
   const board = useRef<HTMLDivElement>(null);
-  const view = useMemo(() => inningsView(saved.balls, saved.oversLimit), [saved.balls, saved.oversLimit]);
+  const wicketLimit = saved.players - (saved.lastMan ? 0 : 1);
+  const view = useMemo(() => inningsView(saved.balls, saved.oversLimit, wicketLimit), [saved.balls, saved.oversLimit, wicketLimit]);
+  const batting = saved.names[saved.first ? 1 : 0].trim();
   const chase = useMemo(() => (saved.target > 0 ? chaseView(view, saved.target, saved.oversLimit) : null), [view, saved.target, saved.oversLimit]);
   const finished = view.over || (chase?.won ?? false);
   const history = useMemo(() => overHistory(saved.balls).reverse(), [saved.balls]);
@@ -55,9 +57,9 @@ export const CricketScorer: React.FC = () => {
   };
   const undo = () => setSaved({ ...saved, balls: saved.balls.slice(0, -1) });
   const startChase = () => setSaved({ ...saved, first: { runs: view.runs, wickets: view.wickets, overs: view.overs }, target: view.runs + 1, balls: [] });
-  const reset = () => setSaved({ ...DEFAULT, oversLimit: saved.oversLimit });
+  const reset = () => setSaved({ ...DEFAULT, oversLimit: saved.oversLimit, players: saved.players, lastMan: saved.lastMan, names: saved.names });
 
-  const active = STARTERS.cricketscorer.find((item) => Number(item.values.overs) === saved.oversLimit)?.id ?? '';
+  const active = STARTERS.cricketscorer.find((item) => Number(item.values.overs) === saved.oversLimit && Number(item.values.players) === saved.players && (item.values.lastMan === 'yes') === saved.lastMan)?.id ?? '';
   const startAgain = () => { setSaved(DEFAULT); setModifier('ok'); };
 
   return (
@@ -65,7 +67,7 @@ export const CricketScorer: React.FC = () => {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
         <div className={`order-2 lg:order-1 ${optionsColumn}`}>
           <MakerSection step={1} title="Quick start: match length" summary={starterSummary(STARTERS.cricketscorer, active)} openAlways openOnDesktop rememberAs="cscore-start">
-            <StarterChoices starters={STARTERS.cricketscorer} active={active} onPick={(id) => { const item = STARTERS.cricketscorer.find((entry) => entry.id === id); if (item) setSaved({ ...saved, oversLimit: Number(item.values.overs) }); }} />
+            <StarterChoices starters={STARTERS.cricketscorer} active={active} onPick={(id) => { const item = STARTERS.cricketscorer.find((entry) => entry.id === id); if (item) setSaved({ ...saved, oversLimit: Number(item.values.overs), players: Number(item.values.players), lastMan: item.values.lastMan === 'yes' }); }} />
           </MakerSection>
           <MakerSection step={2} title="Over by over" summary={history.length ? `${history.length} ${history.length === 1 ? 'over' : 'overs'} · ${view.runs}/${view.wickets}` : 'Not added yet'} openAlways openOnDesktop rememberAs="cscore-overs">
             {history.length === 0 ? <p className="text-xs text-slate-500">Each over appears here as you score it, with its runs, wickets and running total.</p> : (
@@ -84,10 +86,13 @@ export const CricketScorer: React.FC = () => {
               </ol>
             )}
           </MakerSection>
-          <MakerSection step={3} title="Overs and target" summary={`${saved.oversLimit ? `${saved.oversLimit} overs` : 'No limit'}${saved.target ? ` · target ${saved.target}` : ' · batting first'}`} openOnDesktop rememberAs="cscore-target">
+          <MakerSection step={3} title="Overs, teams and target" summary={`${saved.oversLimit ? `${saved.oversLimit} overs` : 'No limit'} · ${saved.players} a side${saved.target ? ` · target ${saved.target}` : ' · batting first'}`} openOnDesktop rememberAs="cscore-target">
             <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
               <SelectField label="Overs in the innings" value={String(saved.oversLimit)} onChange={(v) => setSaved({ ...saved, oversLimit: Number(v) })} options={OVER_CHOICES} />
               <NumberField label="Target to chase" value={saved.target ? String(saved.target) : ''} onChange={(v) => setSaved({ ...saved, target: Math.max(0, Math.floor(Number(v) || 0)) })} step="1" hint="Leave empty if you are batting first" />
+              <SelectField label="Players in a team" value={String(saved.players)} onChange={(v) => setSaved({ ...saved, players: Number(v) })} options={Array.from({ length: 10 }, (_, i) => 11 - i).map((n) => ({ value: String(n), label: String(n) }))} />
+              <label className="flex min-h-10 items-center gap-2 self-end text-sm text-slate-800"><input type="checkbox" checked={saved.lastMan} onChange={(event) => setSaved({ ...saved, lastMan: event.target.checked })} className="h-4 w-4 accent-orange-700" />The last batter may bat alone</label>
+              {([0, 1] as const).map((side) => <label key={side} className="block text-xs font-semibold text-slate-700">{side === 0 ? 'Team batting first (optional)' : 'Team batting second (optional)'}<input value={saved.names[side]} maxLength={24} onChange={(event) => setSaved({ ...saved, names: side === 0 ? [event.target.value, saved.names[1]] : [saved.names[0], event.target.value] })} className={smallInput} /></label>)}
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" onClick={startChase} disabled={saved.balls.length === 0} className={actionButton}>End innings and start the chase</button>
@@ -128,7 +133,8 @@ export const CricketScorer: React.FC = () => {
           >
             <div ref={board} className="space-y-3 bg-[var(--theme-surface)] p-1">
               <div className="rounded-xl border border-slate-200 bg-white p-4 text-center">
-                {saved.first && <p className="text-xs font-semibold text-slate-500">First innings {saved.first.runs}/{saved.first.wickets} ({saved.first.overs} overs)</p>}
+                {batting && <p className="mb-1 truncate text-lg font-black text-slate-800">{batting}</p>}
+                {saved.first && <p className="text-xs font-semibold text-slate-500">{saved.names[0].trim() || 'First innings'} {saved.first.runs}/{saved.first.wickets} ({saved.first.overs} overs)</p>}
                 <p className="text-6xl font-black tabular-nums leading-none text-slate-900" aria-live="polite" aria-label={`Score ${view.runs} for ${view.wickets}`}>{view.runs}/{view.wickets}</p>
                 <p className="mt-2 text-lg font-bold text-slate-700">{view.overs} overs{saved.oversLimit > 0 ? ` of ${saved.oversLimit}` : ''}</p>
                 <p className="mt-1 text-sm text-slate-600">Run rate {view.runRate.toFixed(2)}{proj !== null ? ` · on course for ${proj}` : ''}</p>
@@ -141,7 +147,7 @@ export const CricketScorer: React.FC = () => {
                 )}
               </div>
               <dl className="grid grid-cols-4 gap-2 text-center">
-                {[['Extras', String(view.extras)], ['Fours and sixes', `${view.fours} and ${view.sixes}`], ['Partnership', `${view.partnership.runs} (${view.partnership.balls})`], ['Wickets left', String(10 - view.wickets)]].map(([label, value]) => (
+                {[['Extras', String(view.extras)], ['Fours and sixes', `${view.fours} and ${view.sixes}`], ['Partnership', `${view.partnership.runs} (${view.partnership.balls})`], ['Wickets left', String(Math.max(0, wicketLimit - view.wickets))]].map(([label, value]) => (
                   <div key={label} className="rounded-lg bg-slate-50 px-1 py-2"><dt className="text-xs font-semibold text-slate-500">{label}</dt><dd className="text-sm font-black text-slate-900">{value}</dd></div>
                 ))}
               </dl>

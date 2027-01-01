@@ -225,4 +225,27 @@ ok(() => {
   }
 });
 
+// other match lengths, small teams, and teams with rules (1 Jan 2027)
+const wins = (side, n) => Array.from({ length: n }, () => side);
+ok(() => { const v = scoring.matchView({ sport: 'badminton', bestOf: 1, to: 15, points: wins(0, 15) }); assert.equal(v.winner, 0); });
+ok(() => { const points = Array.from({ length: 40 }, (_, i) => i % 2); const v = scoring.matchView({ sport: 'badminton', bestOf: 1, to: 15, points: [...points, 0] }); assert.equal(v.winner, 0); assert.deepEqual(v.finished[0], [21, 20]); });
+ok(() => { assert.equal(scoring.rulesFor('badminton').cap, 30); assert.equal(scoring.rulesFor('badminton', 11).cap, 15); assert.equal(scoring.rulesFor('volleyball', 15).decidingTo, 15); assert.equal(scoring.rulesFor('tennis'), undefined); });
+ok(() => { const out = Array.from({ length: 5 }, () => B('ok', 0, true)); assert.equal(cs.inningsView(out, 0, 5).over, true); assert.equal(cs.inningsView(out, 0, 6).over, false); });
+ok(() => assert.ok(quick.QUICK_GAMES.every((game) => game.minutes >= 1 && game.minutes <= 120)));
+const pick = await import('../src/lib/toolkit/pick.ts');
+ok(() => {
+  const people = Array.from({ length: 13 }, (_, i) => `P${i + 1}`);
+  const keep = pick.groupsOf('p1, P2\nP3, P4, Nobody', people), apart = pick.groupsOf('P1, P3, P5, P6', people);
+  assert.deepEqual(keep.missing, ['Nobody']);
+  for (let run = 0; run < 50; run += 1) {
+    const teams = pick.splitTeamsWith(people, 4, keep.groups, apart.groups);
+    assert.ok(teams); assert.equal(teams.flat().length, 13); assert.equal(new Set(teams.flat()).size, 13);
+    const sizes = teams.map((team) => team.length); assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1);
+    const of = (name) => teams.findIndex((team) => team.includes(name));
+    assert.equal(of('P1'), of('P2')); assert.equal(of('P3'), of('P4')); assert.equal(new Set(['P1', 'P3', 'P5', 'P6'].map(of)).size, 4);
+  }
+  assert.equal(pick.splitTeamsWith(people, 2, [], [[0, 1, 2]]), null);
+  assert.equal(pick.splitTeamsWith(people, 4, [[0, 1]], [[0, 1]]), null);
+});
+
 console.log(`${checks} checks passed`);

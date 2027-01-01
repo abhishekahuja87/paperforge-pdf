@@ -20,6 +20,7 @@ import { linkPieces } from '../lib/toolLinks';
 import { hubGuides } from '../content/hubGuides';
 import { HERO_TILES } from '../config/heroTiles';
 import { HOME_COLLECTION_CARD, HOME_COLLECTION_SOLID, getNewToolIds } from '../lib/homePageVariants';
+import { WIDE_PAGE } from '../lib/ui/pageWidth';
 
 const BY_ID = new Map(TOOLS.map((tool) => [tool.id, tool]));
 
@@ -49,7 +50,7 @@ export const HubPage: React.FC<{ hub: Hub }> = ({ hub }) => {
     <div lang="en" className="info-page-content min-h-full bg-[var(--theme-background)] pb-14">
       <PageMetadata title={hub.title} description={hub.description} />
       <header className="bg-orange-800 pb-24 pt-6 sm:pt-8">
-        <div className="mx-auto grid max-w-[1600px] items-center gap-10 px-4 lg:grid-cols-[minmax(0,1fr)_17rem]">
+        <div className={`mx-auto grid ${WIDE_PAGE} items-center gap-10 px-4 lg:grid-cols-[minmax(0,1fr)_17rem]`}>
           <div className="min-w-0">
             <Link to="/" className="inline-flex min-h-8 items-center gap-1.5 text-sm font-medium text-orange-50 hover:text-white hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{t('allTools')}</Link>
             <h1 className="mt-2 text-balance text-2xl font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-4xl sm:leading-[1.15]">{hub.title}</h1>
@@ -60,7 +61,7 @@ export const HubPage: React.FC<{ hub: Hub }> = ({ hub }) => {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1600px] space-y-10 px-4">
+      <div className={`mx-auto ${WIDE_PAGE} space-y-10 px-4`}>
         {tools.length > 0 && (
           <section id="all-tools" className="-mt-18 scroll-mt-20">
             <h2 className="mb-3 text-lg font-bold tracking-tight text-white">{tools.length === 1 ? '1 tool' : `All ${tools.length} tools`}</h2>
@@ -95,7 +96,7 @@ export const HubPage: React.FC<{ hub: Hub }> = ({ hub }) => {
                     return (
                       <tr key={row.task} className="block px-4 py-2.5 hover:bg-stone-50 sm:table-row sm:px-0 sm:py-0">
                         <td className="block font-semibold text-stone-900 sm:table-cell sm:px-4 sm:py-2.5">{row.task}</td>
-                        <td className="block py-0.5 sm:table-cell sm:px-4 sm:py-2.5">{tool ? <Link to={tool.path} className={textLink}>{row.name}</Link> : row.name}</td>
+                        <td className="block py-0.5 sm:table-cell sm:px-4 sm:py-2.5">{tool ? <Link to={`${tool.path}${row.option ? `#${row.option}` : ''}`} className={textLink}>{row.name}</Link> : row.name}</td>
                         <td className="block text-stone-600 sm:table-cell sm:px-4 sm:py-2.5">{row.note}</td>
                       </tr>
                     );

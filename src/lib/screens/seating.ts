@@ -49,6 +49,12 @@ export function reflowSeats(grid: readonly string[][], names: readonly string[],
   return seatGrid(out, columns);
 }
 
+/** The plan as the class sees it, or turned round for the teacher, who looks at the class from the front. */
+export const seatView = (grid: readonly string[][], flip: boolean): string[][] => (flip ? grid.map((row) => [...row].reverse()).reverse() : grid.map((row) => [...row]));
+
+/** True when there is a walking space before this seat: after every `aisle` seats, counted from the left of the class. */
+export const aisleBefore = (index: number, across: number, aisle: number, flip = false): boolean => aisle > 0 && index > 0 && (flip ? across - index : index) % aisle === 0;
+
 /** Swaps two seats and returns a new grid. */
 export function swapSeats(grid: readonly string[][], a: [number, number], b: [number, number]): string[][] {
   const copy = grid.map((row) => [...row]);

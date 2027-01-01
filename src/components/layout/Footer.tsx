@@ -5,6 +5,7 @@ import { getListedTopics, topicNameKey } from '../../config/topics';
 import { HUBS } from '../../content/hubs';
 import { useTranslation } from 'react-i18next';
 import { useFocusMode } from '../../lib/focusMode';
+import { WIDE_PAGE } from '../../lib/ui/pageWidth';
 
 /** Company links, one link for each topic page and the brand line. Never a link for every tool: that list was longer than most pages' own text (30 Dec). */
 export const Footer: React.FC = () => {
@@ -18,7 +19,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="print:hidden bg-stone-900 text-stone-300 text-sm border-t border-stone-800 mt-auto">
-      <div className="max-w-[1600px] mx-auto px-4 py-8 space-y-5">
+      <div className={`${WIDE_PAGE} mx-auto px-4 py-8 space-y-5`}>
         {/* Company links: always visible, compact */}
         <nav aria-label={t('company')} className="flex flex-wrap justify-center gap-x-5 gap-y-2.5 sm:justify-start">
           <Link to="/guides" className={linkClass}>{t('guides')}</Link>

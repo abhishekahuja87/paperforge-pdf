@@ -49,8 +49,8 @@ export function ballLabel(ball: Ball): string {
   return ball.wicket ? `${base}W` : base;
 }
 
-/** The figures for an innings. oversLimit of 0 means no limit. */
-export function inningsView(balls: Ball[], oversLimit = 0): InningsView {
+/** The figures for an innings. oversLimit of 0 means no limit. wicketLimit: the wickets that end it, fewer in small teams. */
+export function inningsView(balls: Ball[], oversLimit = 0, wicketLimit = MAX_WICKETS): InningsView {
   let runs = 0, wickets = 0, legal = 0, extras = 0, fours = 0, sixes = 0;
   let partnershipRuns = 0, partnershipBalls = 0;
   for (const ball of balls) {
@@ -79,7 +79,7 @@ export function inningsView(balls: Ball[], oversLimit = 0): InningsView {
   return {
     runs, wickets, balls: legal, overs: oversText(legal), runRate: legal > 0 ? (runs * 6) / legal : 0, extras, fours, sixes,
     partnership: { runs: partnershipRuns, balls: partnershipBalls }, thisOver, freeHit: !!last && last.kind === 'nb',
-    over: wickets >= MAX_WICKETS || (limit > 0 && legal >= limit),
+    over: wickets >= wicketLimit || (limit > 0 && legal >= limit),
   };
 }
 

@@ -48,6 +48,11 @@ export interface EncodeJob {
   bitrate?: number;
   onProgress: (fraction: number) => void;
   signal: AbortSignal;
+  /** Puts the finished pictures in the file this many times in a row (a long video for a TV that does not repeat), up to `maxBytes`. */
+  repeat?: number;
+  maxBytes?: number;
+  /** Small blocks in the file, for TV sets. */
+  forTv?: boolean;
   /** Sound to put in the file, already encoded. */
   audio?: Mp4Audio;
 }
@@ -75,7 +80,9 @@ export async function encodeOffline(job: EncodeJob): Promise<{ blob: Blob; frame
     error: (error) => { failure = error instanceof Error ? error : new Error('Encoding failed.'); },
   });
   const config: VideoEncoderConfig = { codec: job.codec, width: canvas.width, height: canvas.height, bitrate: job.bitrate ?? videoBitrate(canvas.width, canvas.height, fps), framerate: fps, avc: { format: 'avc' }, latencyMode: 'quality', hardwareAcceleration: 'no-preference' };
-  encoder.configure({ ...config, hardwareAcceleration: await pickEncoder(config) });
+  // For a TV the software encoder comes first: graphics cards write a higher level (5.0) than asked, which old TV sets refuse to play.
+  const software = job.forTv && (await VideoEncoder.isConfigSupported({ ...config, hardwareAcceleration: 'prefer-software' })).supported;
+  encoder.configure({ ...config, hardwareAcceleration: software ? 'prefer-software' : await pickEncoder(config) });
   try {
     for (let index = 0; index < total; index++) {
       if (job.signal.aborted) return null;
@@ -92,7 +99,9 @@ export async function encodeOffline(job: EncodeJob): Promise<{ blob: Blob; frame
     await encoder.flush();
     if (failure) throw failure;
     if (!description || samples.length === 0) throw new Error('Encoding failed.');
-    return { blob: new Blob([writeMp4(samples, description, canvas.width, canvas.height, fps, job.audio) as BlobPart], { type: 'video/mp4' }), frames: samples.length };
+    const bytes = samples.reduce((sum, sample) => sum + sample.data.length, 0), times = Math.max(1, Math.min(Math.round(job.repeat ?? 1), Math.floor((job.maxBytes ?? Infinity) / bytes)));
+    const all = times === 1 ? samples : Array.from({ length: times }, () => samples).flat();
+    return { blob: new Blob([writeMp4(all, description, canvas.width, canvas.height, fps, job.audio, job.forTv ? fps : undefined) as BlobPart], { type: 'video/mp4' }), frames: all.length };
   } finally {
     try { encoder.close(); } catch { /* already closed */ }
   }

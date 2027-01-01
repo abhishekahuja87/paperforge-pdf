@@ -9,7 +9,8 @@ export function usePageFaqs(id: keyof Content['pageGuides']) {
   const prefix = `pageGuides.${id}`;
   return {
     language: i18n.language,
-    faqs: faq.map((_, index) => ({
+    faqs: (faq as readonly (readonly string[])[]).map((item, index) => ({
+      part: item[2],
       question: t(`${prefix}.faq.${index}.0`, { siteName: siteConfig.name }),
       answer: t(`${prefix}.faq.${index}.1`, { siteName: siteConfig.name }),
     })),
