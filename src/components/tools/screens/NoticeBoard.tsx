@@ -7,7 +7,6 @@ import type { Show } from '../../../lib/board/show';
 import { usePersisted } from '../../../lib/screens/usePersisted';
 import { PrivateFields } from '../../../lib/shareState';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
-import { VideoTile } from '../../common/HowToVideo';
 import { MakerSection } from '../../common/MakerSection';
 import { Toggle } from '../../common/PanelKit';
 import { starterSummary } from '../../common/StarterChoices';
@@ -93,7 +92,6 @@ const NoticeDesk: React.FC = () => {
   const place = useMemo(() => ({ scenes: show.scenes, tall }), [show, tall]);
   return (
     <BoardScenes.Provider value={place}>
-      <div className="mb-2.5 empty:hidden"><VideoTile /></div>
       <MediaLayout panelFirst
         options={<>
           <MakerSection step={1} title="Quick start: pick a notice board" summary={starterSummary(BOARD_STARTERS, starter)} openAlways>

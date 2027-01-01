@@ -118,24 +118,24 @@ export const QuickScoreboard: React.FC = () => {
               <span className="ml-auto"><ConfirmButton label="Start again" onConfirm={startAgain} /></span>
             </>}
           >
-            <div ref={board} className="space-y-3 bg-[var(--theme-surface)] p-1">
+            <div ref={board} className="sb-board space-y-3 bg-[var(--theme-surface)] p-1">
               <div className="flex flex-wrap items-center justify-center gap-3 text-center">
-                <span className="rounded-lg bg-slate-100 px-3 py-1 text-sm font-bold text-slate-800">{period}</span>
-                <span className={`text-3xl font-black tabular-nums ${timeUp ? 'text-red-700' : 'text-slate-900'}`} aria-label="Game clock">{clockText(shownTime)}</span>
+                <span className="sb-line sb-box rounded-lg bg-slate-100 px-3 py-1 text-sm font-bold text-slate-800">{period}</span>
+                <span className={`sb-clock text-3xl font-black tabular-nums ${timeUp ? 'text-red-700' : 'text-slate-900'}`} aria-label="Game clock">{clockText(shownTime)}</span>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 {([0, 1] as const).map((side) => (
-                  <div key={side} className={`rounded-xl border bg-white p-3 text-center ${ahead === side ? 'border-orange-700' : 'border-slate-200'}`}>
-                    <p className="truncate text-sm font-bold text-slate-800">{saved.names[side]}</p>
-                    <p className="mt-2 text-7xl font-black tabular-nums leading-none text-slate-900" aria-label={`${saved.names[side]} score`} aria-live="polite">{score[side]}</p>
+                  <div key={side} className={`sb-card rounded-xl border bg-white p-3 text-center ${ahead === side ? 'sb-lead border-orange-700' : 'border-slate-200'}`}>
+                    <p className="sb-name truncate text-sm font-bold text-slate-800">{saved.names[side]}</p>
+                    <p className="sb-score mt-2 text-7xl font-black tabular-nums leading-none text-slate-900" aria-label={`${saved.names[side]} score`} aria-live="polite">{score[side]}</p>
                     <div className="mt-3 grid gap-2" style={{ gridTemplateColumns: `repeat(${game.buttons.length}, minmax(0, 1fr))` }}>
                       {game.buttons.map((points) => <button key={points} type="button" onClick={() => add(side, points)} aria-label={`Add ${points} to ${saved.names[side]}`} className={pad}>+{points}</button>)}
                     </div>
                     {game.fouls && (
-                      <p className="mt-3 flex items-center justify-center gap-2 text-xs font-semibold text-slate-700">
+                      <p className="sb-small mt-3 flex items-center justify-center gap-2 text-xs font-semibold text-slate-700">
                         Fouls
                         <button type="button" onClick={() => setFouls(side, -1)} aria-label={`Remove a foul from ${saved.names[side]}`} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200"><Minus className="h-4 w-4" aria-hidden="true" /></button>
-                        <span className="min-w-6 text-base font-black text-slate-900">{saved.fouls[side]}</span>
+                        <span className="sb-line min-w-6 text-base font-black text-slate-900">{saved.fouls[side]}</span>
                         <button type="button" onClick={() => setFouls(side, 1)} aria-label={`Add a foul to ${saved.names[side]}`} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200"><Plus className="h-4 w-4" aria-hidden="true" /></button>
                       </p>
                     )}

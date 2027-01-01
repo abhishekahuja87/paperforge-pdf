@@ -3,6 +3,7 @@ import { Award, BarChart3, CalendarClock, Clock3, Dices, Dumbbell, Gavel, Grid3x
 import { useLocation } from 'react-router-dom';
 import { displayOptionOf, displayToolOf } from '../../../config/displayTools';
 import { PrivateFields } from '../../../lib/shareState';
+import { VideoTile } from '../../common/HowToVideo';
 import { JobSwitch } from '../../common/JobSwitch';
 
 type Load = () => Promise<{ default: ComponentType }>;
@@ -45,7 +46,7 @@ const PARTS: Record<string, Record<string, Part>> = {
 };
 
 /**
- * One of the four display tools: the question with a card for each option, and below it the screen of the option in the
+ * One of the four display tools: its videos (config/toolVideos.ts), the question with a card for each option, and below it the screen of the option in the
  * address. Each option keeps what it saved under its own key, so switching loses nothing. The fields inside are private
  * (PrivateFields), because several options share one address and must not fill in each other's choices.
  */
@@ -61,6 +62,7 @@ export const DisplayHub: React.FC = () => {
   }, [parts]);
   return (
     <>
+      <div className="mb-2.5 empty:hidden"><VideoTile /></div>
       <div className="mb-2.5"><JobSwitch question={tool.question} value={now} openNow="Open now" openThis="Tap to open" jobs={tool.options.map(({ id, label, when }, at) => ({ id, label, when, hint: when, icon: parts[id]!.icon, to: `/${tool.id}${at ? `#${id}` : ''}` }))} /></div>
       <PrivateFields><Suspense fallback={<div className="min-h-[60vh]" role="status"><span className="sr-only">Loading…</span></div>}><Screen key={shown} /></Suspense></PrivateFields>
     </>

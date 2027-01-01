@@ -12,10 +12,12 @@ export interface ToolVideo {
   description: string;
   /** Length of the wide video in seconds. */
   seconds: number;
+  /** Length of the phone-size video, when it is clearly shorter. Shown on a phone, where that one plays. */
+  shortSeconds?: number;
   /** When it was first published, with the time zone. */
   uploaded: string;
-  /** The part of the YouTube address after youtu.be/ . The wide video plays on a computer. */
-  youtubeId: string;
+  /** The part of the YouTube address after youtu.be/ . The wide video plays on a computer. Leave it out when there is only a phone-size film. */
+  youtubeId?: string;
   /** The phone-size video (a Short). It plays on a phone. */
   youtubeShortId: string;
   /** The 25-second film (a Short), if there is one. It stands beside the how-to video as "Quick look". */
@@ -46,5 +48,26 @@ export const TOOL_VIDEOS: Record<string, ToolVideo> = {
     youtubeShortId: 'Aq9BNwboDIw',
     quick: { title: 'Mark OMR sheets with your phone', seconds: 26, youtubeId: 'hntscO2WieU', card: 'Take photos of the sheets, get the marks.' },
     card: 'Print the sheets, add photos, save the marks in Excel.',
+  },
+  '/tv-display-maker': {
+    name: 'tv-display-maker',
+    title: 'Digital menu board, token display and notice board on any TV',
+    description: 'Make a menu board, a token display with voice, a notice board or an office dashboard for your TV. See three ways to get it there: a video on a pen drive, pictures in a slideshow, or a saved copy opened on the laptop joined to the TV. Free, and nothing is uploaded.',
+    seconds: 143,
+    shortSeconds: 66,
+    uploaded: '2027-01-02T01:00:00+05:30',
+    youtubeId: '-U7w8O2Od-E',
+    youtubeShortId: 'j2Zk9ZJqxEU',
+    quick: { title: 'Tea price changed again? Put your menu on the TV', seconds: 28, youtubeId: '8lXFswCBY5g', card: 'Change a price once and the shop TV shows it.' },
+    card: 'Every board, and three ways to get it onto the TV.',
+  },
+  '/online-scoreboard': {
+    name: 'online-scoreboard',
+    title: 'Six! But who is keeping the score?',
+    description: 'Tap the runs on your phone and the scoreboard does the rest: overs, wides, run rate and target. Also for badminton, basketball and sports day. Free, with no sign-up.',
+    seconds: 25,
+    uploaded: '2027-01-02T01:00:00+05:30',
+    youtubeShortId: 'RQ9t5Ozmzzo',
+    card: 'Tap the runs, and it counts overs, run rate and target.',
   },
 };

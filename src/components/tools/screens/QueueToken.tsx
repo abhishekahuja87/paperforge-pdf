@@ -11,7 +11,6 @@ import { PrivateFields } from '../../../lib/shareState';
 import { ClearSavedButton } from '../../common/ClearSavedButton';
 import { ChoiceButtons, fieldClass, NumberField } from '../../common/FieldKit';
 import { MainActionButton } from '../../common/MainActionButton';
-import { VideoTile } from '../../common/HowToVideo';
 import { MakerSection } from '../../common/MakerSection';
 import { Toggle } from '../../common/PanelKit';
 import { PrintCreditToggle } from '../../common/PrintCredit';
@@ -87,7 +86,6 @@ const TokenDesk: React.FC<{ board: TokenBoard; setBoard: React.Dispatch<React.Se
 
   return (
     <>
-      <div className="mb-2.5 empty:hidden"><VideoTile /></div>
       <MediaLayout panelFirst
         options={<>
           <MakerSection step={1} title="Quick start: where is it used?" summary={starterSummary(TOKEN_STARTERS, starter)} openAlways>

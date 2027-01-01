@@ -18,6 +18,41 @@ export interface SiteUpdate {
 
 export const ENTRIES: SiteUpdate[] = [
   {
+    date: '2027-01-02',
+    path: '/tv-display-maker',
+    tool: 'TV Display Maker',
+    title: 'Videos that show how to get a board onto your TV',
+    summary: 'A full guide and a 28-second quick look stand at the top. They show menus, token numbers, notices and office boards, and three ways to get them onto a TV.',
+  },
+  {
+    date: '2027-01-02',
+    path: '/online-scoreboard',
+    tool: 'Online Scoreboard',
+    title: 'A 25-second video of the cricket scorer',
+    summary: 'See how a few taps on the phone keep the score, the overs and the target.',
+  },
+  {
+    date: '2027-01-01',
+    path: '/online-scoreboard',
+    tool: 'Online Scoreboard',
+    title: 'A much bigger score on the TV, and keys to count with',
+    summary: 'On the big screen, cricket, badminton, football and basketball now fill the TV with a large white score on black. Badminton and tennis have a big screen too. On a computer, score with the keyboard without leaving it.',
+  },
+  {
+    date: '2027-01-01',
+    path: '/class-and-event-games',
+    tool: 'Class and Event Games',
+    title: 'Lucky draw shows the right prize with the winner',
+    summary: 'With a list of prizes, the big screen showed the name of the next prize above the winner. It now shows the prize that was just won.',
+  },
+  {
+    date: '2027-01-01',
+    path: '/tv-display-maker',
+    tool: 'TV Display Maker',
+    title: 'No message on top of your slides',
+    summary: 'A note about the screen staying on no longer covers your own slides and photos while they play on the TV.',
+  },
+  {
     date: '2027-01-01',
     path: '/',
     tool: 'Whole website',

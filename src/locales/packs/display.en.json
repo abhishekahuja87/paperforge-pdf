@@ -2112,6 +2112,7 @@
           "heading": "Cricket: what it works out for you",
           "paragraphs": [
             "From the balls you tap, the scorer works out the total, the wickets, the overs, the run rate, the extras, the fours and sixes and the partnership. Over by over lists the balls and runs of every over. With a limit on the overs it also shows the score you are on course for.",
+            "Show on a big screen fills the TV with a large white score on black. With a keyboard you go on scoring there: 0 to 6 for runs, W wicket, D wide, N no-ball, U undo. For badminton and tennis the left and right arrow keys give the point.",
             "In a chase it shows the runs needed, the balls left and the run rate you need, and tells you when the target is reached."
           ],
           "part": "cricket",
@@ -2377,7 +2378,7 @@
           "heading": "What it cannot do",
           "paragraphs": [
             "It is one scoreboard on one device. People cannot follow the score on their own phones, and two people cannot score together.",
-            "It keeps no names of batters and bowlers, and the clock does not follow the official time. On an iPhone the big screen button is missing; turn the phone sideways or cast the page."
+            "It keeps no names of batters and bowlers, and the clock does not follow the official time. On an iPhone the big screen button is missing for cricket, badminton and football; turn the phone sideways or cast the page."
           ]
         }
       ]
