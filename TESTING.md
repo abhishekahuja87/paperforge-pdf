@@ -2050,6 +2050,10 @@ Swept every tool page in the sitemap at 1366x768 and 375px. 421 tool pages: 271 
   - [ ] Wheel: spin time and colours; a choice on two lines gets two slices. Lucky draw: 5 together gives five different tickets and the next five prizes; Copy winners pastes the list.
   - [ ] Make teams: Keep together and Keep apart are obeyed every time; an impossible rule gives a message; a name that is not in the list is named; Big screen shows the teams.
   - [ ] Seating: six layouts with walking spaces, Teacher's view, and Make the PDF with one A4 page (try Hindi and Arabic names).
+  - [ ] Videos (2 Jan 2027): TV Display Maker shows Quick look and Full guide above the option cards on every option; Full guide is wide on a computer and tall on a phone. Online Scoreboard shows one film, tall on both. Big Screen Timer and Class and Event Games show no empty box.
+  - [ ] Real scoreboards (1 Jan 2027): Show on a big screen in cricket, badminton and football fills the screen in black with a large score, nothing cut off at 1366x768 and 1920x1080. Keys there: cricket 0 to 6, W, D, N, U; badminton left and right arrow, U. The same keys do nothing on the normal page.
+  - [ ] Lucky draw with several prizes: the name above the winner is the prize just won, also on the big screen.
+  - [ ] My own slides: Start show, then no message stays over the slide.
   - [ ] Scoreboard: a ready board keeps the points already scored; the winning score marks the winner. Football: the countdown stops and rings at 0, and a new period sets it back.
   - [ ] Badminton to 15: 15-13 wins, 21-20 wins. Cricket six a side with the last batter alone: the innings ends at 6 wickets.
   - [ ] Tambola: by itself every 5 seconds, no number twice, Stop for a claim stops it. Class quiz: six ready quizzes, Undo brings the old quiz back.

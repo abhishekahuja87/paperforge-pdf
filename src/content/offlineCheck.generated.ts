@@ -2,7 +2,7 @@
  * Written by scripts/check-offline.mjs. Do not edit by hand: run `node scripts/check-offline.mjs`.
  */
 export const OFFLINE_CHECK = {
-  "checkedOn": "2027-01-01",
+  "checkedOn": "2027-01-02",
   "filesScanned": 1106,
   "localOnly": [
     {

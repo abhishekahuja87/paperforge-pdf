@@ -22,7 +22,7 @@ function buildVideoJsonLd(path: string): JsonLd[] {
     thumbnailUrl: [file('-thumb.jpg')],
     uploadDate: video.uploaded,
     duration: `PT${video.seconds}S`,
-    embedUrl: `https://www.youtube.com/embed/${video.youtubeId}`,
+    embedUrl: `https://www.youtube.com/embed/${video.youtubeId ?? video.youtubeShortId}`,
     isFamilyFriendly: true,
     inLanguage: 'en',
     publisher,

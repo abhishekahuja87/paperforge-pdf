@@ -11,7 +11,6 @@ import { usePersisted } from '../../../lib/screens/usePersisted';
 import { PrivateFields } from '../../../lib/shareState';
 import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
 import { ColourFields } from '../board/ColourFields';
-import { VideoTile } from '../../common/HowToVideo';
 import { MakerSection } from '../../common/MakerSection';
 import { Toggle } from '../../common/PanelKit';
 import { starterSummary } from '../../common/StarterChoices';
@@ -106,7 +105,6 @@ const MenuDesk: React.FC<{ office?: boolean }> = ({ office = false }) => {
 
   return (
     <BoardScenes.Provider value={place}>
-      <div className="mb-2.5 empty:hidden"><VideoTile /></div>
       <MediaLayout panelFirst
         options={<>
           <MakerSection step={1} title="Quick start: pick a board" summary={starterSummary(GALLERY, active)} openAlways>

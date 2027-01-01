@@ -185,6 +185,13 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
     setProcessing(false);
   };
 
+  // These words lie on top of the slide that the public sees, so they go away by themselves.
+  useEffect(() => {
+    if (!wakeLockMessage) return undefined;
+    const timer = window.setTimeout(() => setWakeLockMessage(''), 8000);
+    return () => window.clearTimeout(timer);
+  }, [wakeLockMessage]);
+
   const requestScreenWakeLock = async () => {
     if (!requestWakeLock) return;
     if (!navigator.wakeLock) {
@@ -197,7 +204,7 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
         wakeLockRef.current = null;
         setWakeLockMessage('The browser released its screen-awake request. Your device may sleep according to its display settings.');
       });
-      setWakeLockMessage('Screen-awake request is active while this tab remains visible. Device settings may still override it.');
+      setWakeLockMessage('');
     } catch {
       setWakeLockMessage('The browser could not keep the screen awake. Check your device display or power settings.');
     }

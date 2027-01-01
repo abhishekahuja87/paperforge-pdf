@@ -10,7 +10,7 @@ import STARTERS from '../../../locales/packs/toolstarters.en.json';
 import { usePersisted } from '../../../lib/screens/usePersisted';
 import { ballLabel, chaseView, inningsView, overHistory, projected, type Ball, type BallKind } from '../../../lib/sports/cricketScoring';
 import { ConfirmButton } from '../shared/ConfirmButton';
-import { FullscreenButton } from '../shared/FullscreenButton';
+import { FullscreenButton, useBoardKeys } from '../shared/FullscreenButton';
 import { chipClass, smallInput } from '../shared/toolStyles';
 
 interface Saved { balls: Ball[]; oversLimit: number; target: number; /** Players in a team, 2 to 11. */ players: number; /** The one who stays may bat alone, so every wicket counts. */ lastMan: boolean; names: [string, string]; first: { runs: number; wickets: number; overs: string } | null }
@@ -56,6 +56,7 @@ export const CricketScorer: React.FC = () => {
     setModifier('ok');
   };
   const undo = () => setSaved({ ...saved, balls: saved.balls.slice(0, -1) });
+  useBoardKeys(board, (key) => { if (RUN_BUTTONS.includes(Number(key)) && key.trim()) add(Number(key)); else if (key === 'w') add(0, true); else if (key === 'd') setModifier('wd'); else if (key === 'n') setModifier('nb'); else if (key === 'u') undo(); });
   const startChase = () => setSaved({ ...saved, first: { runs: view.runs, wickets: view.wickets, overs: view.overs }, target: view.runs + 1, balls: [] });
   const reset = () => setSaved({ ...DEFAULT, oversLimit: saved.oversLimit, players: saved.players, lastMan: saved.lastMan, names: saved.names });
 
@@ -101,7 +102,7 @@ export const CricketScorer: React.FC = () => {
           <ToolNotes folded items={[
             'The innings is saved on this device, so it is still here if you close the page. New match or Start again clears it.',
             'It does not record player names.',
-            'Full screen shows only the scoreboard, for a phone or TV beside the ground.',
+            'Full screen shows only the scoreboard, for a phone or TV beside the ground. On a computer you can go on scoring there: 0 to 6 for runs, W for a wicket, D for a wide, N for a no-ball and U to undo.',
           ]} />
         </div>
         <div className="order-1 min-w-0 lg:order-2">
@@ -131,26 +132,27 @@ export const CricketScorer: React.FC = () => {
               <span className="ml-auto"><ConfirmButton label="Start again" onConfirm={startAgain} /></span>
             </>}
           >
-            <div ref={board} className="space-y-3 bg-[var(--theme-surface)] p-1">
-              <div className="rounded-xl border border-slate-200 bg-white p-4 text-center">
-                {batting && <p className="mb-1 truncate text-lg font-black text-slate-800">{batting}</p>}
-                {saved.first && <p className="text-xs font-semibold text-slate-500">{saved.names[0].trim() || 'First innings'} {saved.first.runs}/{saved.first.wickets} ({saved.first.overs} overs)</p>}
-                <p className="text-6xl font-black tabular-nums leading-none text-slate-900" aria-live="polite" aria-label={`Score ${view.runs} for ${view.wickets}`}>{view.runs}/{view.wickets}</p>
-                <p className="mt-2 text-lg font-bold text-slate-700">{view.overs} overs{saved.oversLimit > 0 ? ` of ${saved.oversLimit}` : ''}</p>
-                <p className="mt-1 text-sm text-slate-600">Run rate {view.runRate.toFixed(2)}{proj !== null ? ` · on course for ${proj}` : ''}</p>
-                {chase && <p className="mt-2 rounded-lg bg-orange-50 px-3 py-2 text-sm font-bold text-orange-900">{chase.won ? 'Target reached' : saved.oversLimit > 0 ? `Need ${chase.needed} from ${chase.ballsLeft} balls · required rate ${chase.required.toFixed(2)}` : `Need ${chase.needed} to win`}</p>}
-                {view.freeHit && !finished && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-1.5 text-sm font-black text-amber-900">Free hit</p>}
+            <div ref={board} className="sb-board sb-many space-y-3 bg-[var(--theme-surface)] p-1">
+              <div className="sb-card rounded-xl border border-slate-200 bg-white p-4 text-center">
+                {batting && <p className="sb-name mb-1 truncate text-lg font-black text-slate-800">{batting}</p>}
+                {saved.first && <p className="sb-small text-xs font-semibold text-slate-500">{saved.names[0].trim() || 'First innings'} {saved.first.runs}/{saved.first.wickets} ({saved.first.overs} overs)</p>}
+                <p className="sb-score text-6xl font-black tabular-nums leading-none text-slate-900" aria-live="polite" aria-label={`Score ${view.runs} for ${view.wickets}`}>{view.runs}/{view.wickets}</p>
+                <p className="sb-line mt-2 text-lg font-bold text-slate-700">{view.overs} overs{saved.oversLimit > 0 ? ` of ${saved.oversLimit}` : ''}</p>
+                <p className="sb-small mt-1 text-sm text-slate-600">Run rate {view.runRate.toFixed(2)}{proj !== null ? ` · on course for ${proj}` : ''}</p>
+                {chase && <p className="sb-note mt-2 rounded-lg bg-orange-50 px-3 py-2 text-sm font-bold text-orange-900">{chase.won ? 'Target reached' : saved.oversLimit > 0 ? `Need ${chase.needed} from ${chase.ballsLeft} balls · required rate ${chase.required.toFixed(2)}` : `Need ${chase.needed} to win`}</p>}
+                {view.freeHit && !finished && <p className="sb-note mt-2 rounded-lg bg-amber-50 px-3 py-1.5 text-sm font-black text-amber-900">Free hit</p>}
                 {view.thisOver.length > 0 && (
                   <ul className="mt-3 flex flex-wrap justify-center gap-1.5" aria-label="Balls of this over">
-                    {view.thisOver.map((ball, index) => <li key={index} className={`min-w-9 rounded-full px-2.5 py-1 text-sm font-bold ${tone(ball)}`}>{ballLabel(ball)}</li>)}
+                    {view.thisOver.map((ball, index) => <li key={index} className={`sb-ball min-w-9 rounded-full px-2.5 py-1 text-sm font-bold ${tone(ball)}`}>{ballLabel(ball)}</li>)}
                   </ul>
                 )}
               </div>
               <dl className="grid grid-cols-4 gap-2 text-center">
                 {[['Extras', String(view.extras)], ['Fours and sixes', `${view.fours} and ${view.sixes}`], ['Partnership', `${view.partnership.runs} (${view.partnership.balls})`], ['Wickets left', String(Math.max(0, wicketLimit - view.wickets))]].map(([label, value]) => (
-                  <div key={label} className="rounded-lg bg-slate-50 px-1 py-2"><dt className="text-xs font-semibold text-slate-500">{label}</dt><dd className="text-sm font-black text-slate-900">{value}</dd></div>
+                  <div key={label} className="sb-box rounded-lg bg-slate-50 px-1 py-2"><dt className="sb-small text-xs font-semibold text-slate-500">{label}</dt><dd className="sb-line text-sm font-black text-slate-900">{value}</dd></div>
                 ))}
               </dl>
+              <p className="sb-only-big sb-keys">{modifier === 'ok' ? 'Keys: 0 to 6 runs · W wicket · D wide · N no-ball · U undo' : `${MODIFIERS.find((entry) => entry.id === modifier)?.label}: now press the extra runs, or 0`}</p>
             </div>
           </MakerPreview>
         </div>

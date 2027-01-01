@@ -50,6 +50,9 @@ export const LuckyDraw: React.FC = () => {
   const live = pool ?? tickets;
   const size = Math.min(saved.each, Math.max(1, live.length));
   const nextPrize = [...new Set(prizes.slice(results.length, results.length + size))].slice(0, 3).join(' · ');
+  // While a winner is on the screen, the name above is the prize just won; the next prize comes when the next draw starts.
+  const wonPrize = [...new Set(results.slice(-shown.length).map((result) => result.prize).filter(Boolean))].slice(0, 3).join(' · ');
+  const heading = (shown.length && !rolling ? wonPrize : nextPrize) || saved.title.trim() || 'Lucky draw';
   const done = live.length === 0;
   const style = THEME_STYLES[saved.theme];
   const close = useCallback(() => setFull(false), []);
@@ -153,7 +156,7 @@ export const LuckyDraw: React.FC = () => {
           <ScreenPanel
             preview={(
               <div className={`flex h-full flex-col items-center justify-center gap-[1.5cqw] px-[4cqw] text-center ${style.surface}`}>
-                <p className={`font-bold uppercase tracking-widest ${style.accent}`} style={{ fontSize: '4cqw' }}>{nextPrize || saved.title.trim() || 'Lucky draw'}</p>
+                <p className={`font-bold uppercase tracking-widest ${style.accent}`} style={{ fontSize: '4cqw' }}>{heading}</p>
                 <p className="flex max-w-full flex-wrap justify-center gap-x-[4cqw] gap-y-[1cqw] break-words font-black leading-none tabular-nums" style={{ fontSize: shown.length > 4 ? '7cqw' : shown.length > 1 ? '10cqw' : '18cqw' }} aria-live="polite">{shown.length ? shown.map((ticket, index) => <span key={index}>{ticket}</span>) : '?'}</p>
                 <p className={style.muted} style={{ fontSize: '3cqw' }}>{live.length} {live.length === 1 ? 'ticket' : 'tickets'} left{results.length ? `, ${results.length} drawn` : ''}</p>
               </div>
@@ -175,7 +178,7 @@ export const LuckyDraw: React.FC = () => {
       {full && (
         <ScreenShell surface={style.surface} label="Lucky draw" onClose={close} bar={bar} onKey={onKey} logo={saved.logo || undefined} scale={SIZE_FACTOR[saved.textSize]}>
           <div className="m-auto flex w-full max-w-6xl flex-col items-center gap-4 px-6 text-center">
-            <p className={`text-[clamp(1.4rem,4vw,3.4rem)] font-bold uppercase tracking-widest ${style.accent}`}>{nextPrize || saved.title.trim() || 'Lucky draw'}</p>
+            <p className={`text-[clamp(1.4rem,4vw,3.4rem)] font-bold uppercase tracking-widest ${style.accent}`}>{heading}</p>
             <p className={`flex max-w-full flex-wrap justify-center gap-x-[4vw] gap-y-[1vh] break-words font-black leading-none tabular-nums ${shown.length > 4 ? 'text-[clamp(2.4rem,7vw,6rem)]' : shown.length > 1 ? 'text-[clamp(3rem,11vw,9rem)]' : 'text-[clamp(4rem,20vw,16rem)]'}`} aria-live="polite">{shown.length ? shown.map((ticket, index) => <span key={index}>{ticket}</span>) : '?'}</p>
             {results.length > 0 && <p className={`max-w-4xl text-[clamp(1rem,2.2vw,1.8rem)] ${style.muted}`}>Winners so far: {results.map((result) => result.ticket).join('   ')}</p>}
           </div>
