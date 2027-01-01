@@ -28,6 +28,12 @@ const PRESETS: IntervalPreset[] = [
   { id: 'emom', label: 'EMOM', blurb: 'Every minute on the minute: a new round every 60 seconds for 10 minutes.', values: { work: 60, rest: 0, rounds: 10, sets: 1 }, names: ['Burpees', 'Squats', 'Push-ups', 'Sit-ups', 'Lunges'] },
   { id: 'boxing', label: 'Boxing', blurb: '3 minute rounds, 1 minute rest, 5 rounds.', values: { work: 180, rest: 60, rounds: 5, sets: 1 }, names: ['Jab and cross', 'Hooks', 'Footwork', 'Heavy bag', 'Combinations'] },
   { id: 'study', label: 'Study', blurb: '25 minutes focus, 5 minutes break, 4 rounds.', values: { work: 1500, rest: 300, rounds: 4, sets: 1, prepare: 5 }, names: ['Maths', 'Science', 'English', 'Revision'] },
+  { id: 'deep', label: 'Long focus', blurb: '50 minutes work, 10 minutes break, 3 rounds.', values: { work: 3000, rest: 600, rounds: 3, sets: 1, prepare: 5 }, names: ['First task', 'Second task', 'Third task'] },
+  { id: 'warmup', label: 'Warm-up', blurb: '30 seconds each, 5 seconds to change, 8 moves.', values: { work: 30, rest: 5, rounds: 8, sets: 1 }, names: ['March on the spot', 'Arm circles', 'Side steps', 'Hip circles', 'Heel kicks', 'Torso twists', 'Slow squats', 'Ankle rolls'] },
+  { id: 'kids', label: 'Kids’ movement break', blurb: '20 seconds each, 10 seconds rest, 6 fun moves, 3 minutes.', values: { work: 20, rest: 10, rounds: 6, sets: 1 }, names: ['Jump like a frog', 'Walk like a bear', 'Stand like a tree', 'Run on the spot', 'Star jumps', 'Shake it out'] },
+  { id: 'speech', label: 'Debate or speeches', blurb: '3 minutes for each speaker, 30 seconds to change, 6 speakers.', values: { work: 180, rest: 30, rounds: 6, sets: 1 }, names: ['Speaker 1', 'Speaker 2', 'Speaker 3', 'Speaker 4', 'Speaker 5', 'Speaker 6'] },
+  { id: 'meeting', label: 'Meeting, 5 topics', blurb: '10 minutes for each topic, no pause between them.', values: { work: 600, rest: 0, rounds: 5, sets: 1, prepare: 5 }, names: ['Last week', 'This week', 'Problems', 'Decisions', 'Who does what'] },
+  { id: 'interview', label: 'Interviews or speed meeting', blurb: '5 minutes to talk, 1 minute to move, 8 rounds.', values: { work: 300, rest: 60, rounds: 8, sets: 1 }, names: ['Table 1', 'Table 2', 'Table 3', 'Table 4', 'Table 5', 'Table 6', 'Table 7', 'Table 8'] },
 ];
 
 /** The timer a first-time visitor sees: HIIT, already filled in, so Start works at once. */

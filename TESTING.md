@@ -2012,3 +2012,44 @@ Swept every tool page in the sitemap at 1366x768 and 375px. 421 tool pages: 271 
 
 - **Menu and footer (30 Dec):** Explore tools opens at once, search finds a tool and Enter opens it, a topic opens and closes, and Back closes nothing by mistake. The footer shows the company links, All tools and 17 topics, and no list of tools; nothing scrolls sideways at 375px. A topic page such as /qr-and-sharing-tools shows "1 more page for one special use" with Lock a File; on /printables-and-templates the same box is closed and holds about 110.
 - **Who made this page (30 Dec):** under the questions of every tool; /kabaddi-court-size, /lock-a-file-with-password and /whatsapp-chat-to-pdf list sources that open; /key-register-printable shows the maker and the date only. The same words are in the page source. `node scripts/check-sources.mjs` says 0 gone.
+
+- **TV boards (30 Dec), /menu-board-display, /queue-token-display, /notice-board-display:**
+  - [ ] Pick a starter: items, design and preview change together; the design grid shows your own words.
+  - [ ] Menu: paste a WhatsApp price list; a line without a price becomes a section title; old price is crossed out; Sold out greys the item; sections with hours change on the live screen and all are in the file.
+  - [ ] Make the TV file: play the MP4 on a real TV from a pen drive, one round and 5 minutes. No blink at the repeat. Standing, turned right and left stand straight on an upright TV. Pictures come as one JPG or a ZIP with numbered names.
+  - [ ] Menu, All on one screen: every section is a coloured block, columns end on one line, a long menu goes on to a second screen. One to four items: percent off is right and rounded down.
+  - [ ] All file buttons are in the right panel: Video MP4, length, Images JPG, Save a copy, Open a copy. The finished one has an orange border; a change marks the file as old. Save a copy, change something, Open a saved copy: everything is back, also a video in a notice. A wrong ZIP gives a clear message.
+  - [ ] Menu, Compact: 80 dishes stand on one screen, a section that goes on in the next column shows its heading again, and more than 90 items go to a second screen.
+  - [ ] Change the time beside Video MP4, tap it: the video of that length downloads by itself; Save again gives the same file.
+  - [ ] Menu, styles: each of the 18 Quick start tiles has another structure. Type an item, pick another style: your item stays. The other kinds (Food and drinks, Shops and rates and so on) hold 112 ready boards, each in a style and look that suit it. With your own item typed, a ready board changes only the style; Use its items instead needs two taps. A list with one section fills both halves of Light and dark and Photos in paint splashes. Fill with a ready list asks first when you have typed items. Step 2 opens on All 50 looks.
+  - [ ] Menu, one or two items: Two items, split screen shows a star with the saving when an old price is typed and none without; a third item goes to a second screen; the sign between the two (+, or, vs) can be emptied. Sale poster works out UP TO … % OFF from the old prices.
+  - [ ] Office TV Display (`/office-tv-display`): Our numbers counts up on the live screen, and in an MP4 with two or more screens (with a single screen the video shows the finished numbers, so they do not restart every few seconds), and ends on exactly what was typed (500+, 98.5%, 2,50,000+, 24/7); no currency is added; a goal shows a bar. Wall of clients shows a logo whole, and a name large without one. What clients say shows 1 to 5 stars. Step 2 (colours, look, festivals) stands right below; own colours and letters show at once and Back to the colours of the design undoes them.
+  - [ ] Menu, long lists: fill in Restaurant, 80 dishes. Step 5 lists the screens with their items and seconds; tap one to see it. Automatic, Each section on its own, Fewest screens (a note says when words are small) and I choose, which starts from the breaks in use; New screen above an item adds or removes one; --- in a typed list does the same. Each screen row: own seconds (orange border; empty it to go back), own way of coming in, the eye leaves a screen out and page numbers count again; All screens the same again. More items, more time with its speed; Slide and At once; page number off. The same in the preview, on the live screen and in the MP4.
+  - [ ] Photo editor: choosing a photo opens it on the full screen with the shape of its place and the board beside it. Drag, pinch, wheel, slider, arrow keys, Fill, Whole photo, Turn, Mirror, Cut out the background, Reset. Use this photo keeps it, Close puts the old picture back. The photo looks the same in the preview, the MP4, the JPG and after Save a copy and Open a copy. Also for the logo, the photo behind the board, and the photos of the notice board.
+  - [ ] The design step names the picked board and its tiles are smaller than the Quick start tiles. Find a drawing: bus, shoe, star.
+  - [ ] Token: Call next rings and speaks in one and two languages; a missing voice shows a note; Not here, the missed list and Go back; TV window on a second screen follows at once; slips PDF has the right numbers.
+  - [ ] Row at the top, What do you want to show on the TV?: four cards on the four pages, the open one marked; Back returns. Menu, notice and office boards are saved apart; a ZIP of one kind opened in another gives a clear message.
+  - [ ] Office TV Display: 34 ready boards, wide and upright. Jan, Feb, Mar with numbers become columns; a goal becomes a bar; a long note becomes a quotation; logos become a wall; mixed endings (20 lakh, 5 crore) stay a plain list.
+  - [ ] Notice layouts: each of the nine with a photo, without one, with a very long heading, in Hindi and in Arabic. A cutting and Only a picture show the whole photo. A countdown counts down on the live screen, says Today on the day, leaves after it, and shows the date in the MP4 and the JPG.
+  - [ ] Picking a ready notice board after typing asks: Add to mine, Replace mine, Cancel.
+  - [ ] Notice: a last day of yesterday takes a notice off the board with a note; a video plays in the preview, on the live screen and in the MP4; Fill the whole screen.
+  - [ ] 375 px: preview first, sections closed after step 2, no sideways scroll. 1366 x 768: the panel ends inside the window, also with the saved file and an upright board.
+
+- **Four display tools (1 Jan 2027), /tv-display-maker, /big-screen-timer, /class-and-event-games, /online-scoreboard:** these took in 23 pages; use the older lists above for each screen, opened as an option.
+  - [ ] The cards at the top open each option; the address gets # and the option; Back and Forward go through them; a reload opens the same option.
+  - [ ] Every old address in `DISPLAY_REDIRECTS` opens its option, for example /queue-token-display opens Token numbers and /yoga-class-display opens Steps with pictures.
+  - [ ] Something saved in an old page is still there in the option. Start again clears only the open option and stays on it.
+  - [ ] Token numbers: TV window opens the tokens, not the menu. Copy link in the ⋯ menu keeps the option.
+  - [ ] The sections and questions about the open option stand first. The page source has all of them.
+  - [ ] Weekly Workout Plans, Show this day on a screen, opens Full workout with that day.
+  - [ ] With the internet off, after the page was open for about ten seconds, the other options open too.
+  - [ ] 375 px: cards two in a row, no sideways scroll.
+  - [ ] Header: go from the home page to a topic page, a tool, Guides and About at 1366, 1920 and 375 px: the logo and the menu do not move.
+  - [ ] Timings: ten boards; Hide what is over and the line at the bottom show on the big screen.
+  - [ ] Exam clock: 1 minute reading, 1 minute writing and 1 minute extra go through Reading time, Time left, Pens down with the extra countdown.
+  - [ ] Wheel: spin time and colours; a choice on two lines gets two slices. Lucky draw: 5 together gives five different tickets and the next five prizes; Copy winners pastes the list.
+  - [ ] Make teams: Keep together and Keep apart are obeyed every time; an impossible rule gives a message; a name that is not in the list is named; Big screen shows the teams.
+  - [ ] Seating: six layouts with walking spaces, Teacher's view, and Make the PDF with one A4 page (try Hindi and Arabic names).
+  - [ ] Scoreboard: a ready board keeps the points already scored; the winning score marks the winner. Football: the countdown stops and rings at 0, and a new period sets it back.
+  - [ ] Badminton to 15: 15-13 wins, 21-20 wins. Cricket six a side with the last batter alone: the innings ends at 6 wickets.
+  - [ ] Tambola: by itself every 5 seconds, no number twice, Stop for a claim stops it. Class quiz: six ready quizzes, Undo brings the old quiz back.

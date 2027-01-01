@@ -442,6 +442,7 @@ export const DisplayStudio: React.FC<{ onHasSlidesChange?: (hasSlides: boolean) 
           <div className="mx-auto w-full rounded-[1.75rem] border border-stone-200 bg-[var(--theme-surface)] p-4 shadow-[0_24px_70px_-48px_var(--theme-card-shadow-color)] sm:p-6">
             <FileDropZone
               accept={FILE_ACCEPT}
+              formatsLabel="PowerPoint (.pptx), PDF, Word (.docx) or pictures"
               multiple
               disabled={processing}
               readingPdf={processing}

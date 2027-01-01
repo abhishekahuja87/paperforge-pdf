@@ -3,7 +3,11 @@ import { Mic, RotateCcw, Undo2, Volume2, VolumeX } from 'lucide-react';
 import { card, heading } from '../../../common/PanelKit';
 import { NICKNAMES, spokenNumber } from '../../../../lib/kids/tambola';
 
+import { randomInt } from '../../../../lib/toolkit/pick';
+
 const STORAGE_KEY = 'mdu-tambola-v1';
+/** Seconds between two numbers when the page calls by itself; 0 when a person taps. */
+const PACES = [0, 5, 8, 12, 20];
 
 function loadCalled(): number[] {
   try {
@@ -41,12 +45,24 @@ export const NumberCaller: React.FC = () => {
     setCalled((current) => {
       if (current.length >= 90) return current;
       const left = Array.from({ length: 90 }, (_, i) => i + 1).filter((n) => !current.includes(n));
-      return [...current, left[Math.floor(Math.random() * left.length)]];
+      return [...current, left[randomInt(left.length)]!];
     });
   }, []);
 
-  const undo = () => { setCalled((current) => current.slice(0, -1)); setConfirmReset(false); };
-  const reset = () => { if (!confirmReset) { setConfirmReset(true); return; } setCalled([]); setConfirmReset(false); };
+  const [pace, setPace] = useState(0);
+  const [running, setRunning] = useState(false);
+  const full = called.length >= 90;
+  useEffect(() => {
+    if (!running || !pace || full) return undefined;
+    const id = window.setInterval(callNext, pace * 1000);
+    return () => window.clearInterval(id);
+  }, [running, pace, full, callNext]);
+  const auto = running && pace > 0 && !full;
+  /** With a pace chosen the button starts and stops the calling; a claim stops it. */
+  const main = () => { if (!pace) { callNext(); return; } if (auto) setRunning(false); else { callNext(); setRunning(true); } };
+
+  const undo = () => { setRunning(false); setCalled((current) => current.slice(0, -1)); setConfirmReset(false); };
+  const reset = () => { if (!confirmReset) { setConfirmReset(true); return; } setRunning(false); setCalled([]); setConfirmReset(false); };
 
   const done = called.length >= 90;
   return (
@@ -58,10 +74,13 @@ export const NumberCaller: React.FC = () => {
           </div>
           <p className="mt-3 min-h-7 text-lg font-bold text-orange-800">{latest !== undefined ? (NICKNAMES[latest] ?? '') : 'Press the button to call the first number'}</p>
           <p className="text-xs text-slate-600">{called.length} of 90 called{done ? ' · All numbers have been called' : ''}</p>
-          <button type="button" onClick={callNext} disabled={done} className="mt-4 inline-flex min-h-16 w-full max-w-sm items-center justify-center gap-2 rounded-2xl bg-orange-700 px-6 py-4 text-xl font-black text-white hover:bg-orange-800 active:scale-[0.99] disabled:opacity-50">
-            <Mic className="h-6 w-6" aria-hidden="true" />Call next number
+          <button type="button" onClick={main} disabled={done} className="mt-4 inline-flex min-h-16 w-full max-w-sm items-center justify-center gap-2 rounded-2xl bg-orange-700 px-6 py-4 text-xl font-black text-white hover:bg-orange-800 active:scale-[0.99] disabled:opacity-50">
+            <Mic className="h-6 w-6" aria-hidden="true" />{!pace ? 'Call next number' : auto ? 'Stop for a claim' : called.length ? 'Go on calling' : 'Start calling'}
           </button>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">Calling
+              <select value={pace} onChange={(event) => { setPace(Number(event.target.value)); setRunning(false); }} className="min-h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900">{PACES.map((seconds) => <option key={seconds} value={seconds}>{seconds ? `By itself, every ${seconds} seconds` : 'When I tap'}</option>)}</select>
+            </label>
             <button type="button" onClick={undo} disabled={called.length === 0} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40"><Undo2 className="h-4 w-4" aria-hidden="true" />Undo last</button>
             <button type="button" onClick={reset} disabled={called.length === 0} className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-4 py-2 text-sm font-bold disabled:opacity-40 ${confirmReset ? 'border-red-600 bg-red-600 text-white' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}><RotateCcw className="h-4 w-4" aria-hidden="true" />{confirmReset ? 'Tap again to start a new game' : 'New game'}</button>
             {canSpeak && (

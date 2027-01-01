@@ -296,49 +296,7 @@
     "preparing": "Preparing slides...",
     "hint": "PowerPoint (.pptx), PDF, Word (.docx) or images · up to 100 MB per file",
     "empty": "Add a PowerPoint, PDF, Word file or images to preview the slides and present them. You can skip individual slides without changing the original files.",
-    "privacy": "Files are rendered locally in browser memory and are not uploaded. The playlist is temporary and is cleared when you close or refresh this page.",
-    "faq": [
-      [
-        "Are my files uploaded to {{siteName}}?",
-        "No. Your files are rendered in this browser and kept in the current page. They are not uploaded; closing or refreshing the page clears the playlist."
-      ],
-      [
-        "Can I present my own PowerPoint in the browser without PowerPoint?",
-        "Yes. Add your .pptx file and it opens as slides you can show full screen, with a timer, or move through by hand with the arrow keys, a clicker or a Bluetooth pen. It works on a laptop without PowerPoint, on a phone or on a TV browser. Nothing is uploaded."
-      ],
-      [
-        "Will my PowerPoint look exactly the same?",
-        "Most decks look right: text, pictures, shapes, tables, colours and slide order. The slides are drawn as pictures, so animations, transitions, video and sound do not play, and charts and SmartArt show as a grey box. Fonts that are not on your device are replaced by a similar one, so text can wrap a little differently. For an exact copy, use Save As PDF in PowerPoint and add the PDF instead."
-      ],
-      [
-        "Can I use it for a deck with a hidden slide?",
-        "Hidden slides are added but switched off, so they are skipped during the show. Tick Show on that slide if you want it."
-      ],
-      [
-        "Which files can I display?",
-        "PowerPoint (.pptx) decks, PDFs, .docx Word documents, and image formats that the current browser can decode. Each PowerPoint slide, PDF page and Word page becomes a separate slide. Old .ppt files must be saved as .pptx first. A browser-supported image becomes one still slide; animated images are not played as animation. Password-protected PDFs must be unlocked before use."
-      ],
-      [
-        "How do I remove a page from the show?",
-        "Uncheck Include on a slide to keep it in your playlist but skip it during playback. Use the X button to remove that slide from the playlist entirely. The original file is never changed."
-      ],
-      [
-        "How does per-slide timing work?",
-        "A blank duration uses the playlist default. Set an individual slide to a number of seconds to override it, or set it to 0 for manual advance. Manual-advance slides remain visible until you use Next or a keyboard shortcut."
-      ],
-      [
-        "How do I show this on a TV or classroom screen?",
-        "Start the show, choose the fullscreen control in the player, and connect or cast your browser to the display using your device’s normal screen-sharing method. F11 toggles browser fullscreen on many computers; Escape exits fullscreen. TV browsers and remotes differ, so test the connection and controls before an event."
-      ],
-      [
-        "Will the screen stay awake all day?",
-        "The tool can request the browser Screen Wake Lock API when available, but this is best-effort. The browser may release it when the tab is hidden, the device may not support it, and TV or operating-system power settings can override it. For long-running signage, adjust the display’s own sleep settings."
-      ],
-      [
-        "What time and date are shown?",
-        "The optional overlay uses the device’s current local date and time, including its locale and timezone. It is not a synchronized clock or a scheduled advertisement system."
-      ]
-    ]
+    "privacy": "Files are rendered locally in browser memory and are not uploaded. The playlist is temporary and is cleared when you close or refresh this page."
   },
   "pageHeadings": {
     "extract": [
@@ -750,18 +708,6 @@
         "Linked table of contents",
         "Watermark & page numbers",
         "Password protection"
-      ]
-    },
-    "display-studio": {
-      "title": "Display & Presentation",
-      "useCase": "Present PowerPoint, PDF or Word",
-      "description": "Present your own PowerPoint, PDF or Word file in the browser, with no PowerPoint needed, or turn files and images into a fullscreen slideshow for a TV, kiosk or shop screen. Reorder or skip slides, add captions, set the time for each slide, pick fade or zoom transitions, loop or shuffle, and show a clock and date while keeping the screen awake.",
-      "highlights": [
-        "Fullscreen playback",
-        "PowerPoint, PDF, Word & images",
-        "Timing & transitions",
-        "Loop & shuffle",
-        "Clock & date"
       ]
     },
     "pos-invoice-studio": {

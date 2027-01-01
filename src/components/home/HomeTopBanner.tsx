@@ -8,6 +8,7 @@ import { HeroArt } from './HeroArt';
 import { PromiseTags } from '../common/PromiseTags';
 import { TOOLS } from '../../config/tools';
 import { HOME_COLLECTION_CARD, HOME_COLLECTION_SOLID } from '../../lib/homePageVariants';
+import { WIDE_PAGE } from '../../lib/ui/pageWidth';
 
 interface HomeTopBannerProps {
   query: string;
@@ -32,7 +33,7 @@ export const HomeTopBanner: React.FC<HomeTopBannerProps> = ({ query, onQueryChan
   return (
     <section aria-label={t('findTool')}>
       <div className={`bg-orange-800 pt-8 sm:pt-10 ${searching ? 'pb-8 sm:pb-10' : 'pb-24 sm:pb-28'}`}>
-        <div className="mx-auto grid max-w-[1600px] items-center gap-10 px-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <div className={`mx-auto grid ${WIDE_PAGE} items-center gap-10 px-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]`}>
         <div className="min-w-0">
           <h1 className="text-balance text-[1.75rem] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-[2.5rem]">
             {t('homeHeading')} {t('homeHeadingAccent')}
@@ -60,7 +61,7 @@ export const HomeTopBanner: React.FC<HomeTopBannerProps> = ({ query, onQueryChan
         </div>
       </div>
 
-        <nav hidden={searching} className="mx-auto -mt-16 max-w-[1600px] px-4 sm:-mt-20" aria-label={`Browse ${toolTotal}+ tools and templates`}>
+        <nav hidden={searching} className={`mx-auto -mt-16 ${WIDE_PAGE} px-4 sm:-mt-20`} aria-label={`Browse ${toolTotal}+ tools and templates`}>
           <p className="mb-3 text-lg font-bold tracking-tight text-white">
             {t('homeBrowse.heading', { defaultValue: 'Browse' })} {toolTotal}+ {t('homeBrowse.tools', { defaultValue: 'tools and templates' })}
           </p>

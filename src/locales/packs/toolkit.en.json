@@ -72,42 +72,6 @@
         "Add an item name or price, choose 12, 21 or 24 labels in step 4, and press Label sheet (PDF) in the preview."
       ]
     ],
-    "random-name-picker": [
-      [
-        "Pick a starter",
-        "Quick start fills ten sample names to pick one from a class, three prize winners, or who goes first. Replace them with your own names."
-      ],
-      [
-        "Add the names",
-        "Type or paste the names, one per line or separated by commas, set how many to pick and whether a name can come up twice."
-      ],
-      [
-        "Press Pick now",
-        "Watch the short spin. The picked names appear in the panel, with the ones picked so far listed below."
-      ],
-      [
-        "Pick again or show it big",
-        "Pick the next one, press Put everyone back to use the whole list again, or Big screen to fill a projector."
-      ]
-    ],
-    "random-team-generator": [
-      [
-        "Pick a starter",
-        "Quick start makes two teams, groups of four, pairs or a presentation order from sample names, and shows the result straight away."
-      ],
-      [
-        "Add the names",
-        "Paste your names, one per line or separated by commas. Choose Random teams or A shuffled order, and a number of teams or people per team."
-      ],
-      [
-        "Make them again",
-        "Press Make teams again or Shuffle again in the panel for a new random result."
-      ],
-      [
-        "Copy the result",
-        "Copy the teams or the numbered list to send to the group."
-      ]
-    ],
     "qr-code-scanner": [
       [
         "Choose how to scan",
@@ -276,74 +240,6 @@
         ]
       ]
     },
-    "randomNamePickerGuide": {
-      "title": "Random Name Picker: Pick a Winner or a Student at Random from a List",
-      "subtitle": "Paste a list of names, pick one or several at random with a short spin, and avoid repeats. Fair random numbers, no sign-up, and nothing is saved.",
-      "faq": [
-        [
-          "How does the picker choose?",
-          "It uses your browser's secure random number generator and picks without any pattern, so every name has the same chance."
-        ],
-        [
-          "Can the same name be picked twice?",
-          "Not by default. Turn off Do not pick the same name twice if you want every pick to use the whole list."
-        ],
-        [
-          "Can I pick more than one name?",
-          "Yes. Set how many to pick, up to 20, and they are chosen together from the names that are left."
-        ],
-        [
-          "What if two people have the same name?",
-          "Both are kept in the list as separate entries, so add a letter or surname to tell them apart."
-        ],
-        [
-          "Can I use it for a raffle or giveaway?",
-          "Yes, for a simple draw among names you hold. It does not collect entries, so it cannot prove a draw to others."
-        ],
-        [
-          "How long can the list be?",
-          "Up to 500 names, one per line or separated by commas."
-        ],
-        [
-          "Are my names uploaded or stored?",
-          "Everything is done in your browser on your own device, and nothing you add is sent to {{siteName}} or saved on this site. The page still loads advertising and other resources from the network."
-        ]
-      ]
-    },
-    "randomTeamGeneratorGuide": {
-      "title": "Random Team Generator: Split a Class or Group into Teams or Shuffle the Order",
-      "subtitle": "Split a class or group into fair random teams by number of teams or people per team, or shuffle names into a numbered order. Nothing is saved or sent.",
-      "faq": [
-        [
-          "How are the teams made?",
-          "The names are shuffled with secure random numbers and dealt out one by one, so team sizes never differ by more than one."
-        ],
-        [
-          "Can I choose the team size?",
-          "Yes. Choose People per team and the tool works out how many teams are needed."
-        ],
-        [
-          "What is the shuffled order for?",
-          "It gives a random numbered list, useful for presentation turns, seating, queue order or who goes first."
-        ],
-        [
-          "Can I keep some people together?",
-          "Not in this tool. Every shuffle is fully random. Shuffle again if a team does not suit you."
-        ],
-        [
-          "What if the team count does not divide evenly?",
-          "Some teams get one extra person. For 7 names in 3 teams you get teams of 3, 2 and 2."
-        ],
-        [
-          "How many names can I use?",
-          "Up to 500 names, one per line or separated by commas."
-        ],
-        [
-          "Are my names uploaded or stored?",
-          "Everything is done in your browser on your own device, and nothing you add is sent to {{siteName}} or saved on this site. The page still loads advertising and other resources from the network."
-        ]
-      ]
-    },
     "qrCodeScannerGuide": {
       "title": "QR Code Scanner Online: Read a QR Code and Check It Before You Open It",
       "subtitle": "Scan a QR code from a photo, a screenshot or your camera and see what is inside, in plain words, before you open a link or pay. Nothing is uploaded.",
@@ -486,50 +382,6 @@
           "heading": "Using it well",
           "paragraphs": [
             "Keep the barcode large, black on a white background, and leave blank space on both sides. Avoid shrinking it when you print, and test a printed label with a real scanner or a phone scanner before you label everything."
-          ]
-        }
-      ]
-    },
-    "random-name-picker": {
-      "sections": [
-        {
-          "heading": "What the random name picker is",
-          "paragraphs": [
-            "The random name picker chooses one or more names from a list you paste. A short spin shows names flicking by before the final names are shown."
-          ]
-        },
-        {
-          "heading": "Why it helps",
-          "paragraphs": [
-            "Teachers use it to call on a student, groups to decide who goes first, and small organisers to draw a winner. A fair, visible random pick avoids arguments about who was chosen."
-          ]
-        },
-        {
-          "heading": "Using it well",
-          "paragraphs": [
-            "Check the list for spelling and duplicates before you pick. Keep no-repeat on when everyone should get one turn, and press Put everyone back to begin a new round. For public draws, show the screen while you pick."
-          ]
-        }
-      ]
-    },
-    "random-team-generator": {
-      "sections": [
-        {
-          "heading": "What the random team generator is",
-          "paragraphs": [
-            "The random team generator splits a list of names into teams, or puts them in a random numbered order. You choose the number of teams or the people per team."
-          ]
-        },
-        {
-          "heading": "Why it helps",
-          "paragraphs": [
-            "Picking teams by hand takes time and can feel unfair. A random split is quick and easy to accept for class activities, sports days, quizzes and office games."
-          ]
-        },
-        {
-          "heading": "Using it well",
-          "paragraphs": [
-            "Paste the full list once, make the teams, and copy the result to share it. Press the button again for a new split. For mixed-ability groups, shuffle until the teams look balanced to you."
           ]
         }
       ]

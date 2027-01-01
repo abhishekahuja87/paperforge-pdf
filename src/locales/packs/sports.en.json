@@ -36,24 +36,6 @@
         "Copy the summary to send to the match chat."
       ]
     ],
-    "match-score-keeper": [
-      [
-        "Pick the sport",
-        "Quick start lists badminton, table tennis, volleyball, squash, pickleball and tennis. Each sets its own rules and match length."
-      ],
-      [
-        "Name the players and match length",
-        "Type the player or team names and choose a single game or best of 3, 5 or 7 where it applies."
-      ],
-      [
-        "Tap +1 point",
-        "Press the +1 point button under the side that won the rally. The tool follows the rules for games, sets, deuce, tie-breaks and winning by two."
-      ],
-      [
-        "Fix mistakes and finish",
-        "Use Undo if you tapped the wrong side. The tool reminds you to change ends and shows the winner. New match keeps the names; Start again clears everything."
-      ]
-    ],
     "tournament-fixtures-maker": [
       [
         "Pick a starter",
@@ -70,42 +52,6 @@
       [
         "Print or share",
         "Print the fixture sheet or save it as a PDF, or copy the fixtures to send to the group."
-      ]
-    ],
-    "cricket-scorer": [
-      [
-        "Pick the match length",
-        "Quick start opens with no over limit. Tap gully, box cricket, T10, T20 or one day to set the overs."
-      ],
-      [
-        "Tap what happened",
-        "Tap 0, 1, 2, 3, 4 or 6 for runs, or Wicket. For a wide, no-ball, bye or leg bye, pick that button first, then tap the runs."
-      ],
-      [
-        "Watch the figures",
-        "The score, wickets, overs, run rate, balls of this over, extras, fours and sixes and the partnership update after every ball. Over by over lists every over with its runs and total."
-      ],
-      [
-        "Chase and finish",
-        "Tap Undo if you made a mistake. When the innings ends, start the chase; or set a target yourself in Overs and target."
-      ]
-    ],
-    "quick-scoreboard": [
-      [
-        "Pick the game",
-        "Quick start lists basketball, football, hockey, kabaddi, handball and any other game. The buttons change to suit the game."
-      ],
-      [
-        "Name the teams",
-        "Type over Home and Away and choose the period or half."
-      ],
-      [
-        "Tap to score",
-        "Tap +1, +2 or +3 under the side that scored. In basketball you can also count fouls for each side."
-      ],
-      [
-        "Run the clock and finish",
-        "Start the clock and tap Undo for a mistake. Full screen shows only the scoreboard for a big screen. New game keeps the names; Start again clears everything."
       ]
     ],
     "kho-kho-court-size": [
@@ -557,24 +503,6 @@
         "Copy or start again",
         "Press Copy the fixtures to share the bracket. Clear all results keeps the teams, and New tournament, same teams clears the scores and keeps the teams."
       ]
-    ],
-    "player-auction-board": [
-      [
-        "Set up the rules and teams",
-        "Open Setup and enter the points per team, base price, how much a bid goes up by, squad size and retained players. Name your teams and their managers."
-      ],
-      [
-        "Add the players",
-        "Paste one player a line as name and position (columns copied from Excel work), or add them one by one. Positions come up in the order you set, with players shuffled inside each position."
-      ],
-      [
-        "Run the auction",
-        "On the Auction tab press Bid beside a player. Tap a team to raise the bid, or type the team and price and press Sold. The player moves into that team's squad and its points drop."
-      ],
-      [
-        "Second round and results",
-        "Unsold players can be offered again to teams that still need players. Download the squads or the player list for Excel, or a backup file."
-      ]
     ]
   },
   "pageGuides": {
@@ -658,40 +586,6 @@
         ]
       ]
     },
-    "sportsMatchScoreKeeper": {
-      "title": "Match Score Keeper: Badminton, Tennis, Volleyball and Table Tennis Scoreboard",
-      "subtitle": "Keep the score of badminton, tennis, volleyball, table tennis, squash or pickleball with big buttons, undo and the right rules. Free, saved on your device.",
-      "faq": [
-        [
-          "Which sports can it score?",
-          "Badminton, tennis, volleyball, table tennis, squash and pickleball with rally scoring. Each uses its own rules for points per game, winning by two, and the number of games or sets."
-        ],
-        [
-          "How does tennis scoring work here?",
-          "Points go 15, 30, 40 and game, with deuce and advantage at 40 all. A set is won at 6 games with a lead of two, and a tie-break to 7 points is played at 6-6. Matches are a single set or best of 3 or 5."
-        ],
-        [
-          "What if I tap the wrong side?",
-          "Press Undo. It takes back one point at a time, as far back as the start of the match, and every score is recalculated."
-        ],
-        [
-          "Does it tell me when to change ends?",
-          "It shows a reminder, for example in the deciding game of badminton when a side reaches 11, in table tennis at 5 in the last game, after each volleyball set and after odd games in tennis. Always follow your umpire or event rules."
-        ],
-        [
-          "Does it track who is serving?",
-          "No. It keeps the score only, so the serve is still tracked by the players or the umpire."
-        ],
-        [
-          "Will I lose the score if I close the page?",
-          "No. The score is saved on your device, so it is there when you come back. Press New match to start again."
-        ],
-        [
-          "Is anything I enter uploaded or stored?",
-          "No. Everything runs in your browser and nothing you enter is sent to {{siteName}}. The score and names are saved only in this browser. The page still loads fonts, advertising and other resources from the network."
-        ]
-      ]
-    },
     "sportsTournamentFixtures": {
       "title": "Tournament Fixtures Maker: Round Robin, Knockout Bracket and Points Table",
       "subtitle": "Make fixtures for a round robin, home and away or knockout tournament, enter scores for a live points table and copy the schedule. Free, no sign-up.",
@@ -735,74 +629,6 @@
         [
           "Is anything I enter uploaded or stored?",
           "No. Everything runs in your browser and nothing you enter is sent to {{siteName}}. Your teams and results are saved only in this browser. The page still loads fonts, advertising and other resources from the network."
-        ]
-      ]
-    },
-    "sportsCricketScorer": {
-      "title": "Cricket Scorer: Ball by Ball Scoreboard with Run Rate, Free Hit and Undo",
-      "subtitle": "Score a cricket innings ball by ball with no setup. Tap runs, wickets, wides and no-balls to see the score, overs, run rate and partnership. Free, no sign-up.",
-      "faq": [
-        [
-          "Do I need to set up teams, players or overs?",
-          "No. Open the page and start tapping the result of each ball. Overs, a target and a chase are optional and sit under Options, so a game in the street needs nothing at all."
-        ],
-        [
-          "How are wides and no-balls counted?",
-          "A wide or a no-ball adds 1 run to the total and the ball is not counted, so the over lasts until six fair balls have been bowled. Pick Wide or No-ball first, then tap 0 or the extra runs. After a no-ball the screen shows a free hit."
-        ],
-        [
-          "How do byes and leg byes work?",
-          "Pick Bye or Leg bye, then tap the runs. The runs go to extras and the ball counts as a fair ball."
-        ],
-        [
-          "What does the partnership show?",
-          "It shows the runs, and the number of balls in brackets, scored since the last wicket fell."
-        ],
-        [
-          "Can I score a chase?",
-          "Yes. In Overs and target set a target and the overs and the screen shows the runs needed, the balls left and the required run rate. You can also tap End innings and start the chase to take the first innings score plus one as the target."
-        ],
-        [
-          "Can I show the score on a bigger screen?",
-          "Yes. Tap Show on a big screen to fill the display with the score. It is available on computers, tablets and many phones, but not on the iPhone, where you can turn the phone sideways or cast the page instead."
-        ],
-        [
-          "Is anything I enter uploaded or stored?",
-          "No. Everything runs in your browser and nothing you enter is sent to {{siteName}}. The innings is saved only in this browser, so it is still here if you close the page. Tap New match to clear it. The page still loads fonts, advertising and other resources from the network."
-        ]
-      ]
-    },
-    "sportsQuickScoreboard": {
-      "title": "Quick Scoreboard: Basketball, Football, Hockey and Kabaddi Score Counter",
-      "subtitle": "A simple scoreboard for basketball, football, hockey, kabaddi, handball or any game, with big score buttons, fouls, a clock and undo. Free, no sign-up.",
-      "faq": [
-        [
-          "Which games does it support?",
-          "Basketball, football, hockey, kabaddi and handball have their own buttons and periods. Any other game gives you +1, +2, +3 and +5 buttons, so it works for almost anything."
-        ],
-        [
-          "What do the buttons add?",
-          "Basketball has +1 for a free throw, +2 for a shot and +3 for a shot from outside the arc. Football, hockey and handball have +1 for a goal. Kabaddi has +1 for a point and +2 for an All Out or a super tackle."
-        ],
-        [
-          "Does it keep time?",
-          "It has a simple clock that you start and pause by hand, and a list of periods such as quarters or halves. It counts up and does not stop or ring by itself, so use it as a guide and follow the official timekeeper."
-        ],
-        [
-          "What if I add a score by mistake?",
-          "Tap Undo. It removes one score at a time, as far back as the start of the game."
-        ],
-        [
-          "Can I show it to a crowd?",
-          "Yes. Tap Show on a big screen to fill the display with the scores and the clock. It works on computers, tablets and most Android phones, but not on the iPhone, where you can cast the page instead."
-        ],
-        [
-          "Is the score saved?",
-          "The score, names, fouls and the clock are saved on your device, so they are still here if you close the page. Tap New game to clear them."
-        ],
-        [
-          "Is anything I enter uploaded or stored?",
-          "No. Everything runs in your browser and nothing you enter is sent to {{siteName}}. Nothing is saved anywhere else. The page still loads fonts, advertising and other resources from the network."
         ]
       ]
     },
@@ -1847,44 +1673,6 @@
           "No. The team names and results stay in your browser on this device, and nothing you do here is uploaded to {{siteName}}."
         ]
       ]
-    },
-    "sportsPlayerAuction": {
-      "title": "Player Auction Board: Free Sports Auction Tool, No Signup",
-      "subtitle": "Run a sports player auction free, with no signup. Pick your sport, add players and teams, bid, then print the teams and fixtures. Works in your browser.",
-      "faq": [
-        [
-          "Is the Player Auction Board free, and do I need to sign up?",
-          "Yes, it is free and there is no account or sign-in. Open the page, choose your sport, press Load a sample auction to try it or add your own players and teams, and start bidding. Everything stays in your browser."
-        ],
-        [
-          "Which sports can I use it for?",
-          "Any sport that picks teams by auction: cricket, volleyball, kabaddi, football, basketball, hockey, kho-kho, throwball, badminton and more. Choose the sport in Setup to fill the positions, or type your own."
-        ],
-        [
-          "What is the highest bid a team is allowed?",
-          "The points left, minus the base price for each of its other empty places. With 6,000 points per team, a base price of 200 and 7 places to fill, the first bid can go up to 4,800. This keeps enough money to complete the squad."
-        ],
-        [
-          "How does a bid go up?",
-          "The first bid is the base price. Each next bid is one step higher, and the step is set in Setup, for example 200. You can also finish a player by typing the team and the price."
-        ],
-        [
-          "What happens to unsold players?",
-          "A player with no bid is marked Unsold. When the main round ends, you can start a second round where teams that still need players can pick from them."
-        ],
-        [
-          "Can a team manager play?",
-          "Yes. In Setup, use Give to a team now beside the player to put them in a team at the base price without bidding."
-        ],
-        [
-          "Is it safe if I close the page?",
-          "The auction is saved in this browser after every step, and Undo takes back a bid or a sale. Use Backup to keep a file, and Restore to open it on another device."
-        ],
-        [
-          "Can I get the result in Excel?",
-          "Yes. On the Final teams page, Excel: squads and Excel: all players download files that open in Excel or Google Sheets."
-        ]
-      ]
     }
   },
   "toolArticles": {
@@ -1956,43 +1744,6 @@
         }
       ]
     },
-    "match-score-keeper": {
-      "sections": [
-        {
-          "heading": "A scoreboard for any court",
-          "paragraphs": [
-            "A friendly match still needs a score everyone agrees on. This keeper has two big buttons that are easy to press on a phone, even with sweaty hands, and a large score that can be read across the court. Rules are built in, so you do not argue about whether a game ends at 21 or needs a two-point lead.",
-            "It works for casual play, club nights, school sports days and coaching. Because it runs in the browser there is nothing to install, and the score is saved on the device so a lost signal or a closed tab does not wipe the match."
-          ]
-        },
-        {
-          "heading": "How the rules are applied",
-          "paragraphs": [
-            "In badminton a game goes to 21 with a lead of two and stops at 30, and a match is the best of three games. Table tennis games go to 11, squash to 11, pickleball to 11 with rally scoring, and volleyball to 25, with a deciding set to 15, all with a two-point lead needed. Tennis follows the 15, 30, 40 pattern with deuce and a tie-break at 6-6 in every set.",
-            "Rules differ between events and age groups. If your competition uses another format, such as games to 15, use the tool for the score and the official rules for the result."
-          ]
-        },
-        {
-          "heading": "Getting the most from it",
-          "paragraphs": [
-            "Set the names first so everyone can see who is who. Press the button as soon as a rally ends, and use Undo if you press the wrong one. Watch the hint line for ends changes, and look at the finished games line to see how earlier games went.",
-            "Put a phone or tablet where the players can see it, or cast it to a bigger screen for a club match. The Sports Court Guide has the playing rules for each sport if you need to check a decision."
-          ]
-        },
-        {
-          "heading": "A sample badminton match",
-          "paragraphs": [
-            "Choose Badminton and best of three games, type the player names and tap +1 point under the side that wins each rally. The keeper follows the rules: a game goes to 21 with a two-point lead and stops at 30. Tap Undo if you pressed the wrong side. It reminds you to change ends and shows the winner at the end, with the earlier games listed under the score."
-          ]
-        },
-        {
-          "heading": "Using it on a court",
-          "paragraphs": [
-            "Set the names first so everyone knows who is who. Prop the phone where both sides can read the large score, and press the button as soon as a rally ends. The hint line tells you about ends changes and deuce. The rules for table tennis, squash, pickleball, volleyball and tennis are built in too, so choose the sport and the match length before the first rally."
-          ]
-        }
-      ]
-    },
     "tournament-fixtures-maker": {
       "sections": [
         {
@@ -2026,68 +1777,6 @@
           "heading": "Choosing the format for your time and courts",
           "paragraphs": [
             "With few courts or little time, play groups as a single round robin and finish with a short knockout so that every team gets several matches. In a knockout, put the strongest team first and the draw is arranged for you. Change the points for a win and a draw to match your league, and tell everyone the tie-break rules before the first match. Up to 32 teams or players fit on one list."
-          ]
-        }
-      ]
-    },
-    "cricket-scorer": {
-      "sections": [
-        {
-          "heading": "Scoring with no setup",
-          "paragraphs": [
-            "A full scorecard needs two teams, eleven names each, an overs limit and a lot of patience. Most games, from a gully match to a society tournament, only need the score. This scorer opens ready to go: tap what happened on each ball and the numbers keep up.",
-            "There is nothing to configure and nothing to sign in to. The innings is saved on your phone as you go, so a closed tab or a dead battery in the browser does not lose the match."
-          ]
-        },
-        {
-          "heading": "What it works out for you",
-          "paragraphs": [
-            "From the list of balls the scorer works out the total, the wickets, the overs written the cricket way, the run rate, the extras, the fours and sixes, the balls of the current over and the partnership since the last wicket. The Over by over list, which is closed until you open it, shows each over's balls, runs, wickets and the total at its end. If you set the overs it shows how many are left and the score you are on course for at the current rate.",
-            "In a chase it shows the runs needed, the balls left and the required run rate, and tells you when the target has been reached."
-          ]
-        },
-        {
-          "heading": "Getting it right on the field",
-          "paragraphs": [
-            "Choose the kind of ball before the runs, so a no-ball that went for four is No-ball then 4. Wides and no-balls do not count as a ball, which is why the over counter does not move. If you tap the wrong button, Undo takes back one ball at a time.",
-            "Local rules differ, especially in street cricket, so agree beforehand whether a wide or a no-ball counts a run. This scorer follows the standard rule of one run for each."
-          ]
-        },
-        {
-          "heading": "A sample over with a no-ball",
-          "paragraphs": [
-            "Open the page and you are on the first ball. Tap 1, 4, then No-ball followed by 4, then 0, 2 and Wicket. The scorer shows the total, wickets, overs written the cricket way, run rate, fours and sixes and the partnership since the last wicket. The no-ball did not count as a ball, so the over counter does not move when it is entered."
-          ]
-        },
-        {
-          "heading": "Setting a target and fixing mistakes",
-          "paragraphs": [
-            "Choose the kind of ball before the runs, so a wide that went to the boundary is a wide first. Pick the overs in Quick start, or set a target in Overs and target for a chase and the page shows what is needed. Undo takes back one ball at a time. Local rules differ for byes and short runs, so agree them before the match. It keeps the score only, with no teams or names, which is enough for a gully game or a society match."
-          ]
-        }
-      ]
-    },
-    "quick-scoreboard": {
-      "sections": [
-        {
-          "heading": "A scoreboard in one tap",
-          "paragraphs": [
-            "For a school match, a tournament day or a game in the park you often just need two big numbers that everybody can see. This scoreboard has them. Pick the game, tap the big button under the side that scored, and the score changes at once.",
-            "Basketball gets a three-point button and a foul counter for each side, kabaddi gets a two-point button for an All Out, and a plain +1 does for football, hockey and handball. Any other game gets +1, +2, +3 and +5."
-          ]
-        },
-        {
-          "heading": "Clock, periods and undo",
-          "paragraphs": [
-            "A start and pause clock counts up from zero, and a list of periods lets you mark quarters, halves or rounds. The clock is a helper for the scorer and does not replace the official timekeeper, because it does not stop at the end of a period by itself.",
-            "Every score is stored as a list, so Undo removes the last one and the total is worked out again. That makes it safe to tap fast during a busy moment and fix a slip afterwards."
-          ]
-        },
-        {
-          "heading": "Showing it to the crowd",
-          "paragraphs": [
-            "Tap Show on a big screen to fill the display with the scores, the period and the clock. Put a tablet or a laptop on a table, or connect it to a projector or TV, and the whole ground can follow the match. On iPhones the full-screen button is not available, so cast the page or turn the phone sideways.",
-            "If you need a scoreboard for racket sports with games and sets, use the Match Score Keeper. For cricket use the Cricket Scorer."
           ]
         }
       ]
@@ -2315,7 +2004,7 @@
           "heading": "Space around the ground and where rules differ",
           "paragraphs": [
             "The guide keeps a gap of at least 3 yards, 2.74 m (9 ft 0 in), between the boundary rope and fencing or advertising boards. School, club and local grounds use their own limits and are often much smaller than international grounds.",
-            "Check the rules of your association or the ICC before you mark a ground for a match. See also the Cricket Scorer and the Cricket Run Rate Calculator for scoring."
+            "Check the rules of your association or the ICC before you mark a ground for a match. See also the Online Scoreboard and the Cricket Run Rate Calculator for scoring."
           ]
         }
       ]
@@ -3017,31 +2706,6 @@
           "paragraphs": [
             "Play each round in turn. Rounds get shorter: 8 matches, 4 matches, 2 matches, 1 match. With one court, that is 15 matches in all.",
             "The tool does not make a third place match. If you want one, add a match between the two losing semi-finalists before the final."
-          ]
-        }
-      ]
-    },
-    "player-auction-board": {
-      "sections": [
-        {
-          "heading": "Built for small community auctions",
-          "paragraphs": [
-            "This is for a club, society or friends' league that picks its teams by auction, not for a professional sale. You set the points each team gets, a base price and a squad size, and the board keeps every team honest.",
-            "On a laptop or a projector you see the player list by position on the left, the player on the block in the middle and every team's points left on the right."
-          ]
-        },
-        {
-          "heading": "The max bid rule",
-          "paragraphs": [
-            "A team must keep the base price for every empty place it still has to fill. The tool works this out for each team and switches off the bid button once a bid would go over it.",
-            "The same figure is shown on each team's card as the highest bid allowed."
-          ]
-        },
-        {
-          "heading": "Positions, order and unsold players",
-          "paragraphs": [
-            "Group players into sets such as setters, attackers and defenders. The sets come up in the order you choose, and players inside a set are shuffled.",
-            "Players nobody bids for go to an unsold list and can be offered again in a second round to teams that are still short."
           ]
         }
       ]

@@ -15,7 +15,12 @@ export interface ArticleSection {
   heading: string;
   paragraphs: string[];
   table?: ArticleTable;
+  /** The option of a display tool this is about (config/displayTools.ts). */
+  part?: string;
 }
+
+/** What is about the option that is open (#token) stands first; everything else follows in its own order, and nothing is hidden. */
+export const openPartFirst = <T extends { part?: string }>(items: T[], hash: string): T[] => (hash.length < 2 ? items : [...items.filter((item) => `#${item.part}` === hash), ...items.filter((item) => `#${item.part}` !== hash)]);
 
 function isSection(value: unknown): value is ArticleSection {
   if (!value || typeof value !== 'object') return false;

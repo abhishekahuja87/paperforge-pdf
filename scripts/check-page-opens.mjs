@@ -76,7 +76,12 @@ async function check(mode) {
         if (seen.heading && seen.title && (seen.worker || !needsWorker)) break;
       }
       await wait(1500);
-      seen.heading = await run("document.querySelector('h1')?.textContent ?? ''");
+      // On a cold, busy computer the 'Loading Tool' screen can still be there: give it up to 10 seconds. A page that stays empty fails.
+      for (let tries = 0; tries < 40; tries += 1) {
+        seen.heading = await run("document.querySelector('h1')?.textContent ?? ''");
+        if (seen.heading) break;
+        await wait(250);
+      }
       if (needsWorker && !seen.worker) return 'the service worker did not start';
       if (seen.title?.replace(/&amp;/g, '&') !== titleOf(name)?.replace(/&amp;/g, '&')) return `opened "${seen.title}" instead`;
       if (!seen.heading || seen.heading === 'This page could not be loaded') return 'the page is empty or could not be loaded';

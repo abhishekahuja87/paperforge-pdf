@@ -48,7 +48,6 @@ const PackToolPage = lazy(() => import('./pages/PackToolPage').then((m) => ({ de
 const ImageResizerPage = lazy(() => import('./pages/ImageResizerPage').then((m) => ({ default: m.ImageResizerPage })));
 const JsonFormatterPage = lazy(() => import('./pages/JsonFormatterPage').then((m) => ({ default: m.JsonFormatterPage })));
 const Base64ToolPage = lazy(() => import('./pages/Base64ToolPage').then((m) => ({ default: m.Base64ToolPage })));
-const DisplayStudioPage = lazy(() => import('./pages/DisplayStudioPage').then((m) => ({ default: m.DisplayStudioPage })));
 const PosInvoiceStudioPage = lazy(() => import('./pages/PosInvoiceStudioPage').then((m) => ({ default: m.PosInvoiceStudioPage })));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
 const HubPage = lazy(() => import('./pages/HubPage').then((m) => ({ default: m.HubPage })));
@@ -144,7 +143,6 @@ export const App: React.FC = () => {
               <Route path="/image-resizer" element={<ImageResizerPage />} />
               <Route path="/json-formatter" element={<JsonFormatterPage />} />
               <Route path="/base64-tool" element={<Base64ToolPage />} />
-              <Route path="/display-studio" element={<DisplayStudioPage />} />
               <Route path="/pos-invoice-studio" element={<PosInvoiceStudioPage />} />
               <Route path="/guides" element={<GuidesPage />} />
               <Route path="/guides/:slug" element={<GuidePage />} />

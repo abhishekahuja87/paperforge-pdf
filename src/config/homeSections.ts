@@ -21,7 +21,7 @@ export const MOST_USED = [
 
 /** Recently added tools. They get a small "New" tag on their tile in the topic lists. Drop the oldest when a new tool ships. */
 export const NEW_TOOLS = [
-  'notice-board-display', 'classroom-quiz-display', 'workout-planner', 'printable-meal-planner', 'rent-receipt-generator', 'price-tag-maker', 'bulk-qr-code-generator', 'offer-poster-maker', 'screenshot-redactor', 'sports-court-size-guide', 'exercise-library', 'solar-system-explorer', 'learn-the-clock', 'kids-money-shop', 'tambola-ticket-generator', 'shadow-explorer-for-kids', 'addition-with-carrying-for-kids', 'subtraction-with-borrowing-for-kids', 'json-to-csv-converter', 'json-viewer', 'resize-pdf-page-size', 'pdf-booklet-maker', 'grayscale-pdf', 'extract-images-from-pdf', 'whatsapp-chat-to-pdf', 'audio-cutter-and-joiner', 'bulk-certificate-maker', 'report-card-and-rank-list-maker', 'pdf-table-to-excel', 'omr-scanner-and-grader', 'blur-faces-or-plates-in-video', 'review-us-sign-maker', 'bulk-letter-maker'
+  'printable-meal-planner', 'rent-receipt-generator', 'price-tag-maker', 'bulk-qr-code-generator', 'offer-poster-maker', 'screenshot-redactor', 'sports-court-size-guide', 'exercise-library', 'solar-system-explorer', 'learn-the-clock', 'kids-money-shop', 'shadow-explorer-for-kids', 'addition-with-carrying-for-kids', 'subtraction-with-borrowing-for-kids', 'json-to-csv-converter', 'json-viewer', 'resize-pdf-page-size', 'pdf-booklet-maker', 'grayscale-pdf', 'extract-images-from-pdf', 'whatsapp-chat-to-pdf', 'audio-cutter-and-joiner', 'bulk-certificate-maker', 'report-card-and-rank-list-maker', 'pdf-table-to-excel', 'omr-scanner-and-grader', 'blur-faces-or-plates-in-video', 'review-us-sign-maker', 'bulk-letter-maker', 'tv-display-maker', 'big-screen-timer', 'class-and-event-games', 'online-scoreboard'
 ];
 
 /** Studio-style tools shown as a slim row. Scanning and display have their own topics below. */
@@ -71,10 +71,10 @@ export const COLLECTIONS: CollectionSpec[] = [
     'emi-calculator', 'sip-calculator', 'lumpsum-calculator', 'fd-calculator', 'rd-calculator', 'ppf-calculator', 'cagr-calculator', 'simple-compound-interest-calculator', 'inflation-calculator',
   ] },
   { id: 'everyday', icon: 'hash', tools: [
-    'my-daily-utils-desk', 'bulk-file-renamer-and-organiser', 'age-calculator', 'date-difference-calculator', 'percentage-calculator', 'discount-calculator', 'unit-converter', 'bill-splitter', 'time-zone-converter', 'number-to-words', 'secret-santa-generator', 'random-name-picker', 'random-team-generator'
+    'my-daily-utils-desk', 'bulk-file-renamer-and-organiser', 'age-calculator', 'date-difference-calculator', 'percentage-calculator', 'discount-calculator', 'unit-converter', 'bill-splitter', 'time-zone-converter', 'number-to-words', 'secret-santa-generator',
   ] },
   { id: 'sports', icon: 'dumbbell', tools: [
-    'sports-court-size-guide', 'cricket-scorer', 'quick-scoreboard', 'player-auction-board', 'match-score-keeper', 'tournament-fixtures-maker', 'cricket-run-rate-calculator', 'exercise-library', 'workout-planner', 'weekly-workout-plans', 'workout-log', 'one-rep-max-and-plate-calculator', 'running-pace-calculator', 'bmi-calculator',
+    'sports-court-size-guide', 'tournament-fixtures-maker', 'cricket-run-rate-calculator', 'exercise-library', 'weekly-workout-plans', 'workout-log', 'one-rep-max-and-plate-calculator', 'running-pace-calculator', 'bmi-calculator',
   ] },
   { id: 'printables', icon: 'layers', tools: [
     'printable-paper-maker', 'printable-planner-maker', 'printable-meal-planner', 'printable-flashcard-maker', 'medicine-schedule-chart-printable', 'milk-maid-attendance-calendar-printable', 'pet-health-record-card-printable', 'weekly-cleaning-schedule-printable', 'wedding-shagun-register-printable', 'baby-feeding-log-printable', 'habit-tracker-printable', 'certificate-of-achievement-printable', 'name-tag-sticker-sheet-printable', 'recipe-card-printable', 'rangoli-dot-grid-printable',
@@ -93,12 +93,12 @@ export const COLLECTIONS: CollectionSpec[] = [
   { id: 'ppt', icon: 'presentation', tools: [
     'text-to-powerpoint-maker', 'pitch-deck-powerpoint-maker', 'business-proposal-powerpoint-maker', 'lesson-powerpoint-maker', 'project-status-powerpoint-maker', 'school-project-powerpoint-maker', 'quiz-powerpoint-maker', 'event-programme-powerpoint-maker'
   ] },
-  { id: 'present', icon: 'presentation', tools: ['display-studio', 'interval-circuit-timer', 'step-by-step-routine-display', 'exam-hall-display', 'menu-board-display', 'queue-token-display', 'daily-timings-board', 'spelling-bee-display', 'notice-board-display', 'spinner-wheel-display', 'lucky-draw-display', 'team-scoreboard-display', 'classroom-seating-plan-display', 'classroom-quiz-display'] },
+  { id: 'present', icon: 'presentation', tools: ['tv-display-maker', 'big-screen-timer', 'class-and-event-games', 'online-scoreboard'] },
   { id: 'study', icon: 'type', tools: [
     'gpa-cgpa-calculator', 'final-grade-calculator', 'citation-generator', 'study-planner', 'word-counter', 'text-to-handwriting-pages', 'case-converter', 'class-attendance-register-printable', 'exam-timetable-planner-printable', 'omr-scanner-and-grader', 'question-paper-template-printable', 'report-card-and-rank-list-maker'
   ] },
   { id: 'kids', icon: 'clock', tools: [
-    'learn-the-clock', 'addition-with-carrying-for-kids', 'subtraction-with-borrowing-for-kids', 'long-multiplication-for-kids', 'long-division-for-kids', 'kids-money-shop', 'tambola-ticket-generator', 'shadow-explorer-for-kids', 'solar-system-explorer', 'math-worksheet-generator-printable', 'maze-generator-printable', 'greeting-card-maker-for-kids', 'envelope-template-printable', 'pop-up-card-printable',
+    'learn-the-clock', 'addition-with-carrying-for-kids', 'subtraction-with-borrowing-for-kids', 'long-multiplication-for-kids', 'long-division-for-kids', 'kids-money-shop', 'shadow-explorer-for-kids', 'solar-system-explorer', 'math-worksheet-generator-printable', 'maze-generator-printable', 'greeting-card-maker-for-kids', 'envelope-template-printable', 'pop-up-card-printable',
   ] },
   { id: 'sharing', icon: 'grid', tools: [
     'password-protected-document-maker', 'qr-code-generator', 'qr-code-scanner', 'bulk-qr-code-generator', 'wifi-qr-code-generator', 'vcard-qr-code-generator', 'vcard-to-csv-converter',

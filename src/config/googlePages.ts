@@ -29,11 +29,13 @@ export const OPEN_TOOLS: Record<string, OpenReason> = {
   // Already on Google's first page (owner agreed, Dec 2026)
   '/revision-planner-printable': 'shown', // 215 views at position 8 in three months
 
+  // The four display tools (Jan 2027). They took in 23 pages, 9 of them open before; see displayTools.ts
+  '/tv-display-maker': 'paid', // Databox and Rise Vision need an account, Yodeck gives 1 screen free with one; a token machine is bought. Ours: none of that, and a pen drive video
+  '/big-screen-timer': 'better', // Plain timers are free elsewhere (online-stopwatch). Ours joins rounds, 339 moves with pictures, a gym TV plan and an exam clock with rules
+  '/class-and-event-games': 'better', // Wheels are free elsewhere (Wheel of Names: wheel only). Ours has eight games for one class or event; no single site with all of them was found
+  '/online-scoreboard': 'paid', // PlayBid from ₹300, CricSmart from ₹999 for auctions. ScoreCounter is free, for team scores with a timer and fouls
+
   // Paid, marked or limited elsewhere (Dec 2026)
-  '/player-auction-board': 'paid', // PlayBid from ₹300, CricSmart from ₹999
-  '/queue-token-display': 'paid', // apps, trials and paid systems
-  '/menu-board-display': 'paid', // free for 1 screen, then about $7 to $10 a screen each month
-  '/notice-board-display': 'paid', // every rival found needs an account
   '/bulk-certificate-maker': 'paid', // 5 marked samples until you give work details, or a plan
   '/bulk-qr-code-generator': 'paid', // 50 a month free, or a trial; ours 500 at a time
   '/question-paper-template-printable': 'paid', // one free paper, or paid export
@@ -51,11 +53,8 @@ export const OPEN_TOOLS: Record<string, OpenReason> = {
   '/whiteboard-lesson-recorder': 'rare',
   '/upload-file-checker': 'rare',
   '/lock-a-file-with-password': 'rare',
-  '/daily-timings-board': 'rare',
-  '/spelling-bee-display': 'rare',
   '/kids-money-shop': 'rare',
   '/shadow-explorer-for-kids': 'rare',
-  '/tambola-ticket-generator': 'rare',
   '/wedding-shagun-register-printable': 'rare',
   '/milk-maid-attendance-calendar-printable': 'rare',
   '/kitty-party-tracker-printable': 'rare',

@@ -370,18 +370,6 @@ const CORE_TOOLS: ToolItem[] = [
     keywords: ['base64', 'sha256', 'hash'],
   },
   {
-    id: 'display-studio',
-    title: 'Display & Presentation',
-    description: 'Present your own PowerPoint, PDF or Word file in the browser, or show images as a timed fullscreen slideshow.',
-    category: 'display',
-    path: '/display-studio',
-    icon: 'presentation',
-    isPopularInternet: true,
-    isAvailable: true,
-    tier: 'workspace',
-    keywords: ['display', 'presentation', 'present powerpoint', 'present ppt online', 'pptx viewer', 'slideshow', 'classroom', 'tv', 'signage', 'advertising', 'clock', 'fullscreen', 'pdf', 'docx', 'pptx', 'ppt', 'image'],
-  },
-  {
     id: 'pos-invoice-studio',
     title: 'POS & Bill Studio',
     description: 'Manage shop profiles and inventory, then create printable bills with local-only JSON backups.',

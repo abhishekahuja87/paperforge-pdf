@@ -82,7 +82,7 @@ export const WeeklyWorkoutPlans: React.FC = () => {
       setNotice('Your browser would not save the plan, so it cannot be opened in the planner here.');
       return;
     }
-    navigate('/workout-planner');
+    navigate('/big-screen-timer#workout');
   };
 
   const [dayIndex, setDayIndex] = useState(0);

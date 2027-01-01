@@ -6,7 +6,7 @@ import { useToolContent } from '../../locales/contentLoader';
 import { AccordionList } from './AccordionList';
 import { FoldToggle } from './FoldToggle';
 import { GuideRegistryContext } from './guideRegistry';
-import { SectionTable, useArticleSections } from './ToolArticle';
+import { openPartFirst, SectionTable, useArticleSections } from './ToolArticle';
 import { LinkedText } from './LinkedText';
 import { linkPieces } from '../../lib/toolLinks';
 import { useWidePageClass } from '../../lib/ui/pageWidth';
@@ -19,6 +19,8 @@ export interface GuideStep {
 export interface GuideFaq {
   question: string;
   answer: string;
+  /** The option of a display tool it is about. */
+  part?: string;
 }
 
 interface ToolGuideProps {
@@ -38,7 +40,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
 }) => {
   const widePage = useWidePageClass();
   const { t, i18n } = useTranslation();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const guideId = pathname.replace(/^\/|\/$/g, '');
   const { steps: localizedSteps } = useToolContent(guideId);
   const hasLocalizedSteps = localizedSteps !== undefined;
@@ -62,13 +64,13 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
   }, [showsArticle, setGuideShowsArticle]);
   if (isWorkshop) {
     const items = [
-      ...articleSections.map((section) => ({
+      ...openPartFirst(articleSections, hash).map((section) => ({
         key: `article-${section.heading}`,
         title: section.heading,
         level: 2 as const,
         children: <>{section.paragraphs.map((paragraph) => <p key={paragraph}><LinkedText pieces={linkPieces(paragraph, { auto: true, seen, exclude: pathname })} /></p>)}<SectionTable table={section.table} /></>,
       })),
-      ...faqs.map((faq) => ({
+      ...openPartFirst(faqs, hash).map((faq) => ({
         key: `faq-${faq.question}`,
         title: faq.question,
         level: 3 as const,

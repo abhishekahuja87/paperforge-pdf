@@ -4,7 +4,7 @@
  *
  * Two ways to link:
  * - A marker written in the text: `{split-pdf}` becomes the tool's short name as a link to the tool. `{guide:slug|label}` links
- *   to a guide and `{page:why-trust-us|label}` to a page of the site (no leading slash), with the label you give. Markers are always linked, wherever they are, so the author decides.
+ *   to a guide and `{page:why-trust-us|label}` to a page of the site (no leading slash; `{page:online-scoreboard#cricket|label}` opens one option of a display tool), with the label you give. Markers are always linked, wherever they are, so the author decides.
  * - `auto`: the first mention of a tool's short name (for example "Compress PDF") in a block of text is linked. Used for
  *   guides and tool-page answers that were written before markers existed.
  */
@@ -43,7 +43,7 @@ const load = () => {
 /** The short name of a tool by id, or undefined when there is no such tool. */
 export const toolNameById = (id: string): string | undefined => load().byId.get(id)?.name;
 
-const MARKER = /\{((?:guide|page):[a-z0-9-]+\|[^}]+|[a-z0-9-]+)\}/g;
+const MARKER = /\{((?:guide|page):[a-z0-9#-]+\|[^}]+|[a-z0-9-]+)\}/g;
 
 /** The text with every marker replaced by the tool's short name or the guide's label, for the pre-rendered page. */
 export const plainText = (text: string): string => text.replace(MARKER, (match, body: string) => {
@@ -100,8 +100,9 @@ export const linkPieces = (text: string, options: LinkOptions = {}): LinkPiece[]
     push(text.slice(last, start));
     const body = match[1];
     if (body.includes(':')) {
-      const [kind, rest] = body.split(':');
-      const [slug, label] = rest.split('|');
+      // Only the first colon separates the kind; a label may have one of its own.
+      const [kind] = body.split(':');
+      const [slug, label] = body.slice(kind.length + 1).split('|');
       pieces.push({ text: label, path: kind === 'guide' ? `/guides/${slug}` : `/${slug}` });
     } else {
       const tool = byId.get(body);

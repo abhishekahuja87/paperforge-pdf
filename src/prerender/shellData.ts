@@ -286,10 +286,6 @@ function copyFor(tool: ToolItem): ToolCopy {
         faqs: faqsFrom(m.faq),
       };
     }
-    case 'display-studio': {
-      const p = rec(en.displayPage);
-      return { ...base, heading: str(p.title) || base.heading, subtitle: str(p.subtitle) || base.subtitle, faqs: faqsFrom(p.faq) };
-    }
     case 'pos-invoice-studio': {
       const p = rec(en.posPage);
       return { ...base, heading: str(p.title) || base.heading, subtitle: str(p.subtitle) || base.subtitle, faqs: faqsFrom(p.faq) };
@@ -371,7 +367,7 @@ function creditsFor(path: string): ShellPage['credits'] {
 /** Adds the date of the newest logged update to each page that has one. The home page takes the newest update on the site. */
 function withLastmod(pages: ShellPage[]): ShellPage[] {
   const newest = new Map<string, string>();
-  for (const update of UPDATES) if (!newest.has(update.path) || update.date > newest.get(update.path)!) newest.set(update.path, update.date);
+  for (const update of UPDATES) { const path = update.path.split('#')[0]!; if (!newest.has(path) || update.date > newest.get(path)!) newest.set(path, update.date); }
   const siteNewest = UPDATES.reduce((latest, update) => (update.date > latest ? update.date : latest), '');
   return pages.map((page) => {
     const date = page.path === '/' ? siteNewest : newest.get(page.path);

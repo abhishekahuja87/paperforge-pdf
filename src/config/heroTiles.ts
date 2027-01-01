@@ -26,10 +26,10 @@ export const HERO_TILES: HeroTile[] = [
   { collection: 'ppt', label: 'PowerPoint makers', blurb: 'Pitch, lesson, quiz, report', to: '/powerpoint-makers', icon: 'ppt' },
   { collection: 'study', label: 'Student and writing tools', blurb: 'GPA, citations, word count', to: '/student-and-writing-tools', icon: 'school' },
   { collection: 'kids', label: 'Kids learning tools', blurb: 'Clock, maths, worksheets', to: '/kids-learning-tools', icon: 'kids' },
-  { collection: 'sports', label: 'Sports and fitness tools', blurb: 'Cricket scorer, workouts', to: '/sports-and-fitness-tools', icon: 'sport' },
+  { collection: 'sports', label: 'Sports and fitness tools', blurb: 'Court sizes, fixtures, workouts', to: '/sports-and-fitness-tools', icon: 'sport' },
   { collection: 'media', label: 'Audio and video tools', blurb: 'Video and audio makers', to: '/audio-and-video-tools', icon: 'audio' },
   { collection: 'dev', label: 'Developer and data tools', blurb: 'JSON, Base64, UUID', to: '/developer-and-data-tools', icon: 'code' },
-  { collection: 'present', label: 'Display and presentation tools', blurb: 'Slideshows and menu boards', to: '/display-and-presentation-tools', icon: 'display' },
+  { collection: 'present', label: 'Display and presentation tools', blurb: 'TV boards, timers, scoreboards', to: '/display-and-presentation-tools', icon: 'display' },
 ];
 
 /** The small tags above the headline. All of them are true for every tool and are explained on /free-no-limits. */

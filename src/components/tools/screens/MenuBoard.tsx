@@ -1,200 +1,203 @@
-import React, { useCallback, useMemo, useState } from 'react';
-import { Play } from 'lucide-react';
-import { MakerSection } from '../../common/MakerSection';
-import { ToolNotes } from '../../common/ToolNotes';
-import { ScreenLayout, ScreenPanel, ShowButton, SlidePreview } from './ScreenLayout';
-import { isRecord, num, oneOf, str } from '../../../lib/screens/read';
-import { BOARD_LAYOUTS, THEMES, buildMenuSlides, clampInt, themeLabel, type BoardLayout, type MenuItem, type Theme } from '../../../lib/screens/timed';
-import { readSizes, type ScreenSizes } from '../../../lib/screens/sizes';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ArrowDown, ArrowUp, ImagePlus, Plus, Trash2 } from 'lucide-react';
+import type { ArtGroup } from '../../../lib/board/art';
+import { lookById } from '../../../lib/board/looks';
+import type { Mark, Scene } from '../../../lib/board/paint';
+import { BREAK, sharesScreen, isExample, LIST_GROUPS, MARK_LABEL, OFFICE_GROUPS, OFFICE_STYLES, MARKS, menuScenes, newId, newItem, newSection, PLACES, READY_LISTS, readList, readMenu, STARTERS, withList, withReady, withStyle, writeList, type MenuBoard as Board, type MenuItem, type MenuSection } from '../../../lib/board/menu';
+import type { Show } from '../../../lib/board/show';
+import { guessArt } from '../../../lib/board/words';
+import { nowMinutes } from '../../../lib/screens/clock';
 import { usePersisted } from '../../../lib/screens/usePersisted';
-import { useScrollTo } from '../../../lib/screens/useScrollTo';
+import { PrivateFields } from '../../../lib/shareState';
+import { ChoiceButtons, fieldClass } from '../../common/FieldKit';
+import { ColourFields } from '../board/ColourFields';
+import { VideoTile } from '../../common/HowToVideo';
+import { MakerSection } from '../../common/MakerSection';
+import { Toggle } from '../../common/PanelKit';
+import { starterSummary } from '../../common/StarterChoices';
+import { ToolNotes } from '../../common/ToolNotes';
+import { BoardPanel, readTv, TV_START, TvFields, tvSummary, type TvChoice } from '../board/BoardPanel';
+import { BoardScreen } from '../board/BoardScreen';
+import { ExtraFields, extraSummary } from '../board/ExtraFields';
+import { DRESS } from '../../../lib/board/menuDress';
 import { ConfirmButton } from '../shared/ConfirmButton';
-import { PictureButton } from '../shared/PictureButton';
-import { ThemePicker } from '../shared/ThemePicker';
-import { LogoField } from './LogoField';
-import { makeRow, readRows, RowsEditor, sameRows, type Column, type FormRow } from './RowsEditor';
-import { SizePicker } from './SizePicker';
-import { TimedPlayer } from './TimedPlayer';
-import { FIELD, LABEL } from './ui';
+import { LookPicker, TemplateGallery, type GalleryItem } from '../board/LookPicker';
+import { flowLabel, PageFields } from '../board/PageFields';
+import { BoardScenes } from '../board/PhotoEditor';
+import { usePicturePick } from '../board/PicturePick';
+import { MediaLayout, mediaSecond } from '../media/MediaLayout';
 
-interface Saved { shop: string; rows: FormRow[]; perPage: number; seconds: number; currency: string; theme: Theme; layout: BoardLayout; backdrop: string; logo: string; sizes: ScreenSizes }
-const KEYS = ['section', 'icon', 'name', 'price', 'note', 'image'];
-const COLUMNS: Column[] = [
-  { key: 'section', label: 'Section', placeholder: 'For example Tea', size: 'mid' },
-  { key: 'name', label: 'Item', placeholder: 'For example Masala chai', size: 'wide' },
-  { key: 'price', label: 'Price', placeholder: '20', size: 'narrow' },
-  { key: 'icon', label: 'Icon (optional emoji)', placeholder: '☕', size: 'narrow' },
-  { key: 'note', label: 'Note (optional)', placeholder: 'For example Fresh', size: 'mid' },
-  { key: 'image', label: 'Picture (optional)', type: 'image', size: 'mid' },
-];
+interface Saved { board: Board; tv: TvChoice }
+const read = (value: unknown): Saved | null => { const kept = value as { board?: unknown; tv?: unknown } | null, board = readMenu(kept?.board ?? value); return board && { board, tv: readTv(kept?.tv) }; };
+const LISTS = new Map(READY_LISTS.map((list) => [list.id, list]));
+/** Painted only when its kind is opened, so the scenes of about a hundred boards are not worked out at the start. */
+const later = (item: Omit<GalleryItem, 'scene'>, make: () => Scene): GalleryItem => { let scene: Scene | undefined; return { ...item, get scene() { return (scene ??= make()); } }; };
+interface Kind { key: string; first: Saved; gallery: GalleryItem[]; groups: string[]; lists: string[] }
+/** The menu board and the office board are one tool with other ready boards, other words and their own saved copy. */
+const kindOf = (office: boolean): Kind => {
+  const styles = STARTERS.filter((starter) => OFFICE_STYLES.includes(starter.id) === office), lists = office ? OFFICE_GROUPS : LIST_GROUPS, ready = READY_LISTS.filter((list) => lists.includes(list.group)), STYLES = `${styles.length} styles`;
+  return { key: office ? 'mdu-office-v1' : 'mdu-menu-v1', first: { board: office ? withReady(ready.find((list) => list.group === lists[0])!) : withStyle(styles[0]!), tv: TV_START }, lists, groups: office ? [...lists, STYLES] : [STYLES, ...lists], gallery: [
+  ...styles.map((starter) => later({ id: starter.id, label: starter.label, hint: starter.hint, group: STYLES }, () => menuScenes(withStyle(starter), false)[0]!)),
+  ...ready.map((list) => later({ id: `list:${list.id}`, label: list.label, group: list.group, hint: `${list.label}, in the style ${STARTERS.find((s) => s.id === DRESS[list.id]?.style)?.label ?? ''}.` }, () => menuScenes(withReady(list), false)[0]!)),
+  ] };
+};
+const MENU = kindOf(false), OFFICE = kindOf(true);
+const ALL_ART: ArtGroup[] = ['food', 'drink', 'sweet', 'shop', 'home', 'wear', 'work', 'travel', 'sign', 'festival', 'notice'];
+const CAPTION = 'mb-1.5 text-xs font-semibold text-slate-700', FIELD = `${fieldClass} !mt-0 !px-2.5`, ICON = 'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 disabled:opacity-30';
 
-type Item = { section: string; icon: string; name: string; price: string; note: string };
-const item = (section: string, icon: string, name: string, price: string, note = ''): Item => ({ section, icon, name, price, note });
+/** What the boxes of a row are called, for the styles where they are not an item and a price. */
+interface Names { item: string; price: string; was: string; note: string }
+const OFFICE_MARKS: Mark[] = ['', 'new'];
+const PLAIN_NAMES: Names = { item: 'Item', price: 'Price', was: 'Old', note: 'Note' };
+const ROW_NAMES: Partial<Record<Board['layout'], Names>> = { numbers: { item: 'Happy clients', price: '500+', was: 'Goal', note: 'Note' }, dashboard: { item: 'Name', price: 'Number', was: 'Goal', note: 'Note' }, clients: { item: 'Client', price: 'Since', was: '', note: 'Note' }, quotes: { item: 'Name, company', price: 'Stars', was: '', note: 'What they said' } };
+const ROW_HELP: Partial<Record<Board['layout'], string>> = { duo: 'Type an old price and the saving shows by itself. Leave it empty for no sale.', sale: 'Type an old price for each item; the largest saving is shown in big letters.', highlight: 'Type an old price and the saving shows by itself. Leave it empty for no sale.', dashboard: 'Every section draws itself: the first as large numbers, short names such as Jan and Feb as columns, a row with a goal as a bar, a long note as what a client said, logos as a wall.', numbers: 'Write the number as people should read it: 500+, 98%, 20 lakh. With a goal, a bar shows how far you are. They count up on the live screen, and in a video with two or more screens.', clients: 'Tap the picture of a row to put in the logo. Without one the name is shown large.', quotes: 'Stars from 1 to 5. Ask your client before you show their words.' };
+const WORD_LABEL: Partial<Record<Board['layout'], [string, string]>> = { duo: ['Sign between the two (optional)', '+, or, vs'], sale: ['The huge word', 'Sale, Offer, Clearance'] };
 
-/** Ready-made boards: each brings its own items, colours and layout. They are only a start: every word and price can be changed. */
-interface Template { id: string; label: string; shop: string; theme: Theme; layout: BoardLayout; perPage: number; items: Item[] }
-const TEMPLATES: Template[] = [
-  { id: 'cafe', label: 'Cafe', shop: 'Our Cafe', theme: 'kraft', layout: 'list', perPage: 6, items: [
-    item('Hot drinks', '☕', 'Masala chai', '20'), item('Hot drinks', '☕', 'Filter coffee', '30'), item('Hot drinks', '🍫', 'Hot chocolate', '60'),
-    item('Cold drinks', '🧋', 'Cold coffee', '70'), item('Cold drinks', '🍋', 'Lemon soda', '40'), item('Cold drinks', '🥭', 'Mango shake', '80'),
-    item('Snacks', '🥟', 'Samosa', '15', 'Served hot'), item('Snacks', '🥪', 'Veg sandwich', '50'), item('Snacks', '🍟', 'French fries', '60')] },
-  { id: 'restaurant', label: 'Restaurant', shop: 'The Family Kitchen', theme: 'gold', layout: 'columns', perPage: 8, items: [
-    item('Starters', '', 'Paneer tikka', '220', 'Grilled in the tandoor'), item('Starters', '', 'Veg spring rolls', '160'), item('Starters', '', 'Hara bhara kebab', '180'), item('Starters', '', 'Crispy corn', '170'),
-    item('Main course', '', 'Dal makhani', '210'), item('Main course', '', 'Paneer butter masala', '250'), item('Main course', '', 'Veg biryani', '230'), item('Main course', '', 'Kadai vegetables', '220'),
-    item('Breads and desserts', '', 'Butter naan', '50'), item('Breads and desserts', '', 'Tandoori roti', '30'), item('Breads and desserts', '', 'Gulab jamun', '80', 'Two pieces'), item('Breads and desserts', '', 'Kulfi', '90')] },
-  { id: 'juice', label: 'Juice and shake bar', shop: 'Fresh Juice Bar', theme: 'mint', layout: 'cards', perPage: 6, items: [
-    item('', '🍊', 'Orange juice', '60', 'Fresh pressed'), item('', '🍉', 'Watermelon juice', '50'), item('', '🍍', 'Pineapple juice', '60'),
-    item('', '🥭', 'Mango shake', '80'), item('', '🍓', 'Strawberry shake', '90'), item('', '🍌', 'Banana shake', '70')] },
-  { id: 'bakery', label: 'Bakery and cakes', shop: 'Sweet Crumbs Bakery', theme: 'blush', layout: 'cards', perPage: 6, items: [
-    item('', '🎂', 'Chocolate cake', '550', 'Half kg'), item('', '🧁', 'Cupcake', '60'), item('', '🍪', 'Butter cookies', '120', '250 g'),
-    item('', '🥐', 'Croissant', '70'), item('', '🍩', 'Doughnut', '50'), item('', '🍞', 'Brown bread', '45')] },
-  { id: 'sweets', label: 'Sweet shop', shop: 'Mithai Ghar', theme: 'maroon', layout: 'list', perPage: 7, items: [
-    item('', '', 'Kaju katli', '1100', 'per kg'), item('', '', 'Motichoor laddoo', '480', 'per kg'), item('', '', 'Rasgulla', '360', 'per kg'),
-    item('', '', 'Soan papdi', '400', 'per kg'), item('', '', 'Milk cake', '520', 'per kg'), item('', '', 'Dry fruit barfi', '1200', 'per kg'), item('', '', 'Namkeen mix', '300', 'per kg')] },
-  { id: 'pizza', label: 'Pizza and fast food', shop: 'Pizza Corner', theme: 'orange', layout: 'cards', perPage: 6, items: [
-    item('', '🍕', 'Margherita pizza', '199'), item('', '🍕', 'Farmhouse pizza', '299'), item('', '🍔', 'Veg burger', '99'),
-    item('', '🌮', 'Veg tacos', '149'), item('', '🍝', 'White sauce pasta', '179'), item('', '🥤', 'Cold drink', '40')] },
-  { id: 'tea', label: 'Tea stall', shop: 'Chai Point', theme: 'chalk', layout: 'list', perPage: 6, items: [
-    item('', '☕', 'Cutting chai', '10'), item('', '☕', 'Ginger chai', '15'), item('', '🍵', 'Green tea', '20'),
-    item('', '🥛', 'Hot milk', '20'), item('', '🍪', 'Bun maska', '25'), item('', '🥟', 'Kachori', '15')] },
-  { id: 'icecream', label: 'Ice cream parlour', shop: 'Scoops', theme: 'lavender', layout: 'cards', perPage: 6, items: [
-    item('', '🍨', 'Vanilla', '50', 'One scoop'), item('', '🍫', 'Chocolate', '60', 'One scoop'), item('', '🍓', 'Strawberry', '60', 'One scoop'),
-    item('', '🥭', 'Mango', '70', 'One scoop'), item('', '🍦', 'Softy cone', '40'), item('', '🍧', 'Sundae', '120')] },
-  { id: 'salon', label: 'Salon price list', shop: 'Glow Salon', theme: 'purple', layout: 'list', perPage: 7, items: [
-    item('', '✂️', 'Haircut', '250'), item('', '💇', 'Hair spa', '800'), item('', '🎨', 'Hair colour', '1200', 'From'),
-    item('', '🧖', 'Facial', '900'), item('', '💅', 'Manicure', '500'), item('', '🦶', 'Pedicure', '600'), item('', '🧔', 'Beard trim', '150')] },
-  { id: 'thali', label: 'Tiffin and thali', shop: 'Ghar Ka Khana', theme: 'lemon', layout: 'list', perPage: 5, items: [
-    item('', '🍛', 'Mini thali', '90', 'Dal, sabzi, 3 rotis, rice'), item('', '🍛', 'Full thali', '140', 'Dal, two sabzis, 4 rotis, rice, sweet'), item('', '🍚', 'Rajma chawal', '100'),
-    item('', '🥘', 'Chole bhature', '110'), item('', '🥗', 'Salad bowl', '80')] },
-  { id: 'specials', label: 'Daily specials', shop: 'Today’s specials', theme: 'cream', layout: 'list', perPage: 4, items: [
-    item('', '🍛', 'Thali of the day', '120', 'Rice, dal, two sabzis, roti'), item('', '🌯', 'Paneer wrap', '90', 'With mint chutney'), item('', '🍓', 'Fresh fruit bowl', '70'), item('', '🍮', 'Sweet of the day', '30', 'Ask at the counter')] },
-  { id: 'price-list', label: 'Price list', shop: 'Price list', theme: 'light', layout: 'columns', perPage: 8, items: [
-    item('', '', 'Item one', '100'), item('', '', 'Item two', '150'), item('', '', 'Item three', '200'), item('', '', 'Item four', '250'),
-    item('', '', 'Item five', '300'), item('', '', 'Item six', '350')] },
-];
-const FIRST = TEMPLATES[0]!;
-
-const CURRENCIES: Array<[string, string]> = [['', 'No symbol'], ['₹', '₹ rupee'], ['$', '$ dollar'], ['€', '€ euro'], ['£', '£ pound']];
-const DEFAULTS: Saved = { shop: FIRST.shop, rows: FIRST.items.map(makeRow), perPage: FIRST.perPage, seconds: 10, currency: '₹', theme: FIRST.theme, layout: FIRST.layout, backdrop: '', logo: '', sizes: readSizes(undefined) };
-const read = (value: unknown): Saved | null => (isRecord(value) ? {
-  shop: str(value.shop, 'Our Menu'), rows: readRows(value.rows, KEYS) ?? [], perPage: num(value.perPage, 6), seconds: num(value.seconds, 10), currency: str(value.currency, '₹'),
-  theme: oneOf(value.theme, THEMES.map((entry) => entry.id), 'dark'), layout: oneOf(value.layout, BOARD_LAYOUTS.map((entry) => entry.id), 'list'), backdrop: str(value.backdrop), logo: str(value.logo), sizes: readSizes(value.sizes),
-} : null);
-
-/** Menu items as the board shows them: empty names left out, and the currency symbol added before prices that are only numbers. */
-const toItems = (rows: Array<Record<string, string>>, currency: string): MenuItem[] => rows.filter((row) => (row.name ?? '').trim()).map((row) => ({
-  section: row.section ?? '', name: row.name ?? '', price: /^\d/.test((row.price ?? '').trim()) ? `${currency}${(row.price ?? '').trim()}` : (row.price ?? ''), note: row.note ?? '', image: row.image ?? '', icon: row.icon ?? '',
-}));
-
-/** One ready-made board as a small live picture, so people pick a look by seeing it. */
-const TemplateCard: React.FC<{ template: Template; currency: string; active: boolean; onPick: () => void }> = ({ template, currency, active, onPick }) => {
-  const slide = useMemo(() => ({ ...buildMenuSlides(toItems(template.items, currency), template.shop, template.perPage, 10)[0]!, theme: template.theme, layout: template.layout }), [template, currency]);
+const ItemRow: React.FC<{ /** The marks that make sense here: no food marks in an office. */ marks: Mark[]; names: Names; item: MenuItem; onChange: (changes: Partial<MenuItem>) => void; onRemove: () => void; onLook: () => void; /** The person chooses where a new screen starts, and this item may be such a place. */ cuts: boolean }> = ({ marks, names, item, onChange, onRemove, onLook, cuts }) => {
+  const name = item.name || 'this item', { button, tray } = usePicturePick(item.picture, (picture) => onChange({ picture }), ALL_ART, name);
   return (
-    <button type="button" onClick={onPick} aria-pressed={active} className={`group min-w-0 rounded-xl border bg-white p-1.5 text-left transition ${active ? 'border-orange-500 ring-2 ring-orange-500' : 'border-stone-200 hover:border-orange-300'}`}>
-      <span className="pointer-events-none relative block aspect-video w-full overflow-hidden rounded-lg" style={{ containerType: 'inline-size' }} aria-hidden="true"><SlidePreview slide={slide} theme={template.theme} /></span>
-      <span className="mt-1 block truncate px-0.5 text-xs font-bold text-stone-800">{template.label}</span>
-    </button>
+    <li onFocus={onLook} className="space-y-2">
+      {cuts && <button type="button" aria-pressed={!!item.fresh} aria-label={`New screen before ${name}`} onClick={() => onChange({ fresh: !item.fresh })} className="group flex h-9 w-full items-center gap-2 text-xs font-semibold"><span className={`h-px flex-1 ${item.fresh ? 'bg-orange-700' : 'bg-slate-200'}`} /><span className={`inline-flex h-9 items-center rounded-lg border px-3 ${item.fresh ? 'border-orange-700 bg-orange-50 text-orange-900' : 'border-slate-200 bg-white text-slate-500 group-hover:bg-slate-50'}`}>{item.fresh ? 'New screen starts here' : 'New screen'}</span><span className={`h-px flex-1 ${item.fresh ? 'bg-orange-700' : 'bg-slate-200'}`} /></button>}
+      <div className="grid grid-cols-[2.5rem_minmax(0,1fr)_4.5rem_2.5rem] gap-2 lg:grid-cols-[2.5rem_minmax(0,1.5fr)_4.25rem_4.25rem_minmax(0,1fr)_6.5rem_2.5rem]">
+        {button}
+        <input value={item.name} maxLength={80} aria-label="Item" placeholder={names.item} dir="auto" onChange={(event) => onChange({ name: event.target.value })} onBlur={() => { if (!item.picture && item.name) { const picture = guessArt(item.name); if (picture && !item.price) onChange({ picture }); } }} className={FIELD} />
+        <input value={item.price} maxLength={40} aria-label={`${names.price === 'Price' ? 'Price' : names.price === '500+' ? 'Number' : names.price} of ${name}`} placeholder={names.price} onChange={(event) => onChange({ price: event.target.value })} className={FIELD} />
+        <button type="button" aria-label={`Remove ${name}`} onClick={onRemove} className={`${ICON} lg:order-last`}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+        <div className="col-span-4 grid grid-cols-[4.5rem_minmax(0,1fr)_7rem] gap-2 lg:contents">
+          <input value={item.was} maxLength={20} disabled={!names.was} aria-label={names.was === 'Goal' ? `Goal for ${name}` : `Old price of ${name}`} placeholder={names.was} title={names.was === 'Goal' ? 'Goal, shown as a bar' : 'Old price, shown crossed out'} onChange={(event) => onChange({ was: event.target.value })} className={`${FIELD} !text-xs disabled:bg-slate-50`} />
+          <input value={item.note} maxLength={names.note === 'Note' ? 140 : 240} aria-label={`Note for ${name}`} placeholder={names.note} dir="auto" onChange={(event) => onChange({ note: event.target.value })} className={`${FIELD} !text-xs`} />
+          <select value={item.sold ? 'sold' : item.mark} aria-label={`Mark for ${name}`} onChange={(event) => { const value = event.target.value; onChange(value === 'sold' ? { sold: true } : { sold: false, mark: value as Mark }); }} className={`${FIELD} !text-xs`}>{marks.map((mark) => <option key={mark} value={mark}>{MARK_LABEL[mark]}</option>)}{(marks.length === MARKS.length || item.sold) && <option value="sold">Sold out</option>}</select>
+        </div>
+      </div>
+      {tray}
+    </li>
   );
 };
 
-export const MenuBoard: React.FC = () => {
-  const [saved, setSaved] = usePersisted<Saved>('mdu-menu-v1', DEFAULTS, read);
-  const [active, setActive] = useState<string | null>(() => TEMPLATES.find((template) => sameRows(saved.rows, template.items, ['section', 'name', 'price', 'note']))?.id ?? null);
-  const [playing, setPlaying] = useState(false);
-  const [shown, setShown] = useState(0);
-  const [pictureError, setPictureError] = useState('');
-  const { ref, scroll } = useScrollTo<HTMLDivElement>();
-  const close = useCallback(() => setPlaying(false), []);
-  const items = useMemo(() => toItems(saved.rows, saved.currency), [saved.rows, saved.currency]);
-  const slides = useMemo(() => buildMenuSlides(items, saved.shop, clampInt(saved.perPage, 2, 12, 6), clampInt(saved.seconds, 3, 300, 10)).map((slide) => ({ ...slide, theme: saved.theme, layout: saved.layout, backdrop: saved.backdrop || undefined })), [items, saved.shop, saved.perPage, saved.seconds, saved.theme, saved.layout, saved.backdrop]);
-  const update = (patch: Partial<Saved>) => setSaved({ ...saved, ...patch });
-  const pick = (template: Template) => {
-    update({ shop: template.shop, rows: template.items.map(makeRow), theme: template.theme, layout: template.layout, perPage: template.perPage });
-    setActive(template.id);
-    setShown(0);
-  };
+/** One large picture of the style. */
+const Place: React.FC<{ at: number; value: string; auto: string; onChange: (value: string) => void }> = ({ at, value, auto, onChange }) => {
+  const { button, tray } = usePicturePick(value, (next) => onChange(next || 'none'), ALL_ART, `large picture ${at + 1}`, { auto, big: true });
+  return <div className="contents"><div className="space-y-1 text-center text-xs text-slate-600">{button}<span className="block">{at + 1}</span></div>{tray && <div className="order-last w-full empty:hidden">{tray}</div>}</div>;
+};
+/** The picture beside a section. */
+const SectionPicture: React.FC<{ section: MenuSection; onChange: (picture: string) => void }> = ({ section, onChange }) => {
+  const { button, tray } = usePicturePick(section.picture, onChange, ALL_ART, `section ${section.title}`); return <><div className="flex items-center gap-2 text-xs text-slate-600">{button}Picture beside this section</div>{tray}</>;
+};
 
-  const seconds = clampInt(saved.seconds, 3, 300, 10);
-  const shownIndex = Math.min(shown, Math.max(0, slides.length - 1));
+const MenuDesk: React.FC<{ office?: boolean }> = ({ office = false }) => {
+  const { key: KEY, first, gallery: GALLERY, groups, lists: LIST_KINDS } = office ? OFFICE : MENU;
+  const [saved, setSaved] = usePersisted<Saved>(KEY, first, read), { board, tv } = saved, setTv = (next: TvChoice) => setSaved((now) => ({ ...now, tv: next }));
+  const [index, setIndex] = useState(0), [full, setFull] = useState(false), [asList, setAsList] = useState(false), [list, setList] = useState(''), [ask, setAsk] = useState(''), [minute, setMinute] = useState(() => nowMinutes(new Date()));
+  useEffect(() => { const timer = window.setInterval(() => setMinute(nowMinutes(new Date())), 15000); return () => window.clearInterval(timer); }, []);
+  const patch = useCallback((changes: Partial<Board>) => setSaved((now) => ({ ...now, board: { ...now.board, ...changes } })), [setSaved]);
+  const setSections = (change: (sections: MenuSection[]) => MenuSection[]) => setSaved((now) => ({ ...now, board: { ...now.board, sections: change(now.board.sections) } }));
+  const fillWith = (id: string) => { const pick = READY_LISTS.find((l) => l.id === id); if (pick) setSaved((now) => ({ ...now, board: withList(pick, now.board) })); setAsk(''); setAsList(false); setIndex(0); };
+  const setSection = (id: string, changes: Partial<MenuSection>) => setSections((all) => all.map((s) => (s.id === id ? { ...s, ...changes } : s)));
+  const setItem = (section: string, id: string, changes: Partial<MenuItem>) => setSections((all) => all.map((s) => (s.id === section ? { ...s, items: s.items.map((item) => (item.id === id ? { ...item, ...changes } : item)) } : s)));
+  const tall = tv.hang !== 'wide', style = STARTERS.find((t) => t.id === board.layout) ?? STARTERS[0]!, places = PLACES[board.layout] ?? {}, example = isExample(board), ready = LISTS.get(board.from), active = ready && DRESS[ready.id]?.style === board.layout ? `list:${ready.id}` : style.id, items = board.sections.flatMap((s) => s.items).filter((item) => item.name.trim());
+  const show = useMemo<Show>(() => ({ scenes: menuScenes(board, tall), ticker: board.ticker.trim(), clock: board.clock }), [board, tall]);
+  // On the live screen, sections with hours come and go by the clock. When nothing is open, the whole menu is shown instead of an empty screen.
+  const nowKey = board.hours ? minute : 0;
+  const live = useMemo<Show>(() => { if (!board.hours) return show; const scenes = menuScenes(board, tall, nowKey); return scenes.length ? { ...show, scenes } : show; }, [board, tall, nowKey, show]);
+  const sample = show.scenes[Math.min(index, show.scenes.length - 1)];
+
+  const place = useMemo(() => ({ scenes: show.scenes, tall }), [show, tall]), spots = places.photos?.[tall ? 1 : 0] ?? 0, shownPhotos = sample?.kind === 'menu' ? sample.photos ?? [] : [], paintCount = Object.values(board.paint).filter(Boolean).length;
+  const setPhoto = (at: number, value: string) => patch({ photos: Array.from({ length: Math.max(board.photos.length, at + 1) }, (_, i) => (i === at ? value : board.photos[i] ?? '')) });
 
   return (
-    <>
-      <ScreenLayout
+    <BoardScenes.Provider value={place}>
+      <div className="mb-2.5 empty:hidden"><VideoTile /></div>
+      <MediaLayout panelFirst
         options={<>
-          <MakerSection step={1} title="Quick start: pick a ready board" summary={TEMPLATES.find((template) => template.id === active)?.label ?? 'Your own board'} openAlways openOnDesktop rememberAs="menu-start">
-            <div className="space-y-3">
-              <p className="text-xs text-stone-500">Each board brings its own items, colours and layout. Pick one, then change the names and prices to your own.</p>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
-                {TEMPLATES.map((template) => <TemplateCard key={template.id} template={template} currency={saved.currency} active={active === template.id} onPick={() => pick(template)} />)}
-              </div>
-              <label className={LABEL}>Shop or board name<input type="text" value={saved.shop} onChange={(event) => update({ shop: event.target.value })} className={FIELD} /></label>
-            </div>
+          <MakerSection step={1} title="Quick start: pick a board" summary={starterSummary(GALLERY, active)} openAlways>
+            <TemplateGallery items={GALLERY} order={groups} active={active} onPick={(id) => { const list = LISTS.get(id.replace(/^list:/, '')), pick = STARTERS.find((t) => t.id === id); if (id.startsWith('list:') ? !list : !pick) return; setSaved((now) => ({ ...now, board: id.startsWith('list:') ? withReady(list!, now.board) : withStyle(pick!, now.board) })); setAsList(false); setIndex(0); }} />
+            {!example && <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-600"><span className="mr-auto">{office ? 'Your own names, numbers' : 'Your own items, prices'} and pictures stay when you pick another board.</span>{ready && active.startsWith('list:') && <ConfirmButton compact label="Use its items instead" confirmLabel="Tap again, my items go" onConfirm={() => { setSaved((now) => ({ ...now, board: withReady(ready, now.board, true) })); setAsList(false); setIndex(0); }} />}</div>}
           </MakerSection>
-          <div ref={ref} className="scroll-mt-[69px]">
-            <MakerSection step={2} title="Items" summary={`${items.length} ${items.length === 1 ? 'item' : 'items'}`} openOnDesktop rememberAs="menu-items">
-              <div className="space-y-2">
-                <RowsEditor bare title="Items" columns={COLUMNS} rows={saved.rows} onChange={(rows) => { update({ rows }); setActive(null); }} blank={{ section: '', icon: '', name: '', price: '', note: '', image: '' }} addLabel="Add an item" empty="No items yet. Pick a ready board above, add an item, or paste many at once." bulk={{ keys: ['name', 'price', 'note'], hint: 'One item per line: name | price | note. Items you paste go in no section, so set the Section afterwards if you use sections.', example: 'Masala chai | 20\nSamosa | 15 | Served hot' }} />
-                <p className="text-xs text-stone-500">Tip: each Section gets its own screen. A picture shows in place of the icon; on Picture cards pictures are shown big.</p>
-              </div>
-            </MakerSection>
-          </div>
-          <MakerSection step={3} title="Look and layout" summary={`${BOARD_LAYOUTS.find((entry) => entry.id === saved.layout)?.label ?? ''} · ${themeLabel(saved.theme)}${saved.backdrop ? ' · background picture' : ''}`} openOnDesktop rememberAs="menu-look">
+          <MakerSection step={2} title="Colours, look and festivals" summary={`${lookById(board.look).label}${paintCount ? ' · Your own colours' : ''}`}>
             <div className="space-y-4">
-              <div role="radiogroup" aria-label="Layout" className="grid grid-cols-3 gap-2">
-                {BOARD_LAYOUTS.map((entry) => (
-                  <label key={entry.id} className={`cursor-pointer rounded-xl border p-2.5 transition ${saved.layout === entry.id ? 'border-orange-700 bg-orange-50' : 'border-stone-200 bg-white hover:border-orange-300'}`}>
-                    <input type="radio" name="menu-layout" value={entry.id} checked={saved.layout === entry.id} onChange={() => update({ layout: entry.id })} className="sr-only" />
-                    <span className="block text-sm font-bold text-stone-900">{entry.label}</span>
-                    <span className="mt-0.5 block text-xs leading-4 text-stone-600">{entry.blurb}</span>
-                  </label>
-                ))}
+              {sample && <LookPicker value={board.look} onChange={(look) => patch({ look, paint: {} })} scene={sample} tall={tall} about={style.label} keeps={office ? 'The style, your words and your numbers stay.' : 'The style, your items and your prices stay.'} />}
+              <ColourFields look={board.look} paint={board.paint} onChange={(paint) => patch({ paint })} />
+            </div>
+          </MakerSection>
+          <MakerSection step={3} title="Name and large pictures" summary={[board.shop.trim() || 'No name', spots ? `${shownPhotos.filter(Boolean).length} large ${shownPhotos.filter(Boolean).length === 1 ? 'picture' : 'pictures'}` : ''].filter(Boolean).join(' · ')}>
+            <div className="space-y-4">
+              <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                <label className="block text-xs font-semibold text-slate-700">Name on the board<input value={board.shop} maxLength={60} dir="auto" onChange={(event) => patch({ shop: event.target.value })} className={fieldClass} /></label>
+                {places.word && <label className="block text-xs font-semibold text-slate-700">{WORD_LABEL[board.layout]?.[0] ?? 'Word under the name'}<input value={board.word} maxLength={board.layout === 'duo' ? 4 : 24} dir="auto" placeholder={WORD_LABEL[board.layout]?.[1] ?? (office ? 'This year, January' : 'Menu, Offers, Rates')} onChange={(event) => patch({ word: event.target.value })} className={fieldClass} /></label>}
               </div>
-              <div className="grid items-start gap-4 md:grid-cols-2">
-                <ThemePicker name="menu-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
-                <SizePicker value={saved.sizes} onChange={(sizes) => update({ sizes })} show={['text', 'picture']} />
-                <div className="space-y-1">
-                  <p className="text-xs font-bold text-stone-700">Background picture (optional, shown faded)</p>
-                  <span className="inline-flex flex-wrap items-center gap-2">
-                    <PictureButton image={saved.backdrop || undefined} label="Add a background picture" onPick={(image) => { update({ backdrop: image ?? '' }); setPictureError(''); }} onError={setPictureError} />
-                    {saved.backdrop && <button type="button" onClick={() => update({ backdrop: '' })} className="text-xs font-semibold text-stone-600 underline">Remove</button>}
-                  </span>
-                  {pictureError && <p role="alert" className="text-xs font-semibold text-red-700">{pictureError}</p>}
+              {places.tagline && <label className="block text-xs font-semibold text-slate-700">A few words (optional)<input value={board.tagline} maxLength={180} dir="auto" placeholder={office ? 'For example Thank you for your trust' : 'For example Freshly cooked, open until 11 pm'} onChange={(event) => patch({ tagline: event.target.value })} className={fieldClass} /></label>}
+              {spots > 0 && <div><p className={CAPTION}>{spots === 1 ? 'Large picture' : `${spots} large pictures`}</p><p className="mb-2 text-xs text-slate-600">Tap a picture to use your own photo. You can crop, turn and zoom it, and see it on the board.</p><div className="flex flex-wrap items-start gap-3">{Array.from({ length: spots }, (_, i) => <Place key={i} at={i} value={board.photos[i] ?? ''} auto={shownPhotos[i] ?? ''} onChange={(value) => setPhoto(i, value)} />)}</div></div>}
+              {places.box && <Toggle label="Number the items" hint="Customers can order by number." checked={board.numbers} onChange={(numbers) => patch({ numbers })} />}
+            </div>
+          </MakerSection>
+          <MakerSection step={4} title={office ? 'Numbers, names and charts' : 'Items and prices'} summary={`${items.length} items in ${board.sections.length} ${board.sections.length === 1 ? 'section' : 'sections'}`} openAlways>
+            <div className="space-y-4">
+              <div className={office ? '' : 'grid grid-cols-[minmax(0,1fr)_6rem] gap-x-6 gap-y-3'}>
+                <label className="block text-xs font-semibold text-slate-700">Fill with a ready list (optional)<select value="" onChange={(event) => { const list = READY_LISTS.find((l) => l.id === event.target.value); if (!list) return; if (example) fillWith(list.id); else setAsk(list.id); }} className={fieldClass}><option value="">{office ? 'Choose your office: real estate, builder, clinic...' : 'Choose your trade: tea stall, salon, grocery...'}</option>{LIST_KINDS.map((group) => <optgroup key={group} label={group}>{READY_LISTS.filter((l) => l.group === group).map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}</optgroup>)}</select></label>
+                {!office && <label className="block text-xs font-semibold text-slate-700">Currency<input value={board.currency} maxLength={5} onChange={(event) => patch({ currency: event.target.value })} className={fieldClass} /></label>}
+              </div>
+              {ask && <div role="alert" className="flex flex-wrap items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950"><span className="mr-auto">This replaces the items you have typed.</span><button type="button" onClick={() => fillWith(ask)} className={mediaSecond}>Replace my items</button><button type="button" onClick={() => setAsk('')} className={mediaSecond}>Keep my items</button></div>}
+              <div><p className={CAPTION}>How do you want to type it?</p><ChoiceButtons label="How to type" value={asList ? 'list' : 'rows'} onChange={(value) => { if (value === 'list') setList(writeList(board.sections, board.flow === 'own')); setAsList(value === 'list'); }} options={[{ value: 'rows', label: 'Item by item' }, { value: 'list', label: 'Paste or type a whole list' }]} /></div>
+              {asList ? (
+                <label className="block text-xs font-semibold text-slate-700">{office ? 'One name on each line, the number at the end' : 'One item on each line, the price at the end'}
+                  <textarea value={list} rows={14} dir="auto" spellCheck={false} onChange={(event) => { const text = event.target.value; setList(text); if (text.split('\n').some((line) => BREAK.test(line))) patch({ flow: 'own' }); setSections((before) => { const next = readList(text, before); return next.length ? next : [newSection({ id: newId(), title: before[0]?.title ?? '' })]; }); setIndex(0); }} placeholder={office ? 'So far:\nHappy clients 500\nCities 25\n\nOrders:\nJan 640\nFeb 710' : 'Hot drinks:\nMasala chai 20\nFilter coffee 40\n\nSnacks:\nSamosa 15'} className={`${fieldClass} font-mono leading-relaxed`} />
+                  <span className="mt-1.5 block font-normal text-slate-500">A line without a {office ? 'number' : 'price'} is the title of a section. A line with --- starts a new screen. Lists from WhatsApp and Excel work. Matching drawings are added by themselves.</span>
+                </label>
+              ) : <>{ROW_HELP[board.layout] && <p className="text-xs text-slate-600">{ROW_HELP[board.layout]}</p>}{board.sections.map((section, at) => (
+                <div key={section.id} className="space-y-2 border-t border-slate-100 pt-3">
+                  <div className="flex items-center gap-2">
+                    <input value={section.title} maxLength={50} dir="auto" aria-label={`Title of section ${at + 1}`} placeholder={office ? 'Section, for example This month' : 'Section, for example Hot drinks'} onChange={(event) => { const title = event.target.value; setSections((all) => all.map((s) => (s.id === section.id ? { ...s, title } : s))); }} className={`${FIELD} min-w-0 flex-1 font-bold`} />
+                    {board.sections.length > 1 && <>
+                      <button type="button" disabled={at === 0} aria-label={`Move ${section.title} up`} onClick={() => setSections((all) => { const next = [...all]; [next[at - 1], next[at]] = [next[at]!, next[at - 1]!]; return next; })} className={ICON}><ArrowUp className="h-4 w-4" aria-hidden="true" /></button>
+                      <button type="button" disabled={at === board.sections.length - 1} aria-label={`Move ${section.title} down`} onClick={() => setSections((all) => { const next = [...all]; [next[at + 1], next[at]] = [next[at]!, next[at + 1]!]; return next; })} className={ICON}><ArrowDown className="h-4 w-4" aria-hidden="true" /></button>
+                      <button type="button" aria-label={`Remove section ${section.title}`} onClick={() => setSections((all) => all.filter((s) => s.id !== section.id))} className={ICON}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+                    </>}
+                  </div>
+                  {places.sectionPicture && <SectionPicture section={section} onChange={(picture) => setSection(section.id, { picture })} />}
+                  {places.sizes && <label className="block text-xs text-slate-600">Sizes for a price table (optional). Then write the prices as 99/149/199<input value={section.sizes} maxLength={80} placeholder="Small, Medium, Large" onChange={(event) => setSection(section.id, { sizes: event.target.value })} className={fieldClass} /></label>}
+                  {places.box && <Toggle label="Show this section in the white box" checked={section.boxed} onChange={(boxed) => setSections((all) => all.map((s) => ({ ...s, boxed: s.id === section.id ? boxed : boxed ? false : s.boxed })))} />}
+                  {board.hours && <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">Show from<input type="time" value={section.from} aria-label={`${section.title}: show from`} onChange={(event) => { const from = event.target.value; setSections((all) => all.map((s) => (s.id === section.id ? { ...s, from } : s))); }} className={`${FIELD} !w-32`} />to<input type="time" value={section.to} aria-label={`${section.title}: show until`} onChange={(event) => { const to = event.target.value; setSections((all) => all.map((s) => (s.id === section.id ? { ...s, to } : s))); }} className={`${FIELD} !w-32`} /></div>}
+                  <ul className="space-y-3 lg:space-y-2">{section.items.map((item, i) => <ItemRow key={item.id} marks={office ? OFFICE_MARKS : MARKS} names={ROW_NAMES[board.layout] ?? PLAIN_NAMES} item={item} cuts={board.flow === 'own' && !(at === 0 && i === 0) && !(i === 0 && !sharesScreen(board.layout))} onLook={() => { const place = show.scenes.findIndex((s) => s.kind === 'menu' && s.items.some((x) => x.id === item.id)); if (place >= 0) setIndex(place); }} onChange={(changes) => setItem(section.id, item.id, changes)} onRemove={() => setSections((all) => all.map((s) => (s.id === section.id ? { ...s, items: s.items.filter((x) => x.id !== item.id).map((x, j) => (j === i && item.fresh ? { ...x, fresh: true } : x)) } : s)))} />)}</ul>
+                  <button type="button" onClick={() => setSections((all) => all.map((s) => (s.id === section.id ? { ...s, items: [...s.items, newItem()] } : s)))} className={mediaSecond}><Plus className="h-4 w-4" aria-hidden="true" />Add an item</button>
                 </div>
-                <LogoField logo={saved.logo} onChange={(logo) => update({ logo })} label="Shop logo in the corner (optional)" />
-              </div>
+              ))}</>}
+              {!asList && <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+                <button type="button" onClick={() => setSections((all) => [...all, newSection({ title: 'New section', items: [newItem()] })])} className={mediaSecond}><Plus className="h-4 w-4" aria-hidden="true" />Add a section</button>
+                <button type="button" onClick={() => setSections((all) => all.map((s) => ({ ...s, items: s.items.map((item) => ({ ...item, picture: item.picture || guessArt(item.name) })) })))} className={mediaSecond}><ImagePlus className="h-4 w-4" aria-hidden="true" />Find drawings for all items</button>
+                {items.some((item) => item.picture) && <button type="button" onClick={() => setSections((all) => all.map((s) => ({ ...s, items: s.items.map((item) => ({ ...item, picture: '' })) })))} className={mediaSecond}>Remove all pictures</button>}
+              </div>}
+              <Toggle label="Show sections at their own hours" hint={office ? 'For example visitors’ information until 5 pm. On the live screen only; a pen drive file holds every section.' : 'For example breakfast until 11:30, then lunch. On the live screen only; a pen drive file holds every section.'} checked={board.hours} onChange={(hours) => patch({ hours })} />
             </div>
           </MakerSection>
-          <MakerSection step={4} title="Screens and prices" summary={`${clampInt(saved.perPage, 2, 12, 6)} items a screen · ${seconds} s each`} openOnDesktop rememberAs="menu-screen">
-            <div className="grid gap-3 sm:grid-cols-3">
-              <label className={LABEL}>Items on each screen
-                <select value={saved.perPage} onChange={(event) => update({ perPage: Number(event.target.value) })} className={FIELD}>{[3, 4, 5, 6, 7, 8, 10, 12].map((count) => <option key={count} value={count}>{count}</option>)}</select>
-              </label>
-              <label className={LABEL}>Seconds on each screen<input type="number" inputMode="numeric" min={3} max={300} value={saved.seconds} onChange={(event) => update({ seconds: Number(event.target.value) })} className={FIELD} /></label>
-              <label className={LABEL}>Before prices that are only numbers
-                <select value={saved.currency} onChange={(event) => update({ currency: event.target.value })} className={FIELD}>{CURRENCIES.map(([value, label]) => <option key={label} value={value}>{label}</option>)}</select>
-              </label>
-            </div>
+          <MakerSection step={5} title="Long lists and pages" summary={[flowLabel(board.flow), `${show.scenes.length} ${show.scenes.length === 1 ? 'screen' : 'screens'}`, board.screens.some((own) => own.seconds) ? 'Own times' : board.pace === 'same' ? `${board.seconds} seconds each` : 'More items, more time'].join(' · ')}>
+            <PageFields board={board} tall={tall} index={index} onIndex={setIndex} onChange={patch} />
           </MakerSection>
-          <ToolNotes folded items={[
-            'Open this page on the screen by your counter and tap Show on screen. The board loops until you close it.',
-            'Your menu is saved only in this browser. Pictures are shrunk in your browser and kept on this device.',
-            'Icons are emoji, so they look a little different on each phone, TV or computer.',
-            'Prices are shown exactly as typed, so check them before you show the board.',
+          <MakerSection step={6} title="Moving line, clock and logo" summary={extraSummary(board, true)}><ExtraFields ownTime value={board} onChange={patch} hint={office ? 'For example Welcome to our office' : 'For example Free home delivery above ₹300'} /></MakerSection>
+          <MakerSection step={7} title="On the TV" summary={tvSummary(tv)}><TvFields tv={tv} onChange={setTv} /></MakerSection>
+          <ToolNotes folded items={office ? [
+            'All names, numbers and words of clients are examples. Put in your own real ones.',
+            'Ask your clients before you show their name, logo or words.',
+            'Some professions may not advertise. In India that is so for advocates, so the law office board only gives information.',
+            'The numbers are typed by you. The board is not joined to Excel or any other program.',
+            'Keys on the full screen: left and right arrow change the screen, Space holds it, Esc closes.',
+            'Your board, photos and logos are saved only in this browser. Nothing is uploaded.',
+          ] : [
+            'Prices changed? Change them here, make the file again and copy it over the old one on the pen drive.',
+            'The green dot and the brown triangle are the veg and non-veg marks used on food in India.',
+            'Keys on the full screen: left and right arrow change the screen, Space holds it, Esc closes.',
+            'Your menu, photos and logo are saved only in this browser. Very many large photos may not fit; the board still works, but is not kept.',
           ]} />
         </>}
-        panel={(
-          <ScreenPanel
-            preview={<SlidePreview slide={slides[shownIndex]} theme={saved.theme} sizes={saved.sizes} empty="Add some items to see the board." />}
-            page={{ index: shownIndex, count: slides.length, onChange: setShown }}
-            summary={items.length === 0 ? 'Add some items to start.' : `${items.length} ${items.length === 1 ? 'item' : 'items'} on ${slides.length} ${slides.length === 1 ? 'screen' : 'screens'}, about ${slides.length * seconds} seconds a round. It keeps looping.`}
-            action={<ShowButton onClick={() => setPlaying(true)} disabled={items.length === 0} icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
-            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS }); setActive(FIRST.id); setShown(0); scroll(); }} disabled={active === FIRST.id && saved.shop === FIRST.shop && !saved.logo} />}
-          />
-        )}
+        panel={<BoardPanel show={show} index={index} onIndex={setIndex} tv={tv} onTv={setTv} copy={{ kind: office ? 'office' : 'menu', saved, onOpen: ({ board: value }) => { const opened = read(value); if (opened) { setSaved(opened); setAsList(false); setIndex(0); } return !!opened; } }} name={board.shop.trim() || (office ? 'Office board' : 'Menu')} empty="Type an item to see your board." onShow={() => setFull(true)} count={`${items.length} ${items.length === 1 ? 'item' : 'items'}`} onClear={() => { try { window.localStorage.removeItem(KEY); } catch { /* nothing was saved */ } }} />}
       />
-      {playing && <TimedPlayer slides={slides} label="Menu and price board" loop showTimer={false} sound={false} theme={saved.theme} sizes={saved.sizes} logo={saved.logo || undefined} onClose={close} />}
-    </>
+      {full && <BoardScreen show={live} hang={tv.hang} label={office ? 'Office TV display' : 'Menu board'} onClose={() => setFull(false)} />}
+    </BoardScenes.Provider>
   );
 };
+
+/** A menu or price board for a TV: ready menus, many designs, a live screen, and a video or pictures for a pen drive. */
+export const MenuBoard: React.FC = () => <PrivateFields><MenuDesk /></PrivateFields>;
+/** Numbers, charts, clients and information for an office. It stands at /tv-display-maker#office. */
+export const OfficeBoard: React.FC = () => <PrivateFields><MenuDesk office /></PrivateFields>;
 
 export default MenuBoard;

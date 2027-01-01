@@ -554,20 +554,6 @@
         "Arrange scaled pages on composite sheets in your browser."
       ]
     ],
-    "display-studio": [
-      [
-        "Add files",
-        "Load a PowerPoint (.pptx), PDF, Word (.docx) or images and choose the slides to display. Old .ppt files must be saved as .pptx first."
-      ],
-      [
-        "Set playback",
-        "Choose timing, captions, fit, transitions, looping, shuffle and clock options."
-      ],
-      [
-        "Present",
-        "Use fullscreen or F11. Move the pointer for controls and press Escape to exit fullscreen."
-      ]
-    ],
     "pos-invoice-studio": [
       [
         "Set up your shop",
@@ -3702,55 +3688,6 @@
           "heading": "Limits and privacy",
           "paragraphs": [
             "File hashing is limited to 100 MB to protect browser memory, and the whole file is read into memory before hashing. Hashing needs the browser's secure crypto feature, which is available on HTTPS pages and localhost. Spaces and line breaks in Base64 input are ignored when decoding. Your text and files are processed in your browser and are not uploaded to MyDailyUtils for processing."
-          ]
-        }
-      ]
-    },
-    "display-studio": {
-      "sections": [
-        {
-          "heading": "What Display Studio does",
-          "paragraphs": [
-            "Display Studio turns PowerPoint (.pptx) decks, PDFs, Word (.docx) files and images into a full-screen show that you can run on a screen, TV or kiosk browser. Each PowerPoint slide, PDF page, Word page or image becomes a slide that you can reorder, include or leave out, give a caption, and set its own duration.",
-            "It is also a simple way to present a PowerPoint you already have when there is no PowerPoint on the computer: add the file, press Start show, and move through it with the arrow keys, a clicker or a Bluetooth pen. Nothing is uploaded."
-          ]
-        },
-        {
-          "heading": "Presenting your own PowerPoint",
-          "paragraphs": [
-            "Add a .pptx file and its slides appear in the list. Most decks look right: text, pictures, shapes, tables, colours, backgrounds and the order of the slides. Slides marked hidden in PowerPoint are added switched off.",
-            "The slides are drawn as pictures, so animations, transitions, video and sound do not play, and charts and SmartArt show as a grey box. Fonts that are not on your device are replaced by a similar one, so a line may wrap a little differently. After adding a deck the tool lists anything it could not show. For an exact copy, choose Save As and PDF in PowerPoint, and add the PDF instead.",
-            "Old .ppt files cannot be read. In PowerPoint, choose Save As and pick .pptx first."
-          ]
-        },
-        {
-          "heading": "Playback settings",
-          "paragraphs": [
-            "The default slide duration is 10 seconds, adjustable from 1 to 86400 seconds, and each slide can have its own value. Options are loop (on by default), shuffle, picture fit (Contain, Cover or Stretch), transition (Cut, Fade or Slow zoom), background color, a clock and date overlay with 12 or 24 hour time and a choice of corner, a slide counter, and a request to keep the screen awake. Keyboard controls include arrow keys and Page Up and Page Down to move, and Space or P to pause."
-          ]
-        },
-        {
-          "heading": "Choosing settings",
-          "paragraphs": [
-            "Contain shows the entire page and may leave bars; Cover fills the screen but can crop edges; Stretch can distort text. For notice-board PDFs, Contain with a dark background is the safest. Keep-awake uses the browser's screen wake lock where it is supported, and a message appears if it is not. Plan the first run in the same browser and screen you will use, including fullscreen, before relying on it."
-          ]
-        },
-        {
-          "heading": "A sample slide show for a school entrance",
-          "paragraphs": [
-            "Add a PowerPoint (.pptx) deck, a PDF of the timetable and three event photos. Choose the slides to display, set each to 10 seconds, switch on loop, pick Fade as the transition and Contain with a dark background. Press F11 for full screen and move the pointer to bring up the controls. Slides hidden in PowerPoint are added switched off."
-          ]
-        },
-        {
-          "heading": "Fit, timing and keeping the screen awake",
-          "paragraphs": [
-            "Contain shows the entire page and may leave bars; Cover fills the screen but can crop edges; Stretch can distort text. Choose Contain for notice-board PDFs. The slide time can be 1 to 86,400 seconds and each slide can have its own. Animations in PowerPoint do not play because slides are drawn as pictures. Each file must be 100 MB or smaller, and an old .ppt file must be saved as .pptx first."
-          ]
-        },
-        {
-          "heading": "Limits and privacy",
-          "paragraphs": [
-            "Each file must be 100 MB or smaller. Slides are rendered once to images in memory, PDF pages at up to 1.6x scale and PowerPoint slides at 1600 px wide, as JPEG at 88 percent quality, so text is no longer text on screen. Word layout can differ from Word, and PowerPoint slides can differ slightly from PowerPoint. Password-protected PDFs are refused with a message to unlock them first. Slides are held in memory while the page is open. Files are processed in your browser and are not uploaded to MyDailyUtils for processing."
           ]
         }
       ]

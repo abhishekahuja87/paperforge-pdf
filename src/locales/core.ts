@@ -37,8 +37,7 @@ import shops from './packs/shops.catalog.en.json';
 import household from './packs/household.catalog.en.json';
 import sports from './packs/sports.catalog.en.json';
 import fitness from './packs/fitness.catalog.en.json';
-import screens from './packs/screens.catalog.en.json';
-import classroom from './packs/classroom.catalog.en.json';
+import display from './packs/display.catalog.en.json';
 import explainers from './packs/explainers.catalog.en.json';
 import bizcards from './packs/bizcards.catalog.en.json';
 import hiring from './packs/hiring.catalog.en.json';
@@ -76,7 +75,7 @@ import ppt from './packs/ppt.catalog.en.json';
  * description). The long per-tool text (guide steps, FAQs, articles) is in ./content and loads on demand.
  * To add a pack: create ./packs/<name>.catalog.en.json and add it to CATALOGS here.
  */
-const CATALOGS = [careers, students, freelancers, stationery, planners, care, records, secure, qr, vcard, flashcards, quick, privacy, shops, household, sports, fitness, screens, classroom, explainers, bizcards, hiring, kids, teach, clean, sheets, makers, docs, toolkit, safeshare, unlimited, devtools, more, globe, writing, sequence, slides, regionmap, chartvideo, photostory, tapcaptions, audioclip, audiotools, appdemo, speakcaptions, videocompress, subtitleburn, voiceclean, bgremove, screenrec, whatsappchat, teleprompter, whiteboardrec, beforeafter, compare, thennow, lecture, desk, bulkcertificates, reportcards, pdftable, omrgrader, videoblur, reviewsign, bulkletters, workbooks, worddocs, ppt, invites, catalogue, cards];
+const CATALOGS = [careers, students, freelancers, stationery, planners, care, records, secure, qr, vcard, flashcards, quick, privacy, shops, household, sports, fitness, display, explainers, bizcards, hiring, kids, teach, clean, sheets, makers, docs, toolkit, safeshare, unlimited, devtools, more, globe, writing, sequence, slides, regionmap, chartvideo, photostory, tapcaptions, audioclip, audiotools, appdemo, speakcaptions, videocompress, subtitleburn, voiceclean, bgremove, screenrec, whatsappchat, teleprompter, whiteboardrec, beforeafter, compare, thennow, lecture, desk, bulkcertificates, reportcards, pdftable, omrgrader, videoblur, reviewsign, bulkletters, workbooks, worddocs, ppt, invites, catalogue, cards];
 
 type UnionToIntersection<U> = (U extends unknown ? (value: U) => void : never) extends (value: infer I) => void ? I : never;
 type Catalog = (typeof base)['toolCatalog'] & UnionToIntersection<(typeof CATALOGS)[number]['toolCatalog']>;

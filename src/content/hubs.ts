@@ -237,18 +237,19 @@ export const HUBS: Hub[] = [
   {
     path: '/display-and-presentation-tools',
     collection: 'present',
-    title: 'Free Display and Presentation Tools: Run a Slideshow on a TV or Shop Screen',
-    subtitle: "Slideshows, menu boards, queue numbers, exam clocks, timers, quizzes, a spinner wheel, lucky draws and notice boards for a TV, a projector or a shop, class or gym screen.",
-    description: "Free display tools for a TV or projector: slideshows, menu boards, queue tokens, exam clock, timers, quiz, spinner wheel, lucky draw and notice board.",
+    title: 'Free Display Tools: TV Boards, Timers, Games and Scoreboards',
+    subtitle: "Four tools for a TV, a projector or a tablet: TV boards, big timers, games and draws, and scoreboards. Each one holds many ready choices.",
+    description: "Free tools for a TV or projector: menu, token and notice boards, gym and exam timers, spinner wheel, lucky draw, quiz and scoreboards. No sign-up.",
     sections: [
       { heading: 'What you can do here', paragraphs: [
-        'Add PDFs, Word files and pictures, put the slides in your order, set how long each one stays, choose fade or zoom, and play them fullscreen on a TV, a kiosk or a screen at the counter. You can loop or shuffle the slides and show a clock and the date while the screen stays awake.',
+        'TV Display Maker fills the TV on your wall: a menu with prices, token numbers with a voice, notices, company numbers, timings of the day, or your own PowerPoint, PDF and photos. Menus, notices and office boards can also be saved as a video for a pen drive.',
+        'Big Screen Timer runs work and rest rounds, a routine with pictures, a full workout, or the clock for an exam. Class and Event Games has a spinner wheel, lucky draw, name picker, team maker, quiz, spelling bee, tambola and a seating plan. Online Scoreboard counts cricket, badminton, tennis, football, basketball, kabaddi and team points, and runs a player auction.',
+      ] },
+      { heading: 'How the four tools are built', paragraphs: [
+        'Open a tool and tap a card at the top to choose the kind of screen. Next, pick a ready one for your place, then change the words, colours and times. Each kind keeps what you typed, so you can go from one to another and come back.',
       ] },
       { heading: 'Good to know', paragraphs: [
-        'Other tools here put your own text on a big screen. Show a menu or price list in a shop, call queue numbers in a clinic, run an exam hall clock, time Tabata or circuit rounds in a gym, lead a timed routine with pictures, show temple or hall timings that highlight what is on now, play a spelling bee, run a classroom quiz, show team scores, spin a wheel of names, draw lucky winners, show a class seating plan, or rotate notices and birthday wishes. Everything runs in your browser. What you type is kept on your device and is not uploaded to MyDailyUtils.',
-      ] },
-      { heading: 'Ideas for who uses it', paragraphs: [
-        'Shops and cafes use the menu board. Clinics, pharmacies and service counters use the queue token screen. Teachers and tuition centres use the exam hall display, the spelling bee and the Classroom Quiz Display. Gyms, yoga teachers and schools use the interval timer and the routine display. Temples, societies and offices use the timings board and the notice board.',
+        'Everything runs in your browser. What you type is kept on your device and is not uploaded to MyDailyUtils. Before an event, try the page once on the same screen, with the sound on.',
       ] },
     ],
   },
@@ -295,7 +296,7 @@ export const HUBS: Hub[] = [
         'Pick a starting point and edit the outline: a line that starts with # is a new slide, a dash makes a bullet, and a line of cells between bars makes a table. The slides on the page update as you type. When you are happy, make the PowerPoint file and open it in PowerPoint, Google Slides or WPS Office to add pictures, charts and animation.',
       ] },
       { heading: 'Already have a PowerPoint? Present it here', paragraphs: [
-        'You can also show a PowerPoint you made elsewhere. Open Display & Presentation, add your .pptx (or a PDF or Word file) and show it full screen in the browser, with a timer or by hand using the arrow keys, a clicker or a Bluetooth pen. It works on a computer without PowerPoint, on a phone, and on a TV browser, and nothing is uploaded. Most decks look right; animations, transitions, video and sound do not play, so for an exact copy save the deck as PDF from PowerPoint and add that.',
+        'You can also show a PowerPoint you made elsewhere. Open TV Display Maker, tap My own slides, add your .pptx (or a PDF or Word file) and show it full screen in the browser, with a timer or by hand using the arrow keys, a clicker or a Bluetooth pen. It works on a computer without PowerPoint, on a phone, and on a TV browser, and nothing is uploaded. Most decks look right; animations, transitions, video and sound do not play, so for an exact copy save the deck as PDF from PowerPoint and add that.',
       ] },
       { heading: 'Private, and what to check', paragraphs: [
         'The decks are made in your browser and what you type is not sent to MyDailyUtils or saved. The tools only lay out the words you give them, so check every name, date and figure before you present.',

@@ -2,6 +2,7 @@
  * Public list of improvements, newest first. Shown on /whats-new and in the "What's new" strip on the home page.
  * The entries themselves are in updateEntries.ts; add an entry there with every user-visible change to a tool.
  */
+import { REDIRECTS } from './redirects';
 import { ENTRIES, type SiteUpdate } from './updateEntries';
 
 export type { SiteUpdate };
@@ -9,7 +10,8 @@ export type { SiteUpdate };
 /** Newest day first (sorted here, so the order they are written in does not matter). Dates must never be later than today. */
 export const UPDATES: SiteUpdate[] = ENTRIES.map((entry, index) => ({ entry, index }))
   .sort((a, b) => (a.entry.date === b.entry.date ? a.index - b.index : a.entry.date < b.entry.date ? 1 : -1))
-  .map(({ entry }) => entry);
+  // A tool that moved into another page (redirects.ts) keeps its old news: the link goes to the new place.
+  .map(({ entry }) => (REDIRECTS[entry.path] ? { ...entry, path: REDIRECTS[entry.path]! } : entry));
 
 export const RECENT_DAYS = 45;
 
@@ -23,7 +25,7 @@ export function isRecent(update: SiteUpdate, now: Date = new Date()): boolean {
 /** The newest recent update for a tool route, or undefined. */
 export function recentUpdateFor(path: string, now: Date = new Date()): SiteUpdate | undefined {
   const clean = path.replace(/\/+$/, '') || '/';
-  return UPDATES.find((update) => update.path === clean && isRecent(update, now));
+  return UPDATES.find((update) => update.path.split('#')[0] === clean && isRecent(update, now));
 }
 
 export function formatUpdateDate(date: string): string {

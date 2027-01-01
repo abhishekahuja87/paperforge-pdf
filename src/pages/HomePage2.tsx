@@ -5,6 +5,7 @@ import { InstallBar } from '../components/home/InstallBar';
 import { HomeMyTools } from '../components/home/HomeMyTools';
 import { PageMetadata } from '../components/common/PageMetadata';
 import { buildHomeJsonLd } from '../lib/structuredData';
+import { WIDE_PAGE } from '../lib/ui/pageWidth';
 
 export const HomePage2: React.FC = () => {
   const [query, setQuery] = useState('');
@@ -18,7 +19,7 @@ export const HomePage2: React.FC = () => {
       />
       <HomeTopBanner query={query} onQueryChange={setQuery} />
       {query.trim() === '' && (
-        <div className="mx-auto max-w-[1600px] space-y-3 px-4">
+        <div className={`mx-auto ${WIDE_PAGE} space-y-3 px-4`}>
           <InstallBar />
           <HomeMyTools />
         </div>

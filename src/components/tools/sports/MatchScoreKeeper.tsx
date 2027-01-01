@@ -7,7 +7,7 @@ import { optionsColumn } from '../../common/MakerColumns';
 import { StarterChoices, starterSummary } from '../../common/StarterChoices';
 import { ToolNotes } from '../../common/ToolNotes';
 import { usePersisted } from '../../../lib/screens/usePersisted';
-import { SCORE_SPORTS, matchView, sportInfo, type MatchSetup, type ScoreSportId, type Side } from '../../../lib/sports/scoring';
+import { GAME_POINTS, SCORE_SPORTS, matchView, rulesFor, sportInfo, type MatchSetup, type ScoreSportId, type Side } from '../../../lib/sports/scoring';
 import { ConfirmButton } from '../shared/ConfirmButton';
 import { smallInput } from '../shared/toolStyles';
 
@@ -20,7 +20,7 @@ const DEFAULT: Saved = { sport: 'badminton', bestOf: 3, points: [], names: ['Pla
 const read = (value: unknown): Saved | null => {
   const v = value as Partial<Saved> | null;
   if (!v || !SCORE_SPORTS.some((sport) => sport.id === v.sport) || !Array.isArray(v.points) || !Array.isArray(v.names) || typeof v.bestOf !== 'number') return null;
-  return { sport: v.sport as ScoreSportId, bestOf: v.bestOf, points: v.points.filter((p): p is Side => p === 0 || p === 1), names: [String(v.names[0] ?? 'Player 1').slice(0, 24), String(v.names[1] ?? 'Player 2').slice(0, 24)] };
+  return { sport: v.sport as ScoreSportId, bestOf: v.bestOf, to: typeof v.to === 'number' && GAME_POINTS[v.sport as ScoreSportId]?.includes(v.to) ? v.to : undefined, points: v.points.filter((p): p is Side => p === 0 || p === 1), names: [String(v.names[0] ?? 'Player 1').slice(0, 24), String(v.names[1] ?? 'Player 2').slice(0, 24)] };
 };
 
 export const MatchScoreKeeper: React.FC = () => {
@@ -32,9 +32,10 @@ export const MatchScoreKeeper: React.FC = () => {
   const add = (side: Side) => { if (view.winner === null) setSaved({ ...saved, points: [...saved.points, side] }); };
   const undo = () => setSaved({ ...saved, points: saved.points.slice(0, -1) });
   const reset = () => setSaved({ ...saved, points: [] });
-  const choose = (id: ScoreSportId) => { const next = sportInfo(id); setSaved({ ...saved, sport: id, bestOf: next.defaultBestOf, points: [] }); };
+  const choose = (id: ScoreSportId) => { const next = sportInfo(id); setSaved({ ...saved, sport: id, bestOf: next.defaultBestOf, to: undefined, points: [] }); };
 
-  const rulesText = isTennis ? 'Points go 15, 30, 40 with deuce. Sets are to 6 games with a tie-break at 6-6.' : `Games to ${sport.rules?.to}${sport.rules?.decidingTo ? `, deciding set to ${sport.rules.decidingTo}` : ''}, win by ${sport.rules?.winBy}${sport.rules?.cap ? `, capped at ${sport.rules.cap}` : ''}.`;
+  const rules = rulesFor(saved.sport, saved.to), lengths = GAME_POINTS[saved.sport] ?? [];
+  const rulesText = isTennis ? 'Points go 15, 30, 40 with deuce. Sets are to 6 games with a tie-break at 6-6.' : `Games to ${rules?.to}${rules?.decidingTo ? `, deciding set to ${rules.decidingTo}` : ''}, win by ${rules?.winBy}${rules?.cap ? `, capped at ${rules.cap}` : ''}.`;
   const starters = SCORE_SPORTS.map((entry) => ({ id: entry.id, label: entry.label, hint: entry.id === 'tennis' ? 'Points 15, 30, 40 with deuce, sets to 6 games.' : `Games to ${entry.rules?.to}, win by ${entry.rules?.winBy}, best of ${entry.defaultBestOf}.` }));
   const startAgain = () => setSaved(DEFAULT);
   const setName = (side: Side, value: string) => { const names: [string, string] = [saved.names[0], saved.names[1]]; names[side] = value; setSaved({ ...saved, names }); };
@@ -46,7 +47,7 @@ export const MatchScoreKeeper: React.FC = () => {
           <MakerSection step={1} title="Quick start: pick the sport" summary={starterSummary(starters, saved.sport)} openAlways openOnDesktop rememberAs="score-start">
             <StarterChoices starters={starters} active={saved.sport} onPick={(id) => choose(id as ScoreSportId)} />
           </MakerSection>
-          <MakerSection step={2} title="Players and match length" summary={`${saved.names[0]} v ${saved.names[1]} · ${saved.bestOf === 1 ? 'single game' : `best of ${saved.bestOf}`}`} openAlways openOnDesktop rememberAs="score-setup">
+          <MakerSection step={2} title="Players and match length" summary={`${saved.names[0]} v ${saved.names[1]} · ${saved.bestOf === 1 ? 'single game' : `best of ${saved.bestOf}`}${saved.to ? ` · to ${saved.to}` : ''}`} openAlways openOnDesktop rememberAs="score-setup">
             <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {([0, 1] as const).map((side) => (
                 <label key={side} className="block text-xs font-semibold text-slate-700">{side === 0 ? 'First player or team' : 'Second player or team'}
@@ -54,6 +55,7 @@ export const MatchScoreKeeper: React.FC = () => {
                 </label>
               ))}
               <SelectField label="Match length" value={String(saved.bestOf)} onChange={(v) => setSaved({ ...saved, bestOf: Number(v), points: [] })} options={sport.bestOfChoices.map((n) => ({ value: String(n), label: n === 1 ? 'Single game' : `Best of ${n}` }))} />
+              {lengths.length > 1 && <SelectField label={rules?.unit === 'set' ? 'Points in a set' : 'Points in a game'} value={String(saved.to ?? lengths[0])} onChange={(v) => setSaved({ ...saved, to: Number(v) === lengths[0] ? undefined : Number(v), points: [] })} options={lengths.map((n, index) => ({ value: String(n), label: index === 0 ? `${n}, the usual` : String(n) }))} />}
             </div>
             <p className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">{rulesText}</p>
           </MakerSection>

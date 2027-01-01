@@ -186,7 +186,7 @@ export const TOOL_GUIDES: Guide[] = [
     slug: "how-to-run-a-secret-santa-draw-on-one-phone",
     title: "How to run a Secret Santa draw on one phone",
     description: "Draw names fairly, avoid pairs that should not match, and pass the phone around so each person sees only their own match.",
-    tools: ["secret-santa-generator", "random-name-picker", "random-team-generator"],
+    tools: ["secret-santa-generator", "class-and-event-games"],
     sections: [
       { heading: "How it works", paragraphs: [
         "Add everyone's name, one per line. The draw makes sure nobody gets themselves, and you can list pairs who should not draw each other, such as a couple who would exchange gifts anyway. If the rules leave no possible draw, the tool tells you.",
@@ -198,7 +198,7 @@ export const TOOL_GUIDES: Guide[] = [
         "Each name opens once, so a person cannot peek twice by accident. The result is not saved or sent, so nobody, including you, can look it up later unless you choose to view it as the organiser.",
       ] },
       { heading: "Other draws", paragraphs: [
-        "For a simple lucky draw, use the Random Name Picker. To split a group into fair teams or shuffle a speaking order, use the Random Team Generator.",
+        "For a simple lucky draw, open Class and Event Games and tap Lucky draw or Pick names. To split a group into fair teams or shuffle a speaking order, tap Make teams there.",
       ] },
     ],
   },
@@ -206,19 +206,19 @@ export const TOOL_GUIDES: Guide[] = [
     slug: "how-to-make-fair-random-teams-and-draws",
     title: "How to make fair random teams, pick a winner and shuffle an order",
     description: "Split a class or group into teams, pick one or several winners without repeats, or shuffle names into a numbered order.",
-    tools: ["random-team-generator", "random-name-picker", "secret-santa-generator"],
+    tools: ["class-and-event-games", "secret-santa-generator"],
     sections: [
       { heading: "Why random helps", paragraphs: [
         "Picking by hand invites arguments about who was favoured. A visible random pick is quick and easy for everyone to accept. These tools use your browser's secure random numbers, so every name has the same chance.",
       ] },
       { heading: "Making teams", paragraphs: [
-        "Open the Random Team Generator, paste the names and choose either the number of teams or the number of people per team. Press Make teams. Team sizes never differ by more than one, so seven people in three teams give 3, 2 and 2. Press the button again for a new split, and copy the result to share it.",
+        "Open Class and Event Games, tap Make teams, paste the names and choose either the number of teams or the number of people per team. Press Make teams. Team sizes never differ by more than one, so seven people in three teams give 3, 2 and 2. Press the button again for a new split, and copy the result to share it.",
       ] },
       { heading: "Shuffling an order", paragraphs: [
         "Choose A shuffled order to get a numbered list for presentation turns, queue order or seats.",
       ] },
       { heading: "Picking winners", paragraphs: [
-        "In the Random Name Picker, paste the names, set how many to pick, and press Pick now. Keep Do not pick the same name twice on if everyone should get one turn. Press Start over to use the full list again. For a public draw, show the screen while you pick.",
+        "Tap Pick names at the top, paste the names, set how many to pick, and press Pick now. Keep Do not pick the same name twice on if everyone should get one turn. Press Start over to use the full list again. For a public draw, show the screen while you pick.",
       ] },
     ],
   },

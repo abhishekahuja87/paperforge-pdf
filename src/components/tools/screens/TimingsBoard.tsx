@@ -21,7 +21,7 @@ import { MEDIUM_SIZES, SIZE_FACTOR, readSize, type SizeId } from '../../../lib/s
 import { CHECK, FIELD, LABEL } from './ui';
 
 type Hours = '12' | '24';
-interface Saved { title: string; rows: FormRow[]; hours: Hours; clock: boolean; theme: Theme; logo: string; textSize: SizeId }
+interface Saved { title: string; rows: FormRow[]; hours: Hours; clock: boolean; hidePast: boolean; footer: string; theme: Theme; logo: string; textSize: SizeId }
 const COLUMNS: Column[] = [
   { key: 'time', label: 'Time', type: 'time', size: 'narrow' },
   { key: 'title', label: 'What happens', placeholder: 'For example Morning aarti', size: 'wide' },
@@ -33,10 +33,16 @@ const BOARDS: Array<Preset & { title: string; rows: Array<{ time: string; title:
   { id: 'clinic', label: 'Clinic or office hours', blurb: 'Opening hours, breaks and closing.', title: 'Our timings', rows: [t('09:00', 'Open'), t('13:00', 'Lunch break', 'Closed'), t('14:00', 'Open again'), t('18:00', 'Closed for the day')] },
   { id: 'hall', label: 'Community hall or society', blurb: 'Activities through the day.', title: 'Today in the hall', rows: [t('07:00', 'Yoga class', 'Ground floor'), t('10:00', 'Senior citizens’ meet'), t('16:00', 'Kids’ activity hour'), t('19:00', 'Society meeting', 'First floor')] },
   { id: 'event', label: 'Event programme', blurb: 'A day’s programme for guests.', title: 'Programme', rows: [t('09:00', 'Registration'), t('10:00', 'Welcome and opening'), t('13:00', 'Lunch'), t('14:00', 'Main session'), t('17:00', 'Closing')] },
+  { id: 'school', label: 'School day', blurb: 'Assembly, periods and breaks.', title: 'Our school day', rows: [t('07:45', 'Gate opens'), t('08:00', 'Morning assembly', 'Main ground'), t('08:20', 'Periods 1 to 3'), t('10:20', 'Short break'), t('10:40', 'Periods 4 to 6'), t('12:40', 'Lunch break'), t('13:15', 'Periods 7 and 8'), t('14:30', 'School is over')] },
+  { id: 'gym', label: 'Gym or studio classes', blurb: 'Batches through the day with the room.', title: 'Classes today', rows: [t('06:00', 'Yoga', 'Studio 1'), t('07:00', 'Strength', 'Main floor'), t('08:00', 'Zumba', 'Studio 2'), t('17:30', 'Kids’ batch', 'Studio 1'), t('18:30', 'Spin', 'Studio 2'), t('19:30', 'Boxing', 'Main floor')] },
+  { id: 'coaching', label: 'Coaching batches', blurb: 'Subjects, rooms and times.', title: 'Batches today', rows: [t('07:00', 'Maths, Class 10', 'Room 1'), t('08:30', 'Physics, Class 12', 'Room 2'), t('16:00', 'Science, Class 9', 'Room 1'), t('17:30', 'Chemistry, Class 11', 'Room 2'), t('19:00', 'Doubt hour', 'Room 3')] },
+  { id: 'wedding', label: 'Wedding or function', blurb: 'The order of the day for guests.', title: 'Today’s functions', rows: [t('10:00', 'Haldi', 'Garden'), t('13:00', 'Lunch', 'Dining hall'), t('17:00', 'Welcome of guests', 'Main gate'), t('19:00', 'Ceremony', 'Main hall'), t('20:30', 'Dinner', 'Dining hall')] },
+  { id: 'office', label: 'Meeting room or office', blurb: 'Who has the room, and when.', title: 'Meeting room 1', rows: [t('09:30', 'Team stand-up', 'Sales'), t('11:00', 'Interview', 'HR'), t('14:00', 'Client visit', 'Projects'), t('16:00', 'Weekly review', 'All teams'), t('17:30', 'Free')] },
+  { id: 'travel', label: 'Bus or shuttle', blurb: 'Departures of the day.', title: 'Departures today', rows: [t('07:00', 'Railway station', 'Gate 1'), t('09:30', 'City centre', 'Gate 2'), t('12:30', 'Airport', 'Gate 1'), t('16:00', 'City centre', 'Gate 2'), t('19:00', 'Railway station', 'Gate 1')] },
 ];
-const readBase = (value: unknown): Omit<Saved, 'textSize'> | null => (isRecord(value) ? { title: str(value.title, 'Daily timings'), rows: readRows(value.rows, ['time', 'title', 'note']) ?? [], hours: oneOf(value.hours, ['12', '24'] as const, '12'), clock: bool(value.clock, true), theme: readTheme(value.theme, value.light), logo: str(value.logo) } : null);
+const readBase = (value: unknown): Omit<Saved, 'textSize'> | null => (isRecord(value) ? { title: str(value.title, 'Daily timings'), rows: readRows(value.rows, ['time', 'title', 'note']) ?? [], hours: oneOf(value.hours, ['12', '24'] as const, '12'), clock: bool(value.clock, true), hidePast: bool(value.hidePast, false), footer: str(value.footer), theme: readTheme(value.theme, value.light), logo: str(value.logo) } : null);
 /** The first sample board is ready, so Show on screen works at once. */
-const DEFAULTS: Saved = { title: BOARDS[0]!.title, rows: BOARDS[0]!.rows.map(makeRow), hours: '12', clock: true, theme: 'dark', logo: '', textSize: 'm' };
+const DEFAULTS: Saved = { title: BOARDS[0]!.title, rows: BOARDS[0]!.rows.map(makeRow), hours: '12', clock: true, hidePast: false, footer: '', theme: 'dark', logo: '', textSize: 'm' };
 const read = (value: unknown): Saved | null => { const base = readBase(value); return base ? { ...base, textSize: readSize(isRecord(value) ? value.textSize : undefined) } : null; };
 
 const TimingsScreen: React.FC<{ saved: Saved; onClose: () => void }> = ({ saved, onClose }) => {
@@ -60,6 +66,7 @@ const TimingsScreen: React.FC<{ saved: Saved; onClose: () => void }> = ({ saved,
             const isNow = index === current;
             const isNext = index === next;
             const past = index < current;
+            if (past && saved.hidePast) return null;
             return (
               <li key={index} className={`flex items-center gap-4 rounded-2xl border-2 px-4 py-2 ${isNow ? style.now : isNext ? style.next : style.card} ${past ? 'opacity-50' : ''}`}>
                 <span className="w-[7.5ch] shrink-0 text-[clamp(1.2rem,3.4vh,2.6rem)] font-black tabular-nums sm:w-[9ch]">{row.time ? shown(row.time) : ''}</span>
@@ -73,6 +80,7 @@ const TimingsScreen: React.FC<{ saved: Saved; onClose: () => void }> = ({ saved,
             );
           })}
         </ul>
+        {saved.footer.trim() && <p className={`break-words text-center text-[clamp(1rem,2.6vh,2rem)] font-semibold ${style.accent}`}>{saved.footer.trim()}</p>}
       </div>
     </ScreenShell>
   );
@@ -116,6 +124,8 @@ export const TimingsBoard: React.FC = () => {
                   <select value={saved.hours} onChange={(event) => update({ hours: oneOf(event.target.value, ['12', '24'] as const, '12') })} className={FIELD}><option value="12">12-hour (2:30 PM)</option><option value="24">24-hour (14:30)</option></select>
                 </label>
                 <label className={CHECK}><input type="checkbox" checked={saved.clock} onChange={(event) => update({ clock: event.target.checked })} className="h-4 w-4 accent-orange-700" />Show the clock</label>
+                <label className={CHECK}><input type="checkbox" checked={saved.hidePast} onChange={(event) => update({ hidePast: event.target.checked })} className="h-4 w-4 accent-orange-700" />Hide what is over</label>
+                <label className={LABEL}>Line at the bottom (optional)<input type="text" maxLength={120} value={saved.footer} onChange={(event) => update({ footer: event.target.value })} placeholder="For example Please keep your phone on silent" className={FIELD} /></label>
               </div>
               <ThemePicker name="timings-theme" value={saved.theme} onChange={(theme) => update({ theme })} />
               <SizePicker value={{ ...MEDIUM_SIZES, text: saved.textSize }} onChange={(sizes) => update({ textSize: sizes.text })} show={['text']} />
@@ -132,7 +142,7 @@ export const TimingsBoard: React.FC = () => {
             preview={<SlidePreview slide={previewSlide} theme={saved.theme} sizes={{ ...MEDIUM_SIZES, text: saved.textSize }} empty="Add a timing to see the board." />}
             summary={count === 0 ? 'Add some timings to start.' : `${count} ${count === 1 ? 'timing' : 'timings'}. On the screen the one on now is highlighted and the next one is marked.`}
             action={<ShowButton onClick={() => setPlaying(true)} disabled={count === 0} icon={<Play className="h-4 w-4" aria-hidden="true" />} />}
-            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS }); setActive(BOARDS[0]!.id); }} disabled={active === BOARDS[0]!.id && saved.title === DEFAULTS.title && !saved.logo} />}
+            extras={<ConfirmButton label="Start again" onConfirm={() => { setSaved({ ...DEFAULTS }); setActive(BOARDS[0]!.id); }} disabled={active === BOARDS[0]!.id && saved.title === DEFAULTS.title && !saved.logo && !saved.footer && !saved.hidePast} />}
           />
         )}
       />

@@ -13,6 +13,8 @@ import {
 import { ThemePicker } from '../shared/ThemePicker';
 import { QuizPlayer } from './QuizPlayer';
 import { QuizQuestionEditor } from './QuizQuestionEditor';
+import { StarterChoices, starterSummary } from '../../common/StarterChoices';
+import SAMPLES from '../../../locales/packs/quizsamples.en.json';
 import ui from '../../../locales/packs/quizmaker.ui.en.json';
 
 const STORAGE_KEY = 'mdu-quiz-v1';
@@ -25,21 +27,18 @@ const SHOW_LABELS: Array<[Exclude<keyof QuizShow, 'theme'>, string]> = [
   ['title', 'Quiz name'], ['subject', 'Subject or class'], ['date', 'Date'], ['number', 'Question number'], ['timer', 'Countdown timer'], ['explanation', 'Explanations'],
 ];
 
-const SAMPLE: Array<{ text: string; options: string[]; correct: number; explanation: string }> = [
-  { text: 'What is 7 × 8?', options: ['54', '56', '58', '64'], correct: 1, explanation: '7 × 8 = 56. Seven eights make fifty-six.' },
-  { text: 'Which of these is a prime number?', options: ['9', '15', '17', '21'], correct: 2, explanation: '17 can only be divided exactly by 1 and by itself. The others also divide by 3.' },
-  { text: 'True or false: a triangle has three sides.', options: ['True', 'False'], correct: 0, explanation: 'Tri means three. A triangle has three sides and three corners.' },
-];
-
-const sampleQuestions = (): QuizQuestion[] => SAMPLE.map((entry) => ({
-  key: newKey(), text: entry.text, correct: entry.correct, explanation: entry.explanation, options: entry.options.map((text) => ({ key: newKey(), text })),
-}));
+/** The ready quizzes of the Quick start. The first one is what a new visitor sees. */
+const sampleQuiz = (id: string): Quiz => {
+  const sample = SAMPLES.find((entry) => entry.id === id) ?? SAMPLES[0]!;
+  return { ...emptyQuiz(), title: sample.title, subject: sample.subject, questions: sample.questions.map((entry) => ({ key: newKey(), text: entry.text, correct: entry.correct, explanation: entry.explanation, options: entry.options.map((text) => ({ key: newKey(), text })) })) };
+};
+const sampleOf = (quiz: Quiz): string => SAMPLES.find((sample) => sample.questions.length === quiz.questions.length && sample.questions.every((entry, index) => entry.text === quiz.questions[index]?.text))?.id ?? '';
 
 function loadQuiz(): Quiz {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     // A first visit opens on the sample quiz, so Start works at once.
-    return (raw ? readQuiz(JSON.parse(raw)) : null) ?? { ...emptyQuiz(), title: 'Sample quiz', subject: 'Maths', questions: sampleQuestions() };
+    return (raw ? readQuiz(JSON.parse(raw)) : null) ?? sampleQuiz('maths');
   } catch {
     return emptyQuiz();
   }
@@ -140,10 +139,8 @@ export const QuizMaker: React.FC = () => {
     setFreshKey(made[0]?.key ?? null);
     showQuestions();
   };
-  const loadSample = () => {
-    change({ ...quiz, title: 'Sample quiz', subject: 'Maths', questions: sampleQuestions() }, 'Loaded a sample quiz. Change anything below.');
-    showQuestions();
-  };
+  const activeSample = sampleOf(quiz);
+  const loadSample = (id: string) => { change({ ...sampleQuiz(id), date: quiz.date }, 'The ready quiz is loaded. Change anything below.'); setShown(0); };
   const importPasted = () => {
     const found = parseQuizText(pasted);
     if (found.length === 0) { setNotice('No questions found. Start each question with a number, add options A) B) C) D), then a line like Answer: B.'); return; }
@@ -190,8 +187,9 @@ export const QuizMaker: React.FC = () => {
     <>
       <ScreenLayout
         options={<>
-          <MakerSection step={1} title="Quick start: your quiz" summary={[quiz.title.trim(), quiz.subject.trim()].filter(Boolean).join(' · ') || 'Name your quiz'} openAlways openOnDesktop rememberAs="quiz-start">
+          <MakerSection step={1} title="Quick start: your quiz" summary={activeSample ? starterSummary(SAMPLES, activeSample) : [quiz.title.trim(), quiz.subject.trim()].filter(Boolean).join(' · ') || 'Name your quiz'} openAlways openOnDesktop rememberAs="quiz-start">
             <div className="space-y-4">
+              <StarterChoices starters={SAMPLES} active={activeSample} onPick={loadSample} ownHint="Your own quiz. Pick a ready one to see how it works; Undo brings yours back." />
               <div className="grid gap-3 sm:grid-cols-3">
                 <label className={LABEL}>{ui.quizName}<input type="text" value={quiz.title} onChange={(event) => setQuiz({ ...quiz, title: event.target.value })} className={FIELD} /></label>
                 <label className={LABEL}>{ui.subjectOrClassOptional}<input type="text" value={quiz.subject} onChange={(event) => setQuiz({ ...quiz, subject: event.target.value })} placeholder={ui.forExampleMathsClass6} className={FIELD} /></label>
@@ -210,7 +208,6 @@ export const QuizMaker: React.FC = () => {
                   <button type="button" onClick={addBlank} className={ORANGE}><ListPlus className="h-4 w-4" aria-hidden="true" />{ui.createQuestions}</button>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={loadSample} className={OUTLINE}>{ui.tryASampleQuiz}</button>
                   <button type="button" onClick={() => setPasteOpen(!pasteOpen)} aria-expanded={pasteOpen} className={OUTLINE}><ClipboardPaste className="h-4 w-4" aria-hidden="true" />{ui.pasteQuestionsFromADocument}</button>
                   <button type="button" onClick={() => fileInput.current?.click()} className={OUTLINE}><FileUp className="h-4 w-4" aria-hidden="true" />{ui.openAQuizFile}</button>
                   <input ref={fileInput} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(event) => void openFile(event.target.files?.[0])} />

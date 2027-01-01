@@ -20,6 +20,9 @@ const whatsappExport: Source = { name: 'WhatsApp Help Center: How to export your
 const youtubeRatio: Source = { name: 'YouTube Help: Video resolution and aspect ratios', url: 'https://support.google.com/youtube/answer/6375112?hl=en', use: 'The 16:9 shape and the 1080p and 4K sizes' };
 const youtubeShorts: Source = { name: 'YouTube Help: Three-minute YouTube Shorts', url: 'https://support.google.com/youtube/answer/15424877?hl=en', use: 'Upright and square videos up to 3 minutes count as Shorts' };
 
+const lgUsb: Source = { name: 'LG Support: Supported video codecs for connected USB devices', url: 'https://www.lg.com/us/support/help-library/lg-tv-supported-video-codecs-for-connected-usb-devices-CT10000030-20153095976198', use: 'TVs that play MP4 video with H.264 from a USB drive' };
+const samsungUsb: Source = { name: 'Samsung Support: Play media files from USB devices', url: 'https://www.samsung.com/nz/support/tv-audio-video/play-usb-on-tv', use: 'Which USB drive formats a TV reads, and no USB hub' };
+
 const DAY = '2026-12-30';
 const own: ToolCheck = { checked: DAY };
 
@@ -70,18 +73,22 @@ const CHECKS: Record<string, ToolCheck> = {
   '/shadow-explorer-for-kids': { checked: DAY, sources: [
     { name: 'UCAR Center for Science Education: Sunshine and Shadows', url: 'https://scied.ucar.edu/activity/sunshine-shadows', use: 'High sun, short shadow; low sun, long shadow' },
   ] },
-  '/tambola-ticket-generator': { checked: DAY, sources: [
-    { name: 'Bingo, British version (Wikipedia): strips of six tickets', url: 'https://en.wikipedia.org/wiki/Bingo_(British_version)', use: 'Six tickets together hold every number from 1 to 90' },
-  ] },
   '/kitty-party-tracker-printable': { checked: DAY, sources: [
     { name: 'Reserve Bank of India: FAQ on NBFCs (question 27, chit funds)', url: 'https://www.rbi.org.in/Scripts/FAQView.aspx?Id=92', use: 'What counts as a chit fund, which has its own law' },
   ] },
   '/sports-court-size-guide': { checked: CHECKED_DATE, sources: Object.values(SOURCES) },
+  '/tv-display-maker': { checked: '2027-01-01', sources: [lgUsb, samsungUsb,
+    { name: 'Wikipedia: Vegetarian and vegan symbolism', url: 'https://en.wikipedia.org/wiki/Vegetarian_and_vegan_symbolism', use: 'The green dot and brown triangle marks on food in India' },
+    { name: 'Press Information Bureau, Government of India: Regulation for Online Legal Services (9 August 2024)', url: 'https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2043470', use: 'Rule 36: an advocate in India may not advertise or solicit work' },
+  ] },
+  '/class-and-event-games': { checked: '2027-01-01', sources: [
+    { name: 'Bingo, British version (Wikipedia): strips of six tickets', url: 'https://en.wikipedia.org/wiki/Bingo_(British_version)', use: 'Six tambola tickets together hold every number from 1 to 90' },
+  ] },
+  '/big-screen-timer': { checked: '2027-01-01', sources: [] }, '/online-scoreboard': { checked: '2027-01-01', sources: [] },
   // Pages that use no rule, limit or figure from outside.
-  '/player-auction-board': own, '/queue-token-display': own, '/menu-board-display': own, '/notice-board-display': own,
   '/bulk-certificate-maker': own, '/question-paper-template-printable': own, '/lecture-video-to-notes-pdf': own,
   '/product-comparison-video-maker': own, '/blur-faces-or-plates-in-video': own, '/upload-file-checker': own,
-  '/daily-timings-board': own, '/spelling-bee-display': own, '/kids-money-shop': own,
+  '/kids-money-shop': own,
   '/wedding-shagun-register-printable': own, '/milk-maid-attendance-calendar-printable': own, '/udhaar-credit-ledger-printable': own,
   '/society-maintenance-collection-register-printable': own, '/parking-slot-allotment-register-printable': own,
   '/society-complaint-register-printable': own, '/key-register-printable': own,
