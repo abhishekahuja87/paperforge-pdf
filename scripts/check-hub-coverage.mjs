@@ -75,6 +75,10 @@ if (sameRun.status !== 0) failed = true;
     if (quick && !/youtubeId: '[\w-]{11}'/.test(quick)) { say(`FAIL: the quick film of ${path} needs a youtubeId (11 characters).`); failed = true; }
     for (const ending of ['-thumb.jpg', '-card.jpg', ...(quick ? ['-quick-card.jpg'] : [])]) if (!existsSync(new URL(`../public/videos/${field('name')}${ending}`, import.meta.url))) { say(`FAIL: public/videos/${field('name')}${ending} is missing.`); failed = true; }
   }
+  // A short film of one option (quickFor) needs its id and its own picture too.
+  for (const [, name, films] of videos.matchAll(/name: '([^']+)',(?:(?!^ {2}\},)[\s\S])*?quickFor: \{([\s\S]*?)^ {4}\},/gm)) for (const [, option, film] of films.matchAll(/^ {6}'?([\w-]+)'?: \{([^}]*)\}/gm)) {
+    if (!/youtubeId: '[\w-]{11}'/.test(film) || !existsSync(new URL(`../public/videos/${name}-${option}-card.jpg`, import.meta.url))) { say(`FAIL: the ${option} film of ${name} needs a youtubeId (11 characters) and public/videos/${name}-${option}-card.jpg.`); failed = true; }
+  }
   // Every tool with videos shows them in the shared tile at the top of the tool.
   const tools = new URL('../src/components/tools/', import.meta.url);
   const tiles = readdirSync(tools, { recursive: true }).filter((file) => String(file).endsWith('.tsx') && read(`src/components/tools/${String(file).replaceAll('\\', '/')}`).includes('<VideoTile')).length;

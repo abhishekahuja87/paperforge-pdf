@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ExternalLink, Play } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
-import { TOOL_VIDEOS, type ToolVideo } from '../../config/toolVideos';
+import { TOOL_VIDEOS, type QuickFilm, type ToolVideo } from '../../config/toolVideos';
 import { LargeView } from './LargeView';
 
 type Playing = 'wide' | 'tall' | 'quick';
@@ -14,15 +14,14 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-
  * They play from our YouTube channel in the whole window: the wide video on a computer, the Short on a phone, the short film (`quick`)
  * always tall, and so is a tool that has only a phone-size film. Nothing is asked from YouTube until someone presses play.
  */
-const HowToVideo: React.FC<{ video: ToolVideo }> = ({ video }) => {
+const HowToVideo: React.FC<{ video: ToolVideo; quick?: QuickFilm; /** The display option the short film is for. */ option?: string }> = ({ video, quick, option }) => {
   const { t } = useTranslation();
   const [playing, setPlaying] = useState<Playing | null>(null);
-  const { quick } = video;
   const id = playing === 'quick' ? quick!.youtubeId : playing === 'tall' ? video.youtubeShortId : video.youtubeId!;
   const title = playing === 'quick' ? quick!.title : video.title;
   const playFull = () => setPlaying(video.youtubeId && window.matchMedia('(min-width: 768px)').matches ? 'wide' : 'tall');
   const items = [
-    ...(quick ? [{ key: 'quick', name: t('startGuide.quick'), title: quick.title, text: quick.card, seconds: quick.seconds, phone: quick.seconds, picture: `/videos/${video.name}-quick-card.jpg`, play: () => setPlaying('quick') }] : []),
+    ...(quick ? [{ key: 'quick', name: t('startGuide.quick'), title: quick.title, text: quick.card, seconds: quick.seconds, phone: quick.seconds, picture: `/videos/${video.name}-${option ?? 'quick'}-card.jpg`, play: () => setPlaying('quick') }] : []),
     { key: 'full', name: quick ? t('startGuide.full') : t('startGuide.video'), title: video.title, text: video.card, seconds: video.seconds, phone: video.shortSeconds ?? video.seconds, picture: `/videos/${video.name}-card.jpg`, play: playFull },
   ];
   return (
@@ -58,11 +57,11 @@ const HowToVideo: React.FC<{ video: ToolVideo }> = ({ video }) => {
 /** The videos of this page in a tile of their own at the very top of the tool: above the upload box, and above JobSwitch when the tool has two jobs. Nothing when the page has none. Leave it out once the person has added a file. */
 export const VideoTile: React.FC = () => {
   const { t } = useTranslation();
-  const video = TOOL_VIDEOS[useLocation().pathname.replace(/\/+$/, '')];
+  const { pathname, hash } = useLocation(), video = TOOL_VIDEOS[pathname.replace(/\/+$/, '')], own = video?.quickFor?.[hash.slice(1)];
   return video ? (
     <section aria-label={t('startGuide.newHere')} className="space-y-3 rounded-xl border border-slate-200 bg-[var(--theme-surface)] p-4">
       <h2 className="text-sm font-bold text-slate-900">{t('startGuide.newHere')}</h2>
-      <HowToVideo video={video} />
+      <HowToVideo video={video} quick={own ?? video.quick} option={own && hash.slice(1)} />
     </section>
   ) : null;
 };
