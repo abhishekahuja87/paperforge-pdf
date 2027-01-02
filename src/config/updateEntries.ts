@@ -19,17 +19,31 @@ export interface SiteUpdate {
 export const ENTRIES: SiteUpdate[] = [
   {
     date: '2027-01-02',
+    path: '/big-screen-timer',
+    tool: 'Big Screen Timer',
+    title: 'Videos of all four timers',
+    summary: 'See workout rounds, yoga steps, a full workout and the exam clock on a big screen, in a full guide or in 31 seconds.',
+  },
+  {
+    date: '2027-01-02',
+    path: '/class-and-event-games',
+    tool: 'Class and Event Games',
+    title: 'Videos of all eight games',
+    summary: 'Watch the wheel, lucky draw, teams, quiz, spelling bee and tambola being used, or see five games for a sleepy class in 29 seconds.',
+  },
+  {
+    date: '2027-01-02',
     path: '/tv-display-maker',
     tool: 'TV Display Maker',
     title: 'Videos that show how to get a board onto your TV',
-    summary: 'A full guide and a 28-second quick look stand at the top. They show menus, token numbers, notices and office boards, and three ways to get them onto a TV.',
+    summary: 'A full guide and a quick look stand at the top, and token numbers and office boards have a quick look of their own. See three ways to get a board onto a TV.',
   },
   {
     date: '2027-01-02',
     path: '/online-scoreboard',
     tool: 'Online Scoreboard',
-    title: 'A 25-second video of the cricket scorer',
-    summary: 'See how a few taps on the phone keep the score, the overs and the target.',
+    title: 'Videos of all five scoreboards',
+    summary: 'A full guide shows cricket, badminton, basketball, team points and the player auction. A 25-second one shows how a few taps keep a cricket score.',
   },
   {
     date: '2027-01-01',
